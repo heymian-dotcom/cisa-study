@@ -7,7 +7,7 @@
   {"zh":"数据保管者","also":["保管者"],"en":"Data custodian","ja":"データカストディアン","alt":["データ管理者"],"note":"日企常直接写「情報システム部門」。「データ管理者」也可能指 GDPR 的控制者。","local":true},
   {"zh":"数据血缘","en":"Data lineage","ja":"データリネージ"},
   {"zh":"法律保全","en":"Legal hold","ja":"リーガルホールド","alt":["訴訟ホールド"]},
-  {"zh":"加密擦除","en":"Cryptographic erase","ja":"暗号化消去","kana":"あんごうかしょうきょ"},
+  {"zh":"加密擦除","en":"Cryptographic erase","ja":"暗号化消去","kana":"あんごうかしょうきょ","alt":["暗号消去"]},
   {"zh":"数据管家","en":"Data steward","ja":"データスチュワード"},
   {"zh":"保留期","en":"Retention period","ja":"保存期間","kana":"ほぞんきかん","alt":["保管期間"],"note":"日文的「保留」（ほりゅう）是暂缓决定的意思，不能用来写保存期限。"},
   {"zh":"销毁证明","en":"Certificate of destruction","ja":"廃棄証明書","kana":"はいきしょうめいしょ","alt":["データ消去証明書"]},

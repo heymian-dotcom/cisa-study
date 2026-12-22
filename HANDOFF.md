@@ -20,7 +20,8 @@
 | 文件 | 作用 |
 | --- | --- |
 | `authoring/SPEC.md`、`SPEC-REF.md` | 内容格式和写作规则 |
-| `authoring/topics`、`daily`、`extra`、`exam`、`ref` | 精讲、日常练习两批、诊断和整卷、参考内容 |
+| `authoring/SPEC-EXAM-STYLE.md` | 贴近真题的出题规则，适用于第三批练习和全部整卷 |
+| `authoring/topics`、`daily`、`extra`、`plus`、`exam`、`ref` | 精讲、日常练习三批、诊断和五套整卷、参考内容 |
 | `authoring/SPEC-JA.md` | 日文术语的写作规则和统一用词 |
 | `authoring/check.cjs`、`check-ref.cjs`、`check-ja.cjs` | 内容校验 |
 | `authoring/ja-context.cjs` | 构建后列出每个日文术语会接在哪些题目文字上，供检查词义 |
@@ -28,6 +29,7 @@
 | `scripts/release.cjs` | 更新 `index.html` 的完整性标记和 `sw.js` 的离线清单 |
 | `scripts/readme-table.cjs` | 按题库实际数量更新 `README.md` 的内容表 |
 | `scripts/claude-page.cjs` | 生成 claude.ai 版本，输出到 `dist-claude/` |
+| `scripts/option-cues.py` | 量度只看选项能猜中答案的比例，用来检查用词有没有泄露答案 |
 | `scripts/similar.py` | 列出相似的题目，供编辑参考 |
 | `exam.js`、`adaptive.js`、`calendar.js`、`path.js`、`progress.js`、`objectives.js` | 不依赖页面的规则，可在 Node 测试 |
 | `japanese.js`、`authoring/ja/` | 日文对照：精讲、解析、日文用语页，可在语言设置关闭 |
@@ -54,7 +56,7 @@ for t in app screens offline sync account; do node tests/$t.cjs & done; wait
 
 - ISACA 会定期更新职业实践分析。每次发布前查看考试内容大纲的生效日期和比例。
 - 考试费用、有效期、重考规定和 2027 年起的持续教育政策，写在 `authoring/ref/path-info.json`，附来源链接和核对日期。
-- 编写期间 `www.isaca.org` 在开发环境无法直接打开，官方资料通过搜索结果核对。下次修改时应对照原页。
+- 2026-12-22 已对照 ISACA 官网原文核对考试内容大纲、2026 年考生指南、约考指南、远程考试指南和认证页面。`support.isaca.org` 仍打不开，经验抵免和中国能否远程考试这两点只有间接来源。
 
 ## 5　内容复核记录
 
@@ -79,3 +81,13 @@ for t in app screens offline sync account; do node tests/$t.cjs & done; wait
 - 题目作答前和整卷考试中都不显示日文。
 - 繁体由 OpenCC 转换，断词错误在 `language.js` 的 `swaps` 和 `words` 修正，`tests/script.test.cjs` 检查全部内容。加新内容后要跑这个测试。
 - 日文文字一律带 `lang="ja"` 和 `data-script="fixed"`，以使用日文字体，并避免被繁简转换改动。
+
+## 8　2026-12-22 考纲覆盖和难度审计
+
+- 对照官方大纲的 60 个考点、43 项任务和官方术语表，逐节检查。结论是题量足够，知识面不足，整卷偏易。共列出 414 个缺口，补写在每节的 `lesson.more`，构建时接在正文后面。
+- 官方中文译法与通行译法不同的，列在每节最后的「官方中文译法」表。例如 incident 官方译作“事故”，audit program 译作“审计程序”。官方术语表是 ISACA 的版权资料，不要整份抄进仓库。
+- 第三批练习 `plus/` 每考点 12 题，诊断和 A、B、C 卷全部改写，新增 D、E 卷。题号没有改动。
+- 只看选项猜中答案的比例，早期题目约 52%，新题和整卷约 37% 至 45%，随机是 25%。早期的 `daily/`、`extra/` 适合学习，不宜用来估计考试把握。
+- 盲解结果：第三批练习和 T、A、B、C 共 1,230 题，评审选了别的答案的有 10 题。D、E 卷由两个模型各做一遍，600 次作答有 2 次不同。约四成 D、E 题，评审能说出一个认真考虑过的第二选项。有争议的题目都已裁定，最后改过的 122 题再由两个模型各做一遍，244 次作答全部与标准答案一致。编辑同时独立核查了全部补充内容，改正约 120 处不准确或容易误解的说法。
+- 达标线改为三套全新整卷，至少一套是 D 或 E，写在 `Exam.goal` 和 `Exam.hard`。
+- 限制：出题、审题和盲解的都是 AI 模型，没有真题或 ISACA 统计数据可供校准，也没有持证人试做。不能据此保证通过。界面不要写“保证通过”一类的话。

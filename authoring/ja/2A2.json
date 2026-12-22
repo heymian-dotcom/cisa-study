@@ -11,7 +11,7 @@
   {"zh":"汇报关系","en":"Reporting line","ja":"レポートライン","alt":["レポーティングライン","指揮命令系統"]},
   {"zh":"负责执行","en":"Responsibility (RACI)","ja":"実行責任","kana":"じっこうせきにん","local":true},
   {"zh":"会议记录","en":"Meeting minutes","ja":"議事録","kana":"ぎじろく"},
-  {"zh":"实现价值","en":"Value delivery","ja":"価値提供","kana":"かちていきょう","alt":["価値の提供"],"note":"ISACA 的日文译名「価値の配分」很少见。"},
+  {"zh":"实现价值","en":"Value delivery","ja":"価値提供","kana":"かちていきょう","alt":["価値の提供"]},
   {"zh":"RACI 表","en":"RACI chart","ja":"RACI表","kana":"RACIひょう","alt":["責任分担表","RACIチャート"]},
   {"zh":"系统分析员","en":"Systems analyst","ja":"システムアナリスト","note":"日企多由「システムエンジニア（SE）」兼做需求分析和设计。"},
   {"zh":"网络管理员","en":"Network administrator","ja":"ネットワーク管理者","kana":"ネットワークかんりしゃ"},

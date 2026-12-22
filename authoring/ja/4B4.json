@@ -12,7 +12,7 @@
   {"zh":"危机负责人","en":"Crisis leader","ja":"対策本部長","kana":"たいさくほんぶちょう","note":"启动计划时先设「対策本部」，「本部長」多由社长担任。"},
   {"zh":"应急响应","en":"Emergency response","ja":"初動対応","kana":"しょどうたいおう","alt":["緊急時対応"]},
   {"zh":"关键业务","en":"Critical business function","ja":"重要業務","kana":"じゅうようぎょうむ"},
-  {"zh":"业务恢复计划","en":"Business resumption plan","ja":"業務復旧計画","kana":"ぎょうむふっきゅうけいかく","note":"ISACA 的日文译法。日企通常把这部分写在 BCP 里，不另立文件。"},
+  {"zh":"业务恢复计划","en":"Business resumption plan","ja":"業務復旧計画","kana":"ぎょうむふっきゅうけいかく","note":"没有统一译名。日企通常把这部分写在 BCP 里，不另立文件。"},
   {"zh":"运营持续计划","en":"Continuity of operations plan (COOP)","ja":"業務継続計画","kana":"ぎょうむけいぞくけいかく","note":"日本的政府机关用「業務継続計画」，企业用「事業継続計画」，简称都是 BCP。"},
   {"zh":"人员应急计划","en":"Occupant emergency plan","ja":"消防計画","kana":"しょうぼうけいかく","note":"日本的大楼依消防法制定「消防計画」，内容包括疏散，作用相近。"},
   {"zh":"应急指挥中心","en":"Emergency operations center","ja":"災害対策本部","kana":"さいがいたいさくほんぶ","alt":["緊急対策本部"]},

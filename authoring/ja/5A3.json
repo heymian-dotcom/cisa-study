@@ -21,6 +21,6 @@
   {"zh":"目录服务","en":"Directory service","ja":"ディレクトリサービス","note":"日企多直接说「AD」，指 Active Directory。"},
   {"zh":"休眠账户","en":"Dormant account","ja":"休眠アカウント","kana":"きゅうみんアカウント","alt":["休眠ID"]},
   {"zh":"提问/回答令牌","en":"Challenge-response token","ja":"チャレンジレスポンス認証","kana":"チャレンジレスポンスにんしょう","note":"日文多说整套认证方式。ISACA 写「チャレンジ／レスポンス・トークン」。"},
-  {"zh":"初始密码","en":"Initial password","ja":"仮パスワード","kana":"かりパスワード","alt":["初期パスワード"]},
+  {"zh":"初始密码","en":"Initial password","ja":"仮パスワード","kana":"かりパスワード","alt":["初期パスワード"],"note":"「初期パスワード」也指设备出厂时的默认密码，要看上下文。"},
   {"zh":"访问违规报告","en":"Access violation report","ja":"アクセス違反レポート","kana":"アクセスいはんレポート"}
  ]}

@@ -15,7 +15,7 @@
   {"zh":"服务负责人","en":"Service owner","ja":"サービスオーナー"},
   {"zh":"服务评审会","en":"Service review meeting","ja":"サービスレビュー会議","kana":"サービスレビューかいぎ","alt":["定例会"],"note":"与外包商每月开的例会多叫「月次定例会」，报告服务水平的实绩。"},
   {"zh":"服务改进计划","en":"Service improvement plan","ja":"サービス改善計画","kana":"サービスかいぜんけいかく"},
-  {"zh":"服务级别需求","en":"Service level requirements","ja":"サービスレベル要件","kana":"サービスレベルようけん"},
+  {"zh":"服务水平需求","en":"Service level requirements","ja":"サービスレベル要件","kana":"サービスレベルようけん"},
   {"zh":"支持时段","en":"Support hours","ja":"サポート時間帯","kana":"サポートじかんたい","alt":["対応時間"],"note":"「対応時間」有两个意思，可指支持时段，也可指处理一件事花的时间。"},
   {"zh":"异常终止","en":"Abnormal termination","ja":"異常終了","kana":"いじょうしゅうりょう","alt":["アベンド"],"note":"「アベンド」来自 abend，大型机的运维人员常说「ジョブがアベンドした」。"}
  ]}
