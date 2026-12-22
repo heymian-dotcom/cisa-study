@@ -2,7 +2,7 @@
 <html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="utf-8" />
-<meta name="cisa-build" content="d6d9690e16e1c52a" />
+<meta name="cisa-build" content="5639603f4731791d" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#ffffff" />
 <title>CISA 备考通</title>
@@ -593,7 +593,7 @@ window.addEventListener('error',function(event){
 },true);
 </script>
 <link rel="stylesheet" href="./exam.css?v=733a5c6c4744cdcd" integrity="sha256-czpcbEdEzc0OTZu5Y86LKMsFHUaYpcSxMzmkCMNyNdI=">
-<link rel="stylesheet" href="./study.css?v=81276d18b4fca005" integrity="sha256-gSdtGLT8oAWGJz3UzrDy21rDyl2EIU8faS1mdh6/0tk=">
+<link rel="stylesheet" href="./study.css?v=c2b52ce4ea4b8ef5" integrity="sha256-wrUs5OpLjvViwq3ubhLFWtR6SN7DC1Mc6GchFUL6AJ0=">
 <link rel="stylesheet" href="./exam-room.css?v=10bca55ce1e89d6f" integrity="sha256-ELylXOHonW9JEGI/cBGRT8TL+oKk5kexQuRoultTXY4=">
 </head>
 <body>
@@ -604,6 +604,7 @@ window.addEventListener('error',function(event){
     <nav id="side-nav" aria-label="主导航"></nav>
     <div class="head-tools">
       <a class="book-link" href="#/learn" aria-label="教材与考纲">教材</a>
+      <a class="ai-link" id="ai-link" href="#/ai" aria-label="AI 导师" hidden>AI</a>
       <button class="desk-control" id="btn-lang" title="语言与繁简">双语</button>
       <button class="mob-control" id="mob-lang" title="语言与繁简">双语</button>
       <button class="desk-control" id="btn-sync" title="跨设备同步"><span class="sync-dot" id="side-sync-dot"></span><span id="side-sync-lbl">同步</span></button>
@@ -658,21 +659,25 @@ window.addEventListener('error',function(event){
 <script src="./adaptive.js?v=6f5ce0a3325cb0b3" integrity="sha256-b1zgozJcsLMJLN6Z8TULyGiqxm3h3dncELAbNv6ssHo="></script>
 <script src="./calendar.js?v=62aa5d7677ed56dd" integrity="sha256-YqpddnftVt0fOJ4yYAbw5lSbwG0njlr7cxKJoEOf6O8="></script>
 <script src="./path.js?v=11eb72ca63fff75a" integrity="sha256-EetyymP/91qBbV1SYNjIW18BlRQoyCFl646e0OFFQls="></script>
-<script src="./reader.js?v=25831ea96d8d9794" integrity="sha256-JYMeqW2Nl5Sb5hzlymx21kcYyqSfwH4BAmnNfQcOipA="></script>
+<script src="./reader.js?v=d75575e0a9a21fcc" integrity="sha256-11V14KmiH8wbmTHV5f9pURlRuQc2H1U1cuqFTJBGEWA="></script>
 <script src="./objectives.js?v=500c80f7398079f4" integrity="sha256-UAyA9zmAefRrCqUbXc6bPLSwLTzZhKP/rnq/pfYSzMk="></script>
 <script src="./library.js?v=25631405d4a67ad4" integrity="sha256-JWMUBdSmetS1qx7Gf5dprx3UKau7nC2a8ZfhNoP2sBI="></script>
 <script src="./methods.js?v=7979083465a8ca95" integrity="sha256-eXkINGWoypXxdQCYK2gpRqJiy1L+Suxa9gIsiA0hfO4="></script>
 <script src="./topical.js?v=dc4e6774c35b4f4c" integrity="sha256-3E5ndMNbT0zHP3p24ZV8y+kJ7r1TukgWarlxOzkB+nA="></script>
 <script src="./guide.js?v=debd6be47e5fec8b" integrity="sha256-3r1r5H5f7IswOINe84TR+MxlwcQ5MlXFjkD0cgbgfCE="></script>
 <script src="./coach.js?v=839156dd4525b39b" integrity="sha256-g5FW3UUls5uKx0nS5Vvz6zcCa1H3LRqL7z5p+hdJv8g="></script>
-<script src="./board.js?v=f30e30eedc4d3e7e" integrity="sha256-8w4w7txNPn5yU9boWezkjijqqBzkviK8aVr/j2976ec="></script>
+<script src="./board.js?v=b81c384d32241264" integrity="sha256-uBw4TTIkEmSzwZpOY/q6x0E/0dBl3451fFPYi3DSRRA="></script>
 <script src="./path-view.js?v=2a5097b85c0e8693" integrity="sha256-KlCXuFwOhpPLbOVKg/LmB6mGV3hTK3R7/EHuQk5tgnY="></script>
 <script src="./plan-view.js?v=6558c573a2767484" integrity="sha256-ZVjFc6J2dIQM5YuCm1DFEjFRpkCz01DDPyo5sR7IQAk="></script>
 <script src="./calculator.js?v=b7ebe1d8984767a4" integrity="sha256-t+vh2JhHZ6S2TAltL9wI6gwVrirpQKqJj/dV+eK1Y10="></script>
 <script src="./exam-room.js?v=4cb2841b77182fe1" integrity="sha256-TLKEG3cYL+F9Ueii+xTEIo4EHvxTyQglypaNlo4TOCA="></script>
-<script src="./review.js?v=c296c19e385bfe63" integrity="sha256-wpbBnjhb/mOaQfdMLygJrq6Nn1uUz5/GVZhIh70ZwKQ="></script>
-<script src="./workbook.js?v=b5742236c759a00a" integrity="sha256-tXQiNsdZoArbEFeZclK2yKTJLdml9hf5NRHtK7mbzIs="></script>
-<script src="./training.js?v=da08ec4fd1b077bf" integrity="sha256-2gjsT9Gwd78EovKQgypc1NlGzoULxllFV/WhKCUW1E4="></script>
+<script src="./review.js?v=86066084e2989799" integrity="sha256-hgZghOKYl5llenhTsyNUarbEY5U4O+Z+/gzU7O1rqMk="></script>
+<script src="./workbook.js?v=b929483df5a08b40" integrity="sha256-uSlIPfWgi0D6r/l5rtJqiVUvd5yN7UD92Vv8pSnBpHI="></script>
+<script src="./ai.js?v=2d243a91d281f5b7" integrity="sha256-LSQ6kdKB9bcqNjFhVUn3Fa7tuTdT0uRDlV5rnbAYr4M="></script>
+<script src="./tutor-context.js?v=3f404419818624b3" integrity="sha256-P0BEGYGGJLMr3e1Gay9rbZsyPwkFMirLrWgNxfuOleQ="></script>
+<script src="./talk.js?v=0acd8f149728aba5" integrity="sha256-Cs2PFJcoq6VXc6C58hSxYbXvGhApDcucrbCfUhlAGbU="></script>
+<script src="./tutor.js?v=c65d1f1ee2ab5b61" integrity="sha256-xl0fHuKrW2E3+F6p2Dc5QrxIOnoUaAv9Vj+9WQHe+o0="></script>
+<script src="./training.js?v=4de6a41033dd2ccc" integrity="sha256-TeakEDPdLMxVvJsB3yb4vQSyDuB8tnaXZWEYkw9WCr0="></script>
 <script>
 window.__CISA_BOOT__ = function () {
 /* ============================================================================
@@ -2742,7 +2747,7 @@ window.installTraining(window.CISA);
   // =========================================================================
   // 4. NAVIGATION & ROUTER BOOTSTRAP
   // =========================================================================
-  const ROUTES=['home','learn','practice','review','cards','plan'];
+  const ROUTES=['home','learn','practice','review','cards','plan','ai'];
   function renderNav(activeKey){StudyBoard.nav(C,activeKey);}
 
   let currentRouteKey = 'home';
@@ -2771,6 +2776,8 @@ window.installTraining(window.CISA);
     }
 
     document.body.classList.toggle('in-exam', !!C.hasActiveExam());
+    // Ends a recording, a call or an unfinished answer on the page being left.
+    if(!preserveScroll)StudyTutor.leave();
     if(currentRouteKey==='practice'&&key!=='practice')C.shelvePractice();
     if(currentRouteKey==='review'&&key!=='review')review.pause();
     currentRouteKey = ROUTES.includes(key) ? key : 'home';
@@ -2819,6 +2826,7 @@ window.installTraining(window.CISA);
     }
     else if (currentRouteKey === 'cards') renderCards(view, params);
     else if (currentRouteKey === 'plan') renderPlanStats(view, params);
+    else if (currentRouteKey === 'ai') StudyTutor.render(C, view, segs, params);
 
     if (preserveScroll) {
       try { window.scrollTo({ top: prevScrollY, behavior: 'instant' }); } catch { window.scrollTo(0, prevScrollY); }
@@ -2864,6 +2872,7 @@ window.installTraining(window.CISA);
   window.CISA.updateNavBadges = () => renderNav(currentRouteKey);
   window.CISA.hasActiveStudySession = () => {
     if (document.getElementById('modal-bg')) return true;
+    if (currentRouteKey === 'ai' || document.querySelector('.ai-chat')) return true;
     if (C.hasActiveExam && C.hasActiveExam()) return true;
     if (currentRouteKey === 'practice' && C.hasActivePracticeOrMock && C.hasActivePracticeOrMock()) return true;
     if (currentRouteKey === 'review' && (revState.session || document.querySelector('#view details.wq[open]'))) return true;

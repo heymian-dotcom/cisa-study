@@ -149,7 +149,7 @@ window.StudyReview=(()=>{
           ${PracticeCalculator.markup()}
           ${StudyWorkbook.options(C,q,s.chosen,lang,'ropt')}
           ${answered?`
-            ${Objectives.explain(C,q,s.chosen,{review:true})}
+            ${Objectives.explain(C,q,s.chosen,{review:true})+StudyTutor.why(C,q,s.chosen,false,s.order)}
             ${Objectives.feedback(C,q)}
             <div class="row between rate-help">
               <p>${ok?'猜对也请选「没把握」，明天再试。':repeat?'先看解析，今天仍可在错题本再试。':'先看解析，本轮末尾会再试一次。'}</p>

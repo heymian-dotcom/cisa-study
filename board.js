@@ -141,6 +141,7 @@ function logo(){return `<svg aria-hidden="true" width="37" height="37" viewBox="
       if(element.dataset.state!==html){element.innerHTML=html;element.dataset.state=html;}
     }
     document.querySelector('.book-link')?.classList.toggle('active',['learn','cards'].includes(key));
+    document.getElementById('ai-link')?.classList.toggle('active',key==='ai');
   }
   function settings(C){
     const s=C.state.settings;
@@ -163,6 +164,7 @@ function logo(){return `<svg aria-hidden="true" width="37" height="37" viewBox="
         <a href="#/plan?tab=stats" id="prefs-backup">${icon('save')} 进度备份及跨设备同步 ${arrow()}</a>
         <a href="#/learn?part=${StudyCoach.focus(C)}">${icon('book')} 教材与考纲 ${arrow()}</a>
         <a href="#/cards?tab=glossary">${icon('search')} 中英术语表 ${arrow()}</a>
+        ${StudyAI.possible?`<a href="#/ai">${icon('spark')} AI 导师（私人，需要登录） ${arrow()}</a>`:''}
         <button type="button" id="prefs-library">${icon('note')} 准则与框架资料库 ${arrow()}</button>
       </div>
       <p><b data-copy-offline>${C.esc(document.getElementById('offline-state')?.textContent||'')}</b></p>
@@ -192,6 +194,7 @@ function logo(){return `<svg aria-hidden="true" width="37" height="37" viewBox="
     const prefs=document.querySelector('.prefs-link');
     prefs.innerHTML=icon('settings',20);
     prefs.onclick=()=>settings(C);
+    StudyTutor.link();
   }
   return {home,nav,settings,shell,arrow,mock,selector,bindSelector,byPart,icon,splitText};
 })();

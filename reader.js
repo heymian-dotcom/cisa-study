@@ -125,6 +125,7 @@ window.StudyReader = (() => {
             <div>${pair(C,lang,lesson.mnemonic,lesson.mnemonicEn)}</div>
           </aside>
           ${StudyGuide.links(t)}
+          ${StudyTutor.lessonLinks(C,id)}
           ${StudyPathView.background(C,id)}
         </header>
         <article class="card md" aria-label="${local('精讲','Lesson')}">${body}</article>

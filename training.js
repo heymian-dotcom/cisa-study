@@ -315,7 +315,7 @@ window.installTraining = function(C) {
             ${!answered?`<button class="chip ${s.doubts[s.idx]?'on':''}" id="q-doubt" aria-pressed="${!!s.doubts[s.idx]}">${s.doubts[s.idx]?'已标没把握':'没把握'}</button>`:''}
           </div>
           ${StudyWorkbook.options(C,q,chosen,lang)}
-          ${answered ? Objectives.explain(C,q,chosen,{doubt:s.doubts[s.idx]}) : ''}
+          ${answered ? Objectives.explain(C,q,chosen,{doubt:s.doubts[s.idx]})+StudyTutor.why(C,q,chosen,s.doubts[s.idx],order) : ''}
           ${answered ? Objectives.feedback(C,q) : ''}
           ${answered ? `<div class="row practice-remedy">
             <a class="btn sm" href="#/learn/${q.topicId}">回看 ${q.topicId} 精讲</a>
@@ -785,6 +785,7 @@ window.installTraining = function(C) {
           ${weak.length ? `<button class="btn ${after?'':'primary'}" id="mr-drill">同考点换题练</button><button class="btn" id="mr-redo">重做待巩固题</button>` : ''}
           <a class="btn" href="#/practice?mode=mock&paper=${next}">选择下一场</a>
         </div>
+        ${StudyTutor.debrief(C,weak.map(x=>({q:x.q,chosen:x.chosen,n:x.i+1,unsure:x.doubt})),Exam.modeName[r.mode]+' '+r.date)}
         ${StudyCoach.method()}
       </section>
       <section class="card">
