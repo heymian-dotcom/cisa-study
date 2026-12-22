@@ -1175,6 +1175,7 @@ input:not([type=checkbox],[type=radio]),select,textarea,.search-input,.tick,.che
 .ai-lead{margin:0 0 18px;max-width:42em;font-size:15px;line-height:1.7;color:var(--ink-2)}
 .ai-bar{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:12px 16px;margin:0 0 18px;max-width:720px}
 .ai-bar .field{min-width:0}
+#ai-new{padding-left:0;margin:-8px 0 6px}
 .ai-bar select{width:100%;min-height:44px}
 .ai-page h2{margin:26px 0 12px}
 .ai-page h3{margin:26px 0 8px;font-size:16px}

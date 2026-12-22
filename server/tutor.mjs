@@ -31,6 +31,8 @@ Honesty
 const CHINESE = 'On first mention give a key term in the official Chinese wording listed in the material, in the characters of your answer, then the English in brackets, because the Chinese exam uses official translations. If the material lists no official wording, use the common term and do not call it official.';
 const NAMES = { yue: CHINESE, hant: CHINESE, hans: CHINESE, en: 'Use the English terms of ISACA. Add no Chinese unless the learner asks.',
   ja: 'On first mention give a key term as Japanese companies and official documents use it, then the English in brackets. Add no Chinese.' };
+const HEARD_CHINESE = 'Use the official Chinese wording listed in the material for key terms, and say the English term once in the same sentence.';
+const SPOKEN_NAMES = { yue: HEARD_CHINESE, hant: HEARD_CHINESE, hans: HEARD_CHINESE, en: NAMES.en, ja: 'Use the terms of Japanese companies and official documents, and say the English term once in the same sentence. Add no Chinese.' };
 const CHAT = `Form
 - Be brief. Most answers need 80 to 220 words or characters of Chinese. Go longer only when asked or when a calculation needs steps.
 - When a short check would help, end with one question for the learner. Do not answer it yourself.
@@ -114,11 +116,12 @@ Task types: lesson = read a lesson, practice = 7 questions on a topic, review = 
     schema: obj({
       good: list(str('Something the learner did well, with their own words as proof')),
       fix: list(obj({ said: str('What the learner said, copied'), better: str('A better way to say it, in the language of the conversation'), why: str('Why') })),
-      facts: list(str('A CISA or audit fact the learner got wrong or missed, with the correct version')),
+      facts: list(str('A CISA or audit fact the learner got wrong, with the correct version')),
+      points: list(obj({ point: str('A weak point of the company, or an element of the report'), found: { type: 'boolean', description: 'True if the learner uncovered it, or made it clear' }, note: str('How they did it, or the question or sentence that would have') })),
       next: str('The one thing to practise next'),
     }),
-    prompt: `<material> is the transcript of a spoken practice between a tutor and the learner. Give feedback on the learner's lines only. At most three good points, four corrections and four facts. Speech recognition makes mistakes: ignore anything that looks like one. If the learner said almost nothing, return empty lists and say so in "next".
-spoken_in names the language practised: write "said" and "better" in it and everything else in the language given below. In Japanese also correct the level of politeness and wording that a Japanese head office would find unnatural. If scenario lists weak_points_known_only_to_you and the type is an audit interview, say in "facts" for each weak point whether the learner's questions uncovered it, and for each one missed give the question that would have. In "fix" judge the questions: open, precise, asking for evidence. If the type is a report to head office, judge in "facts" whether condition, criteria, cause, effect and recommendation were clear.`,
+    prompt: `<material> is the transcript of a spoken practice between a tutor and the learner. Give feedback on the learner's lines only. At most three good points, four corrections and four factual errors. Speech recognition makes mistakes: ignore anything that looks like one. If the learner said almost nothing, return empty lists and say so in "next".
+spoken_in names the language practised: write "said" and "better" in it and everything else in the language given below. In Japanese also correct the level of politeness and wording that a Japanese head office would find unnatural. "points" is empty unless the type is an audit interview or a report to head office. For an interview it has one entry for each of weak_points_known_only_to_you: whether the learner's questions uncovered it, and for one missed the question that would have. In "fix" judge the questions: open, precise, asking for evidence. For a report it has five entries: condition, criteria, cause, effect and recommendation. "facts" holds only factual errors.`,
   },
 };
 
@@ -140,14 +143,14 @@ const LETTER = /\b(?:options?|choices?|answers?)\s+[A-D]\b|(?:选项|答案)\s*[
 const clip = (x, n) => (typeof x === 'string' ? x : '').replace(/[\u0000-\u0008\u000b-\u001f]/g, '').slice(0, n);
 const material = x => '<material>\n' + clip(typeof x === 'string' ? x : JSON.stringify(x, null, 1), 90_000).replaceAll('</material>', '') + '\n</material>';
 const lang = l => { if (!Object.hasOwn(LANGS, l)) throw new Fail(400, 'bad_request'); return LANGS[l]; };
-const rules = (task, l, about, form = CHAT) => [BASE, 'Your task\n' + task, form, `Language\nWrite in ${lang(l)}. ${NAMES[l]}`,
+const rules = (task, l, about, form = CHAT) => [BASE, 'Your task\n' + task, form, `Language\nWrite in ${lang(l)}. ${form === ALOUD ? SPOKEN_NAMES[l] : NAMES[l]}`,
   about && 'What the learner says about themselves. Use it to choose examples and depth.\n<about>\n' + clip(about, 1500).replaceAll('</about>', '') + '\n</about>'].filter(Boolean).join('\n\n');
 const user = content => ({ role: 'user', content });
 
 /** A conversation. `messages` alternate, the last one is the learner's. */
 export function talk({ kind, lang: l, context, messages, image, about, search }) {
   if (!Object.hasOwn(TASKS, kind)) throw new Fail(400, 'bad_request');
-  if (!Array.isArray(messages) || messages.length > 60) throw new Fail(400, 'bad_request');
+  if (!Array.isArray(messages)) throw new Fail(400, 'bad_request');
   const input = [{ role: 'developer', content: rules(TASKS[kind] + (search ? '\n' + ONLINE : ''), l, about) }];
   if (context) input.push(user(material(context)));
   const said = messages.slice(-24).filter(m => m && ['user', 'assistant'].includes(m.role) && clip(m.text, 1).length)
@@ -204,13 +207,20 @@ export async function quiz(ai, { lang: l, context, count = 5, about }, signal, s
   if (!Array.isArray(targets) || !targets.length || targets.length > 12) throw new Fail(400, 'bad_request');
   const want = Math.min(10, Math.max(1, count | 0)), kept = [], ids = new Set(targets.map(t => t.id));
   let dropped = 0, model = '';
-  const check = (kind, tier, content, schema, shown) => ai.respond({ kind, tier, effort: 'high', max: 60_000, schema, signal, input: [{ role: 'developer', content }, user(material(shown))] });
-  for (let round = 0; round < 3 && kept.length < want; round++) {
+  const check = (kind, tier, content, schema, shown) => patient(() => ai.respond({ kind, tier, effort: 'high', max: 60_000, schema, signal, input: [{ role: 'developer', content }, user(material(shown))] }));
+  // One failed call must not throw away questions that are already written and checked.
+  const patient = async work => {
+    for (let turn = 1; ; turn++) try { return await work(); } catch (e) {
+      if (signal?.aborted || turn > 2 || !['openai_busy', 'openai_down', 'openai_cut'].includes(e.code)) throw e;
+      await new Promise(r => setTimeout(r, turn * (ai.pause ?? 4000)));
+    }
+  };
+  for (let round = 0; round < 3 && kept.length < want; round++) try {
     step(round ? 'more' : 'write');
     const need = Math.min(10, want - kept.length + 1);
-    const made = await ai.respond({ kind: 'quiz', effort: 'high', max: 60_000, schema: QUIZ, signal, input: [
+    const made = await patient(() => ai.respond({ kind: 'quiz', effort: 'high', max: 60_000, schema: QUIZ, signal, input: [
       { role: 'developer', content: WRITER + (about ? '\nThe learner about themselves, for choosing settings:\n' + clip(about, 600) : '') },
-      user(material({ ...context, already_written: kept.map(q => q.en) })), user(`Write ${need} questions. Spread them over the decision points.`)] });
+      user(material({ ...context, already_written: kept.map(q => q.en) })), user(`Write ${need} questions. Spread them over the decision points.`)] }));
     model = made.model;
     const whole = made.data.questions.filter(q => ids.has(q.target) && q.zh && q.en && q.options.length === 4 && q.why.length === 4).slice(0, need);
     const drafts = whole.filter(q => !q.why.some(w => LETTER.test(w.zh) || LETTER.test(w.en))).map(q => {
@@ -227,7 +237,7 @@ export async function quiz(ai, { lang: l, context, count = 5, about }, signal, s
     const fine = agreed.filter(q => proof.find(c => c.n === q.n)?.wrong.length === 0);
     dropped += drafts.length - fine.length;
     for (const { n, ...q } of fine) if (kept.length < want) kept.push(q);
-  }
+  } catch (e) { if (signal?.aborted || !kept.length) throw e; break; }
   if (!kept.length) throw new Fail(502, 'no_questions');
   return { questions: kept, dropped, wanted: want, by: model };
 }

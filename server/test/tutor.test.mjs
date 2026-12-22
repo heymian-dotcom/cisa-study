@@ -170,3 +170,57 @@ test('half a passage is not accepted as the whole', async () => {
     try { assert.equal((await s.b.call('POST', '/v1/listen', { text, lang: 'yue', voice: 'marin' })).body.error, 'misread'); } finally { s.close(); }
   }
 });
+
+test('one failed call does not throw away questions that are ready', async () => {
+  let calls = 0;
+  const s = await ready({ script: { quiz: b => (calls++ ? { status: 429, error: { code: 'rate_limit_exceeded' } } : { questions: [q(1), q(2)] }),
+    quiz_check: b => ({ answers: shown(b).map(x => ({ n: x.n, choice: x.options.findIndex(o => o.en.startsWith('KEY')), rival: -1, misleads: false })) }), quiz_why: b => ({ checks: shown(b).map(x => ({ n: x.n, wrong: [] })) }) } });
+  try {
+    s.app.ai.pause = 5;
+    const { data } = (await s.b.job('/v1/make', { kind: 'quiz', lang: 'yue', count: 5, context: { targets: [{ id: '1A1.1' }] } })).end;
+    assert.equal(data.questions.length, 2); assert.equal(data.wanted, 5); assert.equal(calls, 4, 'tried again before giving up');
+  } finally { s.close(); }
+});
+test('a recording that is cut off is counted, and only a few run at once', async () => {
+  const s = await ready({ day: 0.5, script: { event: (e, ws) => { if (e.type !== 'response.create') return false; for (let i = 0; i < 20; i++) ws.send(JSON.stringify({ type: 'response.output_audio.delta', item_id: 'i', delta: Buffer.alloc(48000).toString('base64') })); return true; } } });
+  try {
+    const one = async () => {
+      const stop = new AbortController(), body = JSON.stringify({ text: '風險評估由業務目標開始。', lang: 'yue', voice: 'marin' });
+      const r = fetch(s.base + '/v1/listen', { method: 'POST', body, signal: stop.signal, headers: { origin: 'https://heymian-dotcom.github.io', 'x-cisa-proof': await s.b.proof('POST', '/v1/listen', body) } }).then(async x => (await x.json()).error, () => 'cut');
+      setTimeout(() => stop.abort(), 120); return r;
+    };
+    const many = await Promise.all(Array.from({ length: 8 }, one));
+    assert.equal(many.filter(x => x === 'slow_down').length, 4);
+    await new Promise(r => setTimeout(r, 200));
+    assert.ok((await s.b.call('GET', '/v1/me')).body.spend.today > 0.05);
+    let last; for (let i = 0; i < 20 && last !== 'day_limit'; i++) last = await one();
+    assert.equal(last, 'day_limit');
+  } finally { s.close(); }
+});
+test('a spoken lead-in is not kept, and a long conversation goes on', async () => {
+  const text = '風險評估由業務目標開始。';
+  const s = await ready({ script: { event: (e, ws) => { if (e.type !== 'response.create') return false; const say = x => ws.send(JSON.stringify(x)), sound = n => Buffer.alloc(n).toString('base64');
+    say({ type: 'response.output_audio.delta', item_id: 'a', delta: sound(96000) }); say({ type: 'response.output_audio_transcript.done', item_id: 'a', transcript: '好' }); say({ type: 'response.output_audio.delta', item_id: 'b', delta: sound(48000) }); say({ type: 'response.output_audio_transcript.done', item_id: 'b', transcript: text });
+    say({ type: 'response.done', response: { status: 'completed', usage: {}, output: [{ id: 'a', phase: 'commentary' }, { id: 'b', phase: 'final_answer' }] } }); return true; } } });
+  try {
+    const r = await s.b.call('POST', '/v1/listen', { text, lang: 'yue', voice: 'marin' });
+    assert.ok(r.body.length < 10_000, 'one second, not three: ' + r.body.length);
+    const messages = Array.from({ length: 90 }, (_, i) => ({ role: i % 2 ? 'assistant' : 'user', text: 'm' + i })).concat({ role: 'user', text: 'last' });
+    assert.equal((await s.b.job('/v1/tutor', { kind: 'ask', lang: 'en', messages })).end.type, 'done');
+    assert.ok(s.openai.seen.at(-1).body.input.length < 30);
+  } finally { s.close(); }
+});
+test('stopping a recording at any moment leaves the service running', async () => {
+  const s = await ready();
+  try {
+    const text = '風險評估由業務目標開始。', body = JSON.stringify({ text, lang: 'yue', voice: 'marin' });
+    await assert.rejects(s.app.ai.read({ text, voice: 'marin', manner: '', signal: AbortSignal.abort() }), { code: 'stopped' });
+    for (const wait of [0, 0, 1, 1, 2, 3, 4, 6, 8, 12, 20, 40]) {
+      const stop = new AbortController(), proof = await s.b.proof('POST', '/v1/listen', body);
+      const r = fetch(s.base + '/v1/listen', { method: 'POST', body, signal: stop.signal, headers: { origin: 'https://heymian-dotcom.github.io', 'x-cisa-proof': proof } }).catch(() => {});
+      setTimeout(() => stop.abort(), wait); await r;
+    }
+    await new Promise(r => setTimeout(r, 100));
+    assert.equal((await s.b.call('POST', '/v1/listen', { text, lang: 'yue', voice: 'marin' })).status, 200);
+  } finally { s.close(); }
+});

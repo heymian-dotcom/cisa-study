@@ -90,26 +90,41 @@ window.StudyAI=(()=>{
   }
   const pause=ms=>new Promise(ok=>setTimeout(ok,ms));
   const visible=()=>document.hidden?new Promise(ok=>{const f=()=>{if(!document.hidden){document.removeEventListener('visibilitychange',f);ok();}};document.addEventListener('visibilitychange',f);}):Promise.resolve();
-  async function send(method,path,{data,blob,type,signal,open=false,wait=60000}={},again=true){
+  // Waits for the screen and for a network, as long as it takes.
+  const online=async signal=>{
+    await visible();
+    if(navigator.onLine===false&&!signal?.aborted)await new Promise(ok=>{addEventListener('online',ok,{once:true});signal?.addEventListener('abort',ok,{once:true});});
+  };
+  // `as` reads the whole answer here, so that a line which breaks half way is noticed too.
+  async function send(method,path,{data,blob,type,signal,open=false,wait=60000,as=''}={},again=true){
     if(!host())throw fault('signin');
     const body=blob?new Uint8Array(await blob.arrayBuffer()):data===undefined?undefined:enc.encode(JSON.stringify(data));
     const line=new AbortController(),cut=()=>line.abort(),late=setTimeout(cut,wait);
     if(signal?.aborted)throw fault('stopped');
     signal?.addEventListener('abort',cut);
-    let r;
+    let r,got;
     try{
       r=await fetch(base()+path,{method,body,signal:line.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',
         headers:{...(body&&{'content-type':type||'application/json'}),...(!open&&{'x-cisa-proof':await proof(method,path,body)})}});
-    }catch(e){throw e.code?e:fault(signal?.aborted?'stopped':'offline');}
-    finally{clearTimeout(late);}
+      if(r.ok&&as)got=r.status===204?null:await r[as]();
+    }catch(e){throw typeof e?.code==='string'?e:fault(signal?.aborted?'stopped':'offline');}
+    finally{clearTimeout(late);if(as||!r?.ok)signal?.removeEventListener('abort',cut);}
     r.cut=cut;
-    if(r.ok)return r;
+    if(r.ok)return as?got:r;
     const info=await r.json().catch(()=>({})),code=info.error||(r.status>=500?'offline':'server');
-    if(code==='clock'&&again&&info.now){shift=info.now-Date.now();return send(method,path,{data,blob,type,signal,open,wait},false);}
+    if(code==='clock'&&again&&info.now){shift=info.now-Date.now();return send(method,path,{data,blob,type,signal,open,wait,as},false);}
+    // The browser sent the same request again by itself. The first copy may have been done.
+    if(code==='repeat')throw fault('offline');
     if(code==='signin')leave();
     throw fault(code,info);
   }
-  const call=async(method,path,data,more)=>{const r=await send(method,path,{data,...more});return r.status===204?null:r.json();};
+  const call=async(method,path,data,more)=>{
+    for(let turn=0;;turn++){
+      try{return await send(method,path,{data,...more,as:'json'});}
+      // Reading and writing records can be repeated safely. Sign-in cannot.
+      catch(e){if(e.code!=='offline'||turn||path.startsWith('/v1/auth/'))throw e;await pause(700);}
+    }
+  };
   /** Reads events. The service sends one at least every ten seconds, so half a minute of silence means a dead line. */
   async function follow(r,on,signal){
     const reader=r.body.getReader(),decoder=new TextDecoder();
@@ -134,7 +149,8 @@ window.StudyAI=(()=>{
   /** Long work. It goes on when the line breaks. Returns the last event with the job's name. */
   async function job(path,data,on=()=>{},signal){
     const id=data.id||name9(),off=stayAwake();
-    let from=0,sent=false,tries=0;
+    // With `resume` the job was begun before this page was loaded.
+    let from=0,sent=!!data.resume,tries=0;
     try{
       for(;;){
         try{
@@ -150,13 +166,19 @@ window.StudyAI=(()=>{
           }
           if(e.code!=='offline'||++tries>8)throw e;
           on({type:'again'});
-          await visible();await pause(Math.min(8000,600*tries));
+          await online(signal);await pause(Math.min(8000,600*tries));
         }
       }
     }finally{off();}
   }
-  const speech=async(text,lang,voice,signal)=>(await send('POST','/v1/listen',{data:{text,lang,voice},signal,wait:180000})).arrayBuffer();
-  const hear=async(blob,lang,signal)=>(await (await send('POST','/v1/transcribe?lang='+lang,{blob,type:blob.type.split(';')[0],signal,wait:120000})).json()).text;
+  const speech=(text,lang,voice,signal)=>send('POST','/v1/listen',{data:{text,lang,voice},signal,wait:180000,as:'arrayBuffer'});
+  /** Speech to text. The caller keeps the recording until the words have arrived. */
+  async function hear(blob,lang,signal){
+    for(let turn=0;;turn++){
+      try{return (await send('POST','/v1/transcribe?lang='+lang,{blob,type:blob.type.split(';')[0],signal,wait:120000,as:'json'})).text;}
+      catch(e){if(turn>2||!['offline','openai_busy','openai_down'].includes(e.code))throw e;await online(signal);await pause(1200*(turn+1));}
+    }
+  }
   // Keeps the screen on while something runs. The first request must follow a tap at once.
   let lock=null,holders=0;
   const grab=()=>{if(holders&&!lock&&!document.hidden)navigator.wakeLock?.request('screen').then(l=>{if(!holders)return l.release();lock=l;l.onrelease=()=>{lock=null;};},()=>{});};
@@ -171,7 +193,7 @@ window.StudyAI=(()=>{
   // The passkey signs this server's name and this browser's key. A look-alike
   // server cannot use the result anywhere else.
   async function begin(purpose,code){
-    const d=await device(),r=await (await send('POST','/v1/auth/begin',{data:{key:d.key,purpose,code},open:true})).json();
+    const d=await device(),r=await send('POST','/v1/auth/begin',{as:'json',data:{key:d.key,purpose,code},open:true});
     shift=r.now-Date.now();
     return {key:d.key,nonce:r.nonce,owner:r.owner,at:Date.now(),challenge:await hash(['cisa-ai/1',purpose,host(),d.thumb,r.nonce].join('|'))};
   }
@@ -203,12 +225,12 @@ window.StudyAI=(()=>{
   async function login(b,password){
     if(Date.now()-b.at>240000)throw fault('expired');
     const credential=await use(b);
-    enter(await (await send('POST','/v1/auth/login',{data:{nonce:b.nonce,key:b.key,password,credential,device:name()},open:true})).json());
+    enter(await send('POST','/v1/auth/login',{as:'json',data:{nonce:b.nonce,key:b.key,password,credential,device:name()},open:true}));
   }
   async function setup(b,code,password){
     if(Date.now()-b.at>240000)throw fault('expired');
     const credential=await make(b);
-    enter(await (await send('POST','/v1/auth/setup',{data:{nonce:b.nonce,key:b.key,code,password,credential,device:name()},open:true})).json());
+    enter(await send('POST','/v1/auth/setup',{as:'json',data:{nonce:b.nonce,key:b.key,code,password,credential,device:name()},open:true}));
   }
   const stepup=async(b,password)=>{const credential=await use(b);await call('POST','/v1/auth/stepup',{nonce:b.nonce,key:b.key,password,credential});};
   const addPasskey=async(b,known)=>{const credential=await make(b,known);await call('POST','/v1/auth/add',{nonce:b.nonce,key:b.key,credential,name:name()});};
@@ -224,6 +246,6 @@ window.StudyAI=(()=>{
   }
   const on=()=>possible&&!!host()&&saved.until>Date.now();
   return {possible,on,known:()=>possible&&(!!saved.known||on()),host,fixed:!!SERVICE,setHost(h){h=cleanHost(h);if(!goodHost(h))return false;keep({host:h});return true;},
-    begin,login,setup,stepup,addPasskey,logout,call,job,speech,hear,stayAwake,visible,pause,id:name9,proof,socket:()=>base().replace(/^http/,'ws')+'/v1/voice',
+    begin,login,setup,stepup,addPasskey,logout,call,job,speech,hear,stayAwake,visible,online,pause,id:name9,proof,socket:()=>base().replace(/^http/,'ws')+'/v1/voice',
     audio,say,fault,onChange(f){listeners.add(f);return ()=>listeners.delete(f);},until:()=>saved.until||0};
 })();

@@ -45,14 +45,15 @@ export function createApp({ store, origin, hosts, openaiKey, openaiBase, who = '
   // Phones cut the line when the screen locks. The work goes on here under a name
   // the browser chose, and the browser picks it up again under that name.
   const jobs = new Map();
+  let reads = 0;
   const running = () => [...jobs.values()].filter(j => !j.over).length;
   const jobName = id => { if (typeof id !== 'string' || !/^[\w-]{8,60}$/.test(id)) throw new Fail(400, 'bad_request'); return id; };
-  function begin(id, work) {
+  function begin(id, session, work) {
     // Sent twice after a broken line, it is still one job.
     if (jobs.has(jobName(id))) return jobs.get(id);
     for (const [k, j] of jobs) if (j.over && now() - j.at > KEEP) jobs.delete(k);
     if (running() >= MOST_JOBS) throw new Fail(429, 'slow_down');
-    const job = { events: [], ears: new Set(), over: false, at: now(), stop: new AbortController() };
+    const job = { events: [], ears: new Set(), over: false, at: now(), from: session.thumb, stop: new AbortController() };
     const say = e => { job.events.push(e); for (const f of [...job.ears]) f(); };
     jobs.set(id, job);
     (async () => {
@@ -84,7 +85,7 @@ export function createApp({ store, origin, hosts, openaiKey, openaiBase, who = '
     console.error('unexpected', e?.name, e?.code || '', String(e?.stack || '').split('\n').slice(1, 3).join(' '));
     return { error: 'server' };
   };
-  const stopAll = () => { for (const j of jobs.values()) if (!j.over) j.stop.abort(); };
+  const stopJobs = only => { for (const j of jobs.values()) if (!j.over && (!only || j.from === only)) j.stop.abort(); };
   async function keep(id, type, title, value) {
     const data = JSON.stringify(value);
     if (data.length > 700_000) throw new Fail(413, 'too_big');
@@ -93,10 +94,20 @@ export function createApp({ store, origin, hosts, openaiKey, openaiBase, who = '
   }
   const about = async () => (await store.get('vault', 'profile'))?.text || '';
 
+  // Sign-in bodies are small and arrive at once. An address may keep only a few unfinished ones open.
+  const waiting = new Map();
+  async function short(req, max) {
+    const from = address(ip(req)), n = waiting.get(from) || 0;
+    auth.begins.check(from);
+    if (n >= 6) throw new Fail(429, 'slow_down');
+    waiting.set(from, n + 1);
+    try { return parse(await read(req, max, 4000)); }
+    finally { const left = waiting.get(from) - 1; left > 0 ? waiting.set(from, left) : waiting.delete(from); }
+  }
   async function open(req, res, path, host) {
-    if (path === '/v1/auth/begin') return send(res, 200, await auth.begin(parse(await read(req, 4 * KB, 8000)), host, ip(req)));
-    if (path === '/v1/auth/setup') return send(res, 200, await auth.setup(parse(await read(req, 32 * KB, 8000)), host, ip(req)));
-    if (path === '/v1/auth/login') return send(res, 200, await auth.login(parse(await read(req, 32 * KB, 8000)), host, ip(req)));
+    if (path === '/v1/auth/begin') return send(res, 200, await auth.begin(await short(req, 4 * KB), host, ip(req)));
+    if (path === '/v1/auth/setup') return send(res, 200, await auth.setup(await short(req, 32 * KB), host, ip(req)));
+    if (path === '/v1/auth/login') return send(res, 200, await auth.login(await short(req, 32 * KB), host, ip(req)));
     return enter(req, res, path, host);
   }
 
@@ -113,21 +124,21 @@ export function createApp({ store, origin, hosts, openaiKey, openaiBase, who = '
       case 'GET /v1/me': return send(res, 200, { version: VERSION, models: MODELS, voices: VOICES, spend: await spend.totals(), ...(await auth.overview(session)) });
       case 'POST /v1/auth/stepup': return send(res, 200, await auth.stepup(session, body(), host));
       case 'POST /v1/auth/add': await auth.addPasskey(session, body(), host); return send(res, 204);
-      case 'POST /v1/auth/drop': await auth.dropPasskey(session, body()); return send(res, 204);
-      case 'POST /v1/auth/password': await auth.setPassword(session, body()); stopAll(); return send(res, 204);
-      case 'POST /v1/auth/logout': await auth.logout(session, body()); stopAll(); return send(res, 204);
+      case 'POST /v1/auth/drop': await auth.dropPasskey(session, body()); stopJobs(); return send(res, 204);
+      case 'POST /v1/auth/password': await auth.setPassword(session, body()); stopJobs(); return send(res, 204);
+      case 'POST /v1/auth/logout': { const b = body(); await auth.logout(session, b); stopJobs(b.all ? undefined : session.thumb); return send(res, 204); }
 
       case 'POST /v1/tutor': {
         const b = body(), input = talk({ ...b, about: await about() });
         const effort = b.deep ? 'high' : b.kind === 'ask' ? 'low' : 'medium';
-        return follow(res, begin(b.id, async (say, signal) => {
+        return follow(res, begin(b.id, session, async (say, signal) => {
           const { text, model, links } = await ai.respond({ kind: b.kind, input, signal, effort, max: b.deep ? 60_000 : 40_000, search: b.search ? SOURCES : undefined, onText: t => say({ type: 'text', text: t }) });
           return { text, by: model, links };
         }));
       }
       case 'POST /v1/make': {
         const b = { ...body(), about: await about() }, id = jobName(b.id);
-        return follow(res, begin(id, async (say, signal) => {
+        return follow(res, begin(id, session, async (say, signal) => {
           const data = b.kind === 'quiz' ? await quiz(ai, b, signal, step => say({ type: 'step', step })) : await job(ai, b, signal);
           // Kept here, not by the browser, which may be asleep.
           const doc = b.kind === 'quiz' ? { ...data, answers: [] } : { ...(b.note && typeof b.note === 'object' ? b.note : {}), result: data };
@@ -143,10 +154,13 @@ export function createApp({ store, origin, hosts, openaiKey, openaiBase, who = '
       case 'POST /v1/listen': {
         const b = body();
         if (typeof b.text !== 'string' || !b.text.trim() || b.text.length > 700 || !Object.hasOwn(LANGS, b.lang) || !VOICES.includes(b.voice)) throw new Fail(400, 'bad_request');
-        const { audio } = await ai.read({ text: b.text, voice: b.voice, manner: reading(b.lang), signal: gone.signal });
+        if (reads >= 4) throw new Fail(429, 'slow_down');
+        reads++;
+        let audio;
+        try { ({ audio } = await ai.read({ text: b.text, voice: b.voice, manner: reading(b.lang), signal: gone.signal })); } finally { reads--; }
         return send(res, 200, audio, { 'content-type': 'audio/mpeg' });
       }
-      case 'POST /v1/check': return follow(res, begin(body().id, (say, signal) => checkup(ai, say, signal)));
+      case 'POST /v1/check': return follow(res, begin(body().id, session, (say, signal) => checkup(ai, say, signal)));
       case 'GET /v1/vault': return send(res, 200, { items: (await store.list('vault', ['type', 'title', 'at'])).filter(x => !['profile', 'script'].includes(x.type)).sort((a, b) => b.at - a.at) });
     }
     const task = /^\/v1\/job\/([\w-]{8,60})$/.exec(path)?.[1];
@@ -203,19 +217,20 @@ export function createApp({ store, origin, hosts, openaiKey, openaiBase, who = '
 
   // Voice. A browser cannot sign the opening of a socket, so the first message carries the proof.
   const sockets = new WebSocketServer({ noServer: true, maxPayload: 256 * KB });
-  const guests = new Map(), calls = new Set();
+  // Sockets that have not proved who they are, oldest first. When there are too
+  // many the oldest makes room, so strangers cannot keep the owner out.
+  const guests = new Map(), calls = new Set(), MOST_GUESTS = 60;
   server.on('upgrade', (req, socket, head) => {
-    const host = String(req.headers.host || ''), from = address(ip(req)), mine = guests.get(from) || 0, all = [...guests.values()].reduce((a, b) => a + b, 0);
+    const host = String(req.headers.host || ''), from = address(ip(req));
     socket.on('error', () => {});
-    if (req.url !== '/v1/voice' || req.headers.origin !== origin || !allowed(host) || mine >= 3 || all >= 40) return socket.destroy();
-    guests.set(from, mine + 1);
-    const known = () => { if (!guests.has(from)) return; const n = guests.get(from) - 1; n > 0 ? guests.set(from, n) : guests.delete(from); };
-    let counted = true;
-    const settle = () => { if (counted) { counted = false; known(); } };
+    if (req.url !== '/v1/voice' || req.headers.origin !== origin || !allowed(host) || [...guests.values()].filter(x => x === from).length >= 3) return socket.destroy();
+    if (guests.size >= MOST_GUESTS) guests.keys().next().value.destroy();
+    guests.set(socket, from);
+    const settle = () => guests.delete(socket);
     socket.on('close', settle);
     sockets.handleUpgrade(req, socket, head, ws => {
       const bye = code => { try { ws.send(JSON.stringify({ type: 'error', error: code }), () => ws.terminate()); } catch { ws.terminate(); } setTimeout(() => ws.terminate(), 500).unref(); };
-      const slow = setTimeout(() => bye('signin'), 5000);
+      const slow = setTimeout(() => bye('signin'), 3000);
       ws.on('error', () => ws.terminate());
       ws.on('close', () => { clearTimeout(slow); calls.delete(ws); });
       ws.once('message', async (raw, binary) => {

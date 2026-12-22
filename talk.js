@@ -24,13 +24,14 @@ window.StudyTalk=(()=>{
     if(!type){off();throw micFault();}
     const r=new MediaRecorder(mic,{mimeType:type,audioBitsPerSecond:48000}),parts=[],awake=AI().stayAwake();
     r.ondataavailable=e=>e.data.size&&parts.push(e.data);
-    const done=new Promise(ok=>{r.onstop=()=>{off();awake();ok(new Blob(parts,{type:type.split(';')[0]}));};});
+    const done=new Promise(ok=>{r.onstop=()=>{clearTimeout(limit);off();awake();ok(new Blob(parts,{type:type.split(';')[0]}));};});
     const stop=()=>{clearTimeout(limit);if(r.state!=='inactive')r.stop();else{off();awake();}return done;};
     // Eight minutes at this quality stays well under the size limit.
     const limit=setTimeout(stop,480000);
     signal?.addEventListener('abort',stop);
     r.start(1000);
-    return {stop};
+    // `done` also settles when the time is up or the phone ends the recording.
+    return {stop,done};
   }
 
   /**
@@ -113,26 +114,36 @@ window.StudyTalk=(()=>{
   // The passages are constant 64 kbit/s MP3, so they can be joined into one file.
   // One file keeps playing with the screen locked, and its times follow from size.
   const seconds=n=>n*8/64000;
+  // Passages that are already recorded, kept until the whole lesson is done.
+  const begun=new Map();
+  const partial=(topic,lang,voice)=>begun.get([topic,lang,voice].join());
   async function produce({topic,title,parts,lang,voice},on,signal){
-    const files=Array(parts.length),awake=AI().stayAwake();
-    let at=0,done=0;
+    const key=[topic,lang,voice].join(),old=begun.get(key),files=old?.parts===parts?old.files:Array(parts.length),awake=AI().stayAwake();
+    begun.set(key,{title,parts,files});
+    // One passage that fails for good stops the others too. Nothing is recorded that nobody waits for.
+    const stop=new AbortController(),cut=()=>stop.abort();
+    signal?.addEventListener('abort',cut);
+    let at=0,failed=null;
+    const count=()=>files.filter(Boolean).length;
     const work=async()=>{
       for(;;){
         const i=at++;
-        if(i>=parts.length)return;
+        if(i>=parts.length||stop.signal.aborted)return;
+        if(files[i])continue;
         for(let turn=0;;turn++){
-          gone(signal);
-          try{files[i]=await AI().speech(parts[i],lang,voice,signal);break;}
+          try{files[i]=await AI().speech(parts[i],lang,voice,stop.signal);break;}
           catch(e){
-            if(signal?.aborted||turn>5||!['misread','openai_down','openai_busy','offline','slow_down'].includes(e.code))throw e;
-            // A locked phone cuts the line. Finished passages stay, this one starts again.
-            await AI().visible();await AI().pause(1000*(turn+1));
+            const most={misread:1,openai_down:3,openai_busy:4,slow_down:4,offline:8}[e.code]||0;
+            if(stop.signal.aborted||turn>=most){failed||=stop.signal.aborted&&!signal?.aborted?null:e;cut();return;}
+            await AI().online(stop.signal);await AI().pause(1000*(turn+1));
           }
         }
-        on(++done,parts.length);
+        if(!stop.signal.aborted)on(count(),parts.length);
       }
     };
-    try{await Promise.all([work(),work(),work()]);}finally{awake();}
+    try{await Promise.all([work(),work(),work()]);}finally{awake();signal?.removeEventListener('abort',cut);}
+    gone(signal);
+    if(failed)throw failed;
     let t=0;
     const marks=files.map(f=>{const x=t;t+=seconds(f.byteLength);return x;}),all=new Uint8Array(files.reduce((n,f)=>n+f.byteLength,0));
     let place=0;
@@ -140,11 +151,12 @@ window.StudyTalk=(()=>{
     const episode={id:[topic,lang,Date.now().toString(36)].join('-'),topic,title,parts,marks,length:t,lang,voice,at:Date.now(),sound:all.buffer};
     // A full or private browser may refuse to store it. It can still be heard now.
     episode.kept=await AI().audio.set(episode.id,{...episode,kept:true}).then(()=>true,()=>false);
+    begun.delete(key);
     return episode;
   }
   const episodes=async()=>{
     const all=await Promise.all((await AI().audio.keys()).map(k=>AI().audio.get(k)));
     return all.filter(x=>x?.sound).sort((a,b)=>b.at-a.at);
   };
-  return {record,converse,produce,episodes};
+  return {record,converse,produce,partial,episodes};
 })();

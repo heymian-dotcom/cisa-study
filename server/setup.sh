@@ -124,7 +124,7 @@ give_code() {
   [[ ${#raw} == 24 ]] || stop '產生設定碼失敗。'
   hash=$(printf %s "$raw" | sha256sum | cut -d' ' -f1)
   until=$((($(date +%s) + 3600) * 1000))
-  again g run services update "$SERVICE" --region="$REGION" --scaling=auto --update-env-vars="SETUP_HASH=$hash,SETUP_UNTIL=$until" || { detail; stop '儲存設定碼失敗。再執行一次就會有新嘅設定碼。'; }
+  again g run services update "$SERVICE" --region="$REGION" --scaling=auto --min=0 --max=1 --update-env-vars="SETUP_HASH=$hash,SETUP_UNTIL=$until" || { detail; stop '儲存設定碼失敗。再執行一次就會有新嘅設定碼。'; }
   owner=$(state 20)
   [[ $owner == yes || $owner == no ]] || unreachable "$owner"
   say '最後一步，喺手機開 App 設定登入'
@@ -161,7 +161,8 @@ esac
 
 say "CISA AI 後台　項目 $PROJECT　地區 $REGION"
 note '會建立：Cloud Run 服務、Firestore 資料庫、一條密鑰、兩個只有最少權限嘅服務帳戶。'
-note '冇人用嘅時候 Cloud Run 唔收費。OpenAI 用量照收費。'
+note '後台有人用先開，閒置約十五分鐘後自動停，通常每月得幾美元。如果長期有人亂撞個網址，最多大約每月 US$50。'
+note '想安心啲，可以設定提醒：https://console.cloud.google.com/billing/budgets 。OpenAI 用量另計。'
 note '請先核對 OpenAI 支援地區：https://developers.openai.com/api/docs/supported-countries'
 yes '繼續？' || exit 0
 STEP='核對帳單'

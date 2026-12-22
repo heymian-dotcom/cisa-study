@@ -106,7 +106,7 @@ test('it builds in the cloud when docker is missing or fails, and stops early wh
 });
 test('a new code, a new key and the off switch', () => {
   const on = { exists: ['run services'] }, code = run(['my-project-1', '--code'], { ...on, owner: true, answers: 'y\n' });
-  assert.match(code.log, /services update cisa-ai .*--scaling=auto .*SETUP_HASH=[0-9a-f]{64}/); assert.match(code.out, CODE);
+  assert.match(code.log, /services update cisa-ai .*--scaling=auto --min=0 --max=1 .*SETUP_HASH=[0-9a-f]{64}/); assert.match(code.out, CODE);
   assert.equal(run(['my-project-1', '--key'], { ...on, answers: KEY + '\n' }).key, KEY);
   const off = run(['my-project-1', '--off'], { ...on, answers: '' });
   assert.match(off.log, /services update cisa-ai .*--scaling=0/); assert.match(off.out, /已停用/);

@@ -20,7 +20,9 @@ export function textCost(model, usage) {
   return ((Math.max(0, all - cached - written) * i + cached * c + written * i * 1.25) * (long ? 2 : 1) + (u.output_tokens || 0) * o * (long ? 1.5 : 1)) / M;
 }
 /** For an answer that was stopped: OpenAI has read the input and thought about it. */
-export const guess = (model, sent, got) => textCost(model, { input_tokens: Math.ceil(sent * 0.7), output_tokens: got + 1500 });
+export const guess = (model, sent, got, seconds = 0) => textCost(model, { input_tokens: Math.ceil(sent * 0.7), output_tokens: got + 1500 + Math.round(seconds * 60) });
+/** Sound that was received without a final bill: 48 bytes a millisecond, a token for every 50. */
+export const soundCost = (model, bytes, words) => voiceCost(model, { input_token_details: { text_tokens: 400 + words }, output_token_details: { audio_tokens: Math.ceil(bytes / 2400) + 40, text_tokens: words } });
 export function voiceCost(model, usage) {
   const u = usage || {}, [ti, tc, to, ai, ac, ao] = VOICE[model] || VOICE['gpt-realtime-2.1'];
   const inp = u.input_token_details || {}, out = u.output_token_details || {}, hit = inp.cached_tokens_details || {};

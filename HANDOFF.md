@@ -111,28 +111,43 @@ for t in app screens offline sync account stale; do node tests/$t.cjs & done; wa
 
 **登录**
 
-- 一个站主，没有注册。首次设定要用安装程序显示的一次性设定码，一小时内有效，后台只存它的指纹。
+- 一个站主，没有注册。首次设定要用安装程序显示的一次性设定码，一小时内有效，后台只存它的指纹。后台先验设定码，正确才让装置产生 passkey，免得盖掉原有的。
 - 登录在同一个请求里交 passkey 和密码。先验 passkey，通过了才验密码，失败一律回 `login`。没有 passkey 的人碰不到密码，也不能把站主锁在外面。
 - 浏览器自己产生不能导出的签名密钥，存在 IndexedDB，每个请求都签名，包括方法、网址、时间和内容。没有可以偷走的令牌。
 - passkey 所签的内容包含后台网址和这个浏览器的密钥，假后台不能把登录转交给真后台。
-- 每次登录有效七天。改密码、增删 passkey 要再验一次两样。
+- 每次登录有效七天。改密码、增删 passkey 要再验一次两样。删除 passkey 或改密码会登出其他全部装置，因为遗失的电脑可能是用手机的 passkey 登录的。
+- 限制次数一律按来源地址计算，不设陌生人可以用光的共用额度。
+- 同一个 github.io 网址下的其他项目共用浏览器储存空间，登录期间可以使用已登录的状态。只有换成独立网址才能完全隔开。
 - 遗失全部 passkey 或忘记密码，用安装程序的 `--code` 重新设定，学习记录保留。
 
 **规则**
 
 - 考场里没有 AI。`route()` 在计时中不会打开 `#/ai`，解析旁的按钮只在作答后出现。
 - AI 的题目和评分不写进学习记录，不计入达标。
-- 新题要由两次独立作答都得出同一答案，没有第二个说得通的选项，才会显示。
+- 新题要由两次独立作答都得出同一答案，没有第二个说得通的选项，解析也通过核对，才会显示。
 - 讲解的得分由后台按要点计算，每一点都要有学习者原话为证。
 - 模型文字一律经 `StudyTutor.md` 转义后显示，并放在 `data-script="fixed"` 里，不做繁简转换。
 - 只送出学习内容和成绩，不送姓名、笔记和账户。站主在「关于我」写的背景存在 Firestore，不要写进仓库。
 - 模型名称在 `server/openai.mjs` 的 `MODELS`，价格在 `server/spend.mjs`。换模型时两处一起改，并核对官方文件。
-- `ai.js` 的 `SERVICE` 填上后台网址后，任何输入或储存的网址都不再有效。
+- `ai.js` 的 `SERVICE` 填上后台网址后，任何输入或储存的网址都不再有效，内容安全政策也只准连这一个后台。
+- `scripts/release.cjs` 写入内容安全政策：只准执行仓库里的脚本，只准连 GitHub 和后台。新增内嵌脚本或外部连线后要重新执行。
+
+**长工作和断线**
+
+- 提问、出题、讲解、诊断都是有名字的后台工作（`POST` 带 `id`，`GET /v1/job/:id?from=N` 接上，`DELETE` 停止）。手机锁屏、断线或重新载入后凭名字接回，不会重复收费。工作只在一台机的内存里，所以 Cloud Run 固定最多一台。
+- 完成的工作由后台存进 Firestore。对练先存对话，再要点评。声音课保留已录好的段落，失败后只补未录的。
+- 录音在文字回来之前不丢弃。离开页面一定关掉麦克风。
+- 中途停止的回答和录音按估算计入用量，否则每日上限会失效。
+- 健康检查用 `/v1/up`。不要用 `/healthz`，Google 保留了它。
+
+**测试**
+
+先在 `server/` 执行 `npm ci`。`npm test` 测后台和安装程序，`node tests/ai.cjs` 测浏览器全流程，`node tests/ai-lines.cjs` 测断线、重新载入和中途失败。全部使用模拟的 OpenAI，没有测过真实模型和真实的 Google Cloud。
 
 **安装和更新**（Google Cloud Shell）
 
 ```sh
-git clone --depth 1 https://github.com/heymian-dotcom/cisa-study && bash cisa-study/server/setup.sh
+cd ~ && { git -C cisa-study pull --ff-only || git clone --depth 1 https://github.com/heymian-dotcom/cisa-study; } && bash cisa-study/server/setup.sh
 ```
 
 重复执行就是更新。`--code` 重新设定登录，`--key` 更换 OpenAI 密钥，`--off` 立即停用。密钥只在 Cloud Shell 隐藏输入，直接进 Secret Manager。

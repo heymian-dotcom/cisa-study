@@ -117,6 +117,7 @@ export class Auth {
     return { nonce: [t, salt, this.#seal(purpose, thumb, t, salt)].join('~'), now: t, owner: !!owner };
   }
   #take({ nonce, key }, purpose, thumb) {
+    if (typeof nonce !== 'string') throw new Fail(400, 'expired');
     const [t, salt, seal, ...rest] = String(nonce).split('~'), mine = thumbprint(key), now = this.now();
     if (rest.length || !/^\d{13}$/.test(t) || !/^[\w-]{16}$/.test(salt) || !/^[\w-]{43}$/.test(seal) || (thumb && thumb !== mine) ||
       !same(Buffer.from(seal), Buffer.from(this.#seal(purpose, mine, t, salt))) || now - t > PENDING || !this.#once(nonce, +t + PENDING)) throw new Fail(400, 'expired');
@@ -240,7 +241,9 @@ export class Auth {
       if (!(await webcrypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, Buffer.from(sig, 'base64url'), said))) refuse();
       // The body may have taken a while. The lock can have changed meanwhile.
       const still = await this.valid(thumb);
-      if (!still || !this.#once(thumb + nonce, this.now() + 2 * SKEW)) refuse();
+      if (!still) refuse();
+      // Browsers send a request again by themselves when a line breaks. It is refused, but nobody is signed out for it.
+      if (!this.#once(thumb + nonce, this.now() + 2 * SKEW)) throw new Fail(409, 'repeat');
       Object.assign(session, still);
     };
     return session;
@@ -277,12 +280,11 @@ export class Auth {
   }
   async dropPasskey(session, { id }) {
     this.#sudo(session);
-    await this.#change(session, owner => {
+    // Every other device is signed out. A lost computer may have signed in with the phone's passkey.
+    await this.#newEpoch(session, owner => {
       if (owner.passkeys.length < 2) throw new Fail(409, 'last_passkey');
       owner.passkeys = owner.passkeys.filter(k => k.id !== id);
     });
-    // A lost device is signed out together with its passkey.
-    for (const s of await this.store.list('sessions', ['passkey'])) if (s.passkey === id && s.id !== session.thumb) await this.store.del('sessions', s.id);
   }
   async setPassword(session, { password }) {
     this.#sudo(session);
