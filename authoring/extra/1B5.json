@@ -1,0 +1,295 @@
+[
+ {
+  "o": "a",
+  "d": 1,
+  "l": 2,
+  "zh": "造纸厂连续三年被审计指出有人共用操作密码。每次管理层都更换密码并提醒员工，问题仍然重现。这最能说明什么？",
+  "en": "For three years in a row, audits of a paper mill have reported operators sharing a password. Each time management changed the password and reminded staff, yet the problem returned. What does this BEST indicate?",
+  "opts": [
+   [
+    "整改处理了表面现象，没有消除原因",
+    "The fixes dealt with the symptom and left the cause in place",
+    "更换密码只纠正当时的现状。员工为什么要共用，例如换班时登录太慢或账户不够，一直没有查明，所以每年重演。",
+    "Changing the password corrected the condition of the day. Nobody found out why operators share it, such as slow login at shift change or too few accounts, so it comes back every year."
+   ],
+   [
+    "审计采用的标准过高，不适合工厂",
+    "The audit criteria are too strict for a factory",
+    "标准不切实际时应检讨，但个人账户是追究责任的基本要求。问题重现本身，不能证明标准有错。",
+    "Unrealistic criteria should be reviewed, but individual accounts are a basic requirement for accountability. A repeat finding does not prove that the criteria are wrong."
+   ],
+   [
+    "审计跟进得太迟，错过了整改期限",
+    "Audit followed up too late and missed the deadlines",
+    "跟进太迟会延长风险。这里管理层每次都有行动，只是行动不能防止问题再出现。",
+    "Late follow-up prolongs a risk. Here management acted every time, but the action could not stop the problem from returning."
+   ],
+   [
+    "审计样本太小，没有覆盖全部员工",
+    "The audit samples were too small to cover all staff",
+    "扩大样本能更准确估计有多少人共用密码，却解释不了问题为什么每年重现。",
+    "A larger sample would give a better estimate of how many people share the password. It would not explain why the problem returns each year."
+   ]
+  ],
+  "refs": [
+   "ITAF1401",
+   "ITAF1402"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 2,
+  "zh": "审计师检查果汁厂的系统变更，发现三张变更单漏填日期，但三项变更都已获批准并通过测试。怎样沟通最恰当？",
+  "en": "While reviewing system changes at a juice factory, an auditor finds three change tickets with no date. All three changes were approved and tested. What is the MOST appropriate way to communicate this?",
+  "opts": [
+   [
+    "先向变更负责人核实，再在结束会议讨论",
+    "Confirm it with the change owner and discuss it at the exit meeting",
+    "漏填日期是记录上的小缺口，没有正在造成损害。核实事实后按一般次序处理便足够，立即上报应留给重大而紧急的问题。",
+    "A missing date is a minor gap in the records and is causing no harm. Confirming the facts and following the normal sequence is enough. Immediate escalation is for problems that are both major and urgent."
+   ],
+   [
+    "当天书面通知首席信息官，要求立即处理",
+    "Notify the chief information officer in writing that day and ask for action",
+    "已核实而且正在造成损害的重大问题，才需要马上通知高层。小事也这样处理，真正的警报会变得不受重视。",
+    "Same-day notice to executives suits a verified major problem that is doing harm. Using it for small matters weakens the effect of real alerts."
+   ],
+   [
+    "请变更负责人补填日期，之后不再提及",
+    "Have the change owner fill in the dates and then drop the matter",
+    "事后补填看似解决问题，却掩盖了审计期间的实际情况，也没有人会查明为什么漏填。",
+    "Filling in dates afterward looks tidy but hides what the audit found, and nobody would ask why the dates were missing."
+   ],
+   [
+    "暂不向任何人提起，直到发出正式报告",
+    "Mention it to nobody until the final report has been issued",
+    "事实没有经过负责人核实便写进报告，可能有误，对方也失去补充资料的机会。",
+    "Reporting facts that the owner has never confirmed risks an error and denies the owner a chance to supply more information."
+   ]
+  ],
+  "refs": [
+   "ITAF1401"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 3,
+  "l": 1,
+  "zh": "审计师取得充分证据，证明大多数关键控制失效，影响遍及受审的全部业务。应表达哪种意见？",
+  "en": "An auditor has sufficient evidence that most key controls failed and that the effect reaches every operation under review. Which opinion is appropriate?",
+  "opts": [
+   [
+    "否定意见",
+    "Adverse opinion",
+    "证据充分，问题重大，影响又广泛，三项条件指向否定意见。无法表示意见要在证据不足时才用，这里证据足够。",
+    "The evidence is sufficient, the problems are material and the effect is pervasive, which leads to an adverse opinion. A disclaimer applies when evidence is lacking, and here it is not."
+   ],
+   [
+    "保留意见",
+    "Qualified opinion",
+    "问题重大但只影响某一部分时适用。这里影响遍及全部业务，保留意见说得太轻。",
+    "This fits a material problem confined to one part. Here every operation is affected, so a qualified opinion would understate the matter."
+   ],
+   [
+    "无法表示意见",
+    "Disclaimer of opinion",
+    "拿不到足够证据，而且可能的影响重大而广泛时适用。审计师已有充分证据，应当表明结论。",
+    "This applies when enough evidence cannot be obtained and the possible effect is material and pervasive. The auditor has the evidence and should state a conclusion."
+   ],
+   [
+    "无保留意见",
+    "Unqualified opinion",
+    "证据充分而且没有重大问题时适用。多数关键控制失效，显然不符合这个条件。",
+    "This requires sufficient evidence and no material problems. The failure of most key controls rules it out."
+   ]
+  ],
+  "refs": [
+   "ITAF1401"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 3,
+  "l": 3,
+  "zh": "货运代理公司有五个系统受审。报关系统的供应商拒绝提供日志，也没有替代证据，可能的影响重大，但只限报关业务。其余四个系统证据充分，没有重大问题。报告应怎样表达意见？",
+  "en": "Five systems are audited at a freight forwarder. The customs system’s vendor refuses to supply logs and no other evidence exists. The possible effect is material but limited to customs work. Evidence on the other four is sufficient and shows no major problems. How should the opinion be expressed?",
+  "opts": [
+   [
+    "保留意见，写明报关系统未能取得证据",
+    "A qualified opinion that explains the missing customs evidence",
+    "证据不足也可以用保留意见，关键看影响有多广。这里只涉及报关，其余四个系统的结论仍然成立，读者应能分开看待。",
+    "Missing evidence can lead to a qualified opinion, depending on how far the effect reaches. Only customs work is involved, and the conclusion on the other four systems still holds and is useful to readers."
+   ],
+   [
+    "无法表示意见，因为有一个系统缺少证据",
+    "A disclaimer, because evidence is missing for one system",
+    "可能的影响广泛，令整体结论无法成立时，才无法表示意见。为一个系统放弃其余四个的结论，会令读者失去有用的保证。",
+    "A disclaimer is for a possible effect so pervasive that no overall conclusion can stand. Giving up on four well-supported systems because of one would deprive readers of useful assurance."
+   ],
+   [
+    "否定意见，因为供应商拒绝配合审计工作",
+    "An adverse opinion, because the vendor refused to cooperate",
+    "否定意见需要充分证据证明问题重大而广泛。拒绝提供日志属于范围限制，不能证明控制失效。",
+    "An adverse opinion needs sufficient evidence of material and pervasive problems. Refusing to supply logs limits the scope and does not prove that controls failed."
+   ],
+   [
+    "无保留意见，并在附录注明没有取得日志",
+    "An unqualified opinion, with the missing logs noted in an appendix",
+    "报关系统可能有重大问题，限制要反映在意见本身。只放在附录，读者很容易以为五个系统都没有问题。",
+    "Customs may hold a material problem, so the limitation must shape the opinion itself. A note in an appendix would let readers assume that all five systems are sound."
+   ]
+  ],
+  "refs": [
+   "ITAF1401",
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 4,
+  "l": 2,
+  "zh": "审计草稿指出，眼镜连锁店的一名程序员能直接修改生产数据。管理层同意，但说独立小组每天核对所有改动，并交出核对记录。审计师最应怎样做？",
+  "en": "A draft finding at an eyewear chain says that a programmer can change production data directly. Management agrees but says that an independent team checks every change daily, and supplies the records. What should the auditor do?",
+  "opts": [
+   [
+    "测试每日核对是否有效，再重新评估风险",
+    "Test whether the daily check works and then reassess the risk",
+    "管理层提出了新的事实和证据，值得重新评估。核对若能及时发现不当改动，剩余风险会降低，但要先测试过才能这样说。",
+    "Management has offered new facts and evidence, which deserve a fresh assessment. If the check catches improper changes in time, residual risk is lower, but that must be tested before it is claimed."
+   ],
+   [
+    "维持风险评级，把核对写进管理层回复",
+    "Keep the rating and mention the check in management’s response",
+    "对方只有不同意见时，可以这样处理。这里有实际证据，不加查证便维持评级，可能高估风险。",
+    "That suits a mere difference of opinion. Here there is actual evidence, and keeping the rating without examining it may overstate the risk."
+   ],
+   [
+    "撤回整项发现，因为已有独立小组核对",
+    "Withdraw the finding because an independent team does the check",
+    "程序员能修改生产数据仍是事实。补偿控制可以降低风险，但在证明有效之前，不能当作问题不存在。",
+    "The programmer can still change production data. A compensating control may lower the risk, but until it is shown to work the issue cannot be treated as gone."
+   ],
+   [
+    "降低风险评级，因为管理层已交出记录",
+    "Lower the rating because management has supplied the records",
+    "记录说明有人做过核对，但未必完整，也未必有人处理差异。直接采用等于没有验证。",
+    "The records suggest that checks took place, but they may be incomplete or differences may have been ignored. Accepting them as they are skips verification."
+   ]
+  ],
+  "refs": [
+   "ITAF1401",
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 3,
+  "zh": "机场餐饮公司规定，部门主管只能接受低风险事项。仓储主管却书面接受了一个高风险漏洞，审计师与其讨论后仍无结果。接下来最应怎样做？",
+  "en": "An airport catering company lets department managers accept only low risks. The warehouse manager has accepted a high-risk weakness in writing, and a discussion with the auditor changed nothing. What should the auditor do next?",
+  "opts": [
+   [
+    "与高级管理层讨论这项风险由谁接受",
+    "Discuss with senior management who may accept this risk",
+    "高风险超出主管的权限，应交给有权决定的上一层。高级管理层仍可能要求修复或作出适当的批准，未能解决才需要报告审计委员会。",
+    "The risk exceeds the manager’s authority and belongs with the level above. Senior management can still order a fix or give proper approval. The audit committee comes in only if the matter stays unresolved."
+   ],
+   [
+    "直接向审计委员会报告，请其作出决定",
+    "Go straight to the audit committee for a decision",
+    "高级管理层讨论后仍接受过高的风险，才轮到审计委员会。现在越过这一层，管理层还没有机会纠正。",
+    "The audit committee is the next stop when senior management itself keeps an excessive risk. Skipping that level now gives management no chance to correct the matter."
+   ],
+   [
+    "把主管的书面决定存档，然后结束事项",
+    "File the manager’s written decision and close the item",
+    "书面接受只有出自有权限的人才算有效。主管只能接受低风险，这份决定不能作为结束依据。",
+    "Written acceptance counts only when it comes from someone with authority. This manager may accept low risks only, so the document does not justify closing the item."
+   ],
+   [
+    "请 IT 部门先行修复漏洞，再告知主管",
+    "Have IT fix the weakness first and then inform the manager",
+    "是否修复由管理层决定。审计师自行下令会承担管理责任，也影响日后评价时的客观性。",
+    "Whether to fix it is a management decision. An auditor who gives the order takes on a management role and loses objectivity for later reviews."
+   ]
+  ],
+  "refs": [
+   "ITAF1402",
+   "RISK_FRAMEWORKS"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 6,
+  "l": 3,
+  "zh": "报告指出，度假村的旧薪酬系统没有定期复核权限。管理层回复说，旧系统上月已由新系统取代，请审计师关闭事项。审计师最应怎样做？",
+  "en": "A report states that a resort’s old payroll system had no regular review of access rights. Management replies that a new system replaced it last month and asks the auditor to close the item. What should the auditor do?",
+  "opts": [
+   [
+    "检查新系统有没有定期复核访问权限",
+    "Check whether access rights are reviewed regularly in the new system",
+    "发现针对的是没有人定期复核权限，换系统不会自动补上这项控制。原来的风险可能跟着数据和人员转到新系统，要查过才能关闭。",
+    "The finding concerned the lack of a review, and a new system does not supply one by itself. The same risk may have moved over with the data and the staff, so it must be checked before closure."
+   ],
+   [
+    "取得旧系统已经停用的证明后关闭事项",
+    "Close the item once there is proof that the old system is retired",
+    "停用证明说明旧系统的风险已经消失，却没有回答薪酬权限现在由谁复核。",
+    "Proof of retirement shows that the risk in the old system has ended. It does not answer who reviews payroll access now."
+   ],
+   [
+    "要求在旧系统补做一次权限复核后关闭",
+    "Close the item after one access review of the old system is done",
+    "旧系统已经没有人使用，补做复核改变不了什么，只会为了形式而花费人力。",
+    "Nobody uses the old system any more. A make-up review there would change nothing and would spend effort on form alone."
+   ],
+   [
+    "保留事项，等到下一次薪酬审计再处理",
+    "Leave the item open until the next audit of payroll",
+    "低风险事项可以等到下次审计。薪酬权限涉及付款，新系统又已经运行，延后检查会令风险无人留意。",
+    "Waiting may suit a low-risk item. Payroll access affects payments and the new system is already running, so a delay leaves the risk unwatched."
+   ]
+  ],
+  "refs": [
+   "ITAF1402",
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 6,
+  "l": 2,
+  "zh": "审计部有 36 项整改事项同时到期，各部门都回复已经完成。本季度只有两名审计师可以跟进，怎样安排最合适？",
+  "en": "Thirty-six corrective actions fall due at the same time, and every department reports completion. Only two auditors are available for follow-up this quarter. What is the BEST approach?",
+  "opts": [
+   [
+    "先重新测试高风险事项，其余按风险排期",
+    "Retest the high-risk items first and schedule the rest by risk",
+    "“已经完成”只是各部门的说法，仍要用证据验证。人手有限时，先查一旦没有改好会造成最大损失的事项。",
+    "Completion is so far only a claim and needs evidence. With limited staff, begin where a failed fix would do the most damage."
+   ],
+   [
+    "先处理容易核对的事项，以减少积压数量",
+    "Take the items that are easiest to check first and cut the backlog",
+    "关闭数量会很快上升，但难查的往往是影响较大的事项，高风险问题反而排在最后。",
+    "The number of closed items would rise quickly, but the harder ones are often the more serious, so high risks would end up last."
+   ],
+   [
+    "接受各部门的书面回复，把事项全部关闭",
+    "Accept the written replies and close all the items",
+    "书面回复可以作为跟进的起点，但出自负责整改的人，不能单独证明整改有效。",
+    "A written reply is a starting point for follow-up. It comes from those responsible for the fix and cannot prove on its own that the fix works."
+   ],
+   [
+    "按报告日期的先后，逐项约见部门负责人",
+    "Meet the department heads one item at a time in order of report date",
+    "按日期处理看似公平，却没有考虑风险。约见得到的仍是口头说法，也不能代替测试。",
+    "Working by date looks fair but ignores risk. A meeting also yields only a verbal account and does not replace testing."
+   ]
+  ],
+  "refs": [
+   "ITAF1402"
+  ]
+ }
+]

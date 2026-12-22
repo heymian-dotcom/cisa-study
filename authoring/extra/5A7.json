@@ -79,8 +79,8 @@
   "en": "Which of the following BEST enables a relying party to learn promptly that a certificate was revoked before its expiration date?",
   "opts": [
    [
-    "每次使用时通过 OCSP 查询状态",
-    "Querying its status through OCSP at each use",
+    "使用时通过 OCSP 查询",
+    "Querying OCSP whenever the certificate is used",
     "OCSP 查询的是这张证书当前的状态。撤销列表也能查到同样的信息，但两次下载之间撤销的证书要等到下次更新才会发现。",
     "OCSP asks for the current status of that one certificate. A revocation list holds the same information, but a certificate revoked between downloads goes unnoticed until the next update."
    ],
@@ -91,14 +91,14 @@
     "A list suits systems that are not always online. With one update a day, the information could be nearly a day old."
    ],
    [
-    "每次使用时核对证书有效期",
-    "Checking the validity period at each use",
+    "使用时核对证书的有效期",
+    "Checking the validity period whenever it is used",
     "有效期只说明原定何时失效。证书撤销后，上面的日期并不会改变。",
     "The validity period shows only the planned end date. That date does not change when a certificate is revoked."
    ],
    [
-    "每次使用时追溯到根证书",
-    "Tracing the chain to the root at each use",
+    "使用时逐级追溯到根证书",
+    "Tracing the chain to the root whenever it is used",
     "信任链证明证书由可信机构签发。已撤销的证书同样能追到根证书。",
     "The chain proves that a trusted authority issued the certificate. A revoked certificate leads to the same root."
    ]

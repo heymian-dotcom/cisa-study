@@ -134,7 +134,7 @@
     "Trimming low-risk work is a reasonable option once the shortfall is known and audit management approves."
    ],
    [
-    "安排组员加班，追回进度",
+    "安排组员加班，追回落后的进度",
     "Have the team work overtime to catch up",
     "若问题出在资料没有交来，加班也做不了测试。",
     "If the delay comes from missing data, overtime will not help because the tests cannot be done."
@@ -225,13 +225,13 @@
   "en": "While auditing an online meal ordering system, an auditor noticed a misconfigured print server and spent 30 hours on it without asking anyone. As a result, the high-risk payment tests were not finished. What should have been done when the print server issue was found?",
   "opts": [
    [
-    "记录问题并初步评估风险，交审计管理层决定",
-    "Record it, make an initial risk assessment and let audit management decide",
+    "记录并初步评估风险，交审计管理层决定",
+    "Record it, assess the risk briefly and let audit management decide",
     "范围外的问题要不要查，取决于风险和资源，由审计管理层决定。这样既不会漏掉问题，也不会占用支付测试的工时。",
     "Whether to pursue an issue outside the scope depends on risk and resources, and audit management decides. The issue is not lost, and payment testing keeps its hours."
    ],
    [
-    "继续调查，但把时间控制在十小时之内",
+    "继续调查，但把所用时间控制在十小时之内",
     "Go on investigating but keep the time within ten hours",
     "限时能减少影响，但仍是自行扩大范围，十小时也可能令高风险测试做不完。",
     "A time cap limits the damage, but it is still an unapproved scope change, and ten hours may be needed for high-risk tests."

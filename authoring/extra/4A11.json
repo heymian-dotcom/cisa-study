@@ -116,7 +116,7 @@
   "opts": [
    [
     "应保留，成交价与现行售价是两项不同的事实",
-    "Keep it, because the sale price and the current price are different facts",
+    "Keep it, because sale price and current price are different facts",
     "规范化要求每项事实只存一处。商品调价后，旧订单的成交价不应跟着变，否则退款和收入都会算错。这里看似重复，其实各记各的。",
     "Normalization stores each fact once. When a product is repriced, the price on past orders must not change, or refunds and revenue would be wrong. The fields look alike but record different things."
    ],
@@ -228,7 +228,7 @@
   "opts": [
    [
     "数据所有者批准，并由另一人复核脚本",
-    "Approval by the data owner and review of the script by a second person",
+    "Approval by the data owner and script review by another person",
     "脚本绕过了应用内的审批和校验，要在执行前补上同等的把关。批准确认该不该改，复核确认改得对不对。备份只能在改错之后帮助恢复。",
     "The script goes around the application's approvals and checks, so equivalent safeguards are needed beforehand. Approval confirms that the change is right to make, and review confirms that it is made correctly. A backup helps only after a mistake."
    ],

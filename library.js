@@ -57,12 +57,12 @@ window.StudyLibrary=(()=>{
     const all=Object.keys(D.items),names={bilingual:'双语',zh:'中文',en:'EN'};
     const hay=new Map(all.map(k=>[k,StudyLanguage.query([k,item(k).badge,item(k).titleZh,item(k).titleEn,item(k).summaryZh,item(k).summaryEn,item(k).noteZh,item(k).noteEn,
       ...item(k).sections.flatMap(s=>[s.headingZh,s.headingEn,...s.items.flatMap(v=>[v.zh,v.en])])].filter(Boolean).join(' '))]));
-    C.openModal(`<div class="row between"><div><h3>准则与框架资料库</h3>
+    C.openModal(`<div class="library-head"><div><h3>准则与框架资料库</h3>
         <p class="tiny">本站编写的学习摘要。引用原文时，请以官方文件为准。</p></div>
         <div class="library-tools"><button type="button" class="btn sm ghost" id="library-lang">${names[lang]}</button>
           <button type="button" class="btn sm" id="library-close">关闭</button></div></div>
       <div class="library-controls"><div class="library-search-row">
-          <input type="search" id="library-search" aria-label="搜索资料" placeholder="搜索编号、中文或英文，例如 1205、COBIT、RTO"></div>
+          <input type="search" id="library-search" aria-label="搜索资料" placeholder="例如 1205、COBIT、RTO"></div>
         <div class="library-filters" id="library-tabs">${[['all','全部'],...D.groups.map(g=>[g.id,g.titleZh])].map(([k,name])=>
           `<button type="button" class="chip" data-ltab="${k}">${C.esc(name)}</button>`).join('')}</div>
         <span class="tiny" id="library-count" role="status"></span></div>

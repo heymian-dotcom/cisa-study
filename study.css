@@ -945,3 +945,5 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
   .course-grid>*{grid-column:span 2}
   .course-grid>:nth-child(n+4){grid-column:span 3}
 }
+.library-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.library-head .library-tools{flex:none;flex-wrap:nowrap}

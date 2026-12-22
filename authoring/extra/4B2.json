@@ -240,8 +240,8 @@
    [
     "连锁店没有在另一地区留系统",
     "The chain kept no system in another region",
-    "另一地区的系统应付整个地区受灾。这次只停了一个机房，跨可用区已经够用，成本也较低。",
-    "A system in another region covers the loss of a whole region. Only one facility failed here, and running across zones would have been enough at lower cost."
+    "另一地区的系统应付整个地区受灾。这次只停了一个机房，同一地区的其他可用区照常运行。",
+    "A system in another region covers the loss of a whole region. Only one facility failed here, and the other zones in the same region kept working."
    ],
    [
     "云服务商没有保证机房不停电",

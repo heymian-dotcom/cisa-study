@@ -1,0 +1,296 @@
+[
+ {
+  "o": "a",
+  "d": 1,
+  "l": 1,
+  "zh": "企业改用无服务器服务，运行自己编写的程序。哪项安全工作仍由企业负责？",
+  "en": "Which of the following security tasks remains with the customer when it runs its own code on a serverless computing service?",
+  "opts": [
+   [
+    "限制程序可以读取哪些数据",
+    "Limiting which data the code can read",
+    "在任何服务模式下，数据和权限都由客户管理，自己编写的代码也是如此。无服务器只是让企业不用再管操作系统和运行环境，程序的权限过大仍会造成外泄。",
+    "Data and access rights stay with the customer under every service model, and so does the customer's own code. Serverless takes the operating system and runtime off the customer's hands, but code with excessive permissions can still leak data."
+   ],
+   [
+    "为操作系统安装安全补丁",
+    "Installing operating system security patches",
+    "在 IaaS 下，这是客户的工作。无服务器服务的操作系统由服务商管理，客户接触不到。",
+    "This is the customer's job under IaaS. In a serverless service the provider manages the operating system, and the customer has no access to it."
+   ],
+   [
+    "维护程序所用的底层平台",
+    "Maintaining the platform beneath the code",
+    "底层平台由服务商提供和维护。客户要做的是写好代码，并选用仍受支持的版本。",
+    "The provider supplies and maintains the platform. The customer's part is to write sound code and choose a version that is still supported."
+   ],
+   [
+    "隔离共用设备的其他客户",
+    "Isolating other customers on shared equipment",
+    "多租户之间的隔离由服务商维持。客户可以看独立报告，了解这项控制是否有效。",
+    "The provider maintains the separation between tenants. A customer can look to an independent report for assurance that it works."
+   ]
+  ],
+  "refs": [
+   "CLOUD"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 2,
+  "zh": "编程考试平台把考生提交的程序和试题库放在同一台主机的不同容器里。考生的程序来历不明。哪项安排最能防止试题库受到影响？",
+  "en": "A programming exam platform runs code submitted by candidates and its question bank in separate containers on one host. The submitted code cannot be trusted. Which arrangement would BEST keep the question bank safe?",
+  "opts": [
+   [
+    "让考生的程序改在另一组虚拟机上运行",
+    "Run candidates' code in a separate group of virtual machines",
+    "容器共用主机内核，恶意程序若利用内核漏洞逃出，就能碰到试题库。虚拟机各有自己的操作系统，隔离更强，适合把不可信的程序与敏感数据分开。",
+    "Containers share the host kernel, so code that escapes through a kernel flaw could reach the question bank. Virtual machines each have their own operating system and provide the stronger separation needed between untrusted code and sensitive data."
+   ],
+   [
+    "限制考生容器可用的内存和处理器数量",
+    "Cap the memory and processing power of candidates' containers",
+    "限制资源能防止某个程序拖慢整台主机，但不能阻止它利用漏洞突破容器。",
+    "Limits keep one program from slowing down the host. They do not stop it from breaking out of the container through a vulnerability."
+   ],
+   [
+    "每场考试后删除并重建考生所用的容器",
+    "Delete and rebuild candidates' containers after each exam",
+    "重建可清除残留的程序，减少对下一场的影响。突破若发生在考试进行中，试题库已经暴露。",
+    "Rebuilding clears leftovers and protects the next session. A breakout during the exam would already have exposed the question bank."
+   ],
+   [
+    "为试题库容器设定更长的管理员密码",
+    "Set a longer administrator password on the question bank container",
+    "强密码能防止有人猜中后登录。从内核突破的程序不经过登录，密码挡不住它。",
+    "A strong password prevents login by guessing. Code that breaks out through the kernel does not log in at all."
+   ]
+  ],
+  "refs": [
+   "CLOUD",
+   "ISO27001"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 3,
+  "l": 1,
+  "zh": "一家航空零件厂租用服务商机房里的云环境。整套设备只供该厂使用，日常由服务商运维。这属于哪种部署模式？",
+  "en": "An aircraft parts maker rents a cloud environment in a provider's data center. All of the equipment is reserved for the maker, and the provider runs it day to day. Which deployment model is this?",
+  "opts": [
+   [
+    "私有云",
+    "Private cloud",
+    "判断标准是由谁使用。整套环境只供一个机构使用，就是私有云，放在谁的机房、由谁运维都不影响。若与众多客户共用设备，才是公有云。",
+    "The test is who uses it. An environment reserved for one organization is a private cloud, whoever owns the building or runs the equipment. It would be public if many customers shared the equipment."
+   ],
+   [
+    "公有云",
+    "Public cloud",
+    "公有云由众多客户共用同一批资源。这里虽由外部服务商运维，设备却没有与别人共用。",
+    "In a public cloud many customers share the same resources. An outside provider runs this one, but nobody else uses the equipment."
+   ],
+   [
+    "社区云",
+    "Community cloud",
+    "社区云由要求相近的几个机构共用，例如几家零件厂合用一个平台。这里只有一家。",
+    "A community cloud is shared by several organizations with similar requirements, such as a group of parts makers. Only one is involved here."
+   ],
+   [
+    "混合云",
+    "Hybrid cloud",
+    "混合云要连接两种或以上的部署模式。这里只有一个环境，没有与其他云相连。",
+    "A hybrid cloud connects two or more deployment models. There is a single environment here, not linked to any other cloud."
+   ]
+  ],
+  "refs": [
+   "CLOUD"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 2,
+  "zh": "供热公司的云环境都由经过检查的模板部署。一次深夜抢修时，管理员在控制台手动放宽了网络规则，事后忘记恢复。哪项控制最能及早发现这类改动？",
+  "en": "A heating company deploys its cloud environments from templates that have been checked. During a late-night repair, an administrator loosened a network rule by hand in the console and forgot to restore it. Which control would BEST detect such a change early?",
+  "opts": [
+   [
+    "持续比较实际配置与安全基线",
+    "Ongoing comparison of actual settings with the security baseline",
+    "改动发生在部署之后，又没有经过模板，只有检查运行中的配置才看得见。部署前的扫描对模板里的错误有效，却碰不到这次手动改动。",
+    "The change came after deployment and bypassed the template, so only a check on live settings can reveal it. Scanning before deployment works for errors in a template but never touches a manual change like this one."
+   ],
+   [
+    "部署前重新扫描全部配置模板",
+    "Another scan of every template before deployment",
+    "模板本身没有错，再扫描也会通过。它能防止错误进入新环境，看不到控制台上的改动。",
+    "The template is correct and would pass again. Scanning keeps errors out of new environments but does not see changes made in the console."
+   ],
+   [
+    "由第二人复核模板文件的改动",
+    "Review of template file changes by a second person",
+    "双人复核能减少模板里的错误。管理员没有改动模板，这项复核不会启动。",
+    "A second review reduces mistakes in templates. The administrator did not change a template, so no review would be triggered."
+   ],
+   [
+    "定期更新管理员的抢修操作手册",
+    "Regular updates to the administrators' repair manual",
+    "手册可提醒人员事后恢复设置，但仍靠人记得，忘记时也没有任何提示。",
+    "A manual can remind people to restore settings. It still depends on memory and gives no signal when someone forgets."
+   ]
+  ],
+  "refs": [
+   "CLOUD",
+   "ISO27001"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 2,
+  "zh": "哪项控制最能防止不安全的云端配置进入生产环境？",
+  "en": "Which of the following BEST prevents insecure cloud configurations from reaching production?",
+  "opts": [
+   [
+    "部署前按安全规则自动检查配置代码",
+    "Automated checks of configuration code against security rules before deployment",
+    "配置写成代码后，不合规则的内容可以在部署前退回，错误不会进入生产环境。每天比对基线也很有用，但发现时错误配置已经在运行。",
+    "With configuration written as code, anything that breaks the rules can be rejected before it goes live. Daily comparison with a baseline is valuable too, but by the time it finds an error, the setting is already in use."
+   ],
+   [
+    "每天自动比对生产环境的配置和基线",
+    "Automated daily comparison of production settings with an approved security baseline",
+    "它属于发现性控制，适合找出部署之后的手动改动，不能防止错误配置上线。",
+    "This is a detective control. It suits manual changes made after deployment and does not keep a faulty setting from going live."
+   ],
+   [
+    "每季度聘请外部公司作一次渗透测试",
+    "Quarterly penetration tests of production by an outside firm",
+    "渗透测试能说明弱点可否被利用，但相隔数月才做一次，测试的也是已经上线的环境。",
+    "A penetration test shows whether weaknesses can be exploited. It takes place months apart and examines an environment that is already live."
+   ],
+   [
+    "生产环境的配置改动后通知安全团队",
+    "Alerts to the security team whenever a production setting is changed",
+    "通知能缩短发现问题的时间，但在通知发出时，改动已经生效。",
+    "Alerts shorten the time to discovery, but the change has already taken effect when the alert is sent."
+   ]
+  ],
+  "refs": [
+   "CLOUD",
+   "SDLC"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 3,
+  "zh": "票务公司审阅云服务商的 SOC 2 Type 2 报告，范围和期间都合适，也没有例外。报告写明客户须自行复核管理员账户，而公司从未做过。审计师应得出什么结论？",
+  "en": "A ticketing company reviews its cloud provider's SOC 2 Type 2 report. Scope and period are suitable, and there are no exceptions. The report states that customers must review their own administrator accounts, which the company has never done. What should the auditor conclude?",
+  "opts": [
+   [
+    "服务商一侧有保证，客户一侧仍有缺口",
+    "The provider's side is covered, but a gap remains on the customer's side",
+    "报告的结论以客户做好指定的控制为前提。服务商的测试结果仍然可用，但没有人复核管理员账户，闲置或过大的权限就可能让数据外泄，公司要自行补上。",
+    "The report's conclusion assumes that customers perform the controls assigned to them. The results for the provider still stand. With nobody reviewing administrator accounts, though, idle or excessive access could expose data, and the company must fix that itself."
+   ],
+   [
+    "报告没有例外，管理员账户也同样受控",
+    "With no exceptions reported, administrator accounts are also under control",
+    "没有例外说的是服务商自己的控制。客户的账户复核不在测试之内，报告没有对它作出保证。",
+    "No exceptions refers to the provider's own controls. The customer's account review was not tested, and the report gives no assurance on it."
+   ],
+   [
+    "报告须靠客户配合，因此不能用作证据",
+    "The report depends on action by customers, so it cannot serve as evidence",
+    "这类报告通常都列有客户应做的控制，并不减损它对服务商控制的证明力。",
+    "Reports of this kind normally list controls for customers to perform. That does not weaken what they show about the provider."
+   ],
+   [
+    "复核属于服务商的疏漏，应要求其补做",
+    "The review was overlooked by the provider, which should now carry it out",
+    "谁应有管理员权限只有客户知道，报告也已写明由客户复核，不能转给服务商。",
+    "Only the customer knows who should have administrator access, and the report assigns the review to customers. It cannot be passed to the provider."
+   ]
+  ],
+  "refs": [
+   "SOC_REPORTS",
+   "ITAF1206"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 3,
+  "zh": "养老院集团审阅云服务商的 SOC 2 Type 2 报告，发现一项例外：抽查 25 名离职工程师，有 3 人的访问权限逾期两周才取消。审计师首先应做什么？",
+  "en": "A nursing home group reviews its cloud provider's SOC 2 Type 2 report and finds one exception. Of 25 departed engineers sampled, three had access removed two weeks late. What should the auditor do FIRST?",
+  "opts": [
+   [
+    "查明这些权限能否接触到本集团的数据",
+    "Find out whether that access could reach the group's data",
+    "例外有多严重，要看它对本机构的影响。若这些权限碰不到集团的数据，风险有限。若能碰到，就要查看期间的访问记录，再决定怎样报告。",
+    "How serious an exception is depends on its effect on this organization. If that access could not reach the group's data, the risk is limited. If it could, access records for the period should be examined before deciding what to report."
+   ],
+   [
+    "以 12% 的例外率判定整份报告不可依赖",
+    "Judge the whole report unreliable because of the 12% exception rate",
+    "比率算得没错，但它只涉及一项控制。其他控制的测试结果仍然可以使用。",
+    "The rate is calculated correctly, but it concerns a single control. Test results for the other controls remain usable."
+   ],
+   [
+    "记录为已审阅，因为服务商已主动披露",
+    "Record the report as reviewed, since the provider disclosed the exception",
+    "例外由服务商的审计师测试后列出。披露不等于已经解决，也没有说明对客户的影响。",
+    "The provider's auditor found it through testing. Disclosure does not mean that the problem is solved, and it says nothing about the effect on customers."
+   ],
+   [
+    "建议管理层尽快更换另一家云服务商",
+    "Recommend that management move to another cloud provider soon",
+    "影响还没有评估，更换服务商的代价和风险都很高。这应是查清事实后的选项之一。",
+    "The effect has not been assessed, and changing providers is costly and risky. It is one option to weigh after the facts are known."
+   ]
+  ],
+  "refs": [
+   "SOC_REPORTS",
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 6,
+  "l": 2,
+  "zh": "云端客服系统的服务商突然宣布 30 天后停止营业。公司多年的客户往来记录都在上面，合同订有数据返还条款。公司首先应做什么？",
+  "en": "The provider of a cloud customer service system suddenly announces that it will close in 30 days. Years of customer correspondence are stored there, and the contract includes a data return clause. What should the company do FIRST?",
+  "opts": [
+   [
+    "导出全部记录并核对能否完整读取",
+    "Export all records and check that they are complete and readable",
+    "服务一停，数据就可能永远取不回来，而且导出后若有缺漏，也要趁服务商还在时补取。新系统可以稍后才选，数据必须先拿到手。",
+    "Once the service stops, the data may be gone for good, and any gaps in the export must be fixed while the provider is still there. A new system can be chosen a little later, but the data has to be secured first."
+   ],
+   [
+    "选定新的服务商并完成合同谈判",
+    "Choose a new provider and complete contract negotiations",
+    "更换系统势在必行，但选型和谈判很容易超过 30 天。等到签约才取数据，可能已经太迟。",
+    "A replacement is needed, but selection and negotiation can easily take more than 30 days. Leaving the export until then could be too late."
+   ],
+   [
+    "要求服务商删除数据并出具证明",
+    "Ask the provider to delete the data and certify the deletion",
+    "删除证明能防止资料外留，应在确认导出完整之后才要求，否则会失去唯一的记录。",
+    "Proof of deletion keeps data from being left behind. It should be requested only after the export is confirmed, or the only copy could be lost."
+   ],
+   [
+    "由法务根据合同条款提出赔偿要求",
+    "Have legal claim compensation under the contract terms",
+    "赔偿可以同时跟进，但停业的服务商未必有能力支付，赔款也换不回客户记录。",
+    "A claim can be pursued in parallel. A provider that is closing may be unable to pay, and money would not bring the records back."
+   ]
+  ],
+  "refs": [
+   "CLOUD",
+   "ISO22301"
+  ]
+ }
+]

@@ -117,7 +117,7 @@
    [
     "用审计软件筛选全年的真实付款",
     "Filter the full year’s real payments with audit software",
-    "问题问的是已经发生的付款，要看真实记录。测试交易只说明程序现在会怎样反应，说明不了启用之前的九个月或绕过程序的付款。",
+    "问题问的是已经发生的付款，要看真实记录。测试交易只说明程序现在会怎样反应，说明不了启用之前或绕过程序的付款。",
     "The question concerns payments already made, so real records must be examined. Test transactions show how the program reacts now, not what happened before the block existed or outside the program."
    ],
    [
