@@ -1241,7 +1241,10 @@ input:not([type=checkbox],[type=radio]),select,textarea,.search-input,.tick,.che
 .ai-script .on{color:var(--ink);font-weight:600}
 .ai-login{display:grid;gap:16px;max-width:420px;margin:24px 0}
 .ai-login input{width:100%;min-height:46px;padding:8px 12px;border:1px solid var(--field);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
-.ai-login .ai-fault{margin:0}
+.ai-login .ai-fault,.ai-login p{margin:0}
+.ai-login textarea,#ai-shared textarea{width:100%;padding:10px 12px;border:1px solid var(--field);border-radius:10px;background:var(--bg);color:var(--ink);font-size:14px;overflow-wrap:anywhere}
+#ai-shared{margin:12px 0 0;max-width:520px}#ai-shared textarea{display:block;margin-top:10px}
+.ai-page summary{cursor:pointer;color:var(--primary);min-height:44px;display:flex;align-items:center}
 @media(max-width:740px){
   .ai-bar{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ai-bar .field:first-child:nth-last-child(n+3),.ai-bar .field:first-child:has(#ai-topic){grid-column:1/-1}

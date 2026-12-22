@@ -17,12 +17,11 @@ const tagged=before.replace(/(<(?:script|link)\b[^>]*?\b(?:src|href)="\.\/)([^"?
     return prefix+name+'?v='+sum.toString('hex').slice(0,16)+'" integrity="sha256-'+sum.toString('base64')+'"';
   });
 // Only the scripts in this repository may run, and the page may talk only to
-// GitHub (sync) and to the owner's AI service. Text from a model, a backup or a
+// GitHub (sync) and to OpenAI (the owner's private tutor). Text from a model, a backup or a
 // synced record can then never become code.
 const inline=[...tagged.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>"'sha256-"+digest(m[1]).toString('base64')+"'");
-const service=/const SERVICE='([a-z0-9.-]*)'/.exec(read('ai.js').toString('utf8'))[1]||'*.run.app';
 const policy=["default-src 'self'","script-src 'self' "+inline.join(' '),"style-src 'self' 'unsafe-inline'","img-src 'self' data: blob:","media-src 'self' blob:",
-  "connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://"+service+" wss://"+service,"object-src 'none'","base-uri 'none'","form-action 'none'"].join('; ');
+  "connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://api.openai.com wss://api.openai.com","object-src 'none'","base-uri 'none'","form-action 'none'"].join('; ');
 const guarded=tagged.replace(/<meta http-equiv="Content-Security-Policy" content="[^"]*" \/>/,'<meta http-equiv="Content-Security-Policy" content="'+policy+'" />');
 if(guarded===tagged&&!tagged.includes(policy))throw Error('Missing content policy tag');
 // Include inline HTML, layout and storage code in the version reported to an

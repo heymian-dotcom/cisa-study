@@ -1,56 +1,39 @@
-// The private AI service, seen from the browser. Everything here is inert until
-// the owner signs in on this device: visitors to the public site see no AI.
+// The AI side of the app, seen from the pages. Everything here is inert until the owner
+// opens the account on this device: visitors to the public site see no AI.
 //
-// Each browser makes a signing key that cannot be exported. It lives in
-// IndexedDB and signs every request, so there is no token that could be copied.
-//
-// A phone cuts every connection when its screen locks. Long work therefore runs
-// on the service under a name chosen here, and is picked up again by that name.
+// The account is in lock.js: one password and one passkey open one OpenAI key, which is
+// stored only encrypted. It belongs to this app and is not shared with any other.
+// openai.js sends it to OpenAI and to nobody else. There is no server of our own.
 window.StudyAI=(()=>{
   'use strict';
-  // Address of the owner's service. It is not a secret: the lock is on the service.
-  const SERVICE='';
-  const KEY='cisa_ai',RP=location.hostname,local=/^(localhost|127\.0\.0\.1)$/.test(RP);
-  const enc=new TextEncoder();
-  const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
-  const raw=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0));
-  const hash=async x=>new Uint8Array(await crypto.subtle.digest('SHA-256',typeof x==='string'?enc.encode(x):x));
-  const hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
+  const L=window.StudyLock,T=window.StudyTeaching,{OpenAI,MODELS}=window.StudyOpenAI,NOTES='cisa_ai',SPEND='cisa_ai_spend';
+  const fault=(code,extra)=>Object.assign(Error(code),{code},extra);
+  const name9=()=>[...crypto.getRandomValues(new Uint8Array(9))].map(x=>'abcdefghijklmnopqrstuvwxyz234567'[x%32]).join('')+Date.now().toString(36);
+  const pause=ms=>new Promise(ok=>setTimeout(ok,ms));
   // claude.ai shows this app in a frame that may not reach other servers.
-  const possible=!window.claude&&!!(window.PublicKeyCredential&&crypto.subtle&&window.indexedDB);
-
-  let saved={};
-  try{saved=JSON.parse(localStorage.getItem(KEY))||{};}catch{}
-  if(typeof saved!=='object'||Array.isArray(saved))saved={};
-  const keep=change=>{Object.assign(saved,change);try{localStorage.setItem(KEY,JSON.stringify(saved));}catch{}};
-  const goodHost=h=>/^cisa-ai-[a-z0-9.-]+\.run\.app$/.test(h)||local&&/^(localhost|127\.0\.0\.1):\d+$/.test(h);
-  const cleanHost=h=>String(h||'').normalize('NFKC').trim().toLowerCase().replace(/^https?:\/\//,'').replace(/\/.*$/,'');
-  // Once an address is built in, nothing typed or stored can point elsewhere.
-  const host=()=>SERVICE||(goodHost(saved.host)?saved.host:'');
-  const base=()=>(local&&!host().endsWith('run.app')?'http://':'https://')+host();
+  const possible=!window.claude&&!!(window.crypto?.subtle&&window.indexedDB);
+  const read=k=>{try{const x=JSON.parse(localStorage.getItem(k));return x&&typeof x==='object'&&!Array.isArray(x)?x:{};}catch{return {};}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch{}};
 
   const messages={
-    signin:'登录已到期，请重新登录。',openai_cap:'已到你在 OpenAI 设定的用量上限，请到 OpenAI 网站调高。',voice_busy:'已有两个对话在进行，请先结束一个。',storage:'这台装置存不下，可以先听，或删除旧的声音课。',passkey_have:'这台装置或同一个钥匙圈已经登记过，不用再登记。',
-    login:'登录失败。请检查密码，并使用已登记的 passkey。',locked:'密码错太多次，15 分钟后再试。',
-    slow_down:'太频密了，等一分钟再试。',expired:'等得太久，请再按一次。',code:'设定码不对、已用过或已过期。请在 Cloud Shell 重新取得。',passkey:'未能登记 passkey，请再试一次。',
-    confirm:'请先再次确认身份。',last_passkey:'这是最后一个 passkey，不能删除。',too_many:'最多登记 8 个 passkey。',
-    password_short:'密码至少要 12 个字符。',password_long:'密码太长。',password_simple:'密码太简单，请多用几种字符。',password_common:'密码太常见，请换一个。',
-    day_limit:'今天的用量已到上限，明天自动恢复。',month_limit:'本月用量已到上限。',
-    openai_region:'OpenAI 拒绝了后台所在的地区。',openai_quota:'OpenAI 账户没有余额，请到 OpenAI 网站充值。',openai_key:'OpenAI 密钥无效，请用安装程序的 --key 更换。',
-    openai_model:'这个 OpenAI 账户还不能使用所需的模型。',openai_denied:'OpenAI 拒绝了请求，请检查密钥的权限。',openai_busy:'OpenAI 太忙，稍等一会再试。',openai_down:'连不上 OpenAI，稍后再试。',
-    openai_refused:'模型没有回答这个要求，请换个说法。',openai_cut:'回答没有写完，请再试一次。',too_long:'内容太长，请缩短再试。',openai_too_long:'内容太长，请缩短再试。',
-    no_questions:'这次写的题都没有通过复核，请再试一次。',misread:'这一段读得不准，请再试一次。',too_big:'文件太大。',audio_type:'这个录音格式不支持。',image_type:'只支持照片或截图。',
-    vault_full:'记录已满，请删除一些旧记录。',voice_long:'对话已满 30 分钟，自动结束。',voice_idle:'一段时间没有声音，已自动结束。',clock:'这台装置的时间不准，请校准后再试。',
-    offline:'连不上后台。请检查网络。',mic_denied:'请在浏览器设定允许使用麦克风。',mic_none:'找不到可用的麦克风。',cancelled:'没有完成 passkey，请再按一次。电脑第一次登录，请选「手机」并用手机扫描二维码。',unsupported:'这个浏览器不支持 passkey。',stopped:'已停止。',bad_origin:'后台不接受这个网址。',server:'后台出错，请再试一次。',
+    signin:'已经上锁，请重新登录。',no_key:'这个账户还没有 OpenAI 密钥，请先贴上。',bad_key:'这不像完整的 OpenAI 密钥。请重新复制一次。',code:'登录码不完整。请在原来的装置重新复制一次。',
+    openai_cap:'已到你在 OpenAI 设定的用量上限，请到 OpenAI 网站调高。',storage:'这台装置存不下，可以先听，或删除旧的声音课。',
+    day_limit:'今天的估算用量已到上限，明天自动恢复。',month_limit:'本月的估算用量已到上限。',
+    openai_region:'OpenAI 不支持现在的地区或网络。',openai_quota:'OpenAI 账户没有余额，请到 OpenAI 网站充值。',openai_key:'OpenAI 不接受这条密钥。请核对有没有贴漏，或换一条。',
+    openai_model:'这个 OpenAI 账户还不能使用所需的模型。',openai_denied:'密钥的权限不够。请在 OpenAI 把 Permissions 改成 All，或重新开一条。',openai_verify:'OpenAI 要求先验证账户身份，请到 OpenAI 网站的 Settings → General 查看。',openai_busy:'OpenAI 太忙，稍等一会再试。',openai_down:'连不上 OpenAI，稍后再试。',
+    openai_hidden:'OpenAI 拒绝了这次请求，但浏览器看不到原因。最常见是余额用完、到了你设的上限，或密钥没有这个模型的权限。请到 OpenAI 网站查看。',openai_gone:'这个回答已经过期，请再问一次。',
+    openai_refused:'模型没有回答这个要求，请换个说法。',openai_cut:'回答没有写完，请再试一次。',openai_too_long:'内容太长，请缩短再试。',
+    no_questions:'这次写的题都没有通过复核，请再试一次。',misread:'这一段读得不准，请再试一次。',audio_type:'这个录音格式不支持。',image_type:'只支持照片或截图。',not_found:'找不到这个记录。',
+    vault_full:'记录已满，请删除一些旧记录。',voice_long:'对话已满 30 分钟，自动结束。',voice_idle:'一段时间没有声音，已自动结束。',
+    offline:'连不上 OpenAI。请检查网络。',mic_denied:'请在浏览器设定允许使用麦克风。',mic_none:'找不到可用的麦克风。',stopped:'已停止。',server:'出了点问题，请再试一次。',
   };
-  const say=e=>messages[e?.code]||messages.server;
-  const fault=(code,extra)=>Object.assign(Error(code),{code},extra);
+  // lock.js brings sentences of its own.
+  const say=e=>e instanceof L.LockError?e.message:messages[e?.code]||messages.server;
 
   // ---------- Storage on this device ----------
   let opening=null;
   const db=()=>opening||=new Promise((ok,no)=>{
-    const r=indexedDB.open('cisa-ai',1);
-    r.onupgradeneeded=()=>{r.result.createObjectStore('keys');r.result.createObjectStore('audio');};
+    const r=indexedDB.open('cisa-ai',2);
+    r.onupgradeneeded=()=>{const d=r.result;if(d.objectStoreNames.contains('keys'))d.deleteObjectStore('keys');for(const n of ['audio','vault','slots'])if(!d.objectStoreNames.contains(n))d.createObjectStore(n);};
     // Safari drops the connection of an app that was in the background.
     r.onsuccess=()=>{r.result.onclose=()=>{opening=null;};r.result.onversionchange=()=>{r.result.close();opening=null;};ok(r.result);};
     r.onerror=()=>{opening=null;no(r.error);};
@@ -68,117 +51,74 @@ window.StudyAI=(()=>{
     get:k=>store(name,'readonly',s=>s.get(k)),set:(k,v)=>store(name,'readwrite',s=>s.put(v,k)),
     del:k=>store(name,'readwrite',s=>s.delete(k)),keys:()=>store(name,'readonly',s=>s.getAllKeys()),clear:()=>store(name,'readwrite',s=>s.clear()),
   });
-  const keys=box('keys'),audio=box('audio');
-  let mine=null;
-  async function device(){
-    if(mine)return mine;
-    let pair=await keys.get('device');
-    if(!pair){
-      pair=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},false,['sign','verify']);
-      await keys.set('device',pair);
-    }
-    const {kty,crv,x,y}=await crypto.subtle.exportKey('jwk',pair.publicKey);
-    return mine={pair,key:{kty,crv,x,y},thumb:b64(await hash(JSON.stringify({crv,kty,x,y})))};
+  const audio=box('audio'),vault=box('vault'),slots=box('slots');
+
+  // ---------- The account ----------
+  const clean=k=>{k=String(k||'').replace(/\s/g,'');return /^sk-[A-Za-z0-9_-]{20,400}$/.test(k)?k:'';};
+  const mine=()=>{const k=L.keys().openai;return k&&clean(k.key)?k:null;};
+  const isOn=()=>possible&&!!mine(),known=()=>possible&&L.state()!=='new';
+  const listeners=new Set(),emit=()=>{for(const f of listeners)f();};
+  L.watch(emit);
+  // What this device has learnt about the key: the models it may use and how to ask them.
+  const notes=()=>{const k=mine(),n=read(NOTES);return k&&n.at===k.at?n:{at:k?.at,models:[],way:k?.route==='chat'?'chat':''};};
+  const learn=x=>write(NOTES,{...notes(),...x});
+  let asking=null;
+  function lookUp(){
+    if(isOn()&&!(Date.now()-notes().seen<864e5))asking||=ai.list().then(models=>learn({models:models.filter(m=>/^gpt-/.test(m)),seen:Date.now()}),()=>{}).finally(()=>{asking=null;});
+  }
+  /** Tries a key with one short answer, then puts it into the account. */
+  async function connect(value,signal){
+    const key=clean(value);
+    if(!key)throw fault('bad_key');
+    if(L.state()!=='open')throw fault('signin');
+    let way='';
+    const test=new OpenAI({key:()=>key,spend,online,pause,way:{get:()=>way,set:w=>{way=w;}}}),models=(await test.list()).filter(m=>/^gpt-/.test(m));
+    test.models=()=>models;
+    await test.respond({kind:'check',tier:'second',effort:'low',max:25000,signal,input:[{role:'user',content:'Reply with the single word: ready'}]});
+    const at=Date.now();
+    // Short, because the login code carries it.
+    await L.change(keys=>{keys.openai={key,route:way==='chat'?'chat':'',at};});
+    write(NOTES,{at,models,way,seen:at});
+    emit();
   }
 
-  // ---------- Requests ----------
-  let shift=0;
-  async function proof(method,path,body){
-    const d=await device(),ts=String(Math.round(Date.now()+shift)),nonce=b64(crypto.getRandomValues(new Uint8Array(18)));
-    const text=[method,path,host(),ts,nonce,hex(await hash(body||''))].join('\n');
-    return ['v1',d.thumb,ts,nonce,b64(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},d.pair.privateKey,enc.encode(text)))].join('.');
+  /** The login code. It also carries the token of the progress sync, inside the encryption. */
+  const SYNC='cisa_study_sync_v1';
+  async function loginCode(){
+    const s=read(SYNC),token=s.enabled&&typeof s.token==='string'?s.token:'';
+    if((L.keys().sync||'')!==token)await L.change(k=>{if(token)k.sync=token;else delete k.sync;});
+    return {code:L.code(),sync:!!token};
   }
-  const pause=ms=>new Promise(ok=>setTimeout(ok,ms));
+  // The passkey sheet of Safari needs the tap itself, so nothing may be awaited before it.
+  const join=(code,password)=>L.join(code,password).then(async()=>{
+    emit();
+    const token=L.keys().sync;
+    if(!token||read(SYNC).enabled)return '';
+    return (await window.CISA.enableGitHubSync(token).catch(()=>null))?.ok?'synced':'sync_failed';
+  });
+
+  // ---------- Money ----------
+  const day=()=>{const d=new Date(),two=n=>String(n).padStart(2,'0');return [d.getFullYear(),two(d.getMonth()+1),two(d.getDate())].join('-');};
+  const LIMIT={day:50,month:500};
+  const spend={
+    totals(){const d=day(),m=read(SPEND)[d.slice(0,7)]||{};return {today:m.days?.[d]||0,month:m.total||0,dayLimit:LIMIT.day,monthLimit:LIMIT.month};},
+    async open(){const t=spend.totals();if(t.today>=t.dayLimit)throw fault('day_limit');if(t.month>=t.monthLimit)throw fault('month_limit');},
+    async add(kind,usd){
+      if(!(usd>0))return;
+      const d=day(),id=d.slice(0,7),all=read(SPEND),m=all[id]||{total:0,days:{}};
+      m.total+=usd;m.days[d]=(m.days[d]||0)+usd;all[id]=m;
+      write(SPEND,Object.fromEntries(Object.entries(all).sort().slice(-3)));
+    },
+  };
+
   const visible=()=>document.hidden?new Promise(ok=>{const f=()=>{if(!document.hidden){document.removeEventListener('visibilitychange',f);ok();}};document.addEventListener('visibilitychange',f);}):Promise.resolve();
   // Waits for the screen and for a network, as long as it takes.
   const online=async signal=>{
     await visible();
     if(navigator.onLine===false&&!signal?.aborted)await new Promise(ok=>{addEventListener('online',ok,{once:true});signal?.addEventListener('abort',ok,{once:true});});
   };
-  // `as` reads the whole answer here, so that a line which breaks half way is noticed too.
-  async function send(method,path,{data,blob,type,signal,open=false,wait=60000,as=''}={},again=true){
-    if(!host())throw fault('signin');
-    const body=blob?new Uint8Array(await blob.arrayBuffer()):data===undefined?undefined:enc.encode(JSON.stringify(data));
-    const line=new AbortController(),cut=()=>line.abort(),late=setTimeout(cut,wait);
-    if(signal?.aborted)throw fault('stopped');
-    signal?.addEventListener('abort',cut);
-    let r,got;
-    try{
-      r=await fetch(base()+path,{method,body,signal:line.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',
-        headers:{...(body&&{'content-type':type||'application/json'}),...(!open&&{'x-cisa-proof':await proof(method,path,body)})}});
-      if(r.ok&&as)got=r.status===204?null:await r[as]();
-    }catch(e){throw typeof e?.code==='string'?e:fault(signal?.aborted?'stopped':'offline');}
-    finally{clearTimeout(late);if(as||!r?.ok)signal?.removeEventListener('abort',cut);}
-    r.cut=cut;
-    if(r.ok)return as?got:r;
-    const info=await r.json().catch(()=>({})),code=info.error||(r.status>=500?'offline':'server');
-    if(code==='clock'&&again&&info.now){shift=info.now-Date.now();return send(method,path,{data,blob,type,signal,open,wait,as},false);}
-    // The browser sent the same request again by itself. The first copy may have been done.
-    if(code==='repeat')throw fault('offline');
-    if(code==='signin')leave();
-    throw fault(code,info);
-  }
-  const call=async(method,path,data,more)=>{
-    for(let turn=0;;turn++){
-      try{return await send(method,path,{data,...more,as:'json'});}
-      // Reading and writing records can be repeated safely. Sign-in cannot.
-      catch(e){if(e.code!=='offline'||turn||path.startsWith('/v1/auth/'))throw e;await pause(700);}
-    }
-  };
-  /** Reads events. The service sends one at least every ten seconds, so half a minute of silence means a dead line. */
-  async function follow(r,on,signal){
-    const reader=r.body.getReader(),decoder=new TextDecoder();
-    let rest='';
-    try{
-      for(;;){
-        let timer;
-        const {done,value}=await Promise.race([reader.read(),new Promise((_,no)=>{timer=setTimeout(()=>no(Error('silent')),30000);})]).finally(()=>clearTimeout(timer));
-        if(done)throw Error('ended');
-        rest+=decoder.decode(value,{stream:true});
-        for(let i;(i=rest.indexOf('\n\n'))>=0;){
-          const e=JSON.parse(rest.slice(0,i).replace(/^data: /,''));
-          rest=rest.slice(i+2);
-          if(e.type==='error')throw fault(e.error,e);
-          if(e.type==='done')return e;
-          if(e.type!=='wait')on(e);
-        }
-      }
-    }catch(e){r.cut?.();throw signal?.aborted?fault('stopped'):e.code&&messages[e.code]?e:fault('offline');}
-  }
-  const name9=()=>[...crypto.getRandomValues(new Uint8Array(9))].map(x=>'abcdefghijklmnopqrstuvwxyz234567'[x%32]).join('')+Date.now().toString(36);
-  /** Long work. It goes on when the line breaks. Returns the last event with the job's name. */
-  async function job(path,data,on=()=>{},signal){
-    const id=data.id||name9(),off=stayAwake();
-    // With `resume` the job was begun before this page was loaded.
-    let from=0,sent=!!data.resume,tries=0;
-    try{
-      for(;;){
-        try{
-          const r=sent?await send('GET','/v1/job/'+id+'?from='+from,{signal}):await send('POST',path,{data:{...data,id},signal});
-          sent=true;
-          return {...await follow(r,e=>{from=e.n;tries=0;on(e);},signal),id};
-        }catch(e){
-          if(signal?.aborted){call('DELETE','/v1/job/'+id).catch(()=>{});throw fault('stopped');}
-          if(e.code==='job_gone'){
-            const kept=await call('GET','/v1/vault/'+id).catch(()=>null);
-            if(kept)return {type:'done',id,data:kept.data.result||kept.data};
-            throw fault('offline');
-          }
-          if(e.code!=='offline'||++tries>8)throw e;
-          on({type:'again'});
-          await online(signal);await pause(Math.min(8000,600*tries));
-        }
-      }
-    }finally{off();}
-  }
-  const speech=(text,lang,voice,signal)=>send('POST','/v1/listen',{data:{text,lang,voice},signal,wait:180000,as:'arrayBuffer'});
-  /** Speech to text. The caller keeps the recording until the words have arrived. */
-  async function hear(blob,lang,signal){
-    for(let turn=0;;turn++){
-      try{return (await send('POST','/v1/transcribe?lang='+lang,{blob,type:blob.type.split(';')[0],signal,wait:120000,as:'json'})).text;}
-      catch(e){if(turn>2||!['offline','openai_busy','openai_down'].includes(e.code))throw e;await online(signal);await pause(1200*(turn+1));}
-    }
-  }
+  const ai=new OpenAI({key:()=>mine()?.key||'',spend,online,pause,touch:L.touch,models:()=>notes().models||[],way:{get:()=>notes().way,set:way=>learn({way})}});
+
   // Keeps the screen on while something runs. The first request must follow a tap at once.
   let lock=null,holders=0;
   const grab=()=>{if(holders&&!lock&&!document.hidden)navigator.wakeLock?.request('screen').then(l=>{if(!holders)return l.release();lock=l;l.onrelease=()=>{lock=null;};},()=>{});};
@@ -189,63 +129,78 @@ window.StudyAI=(()=>{
     return ()=>{if(!mine)return;mine=false;if(!--holders){lock?.release().catch(()=>{});lock=null;}};
   }
 
-  // ---------- Signing in ----------
-  // The passkey signs this server's name and this browser's key. A look-alike
-  // server cannot use the result anywhere else.
-  async function begin(purpose,code){
-    const d=await device(),r=await send('POST','/v1/auth/begin',{as:'json',data:{key:d.key,purpose,code},open:true});
-    shift=r.now-Date.now();
-    return {key:d.key,nonce:r.nonce,owner:r.owner,at:Date.now(),challenge:await hash(['cisa-ai/1',purpose,host(),d.thumb,r.nonce].join('|'))};
+  // ---------- Records ----------
+  const TYPES=['chat','grade','quiz','coach','oral','profile'];
+  async function keep(id,type,title,data){
+    if(!TYPES.includes(type)||(id==='profile')!==(type==='profile'))throw fault('server');
+    if(!(await vault.get(id))&&(await vault.keys()).length>=900)throw fault('vault_full');
+    await vault.set(id,{type,title:String(title||'').slice(0,120),at:Date.now(),data:JSON.parse(JSON.stringify(data??null))});
   }
-  const passkeyFault=e=>fault(e?.name==='NotSupportedError'||e?.name==='SecurityError'?'unsupported':e?.name==='InvalidStateError'?'passkey_have':'cancelled');
-  async function use(b){
-    let c;
-    try{c=await navigator.credentials.get({publicKey:{challenge:b.challenge,rpId:RP,userVerification:'required',timeout:120000}});}
-    catch(e){throw passkeyFault(e);}
-    const r=c.response;
-    return {id:c.id,rawId:c.id,type:c.type,clientExtensionResults:{},response:{clientDataJSON:b64(r.clientDataJSON),authenticatorData:b64(r.authenticatorData),
-      signature:b64(r.signature),...(r.userHandle&&{userHandle:b64(r.userHandle)})}};
-  }
-  async function make(b,known=[]){
-    let c;
+  const about=async()=>String((await vault.get('profile').catch(()=>null))?.data?.text||'').slice(0,1500);
+  const records={
+    async list(){
+      const ids=(await vault.keys()).filter(k=>k!=='profile'),all=await Promise.all(ids.map(async id=>({id,...await vault.get(id)})));
+      return all.filter(x=>x.type).map(({id,type,title,at})=>({id,type,title,at})).sort((a,b)=>b.at-a.at);
+    },
+    async get(id){const x=await vault.get(id);if(!x)throw fault('not_found');return {id,...x};},
+    set:keep,del:id=>vault.del(id),
+  };
+
+  // ---------- Work ----------
+  // Each answer has an id at OpenAI. It is noted under the job and the exact question, so
+  // that a job started again after a reload picks up what is already paid for.
+  const FRESH=9*60000,digest=async x=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(x))))].slice(0,12).map(b=>b.toString(16).padStart(2,'0')).join('');
+  async function sweep(){for(const k of await slots.keys())if(!(Date.now()-(await slots.get(k))?.at<FRESH))await slots.del(k);}
+  const slot=(job,o)=>{
+    const place=digest([o.kind,o.tier,o.input]).then(h=>job+':'+h);
+    return {get:async()=>{const x=await slots.get(await place).catch(()=>null);return x&&Date.now()-x.at<FRESH?x:null;},
+      set:async v=>{try{const k=await place;v?await slots.set(k,{...v,at:Date.now()}):await slots.del(k);}catch{}}};
+  };
+  const clear=async job=>{for(const k of await slots.keys())if(k.startsWith(job+':'))await slots.del(k);};
+  // The name of unfinished work, found again by what it is about.
+  const pending={
+    all:()=>Object.fromEntries(Object.entries(read(NOTES+'_jobs')).filter(([,v])=>Date.now()-v.at<FRESH)),
+    async name(data){const k=await digest([data.kind,data.lang,data.count,data.context]),all=pending.all();all[k]||={id:name9(),at:Date.now()};write(NOTES+'_jobs',all);return all[k].id;},
+    done(id){write(NOTES+'_jobs',Object.fromEntries(Object.entries(pending.all()).filter(([,v])=>v.id!==id)));},
+  };
+  /** Runs one piece of work and returns its result. `on` hears {type:'text'|'step'|'again'}. */
+  async function job(path,data,on=()=>{},signal){
+    if(!isOn())throw fault('signin');
+    const off=stayAwake();
+    let id=data.id;
     try{
-      c=await navigator.credentials.create({publicKey:{challenge:b.challenge,rp:{id:RP,name:'CISA 备考通'},
-        user:{id:enc.encode('cisa-ai-owner'),name:'CISA 备考通 AI',displayName:'CISA 备考通 AI'},
-        pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],attestation:'none',timeout:120000,
-        authenticatorSelection:{residentKey:'required',requireResidentKey:true,userVerification:'required'},
-        excludeCredentials:known.map(id=>({type:'public-key',id:raw(id)}))}});
-    }catch(e){throw passkeyFault(e);}
-    return {id:c.id,rawId:c.id,type:c.type,clientExtensionResults:{},response:{clientDataJSON:b64(c.response.clientDataJSON),
-      attestationObject:b64(c.response.attestationObject),transports:c.response.getTransports?.()||[]}};
+      id||=path==='/v1/make'?await pending.name(data):name9();
+      sweep().catch(()=>{});
+      const more={signal,onLine:()=>on({type:'again'})},tool={pause:4000,respond:o=>ai.respond({...more,...o,slot:slot(id,o)})},b={...data,id,about:await about()};
+      let r;
+      if(path==='/v1/check')r=await ai.check(on,signal);
+      else if(path==='/v1/tutor'){
+        const {text,model,links}=await tool.respond({kind:b.kind,input:T.talk(b),effort:b.deep?'high':b.kind==='ask'?'low':'medium',max:b.deep?60000:40000,search:b.search?T.SOURCES:undefined,onText:text=>on({type:'text',text})});
+        r={text,by:model,links};
+      }else{
+        const out=b.kind==='quiz'?await T.quiz(tool,b,signal,step=>on({type:'step',step})):await T.job(tool,b,signal);
+        if(b.kind!=='script')await keep(id,b.kind,b.title,b.kind==='quiz'?{...out,answers:[]}:{...(b.note&&typeof b.note==='object'?b.note:{}),result:out}).catch(()=>{});
+        r={data:out};
+      }
+      pending.done(id);clear(id).catch(()=>{});
+      return {...r,id};
+    }catch(e){
+      // Broken off by the line or by the lock, it can go on later. Anything else is over.
+      if(id&&!['offline','signin','openai_down'].includes(e.code)){pending.done(id);clear(id).catch(()=>{});}
+      throw e;
+    }finally{off();}
   }
-  const listeners=new Set();
-  const changed=()=>listeners.forEach(f=>f());
-  const enter=r=>{keep({until:r.until,known:true});changed();};
-  function leave(){if(saved.until){keep({until:0});changed();}}
-  async function login(b,password){
-    if(Date.now()-b.at>240000)throw fault('expired');
-    const credential=await use(b);
-    enter(await send('POST','/v1/auth/login',{as:'json',data:{nonce:b.nonce,key:b.key,password,credential,device:name()},open:true}));
-  }
-  async function setup(b,code,password){
-    if(Date.now()-b.at>240000)throw fault('expired');
-    const credential=await make(b);
-    enter(await send('POST','/v1/auth/setup',{as:'json',data:{nonce:b.nonce,key:b.key,code,password,credential,device:name()},open:true}));
-  }
-  const stepup=async(b,password)=>{const credential=await use(b);await call('POST','/v1/auth/stepup',{nonce:b.nonce,key:b.key,password,credential});};
-  const addPasskey=async(b,known)=>{const credential=await make(b,known);await call('POST','/v1/auth/add',{nonce:b.nonce,key:b.key,credential,name:name()});};
-  async function logout(all=false){
-    try{await call('POST','/v1/auth/logout',{all});}finally{
-      mine=null;await keys.clear().catch(()=>{});leave();
+  const speech=(text,lang,voice,signal)=>ai.read({text,lang,voice,signal}).then(x=>x.buffer);
+  async function hear(blob,lang,signal){
+    for(let turn=0;;turn++){
+      try{return await ai.transcribe(blob,T.HEARD[lang]||[],signal);}
+      catch(e){if(turn>2||signal?.aborted||!['offline','openai_busy','openai_down'].includes(e.code))throw e;await online(signal);await pause(1200*(turn+1));}
     }
   }
-  function name(){
-    const ua=navigator.userAgent;
-    const os=/iPhone/.test(ua)?'iPhone':/iPad/.test(ua)||/Mac/.test(ua)&&navigator.maxTouchPoints>1?'iPad':/Windows/.test(ua)?'Windows':/Mac/.test(ua)?'Mac':/Android/.test(ua)?'Android':'其他装置';
-    return os+' · '+(/Edg\//.test(ua)?'Edge':/Chrome\/|CriOS/.test(ua)?'Chrome':/Firefox|FxiOS/.test(ua)?'Firefox':/Safari/.test(ua)?'Safari':'浏览器');
-  }
-  const on=()=>possible&&!!host()&&saved.until>Date.now();
-  return {possible,on,known:()=>possible&&(!!saved.known||on()),host,fixed:!!SERVICE,setHost(h){h=cleanHost(h);if(!goodHost(h))return false;keep({host:h});return true;},
-    begin,login,setup,stepup,addPasskey,logout,call,job,speech,hear,stayAwake,visible,online,pause,id:name9,proof,socket:()=>base().replace(/^http/,'ws')+'/v1/voice',
-    audio,say,fault,onChange(f){listeners.add(f);return ()=>listeners.delete(f);},until:()=>saved.until||0};
+  const voice=async start=>ai.converse({...start,about:await about()});
+
+  if(possible)addEventListener('load',()=>{navigator.storage?.persist?.().catch(()=>{});lookUp();});
+  L.watch(lookUp);
+  return {possible,on:isOn,known,lock:L,connect,loginCode,join,removeKey:()=>L.change(k=>{delete k.openai;}).then(emit),hasKey:()=>!!mine(),
+    job,speech,hear,voice,records,spend,stayAwake,visible,online,pause,id:name9,audio,say,fault,MODELS,onChange(f){listeners.add(f);return ()=>listeners.delete(f);}};
 })();

@@ -35,8 +35,7 @@
 | `japanese.js`、`authoring/ja/` | 日文对照：精讲、解析、日文用语页，可在语言设置关闭 |
 | `library.js`、`terms.js`、`guide.js`、`topical.js`、`methods.js` | 资料库、译名、对照与计算、新技术专题、例题 |
 | `cloud.js` | 只在 claude.ai 上生效的账户存储和文件保存 |
-| `ai.js`、`tutor-context.js`、`talk.js`、`tutor.js` | AI 导师的登录、内容、声音和界面，见第 10 节 |
-| `server/` | AI 导师的私人后台，不会随网站发布运行 |
+| `lock.js`、`ai.js`、`openai.js`、`teaching.js`、`talk.js`、`tutor.js`、`tutor-context.js` | AI 导师：账户和加密、本机储存和工作、OpenAI 请求、教法和核对、麦克风和声音、页面、送出的学习内容 |
 | 其余 `*.js` | 界面，分工与 CIA 版相同 |
 
 - 题号在第一次构建时写入 JSON 的 `id`，之后不可改动或重用，学习记录以它为准。要替换一道题，若所测能力改变，删去旧题再加新题。
@@ -107,47 +106,34 @@ for t in app screens offline sync account stale; do node tests/$t.cjs & done; wa
 
 ## 10　AI 导师
 
-只有站主能用。网站是公开的，所以 OpenAI 密钥只放在站主自己的 Google Cloud 后台（`server/`，Cloud Run 服务 `cisa-ai`）。网页代码里只有后台网址，它不是秘密。
+只有站主能用，没有服务器。站主在浏览器注册一次，之后网页直接连 OpenAI。网站和仓库里没有任何密钥，访客也看不到 AI 按钮。
 
-**登录**
+**账户**
 
-- 一个站主，没有注册。首次设定要用安装程序显示的一次性设定码，一小时内有效，后台只存它的指纹。后台先验设定码，正确才让装置产生 passkey，免得盖掉原有的。
-- 登录在同一个请求里交 passkey 和密码。先验 passkey，通过了才验密码，失败一律回 `login`。没有 passkey 的人碰不到密码，也不能把站主锁在外面。
-- 浏览器自己产生不能导出的签名密钥，存在 IndexedDB，每个请求都签名，包括方法、网址、时间和内容。没有可以偷走的令牌。
-- passkey 所签的内容包含后台网址和这个浏览器的密钥，假后台不能把登录转交给真后台。
-- 每次登录有效七天。改密码、增删 passkey 要再验一次两样。删除 passkey 或改密码会登出其他全部装置，因为遗失的电脑可能是用手机的 passkey 登录的。
-- 限制次数一律按来源地址计算，不设陌生人可以用光的共用额度。
-- 同一个 github.io 网址下的其他项目共用浏览器储存空间，登录期间可以使用已登录的状态。只有换成独立网址才能完全隔开。
-- 遗失全部 passkey 或忘记密码，用安装程序的 `--code` 重新设定，学习记录保留。
+- 账户只属于 CISA。记录是 `cisa_ai_lock_v1`，登录中的状态是 `cisa_ai_open_v1`。同一个 github.io 网址下还有 CIA 等其他应用，它们有自己的账户和密钥。**不要读写它们的记录，也不要共用。** `tests/lock.test.cjs` 会查。
+- `lock.js`：随机钥匙加密密钥（`box`），这把钥匙再由「密码（PBKDF2，60 万次）＋ passkey 的 PRF 值」算出的钥匙包住（`wrap`），都用 AES-GCM。少一样就解不开。登录后的内容在内存，iPhone 和 iPad 另放在该分页的 `sessionStorage`，因为 iOS 会在背景重新载入网页。
+- 登录码（`CISA-AI-1.`）就是加密了的整个账户。另一台装置贴一次，再用同一个密码和 passkey 打开，之后不再需要。GitHub 同步令牌放在加密部分里一起带走。passkey 不能参与加密时（`gate`），不提供登录码，因为那样只剩密码保护。
+- Safari 只接受点击当下的 passkey 请求，`make`、`finish`、`open`、`join` 之前不能有 `await`。
 
 **规则**
 
 - 考场里没有 AI。`route()` 在计时中不会打开 `#/ai`，解析旁的按钮只在作答后出现。
 - AI 的题目和评分不写进学习记录，不计入达标。
 - 新题要由两次独立作答都得出同一答案，没有第二个说得通的选项，解析也通过核对，才会显示。
-- 讲解的得分由后台按要点计算，每一点都要有学习者原话为证。
+- 讲解的得分由程序按要点计算，每一点都要有学习者原话为证。
 - 模型文字一律经 `StudyTutor.md` 转义后显示，并放在 `data-script="fixed"` 里，不做繁简转换。
-- 只送出学习内容和成绩，不送姓名、笔记和账户。站主在「关于我」写的背景存在 Firestore，不要写进仓库。
-- 模型名称在 `server/openai.mjs` 的 `MODELS`，价格在 `server/spend.mjs`。换模型时两处一起改，并核对官方文件。
-- `ai.js` 的 `SERVICE` 填上后台网址后，任何输入或储存的网址都不再有效，内容安全政策也只准连这一个后台。
-- `scripts/release.cjs` 写入内容安全政策：只准执行仓库里的脚本，只准连 GitHub 和后台。新增内嵌脚本或外部连线后要重新执行。
+- 只送出学习内容和成绩，不送姓名、笔记和账户。AI 记录和「关于我」只在 IndexedDB `cisa-ai`，不进备份，也不进 Gist。
+- `openai.js` 是唯一连 OpenAI 的地方。模型名称在 `MODELS`，价格在同一个文件。换模型时一起改，并核对官方文件。
+- `scripts/release.cjs` 写入内容安全政策：只准执行仓库里的脚本，只准连 GitHub 和 `api.openai.com`。
 
 **长工作和断线**
 
-- 提问、出题、讲解、诊断都是有名字的后台工作（`POST` 带 `id`，`GET /v1/job/:id?from=N` 接上，`DELETE` 停止）。手机锁屏、断线或重新载入后凭名字接回，不会重复收费。工作只在一台机的内存里，所以 Cloud Run 固定最多一台。
-- 完成的工作由后台存进 Firestore。对练先存对话，再要点评。声音课保留已录好的段落，失败后只补未录的。
-- 录音在文字回来之前不丢弃。离开页面一定关掉麦克风。
-- 中途停止的回答和录音按估算计入用量，否则每日上限会失效。
-- 健康检查用 `/v1/up`。不要用 `/healthz`，Google 保留了它。
+- 回答用 Responses API 的 `background` 加 `stream`。手机锁屏或断线后，凭回答编号和 `starting_after` 接回，不会重复收费。编号记在 IndexedDB `slots`，重新载入后也接得上，九分钟内有效（OpenAI 约保留十分钟）。
+- 出题的选项次序由工作名称决定，重做时问的是完全相同的题，才能认回已付费的回答。
+- 停止会送到 OpenAI 的 `cancel`。中途停止的回答和录音按估算计入用量。
+- OpenAI 有些拒绝不带浏览器需要的标头，网页只看到连线失败。`#why()` 再读模型清单来分辨。`background` 不通时依次改用普通请求和 Chat Completions，并记住哪一种可以用。
+- 声音课保留已录好的段落。录音在文字回来之前不丢弃。对练先存对话，再要点评。离开页面一定关掉麦克风。
 
 **测试**
 
-先在 `server/` 执行 `npm ci`。`npm test` 测后台和安装程序，`node tests/ai.cjs` 测浏览器全流程，`node tests/ai-lines.cjs` 测断线、重新载入和中途失败。全部使用模拟的 OpenAI，没有测过真实模型和真实的 Google Cloud。
-
-**安装和更新**（Google Cloud Shell）
-
-```sh
-cd ~ && { git -C cisa-study pull --ff-only || git clone --depth 1 https://github.com/heymian-dotcom/cisa-study; } && bash cisa-study/server/setup.sh
-```
-
-重复执行就是更新。`--code` 重新设定登录，`--key` 更换 OpenAI 密钥，`--off` 立即停用。密钥只在 Cloud Shell 隐藏输入，直接进 Secret Manager。
+`node --test tests/engine.test.cjs tests/lock.test.cjs`，`node tests/ai.cjs`（注册到第二台装置的全流程），`node tests/ai-lines.cjs`（断线、重新载入和中途失败）。全部使用 `tests/openai-fake.cjs`。没有测过真实的 OpenAI、真实的 iPhone 和跨装置的 passkey。

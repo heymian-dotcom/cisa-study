@@ -190,3 +190,7 @@ A copy of the Apache License, Version 2.0 is reproduced below.
 
    END OF TERMS AND CONDITIONS
 ```
+
+## lamejs (`lame.js`)
+
+`@breezystack/lamejs`, a JavaScript build of the LAME MP3 encoder, unmodified. Licensed under the LGPL 3.0. Source: https://github.com/gideonstele/lamejs . LAME: https://lame.sourceforge.io

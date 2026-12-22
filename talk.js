@@ -81,11 +81,11 @@ window.StudyTalk=(()=>{
         mic.getAudioTracks()[0].onended=()=>finish('mic_none');
         wake();
         await ctx.audioWorklet.addModule('./mic-worklet.js');gone(stop.signal);
-        const payload=JSON.stringify(start),proof=await AI().proof('WS','/v1/voice',new TextEncoder().encode(payload));gone(stop.signal);
-        ws=new WebSocket(AI().socket());ws.binaryType='arraybuffer';
+        ws=await AI().voice(start);
+        if(stop.signal.aborted){ws.close();gone(stop.signal);}
         await new Promise((ok,no)=>{
           const late=setTimeout(()=>no(AI().fault('offline')),20000);
-          ws.onopen=()=>{clearTimeout(late);ok();};ws.onerror=()=>{clearTimeout(late);no(AI().fault('offline'));};
+          ws.onopen=()=>{clearTimeout(late);ok();};ws.onerror=()=>{clearTimeout(late);no(ws.fault||AI().fault('offline'));};
           stop.signal.addEventListener('abort',()=>{clearTimeout(late);no(AI().fault('stopped'));});
         });
         ws.onerror=null;ws.onclose=()=>finish('offline');
@@ -98,7 +98,6 @@ window.StudyTalk=(()=>{
           if(m.type==='end'||m.type==='error')finish(m.error);
           else on(m);
         };
-        ws.send(JSON.stringify({start:payload,proof}));
         const node=new AudioWorkletNode(ctx,'to24k',{numberOfInputs:1,numberOfOutputs:0});
         node.port.onmessage=e=>{if(!over&&!muted&&ws.readyState===1)ws.send(e.data);};
         ctx.createMediaStreamSource(mic).connect(node);
