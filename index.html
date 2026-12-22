@@ -2,7 +2,7 @@
 <html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="utf-8" />
-<meta name="cisa-build" content="9d2a3abc8d7761f3" />
+<meta name="cisa-build" content="e760e686dbbadf96" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#f4f6fb" />
 <title>CISA 备考通</title>
@@ -3016,12 +3016,21 @@ window.installTraining(window.CISA);
   try {
     if (window.cisaAssetError) throw new Error('Incomplete study resources');
     window.__CISA_BOOT__();
+    if (location.search) history.replaceState(null, '', location.pathname + location.hash);
   } catch (err) {
+    // For some minutes after a release a browser may hold the previous front
+    // page, whose checks refuse the new files. Ask once for the page under a new
+    // address, which no cache has. Progress is not touched.
+    const retry = () => location.replace(location.pathname + '?fresh=' + Date.now() + location.hash);
+    if (window.cisaAssetError && !/[?&]fresh=/.test(location.search) && navigator.onLine !== false && !window.claude) {
+      retry();
+      return;
+    }
     const v = document.getElementById('view');
     if (v) {
       v.innerHTML = '<div class="card" id="boot-error" role="alert" style="padding:28px"><h2 style="color:var(--bad);margin-bottom:8px">未能載入完整版本</h2><p class="muted">' +
         '請連接網絡再試。毋須清除瀏覽器資料，清除資料會移除本機進度。</p><button class="btn primary" id="boot-retry">重新載入</button></div>';
-      document.getElementById('boot-retry').onclick=()=>location.reload();
+      document.getElementById('boot-retry').onclick=()=>window.claude?location.reload():retry();
     }
     console.error('[CISA Study App] Boot error:', err);
   }

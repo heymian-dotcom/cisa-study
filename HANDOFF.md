@@ -47,7 +47,7 @@
 node authoring/check.cjs --full && node authoring/check-ref.cjs && node authoring/check-ja.cjs
 node scripts/build-content.cjs && node scripts/release.cjs && node scripts/release.cjs --check
 node --test tests/*.test.cjs
-for t in app screens offline sync account; do node tests/$t.cjs & done; wait
+for t in app screens offline sync account stale; do node tests/$t.cjs & done; wait
 ```
 
 浏览器测试使用 Playwright 自带的 Chromium，也可用 `CHROME` 指定。
