@@ -58,7 +58,7 @@ window.StudyTutor=(()=>{
     let ok=false;
     busy(button,true);status.classList.remove('ai-fault');
     try{await work(stop.signal);ok=true;status.textContent='';}
-    catch(e){status.textContent=e?.code==='stopped'?'':AI.say(e)+(e?.code==='offline'&&kept?'已经开始的工作会继续，完成后可以在「记录」找到。':'');status.classList.add('ai-fault');}
+    catch(e){status.textContent=e?.code==='stopped'?'':AI.say(e)+(e?.code==='offline'&&kept?'在九分钟内再按一次，会接回同一个工作，不会重复收费。':'');status.classList.add('ai-fault');}
     finally{off();if(button.isConnected)busy(button,false,ok?done:label);}
     return ok;
   }
@@ -115,8 +115,8 @@ window.StudyTutor=(()=>{
       }catch(e){if(e.code!=='stopped')C.toast(AI.say(e));idle();}
     };
   }
-  function chat(C,el,{kind='ask',ref=null,title='',messages=[],item=id(),begin=false,hints=[],small=false,keep='',resume=''}={}){
-    let run=null,image='',last='',deep=false,search=false;
+  function chat(C,el,{kind='ask',ref=null,title='',messages=[],item=id(),begin=false,hints=[],small=false,keep='',resume='',deep=false,search=false,pictured=false}={}){
+    let run=null,image='',last='';
     el.innerHTML=`<div class="ai-chat ${small?'small':''}">
       <div class="ai-talk" data-script="fixed" aria-live="polite"></div>
       ${hints.length?`<div class="ai-hints">${hints.map((h,i)=>`<button type="button" data-hint="${i}">${C.esc(h)}</button>`).join('')}</div>`:''}
@@ -126,8 +126,8 @@ window.StudyTutor=(()=>{
         <div class="ai-tools">
           <button type="button" data-mic aria-pressed="false">说话</button>
           <label>照片<input type="file" accept="image/*"></label>
-          <button type="button" data-deep aria-pressed="false" title="用更多时间思考">想深一点</button>
-          <button type="button" data-search aria-pressed="false" title="只搜索 ISACA、NIST 等官方网站">查官方资料</button>
+          <button type="button" data-deep aria-pressed="${deep}" title="用更多时间思考">想深一点</button>
+          <button type="button" data-search aria-pressed="${search}" title="只搜索 ISACA、NIST 等官方网站">查官方资料</button>
           <button class="btn primary" data-send>发送</button>
         </div>
       </form></div>`;
@@ -140,7 +140,7 @@ window.StudyTutor=(()=>{
     const picture=x=>{image=x;shot.hidden=!x;if(x)shot.querySelector('img').src=x;};
     if(keep)box.value=draft.get(keep);
     box.oninput=grow;
-    async function ask(text,pic=image,old=''){
+    async function ask(text,pic=image,old='',only=false){
       if(run)return;
       let mine=null,m=null;
       if(text||pic){m={role:'user',text:text||T('请讲解这张图。'),...(pic&&{photo:true})};messages.push(m);mine=show(m,pic);}
@@ -151,9 +151,9 @@ window.StudyTutor=(()=>{
       let said='',due=0;
       const paint=()=>{due=0;out.innerHTML=md(C,said);},name=old||AI.id();
       // Phones may reload a page in the background. The answer is then picked up by its name.
-      if(keep)draft.set(keep+'-run',JSON.stringify({name,at:Date.now(),kind,ref,title,item,messages}));
+      if(keep)draft.set(keep+'-run',JSON.stringify({name,at:Date.now(),kind,ref,title,item,messages,deep,search,pictured:!!last}));
       try{
-        const done=await AI.job('/v1/tutor',{id:name,...(old&&{resume:true}),kind,lang:prefs.lang,context:rebuild(C,ref),messages:messages.slice(-24).map(({role,text})=>({role,text})),deep,search,...(last&&{image:last})},
+        const done=await AI.job('/v1/tutor',{id:name,...(only&&{resume:true}),kind,lang:prefs.lang,context:rebuild(C,ref),messages:messages.slice(-24).map(({role,text})=>({role,text})),deep,search,...(last&&{image:last})},
           e=>{if(e.type==='text'){said+=e.text;due||=requestAnimationFrame(paint);}},stop.signal);
         cancelAnimationFrame(due);
         const a={role:'assistant',text:done.text,...(done.links?.length&&{links:done.links}),...(searched&&!done.links?.length&&{note:'没有找到官方来源，以上内容请自行核对。'})};
@@ -162,11 +162,11 @@ window.StudyTutor=(()=>{
       }catch(e){
         cancelAnimationFrame(due);
         // A stopped answer stays readable, but it is not sent back as if it were complete.
-        out.innerHTML=(said?md(C,said):'')+`<p class="ai-fault">${C.esc(T(AI.say(e)))}</p>`;
+        out.innerHTML=(said?md(C,said):'')+`<p class="ai-fault">${C.esc(T(AI.say(e)+(only&&pictured?'照片没有保留，请重新加上。':'')))}</p>`;
         if(m){messages.splice(messages.indexOf(m),1);if(!said){mine.remove();if(!box.value){box.value=text;picture(pic);grow();}}}
         const again=document.createElement('button');
         again.type='button';again.className='btn sm';again.textContent=T('再试一次');
-        again.onclick=()=>{out.remove();if(m){mine.remove();if(box.value===text)box.value='';}ask(text,pic);};
+        again.onclick=()=>{out.remove();if(m){mine.remove();if(box.value===text)box.value='';}ask(text,pic,['offline','openai_down','signin'].includes(e.code)?name:'');};
         out.append(again);
       }
       if(keep)draft.set(keep+'-run','');
@@ -186,7 +186,7 @@ window.StudyTutor=(()=>{
     }
     el.querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>ask(T(hints[+b.dataset.hint])));
     dictate(C,$('[data-mic]'),box);
-    if(resume)ask('','',resume);else if(begin)ask('');
+    if(resume)ask('','',resume,true);else if(begin)ask('');
     return {ask};
   }
 
@@ -248,7 +248,7 @@ window.StudyTutor=(()=>{
     bindPrefs(body);
     let going=null;
     try{going=JSON.parse(draft.get('ask-run'));}catch{}
-    if(going?.name&&Date.now()-going.at<840000)chat(C,body.querySelector('#ai-chat'),{...going,keep:'ask',resume:going.name});
+    if(going?.name&&Date.now()-going.at<540000)chat(C,body.querySelector('#ai-chat'),{...going,keep:'ask',resume:going.name});
     else chat(C,body.querySelector('#ai-chat'),{ref:t?{lesson:t.id}:null,title:'',hints,keep:'ask'});
     body.querySelector('#ai-topic').onchange=e=>C.go('#/ai/ask'+(e.target.value?'?topic='+e.target.value:''));
   }
@@ -414,7 +414,7 @@ window.StudyTutor=(()=>{
     const stop=new AbortController(),done=uses(()=>stop.abort());
     if(!el.querySelector('.ai-wait'))el.innerHTML='<p class="ai-wait">正在整理点评。</p>';
     try{
-      const {data}=await AI.job('/v1/make',{id:item+'-'+id().slice(0,6),kind:'oral',lang:chinese(),title,note,
+      const {data}=await AI.job('/v1/make',{id:item+'-feedback',kind:'oral',lang:chinese(),title,note,
         context:{type:{drill:'an oral drill',interview:'an audit interview',report:'a report to head office',free:'an open conversation'}[note.mode],spoken_in:note.spoken,scenario:note.scenario,transcript:note.transcript.map(l=>(l.who==='me'?'Learner: ':'Tutor: ')+l.text).join('\n')}},undefined,stop.signal).then(async x=>{
           // One record for one conversation.
           await save(item,'oral',title,{...note,result:x.data});AI.records.del(x.id).catch(()=>{});return x;});
@@ -545,7 +545,7 @@ window.StudyTutor=(()=>{
       }
       const items=await AI.records.list();
       if(!body.isConnected)return;
-      body.innerHTML=items.length?`<ul class="ai-list">${items.map(x=>`<li><a href="#/ai/history?id=${encodeURIComponent(x.id)}"><b data-script="fixed">${C.esc(x.title)}</b><small>${KIND[x.type]||''} · ${new Date(x.at).toLocaleDateString('zh-CN',{month:'long',day:'numeric'})}</small></a></li>`).join('')}</ul>`:'<p class="muted">还没有记录。提问、讲解、出题和诊断都会存在这里，手机和电脑看到的一样。</p>';
+      body.innerHTML=items.length?`<ul class="ai-list">${items.map(x=>`<li><a href="#/ai/history?id=${encodeURIComponent(x.id)}"><b data-script="fixed">${C.esc(x.title)}</b><small>${KIND[x.type]||''} · ${new Date(x.at).toLocaleDateString('zh-CN',{month:'long',day:'numeric'})}</small></a></li>`).join('')}</ul>`:'<p class="muted">还没有记录。提问、讲解、出题和诊断都会存在这台装置，其他装置看不到。</p>';
     }catch(e){if(body.isConnected)body.innerHTML=`<p class="ai-fault">${C.esc(AI.say(e))}</p>`;}
   }
 
@@ -558,9 +558,9 @@ window.StudyTutor=(()=>{
   function registration(C,el,done){
     const L=AI.lock;
     if(!L.fits()){el.innerHTML='<p class="ai-fault">这个浏览器不能使用 passkey。请用新版的 Safari、Chrome 或 Edge。</p>';return;}
-    el.innerHTML=made?`<form class="ai-login"><p>passkey 已经建立。再确认一次，就完成。</p><button class="btn primary">用 passkey 确认</button><p class="ai-fault" role="alert"></p><p><button type="button" class="btn sm ghost" data-back>重新开始</button></p></form>`:
+    el.innerHTML=made?`<form class="ai-login">${made.moves?'<p>passkey 已经建立。再确认一次，就完成。</p>':'<p class="ai-fault">这个 passkey 只能留在这台装置，不能带到 iPhone。</p><p>想两边共用一个账户，请先在 iPhone 注册，再用登录码登录这台。只在这台用，才继续。</p>'}<button class="btn primary">用 passkey 确认</button><p class="ai-fault" role="alert"></p><p><button type="button" class="btn sm ghost" data-back>重新开始</button></p></form>`:
       `<form class="ai-login">${secret('ai-pass',`自定密码（至少 ${L.SHORTEST} 个字符）`,`minlength="${L.SHORTEST}"`)}${secret('ai-again','再输入一次')}<button class="btn primary">建立 passkey</button><p class="ai-fault" role="alert"></p>
-        <p class="faint">忘记密码就打不开，没有人可以代你找回。不要让手机或浏览器记住它，否则知道手机解锁码的人，会同时有 passkey 和密码。</p></form>`;
+        ${L.mobile()?'':'<p class="faint">也会用 iPhone 的话，请先在 iPhone 注册，再回到这里用登录码登录。</p>'}<p class="faint">忘记密码就打不开，没有人可以代你找回。不要让手机或浏览器记住它，否则知道手机解锁码的人，会同时有 passkey 和密码。</p></form>`;
     const form=el.querySelector('form'),go=form.querySelector('.primary'),fault=form.querySelector('.ai-fault'),label=go.textContent;
     const back=form.querySelector('[data-back]');
     if(back)back.onclick=()=>{made=null;registration(C,el,done);};
@@ -578,7 +578,7 @@ window.StudyTutor=(()=>{
     };
   }
   // The login form stands in place of the page that was asked for, so that page is still in the address.
-  const arrive=C=>{drawn='';if(/^#\/ai\/(new|code)/.test(location.hash))C.go('#/ai');else C.rerender();};
+  const arrive=C=>{drawn='';};
   function lockPage(C,el,page){
     if(!AI.possible){el.innerHTML='<div class="ai-page"><h1>AI 导师</h1><p class="muted">这个版本或浏览器不能使用。请用 Safari、Chrome 或 Edge 打开网站版。</p></div>';return;}
     const L=AI.lock,state=L.state(),frame=(lead,html)=>{el.innerHTML=`<div class="ai-page ai-lock fade-in"><h1>AI 导师</h1><p class="muted">${lead}</p>${html}</div>`;return s=>el.querySelector(s);};
@@ -600,7 +600,7 @@ window.StudyTutor=(()=>{
       return;
     }
     const $=frame('已上锁。要密码和 passkey 两样，才打得开。',`<form class="ai-login">${secret('ai-pass','密码')}<button class="btn primary">用 passkey 登录</button><p class="ai-fault" role="alert"></p></form>
-      <p><a href="#/ai/code">有新的登录码</a></p><details><summary>忘记密码</summary><p>密码不能找回。可以从这台装置删除账户，再用另一台装置的登录码登录，或重新注册并贴上密钥。学习进度和 AI 记录不受影响。</p><button type="button" class="btn sm danger" id="ai-drop-account">从这台装置删除账户</button></details><div id="ai-episodes"></div>`);
+      <p><a href="#/ai/code">有新的登录码</a></p><details><summary>忘记密码</summary><p>密码不能找回。如果另一台装置还在登录状态，在那里更改密码，再用新的登录码登录这台。没有的话，只能删除账户，重新注册并贴上密钥。学习进度和 AI 记录不受影响。</p><button type="button" class="btn sm danger" id="ai-drop-account">从这台装置删除账户</button></details><div id="ai-episodes"></div>`);
     StudyTalk.episodes().then(x=>{const d=$('#ai-episodes');if(d&&x.length)d.innerHTML='<p><a href="#/ai/listen">听已经做好的声音课</a></p>';},()=>{});
     twice($('#ai-drop-account'),'确定删除账户',()=>{L.drop();drawn='';C.rerender();});
     signIn($,()=>L.open($('#ai-pass').value),()=>{C.toast('已登录。');arrive(C);});
@@ -637,23 +637,23 @@ window.StudyTutor=(()=>{
   async function safetyPage(C,el){
     const body=shell(C,el,'safety','<p class="ai-wait">载入中</p>'),L=AI.lock,about=(await AI.records.get('profile').catch(()=>null))?.data?.text||'';
     if(!body.isConnected||!AI.on())return;
-    const usd=n=>'US$'+n.toFixed(2),s=AI.spend.totals(),info=L.info(),both=info.mode==='both';
+    const usd=n=>'US$'+n.toFixed(2),s=AI.spend.totals(),info=L.info(),moves=info.moves;
     body.innerHTML=`<section class="card"><h2>加到另一台装置</h2>
-        ${both?`<p class="muted">在这里复制登录码，到另一台装置贴上，再用同一个密码和 passkey 登录。只做一次，不用再贴密钥。</p><button class="btn" id="ai-share">复制登录码</button><p class="note" id="ai-shared" role="status"></p>
+        ${moves?`<p class="muted">在这里复制登录码，到另一台装置贴上，再用同一个密码和 passkey 登录。只做一次，不用再贴密钥。</p><button class="btn" id="ai-share">复制登录码</button><p class="note" id="ai-shared" role="status"></p>
         <details><summary>在另一台装置怎样做</summary><ol><li>打开 CISA 备考通。用主屏幕图标的话，就由图标打开。</li><li>右上角设定 → AI 导师 → 用登录码登录。</li><li>贴上登录码，输入同一个密码，按「用 passkey 登录」。</li><li>iPhone 要登入同一个 Apple 账户，并开启 iCloud 密码同步。Windows 请选「iPhone、iPad 或 Android 装置」，再用手机扫描。</li></ol></details>`:
-        '<p class="muted">这个 passkey 没有参与加密，密钥只靠密码保护，所以不能用登录码带走。请在另一台装置另外注册。</p>'}</section>
+        '<p class="muted">这个账户的 passkey 只留在这台装置，登录码在别处打不开。想在 iPhone 和电脑共用，请先在 iPhone 注册，再到这里删除账户，改用 iPhone 的登录码。</p>'}</section>
       <section class="card"><h2>用量</h2><p>今天 <b>${usd(s.today)}</b> · 本月 <b>${usd(s.month)}</b></p><p class="faint">只计这台装置，按 OpenAI 公开价估算。每天到 ${usd(s.dayLimit)}、每月到 ${usd(s.monthLimit)} 会自动停止。真正的上限请在 OpenAI 设定。</p>
         <div class="row"><button class="btn sm" id="ai-check">检查全部模型</button></div><div id="ai-checked" role="status"></div></section>
       <section class="card"><h2>关于我</h2><p class="muted">写下背景，AI 会用来挑例子和深浅。存在这台装置，提问时送给 OpenAI。不要写姓名、证件号或公司机密。</p>
         <textarea id="ai-about" rows="3" maxlength="1500" aria-label="关于我" placeholder="例如：做内部审计，技术基础不多，想用零售业的例子。">${C.esc(about)}</textarea><button class="btn sm" id="ai-about-save">保存</button></section>
-      <section class="card"><h2>账户</h2><p>${both?'密码和 passkey 一起加密。':'passkey 只用来确认是你本人，加密只靠密码。'}这个账户只属于 CISA 备考通。</p>
+      <section class="card"><h2>账户</h2><p>密码和 passkey 一起加密，少一样都打不开。这个账户只属于 CISA 备考通。</p>
         <label class="field">多久没有操作就上锁<select id="ai-minutes">${L.MINUTES.map(n=>`<option value="${n}" ${n===info.minutes?'selected':''}>${n<60?n+' 分钟':n/60+' 小时'}</option>`).join('')}</select></label>
         <div class="row"><button class="btn sm" id="ai-shut">现在上锁</button><button class="btn sm" id="ai-pass-new">更改密码</button><button class="btn sm" id="ai-key-new">更换密钥</button><button class="btn sm ghost danger" id="ai-drop-account">从这台装置删除账户</button></div>
-        <p class="faint">更改密码或密钥后，其他装置仍用旧的。要一起更新，就在那里再用一次新的登录码。</p></section>
+        <p class="faint">更改密码或密钥后，其他装置仍用旧的。要一起更新，就在那里先上锁，再按「有新的登录码」。</p></section>
       <section class="card"><h2>要知道的事</h2><ul class="ai-points"><li>AI 对话和讲解记录存在这台装置，不会同步。学习进度可以另外用 GitHub 同步。</li>
         <li>内容会送到 OpenAI。OpenAI 说明不会用来训练模型，但可能保留最多 30 天以防滥用。不要送出公司机密。</li><li>遗失装置：立即到 OpenAI 删除密钥，再在其他装置更换。</li><li>同一个网址下的其他学习网站，和这里共用浏览器的储存空间。登录期间，它们如果被人改动，有可能读到密钥。所以请在 OpenAI 设每月上限。</li></ul></section>`;
     const $=x=>body.querySelector(x),tell=e=>C.toast(AI.say(e));
-    if(both){
+    if(moves){
       // Made ready before the tap, because Safari lets a page copy only at once.
       let ready=null,bad=null;
       AI.loginCode().then(x=>{ready=x;},e=>{bad=e;});
@@ -691,6 +691,7 @@ window.StudyTutor=(()=>{
     leave();drawn=location.hash;
     const page=segs[1]||'ask';
     if(!AI.on()&&!(page==='listen'&&AI.known()))return lockPage(C,el,page);
+    if(page==='new'||page==='code'){C.replaceHash('#/ai');drawn=location.hash;}
     const pages={ask:askPage,teach:teachPage,quiz:quizPage,voice:voicePage,listen:listenPage,coach:coachPage,history:historyPage,safety:safetyPage};
     (pages[page]||askPage)(C,el,params);
   }
@@ -698,8 +699,14 @@ window.StudyTutor=(()=>{
     const a=document.getElementById('ai-link');
     if(a)a.hidden=!AI.known();
   }
+  // Only opening and locking change what a page may show. Anything else, such as a setting
+  // made in another tab, must not disturb work that is running.
+  let stood=AI.lock.state()+AI.on();
   AI.onChange(()=>{
     link();
+    const now=AI.lock.state()+AI.on();
+    if(now===stood)return;
+    stood=now;
     if(!/^#\/ai/.test(location.hash))return;
     drawn='';CISA.rerender();
   });

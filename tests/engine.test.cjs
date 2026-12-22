@@ -43,7 +43,7 @@ run('work begun before a reload is found again by its id',{text:()=>'paid for'},
 run('stopping reaches OpenAI and is counted',{text:()=>new Promise(()=>{})},async s=>{
   const stop=new AbortController(),p=code(s.ask({signal:stop.signal}));
   await new Promise(r=>setTimeout(r,120));stop.abort();assert.equal(await p,'stopped');
-  assert.ok(s.seen.some(x=>/\/cancel$/.test(x.url)));assert.ok(s.money.total>0);
+  for(let i=0;i<50&&!s.money.total;i++)await new Promise(r=>setTimeout(r,20));assert.ok(s.seen.some(x=>/\/cancel$/.test(x.url)));assert.ok(s.money.total>0);
 });
 run('the next model takes over only when the first is not available',{text:b=>b.model.includes('astra')?{status:404,readable:true,error:{code:'model_not_found'}}:'ok'},async s=>{
   assert.equal((await s.ask()).model,'gpt-6.2-sol');
@@ -143,4 +143,26 @@ run('a conversation passes sound and words, and ends cleanly',{},async s=>{
 });
 run('the check tries every model',{check:()=>({word:'ready'})},async s=>{
   const r=(await s.ai.check(()=>{})).results;assert.deepEqual(r.map(x=>[x.name,x.ok]),['deep','second','schema','search','read','listen'].map(n=>[n,true]));
+});
+run('connection signs do not move the place in the answer',{text:()=>'ABCDEFGH'.repeat(30)},async s=>{
+  s.script.keepalive=9;s.faults.push({path:'/v1/responses',how:'cut',after:14});let heard='';
+  assert.equal((await s.ask({onText:t=>{heard+=t;}})).text,'ABCDEFGH'.repeat(30));assert.equal(heard,'ABCDEFGH'.repeat(30));assert.equal(s.asked(),1);
+});
+run('a line that opens but brings nothing leads to plain questions, not to an endless loop',{text:()=>'made it'},async s=>{
+  for(let i=0;i<60;i++)s.faults.push({path:i?'/v1/responses/':'/v1/responses',how:'cut',after:i?0:1,stream:true});
+  assert.equal((await s.ask()).text,'made it');assert.ok(s.seen.length<12,s.seen.length+' requests');assert.equal(s.asked(),1);
+});
+run('a stop before the first sign of life still reaches OpenAI',{text:()=>new Promise(()=>{})},async s=>{
+  const real=fetch,stop=new AbortController();let open='sk-test';s.ai.key=()=>open;
+  globalThis.fetch=async(...a)=>{const r=await real(...a);if(/responses$/.test(a[0]))await new Promise(r=>setTimeout(r,150));return r;};
+  try{const p=code(s.ask({signal:stop.signal})),t=Date.now();await new Promise(r=>setTimeout(r,40));stop.abort();assert.equal(await p,'stopped');assert.ok(Date.now()-t<120,'felt at once');open='';await new Promise(r=>setTimeout(r,350));}finally{globalThis.fetch=real;}
+  assert.equal(s.seen.filter(x=>/\/cancel$/.test(x.url)).length,1,'also when the account has been locked meanwhile');
+});
+run('a resumed question is never asked anew',{text:()=>'x'},async s=>{
+  assert.equal(await code(s.ask({resume:true,slot:{get:async()=>null,set:async()=>{}}})),'openai_gone');assert.equal(s.asked(),0);
+});
+run('a round of questions that all fail is followed by new ones',{quiz_check:b=>solve(b,{'Question 1':{rival:0},'Question 2':{rival:0}}),quiz_why:fine},async s=>{
+  let n=0;s.script.quiz=()=>({questions:n++?[q(3),q(4)]:[q(1),q(2)]});const turns=[],kept=new Map();
+  const tool={pause:1,respond:o=>{const k=JSON.stringify([o.kind,o.tier,o.turn||0,o.input]);turns.push(k);return s.ai.respond({...o,slot:{get:async()=>kept.get(k),set:async v=>{kept.set(k,v);}}});}};
+  const r=await T.quiz(tool,{id:'j',lang:'yue',count:2,context:{targets:[{id:'1A1.1'}]}});assert.deepEqual(r.questions.map(x=>x.en),['Question 3','Question 4']);assert.equal(n,2);assert.equal(new Set(turns).size,turns.length,'no two calls take the same answer');
 });

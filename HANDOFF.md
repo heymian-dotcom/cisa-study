@@ -112,7 +112,9 @@ for t in app screens offline sync account stale; do node tests/$t.cjs & done; wa
 
 - 账户只属于 CISA。记录是 `cisa_ai_lock_v1`，登录中的状态是 `cisa_ai_open_v1`。同一个 github.io 网址下还有 CIA 等其他应用，它们有自己的账户和密钥。**不要读写它们的记录，也不要共用。** `tests/lock.test.cjs` 会查。
 - `lock.js`：随机钥匙加密密钥（`box`），这把钥匙再由「密码（PBKDF2，60 万次）＋ passkey 的 PRF 值」算出的钥匙包住（`wrap`），都用 AES-GCM。少一样就解不开。登录后的内容在内存，iPhone 和 iPad 另放在该分页的 `sessionStorage`，因为 iOS 会在背景重新载入网页。
-- 登录码（`CISA-AI-1.`）就是加密了的整个账户。另一台装置贴一次，再用同一个密码和 passkey 打开，之后不再需要。GitHub 同步令牌放在加密部分里一起带走。passkey 不能参与加密时（`gate`），不提供登录码，因为那样只剩密码保护。
+- 登录码（`CISA-AI-1.`）就是加密了的整个账户。另一台装置贴一次，再用同一个密码和 passkey 打开，之后不再需要。GitHub 同步令牌放在加密部分里一起带走。
+- passkey 不能参与加密就拒绝注册，没有较弱的入口。只能留在一台装置的 passkey（例如部分 Windows Hello）会在注册时说明，也不提供登录码，所以有 iPhone 的人应该先在 iPhone 注册。
+- 上锁时把时间写进记录，被 iOS 收起的分页重新载入时也会锁上。
 - Safari 只接受点击当下的 passkey 请求，`make`、`finish`、`open`、`join` 之前不能有 `await`。
 
 **规则**
@@ -128,6 +130,8 @@ for t in app screens offline sync account stale; do node tests/$t.cjs & done; wa
 
 **长工作和断线**
 
+- 提问凭工作名称接回，只接回，不会重新问。出题等多步工作凭内容接回，每一轮出题有自己的编号。串流里的 `keepalive` 不是回答的位置，不能当作 `starting_after`。
+- 只有开锁和上锁会重画 AI 页面。其他改动（例如另一个分页改设定）不能打断进行中的工作。
 - 回答用 Responses API 的 `background` 加 `stream`。手机锁屏或断线后，凭回答编号和 `starting_after` 接回，不会重复收费。编号记在 IndexedDB `slots`，重新载入后也接得上，九分钟内有效（OpenAI 约保留十分钟）。
 - 出题的选项次序由工作名称决定，重做时问的是完全相同的题，才能认回已付费的回答。
 - 停止会送到 OpenAI 的 `cancel`。中途停止的回答和录音按估算计入用量。

@@ -33,7 +33,7 @@ const script={
       await p.addInitScript(()=>{window.tracks=[];const g=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);navigator.mediaDevices.getUserMedia=async x=>{if(window.micDelay)await new Promise(r=>setTimeout(r,window.micDelay));const m=await g(x);window.tracks.push(...m.getTracks());return m;};});
       const cdp=await c.newCDPSession(p);
       await cdp.send('WebAuthn.enable');
-      const {authenticatorId}=await cdp.send('WebAuthn.addVirtualAuthenticator',{options:{protocol:'ctap2',ctap2Version:'ctap2_1',hasPrf:true,transport:'internal',hasResidentKey:true,hasUserVerification:true,isUserVerified:true,automaticPresenceSimulation:true}});
+      const {authenticatorId}=await cdp.send('WebAuthn.addVirtualAuthenticator',{options:{protocol:'ctap2',ctap2Version:'ctap2_1',hasPrf:true,defaultBackupEligibility:true,transport:'internal',hasResidentKey:true,hasUserVerification:true,isUserVerified:true,automaticPresenceSimulation:true}});
       await p.goto(home);await p.waitForSelector('#coach');
       return {c,p,cdp,authenticatorId,errors,go:h=>p.evaluate(x=>CISA.go(x),h),shot:async n=>{if(shots)await p.screenshot({path:shots+n+'.png',fullPage:true});}};
     };

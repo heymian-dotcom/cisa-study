@@ -227,7 +227,7 @@ async function quiz(ai, { id, lang: l, context, count = 5, about }, signal, step
   for (let round = 0; round < 3 && kept.length < want; round++) try {
     step(round ? 'more' : 'write');
     const need = Math.min(10, want - kept.length + 1);
-    const made = await patient(() => ai.respond({ kind: 'quiz', effort: 'high', max: 60_000, schema: QUIZ, signal, input: [
+    const made = await patient(() => ai.respond({ kind: 'quiz', turn: round, effort: 'high', max: 60_000, schema: QUIZ, signal, input: [
       { role: 'developer', content: WRITER + (about ? '\nThe learner about themselves, for choosing settings:\n' + clip(about, 600) : '') },
       user(material({ ...context, already_written: kept.map(q => q.en) })), user(`Write ${need} questions. Spread them over the decision points.`)] }));
     model = made.model;

@@ -5,10 +5,10 @@ const assert=require('node:assert/strict'),test=require('node:test'),{webcrypto:
 const source=fs.readFileSync(__dirname+'/../lock.js','utf8'),PASS='four odd words here',KEY='sk-proj-'+'a1B2'.repeat(12);
 const store=()=>{const m=new Map();return {getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k),map:m};};
 /** Passkeys that follow the owner to every device, as iCloud Keychain does. */
-function keychain({prf=true}={}){
+function keychain({prf=true,moves=true}={}){
   const keys=new Map(),log=[];
   return {keys,log,credentials:{
-    async create({publicKey:o}){const id=randomBytes(16);keys.set(id.toString('base64'),randomBytes(32));log.push(o);return {rawId:id,response:{getTransports:()=>['internal','hybrid']},getClientExtensionResults:()=>({prf:{enabled:prf}})};},
+    async create({publicKey:o}){const id=randomBytes(16);keys.set(id.toString('base64'),randomBytes(32));log.push(o);return {rawId:id,response:{getTransports:()=>['internal','hybrid'],getAuthenticatorData(){const a=new Uint8Array(37);a[32]=0x45|(moves?8:0);return a.buffer;}},getClientExtensionResults:()=>({prf:{enabled:prf}})};},
     async get({publicKey:o}){
       const id=Buffer.from(o.allowCredentials[0].id).toString('base64'),k=keys.get(id);log.push(o);
       if(!k)throw Object.assign(Error('x'),{name:'NotAllowedError'});
@@ -68,8 +68,19 @@ test('a newer code takes the place of the old account on that device, a wrong on
   assert.equal(await kind(pc.L.join(next,PASS)),'password');await pc.L.open(PASS);assert.equal(pc.L.keys().openai.key,KEY,'the old account still stands');
   await pc.L.join(next,'another set of words');assert.equal(pc.L.keys().openai.key,KEY+'NEW');pc.L.shut();assert.equal(await kind(pc.L.open(PASS)),'password');
 });
-test('a passkey that cannot encrypt gives no login code',async()=>{
-  const d=await registered(keychain({prf:false}));assert.equal(d.L.info().mode,'gate');assert.throws(()=>d.L.code(),{kind:'single'});
+test('there is no weaker way in: a passkey that cannot encrypt makes no account',async()=>{
+  const d=device(keychain({prf:false})),draft=await d.L.make(PASS);assert.equal(await kind(d.L.finish(draft)),'weakkey');assert.equal(d.L.state(),'new');assert.equal(d.local.map.size,0);assert.equal(d.L.plain,undefined);
+  const good=await registered(keychain());for(const mode of ['gate','password']){good.local.setItem('cisa_ai_lock_v1',JSON.stringify({...JSON.parse(good.local.map.get('cisa_ai_lock_v1')),mode}));assert.equal(good.reload().L.state(),'new');}
+});
+test('a passkey that stays on this device says so before it is used, and gives no code',async()=>{
+  const chain=keychain({moves:false}),d=device(chain,{ua:'Windows'}),draft=await d.L.make(PASS);assert.equal(draft.moves,false);
+  await d.L.finish(draft);assert.equal(d.L.info().moves,false);assert.throws(()=>d.L.code(),{kind:'fixed'});
+  assert.equal((await device(keychain()).L.make(PASS)).moves,true);
+});
+test('locking by hand reaches a tab the phone has put away, and a shorter time reaches every tab',async()=>{
+  const chain=keychain(),one=await registered(chain),two=device(chain,{local:one.local});await two.L.open(PASS);await new Promise(r=>setTimeout(r,5));
+  one.L.shut();assert.equal(two.reload().L.state(),'locked');assert.equal(two.L.state(),'locked');
+  await new Promise(r=>setTimeout(r,5));await two.L.open(PASS);assert.equal(two.reload().L.state(),'open','and it opens again');
 });
 test('it locks by itself, and a reload keeps it open only on a phone',async()=>{
   const chain=keychain(),phone=await registered(chain),pc=await registered(chain,{ua:'Windows'});

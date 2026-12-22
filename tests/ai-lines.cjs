@@ -31,7 +31,7 @@ const script={key:KEY,
     // Waits of half a minute and more pass thirty times faster.
     await p.addInitScript(()=>{const st=window.setTimeout;window.setTimeout=(f,t,...a)=>st(f,t>=30000?t/30:t,...a);});
     const cdp=await c.newCDPSession(p);await cdp.send('WebAuthn.enable');
-    await cdp.send('WebAuthn.addVirtualAuthenticator',{options:{protocol:'ctap2',ctap2Version:'ctap2_1',hasPrf:true,transport:'internal',hasResidentKey:true,hasUserVerification:true,isUserVerified:true,automaticPresenceSimulation:true}});
+    await cdp.send('WebAuthn.addVirtualAuthenticator',{options:{protocol:'ctap2',ctap2Version:'ctap2_1',hasPrf:true,defaultBackupEligibility:true,transport:'internal',hasResidentKey:true,hasUserVerification:true,isUserVerified:true,automaticPresenceSimulation:true}});
     const go=h=>p.evaluate(x=>CISA.go(x),h),redraw=()=>p.evaluate(()=>CISA.rerender({preserveScroll:true}));
     const spoken=()=>s.seen.filter(x=>x.event?.type==='response.create').length,hold=()=>{let open;gate=new Promise(r=>{open=()=>{gate=null;r();};});return open;};
     await p.goto(origin+'/cisa-study/#/ai/new');await p.waitForSelector('#ai-pass');const press=()=>p.locator('.ai-login .primary').click();
@@ -48,6 +48,20 @@ const script={key:KEY,
     assert.equal(s.asked(),calls+1,'asked once');
     await redraw();assert.equal(await p.locator('.ai-it').count(),2,'a redraw keeps the conversation');
     await p.locator('#ai-new').click();await p.waitForFunction(()=>!document.querySelector('.ai-it'));ok('an answer survives a reload and a redraw');
+
+    // The same after a reload that also locked the account, with a picture and a search.
+    const halted=()=>s.seen.filter(x=>/\/cancel$/.test(x.url||'')).length,none=halted();open=hold();calls=s.asked();
+    await p.locator('[type=file]').setInputFiles({name:'a.png',mimeType:'image/png',buffer:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==','base64')});await p.waitForSelector('.ai-photo:not([hidden])');
+    await p.locator('[data-search]').click();await p.locator('.ai-form textarea').fill('呢張圖');await p.locator('[data-send]').click();await p.waitForTimeout(500);
+    await p.evaluate(()=>sessionStorage.removeItem('cisa_ai_open_v1'));await p.reload();await p.waitForSelector('#ai-pass');await p.locator('#ai-pass').fill(PASS);await press();await p.waitForSelector('.ai-me');open();
+    await p.waitForFunction(()=>document.querySelector('.ai-it')?.innerText.includes('答案喺度'));assert.equal(s.asked(),calls+1,'asked once');assert.equal(halted(),none,'signing in does not stop it');
+    assert.equal(await p.locator('[data-search]').getAttribute('aria-pressed'),'true');
+    // Another tab changes a setting while an answer is on its way.
+    const q=await c.newPage(),inside=await p.evaluate(()=>sessionStorage.getItem('cisa_ai_open_v1'));await q.addInitScript(x=>{if(!sessionStorage.getItem('given')){sessionStorage.setItem('given','1');sessionStorage.setItem('cisa_ai_open_v1',x);}},inside);await q.goto(origin+'/cisa-study/#/ai');await q.waitForFunction(()=>StudyAI.on());
+    open=hold();calls=s.asked();await p.locator('.ai-form textarea').fill('另一頁');await p.locator('[data-send]').click();await p.waitForTimeout(400);await q.evaluate(()=>StudyAI.lock.setMinutes(30));await p.waitForTimeout(300);open();
+    await p.waitForFunction(()=>document.querySelectorAll('.ai-it').length===2&&!document.querySelector('.ai-it .ai-wait'));assert.equal(s.asked(),calls+1);assert.equal(halted(),none);
+    await q.evaluate(()=>StudyAI.lock.shut());await p.waitForSelector('#ai-pass');await p.reload();await p.waitForSelector('#ai-pass');await q.close();
+    await p.locator('#ai-pass').fill(PASS);await press();await p.waitForFunction(()=>StudyAI.on());ok('signing in, a second tab and a picture lose nothing');
 
     await go('#/ai/quiz');await p.locator('#ai-count').selectOption('3');open=hold();const stops=()=>s.seen.filter(x=>/\/cancel$/.test(x.url||'')).length,before=stops();
     await p.locator('#ai-write').click();await p.waitForTimeout(300);await redraw();open();await p.waitForSelector('[data-pick]');assert.equal(stops(),before);

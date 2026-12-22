@@ -126,11 +126,19 @@ class OpenAI{
    * The answer is made in the background at OpenAI, so a locked phone or a broken line
    * loses nothing: it is picked up by its id. `slot` keeps that id across a reload.
    */
-  async respond({kind,tier='deep',effort='medium',input,schema,search,max=40000,signal,onText=()=>{},onLine=()=>{},slot}){
+  respond(o){
+    const work=this.#respond(o),{signal}=o;
+    // A stop is felt at once. The work itself goes on just long enough to tell OpenAI.
+    return new Promise((ok,no)=>{signal?.addEventListener('abort',()=>no(new Fail('stopped')),{once:true});work.then(ok,no);});
+  }
+  // `resume`: only pick up what was asked before, never ask anew.
+  async #respond({kind,tier='deep',effort='medium',input,schema,search,max=40000,signal,onText=()=>{},onLine=()=>{},slot,resume}){
+    if(signal?.aborted)throw new Fail('stopped');
     await this.spend.open();
     const old=await slot?.get(),had=this.models(),all=MODELS[tier],fit=all.filter(m=>had.includes(m)),list=had.length&&fit.length?fit:all;
     if(old?.id)try{return await this.#background({id:old.id,model:old.model},{kind,schema,signal,onText,onLine,slot});}
-    catch(e){if(e.code!=='openai_gone')throw e;}
+    catch(e){if(e.code!=='openai_gone'||resume)throw e;}
+    if(resume)throw new Fail('openai_gone');
     for(const [n,model] of list.entries()){
       const body={model,input,store:false,max_output_tokens:max,reasoning:{effort},
         ...(schema&&{text:{format:{type:'json_schema',name:kind,strict:true,schema}}}),
@@ -152,23 +160,33 @@ class OpenAI{
     }
   }
   async #background({id='',model,body},o){
-    const s={id,seq:-1,said:'',aside:new Set(),refused:false,done:null},began=Date.now(),{kind,signal,onText,onLine,slot}=o;
+    const s={id,seq:-1,said:'',aside:new Set(),refused:false,done:null},began=Date.now(),auth=this.#headers(),{kind,signal,onText,onLine,slot}=o;
     // A picture counts by its size on screen, not by its length in the request.
     const size=body?JSON.stringify(body).replace(/data:image[^"]+/g,'x'.repeat(3000)).length:4000,lost=()=>this.spend.add(kind,guess(model,size,s.said.length,(Date.now()-began)/1000));
     let tries=0,hidden=0;
     while(!s.done){
+      const sent=Date.now();
       try{
-        const poll=tries>2&&s.id,r=!s.id?await this.#fetch('responses',{json:{...body,background:true,stream:true},signal}):
+        // The first request is not cut off by a stop: its id is needed to stop the answer itself.
+        const poll=tries>2&&s.id,r=!s.id?await this.#fetch('responses',{json:{...body,background:true,stream:true}}):
           await this.#fetch('responses/'+encodeURIComponent(s.id)+(poll?'':'?stream=true'+(s.seq>=0?'&starting_after='+s.seq:'')),{signal,ask:false});
         if(poll){
           const x=await r.json();
           if(['queued','in_progress'].includes(x.status)){await this.pause(2000);if(Date.now()-began>18e5)throw new Fail('openai_down');}else s.done=x;
-        }else{tries=0;await this.#events(r,s,e=>{if(s.id&&!s.kept){s.kept=true;slot?.set({id:s.id,model});}},onText,signal);}
+        }else await this.#events(r,s,()=>{
+          tries=0;
+          if(!s.id||s.kept)return;
+          s.kept=true;slot?.set({id:s.id,model});
+          if(signal?.aborted)throw new Fail('stopped');
+          signal?.addEventListener('abort',r.cut,{once:true});
+        },onText,signal);
       }catch(e){
-        if(signal?.aborted||e.code==='signin'){await this.#cancel(s,model,kind,lost);throw signal?.aborted?new Fail('stopped'):e;}
+        if(signal?.aborted||e.code==='signin'){await this.#cancel(s,model,kind,lost,auth);throw signal?.aborted?new Fail('stopped'):e;}
         if(s.id&&e.status===404){await slot?.set(null);throw new Fail('openai_gone');}
         if(e.code==='offline'||s.id&&e.code==='openai_down'){
-          if(++tries>9){await lost();throw e;}
+          if(++tries>9){if(s.id)await lost();throw e;}
+          // It may have reached OpenAI before the line broke.
+          if(!s.id&&Date.now()-sent>1000)await lost();
           onLine();await this.online(signal);await this.pause(Math.min(8000,600*tries));
           continue;
         }
@@ -195,6 +213,8 @@ class OpenAI{
           rest=rest.slice(i+2);
           if(!data||data==='[DONE]')continue;
           const e=JSON.parse(data);
+          // These count the connection, not the answer. They must not move the place to go on from.
+          if(e.type==='keepalive')continue;
           if(Number.isInteger(e.sequence_number)){if(e.sequence_number<=s.seq)continue;s.seq=e.sequence_number;}
           if(e.response?.id&&!s.id)s.id=e.response.id;
           seen(e);
@@ -210,10 +230,10 @@ class OpenAI{
     finally{r.cut();}
   }
   // Stopping has to reach OpenAI, or the answer is written and billed for nobody.
-  async #cancel(s,model,kind,lost){
+  async #cancel(s,model,kind,lost,auth){
     if(!s.id)return lost();
     try{
-      const r=await fetch(this.home+'responses/'+encodeURIComponent(s.id)+'/cancel',{method:'POST',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer',headers:this.#headers()}),x=await r.json();
+      const r=await fetch(this.home+'responses/'+encodeURIComponent(s.id)+'/cancel',{method:'POST',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer',headers:auth}),x=await r.json();
       if(!x.usage)throw 0;
       await this.spend.add(kind,textCost(model,x.usage));
     }catch{await lost();}
@@ -333,7 +353,10 @@ class OpenAI{
    */
   converse(start){
     const LONGEST=30*60000,SILENT=3*60000,FATAL=/quota|billing|limit_exceeded|api_key|unsupported_country|session_expired|model_not/;
-    const line={readyState:0,fault:null,onopen:null,onmessage:null,onclose:null,onerror:null},tell=x=>{if(line.readyState===1)line.onmessage?.({data:x instanceof ArrayBuffer?x:JSON.stringify(x)});};
+    const line={readyState:0,fault:null,onopen:null,onmessage:null,onclose:null,onerror:null},tell=x=>{if(line.readyState!==1)return;if(early)early.push(x);else line.onmessage?.({data:x instanceof ArrayBuffer?x:JSON.stringify(x)});};
+    // talk.js takes hold of the line only after it has opened. What comes sooner waits.
+    let early=[];
+    const begin=()=>{const wait=early||[];early=null;tell({type:'ready'});wait.forEach(tell);};
     let up=null,item='',bytes=0,talking=false,cuts=0,idle,over=false;
     const stop=()=>{over=true;clearTimeout(longest);clearTimeout(idle);};
     // A reply cut off in the middle is still billed. Give OpenAI a moment to say how much.
@@ -346,6 +369,7 @@ class OpenAI{
       if(over)return;
       stop();
       if(line.readyState===0){line.fault=new Fail(code||'stopped');line.readyState=3;hangUp();return line.onerror?.();}
+      if(early)begin();
       tell({type:code?'error':'end',...(code&&{error:code})});
       line.readyState=3;hangUp();line.onclose?.();
     };
@@ -407,8 +431,7 @@ class OpenAI{
             output:{format:{type:'audio/pcm',rate:24000},voice:start.voice}}}});
           send({type:'response.create',response:{instructions:instructions+'\n\n# Now\n'+opening[start.mode]}});
           line.readyState=1;line.onopen?.();
-          // talk.js takes hold of the line first.
-          setTimeout(()=>tell({type:'ready'}),0);
+          setTimeout(begin,0);
           awake();
         };
       }catch(e){end(e.code||'server');}

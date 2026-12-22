@@ -25,7 +25,7 @@ async function start(script={},{tls=false,origin='*'}={}){
     if(at==='/v1/models'){seen.push({url:at,auth});return good?send(200,{data:(script.models||MODELS).map(id=>({id}))}):send(401,{error:{code:'invalid_api_key',message:'Incorrect API key provided'}},true);}
     // The real service leaves the header out here, so a browser sees only a failed connection.
     if(!good)return send(401,{error:{code:'invalid_api_key'}});
-    const i=faults.findIndex(f=>at.startsWith(f.path)&&(!f.method||f.method===req.method)),fault=i<0?null:faults.splice(i,1)[0];
+    const i=faults.findIndex(f=>at.startsWith(f.path)&&(!f.stream||req.method==='POST'||url.searchParams.has('stream'))),fault=i<0?null:faults.splice(i,1)[0];
     if(fault?.how==='drop'){seen.push({url:at,dropped:true});return res.destroy();}
     if(at==='/v1/audio/transcriptions'){
       seen.push({url:at,auth,form:raw.toString('latin1')});
@@ -70,8 +70,11 @@ async function start(script={},{tls=false,origin='*'}={}){
     return r;
   }
   function stream(res,r,after,fault){
-    res.writeHead(200,{'content-type':'text/event-stream',...open});
+    res.writeHead(200,{'content-type':'text/event-stream',...open});res.flushHeaders();
     let next=after+1,sent=0;
+    if(fault&&fault.after===0){setTimeout(()=>res.destroy(),10);return;}
+    // Signs of life count on a counter of their own.
+    for(let i=0;i<(script.keepalive||0);i++)res.write('data: '+JSON.stringify({type:'keepalive',sequence_number:i})+'\n\n');
     const flush=()=>{
       while(next<r.events.length){
         const e=r.events[next++];

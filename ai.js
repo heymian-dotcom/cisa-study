@@ -60,7 +60,7 @@ window.StudyAI=(()=>{
   const listeners=new Set(),emit=()=>{for(const f of listeners)f();};
   L.watch(emit);
   // What this device has learnt about the key: the models it may use and how to ask them.
-  const notes=()=>{const k=mine(),n=read(NOTES);return k&&n.at===k.at?n:{at:k?.at,models:[],way:k?.route==='chat'?'chat':''};};
+  const notes=()=>{const k=mine(),n=read(NOTES);return k&&n.at===k.at?n:{at:k?.at,models:[]};};
   const learn=x=>write(NOTES,{...notes(),...x});
   let asking=null;
   function lookUp(){
@@ -77,8 +77,8 @@ window.StudyAI=(()=>{
     await test.respond({kind:'check',tier:'second',effort:'low',max:25000,signal,input:[{role:'user',content:'Reply with the single word: ready'}]});
     const at=Date.now();
     // Short, because the login code carries it.
-    await L.change(keys=>{keys.openai={key,route:way==='chat'?'chat':'',at};});
-    write(NOTES,{at,models,way,seen:at});
+    await L.change(keys=>{keys.openai={key,at};});
+    write(NOTES,{at,models,way,wayAt:at,seen:at});
     emit();
   }
 
@@ -117,7 +117,7 @@ window.StudyAI=(()=>{
     await visible();
     if(navigator.onLine===false&&!signal?.aborted)await new Promise(ok=>{addEventListener('online',ok,{once:true});signal?.addEventListener('abort',ok,{once:true});});
   };
-  const ai=new OpenAI({key:()=>mine()?.key||'',spend,online,pause,touch:L.touch,models:()=>notes().models||[],way:{get:()=>notes().way,set:way=>learn({way})}});
+  const ai=new OpenAI({key:()=>mine()?.key||'',spend,online,pause,touch:L.touch,models:()=>notes().models||[],way:{get:()=>{const n=notes();return Date.now()-n.wayAt<864e5?n.way:'';},set:way=>learn({way,wayAt:Date.now()})}});
 
   // Keeps the screen on while something runs. The first request must follow a tap at once.
   let lock=null,holders=0;
@@ -151,8 +151,8 @@ window.StudyAI=(()=>{
   // that a job started again after a reload picks up what is already paid for.
   const FRESH=9*60000,digest=async x=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(x))))].slice(0,12).map(b=>b.toString(16).padStart(2,'0')).join('');
   async function sweep(){for(const k of await slots.keys())if(!(Date.now()-(await slots.get(k))?.at<FRESH))await slots.del(k);}
-  const slot=(job,o)=>{
-    const place=digest([o.kind,o.tier,o.input]).then(h=>job+':'+h);
+  const slot=(job,o,one)=>{
+    const place=one?Promise.resolve(job+':'):digest([o.kind,o.tier,o.turn||0,o.input]).then(h=>job+':'+h);
     return {get:async()=>{const x=await slots.get(await place).catch(()=>null);return x&&Date.now()-x.at<FRESH?x:null;},
       set:async v=>{try{const k=await place;v?await slots.set(k,{...v,at:Date.now()}):await slots.del(k);}catch{}}};
   };
@@ -171,11 +171,11 @@ window.StudyAI=(()=>{
     try{
       id||=path==='/v1/make'?await pending.name(data):name9();
       sweep().catch(()=>{});
-      const more={signal,onLine:()=>on({type:'again'})},tool={pause:4000,respond:o=>ai.respond({...more,...o,slot:slot(id,o)})},b={...data,id,about:await about()};
+      const more={signal,onLine:()=>on({type:'again'})},tool={pause:4000,respond:o=>ai.respond({...more,...o,slot:slot(id,o,path==='/v1/tutor')})},b={...data,id,about:await about()};
       let r;
       if(path==='/v1/check')r=await ai.check(on,signal);
       else if(path==='/v1/tutor'){
-        const {text,model,links}=await tool.respond({kind:b.kind,input:T.talk(b),effort:b.deep?'high':b.kind==='ask'?'low':'medium',max:b.deep?60000:40000,search:b.search?T.SOURCES:undefined,onText:text=>on({type:'text',text})});
+        const {text,model,links}=await tool.respond({kind:b.kind,resume:!!b.resume,input:T.talk(b),effort:b.deep?'high':b.kind==='ask'?'low':'medium',max:b.deep?60000:40000,search:b.search?T.SOURCES:undefined,onText:text=>on({type:'text',text})});
         r={text,by:model,links};
       }else{
         const out=b.kind==='quiz'?await T.quiz(tool,b,signal,step=>on({type:'step',step})):await T.job(tool,b,signal);
