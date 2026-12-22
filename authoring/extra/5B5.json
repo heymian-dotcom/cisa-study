@@ -27,7 +27,7 @@
    [
     "关闭客户系统并重设所有密码",
     "Shut down the customer system and reset all passwords",
-    "外泄属实而且仍在继续时，可能需要这样做。目前没有依据，停用系统会先影响看诊。",
+    "外泄属实而且仍在继续时，可能需要这样做。目前没有依据，停用系统会先影响接诊。",
     "This might be right if the leak is real and still under way. There is no basis for it yet, and a shutdown would disrupt patient visits."
    ]
   ],

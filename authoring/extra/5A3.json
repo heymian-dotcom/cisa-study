@@ -1,0 +1,295 @@
+[
+ {
+  "o": "a",
+  "d": 1,
+  "l": 1,
+  "zh": "有人用偷来的密码登录一家航空公司的机组门户，看到的页面都在该机组成员的权限之内。访问过程的哪一步失效了？",
+  "en": "Someone used a stolen password to log in to an airline's crew portal and saw only pages that the crew member is allowed to see. Which step of the access process failed?",
+  "opts": [
+   [
+    "认证",
+    "Authentication",
+    "系统没有验出登录的人不是本人，问题在认证。显示的页面与该成员的权限一致，所以授权照常运作。再加一类因素，单凭密码就进不去。",
+    "The system did not notice that the person was not the crew member, so authentication failed. The pages shown matched the member's rights, so authorization worked. With a second kind of factor, the password alone would not have been enough."
+   ],
+   [
+    "授权",
+    "Authorization",
+    "授权决定登录后能看什么。冒用者看到的没有超出该成员的权限，这一步没有出错。",
+    "Authorization decides what can be seen after login. The impostor saw nothing beyond the member's rights, so this step did its job."
+   ],
+   [
+    "识别",
+    "Identification",
+    "识别只是用用户名说明自己是谁。用户名本身有效，核实真假是下一步的工作。",
+    "Identification only states who someone is through a user name. The name was valid, and checking whether the claim is true is the next step."
+   ],
+   [
+    "问责",
+    "Accountability",
+    "问责靠日志追查谁做了什么。日志会记错人，但那是认证失效带来的后果。",
+    "Accountability uses logs to trace who did what. The log will name the wrong person, but that follows from the failed authentication."
+   ]
+  ],
+  "refs": [
+   "ISO27001",
+   "ZERO_TRUST"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 1,
+  "zh": "下面四种登录方式中，哪一种属于真正的多因素认证？",
+  "en": "Which of the following login methods is true multifactor authentication?",
+  "opts": [
+   [
+    "智能卡加指纹",
+    "A smart card and a fingerprint",
+    "智能卡是持有的，指纹是本身的，属于两类因素。偷到卡的人没有指纹，仍然进不去。智能卡加安全密钥虽有两件东西，却都是持有的。",
+    "A smart card is something you have and a fingerprint is something you are, which makes two kinds. A thief with the card still lacks the fingerprint. A smart card and a security key are two items, but both are things you have."
+   ],
+   [
+    "智能卡加安全密钥",
+    "A smart card and a security key",
+    "两样都是持有的东西，放在同一个包里会一起丢失，只算一类因素。",
+    "Both are things a person has. Kept in the same bag, they would be lost together, so they count as one kind of factor."
+   ],
+   [
+    "指纹加面部识别",
+    "A fingerprint and a face scan",
+    "两样都是人体特征，属于同一类因素。这样做可以提高识别的准确度。",
+    "Both are physical traits, so they are the same kind of factor. Using them together can improve recognition accuracy."
+   ],
+   [
+    "密码加安全问题",
+    "A password and a security question",
+    "两样都是知道的内容，一次诈骗就可能同时套出，只算一类因素。",
+    "Both are things a person knows, and one scam could obtain them together. They are one kind of factor."
+   ]
+  ],
+  "refs": [
+   "ISO27001"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 3,
+  "l": 2,
+  "zh": "两家厂商推销面部识别门禁。一家只公布严格设置下的误识率，另一家只公布宽松设置下的误拒率。要比较两台设备的整体准确度，最应索取什么数据？",
+  "en": "Two vendors offer facial recognition door systems. One quotes only the false acceptance rate at a strict setting, and the other quotes only the false rejection rate at a loose setting. Which data should the buyer request to compare overall accuracy?",
+  "opts": [
+   [
+    "两台设备各自的相等错误率",
+    "The equal error rate of each device",
+    "设置越严误识率越低，越松误拒率越低，两家都只挑了好看的数字。相等错误率取两种错误相等的那一点，可以在同一尺度上比较，越低越准确。",
+    "A strict setting lowers false acceptance and a loose one lowers false rejection, so each vendor chose the figure that flatters it. The equal error rate is taken where the two errors meet, which puts both devices on the same scale. Lower is more accurate."
+   ],
+   [
+    "两台设备在宽松设置下的误识率",
+    "The false acceptance rate of each at a loose setting",
+    "同一设置下比较误识率有一定意义，但看不到误拒，也无法确定两家的“宽松”是否相同。",
+    "Comparing false acceptance at one setting has some value, but it ignores false rejection, and one vendor's 'loose' may differ from the other's."
+   ],
+   [
+    "两台设备在严格设置下的误拒率",
+    "The false rejection rate of each at a strict setting",
+    "误拒率说明员工会遇到多少不便，没有反映设备会不会放进外人。",
+    "False rejection shows how much inconvenience staff would face. It does not show how often outsiders get in."
+   ],
+   [
+    "两台设备每分钟能识别的人数",
+    "The number of people each can process per minute",
+    "识别速度影响排队时间，值得在选购时考虑，但与准确度是两回事。",
+    "Speed affects waiting time and matters when buying, but it is separate from accuracy."
+   ]
+  ],
+  "refs": [
+   "ISO27001"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 3,
+  "l": 3,
+  "zh": "一座主题乐园用指纹核对年票持有人，约 4% 的真正持票人被拒，入口排队 40 分钟。误放一名外人，乐园只损失一张门票。哪项建议最合适？",
+  "en": "A theme park checks annual pass holders by fingerprint. About 4% of genuine holders are refused, and the line at the entrance takes 40 minutes. Letting in one wrong person costs the park only one ticket. What is the BEST recommendation?",
+  "opts": [
+   [
+    "适度放宽设置，接受略高的误识率",
+    "Loosen the setting somewhat and accept slightly more false acceptance",
+    "误放的损失小，误拒却影响大量游客。按风险衡量，用少量误识换取更快入场是合理的。若保护的是保险库或药品库，取舍就会相反。",
+    "False acceptance costs little here, while false rejection affects many visitors. Weighing the risks, a few more wrong admissions are a fair price for faster entry. For a vault or a drug store the choice would go the other way."
+   ],
+   [
+    "维持现有设置，由职员逐一核对被拒者",
+    "Keep the setting and have staff check each refused visitor by hand",
+    "人工核对适合药品库这类高风险地点。这里被拒的人很多，逐一核对会令队伍更长。",
+    "A manual check suits high-risk places such as a drug store. With so many visitors refused, checking each one would lengthen the line."
+   ],
+   [
+    "进一步收紧设置，把误识率降到最低",
+    "Tighten the setting further to bring false acceptance to a minimum",
+    "收紧会令更多真正的持票人被拒，为了省下几张门票，排队会更久。",
+    "A tighter setting would refuse even more genuine holders and lengthen the wait, all to save a few tickets."
+   ],
+   [
+    "维持现有设置，因为误识属于安全问题",
+    "Keep the setting because false acceptance is a security matter",
+    "误识确实关乎安全，但严格到什么程度，要看外人进来会造成多大损失。",
+    "False acceptance does concern security, but how strict to be depends on the loss an outsider could cause."
+   ]
+  ],
+  "refs": [
+   "ISO27001",
+   "RISK_FRAMEWORKS"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 4,
+  "l": 2,
+  "zh": "一家便利店集团有 4,000 名收银员，工作内容相同，人员流动频繁，每周都要开通和停用大量账户。哪种授权方式最合适？",
+  "en": "A convenience store group has 4,000 cashiers who all do the same work. Turnover is high, and many accounts are opened and closed every week. Which way of granting access is MOST suitable?",
+  "opts": [
+   [
+    "把权限设给收银角色，再把人放进去",
+    "Assign rights to a cashier role and place people in it",
+    "这是基于角色的访问控制。岗位相同，权限只需设定一次，入职放进角色，离职移出即可。按属性判断更灵活，但规则复杂，这里用不着。",
+    "This is role-based access control. With identical jobs, rights are set once, and people are added on joining and removed on leaving. Attribute rules are more flexible, but their complexity is not needed here."
+   ],
+   [
+    "按时间、地点和设备逐次判断访问",
+    "Judge each access by time, place and device",
+    "这是基于属性的做法，适合同一岗位的人在不同条件下权限不同的情况。",
+    "This is the attribute-based approach. It suits cases where people in the same job need different access under different conditions."
+   ],
+   [
+    "由各店店长自行决定分享哪些权限",
+    "Let each store manager decide which rights to share with staff",
+    "这是自主访问控制，适合一般协作文件。几百名店长各自决定，权限很快就不一致。",
+    "This is discretionary access control, which suits ordinary shared files. With hundreds of managers deciding, rights would soon differ from store to store."
+   ],
+   [
+    "给功能贴保密标签，与人员许可比对",
+    "Label functions by sensitivity and compare them with staff clearances",
+    "这是强制访问控制，适合军事和涉密资料，用在收银工作上过于严格。",
+    "This is mandatory access control. It suits military and classified material and is too rigid for checkout work."
+   ]
+  ],
+  "refs": [
+   "ISO27001"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 5,
+  "l": 2,
+  "zh": "一家快递公司的调岗申请表只有“新增权限”一栏。审计师抽查 50 名调岗员工，发现 38 人仍保留旧岗位的权限。哪项改进最能消除原因？",
+  "en": "A courier company's job transfer form has a field only for new access. In a sample of 50 transferred employees, the auditor finds that 38 still hold rights from their old jobs. Which improvement BEST removes the cause?",
+  "opts": [
+   [
+    "在调岗流程中加入收回旧权限的步骤",
+    "Add removal of old access to the transfer process",
+    "流程只问要加什么，旧权限自然没有人处理。把收回写进流程，每次调岗都会触发。先清理这 38 人有必要，但下一批调岗的人仍会重复同样的问题。",
+    "The process asks only what to add, so nobody deals with old rights. Once removal is a step, every transfer triggers it. Cleaning up these 38 is necessary, but the next group to transfer would have the same problem."
+   ],
+   [
+    "立即收回这 38 名员工的旧岗位权限",
+    "Remove the old rights of these 38 employees at once",
+    "这一步能马上降低风险，应当去做，但只处理了结果，没有改变产生问题的流程。",
+    "This lowers the risk right away and should be done, but it treats the result and leaves the process unchanged."
+   ],
+   [
+    "由新岗位的主管确认新增权限是否合适",
+    "Have the new manager confirm that each new right is suitable",
+    "确认新增权限可以防止给得过多。问题出在旧权限，新主管未必知道它们存在。",
+    "Confirming new rights prevents granting too much. The trouble is with old rights, which the new manager may not even know about."
+   ],
+   [
+    "每年请各部门主管复核一次员工的权限",
+    "Have managers review the access of their staff once a year",
+    "定期复核能找出遗漏，属于事后检查。两次复核之间，旧权限可能保留近一年。",
+    "A regular review finds what was missed, but after the fact. Old rights could remain for almost a year between reviews."
+   ]
+  ],
+  "refs": [
+   "ISO27001",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 5,
+  "l": 2,
+  "zh": "审计师比对系统账户与人事名单，发现 6 名离职员工的账户仍可使用，其中最早的已离职四个月。审计师接下来最应做什么？",
+  "en": "An auditor compares system accounts with HR records and finds that the accounts of 6 former employees still work. The earliest of them left four months ago. What should the auditor do NEXT?",
+  "opts": [
+   [
+    "查明这些账户在离职后有没有登录过",
+    "Find out whether the accounts were used after departure",
+    "账户仍可使用已是控制缺陷，有没有被用过决定影响有多大。先查登录记录，才能判断严重程度并如实报告。停用账户由管理层执行。",
+    "Working accounts are already a control deficiency, and whether they were used decides how serious the effect is. Login records come first so that the auditor can judge severity and report accurately. Management is the one to disable the accounts."
+   ],
+   [
+    "亲自停用这 6 个账户，再继续审计",
+    "Disable the 6 accounts personally and continue the audit",
+    "账户应尽快停用，但要通知管理层去做。审计师直接改动系统会损害客观性。",
+    "The accounts should be disabled soon, but by management after being told. Changing the system personally would impair the auditor's objectivity."
+   ],
+   [
+    "直接向审计委员会报告发生了舞弊",
+    "Report directly to the audit committee that fraud has occurred",
+    "目前只知道账户没有停用，没有证据显示有人滥用，下舞弊结论为时过早。",
+    "So far it is known only that the accounts were not disabled. There is no evidence of misuse, so a conclusion of fraud is premature."
+   ],
+   [
+    "请人事部门重新编制离职人员的名单",
+    "Ask HR to prepare the list of former employees again",
+    "名单若有疑点可以核实。这里没有迹象显示名单有误，重编不能说明影响。",
+    "A doubtful list can be checked. Nothing suggests that this one is wrong, and a new list would not show the effect."
+   ]
+  ],
+  "refs": [
+   "ISO27001",
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 6,
+  "l": 3,
+  "zh": "一套老式电话交换机只支持一个管理员账户，由五名工程师共用，三年内无法更换。在此期间，哪项措施最能查明每次操作是谁做的？",
+  "en": "An old telephone switch supports only one administrator account, which five engineers share. It cannot be replaced for three years. In the meantime, which measure would BEST show who performed each action?",
+  "opts": [
+   [
+    "由特权访问工具按个人身份借出密码",
+    "Lend the password to named engineers through a privileged access tool",
+    "工具记下谁在何时借用，并录下操作，共用账户也能对应到个人。归还后更换密码，别人不能私下再用。登记簿靠自觉填写，漏写或写错都难以发现。",
+    "The tool records who borrowed the password and when and captures the session, so even a shared account can be tied to a person. Changing the password on return stops private reuse. A logbook relies on honesty, and omissions are hard to spot."
+   ],
+   [
+    "在交换机旁放登记簿，由工程师填写",
+    "Keep a logbook beside the switch for engineers to fill in",
+    "登记簿在没有工具时可以作为临时补充，但远程登录或有意隐瞒时就没有记录。",
+    "A logbook can help for a time when no tool exists, but remote logins or deliberate misuse would leave no entry."
+   ],
+   [
+    "每月更换共用的密码，并通知五名工程师",
+    "Change the shared password every month and inform all five engineers",
+    "定期更换能挡住已经离开的人。五个人仍知道同一个密码，日志还是分不出是谁。",
+    "Regular changes keep out people who have left. Five engineers would still know the same password, and the log could not tell them apart."
+   ],
+   [
+    "只让两名最资深的工程师继续使用账户",
+    "Let only the two most senior engineers keep using the account",
+    "人数减少可以降低滥用的机会，但两个人共用，仍无法证明某次操作是哪一位做的。",
+    "Fewer users mean fewer chances of misuse. With two people sharing, it still cannot be shown which one took an action."
+   ]
+  ],
+  "refs": [
+   "ISO27001",
+   "ITAF1205"
+  ]
+ }
+]

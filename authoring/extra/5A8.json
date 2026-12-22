@@ -39,8 +39,8 @@
   "o": "b",
   "d": 2,
   "l": 2,
-  "zh": "编程考试平台把考生提交的程序和试题库放在同一台主机的不同容器里。考生的程序来历不明。哪项安排最能防止试题库受到影响？",
-  "en": "A programming exam platform runs code submitted by candidates and its question bank in separate containers on one host. The submitted code cannot be trusted. Which arrangement would BEST keep the question bank safe?",
+  "zh": "编程考试平台把考生提交的程序和试题库放在同一台主机的不同容器里。考生提交的程序未必安全。哪项安排最能防止试题库受到影响？",
+  "en": "A programming exam platform runs code submitted by candidates and its question bank in separate containers on one host. The submitted code cannot be assumed safe. Which arrangement would BEST keep the question bank safe?",
   "opts": [
    [
     "让考生的程序改在另一组虚拟机上运行",

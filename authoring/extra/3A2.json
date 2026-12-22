@@ -1,0 +1,291 @@
+[
+ {
+  "o": "a",
+  "d": 1,
+  "l": 2,
+  "zh": "家具制造商的管理层已比较几个方案，认为减少错发货值得投资，并选中手持扫描器。仓库的无线网络能否同时支持 500 台扫描器，没有人说得清。应由哪项工作回答这个问题？",
+  "en": "A furniture maker's management has compared several alternatives, agrees that fewer shipping errors justify the spending, and prefers handheld scanners. Nobody can say whether the warehouse wireless network could support 500 scanners at once. Which piece of work should answer that?",
+  "opts": [
+   [
+    "可行性研究",
+    "Feasibility study",
+    "为什么投资已经说清楚，剩下的疑问是现有网络做不做得到。可行性研究负责检验方案能否实现，结果再写回业务论证，供批准人参考。",
+    "The reason for investing is already settled. What remains is whether the current network can cope. A feasibility study tests whether a plan can be carried out, and its result then goes into the business case for the approver."
+   ],
+   [
+    "业务论证",
+    "Business case",
+    "业务论证说明投资理由并比较方案，这部分已经完成。网络能否承受要靠技术检验，结果出来后才更新论证。",
+    "The business case gives the reasons for investing and compares alternatives, which has been done. Network capacity needs a technical test, and the case is updated once the result is known."
+   ],
+   [
+    "差异分析",
+    "Fit-gap analysis",
+    "差异分析比较套装软件的功能与业务需求差多少，用来决定买不买、改多少，不检验网络容量。",
+    "A fit-gap analysis compares the functions of packaged software with business requirements. It guides buying and modification and does not test network capacity."
+   ],
+   [
+    "敏感性分析",
+    "Sensitivity analysis",
+    "敏感性分析改变使用率、成本等假设，看财务结果会怎样变化，不能证明网络是否够用。",
+    "A sensitivity analysis changes assumptions such as usage or cost to see how the financial result moves. It cannot show whether the network is sufficient."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 2,
+  "zh": "评估外卖平台的新派单系统时，哪一项发现最能说明技术可行性有问题？",
+  "en": "During the evaluation of a new dispatch system for a food delivery platform, which finding MOST clearly casts doubt on technical feasibility?",
+  "opts": [
+   [
+    "按预计的单量试跑，响应远慢于规定",
+    "At the expected order volume, response is far slower than required",
+    "技术可行性问的是技术能不能达到所需的表现。预计单量下达不到规定的速度，说明系统本身做不到。骑手不方便操作时，系统可能完全正常，问题在使用方式。",
+    "Technical feasibility asks whether the technology can perform as needed. Missing the required speed at normal volume means the system itself falls short. When couriers struggle to use a screen, the system may work perfectly and the problem lies in how it is used."
+   ],
+   [
+    "骑手戴着头盔骑车，不方便点击屏幕",
+    "Couriers in helmets find it hard to tap the screen while riding",
+    "系统可以运行，但用户在实际工作中用不起来，这属于运营可行性。",
+    "The system works, but users cannot operate it in their real working conditions. That is a question of operational feasibility."
+   ],
+   [
+    "供应商要在春节旺季过后才能够交付",
+    "The vendor cannot deliver until after the holiday peak season",
+    "赶不上业务需要的日期，属于进度可行性，技术本身未必有问题。",
+    "Missing the date the business needs is a schedule feasibility problem. The technology itself may be perfectly sound."
+   ],
+   [
+    "每年的订阅费用高于可节省的人工费",
+    "The annual subscription costs more than the labor it would save",
+    "成本高于收益属于经济可行性。系统做得到，但不划算。",
+    "Cost above benefit is an economic feasibility problem. The system can do the job but is not worth the price."
+   ]
+  ],
+  "refs": [
+   "SDLC"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 3,
+  "l": 1,
+  "zh": "用回收期比较投资方案，最主要的局限是什么？",
+  "en": "What is the MAIN limitation of comparing investments by payback period?",
+  "opts": [
+   [
+    "不反映收回投资以后的收益",
+    "It ignores benefits received after the investment is recovered",
+    "回收期只算到收回本金那一刻。两个方案同样两年收回，一个随即结束，另一个再赚五年，回收期却完全一样，所以还要看净现值。",
+    "Payback stops counting once the original outlay is recovered. Two plans may both pay back in two years while one ends there and the other earns for five more. Payback shows no difference, so NPV is needed as well."
+   ],
+   [
+    "要先选定一个合适的折现率",
+    "It requires an appropriate discount rate to be chosen first",
+    "这是净现值的难处。简单的回收期用每年净收益直接计算，不需要折现率。",
+    "Choosing the rate is a difficulty with NPV. Simple payback is calculated straight from annual net benefits and needs no discount rate."
+   ],
+   [
+    "不显示资金会被占用多长时间",
+    "It does not show how long the money will be tied up",
+    "这正是回收期能回答的问题，所以资金紧张的公司会特别重视它。",
+    "This is exactly what payback does show, which is why companies short of cash pay particular attention to it."
+   ],
+   [
+    "要求各个方案的投资额相同",
+    "It requires all alternatives to have the same outlay",
+    "投资额不同也可以计算和比较回收期。看不出规模差别确实是缺点，但计算时没有这个前提。",
+    "Payback can be calculated and compared for outlays of any size. It does hide differences in scale, but equal outlays are not a condition for using it."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 3,
+  "l": 3,
+  "zh": "茶饮公司向银行借款更换点单系统，贷款两年内须用项目收益还清，公司没有其他资金来源。甲方案一年半收回投资，净现值 80 万元。乙方案三年半收回，净现值 210 万元。应选哪个？",
+  "en": "A tea shop company is borrowing from a bank to replace its ordering system. The loan must be repaid from project returns within two years, and the company has no other source of cash. Plan A pays back in 1.5 years with an NPV of $0.8 million. Plan B pays back in 3.5 years with an NPV of $2.1 million. Which should it choose?",
+  "opts": [
+   [
+    "甲，因为能在贷款到期前收回资金",
+    "Plan A, because it recovers the cash before the loan is due",
+    "资金充足时应选净现值较高的方案。这里还款期限是硬性条件，乙要三年半才收回投资，到第二年末无力还款，再高的净现值也等不到。甲符合期限，净现值也大于零。",
+    "With ample cash, the higher NPV would win. Here the repayment date is a hard limit. Plan B recovers its cost only after three and a half years, so the company would default before the value arrived. Plan A meets the date and still has a positive NPV."
+   ],
+   [
+    "乙，因为净现值较高，创造更多价值",
+    "Plan B, because its higher NPV creates more value",
+    "只比较价值时这个理由成立，但它假设公司撑得到收益出现。这里两年内要还清贷款，乙做不到。",
+    "This would be right if value were the only issue. It assumes the company survives until the benefits arrive, and Plan B cannot repay the loan within two years."
+   ],
+   [
+    "甲，因为回收期较短，创造更多价值",
+    "Plan A, because a shorter payback creates more value",
+    "选择对了，理由不对。回收期只说明多快收回钱，创造多少价值要看净现值，而乙的净现值更高。",
+    "The choice is right but the reason is wrong. Payback shows only how fast cash returns. Value is measured by NPV, and Plan B has the higher one."
+   ],
+   [
+    "乙，因为回收期较长，收益更加持久",
+    "Plan B, because a longer payback means longer-lasting benefits",
+    "回收期长只表示收回投资较慢，并不说明收益会持续多久。",
+    "A long payback means only that the outlay is recovered slowly. It says nothing about how long benefits will last."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 4,
+  "l": 2,
+  "zh": "哪一项理由最能支持自行开发系统，而不购买现成的软件？",
+  "en": "Which of the following is the STRONGEST reason to build a system in-house rather than buy packaged software?",
+  "opts": [
+   [
+    "系统支持的流程独特，是赢得客户的关键",
+    "The process it supports is distinctive and wins customers",
+    "自行开发工期长，还要长期维护，只有流程能带来竞争优势、现成软件又做不到时才值得。人手有空或省下年费都是短期好处，抵不过多年的维护责任。",
+    "Building takes longer and brings years of maintenance. That is worthwhile only when the process gives a competitive edge that packaged products cannot support. Spare staff or saved fees are short-term gains that do not outweigh the long commitment."
+   ],
+   [
+    "内部的开发人员目前有空，可以立即动工",
+    "In-house developers are free now and can start at once",
+    "人手有空影响何时动工，但以后每年都要有人维护和升级，不能单凭眼前的闲置决定。",
+    "Spare capacity affects when work could start. Someone must still maintain and upgrade the system every year, so idle time today is a weak basis."
+   ],
+   [
+    "现成的软件每年都要付维护费，长期较贵",
+    "Packaged software carries annual maintenance fees that add up",
+    "自行开发同样有维护成本，往往更高。要用总拥有成本比较，不能只看一方的年费。",
+    "In-house systems also have maintenance costs, often higher ones. The comparison should use total cost of ownership and not one side's fees alone."
+   ],
+   [
+    "员工习惯现有的界面，不想改变操作方法",
+    "Staff are used to the current screens and do not want to change",
+    "使用习惯可以用培训和变革管理处理。为了保留旧界面而自行开发，代价太大。",
+    "Habits can be handled with training and change management. Building a system merely to keep familiar screens is too costly."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 2,
+  "zh": "养老院集团已了解市场上的主要产品，打算下周请四家供应商来演示。护理、财务和 IT 部门对系统要做什么说法不一，评分表也还没有拟定。首先应做什么？",
+  "en": "A nursing home group knows the main products on the market and plans to have four vendors demonstrate theirs next week. The care, finance and IT departments disagree on what the system should do, and no scoring sheet has been drafted. What should be done FIRST?",
+  "opts": [
+   [
+    "由各部门商定需求，写成文件",
+    "Have the departments agree on written requirements",
+    "需求是评分标准的依据。各部门还没有共识，先定权重也不知道该给什么打分，演示就会反过来左右需求，结果偏向最会展示的一家。",
+    "Requirements are the basis for scoring. Without agreement, nobody knows what the weights should apply to, and the demonstrations would shape the requirements in favor of whichever vendor presents best."
+   ],
+   [
+    "为四场演示拟定评分项目和权重",
+    "Draft the scoring items and weights for the four demonstrations",
+    "评分表必须在演示前定好，但要以已经商定的需求为基础，所以排在后一步。",
+    "A scoring sheet must be ready before the demonstrations, but it has to rest on agreed requirements, so it comes one step later."
+   ],
+   [
+    "向更多供应商发出信息征询书",
+    "Send a request for information to more vendors",
+    "信息征询书用来了解市场。集团已经清楚有哪些产品，目前不清楚的是自己要什么。",
+    "A request for information is for exploring the market. The group already knows the products. What it does not know is what it needs."
+   ],
+   [
+    "核实四家供应商的财务和现有客户",
+    "Check the finances and current customers of the four vendors",
+    "尽职调查适合用在评分领先的供应商上。需求未定就逐家核查，会花很多工夫，也无从判断是否合适。",
+    "Due diligence is best applied to the leading vendors after scoring. Doing it now takes much effort and cannot show whether any of them fits."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 6,
+  "l": 1,
+  "zh": "花店连锁的会员平台项目进行到一半，管理层正考虑要不要停止。作这个决定时，哪一笔钱属于沉没成本？",
+  "en": "A florist chain is halfway through building a membership platform, and management is deciding whether to stop. Which amount is a sunk cost in this decision?",
+  "opts": [
+   [
+    "已经付清且不能退还的设计费",
+    "Design fees already paid and not refundable",
+    "这笔钱无论继续还是停止都收不回来，对两种选择没有差别，所以不应影响决定。违约金虽然也是损失，却只在停止时才发生。",
+    "This money cannot be recovered whether the project continues or stops. It makes no difference between the choices and should not affect the decision. A penalty is also a loss, but it arises only if the project stops."
+   ],
+   [
+    "提前终止合同时须付的违约金",
+    "The penalty payable if the contract is ended early",
+    "违约金只有选择停止才要付，是停止方案的成本，必须计入比较。",
+    "The penalty is paid only if management stops. It is a cost of that choice and has to be included in the comparison."
+   ],
+   [
+    "完成余下功能所需要的开发费",
+    "Development fees needed for the remaining features",
+    "这笔钱还没有花，停止就可以省下，要与继续所得的收益比较。",
+    "This money has not been spent and is saved by stopping. It should be weighed against the benefits of continuing."
+   ],
+   [
+    "明年续租云端服务器的使用费",
+    "Cloud server charges for renewal next year",
+    "续租费是将来的支出，可以因决定而避免，属于继续方案的成本。",
+    "Renewal charges lie in the future and can be avoided. They count as a cost of continuing."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 6,
+  "l": 3,
+  "zh": "牙科诊所集团的预约系统项目按期推进，也没有超支，下周过阶段关口。上月集团收购了一家同业，对方现有的预约系统足以供两家使用。审计师最应建议管理层在关口前做什么？",
+  "en": "A dental clinic group's appointment system project is on schedule and within budget, with a stage gate next week. Last month the group acquired a competitor whose current appointment system could serve both companies. What is the auditor's BEST recommendation to management before the gate?",
+  "opts": [
+   [
+    "更新业务论证，把沿用对方的系统列为方案",
+    "Update the business case, adding use of the acquired system as an option",
+    "收购改变了投资的前提，也多出一个可能便宜得多的选择。按期和不超支只说明执行得好，不能说明余下的投资仍然值得，所以要先重新比较再决定。",
+    "The acquisition changed the basis for the investment and added an option that may cost far less. Being on time and within budget shows good execution, not that the remaining spending is still worthwhile. The options need to be compared again first."
+   ],
+   [
+    "按计划通过关口，因为进度和成本都达标",
+    "Pass the gate as planned, since schedule and cost are on target",
+    "进度和成本达标是关口要看的一部分。关口还要确认预期收益仍然成立，而这个前提已经改变。",
+    "Schedule and cost are part of a gate review. The gate must also confirm that the expected benefits still hold, and that premise has changed."
+   ],
+   [
+    "立即停止项目，改用对方现有的预约系统",
+    "Stop the project now and move to the acquired appointment system",
+    "停止可能是最后的结论，但对方系统的迁移成本、容量和余下寿命都没有评估，现在下结论太早。",
+    "Stopping may turn out to be right. The migration cost, capacity and remaining life of the other system have not been assessed, so the conclusion is premature."
+   ],
+   [
+    "暂停项目，等两家公司的整合全部完成",
+    "Suspend the project until the two companies are fully integrated",
+    "无限期暂停会继续产生人员和合同费用。现有资料已经足够开始重新比较，不必等整合结束。",
+    "An open-ended pause keeps running up staff and contract costs. There is enough information to start comparing the options without waiting for integration to end."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "ITAF1205"
+  ]
+ }
+]

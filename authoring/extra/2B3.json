@@ -1,0 +1,295 @@
+[
+{
+ "o": "a",
+ "d": 1,
+ "l": 3,
+ "zh": "税务局的目标是十天内办完退税，两年来每季度都达到。用来预示这个目标的关键绩效指标（KPI）是系统自动预审的比例，同期一直只有 60%，低于 90% 的要求。管理层首先应做什么？",
+ "en": "A tax office aims to complete refunds within ten days and has met this goal every quarter for two years. The key performance indicator (KPI) meant to predict it is the share of refunds prechecked automatically. That share has stayed at 60% throughout, below the required 90%. What should management do FIRST?",
+ "opts": [
+  [
+   "评估这项 KPI 与退税目标是否真有关联",
+   "Review whether this KPI really drives the refund goal",
+   "KPI 的价值在于预示目标能否达到。两年来它一直偏低，目标却照样实现，说明两者的关系可能很弱。先弄清这一点，才知道应改善预审，还是换一项指标。",
+   "A KPI is useful because it predicts whether a goal will be met. This one has been low for two years while the goal was met anyway, so the link may be weak. Settling that first shows whether to improve prechecks or choose another measure."
+  ],
+  [
+   "投入资金，把自动预审的比例提高到 90%",
+   "Invest in raising the share of automatic prechecks to 90%",
+   "KPI 确实影响目标时，落后就应补救。现在看不出提高比例能带来什么，先花钱可能得不到实际改善。",
+   "When a KPI does affect the goal, a shortfall calls for action. Here nothing shows what a higher share would bring, and the money might buy no real improvement."
+  ],
+  [
+   "把退税目标视为没有达到，并向上级汇报",
+   "Treat the refund goal as missed and report this upward",
+   "目标有没有达到，要看十天内办完的比例，也就是关键目标指标（KGI）。过程指标落后，不会推翻已经实现的结果。",
+   "Whether the goal was met is shown by the share completed within ten days, which is the key goal indicator (KGI). A lagging process measure does not undo a result already achieved."
+  ],
+  [
+   "改以自动预审的比例作为退税服务的目标",
+   "Make the share of automatic prechecks the goal of the service",
+   "预审只是手段，退税人关心的是多久收到钱。把手段当作目标，可能预审做得多，退税却变慢。",
+   "Prechecks are only a means. Taxpayers care about how soon the money arrives, and a service aimed at prechecks could do more of them and still pay more slowly."
+  ]
+ ],
+ "refs": [
+  "COBIT"
+ ]
+},
+{
+ "o": "a",
+ "d": 2,
+ "l": 1,
+ "zh": "企业设置关键风险指标（KRI），最主要的作用是什么？",
+ "en": "What is the PRIMARY purpose of a key risk indicator (KRI)?",
+ "opts": [
+  [
+   "提早提示某项风险正在上升",
+   "To give early notice that a risk is rising",
+   "KRI 的价值在于提早。例如已停止支持的设备增多，在遭到入侵之前就能看出可能性上升。KPI 说明流程做得怎样，流程达标时风险仍可能上升。",
+   "A KRI is valuable because it is early. A growing number of unsupported devices, for example, shows that a break-in is becoming more likely before one happens. A KPI describes how a process performed, and risk can rise even while the process meets its target."
+  ],
+  [
+   "显示某个流程是否达到要求",
+   "To show whether a process meets its requirements",
+   "这是 KPI 的作用，例如补丁按时安装的比例。它关心流程表现，不直接说明风险走向。",
+   "That is the role of a KPI, such as the share of patches installed on time. It concerns process performance and does not directly show where risk is heading."
+  ],
+  [
+   "说明业务目标到年底有没有实现",
+   "To show whether a business goal was met by year-end",
+   "这是关键目标指标（KGI）的作用。它衡量结果，事后才知道，来不及用来预警。",
+   "That is the role of a key goal indicator (KGI). It measures the result and is known only afterward, too late for a warning."
+  ],
+  [
+   "记录已发生的损失以便向保险索赔",
+   "To record past losses for insurance claims",
+   "损失记录有助于估计可能性和办理索赔，但损失已经发生，失去了预警的意义。",
+   "Loss records help in estimating likelihood and making claims. The loss has already occurred by then, so the warning value is gone."
+  ]
+ ],
+ "refs": [
+  "RISK_FRAMEWORKS",
+  "COBIT"
+ ]
+},
+{
+ "o": "c",
+ "d": 3,
+ "l": 1,
+ "zh": "在 IT 平衡计分卡中，下列哪项指标属于企业贡献这个角度？",
+ "en": "In an IT balanced scorecard, which of the following measures belongs to the corporate contribution perspective?",
+ "opts": [
+  [
+   "IT 项目已实现预期效益的比例",
+   "Share of expected IT project benefits achieved",
+   "企业贡献看 IT 给业务带来多少价值，效益有没有实现正好回答这个问题。变更成功率提高虽然对业务有利，但它衡量的是 IT 流程本身，属于卓越运营。",
+   "Corporate contribution asks how much value IT brings to the business, and benefits achieved answer that. A better change success rate helps the business too, but it measures an IT process and belongs to operational excellence."
+  ],
+  [
+   "系统变更上线后没有出错的比例",
+   "Share of system changes released without errors",
+   "变更是否稳定，反映 IT 流程的质量，属于卓越运营。",
+   "Stable changes reflect the quality of IT processes, which is operational excellence."
+  ],
+  [
+   "业务员工对 IT 服务台的满意评分",
+   "Business staff's satisfaction score for the help desk",
+   "满意评分反映使用者怎样看待服务，属于用户导向。",
+   "A satisfaction score reflects how the people served see the service, which is user orientation."
+  ],
+  [
+   "完成数据分析课程的 IT 人员比例",
+   "Share of IT staff who finished a data analysis course",
+   "课程为以后的需要培养能力，当年未必带来收益，属于未来导向。",
+   "The course builds ability for later needs and may bring no benefit this year, which places it under future orientation."
+  ]
+ ],
+ "refs": [
+  "COBIT"
+ ]
+},
+{
+ "o": "c",
+ "d": 3,
+ "l": 2,
+ "zh": "一家农产品出口商准备建立 IT 平衡计分卡。IT 主管买了工具，打算从自带的 200 项指标中，为四个角度各挑几项。首先应做什么？",
+ "en": "An exporter of farm produce is about to build an IT balanced scorecard. The IT head has bought a tool and plans to pick a few of its 200 built-in measures for each of the four perspectives. What should be done FIRST?",
+ "opts": [
+  [
+   "了解业务战略，与业务部门定出目标",
+   "Learn the business strategy and set goals with the business",
+   "四个角度的指标都要从业务目标推出。先挑现成指标，得到的只是容易收集的数字，未必反映公司想达到什么。",
+   "Measures for all four perspectives come from business goals. Starting with ready-made ones yields figures that are easy to collect but may say nothing about what the company wants to achieve."
+  ],
+  [
+   "检查每个角度的指标数目是否相同",
+   "Check that each perspective has the same number of measures",
+   "四个角度都要照顾，但不必数目相同。指标多少取决于目标，而目标还没有定出来。",
+   "All four perspectives need attention, though not in equal numbers. How many measures are needed depends on goals that have not been set."
+  ],
+  [
+   "测试工具能不能自动收集所需数据",
+   "Test whether the tool can collect the data automatically",
+   "自动收集能提高数据可靠性，等选定指标后再测试。现在还不知道需要哪些数据。",
+   "Automatic collection makes data more reliable and is worth testing once measures are chosen. At this point nobody knows which data is needed."
+  ],
+  [
+   "向同业取得计分卡，参考其中的指标",
+   "Obtain scorecards from peers and draw on their measures",
+   "同业的做法可以启发思路，但对方的战略和业务不同，照搬的指标未必适合自己。",
+   "Peers' practice can offer ideas. Their strategy and business differ, so borrowed measures may not fit."
+  ]
+ ],
+ "refs": [
+  "COBIT"
+ ]
+},
+{
+ "o": "b",
+ "d": 4,
+ "l": 2,
+ "zh": "公交公司的到站预报去年有 88% 准确，管理层便把今年的目标定为 88%。乘客调查显示，准确率低于 95% 时，多数人不再使用预报。审计师最应建议什么？",
+ "en": "A bus company's arrival predictions were 88% accurate last year, so management set this year's target at 88%. A passenger survey shows that most people stop using the predictions when accuracy falls below 95%. What is the auditor's BEST recommendation?",
+ "opts": [
+  [
+   "根据乘客的需要，重新制定目标",
+   "Reset the target according to what passengers need",
+   "去年的 88% 是基线，只说明起点。目标要反映业务需要，预报没有人用，达标也没有意义。一年内做不到 95%，可以分阶段提高。",
+   "Last year's 88% is the baseline and shows only the starting point. A target should reflect business need, and meeting it means little if nobody uses the predictions. If 95% is out of reach in one year, it can be approached in stages."
+  ],
+  [
+   "保留目标，因为它与去年一致",
+   "Keep the target because it matches last year's result",
+   "基线用来衡量有没有进步。把它当作目标，等于认为现况已经足够，而乘客并不这样看。",
+   "The baseline is for measuring progress. Using it as the target implies that current performance is good enough, and passengers disagree."
+  ],
+  [
+   "改用其他公交公司的平均准确率",
+   "Use the average accuracy of other bus companies",
+   "同业平均说明自己处在什么位置。如果同业也只有九成，达到平均仍留不住乘客。",
+   "The peer average shows relative position. If peers manage only 90%, reaching the average would still not keep passengers."
+  ],
+  [
+   "再收集一年数据，然后制定目标",
+   "Gather another year of data and then set a target",
+   "数据太少时，延长基线可以提高可靠性。这里的基线已经清楚，缺的是与需要挂钩的目标。",
+   "A longer baseline helps when data is thin. Here the baseline is clear, and what is missing is a target tied to need."
+  ]
+ ],
+ "refs": [
+  "COBIT",
+  "ITSM"
+ ]
+},
+{
+ "o": "d",
+ "d": 5,
+ "l": 3,
+ "zh": "软件公司的服务台报告，97% 的工单在八小时内解决，客户却抱怨常常等上几天。审计师得知，工单标为“等待客户回复”时会停止计时。下一步最应做什么？",
+ "en": "A software company's help desk reports that 97% of tickets are resolved within eight hours, yet customers complain of waiting for days. The auditor learns that the clock stops when a ticket is marked “waiting for customer.” What should the auditor do NEXT?",
+ "opts": [
+  [
+   "抽查停止计时的工单，核实理由是否属实",
+   "Sample paused tickets and verify the reason for the pause",
+   "停止计时可以是合理的，关键在于有没有被滥用。核对与客户的往来记录，就能判断 97% 是否可信，也能估计客户真正等了多久。",
+   "Pausing the clock can be legitimate. What matters is whether it is abused. Checking the correspondence shows whether the 97% can be trusted and how long customers really waited."
+  ],
+  [
+   "建议取消停止计时，所有时间都计算在内",
+   "Recommend ending the pause so that all time is counted",
+   "还不知道有没有滥用，就下结论太早。客户迟迟不回复的时间全部算入，也会使数字失真。",
+   "Nobody knows yet whether the pause is abused, so this is premature. Counting the time customers take to reply would also distort the figure."
+  ],
+  [
+   "建议提高目标，要求 99% 在八小时内解决",
+   "Recommend a higher target of 99% within eight hours",
+   "计时方法若有漏洞，提高目标只会使人更常使用停止计时，客户的等候不会缩短。",
+   "If the timing method has a loophole, a higher target would encourage more pausing and customers would wait just as long."
+  ],
+  [
+   "请服务台主管书面解释停止计时的规定",
+   "Ask the help desk manager for a written explanation of the rule",
+   "解释有助于了解规定的用意，但只说明应当怎样做。实际有没有照做，要看工单记录。",
+   "An explanation helps to show what the rule is for, but it describes only what should happen. Ticket records show what did happen."
+  ]
+ ],
+ "refs": [
+  "ITAF1205",
+  "ITSM"
+ ]
+},
+{
+ "o": "b",
+ "d": 5,
+ "l": 2,
+ "zh": "下列哪项做法最能保证 IT 绩效报告中的数据可靠？",
+ "en": "Which of the following BEST ensures that the data in IT performance reports is reliable?",
+ "opts": [
+  [
+   "系统自动收集，并由独立人员抽查",
+   "Automatic collection with sample checks by independent staff",
+   "自动收集减少人工填写的错误和改动，再由被考核部门以外的人核对原始记录，可以发现选择性排除。两者合起来，比部门主管签字更可靠。",
+   "Automatic collection cuts down on errors and changes from manual entry. People outside the unit being measured can then check source records and spot selective exclusions. Together these are stronger than a manager's signature."
+  ],
+  [
+   "由被考核部门的主管签字确认数据",
+   "Sign-off on the data by the head of the unit measured",
+   "签字明确了责任，但主管的表现正由这些数据评定，未必会主动指出不利的错误。",
+   "A signature makes someone responsible. The manager is judged by these very figures, though, and may not volunteer unfavorable errors."
+  ],
+  [
+   "每月固定日期发布，并保存各期报告",
+   "Release on a fixed date each month with past issues kept",
+   "定期发布和存档方便跟踪趋势。准时发出的报告，数字同样可能是错的。",
+   "Regular release and filing make trends easier to follow. A report that comes out on time can still contain wrong figures."
+  ],
+  [
+   "以图表呈现，并列出全年的变化趋势",
+   "Presentation in charts with the trend for the full year",
+   "图表帮助读者理解数据，但不会改善数据本身的准确程度。",
+   "Charts help readers understand the data but do nothing for its accuracy."
+  ]
+ ],
+ "refs": [
+  "ITAF1205",
+  "COBIT"
+ ]
+},
+{
+ "o": "d",
+ "d": 6,
+ "l": 2,
+ "zh": "数据中心的夜班运维员每月收到给管理层看的绩效摘要，内容是各季度的平均值。要帮助这些运维员及时处理故障，最应提供什么？",
+ "en": "Night-shift operators at a data center receive the monthly performance summary written for management, which shows quarterly averages. What would help the operators MOST in dealing with faults promptly?",
+ "opts": [
+  [
+   "按系统列出、随时更新的告警明细",
+   "Alert details for each system, updated continuously",
+   "运维员要决定马上处理哪一台设备，需要当下的明细。平均值和趋势适合 IT 管理层判断方向，对今晚的故障没有帮助。",
+   "Operators must decide which device to deal with right now, so they need current detail. Averages and trends help IT management see direction but are no help with tonight's fault."
+  ],
+  [
+   "附有同业比较的季度可用率趋势",
+   "Quarterly availability trends with peer comparisons",
+   "这类内容适合 IT 管理层评价整体表现和决定改进重点，夜班人员无法据此行动。",
+   "This suits IT management when judging overall performance and choosing priorities. The night shift could not act on it."
+  ],
+  [
+   "列明重大风险和待批事项的简报",
+   "A briefing on major risks and items awaiting approval",
+   "这是董事会和高级管理层需要的内容。运维员没有审批这些事项的职责。",
+   "That is what the board and senior management need. Approving such items is not the operators' job."
+  ],
+  [
+   "改为每周发送一次的同一份摘要",
+   "The same summary, sent every week instead of every month",
+   "发送得更勤，内容仍是平均值，看不出哪个系统现在出了问题。",
+   "More frequent delivery does not change the content. Averages still would not show which system is in trouble now."
+  ]
+ ],
+ "refs": [
+  "COBIT",
+  "ITSM"
+ ]
+}
+]

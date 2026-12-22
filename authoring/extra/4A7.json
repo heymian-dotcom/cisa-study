@@ -8,7 +8,7 @@
   "opts": [
    [
     "新员工需要开通共享盘的权限",
-    "A new employee needs access to the department shared drive",
+    "A new employee needs access to the shared drive",
     "服务没有中断，用户只是需要一项平常的服务，按审批和开通步骤办理即可。共享盘原来能用、现在打不开，才属于需要恢复的故障。",
     "Nothing has failed. The user needs a routine service that follows an approval and setup procedure. If a drive that used to work could no longer be opened, there would be a service to restore."
    ],

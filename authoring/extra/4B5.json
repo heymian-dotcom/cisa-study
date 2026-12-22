@@ -1,0 +1,294 @@
+[
+ {
+  "o": "a",
+  "d": 1,
+  "l": 1,
+  "zh": "一条海底隧道的通风监控系统停机不能超过 2 分钟，也几乎不能丢失数据。哪种恢复站点最符合要求？",
+  "en": "The ventilation control system of an undersea tunnel can be down for no more than 2 minutes and can lose almost no data. Which type of recovery site BEST meets this need?",
+  "opts": [
+   [
+    "镜像站点",
+    "Mirrored site",
+    "镜像站点与主站点相同，数据实时同步，数分钟甚至更短时间内就能接手，两个要求都能满足。热站设备虽然齐全，仍要先载入最新数据。",
+    "A mirrored site is identical to the primary and synchronized in real time, so it can take over in minutes or less and meets both needs. A hot site is fully equipped but must first load the latest data."
+   ],
+   [
+    "热站",
+    "Hot site",
+    "热站一般在数小时内启用，适合容许停机几小时的系统，达不到 2 分钟。",
+    "A hot site is usually ready within hours. It suits systems that can stop for that long, not for 2 minutes."
+   ],
+   [
+    "温站",
+    "Warm site",
+    "温站只有网络和部分设备，要补齐设备和数据，通常需要数小时到数天。",
+    "A warm site has a network and some equipment. Completing the rest and loading data takes hours to days."
+   ],
+   [
+    "移动站点",
+    "Mobile site",
+    "移动站点装在车上，可以开到需要的地方，但运送和接线都要时间。",
+    "A mobile site can be driven to where it is needed, but transport and connection take time."
+   ]
+  ],
+  "refs": [
+   "NIST_CP"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 2,
+  "zh": "两家地方报社约定，任何一方受灾时可以借用对方的机房。审计师的哪项发现最令这份协议不可靠？",
+  "en": "Two regional newspapers agree that either may use the other's computer room after a disaster. Which audit finding MOST undermines this agreement?",
+  "opts": [
+   [
+    "双方的服务器平时都已接近满载",
+    "Both papers' servers already run close to capacity",
+    "互惠协议最弱的地方是没有预留容量。双方平时已接近满载，受灾一方的系统搬过去也运行不了。其他安排可以事先商定，容量不足则使协议落空。",
+    "The main weakness of a reciprocal agreement is that no capacity is set aside. With both near their limits, the stricken paper's systems could not run at the other site. Other details can be settled in advance, but a lack of capacity defeats the agreement."
+   ],
+   [
+    "协议没有订明借用机房的收费标准",
+    "The agreement sets no fee for using the room",
+    "收费不明可能引起争议，可以事后协商，不影响系统能否运行。",
+    "An unclear fee could lead to a dispute and can be settled later. It does not affect whether the systems can run."
+   ],
+   [
+    "双方的机房相距约 60 公里",
+    "The two computer rooms are about 60 km apart",
+    "有一段距离反而能减少同时受灾的机会，员工当天也到得了。",
+    "Some distance lowers the chance that one event hits both, and staff can still get there the same day."
+   ],
+   [
+    "借用期间必须由对方员工陪同进入",
+    "Visiting staff must be escorted while they use the room",
+    "陪同进出是合理的安全要求，会带来不便，但不妨碍恢复。",
+    "An escort is a reasonable security requirement. It is inconvenient but does not prevent recovery."
+   ]
+  ],
+  "refs": [
+   "NIST_CP"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 3,
+  "zh": "一家船务代理每月在主机房正常运行时演练云灾备，脚本和预留容量都没有问题。启动脚本的管理员账户要经主机房的登录服务验证。审计师最应关注什么？",
+  "en": "A shipping agency tests its cloud recovery every month while the main data center is running normally, and the scripts and reserved capacity work well. The administrator accounts that launch the scripts are verified by the login service in the main data center. What should concern the auditor MOST?",
+  "opts": [
+   [
+    "主机房损毁时，可能没有人能启动脚本",
+    "If the main site is lost, nobody may be able to start the scripts",
+    "启动恢复要靠主机房的登录服务，而主机房正是灾难中会失去的部分。演练时主机房一直正常，掩盖了这个依赖。应在云端另设受严格保护的账户，并在主机房断开的情况下重测。",
+    "Starting the recovery depends on a login service in the very place a disaster would destroy. The main site was always up during tests, which hid this. The agency needs tightly protected accounts in the cloud and a test with the main site disconnected."
+   ],
+   [
+    "每月演练一次过于频繁，增加了云端费用",
+    "Monthly tests are too frequent and add to cloud costs",
+    "演练费用可以按风险调整。频繁演练能及早发现问题，不是这套安排的弱点。",
+    "Test costs can be adjusted to risk. Frequent tests reveal problems early and are not the weakness here."
+   ],
+   [
+    "云端平时没有运行全部服务器，启用时较慢",
+    "Not all servers run in the cloud every day, so startup is slower",
+    "平时少开服务器是云灾备省钱的做法。只要能在 RTO 内建好就可以接受。",
+    "Keeping few servers running is how cloud recovery saves money. It is acceptable if the rest can be built within the RTO."
+   ],
+   [
+    "演练由本公司的管理员执行，结论不够客观",
+    "The agency's own administrators ran the tests, so results lack objectivity",
+    "日后执行恢复的人就应参加演练。审计师可以观察过程和查看记录，取得独立证据。",
+    "The people who would carry out a recovery should take part in tests. The auditor can observe and review records to obtain independent evidence."
+   ]
+  ],
+  "refs": [
+   "CLOUD",
+   "NIST_CP"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 3,
+  "l": 2,
+  "zh": "一家粮食贸易商的机房毁于火灾，备用站点的网络、登录服务和数据库已经恢复。恢复小组想先启动内部刊物网站来“试一试”新环境，再启动 RTO 为 4 小时的交易系统。审计师最应指出什么？",
+  "en": "Fire has destroyed a grain trader's data center. The network, login service and databases are already back at the alternate site. The recovery team wants to start the staff newsletter site first to 'try out' the new environment, and then the trading system, which has an RTO of 4 hours. What should the auditor point out?",
+  "opts": [
+   [
+    "受灾时应先恢复交易系统，次要系统靠后",
+    "After a disaster, trading comes first and minor systems follow",
+    "底层服务已经就绪，交易系统又停不起，就应按业务优先级先恢复它。先用次要系统试环境，是原站点修复后切回时的做法，那时业务仍在备用站点运行，可以慢慢来。",
+    "The underlying services are ready and trading cannot stay down, so business priority puts it first. Trying out a site with minor systems belongs to failback, when business is still running at the alternate site and there is time."
+   ],
+   [
+    "先试次要系统是对的，因为新环境未经验证",
+    "Starting with a minor system is right because the site is untested",
+    "备用站点应在平时通过测试来验证。灾难当中再试，会耗掉交易系统的 4 小时。",
+    "The alternate site should be proven by tests in normal times. Trying it out during a disaster uses up the 4 hours that trading has."
+   ],
+   [
+    "两个系统应同时启动，以缩短全部恢复时间",
+    "Both systems should start together to shorten total recovery time",
+    "同时启动会分散人手，可能拖慢最急的交易系统。刊物网站晚几天也没有大碍。",
+    "Starting both splits the team and could slow trading, which is the urgent one. The newsletter can wait for days with little harm."
+   ],
+   [
+    "应等火灾损失评估完毕，再启动任何系统",
+    "No system should start until fire damage has been fully assessed",
+    "宣布启动前要估计损失，但不必等到全部评估完。拖延只会令交易系统超过 RTO。",
+    "Damage is estimated before activation, but a complete assessment is not needed. Waiting would only push trading past its RTO."
+   ]
+  ],
+  "refs": [
+   "NIST_CP"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 4,
+  "l": 2,
+  "zh": "水管爆裂淹没了一家葡萄酒拍卖行的主机房，没有任何入侵迹象。备用站点保存着 5 分钟前的复制数据。最适当的恢复做法是什么？",
+  "en": "A burst pipe floods the main data center of a wine auction house. There is no sign of an intrusion. The alternate site holds data replicated 5 minutes earlier. What is the MOST appropriate way to recover?",
+  "opts": [
+   [
+    "切换到备用站点，使用最新的复制数据",
+    "Switch to the alternate site and use the latest replicated data",
+    "这是一般的物理灾难，复制过来的数据可信，立即切换停机最短，只丢失约 5 分钟的数据。寻找更早的干净备份，是数据可能被攻击者动过时才需要的。",
+    "This is an ordinary physical disaster and the replicated data can be trusted. Switching at once keeps the outage shortest and loses only about 5 minutes of data. Looking for an older clean backup is needed only when an attacker may have touched the data."
+   ],
+   [
+    "在隔离环境中恢复一个月前的备份",
+    "Restore a backup from a month ago in an isolated environment",
+    "这种做法适合勒索软件事件。这里没有入侵，会白白丢失一个月的拍卖记录。",
+    "That approach suits ransomware. With no intrusion here, it would throw away a month of auction records for nothing."
+   ],
+   [
+    "停用备用站点，更换全部密码后再切换",
+    "Take the alternate site offline and change every password before switching",
+    "更换密码用来堵住被盗的账户。水管爆裂没有泄露密码，只会延长停机。",
+    "Changing passwords shuts out stolen accounts. A burst pipe exposes no passwords, so this would only lengthen the outage."
+   ],
+   [
+    "先查清水管爆裂的原因，再决定切换",
+    "Find out why the pipe burst before deciding whether to switch",
+    "查清原因有助于修复主机房和防止再发生，可以在切换之后进行。",
+    "Finding the cause helps to repair the main site and prevent a repeat. It can be done after the switch."
+   ]
+  ],
+  "refs": [
+   "NIST_CP"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 4,
+  "l": 3,
+  "zh": "一家玩具零售商唯一的恢复计划，是切换到实时复制的备用站点。按停电情境测试时，2 小时内切换成功。管理层说这份计划同样适用于勒索软件。最主要的缺口是什么？",
+  "en": "A toy retailer's only recovery plan is to switch to an alternate site that receives data in real time. In a test based on a power failure, the switch succeeded within 2 hours. Management says that the plan also covers ransomware. What is the MAIN gap?",
+  "opts": [
+   [
+    "缺少隔离系统和确认干净副本的步骤",
+    "It has no steps for isolating systems and finding a clean copy",
+    "加密后的文件和恶意程序会随复制到达备用站点，直接切换后两边可能都不能用。计划要写明怎样隔离、查明入侵时间和选用干净副本。切换再快，也解决不了这一点。",
+    "Encrypted files and malicious code would reach the alternate site through replication, and after a switch both sites might be unusable. The plan must say how to isolate systems, find when the intrusion began and choose a clean copy. A faster switch would not help."
+   ],
+   [
+    "切换用了 2 小时，对零售业来说太慢",
+    "A 2-hour switch is too slow for a retail business",
+    "快慢要与批准的 RTO 比较，这里没有显示超出。速度也不是应付勒索软件的关键。",
+    "Speed is judged against the approved RTO, and nothing shows that it was exceeded. Speed is also not the key to handling ransomware."
+   ],
+   [
+    "没有购买网络保险来补偿停业的损失",
+    "It includes no cyber insurance to cover lost business",
+    "保险能补偿部分损失，不能让系统恢复运作，只能作为补充。",
+    "Insurance can cover part of the loss. It does not bring systems back and is only a supplement."
+   ],
+   [
+    "备用站点与主站点的距离可能不够远",
+    "The alternate site may be too close to the primary site",
+    "距离用来防止同一场水灾或停电影响两处。勒索软件经网络传播，不受距离限制。",
+    "Distance keeps one flood or power failure from hitting both sites. Ransomware travels over the network, whatever the distance."
+   ]
+  ],
+  "refs": [
+   "NIST_IR",
+   "NIST_CP",
+   "NIST_CSF"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 5,
+  "l": 1,
+  "zh": "哪种灾难恢复测试最能证明备用站点可以处理真实的业务量，同时又不停止生产？",
+  "en": "Which type of disaster recovery test BEST shows that an alternate site can process real volumes without stopping production?",
+  "opts": [
+   [
+    "平行测试",
+    "Parallel test",
+    "平行测试让备用站点实际处理同样的数据，再与生产结果比较，主站点照常运行。完全中断测试证据更强，但要停掉主站点。",
+    "In a parallel test the alternate site really processes the same data and results are compared, while the primary keeps running. A full interruption test gives stronger evidence but shuts the primary down."
+   ],
+   [
+    "完全中断测试",
+    "Full interruption test",
+    "这种测试由备用站点接手真实业务，证据最强，但生产要停下来，不符合不停产的要求。",
+    "The alternate site takes over real business in this test. The evidence is strongest, but production stops, which is exactly what must be avoided here."
+   ],
+   [
+    "模拟测试",
+    "Simulation test",
+    "模拟测试按情境演练应对和沟通，不启用备用站点处理业务，看不出处理能力。",
+    "A simulation acts out the response and communication. The alternate site processes nothing, so its capacity remains unknown."
+   ],
+   [
+    "结构化走查",
+    "Structured walk-through",
+    "走查由各部门代表坐下来逐步讨论计划，能找出步骤漏洞，没有实际运行系统。",
+    "In a walk-through, department representatives discuss the plan step by step. It finds gaps in the steps but runs no systems."
+   ]
+  ],
+  "refs": [
+   "NIST_CP"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 6,
+  "l": 2,
+  "zh": "种子公司的仓储系统 RTO 为 6 小时。多次测试显示，从宣布启动到系统检查完毕可用，稳定需要 4.5 小时。中断发生后，最迟要在多久之内宣布启动？",
+  "en": "A seed company's warehouse system has an RTO of 6 hours. Repeated tests show that it takes a steady 4.5 hours from activation until the system is checked and usable. After a disruption, what is the LONGEST the company can wait before activating the plan?",
+  "opts": [
+   [
+    "1.5 小时",
+    "1.5 hours",
+    "RTO 从中断发生时算起，等待宣布的时间也包括在内。6 − 4.5 = 1.5 小时。启动条件要写得容易判断，才能在这段时间内作出决定。",
+    "The RTO runs from the disruption and includes the wait before activation. 6 − 4.5 = 1.5 hours. Activation criteria must be easy to judge so that a decision comes within that time."
+   ],
+   [
+    "4.5 小时",
+    "4.5 hours",
+    "4.5 小时是恢复工作本身需要的时间。若等 4.5 小时才启动，总共要 9 小时。",
+    "The recovery work itself takes 4.5 hours. Waiting that long before activation would bring the total to 9 hours."
+   ],
+   [
+    "6 小时",
+    "6 hours",
+    "这样等于把 RTO 从宣布时起算。等 6 小时才启动，业务总共会停 10.5 小时。",
+    "This treats the RTO as starting at activation. After a 6-hour wait, the business would be down for 10.5 hours in all."
+   ],
+   [
+    "3 小时",
+    "3 hours",
+    "3 小时是把 RTO 平分成两半。加上恢复所需的 4.5 小时，总共 7.5 小时，已超出目标。",
+    "Three hours splits the RTO in half. Adding the 4.5 hours of recovery gives 7.5 hours, which is over the target."
+   ]
+  ],
+  "refs": [
+   "ISO22301",
+   "NIST_CP"
+  ]
+ }
+]

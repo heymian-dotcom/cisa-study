@@ -114,13 +114,13 @@
   "o": "c",
   "d": 3,
   "l": 3,
-  "zh": "眼科诊所把安全监控外包，合约规定供应商须在 30 分钟内通报入侵。诊所想用一次模拟攻击检验这项承诺。测试前怎样安排最恰当？",
+  "zh": "眼科诊所把安全监控外包，合同规定供应商须在 30 分钟内通报入侵。诊所想用一次模拟攻击检验这项承诺。测试前怎样安排最恰当？",
   "en": "An eye clinic outsources security monitoring. The contract requires the provider to report an intrusion within 30 minutes, and the clinic wants to test this with a simulated attack. Which arrangement before the test is MOST appropriate?",
   "opts": [
    [
     "取得供应商管理层同意，不告知值班人员",
     "Get consent from the provider's management and leave its analysts uninformed",
-    "管理层书面同意使测试合乎合约，真有误会时也有人能叫停。值班人员不知情，测出的通报时间才接近平时。两方面缺少一项都不妥当。",
+    "管理层书面同意使测试符合合同，真有误会时也有人能叫停。值班人员不知情，测出的通报时间才接近平时。两方面缺少一项都不妥当。",
     "Consent from management keeps the test within the contract and gives someone who can stop it if needed. Analysts who do not know will respond as they normally do, so the reporting time is realistic. Both parts are needed."
    ],
    [
@@ -266,7 +266,7 @@
   "opts": [
    [
     "用原来的方法复测，攻击不再成功",
-    "A retest with the original method no longer succeeds",
+    "Repeating the original attack no longer works",
     "复测直接检验弱点是否还在，用同一方法才能与原来的发现对应。补丁装上了，也可能因设置不当或没有重启而未生效，记录看不出来。",
     "A retest checks directly whether the weakness is still there, and using the same method ties the result to the original finding. A patch may be installed yet have no effect because of a setting or a missed restart, which records do not reveal."
    ],

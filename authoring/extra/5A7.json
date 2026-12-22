@@ -116,7 +116,7 @@
   "opts": [
    [
     "暂停该笔付款，由值守人员另行核实",
-    "Hold the payment and have staff verify by another channel",
+    "Hold the payment and have staff verify it another way",
     "付款金额大、笔数少，又有人值守，稍等片刻的代价远低于付错一笔。沿用上次结果看似合理，但证书可能刚刚才被撤销，而攻击者也可以故意阻断查询。",
     "The payments are large, few and handled by staff on duty, so a short delay costs far less than one wrong payment. Relying on the last status may sound reasonable, but the certificate could have been revoked since, and an attacker could block queries on purpose."
    ],
@@ -259,14 +259,14 @@
   "o": "e",
   "d": 6,
   "l": 3,
-  "zh": "一名货运经纪否认下过一份电子订单，称电脑当时中了恶意程序，签名由程序擅自产生。签名已验证通过。哪项证据最有助于判断是否由本人签署？",
-  "en": "A freight broker denies placing an electronic order, claiming that malware on the computer generated the signature. The signature verifies. Which evidence would be MOST helpful in deciding whether the broker signed in person?",
+  "zh": "一名货运经纪否认下过一份电子订单，称电脑当时中了恶意程序，签名由程序擅自产生。签名已验证通过。哪项证据最能回应这个说法？",
+  "en": "A freight broker denies placing an electronic order, claiming that malware on the computer generated the signature. The signature verifies. Which evidence BEST addresses this claim?",
   "opts": [
    [
-    "签名令牌每次须按实体键确认的记录",
-    "Records of the physical button press the token requires for each signature",
-    "争议在于有没有人亲自操作私钥。恶意程序可以调用电脑上的密钥，却按不到令牌上的实体键，所以这份记录直接回应经纪的说法。证书有效只说明私钥当时可以使用。",
-    "The dispute is about whether a person operated the key. Malware can call a key stored on a computer but cannot press a button on a token, so this record answers the broker's claim directly. A valid certificate shows only that the key could be used at the time."
+    "下单时有人按下签名令牌实体键的记录",
+    "The signing token's record that its approval button was pressed for that order",
+    "争议在于签名由人还是由程序产生。恶意程序可以调用电脑上的密钥，却按不到令牌上的实体键，所以这份记录直接针对经纪的说法。证书有效只说明私钥当时可以使用。",
+    "The dispute is whether a person or a program produced the signature. Malware can call a key stored on a computer but cannot press a button on a token, so this record speaks directly to the claim. A valid certificate shows only that the key could be used at the time."
    ],
    [
     "证书在下单那一刻仍然有效的查询结果",

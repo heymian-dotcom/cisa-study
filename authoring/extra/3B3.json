@@ -1,0 +1,296 @@
+[
+ {
+  "o": "a",
+  "d": 4,
+  "l": 2,
+  "zh": "连锁书店打算把 180 个应用全部原样迁到云端。审计师查看登录记录，发现其中 42 个一年来没有人使用。迁移之前，最应建议什么？",
+  "en": "A bookstore chain plans to rehost all 180 of its applications in the cloud. Login records show the auditor that nobody has used 42 of them for a year. What is the auditor's BEST recommendation before the migration?",
+  "opts": [
+   [
+    "与业务负责人确认后，停用这 42 个应用",
+    "Retire the 42 applications once business owners confirm",
+    "没有人用的应用搬到云端，仍要付费、打补丁和管权限，还多出被攻击的入口。先由业务负责人确认没有保存责任或年度用途，再停用，费用和风险都省下了。",
+    "An unused application still has to be paid for, patched and access-controlled in the cloud, and it gives attackers another way in. Once owners confirm there is no annual use or duty to keep it, retiring it removes both cost and risk."
+   ],
+   [
+    "先重构这 42 个应用，再把它们迁到云端",
+    "Refactor the 42 applications before moving them to the cloud",
+    "重构适合业务量会大增或要频繁更新的系统。花钱重写没有人用的应用，得不到任何收益。",
+    "Refactoring suits systems that expect strong growth or frequent updates. Rewriting applications that nobody uses would bring no benefit."
+   ],
+   [
+    "按原计划全部迁移，一年后再查使用情况",
+    "Move everything as planned and check usage a year later",
+    "迁移后再查，要多付一年费用，也多承担一年的安全风险。使用记录现在就能查到。",
+    "Checking later means another year of cost and exposure. The usage records are already available today."
+   ],
+   [
+    "另购 SaaS 产品，替换掉这 42 个应用",
+    "Buy SaaS products to replace the 42 applications",
+    "替换适合流程通用、仍有人使用的系统。没有需求时，换成订阅只会多一项支出。",
+    "Replacement suits common processes that people still rely on. Without a need, a subscription is just another expense."
+   ]
+  ],
+  "refs": [
+   "CLOUD"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 3,
+  "l": 2,
+  "zh": "批发会员店第一次试转换时，有 2,600 条记录因入会日期无法识别而被拒绝。第二次没有任何拒绝。审计师发现，转换人员让程序把这类日期一律填成 2000 年 1 月 1 日。最应关注什么？",
+  "en": "In a wholesale club's first trial conversion, 2,600 records were rejected because their joining dates could not be read. The second trial had no rejections. The auditor finds that conversion staff had the program fill in January 1, 2000 for all such dates. What is the GREATEST concern?",
+  "opts": [
+   [
+    "错误被占位日期掩盖，没有经数据负责人决定",
+    "Placeholder dates hide the errors, and the data owner did not decide this",
+    "拒绝数为零，看来问题已经解决，其实 2,600 名会员带着假日期进入新系统，年资和优惠都会算错。查找真实日期、留空还是接受占位值，应由数据负责人决定。",
+    "Zero rejections suggest the problem is solved, yet 2,600 members enter the new system with false dates, and seniority and benefits will be wrong. Whether to find the real dates, leave them blank or accept a placeholder is for the data owner to decide."
+   ],
+   [
+    "没有拒绝记录，说明例外报告没有正常生成",
+    "No rejections, which suggests the exception report was not produced",
+    "例外报告失灵也会显示为零，值得排除。这里已经知道原因，是程序填入了能通过校验的日期。",
+    "A faulty exception report could also show zero, and that is worth ruling out. Here the cause is known: the program inserted dates that pass the check."
+   ],
+   [
+    "两次试转换的程序不同，耗时无法直接比较",
+    "The two trials used different programs, so run times cannot be compared",
+    "耗时用来安排切换当晚的时间表，应以最后一版程序为准，对数据是否正确没有影响。",
+    "Run time matters for planning the cutover night and should be taken from the final version. It has no effect on whether the data is right."
+   ],
+   [
+    "占位日期相同，会令按日期查询的速度变慢",
+    "Identical placeholder dates may slow down searches by date",
+    "性能影响很小，也容易调整。会员资料失实才会直接影响业务。",
+    "Any effect on performance is small and easy to tune. False member data is what directly affects the business."
+   ]
+  ],
+  "refs": [
+   "SDLC",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 2,
+  "l": 1,
+  "zh": "要证明数据转换没有遗漏任何记录，哪项证据最有力？",
+  "en": "Which of the following is the BEST evidence that no records were lost in a data conversion?",
+  "opts": [
+   [
+    "载入、归档与拒绝的数量合计等于旧系统总数",
+    "Loaded, archived and rejected counts that add up to the old total",
+    "每条旧记录都要有去向，三项相加等于旧系统总数，才说明没有遗漏。从新系统抽样往回查方向相反，丢失的记录根本不在新系统里，抽不到。",
+    "Every old record must be accounted for, and only a full match with the old total shows that none is missing. Sampling back from the new system runs in the wrong direction, because a lost record is not there to be selected."
+   ],
+   [
+    "从新系统抽样往回查，每条都能找到来源记录",
+    "A sample from the new system in which every record has a source",
+    "这能证明新系统没有多出虚假的记录，适合查真实性，却查不出遗漏。",
+    "This shows that the new system holds no records without a source. It tests whether records are genuine and cannot reveal omissions."
+   ],
+   [
+    "转换工具的运行日志显示完成，没有错误信息",
+    "A log from the conversion tool showing completion without errors",
+    "日志只说明程序正常结束。读取范围若设得不全，工具同样不会报错。",
+    "The log shows only that the program ended normally. If the selection of data was incomplete, the tool would report no error either."
+   ],
+   [
+    "数据负责人已签字批准清洗规则和字段映射",
+    "The data owner's signed approval of cleansing rules and mapping",
+    "签字说明规则得到认可，是转换前的必要步骤，不能证明执行结果完整。",
+    "The signature shows that the rules were accepted, a necessary step before conversion. It does not prove that the outcome is complete."
+   ]
+  ],
+  "refs": [
+   "ITAF1205",
+   "SDLC"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 2,
+  "l": 2,
+  "zh": "旅游批发商的新系统以最小货币单位保存金额。试转换后记录数相符，余额合计却偏高。按币种比较，差额全部来自日元账户，每户余额都是应有数字的 100 倍。最可能的原因是什么？",
+  "en": "A travel wholesaler's new system stores amounts in the smallest currency unit. After a trial conversion the record count agrees, but total balances are too high. A comparison by currency shows that the whole difference comes from yen accounts, each at 100 times its proper balance. What is the MOST likely cause?",
+  "opts": [
+   [
+    "转换规则把日元当成有两位小数的货币",
+    "The conversion rule treated yen as having two decimal places",
+    "其他货币换成最小单位要乘以 100，日元本身没有小数，照样乘就会大 100 倍。每户错得一样，说明问题出在统一的规则。总数只提示有差异，按币种拆开才找到位置。",
+    "Most currencies are multiplied by 100 to reach the smallest unit. Yen has no decimals, so the same step inflates it. An identical error in every account points to a common rule. The total only signals a difference, and the breakdown by currency locates it."
+   ],
+   [
+    "日元账户在试转换时被重复载入了多次",
+    "Yen accounts were loaded several times during the trial",
+    "重复载入会令记录数偏高，而且每条记录的余额仍然正确。这里记录数相符。",
+    "Repeated loading would raise the record count, while each record would still show the right balance. Here the count agrees."
+   ],
+   [
+    "试转换当天采用了错误的日元兑换汇率",
+    "The wrong yen exchange rate was used on the day of the trial",
+    "汇率出错会影响折算后的金额，倍数很难刚好是 100，按原币保存的余额也不受汇率影响。",
+    "A wrong rate affects converted amounts and would hardly produce exactly 100. Balances kept in their own currency do not depend on rates at all."
+   ],
+   [
+    "日元账户在旧系统中的余额本来就有错误",
+    "Yen balances were already wrong in the old system",
+    "旧数据有错时，转换会原样带过来，新旧两边应当相同，不会产生差额。",
+    "Errors already in the old data would carry over unchanged. Both systems would then agree, and no difference would appear."
+   ]
+  ],
+  "refs": [
+   "ITAF1205",
+   "SDLC"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 1,
+  "l": 1,
+  "zh": "哪种切换方式最容易随时退回旧系统，但工作量和费用也最高？",
+  "en": "Which changeover method makes it EASIEST to return to the old system at any time but takes the most work and expense?",
+  "opts": [
+   [
+    "并行切换",
+    "Parallel changeover",
+    "新旧系统同时处理真实业务，旧系统一直有最新数据，随时可以继续使用。代价是每笔业务做两遍，还要比较结果。试点切换也保留旧系统，但只限还没有切换的地点。",
+    "Both systems process real business, so the old one always holds current data and can carry on at any time. The price is doing everything twice and comparing results. A pilot also keeps the old system, but only at sites that have not yet switched."
+   ],
+   [
+    "试点切换",
+    "Pilot changeover",
+    "试点先在少数地点全面使用新系统，影响范围小，费用适中。试点地点本身没有旧系统同步运行。",
+    "A pilot introduces the full system at a few sites, which limits the impact at moderate cost. At those sites, the old system does not run alongside."
+   ],
+   [
+    "分阶段切换",
+    "Phased changeover",
+    "分阶段每次替换一个模块，把问题局限在一处，代价是临时接口和较长的时间。",
+    "A phased changeover replaces one module at a time and confines problems to it. The price is temporary interfaces and a longer timeline."
+   ],
+   [
+    "直接切换",
+    "Abrupt changeover",
+    "直接切换在某一时刻停旧启新，工作量最少，退路也最少，风险最高。",
+    "An abrupt changeover stops the old system and starts the new one at a set moment. It takes the least work, offers the fewest ways back and carries the highest risk."
+   ]
+  ],
+  "refs": [
+   "SDLC"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 1,
+  "l": 3,
+  "zh": "咨询公司要更换会议室预订工具。功能很简单，停用半天可以改用电子邮件安排，要转的只有未来两周的预订。IT 主管为求稳妥，提议新旧工具并行三个月。审计师最应指出什么？",
+  "en": "A consulting firm is replacing its meeting room booking tool. The tool is simple, staff could use email if it were down for half a day, and only the next two weeks of bookings need converting. To be safe, the IT head proposes running both tools for three months. What is MOST important for the auditor to point out?",
+  "opts": [
+   [
+    "并行的代价与风险不相称，可以直接切换",
+    "Parallel running costs more than the risk justifies, and an abrupt switch would do",
+    "切换方式要与出错的后果相称。这里停用的影响很小，又有替代办法。并行反而要员工每次登记两遍，漏登一边就会出现重复预订。",
+    "The method should match the consequences of failure. An outage here matters little and has a workaround. Parallel running would make staff book everything twice, and one missed entry would lead to double bookings."
+   ],
+   [
+    "并行的时间还不够长，应延长到半年以上",
+    "Three months of parallel running is too short and should exceed half a year",
+    "并行时间应涵盖重要的业务周期，例如薪资的月末和年末。会议室预订没有这种周期。",
+    "Parallel running should cover important business cycles, such as month-end and year-end for payroll. Room bookings have no such cycle."
+   ],
+   [
+    "并行的结果难以比较，应改为分阶段切换",
+    "Results would be hard to compare, so a phased changeover should be used",
+    "两边的预订其实很容易比较。工具只有单一功能，也没有几个模块可以分阶段替换。",
+    "Bookings in the two tools are in fact easy to compare. The tool also has a single function, with no separate modules to phase in."
+   ],
+   [
+    "并行的风险比较高，应先选一个办公室试点",
+    "Parallel running is the riskier option, so one office should pilot first",
+    "并行是风险较低的方式，缺点在于费用。试点适合地点多而后果较重的系统。",
+    "Parallel running is a low-risk method whose weakness is cost. A pilot suits systems with many sites and heavier consequences."
+   ]
+  ],
+  "refs": [
+   "SDLC",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 3,
+  "zh": "钢材贸易商切换库存系统。退回条件是数量差异超过 0.1% 或有付款失败，最晚凌晨 4 时决定。3 时，80,000 条记录中有 12 条缺少备用联系电话，数量和付款测试全部正常。仓库经理不放心，想退回旧系统。最合适的做法是什么？",
+  "en": "A steel trader is cutting over its inventory system. The plan calls for going back if quantities differ by more than 0.1% or any payment fails, with a decision by 4 a.m. at the latest. At 3 a.m., 12 of 80,000 records lack a secondary phone number, while quantity and payment tests are all normal. The warehouse manager is uneasy and wants to go back. What is the MOST appropriate action?",
+  "opts": [
+   [
+    "继续切换，登记这 12 条并指定人补齐",
+    "Proceed, log the 12 records and assign someone to complete them",
+    "事先写明条件，就是为了避免当晚凭感觉决定。两项条件都没有触发，缺少备用电话不影响收发货和付款，上线后补齐即可。退回则要再承担一次切换的成本和风险。",
+    "Conditions are written in advance so that the night's decision does not rest on nerves. Neither has been met, and missing secondary phone numbers do not affect shipments or payments. Going back would mean bearing the cost and risk of another cutover."
+   ],
+   [
+    "退回旧系统，等全部字段齐全后再切换",
+    "Go back and cut over again once every field is complete",
+    "差异触及退回条件时才应这样做。为 12 个次要字段退回，代价远高于问题本身。",
+    "This would be right if a condition for going back had been met. Reversing the cutover over 12 minor fields costs far more than the problem itself."
+   ],
+   [
+    "推迟决定，营业一天后看有没有影响",
+    "Put off the decision and see how a day of business goes",
+    "拖过 4 时等于放弃退路。开始营业后，新交易只存在新系统，再退回会困难得多。",
+    "Waiting past 4 a.m. gives up the way back. Once business begins, new transactions exist only in the new system and returning becomes far harder."
+   ],
+   [
+    "由仓库经理放宽退回条件，再据此退回",
+    "Let the warehouse manager widen the conditions and go back on that basis",
+    "条件在当晚由一个人临时更改，事先约定就失去意义。确有新的重大风险时，应交计划指定的决定人判断。",
+    "If one person can change the conditions on the night, agreeing on them was pointless. A new and serious risk should go to the decision maker named in the plan."
+   ]
+  ],
+  "refs": [
+   "SDLC",
+   "ITSM"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 6,
+  "l": 2,
+  "zh": "旧人事系统三个月前停用，数据已核对和归档，硬盘也已彻底清除。审计师发现，它以前用来读取工资数据库的接口账户仍可登录，密码写在旧操作手册里。停用方案最应补上哪一步？",
+  "en": "An old personnel system was retired three months ago. Its data was verified and archived, and its disks were thoroughly erased. The auditor finds that the interface account it used to read the payroll database still works and that the password is printed in an old manual. Which step MOST needs to be added to the retirement plan?",
+  "opts": [
+   [
+    "关闭旧系统的接口并收回相关账户",
+    "Close the old system's interfaces and remove its accounts",
+    "旧系统虽然不在了，它留在其他系统上的权限仍可让人读取工资资料，而且没有人再留意这个账户。停用要连同接口和账户一起清理，只处理本机的数据并不够。",
+    "The system is gone, but the access it held on another system still lets someone read payroll data, and nobody watches that account anymore. Retirement has to cover interfaces and accounts as well as the data on the machine itself."
+   ],
+   [
+    "延长旧系统保持只读状态的时间",
+    "Keep the old system in read-only mode for a longer period",
+    "只读期用来完成数据核对，这一步已经做完。延长只会令旧系统在网络上多留一段时间。",
+    "The read-only period exists so that data can be verified, and that is finished. Extending it would only keep the old system on the network longer."
+   ],
+   [
+    "请人事部门再次核对转换后的数据",
+    "Have the personnel department verify the converted data again",
+    "数据核对是停用的前提，已经完成并归档。再核对一次不会令旧账户失效。",
+    "Verification is a precondition for retirement and has been completed. Repeating it would not disable the old account."
+   ],
+   [
+    "把归档数据另存一份到异地保管",
+    "Store a second copy of the archived data at another site",
+    "异地副本能防止归档丢失，是备份方面的安排，与残留的访问权限无关。",
+    "An off-site copy protects the archive from loss. It is a backup measure and has nothing to do with leftover access rights."
+   ]
+  ],
+  "refs": [
+   "SANITIZE",
+   "ISO27001"
+  ]
+ }
+]

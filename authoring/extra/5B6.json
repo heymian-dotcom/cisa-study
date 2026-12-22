@@ -1,0 +1,295 @@
+[
+ {
+  "o": "a",
+  "d": 1,
+  "l": 1,
+  "zh": "一台被入侵的电脑仍在运行，没有数据正在被清除。应最先收集哪项数据？",
+  "en": "A compromised computer is still running, and nothing is being erased. Which data should be collected FIRST?",
+  "opts": [
+   [
+    "内存中的运行程序和网络连接",
+    "Running programs and network connections held in memory",
+    "这些数据断电即失，也随时在变，所以排在最前。硬盘内容较稳定，可在取得内存后再制作镜像。若有程序正在大量清除文件，次序才可能不同。",
+    "This data changes constantly and vanishes when the power goes, so it comes first. The disk is more stable and can be imaged afterward. The order might differ only if a program were wiping files."
+   ],
+   [
+    "硬盘上的文件和已删除的内容",
+    "Files and deleted content on the hard disk",
+    "硬盘很重要，断电后内容仍在，应在内存之后以逐位镜像保存。",
+    "The disk matters and keeps its content without power. It should be saved as a bit-for-bit image after memory."
+   ],
+   [
+    "集中日志服务器上的登录记录",
+    "Login records on the central log server",
+    "这些记录存放在另一台服务器，不受这台电脑影响，只要在保存期届满前取得即可。",
+    "These records sit on another server and are not affected by this computer. They only need to be obtained before the retention period ends."
+   ],
+   [
+    "上周为电脑制作的系统备份",
+    "The system backup made for the computer last week",
+    "备份有助于比较入侵前后的差别，但它最稳定，也没有反映眼前的活动。",
+    "A backup helps in comparing the state before and after the intrusion. It is the most stable of all and shows nothing of current activity."
+   ]
+  ],
+  "refs": [
+   "FORENSICS",
+   "NIST_IR"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 1,
+  "l": 3,
+  "zh": "物流仓库 20 小时前遭人入侵。涉案电脑已关机封存。防火墙日志每 24 小时覆盖一次，门禁记录保存 90 天。取证人员应先做什么？",
+  "en": "A logistics warehouse was breached 20 hours ago. The computer involved has been switched off and sealed. The firewall log is overwritten every 24 hours, and door records are kept for 90 days. What should the forensic examiner do FIRST?",
+  "opts": [
+   [
+    "导出防火墙日志并计算哈希值",
+    "Export the firewall log and calculate its hash",
+    "收集次序看的是哪项数据最快消失。硬盘已封存，门禁记录还会保存很久，防火墙日志却只剩约四小时，一旦被覆盖就无法重来。",
+    "The order depends on what will disappear soonest. The disk is sealed and the door records will last for months, but the firewall log has about four hours left and cannot be recreated once it is overwritten."
+   ],
+   [
+    "访谈最后使用电脑的员工",
+    "Interview the employee who last used the computer",
+    "访谈能补充事发经过，宜尽早进行，但员工的记忆不会在几小时内失去，日志却会被覆盖。",
+    "An interview can fill in what happened and should take place early. A person's memory will not vanish within hours, whereas the log will be overwritten."
+   ],
+   [
+    "为已封存的硬盘制作镜像",
+    "Make an image of the sealed hard disk",
+    "镜像是必要的步骤，但封存的硬盘短期内不会改变，可以排在即将被覆盖的日志之后。",
+    "An image is necessary. A sealed disk will not change in the short term, though, so it can wait until the expiring log is safe."
+   ],
+   [
+    "向保安部门索取门禁记录",
+    "Request the door records from the security office",
+    "门禁记录有助于确认当时谁在现场，但会保存 90 天，不必抢在最前。",
+    "Door records help to establish who was on site. They are kept for 90 days and need not come first."
+   ]
+  ],
+  "refs": [
+   "FORENSICS"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 2,
+  "zh": "有人删去合同中的一段条款，再以原来的文件名存回硬盘。律师想找回被删去的文字。取证人员应取得哪项资料来分析？",
+  "en": "Someone removed a clause from a contract and saved the file under its original name on the same disk. Lawyers want to recover the deleted text. What should forensic examiners obtain for the analysis?",
+  "opts": [
+   [
+    "整个硬盘的逐位镜像",
+    "A bit-for-bit image of the entire disk",
+    "旧内容可能仍留在闲置空间或尚未重用的空间，只有逐位镜像会把这些部分一并保存。按文件复制，得到的只是现在看得见的版本。",
+    "Old content may remain in slack space or in space not yet reused, and only a bit-for-bit image includes those areas. Copying by file yields just the version visible now."
+   ],
+   [
+    "合同文件的副本和哈希值",
+    "A copy of the contract file with its hash value",
+    "哈希值能证明这份副本其后没有改动，但副本只有删改后的内容。",
+    "The hash can show that this copy has not changed since. The copy itself holds only the edited text."
+   ],
+   [
+    "合同所在文件夹的压缩包",
+    "A compressed archive of the folder holding the contract",
+    "压缩包便于传送整批文件，同样只收录看得见的文件，不包括残留的旧内容。",
+    "An archive is handy for sending many files together. It too takes only visible files and none of the remnants."
+   ],
+   [
+    "硬盘的型号和封条记录",
+    "The disk's model details and seal records",
+    "这些记录支持监管链，能说明硬盘的来历和保管情况，不能还原被删的文字。",
+    "These support the chain of custody by showing where the disk came from and how it was kept. They cannot restore deleted text."
+   ]
+  ],
+  "refs": [
+   "FORENSICS"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 3,
+  "l": 2,
+  "zh": "证据库的一只证物袋封条断裂，没有记录说明原因。袋内硬盘存有镜像，重新计算的哈希值与入库时一致。最恰当的结论是什么？",
+  "en": "The seal on a bag in an evidence store is broken, and no record explains why. The bag holds a disk with a forensic image, and its recalculated hash matches the value taken when it was stored. Which conclusion is MOST appropriate?",
+  "opts": [
+   [
+    "内容没有改动，但须查明谁曾接触并记录",
+    "The content is unchanged, but who handled it must be traced and recorded",
+    "哈希值一致，说明镜像由入库至今没有改变。它不能说明谁打开过袋子，这段空白属于监管链，要调查并如实记录，否则日后仍会受到质疑。",
+    "Matching hashes show that the image has not changed since it was stored. They do not show who opened the bag. That gap belongs to the chain of custody and has to be investigated and recorded, or it will be challenged later."
+   ],
+   [
+    "内容没有改动，换上新的封条便可继续使用",
+    "The content is unchanged, so a new seal is all that is needed",
+    "换上编号封条是应做的，但直接更换而不记录原因，等于掩盖监管链的缺口。",
+    "A new numbered seal is needed. Replacing it without recording the reason would conceal a gap in the chain of custody."
+   ],
+   [
+    "内容可能已改动，这份镜像不应再作为证据",
+    "The content may have changed, so the image should no longer be evidence",
+    "哈希值不符时才有理由怀疑内容。这里数值一致，直接放弃会失去可靠的证据。",
+    "There would be reason to doubt the content if the hashes differed. They match, so discarding the image would waste sound evidence."
+   ],
+   [
+    "内容可能已改动，应改用另一种算法重新计算",
+    "The content may have changed, so the hash should be redone with another algorithm",
+    "入库时没有用另一种算法计算过，新的数值没有比较对象，也解释不了封条为何断裂。",
+    "No value from another algorithm was taken at storage, so there would be nothing to compare. It would not explain the broken seal either."
+   ]
+  ],
+  "refs": [
+   "FORENSICS",
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 4,
+  "l": 3,
+  "zh": "暖气设备厂的 IT 团队一发现恶意程序，就在半小时内重装电脑。同类感染一年内出现九次，始终查不出来源。审计师最应建议什么？",
+  "en": "At a heating equipment plant, the IT team reinstalls a computer within half an hour of finding malware. The same kind of infection occurred nine times in a year, and its source was never found. What should the auditor recommend ABOVE ALL?",
+  "opts": [
+   [
+    "按事件级别写明重装前须保存的证据",
+    "Define by severity what evidence to save before a reinstall",
+    "每次重装都抹去了线索，所以来源一直不明。按级别规定先保存内存、日志或镜像，既能查明原因，也不会令普通事件停工太久。",
+    "Each reinstall wipes the clues, so the source stays unknown. Setting out by severity whether memory, logs or an image must be saved allows the cause to be found without long stoppages for routine cases."
+   ],
+   [
+    "规定所有电脑重装前都须制作完整镜像",
+    "Require a full disk image before any computer is reinstalled",
+    "完整镜像保留最多线索，适合严重事件。每次都做要停用几小时，与多数小事件的影响不相称。",
+    "A full image keeps the most clues and suits serious incidents. Doing it every time takes hours, which is out of proportion to most small ones."
+   ],
+   [
+    "把重装时间由半小时缩短到十五分钟",
+    "Cut the time for a reinstall from half an hour to 15 minutes",
+    "重装更快能减少停工，但原因依然不明，感染仍会一再出现。",
+    "Faster reinstalls reduce downtime. The cause would remain unknown, and the infections would keep coming back."
+   ],
+   [
+    "为全体员工加强防范恶意程序的培训",
+    "Give all employees more training on avoiding malware",
+    "若来源是员工误开附件，培训会有帮助。现在来源不明，可能是未修补的漏洞或共享文件夹。",
+    "Training would help if staff were opening bad attachments. The source is unknown and could just as well be an unpatched flaw or a shared folder."
+   ]
+  ],
+  "refs": [
+   "NIST_IR",
+   "FORENSICS"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 2,
+  "zh": "一封恐吓邮件的来源地址登记在市图书馆名下，馆内电脑和无线网络供公众使用。调查员打算认定邮件由当天值班的馆员发出。应怎样评价？",
+  "en": "A threatening email came from a network address registered to a city library, whose computers and wireless network are open to the public. An investigator intends to conclude that the librarian on duty sent it. How should this conclusion be assessed?",
+  "opts": [
+   [
+    "证据只能说明邮件经图书馆的网络发出",
+    "The evidence shows only that it was sent through the library's network",
+    "来源地址指向网络，不指向个人，当天任何读者都可能使用。要查出发件人，还需电脑预约、无线网络登录记录和监控录像互相印证。",
+    "The address points to a network and not to a person, and any visitor could have used it that day. Finding the sender takes supporting evidence such as computer bookings, wireless login records and camera footage."
+   ],
+   [
+    "证据充分，因为地址由图书馆正式登记",
+    "The evidence is sufficient, because the library is the registered holder",
+    "登记资料可以说明地址属于哪个机构，有助于决定去哪里调查，不能说明谁在使用。",
+    "Registration shows which organization holds the address and so where to look next. It does not show who was using it."
+   ],
+   [
+    "证据充分，因为当天只有一名馆员值班",
+    "The evidence is sufficient, because only one librarian was on duty",
+    "值班表能证明馆员在场，但在场不等于发件，公众同样可以使用馆内网络。",
+    "The roster shows that the librarian was present. Being there is not the same as sending the email, and the public could use the network as well."
+   ],
+   [
+    "证据没有价值，因为来源地址无法追查",
+    "The evidence is worthless, because network addresses cannot be traced",
+    "来源地址仍是有用的线索，已把调查范围缩小到图书馆，应配合其他记录使用。",
+    "The address is still a useful lead. It has narrowed the search to the library and should be combined with other records."
+   ]
+  ],
+  "refs": [
+   "FORENSICS",
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 6,
+  "l": 2,
+  "zh": "审计师早上发现办公桌上有一个 U 盘，字条写着“内有采购主管收受回扣的证据”。最恰当的做法是什么？",
+  "en": "An auditor arrives in the morning to find a USB drive on the desk with a note: “Proof that the purchasing manager takes kickbacks.” What is the MOST appropriate action?",
+  "opts": [
+   [
+    "不接入电脑，记录发现经过并按规定移交",
+    "Leave it unplugged, record how it was found and hand it over as required",
+    "接入就可能改动 U 盘内容，也可能带来恶意程序。记下时间、地点和经手人，监管链便由此开始，内容真假由取证人员在副本上查明。",
+    "Plugging it in may change its content or let in malware. Noting the time, place and people involved starts the chain of custody, and forensic examiners can check on a copy whether the claim is true."
+   ],
+   [
+    "用没有联网的电脑打开，先确认内容属实",
+    "Open it on a computer without a network to confirm that the content is genuine",
+    "断网能减少恶意程序扩散，但打开文件仍会改动时间记录，核实内容也应由取证人员进行。",
+    "Staying offline limits the spread of malware. Opening files still alters timestamps, and verifying the content is a task for forensic examiners."
+   ],
+   [
+    "把文件复制到审计部服务器，再封存原件",
+    "Copy the files to the audit server and then seal the original",
+    "封存原件是对的，但普通复制漏掉已删除的内容，读取时也可能改动原件，还可能感染服务器。",
+    "Sealing the original is right. An ordinary copy misses deleted content, may change the original as it is read and could infect the server."
+   ],
+   [
+    "约谈采购主管，请其解释字条提到的事",
+    "Meet the purchasing manager and ask for an explanation of the note",
+    "一般的审计例外可先向负责人了解。涉及疑似舞弊时，这样做会惊动当事人，令证据有机会被毁。",
+    "Asking the person in charge is normal for ordinary exceptions. With suspected fraud it alerts the person concerned and gives time to destroy evidence."
+   ]
+  ],
+  "refs": [
+   "ITAF1207",
+   "FORENSICS"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 3,
+  "l": 3,
+  "zh": "两名专家各自分析同一份镜像的副本，哈希值都与主镜像一致，但找回的已删除文件一个是 240 份，另一个是 212 份。原报告没有写明所用工具和设置。接下来最应做什么？",
+  "en": "Two experts each analyzed a copy of the same forensic image, and both copies have the same hash as the master. One recovered 240 deleted files and the other 212. The original report does not state the tool or settings used. What should be done NEXT?",
+  "opts": [
+   [
+    "比较双方的工具版本和设置，再重复分析",
+    "Compare the tools, versions and settings and then repeat the analysis",
+    "哈希值一致，说明双方分析的内容相同，差异只能来自方法。查清工具和设置并重复得出结果，结论才站得住，报告也应补上这些资料。",
+    "Matching hashes mean that both experts worked on the same content, so the difference lies in the method. The finding will stand once the tools and settings are known and the result can be repeated. The report should then include them."
+   ],
+   [
+    "核查两份副本由谁保管和怎样交接",
+    "Check who held the two copies and how they were handed over",
+    "监管链说明证据由谁经手，内容受到怀疑时应当核查。这里内容已证明相同，交接不会造成数目差异。",
+    "The chain of custody shows who handled evidence and deserves a check when content is in doubt. Here the content is shown to be identical, so handling cannot explain the difference."
+   ],
+   [
+    "用原盘重新制作镜像，由双方重新分析",
+    "Make a new image from the original disk for both to analyze",
+    "主镜像受损时才需要重新制作。现在镜像没有问题，沿用不同的方法，仍会得出不同数目。",
+    "A new image is needed when the master is damaged. This one is sound, and different methods would still give different numbers."
+   ],
+   [
+    "采用经验较丰富的专家所得出的数目",
+    "Adopt the number reached by the more experienced expert",
+    "经验有助于评价专家的能力，但结论要靠可以重复的方法支持，资历不能解释差异。",
+    "Experience helps in judging competence. A conclusion rests on a method that can be repeated, and seniority does not explain the gap."
+   ]
+  ],
+  "refs": [
+   "FORENSICS"
+  ]
+ }
+]

@@ -224,7 +224,7 @@
   "d": 6,
   "l": 3,
   "zh": "工程顾问公司的系统强制每份文件选定密级，员工都有照做。抽查发现约三分之一选错，访谈显示多数人分不清“内部”与“机密”。哪项改进最对症？",
-  "en": "The system at an engineering consultancy forces staff to choose a classification for every document, and they do. A sample shows that about one-third are wrong, and interviews reveal that most people cannot tell \"internal\" from \"confidential\". Which improvement addresses the problem BEST?",
+  "en": "The system at an engineering consultancy forces staff to choose a classification for every document, and they do. A sample shows that about one-third are wrong, and interviews reveal that most people cannot tell “internal” from “confidential.” Which improvement addresses the problem BEST?",
   "opts": [
    [
     "用公司真实文件作例子，培训分级方法",

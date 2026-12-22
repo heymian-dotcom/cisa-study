@@ -1,0 +1,296 @@
+[
+ {
+  "o": "a",
+  "d": 1,
+  "l": 1,
+  "zh": "要使不同班次的操作员都按同样的步骤恢复数据库，哪类文件最有用？",
+  "en": "Which type of document BEST helps operators on different shifts to restore a database by following the same steps?",
+  "opts": [
+   [
+    "程序",
+    "A procedure",
+    "程序按次序列出操作步骤，换了人也能做出一致的结果。标准只会规定要达到什么水平，例如四小时内恢复，不会说明怎样做。",
+    "A procedure lists the steps in order, so results stay the same when people change. A standard states the level to reach, such as recovery within four hours, and not how to do it."
+   ],
+   [
+    "政策",
+    "A policy",
+    "政策说明管理层要求重要数据能够恢复，以及由谁负责，不会写到操作步骤。",
+    "A policy states that management requires important data to be recoverable and who is responsible. It does not go down to operating steps."
+   ],
+   [
+    "标准",
+    "A standard",
+    "标准给出可以衡量的具体要求，适合用来检查恢复是否合格，而非指导操作。",
+    "A standard gives specific, measurable requirements. It is used to judge whether a recovery was good enough, not to guide the work."
+   ],
+   [
+    "指南",
+    "A guideline",
+    "指南提供建议，操作员可以自行选用其他做法，不同班次的步骤仍可能不同。",
+    "A guideline offers advice, and operators may choose other ways. Steps could still differ from shift to shift."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 1,
+  "l": 2,
+  "zh": "滑雪场的政策写明“服务器必须安全配置”。审计师抽查三个部门，服务器的设置各不相同，每个部门都说自己符合政策。最需要补上什么？",
+  "en": "A ski resort’s policy says, ‘Servers must be configured securely.’ An auditor checks three departments and finds different server settings, yet each department claims to comply. What is needed MOST?",
+  "opts": [
+   [
+    "规定最低安全设置的配置标准",
+    "A configuration standard with minimum security settings",
+    "政策只说明要求安全，没有定出怎样才算安全。标准写出每台服务器至少要达到的设置，各部门才有同一把尺，审计师也有依据判断。",
+    "The policy calls for security without defining it. A standard states the settings every server must have, which gives departments one yardstick and the auditor a basis for judgment."
+   ],
+   [
+    "重申服务器安全重要性的政策",
+    "A policy that restates the importance of server security",
+    "现有政策已经表达管理层的要求。再说一次重要性，各部门仍会各自理解。",
+    "The current policy already expresses what management wants. Repeating it would leave each department to its own reading."
+   ],
+   [
+    "介绍常见安全设置的参考指南",
+    "A guideline that describes common security settings",
+    "指南可以帮助管理员了解有哪些设置，但属于建议，部门可以不采用，差异仍然存在。",
+    "A guideline helps administrators learn what settings exist. As advice it can be ignored, so the differences would remain."
+   ],
+   [
+    "列明各服务器负责人的登记册",
+    "A register that shows who is responsible for each server",
+    "登记册说明出了问题找谁，对资产管理有用，却没有说明服务器应该怎样设置。",
+    "A register shows whom to contact and is useful for asset management. It does not say how a server should be set up."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "ISO27001"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 2,
+  "zh": "家居用品公司的 IT 部门起草手机使用政策，经董事会批准后发布，当中允许公司随时查看员工的私人手机。法务部门随后指出，这可能违反隐私法。最可能漏了哪个步骤？",
+  "en": "The IT department of a homeware company drafted a mobile phone policy, which was released after board approval. It lets the company inspect employees’ personal phones at any time. The legal department then warns that this may break privacy law. Which step was MOST likely missed?",
+  "opts": [
+   [
+    "起草时征求法务和人事部门的意见",
+    "Consulting the legal and human resources departments on the draft",
+    "IT 部门懂技术，却未必看得出法律和劳动关系上的问题。起草阶段征求意见，董事会收到的才是可以执行的文件。",
+    "IT knows the technology but may not see legal or employment issues. Consulting others on the draft means that the board receives a document that can be enforced."
+   ],
+   [
+    "发布前请内部审计批准政策的内容",
+    "Having internal audit approve the content before it was released",
+    "内部审计可以指出缺口，但批准政策是管理层或董事会的职责，由审计批准会损害客观性。",
+    "Internal audit may point out gaps. Approval belongs to management or the board, and giving it would impair audit’s objectivity."
+   ],
+   [
+    "发布后要求全体员工签名确认阅读",
+    "Requiring all employees to confirm in writing that they read it",
+    "签名确认有助于传达和追究责任，但内容本身有法律问题，签了名也不会变得合法。",
+    "Confirmation supports communication and accountability. It cannot make lawful a rule that has a legal problem."
+   ],
+   [
+    "批准后安排每年定期审阅一次政策",
+    "Scheduling a yearly review once the policy had been approved",
+    "定期审阅使政策跟上变化。这里的问题在发布第一天已经存在，应在起草时发现。",
+    "Regular review keeps a policy up to date. This problem existed on the day of release and should have been found in drafting."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "PRIVACY"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 3,
+  "l": 1,
+  "zh": "从各运营单位的风险评估出发，自下而上制定信息安全政策，主要好处是什么？",
+  "en": "What is the MAIN benefit of developing information security policies from the bottom up, starting with risk assessments in the operating units?",
+  "opts": [
+   [
+    "要求较能反映一线实际面对的风险",
+    "Requirements reflect the risks that operating units really face",
+    "由了解现场的人提出做法，内容较实用，也较易执行。代价是各单位可能互相矛盾，所以常要配合统一的上层政策。",
+    "People who know the work propose the rules, so they are practical and easier to follow. The cost is that units may contradict one another, which is why an overall policy is often used as well."
+   ],
+   [
+    "各单位的要求较容易保持前后一致",
+    "Requirements are easier to keep consistent across the units",
+    "保持一致是自上而下的好处，因为各单位都由同一份政策推导出自己的要求。",
+    "Consistency is the benefit of working from the top down, where every unit derives its rules from the same policy."
+   ],
+   [
+    "政策较能直接体现董事会定下的方向",
+    "Policies express the direction set by the board more directly",
+    "由董事会的方向出发，再推到各部门，属于自上而下。自下而上的起点是一线风险。",
+    "Starting with the board’s direction and moving to departments is top-down. The bottom-up approach begins with risks in the field."
+   ],
+   [
+    "政策无须再经过高级管理层的批准",
+    "Policies no longer need approval from senior management",
+    "无论从哪一端开始起草，政策都要由高级管理层或董事会批准，才有约束力。",
+    "Wherever drafting begins, senior management or the board must still approve a policy for it to be binding."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 2,
+  "zh": "渔业公司的项目经理想跳过上线前的安全测试，于是提交例外申请，写明理由、补偿控制和三个月期限，再由自己批准。审计师最应质疑什么？",
+  "en": "A project manager at a fishing company wants to skip security testing before go-live. The manager files an exception request stating the reason, compensating controls and a three-month limit, and then approves it personally. What should the auditor question MOST?",
+  "opts": [
+   [
+    "没有由有权接受风险的人批准",
+    "Nobody with authority to accept the risk gave approval",
+    "项目经理急于上线，又不承担系统出事的业务后果，不能替公司接受风险。其他内容再齐全，缺少适当批准就只是违规。",
+    "The project manager is under pressure to go live and does not bear the business consequences, so this person cannot accept risk for the company. However complete the rest is, without proper approval it is a violation."
+   ],
+   [
+    "没有完全消除跳过测试的风险",
+    "The risk of skipping the test was not removed completely",
+    "例外本来就会留下剩余风险，补偿控制只能降低它。关键是有没有适当的人了解并接受。",
+    "An exception always leaves some residual risk, and compensating controls only reduce it. What matters is whether the right person understood and accepted it."
+   ],
+   [
+    "没有把例外的期限缩短到一个月",
+    "The time limit was not shortened to one month",
+    "期限长短要按补做测试所需的时间决定。三个月是否合适，应由有权限的批准人判断。",
+    "The length depends on how long it takes to make up the test. Whether three months is suitable is for an authorized approver to judge."
+   ],
+   [
+    "没有取得软件供应商的书面同意",
+    "The software vendor did not agree in writing",
+    "供应商可以提供技术意见，但风险由公司承担，不需要供应商同意。",
+    "A vendor can give technical advice. The company bears the risk, so the vendor’s consent is not needed."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "RISK_FRAMEWORKS"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 3,
+  "zh": "水泥厂的一台旧设备获准一年内不装安全软件，条件是每周由人工检查日志。审计师在第八个月发现，最近两个月没有人检查过。应怎样看待这台设备目前的状况？",
+  "en": "An old machine at a cement plant was approved to run without security software for one year, on condition that its logs are checked by hand every week. In the eighth month, an auditor finds that nobody has checked them for two months. How should the machine’s present situation be regarded?",
+  "opts": [
+   [
+    "批准的条件没有做到，已属不受控的偏离",
+    "The condition of approval is unmet, so the departure is no longer controlled",
+    "批准人接受的，是有人每周检查日志时的风险。检查停了两个月，实际风险高于获批的水平，应当报告并跟进。期限没有届满，只满足了其中一项条件。",
+    "The approver accepted the risk with weekly log checks in place. After two months without them, the risk is above the approved level and must be reported and followed up. An unexpired term satisfies only one of the conditions."
+   ],
+   [
+    "一年的期限还没有届满，仍属获准的例外",
+    "The one-year term has not ended, so it is still an approved exception",
+    "到期日防止例外无限延续，却不能代替补偿控制。检查日志同样是批准的条件，停了便不能说仍受控制。",
+    "An end date keeps an exception from running forever but does not replace the compensating control. The log checks were also a condition, and without them the exception is not under control."
+   ],
+   [
+    "两个月没有检查，属于可以补齐的记录缺口",
+    "Two months without checks is a gap in the records that can be filled in",
+    "检查做过而没有存档，才是记录问题。这里控制本身停止运行，期间若有入侵也没有人知道。",
+    "It would be a records problem if the checks had been done and not filed. Here the control itself stopped, and an intrusion in that time would have gone unseen."
+   ],
+   [
+    "当初不应该批准，这项例外从一开始就无效",
+    "It should never have been approved, so the exception was invalid from the start",
+    "批准时有理由、补偿控制和期限，手续恰当。问题出在批准以后没有照条件执行。",
+    "The approval came with a reason, a compensating control and a time limit, which was proper. The failure came afterward, when the condition was not carried out."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "RISK_FRAMEWORKS"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 5,
+  "l": 2,
+  "zh": "家政公司的政策规定，所有笔记本电脑必须加密。抽查的笔记本电脑全部符合，但一名员工遗失了没有加密的平板电脑，内有客户地址。最应建议什么？",
+  "en": "A home services company’s policy requires encryption on all laptops. Every laptop tested complies, but an employee has lost an unencrypted tablet that holds customer addresses. What should the auditor recommend?",
+  "opts": [
+   [
+    "修订政策，涵盖所有存有客户资料的设备",
+    "Extend the policy to every device that holds customer data",
+    "员工做到了政策的要求，问题在于政策只写笔记本电脑，没有跟上平板的使用。扩大范围以后，才有依据要求加密和检查。",
+    "Staff did what the policy asked. The policy names only laptops and has not kept up with tablets. Widening its scope provides a basis for requiring encryption and checking it."
+   ],
+   [
+    "按违反加密政策，处分遗失平板的员工",
+    "Discipline the employee for breaking the encryption policy",
+    "政策没有提到平板，不能说员工违反加密规定。遗失设备可以另行处理，但补不上文件的缺口。",
+    "The policy does not mention tablets, so the encryption rule was not broken. The loss can be handled separately, but that does not close the gap in the document."
+   ],
+   [
+    "要求全体员工重新学习并确认现行政策",
+    "Have all staff study the current policy again and confirm it",
+    "员工不知道或不遵守规定时，培训才有效。现行政策没有涵盖平板，学得再熟也不会加密平板。",
+    "Training helps when people do not know or follow a rule. The current policy is silent on tablets, so learning it better would not get them encrypted."
+   ],
+   [
+    "扩大抽查数量，确认笔记本电脑都已加密",
+    "Test more laptops to confirm that all of them are encrypted",
+    "笔记本电脑没有发现问题，再查下去得到的保证有限，遗漏的风险在其他设备上。",
+    "No problem was found on laptops, so more testing adds little assurance. The uncovered risk lies in other devices."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "ITAF1008"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 6,
+  "l": 3,
+  "zh": "新法规两周后生效，缩短访客资料的保存期。会议中心的政策须由高级管理层会议批准，下次会议在两个月后。最应怎样做？",
+  "en": "A new law that shortens the retention period for visitor data takes effect in two weeks. A conference center’s policies must be approved at a senior management meeting, and the next one is two months away. What is the BEST course of action?",
+  "opts": [
+   [
+    "请有权限的高管先批准临时要求，再正式修订",
+    "Have an authorized executive approve an interim rule and then revise the policy",
+    "法规不会等会议召开。临时要求使机构从生效日起合规，又保住了适当的批准，正式政策可以在下次会议补上。",
+    "The law will not wait for the meeting. An interim rule keeps the center compliant from the first day with proper approval, and the formal revision can follow at the next meeting."
+   ],
+   [
+    "由 IT 部门先修改政策并执行，会议时再报告",
+    "Let the IT department revise and apply the policy now and report at the meeting",
+    "这样来得及，却绕过了批准。IT 部门没有权限约束全机构，其他部门也可以不理会。",
+    "This is quick enough but bypasses approval. IT has no authority to bind the whole organization, and other departments could ignore the change."
+   ],
+   [
+    "沿用现行的保存期，待会议批准后再改",
+    "Keep the current retention period until the meeting approves a change",
+    "程序上最稳妥，却会有约一个半月违反法规。内部会议的日期不能成为延迟守法的理由。",
+    "This follows internal process but breaks the law for about six weeks. The date of a meeting is no excuse for delaying compliance."
+   ],
+   [
+    "口头通知各部门按新法规处理，不另发文件",
+    "Tell departments orally to follow the new law without issuing a document",
+    "口头通知能尽快提醒员工，但没有记录和批准，各部门理解不一，日后也难以检查。",
+    "Word of mouth alerts people quickly. With no record or approval, departments may understand it differently and compliance is hard to check later."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "PRIVACY"
+  ]
+ }
+]

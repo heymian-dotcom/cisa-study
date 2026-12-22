@@ -1,9 +1,10 @@
 // Blind review. "make" writes the questions without keys, options shuffled.
 // "score <answers.json>" compares a reviewer's choices with the keys.
 const fs=require('fs'),path=require('path'),dir=__dirname,out=path.join(dir,'review');
-const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.codePointAt(0),16777619);h^=h>>>15;return h>>>0;};
+// The order must not follow any pattern across neighbouring questions.
+const hash=s=>require('crypto').createHash('sha256').update('cisa-blind-2|'+s).digest('hex');
 const S=JSON.parse(fs.readFileSync(path.join(dir,'syllabus.json'))),topics=S.modules.flatMap(m=>m.topics.map(t=>t[0]));
-const order=k=>[0,1,2,3].map(i=>[hash(k+'#'+i),i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const order=k=>[0,1,2,3].map(i=>[hash(k+'#'+i),i]).sort((a,b)=>a[0]<b[0]?-1:1).map(x=>x[1]);
 function all(){
   const rows=[];
   for(const t of topics)for(const kind of (process.env.KINDS||'daily,exam').split(',')){

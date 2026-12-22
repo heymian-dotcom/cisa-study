@@ -1,81 +1,297 @@
 [
-{"o":"a","d":1,"l":2,
-"zh":"电视台有三个 IT 项目，各自的计划都很周密，但三月都要用同一名网络工程师，总工时远超一个人能承担的上限。怎样解决最恰当？",
-"en":"A TV station has three IT projects, each carefully planned. All of them need the same network engineer in March, for far more hours than one person can work. What is the BEST way to resolve this?",
-"opts":[
-["由指导委员会排定三个项目的先后","Have the steering committee rank the three projects","单个计划都没有问题，冲突出在项目之间，属于项目组合管理。委员会由业务和 IT 共同组成，能按业务价值决定谁先用人、谁推迟。","Each plan is sound on its own. The conflict lies between projects, which makes it a portfolio question. A committee of business and IT members can decide by business value who gets the engineer first and who waits."],
-["由三位项目经理各自修订自己的计划","Have each project manager revise that project's own plan","修订计划适合处理项目内部的延误。三位经理只看自己的项目，修订后很可能仍争用同一个人。","Revising a plan suits a delay inside one project. Each manager sees only one project, so the new plans would probably still compete for the same person."],
-["由 IT 主管把工程师的工时平均分配","Have the IT head split the engineer's hours equally","平分看似公平，却没有考虑哪个项目对业务最重要，三个项目可能一起延误。","An equal split looks fair but ignores which project matters most to the business, and all three could end up late."],
-["由最早启动的项目优先使用工程师","Give the engineer first to the project that started earliest","启动先后与业务价值没有关系。这样做容易决定，却可能让更重要的项目等候。","The starting date says nothing about business value. This makes the decision easy but may leave a more important project waiting."]],
-"refs":["COBIT"]},
-
-{"o":"b","d":2,"l":3,
-"zh":"一家保险经纪公司刚开始计量各部门的云用量。审计师发现，两成资源没有标明所属部门，计量数字也没有核对过。关于费用分摊，最恰当的做法是什么？",
-"en":"An insurance broker has just begun metering cloud usage by department. The auditor finds that a fifth of the resources have no department tag and that the meter readings were never checked. What is the MOST appropriate approach to allocating the cost?",
-"opts":[
-["先只展示成本，数据核实后再计费","Show costs only and start charging once data is verified","按不可靠的数字收费会引起争议，部门还可能绕开 IT。先展示成本，各部门可以指出错漏。数据可靠后再计费，才能真正促使节约。","Charging on unreliable figures invites disputes and may drive departments to go around IT. Showing costs first lets them point out errors. Charging can follow when the data is sound, and then it will encourage saving."],
-["立即按用量计费，发现错误再退款","Charge by usage now and refund errors as they are found","计费能推动节约，但数字未经核对，频繁退款会令各部门不再信任这套收费。","Charging does encourage saving. With unchecked figures, though, frequent refunds would destroy trust in the scheme."],
-["改为按人数计费，停止计量各部门用量","Charge by headcount instead and stop metering usage","人数容易核实，但与云用量没有直接关系。用得多的部门不会多付，也就没有理由节约。","Headcount is easy to verify but has little to do with cloud usage. Heavy users would not pay more and would have no reason to save."],
-["全部费用由 IT 承担，不提供用量数字","Have IT bear all the cost and report no usage figures","这样可以避免争议，但各部门看不到自己花了多少，数据中的错漏也没有人指出。","This avoids disputes, but departments never see what they spend and nobody points out the errors in the data."]],
-"refs":["COBIT","CLOUD"]},
-
-{"o":"b","d":3,"l":1,
-"zh":"编制 IT 预算时，下列哪一项开支应列为资本支出？",
-"en":"When an IT budget is prepared, which of the following should be treated as capital expenditure?",
-"opts":[
-["购买预计使用五年的存储设备","Storage equipment bought for five years of use","设备会使用多年，成本要分摊到各个受益年度，属于资本支出。每年续订的软件服务虽然也会长期使用，但每次只买到一年的服务，仍是运营支出。","The equipment will serve for years, so its cost is spread over the years that benefit. A subscription renewed every year may also run for a long time, but each payment buys only one year of service and is operating expenditure."],
-["按每月用量支付的云数据库费用","Cloud database fees paid by monthly usage","云服务按月付费，用量上升，当月费用就增加，属于日常运营支出。","Cloud services are paid for by the month and cost more as soon as usage rises, which makes them a running cost."],
-["每年续订的防病毒软件服务费","Antivirus subscription fees renewed every year","续订只取得一年的使用权，没有买入长期资产，应计入当年的运营支出。","Each renewal buys one year of use and no long-lived asset, so it belongs in that year's operating expenditure."],
-["外部技术员维修服务器的费用","Fees paid to a technician for server repairs","维修令设备恢复正常运作，没有增加新的资产，通常计入当期费用。","A repair returns equipment to normal working order without adding a new asset and is normally charged to the period."]],
-"refs":["COBIT","CLOUD"]},
-
-{"o":"c","d":4,"l":2,
-"zh":"市政热线增设三个服务中心后，IT 工单增加一倍。每张工单最终都能正确解决，但平均要等五天，技术员天天加班。最适当的措施是什么？",
-"en":"After a city hotline opened three more centers, IT tickets doubled. Every ticket is eventually solved correctly, but the average wait is five days and technicians work overtime daily. Which action is MOST appropriate?",
-"opts":[
-["增加人手，并用自助服务减少工单","Add staff and reduce tickets through self-service","工单都能正确解决，说明技术员会做，缺的是工时。增加人手和减少工作量都能直接缩短等候时间，学会更深的技能却不会让一天多出几个小时。","Tickets are solved correctly, so the technicians know the work and lack only hours. More people and fewer tickets shorten the wait directly. Deeper skills would not add hours to the day."],
-["安排技术员参加高级故障排除课程","Send technicians to an advanced troubleshooting course","这适合技能不足的情况，例如工单反复处理仍解决不了。现在上课还会占用本来就不够的工时。","This fits a skills shortage, where tickets come back unsolved. Here the course would also use up hours that are already short."],
-["让技术员定期轮换到其他 IT 岗位","Rotate technicians periodically into other IT posts","岗位轮换用来避免一个人长期独占某项工作。总工时没有增加，积压不会减少。","Job rotation keeps anyone from holding sole control of a task for long. Total hours stay the same, so the backlog would not shrink."],
-["把这类工单的处理目标改为五天","Change the target for handling these tickets to five days","放宽目标只会让报表好看，用户等候的时间没有缩短，加班也会继续。","A looser target makes the reports look better. Users would wait just as long, and the overtime would continue."]],
-"refs":["COBIT","ITSM"]},
-
-{"o":"d","d":5,"l":1,
-"zh":"公司要求处理付款的员工每年连续休假两周，期间由别人接手工作。这项控制的主要目的是什么？",
-"en":"A company requires staff who process payments to take two continuous weeks of vacation each year while others do their work. What is the PRIMARY purpose of this control?",
-"opts":[
-["揭露需要本人持续掩盖的不当行为","Exposing misconduct that needs constant concealment","本人离岗，工作由别人处理，平日被掩盖的差额或虚假付款就容易露出来。别人因此学会这项工作，只是附带的好处。","With the person away and someone else doing the work, hidden shortfalls or false payments tend to surface. A coworker learning the job along the way is only a side benefit."],
-["让接手的同事学会怎样处理付款","Letting coworkers learn how to process payments","这是交叉培训的目的，用来避免工作因一个人缺勤而中断。","That is the aim of cross-training, which keeps work going when one person is absent."],
-["让员工充分休息以减少工作失误","Giving staff enough rest to make fewer mistakes","休息对员工有益，分开几次休假也能做到。要求连续离岗并由别人接手，是为了查出异常。","Rest is good for staff, and several short breaks would provide it. Continuous absence with someone else stepping in is meant to reveal irregularities."],
-["让员工不再长期负责同一个岗位","Keeping staff from holding the same post for years","这是岗位轮换的作用。休假结束后，员工会回到原来的岗位。","That is what job rotation does. After the vacation, the employee returns to the same post."]],
-"refs":["COSO_IC","COBIT"]},
-
-{"o":"c","d":5,"l":2,
-"zh":"铁路货运公司只有一人会处理月结接口，去年开始培训一名替补。哪项证据最能证明替补已经能够接手？",
-"en":"At a rail freight company, only one person could run the month-end interface, and a backup has been in training since last year. Which evidence BEST shows that the backup can take over?",
-"opts":[
-["替补上月独自完成月结的操作记录","Records of the backup running last month's closing alone","独立做完整个流程，直接证明替补有能力接手，也检验了文档够不够用。培训记录只说明学过，不能证明会做。","Completing the whole process alone is direct proof of ability and also tests whether the documentation is good enough. Training records show attendance, not the ability to do the work."],
-["替补参加全部培训课程的签到记录","Sign-in sheets for every training session attended","签到证明培训计划有执行，但上过课的人遇到实际月结时，仍可能不知道怎样处理。","Sign-in sheets prove that the training plan was carried out. Someone who attended may still not know what to do at a real closing."],
-["替补已获得相同系统权限的审批单","The approval form giving the backup the same access","权限让替补能够登录操作，是接手的条件之一，却没有说明替补懂得怎样做。","Access lets the backup log in and is one condition for taking over. It says nothing about knowing how to do the work."],
-["原负责人推荐替补接任的书面意见","A written recommendation from the current operator","原负责人了解替补，意见有参考价值，但这只是个人看法，说服力不如实际操作的结果。","The current operator knows the backup, so the opinion has some value. It remains a personal view and is weaker than results from doing the work."]],
-"refs":["COBIT","ITAF1205"]},
-
-{"o":"d","d":6,"l":2,
-"zh":"一家杂志社决定解雇违规的数据库管理员，约其下午三点面谈。社内没有别的管理员。面谈之前，最需要安排好什么？",
-"en":"A magazine publisher has decided to dismiss its only database administrator for misconduct and has set a meeting for 3 p.m. What is MOST important to arrange before the meeting?",
-"opts":[
-["由另一人取得管理权限，准备同步停用账户","Another person with the rights to disable all accounts at 3 p.m.","解雇时，访问要在通知的同时停止。唯一的管理员就是当事人，若没有别人能够操作，对方得知消息后仍可删除数据。其余安排都可以稍后补办。","For a dismissal, access must end as the person is told. The only administrator is the one being dismissed, so unless someone else can act, data could be deleted right after the news. The other arrangements can follow later."],
-["请该管理员先写好数据库的日常操作说明","Operating instructions for the database written by the administrator","文档对接任者很有用，平时就应备好。面谈前突然索取，等于提醒对方，令风险更高。","Documentation helps a successor and should exist already. Asking for it just before the meeting would tip the person off and raise the risk."],
-["准备好收回电脑和门禁卡时用的签收表","Receipt forms for the return of the laptop and entry card","收回设备是必要的离职手续，但拿走电脑，挡不住对方用其他设备远程登录。","Collecting equipment is a necessary step. Taking the laptop does not stop a remote login from another device."],
-["先向全体员工发出该管理员离职的通知","A notice telling all staff that the administrator is leaving","员工需要知道以后找谁，但这应在面谈之后发出。提早公布会让当事人先得到消息。","Staff need to know whom to contact, but the notice belongs after the meeting. Sent early, it would warn the person."]],
-"refs":["ISO27001","COBIT"]},
-
-{"o":"d","d":6,"l":3,
-"zh":"化肥厂的承包商人员离场后，账户仍保留数月。正式员工离职时，人力资源部会通知 IT 停用账户，但承包商人员不在其名单内。哪项控制最能解决这个问题？",
-"en":"At a fertilizer plant, contractors' accounts stay active for months after they leave the site. When employees depart, human resources tells IT to disable their accounts, but contractors are not on its list. Which control BEST solves the problem?",
-"opts":[
-["账户按合同结束日自动到期，续期须申请","Accounts that expire on the contract end date unless renewed","承包商人员离场时没有人通知 IT，就要让账户自己失效。到期日在开设时定好，不靠任何人记得通知。续期时，由负责合同的主管确认仍有需要。","Nobody tells IT when contractors leave, so the accounts must end by themselves. The date is set when the account is opened and depends on no one's memory. For a renewal, the manager of the contract confirms the need."],
-["每月用人力资源部的离职名单核对账户","A monthly match of accounts to human resources' leaver list","这项核对适合检查正式员工。承包商人员从来不在名单上，核对多少次也找不出来。","This works for employees. Contractors never appear on that list, so no number of checks would find them."],
-["要求承包商人员离场后自行通知 IT","A rule that contractors notify IT themselves after leaving","已经离场的人没有动力通知，忘记了也没有后果，控制不能依靠这种自觉。","People who have left have no incentive to report and face no consequence for forgetting. A control should not rest on goodwill."],
-["每年年底全面复核一次全部账户的权限","A full review of access for all accounts at each year-end","全面复核可以找出遗漏，适合作补充。一年才做一次，账户仍可能多开放十一个月。","A full review catches omissions and is a useful addition. Done once a year, it could still leave an account open for eleven months."]],
-"refs":["ISO27001","COBIT"]}
+{
+ "o": "a",
+ "d": 1,
+ "l": 2,
+ "zh": "电视台有三个 IT 项目，各自的计划都很周密，但三月都要用同一名网络工程师，总工时远超一个人能承担的上限。怎样解决最恰当？",
+ "en": "A TV station has three IT projects, each carefully planned. All of them need the same network engineer in March, for far more hours than one person can work. What is the BEST way to resolve this?",
+ "opts": [
+  [
+   "由指导委员会排定三个项目的先后",
+   "Have the steering committee rank the three projects",
+   "单个计划都没有问题，冲突出在项目之间，属于项目组合管理。委员会由业务和 IT 共同组成，能按业务价值决定谁先用人、谁推迟。",
+   "Each plan is sound on its own. The conflict lies between projects, which makes it a portfolio question. A committee of business and IT members can decide by business value who gets the engineer first and who waits."
+  ],
+  [
+   "由三位项目经理各自修订自己的计划",
+   "Have each project manager revise that project's own plan",
+   "修订计划适合处理项目内部的延误。三位经理只看自己的项目，修订后很可能仍争用同一个人。",
+   "Revising a plan suits a delay inside one project. Each manager sees only one project, so the new plans would probably still compete for the same person."
+  ],
+  [
+   "由 IT 主管把工程师的工时平均分配",
+   "Have the IT head split the engineer's hours equally",
+   "平分看似公平，却没有考虑哪个项目对业务最重要，三个项目可能一起延误。",
+   "An equal split looks fair but ignores which project matters most to the business, and all three could end up late."
+  ],
+  [
+   "由最早启动的项目优先使用工程师",
+   "Give the engineer first to the project that started earliest",
+   "启动先后与业务价值没有关系。这样做容易决定，却可能让更重要的项目等候。",
+   "The starting date says nothing about business value. This makes the decision easy but may leave a more important project waiting."
+  ]
+ ],
+ "refs": [
+  "COBIT"
+ ]
+},
+{
+ "o": "b",
+ "d": 2,
+ "l": 3,
+ "zh": "一家保险经纪公司刚开始计量各部门的云用量。审计师发现，两成资源没有标明所属部门，计量数字也没有核对过。关于费用分摊，最恰当的做法是什么？",
+ "en": "An insurance broker has just begun metering cloud usage by department. The auditor finds that a fifth of the resources have no department tag and that the meter readings were never checked. What is the MOST appropriate approach to allocating the cost?",
+ "opts": [
+  [
+   "先只展示成本，数据核实后再计费",
+   "Show costs only and start charging once data is verified",
+   "按不可靠的数字收费会引起争议，部门还可能绕开 IT。先展示成本，各部门可以指出错漏。数据可靠后再计费，才能真正促使节约。",
+   "Charging on unreliable figures invites disputes and may drive departments to go around IT. Showing costs first lets them point out errors. Charging can follow when the data is sound, and then it will encourage saving."
+  ],
+  [
+   "立即按用量计费，发现错误再退款",
+   "Charge by usage now and refund errors as they are found",
+   "计费能推动节约，但数字未经核对，频繁退款会使各部门不再信任这套收费。",
+   "Charging does encourage saving. With unchecked figures, though, frequent refunds would destroy trust in the scheme."
+  ],
+  [
+   "改为按人数计费，停止计量各部门用量",
+   "Charge by headcount instead and stop metering usage",
+   "人数容易核实，但与云用量没有直接关系。用得多的部门不会多付，也就没有理由节约。",
+   "Headcount is easy to verify but has little to do with cloud usage. Heavy users would not pay more and would have no reason to save."
+  ],
+  [
+   "全部费用由 IT 承担，不提供用量数字",
+   "Have IT bear all the cost and report no usage figures",
+   "这样可以避免争议，但各部门看不到自己花了多少，数据中的错漏也没有人指出。",
+   "This avoids disputes, but departments never see what they spend and nobody points out the errors in the data."
+  ]
+ ],
+ "refs": [
+  "COBIT",
+  "CLOUD"
+ ]
+},
+{
+ "o": "b",
+ "d": 3,
+ "l": 1,
+ "zh": "编制 IT 预算时，下列哪一项开支应列为资本支出？",
+ "en": "When an IT budget is prepared, which of the following should be treated as capital expenditure?",
+ "opts": [
+  [
+   "购买预计使用五年的存储设备",
+   "Storage equipment bought for five years of use",
+   "设备会使用多年，成本要分摊到各个受益年度，属于资本支出。每年续订的软件服务虽然也会长期使用，但每次只买到一年的服务，仍是运营支出。",
+   "The equipment will serve for years, so its cost is spread over the years that benefit. A subscription renewed every year may also run for a long time, but each payment buys only one year of service and is operating expenditure."
+  ],
+  [
+   "按每月用量支付的云数据库费用",
+   "Cloud database fees paid by monthly usage",
+   "云服务按月付费，用量上升，当月费用就增加，属于日常运营支出。",
+   "Cloud services are paid for by the month and cost more as soon as usage rises, which makes them a running cost."
+  ],
+  [
+   "每年续订的防病毒软件服务费",
+   "Antivirus subscription fees renewed every year",
+   "续订只取得一年的使用权，没有买入长期资产，应计入当年的运营支出。",
+   "Each renewal buys one year of use and no long-lived asset, so it belongs in that year's operating expenditure."
+  ],
+  [
+   "外部技术员维修服务器的费用",
+   "Fees paid to a technician for server repairs",
+   "维修使设备恢复正常运作，没有增加新的资产，通常计入当期费用。",
+   "A repair returns equipment to normal working order without adding a new asset and is normally charged to the period."
+  ]
+ ],
+ "refs": [
+  "COBIT",
+  "CLOUD"
+ ]
+},
+{
+ "o": "c",
+ "d": 4,
+ "l": 2,
+ "zh": "市政热线增设三个服务中心后，IT 工单增加一倍。每张工单最终都能正确解决，但平均要等五天，技术员天天加班。最适当的措施是什么？",
+ "en": "After a city hotline opened three more centers, IT tickets doubled. Every ticket is eventually solved correctly, but the average wait is five days and technicians work overtime daily. Which action is MOST appropriate?",
+ "opts": [
+  [
+   "增加人手，并用自助服务减少工单",
+   "Add staff and reduce tickets through self-service",
+   "工单都能正确解决，说明技术员会做，缺的是工时。增加人手和减少工作量都能直接缩短等候时间，学会更深的技能却不会让一天多出几个小时。",
+   "Tickets are solved correctly, so the technicians know the work and lack only hours. More people and fewer tickets shorten the wait directly. Deeper skills would not add hours to the day."
+  ],
+  [
+   "安排技术员参加高级故障排除课程",
+   "Send technicians to an advanced troubleshooting course",
+   "这适合技能不足的情况，例如工单反复处理仍解决不了。现在上课还会占用本来就不够的工时。",
+   "This fits a skills shortage, where tickets come back unsolved. Here the course would also use up hours that are already short."
+  ],
+  [
+   "让技术员定期轮换到其他 IT 岗位",
+   "Rotate technicians periodically into other IT posts",
+   "岗位轮换用来避免一个人长期独占某项工作。总工时没有增加，积压不会减少。",
+   "Job rotation keeps anyone from holding sole control of a task for long. Total hours stay the same, so the backlog would not shrink."
+  ],
+  [
+   "把这类工单的处理目标改为五天",
+   "Change the target for handling these tickets to five days",
+   "放宽目标只会让报表好看，用户等候的时间没有缩短，加班也会继续。",
+   "A looser target makes the reports look better. Users would wait just as long, and the overtime would continue."
+  ]
+ ],
+ "refs": [
+  "COBIT",
+  "ITSM"
+ ]
+},
+{
+ "o": "d",
+ "d": 5,
+ "l": 1,
+ "zh": "公司要求处理付款的员工每年连续休假两周，期间由别人接手工作。这项控制的主要目的是什么？",
+ "en": "A company requires staff who process payments to take two continuous weeks of vacation each year while others do their work. What is the PRIMARY purpose of this control?",
+ "opts": [
+  [
+   "揭露需要本人持续掩盖的不当行为",
+   "Exposing misconduct that needs constant concealment",
+   "本人离岗，工作由别人处理，平日被掩盖的差额或虚假付款就容易露出来。别人因此学会这项工作，只是附带的好处。",
+   "With the person away and someone else doing the work, hidden shortfalls or false payments tend to surface. A coworker learning the job along the way is only a side benefit."
+  ],
+  [
+   "让接手的同事学会怎样处理付款",
+   "Letting coworkers learn how to process payments",
+   "这是交叉培训的目的，用来避免工作因一个人缺勤而中断。",
+   "That is the aim of cross-training, which keeps work going when one person is absent."
+  ],
+  [
+   "让员工充分休息以减少工作失误",
+   "Giving staff enough rest to make fewer mistakes",
+   "休息对员工有益，分开几次休假也能做到。要求连续离岗并由别人接手，是为了查出异常。",
+   "Rest is good for staff, and several short breaks would provide it. Continuous absence with someone else stepping in is meant to reveal irregularities."
+  ],
+  [
+   "让员工不再长期负责同一个岗位",
+   "Keeping staff from holding the same post for years",
+   "这是岗位轮换的作用。休假结束后，员工会回到原来的岗位。",
+   "That is what job rotation does. After the vacation, the employee returns to the same post."
+  ]
+ ],
+ "refs": [
+  "COSO_IC",
+  "COBIT"
+ ]
+},
+{
+ "o": "c",
+ "d": 5,
+ "l": 2,
+ "zh": "铁路货运公司只有一人会处理月结接口，去年开始培训一名替补。哪项证据最能证明替补已经能够接手？",
+ "en": "At a rail freight company, only one person could run the month-end interface, and a backup has been in training since last year. Which evidence BEST shows that the backup can take over?",
+ "opts": [
+  [
+   "替补上月独自完成月结的操作记录",
+   "Records of the backup running last month's closing alone",
+   "独立做完整个流程，直接证明替补有能力接手，也检验了文档够不够用。培训记录只说明学过，不能证明会做。",
+   "Completing the whole process alone is direct proof of ability and also tests whether the documentation is good enough. Training records show attendance, not the ability to do the work."
+  ],
+  [
+   "替补参加全部培训课程的签到记录",
+   "Sign-in sheets for every training session attended",
+   "签到证明培训计划有执行，但上过课的人遇到实际月结时，仍可能不知道怎样处理。",
+   "Sign-in sheets prove that the training plan was carried out. Someone who attended may still not know what to do at a real closing."
+  ],
+  [
+   "替补已获得相同系统权限的审批单",
+   "The approval form giving the backup the same access",
+   "权限让替补能够登录操作，是接手的条件之一，却没有说明替补懂得怎样做。",
+   "Access lets the backup log in and is one condition for taking over. It says nothing about knowing how to do the work."
+  ],
+  [
+   "原负责人推荐替补接任的书面意见",
+   "A written recommendation from the current operator",
+   "原负责人了解替补，意见有参考价值，但这只是个人看法，说服力不如实际操作的结果。",
+   "The current operator knows the backup, so the opinion has some value. It remains a personal view and is weaker than results from doing the work."
+  ]
+ ],
+ "refs": [
+  "COBIT",
+  "ITAF1205"
+ ]
+},
+{
+ "o": "d",
+ "d": 6,
+ "l": 2,
+ "zh": "一家杂志社决定解雇违规的数据库管理员，约其下午三点面谈。社内没有别的管理员。面谈之前，最需要安排好什么？",
+ "en": "A magazine publisher has decided to dismiss its only database administrator for misconduct and has set a meeting for 3 p.m. What is MOST important to arrange before the meeting?",
+ "opts": [
+  [
+   "由另一人取得管理权限，准备同步停用账户",
+   "Another person with the rights to disable all accounts at 3 p.m.",
+   "解雇时，访问要在通知的同时停止。唯一的管理员就是当事人，若没有别人能够操作，对方得知消息后仍可删除数据。其余安排都可以稍后补办。",
+   "For a dismissal, access must end as the person is told. The only administrator is the one being dismissed, so unless someone else can act, data could be deleted right after the news. The other arrangements can follow later."
+  ],
+  [
+   "请该管理员先写好数据库的日常操作说明",
+   "Operating instructions for the database written by the administrator",
+   "文档对接任者很有用，平时就应备好。面谈前突然索取，等于提醒对方，使风险更高。",
+   "Documentation helps a successor and should exist already. Asking for it just before the meeting would tip the person off and raise the risk."
+  ],
+  [
+   "准备好收回电脑和门禁卡时用的签收表",
+   "Receipt forms for the return of the laptop and entry card",
+   "收回设备是必要的离职手续，但拿走电脑，挡不住对方用其他设备远程登录。",
+   "Collecting equipment is a necessary step. Taking the laptop does not stop a remote login from another device."
+  ],
+  [
+   "先向全体员工发出该管理员离职的通知",
+   "A notice telling all staff that the administrator is leaving",
+   "员工需要知道以后找谁，但这应在面谈之后发出。提早公布会让当事人先得到消息。",
+   "Staff need to know whom to contact, but the notice belongs after the meeting. Sent early, it would warn the person."
+  ]
+ ],
+ "refs": [
+  "ISO27001",
+  "COBIT"
+ ]
+},
+{
+ "o": "d",
+ "d": 6,
+ "l": 3,
+ "zh": "化肥厂的承包商人员离场后，账户仍保留数月。正式员工离职时，人力资源部会通知 IT 停用账户，但承包商人员不在其名单内。哪项控制最能解决这个问题？",
+ "en": "At a fertilizer plant, contractors' accounts stay active for months after they leave the site. When employees depart, human resources tells IT to disable their accounts, but contractors are not on its list. Which control BEST solves the problem?",
+ "opts": [
+  [
+   "账户按合同结束日自动到期，续期须申请",
+   "Accounts that expire on the contract end date unless renewed",
+   "承包商人员离场时没有人通知 IT，就要让账户自己失效。到期日在开设时定好，不靠任何人记得通知。续期时，由负责合同的主管确认仍有需要。",
+   "Nobody tells IT when contractors leave, so the accounts must end by themselves. The date is set when the account is opened and depends on no one's memory. For a renewal, the manager of the contract confirms the need."
+  ],
+  [
+   "每月用人力资源部的离职名单核对账户",
+   "A monthly match of accounts to human resources' leaver list",
+   "这项核对适合检查正式员工。承包商人员从来不在名单上，核对多少次也找不出来。",
+   "This works for employees. Contractors never appear on that list, so no number of checks would find them."
+  ],
+  [
+   "要求承包商人员离场后自行通知 IT",
+   "A rule that contractors notify IT themselves after leaving",
+   "已经离场的人没有动力通知，忘记了也没有后果，控制不能依靠这种自觉。",
+   "People who have left have no incentive to report and face no consequence for forgetting. A control should not rest on goodwill."
+  ],
+  [
+   "每年年底全面复核一次全部账户的权限",
+   "A full review of access for all accounts at each year-end",
+   "全面复核可以找出遗漏，适合作补充。一年才做一次，账户仍可能多开放十一个月。",
+   "A full review catches omissions and is a useful addition. Done once a year, it could still leave an account open for eleven months."
+  ]
+ ],
+ "refs": [
+  "ISO27001",
+  "COBIT"
+ ]
+}
 ]

@@ -152,7 +152,7 @@
   "en": "A pharmacy chain has bought a competitor. For the six months before systems are merged, the acquired staff need only the chain's ordering system, and the security of their network has not been assessed. Which access arrangement is MOST appropriate?",
   "opts": [
    [
-    "每次会话核实店员和设备，只开放订货系统",
+    "每次会话都核实店员和设备，只开放订货系统",
     "Verify user and device at each session and open only the ordering system",
     "店员能完成工作，对方网络里的问题也难以扩散过来，因为总部只露出一个系统。带多因素认证的 VPN 能确认是谁登录，但登录后往往能到达大片内网。",
     "Staff can do their work, and problems in the acquired network have little room to spread because only one system is exposed. A VPN with multifactor authentication confirms who signs in but often opens much of the internal network."

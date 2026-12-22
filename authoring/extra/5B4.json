@@ -76,8 +76,8 @@
   "o": "b",
   "d": 4,
   "l": 2,
-  "zh": "合作伙伴一小时前通报，一份名为“新运费表”的文件带有恶意程序，并提供了文件的哈希值。速递公司有 2,000 台电脑，想尽快知道有没有人已经收到。哪种做法最合适？",
-  "en": "An hour ago a partner warned that a file called \"New Freight Rates\" carries malware and supplied the file's hash value. A courier company with 2,000 computers wants to know as soon as possible whether anyone already has the file. Which action is MOST suitable?",
+  "zh": "合作伙伴一小时前通报，一份名为“新运费表”的文件带有恶意程序，并提供了文件的哈希值。快递公司有 2,000 台电脑，想尽快知道有没有人已经收到。哪种做法最合适？",
+  "en": "An hour ago a partner warned that a file called “New Freight Rates” carries malware and supplied the file's hash value. A courier company with 2,000 computers wants to know as soon as possible whether anyone already has the file. Which action is MOST suitable?",
   "opts": [
    [
     "用这个哈希值搜索全部电脑",
@@ -155,25 +155,25 @@
   "opts": [
    [
     "访客无线网络扫描，每天 400 条，99% 是误报",
-    "Guest wireless scanning, 400 a day, 99% false",
+    "Guest wireless scanning, 400 a day, 99% false positives",
     "它占去几乎全部工作量，涉及的又是访客网络，风险较低。先收窄这条规则，分析员才有时间看其他告警。误报率最高的那条数量很少，放宽它省不了时间。",
     "It takes up nearly all the workload and concerns a low-risk guest network. Narrowing it first frees analysts to read the other alerts. The rule with the highest false rate fires so seldom that loosening it would save no time."
    ],
    [
     "管理员组成员变更，每周 2 条，全部是误报",
-    "Changes to the administrator group, 2 a week, all false",
+    "Changes to the administrator group, 2 a week, all false positives",
     "误报率最高，但每周只有两条，核查很快。一旦漏掉一次真的变更，后果非常严重，应当保留。",
     "Its false rate is the highest, but two a week are quickly checked. Missing one genuine change would be very serious, so the rule should stay as it is."
    ],
    [
     "会员付款系统异地登录，每天 5 条，60% 是误报",
-    "Remote logins to the payment system, 5 a day, 60% false",
+    "Remote logins to the payment system, 5 a day, 60% false positives",
     "每天五条中约有两条属实，涉及付款资料，很有价值，不应先放宽。",
     "About two of the five each day are genuine and involve payment data. The rule is valuable and should not be loosened first."
    ],
    [
     "备份文件被删除，每月 1 条，50% 是误报",
-    "Deletion of backup files, 1 a month, 50% false",
+    "Deletion of backup files, 1 a month, 50% false positives",
     "数量极少，又可能是勒索攻击的前兆，每条都值得核查，调校它对工作量没有帮助。",
     "It is rare and may be an early sign of ransomware, so each alert deserves a check. Tuning it would not ease the workload."
    ]

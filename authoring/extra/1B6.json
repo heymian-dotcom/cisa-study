@@ -1,0 +1,296 @@
+[
+ {
+  "o": "a",
+  "d": 1,
+  "l": 1,
+  "zh": "宠物用品公司年中收购了一家网店。审计主管想取消年度计划中两项低风险审计，改为检查网店的系统。这项更改应由谁批准？",
+  "en": "A pet supplies company buys an online shop midway through the year. The head of audit wants to drop two low-risk audits from the annual plan and examine the shop’s systems instead. Who should approve this change?",
+  "opts": [
+   [
+    "审计委员会",
+    "The audit committee",
+    "年度审计计划由审计委员会批准，重大更改也应由其批准。审计主管负责提出建议，说明风险为何改变，不能自行决定取消。",
+    "The audit committee approves the annual plan, so it should also approve significant changes. The head of audit proposes the change and explains how risk has shifted, but does not decide alone."
+   ],
+   [
+    "审计主管本人",
+    "The head of audit alone",
+    "审计主管管理部门的日常工作，适合调配人手和排期。更改已获批准的计划，会影响委员会原本预期得到的保证。",
+    "The head of audit runs the department and can assign staff and set dates. Changing an approved plan alters the assurance that the committee expected to receive."
+   ],
+   [
+    "首席财务官",
+    "The chief financial officer",
+    "首席财务官可以提供收购资料，但财务也是审计对象，由其决定审什么会损害独立性。",
+    "The chief financial officer can supply information about the acquisition. Finance is also an area under audit, so letting it choose the topics would harm independence."
+   ],
+   [
+    "网店负责人",
+    "The manager of the online shop",
+    "网店是被审计单位，审计前应与其沟通时间安排，但不能由其决定是否接受审计。",
+    "The shop is the auditee. Timing should be discussed with its manager, who cannot decide whether the audit takes place."
+   ]
+  ],
+  "refs": [
+   "ITAF1002",
+   "ITAF1201"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 1,
+  "zh": "哪项做法最能确保单个审计项目的结论有足够的证据支持？",
+  "en": "Which of the following BEST ensures that the conclusions of an individual audit are supported by sufficient evidence?",
+  "opts": [
+   [
+    "项目经理在报告发出前复核底稿",
+    "Review of the working papers by the audit manager before the report is issued",
+    "发出之前仍来得及补做测试或修改结论，所以督导对单个项目最有用。其他检查要在项目完成以后才进行，或只涉及事实。",
+    "Before release there is still time to add tests or change a conclusion, so supervision does the most for a single engagement. The other checks come after completion or cover facts only."
+   ],
+   [
+    "审计部门每年抽查已完成的项目",
+    "Yearly checks by the audit function on a sample of engagements already completed",
+    "定期自我评估能找出整个部门的做法有没有偏差，但被抽中的报告早已发出，未必抽到这个项目。",
+    "Periodic self-assessment shows whether the function follows its methods. The reports it samples were issued long ago, and this engagement may not be among them."
+   ],
+   [
+    "外部机构每五年评估一次审计职能",
+    "Assessment of the audit function by an outside body once every five years",
+    "外部评估回答审计职能是否符合准则，间隔长，也只看少数项目，防止不了某份报告出错。",
+    "An external assessment tells whether the function conforms to standards. It is infrequent, looks at few engagements and will not stop an error in a given report."
+   ],
+   [
+    "被审计单位在结束会议上确认事实",
+    "Confirmation of the facts by the auditee during the exit meeting",
+    "对方确认可以减少事实错误，但不会检查审计师的测试是否足够，也可能希望结论写得轻一些。",
+    "The auditee’s confirmation reduces factual errors. It does not examine whether enough testing was done, and the auditee may prefer a milder conclusion."
+   ]
+  ],
+  "refs": [
+   "ITAF1204"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 2,
+  "zh": "项目经理只有三天时间，督导一个由新审计师负责的项目。时间怎样分配，最能及早发现并纠正错误？",
+  "en": "An audit manager has only three days to supervise an engagement run by a new auditor. How should the days be used to catch and correct errors as early as possible?",
+  "opts": [
+   [
+    "分别用在规划、测试中段和报告草稿阶段",
+    "One each at planning, midway through testing and at the draft report",
+    "范围或测试方法若一开始就错，中途纠正只需改几步。全部留到草稿阶段，虽然仍在发出之前，却可能要整套重做。",
+    "If the scope or the method is wrong from the start, an early check means changing a few steps. Leaving everything to the draft is still before release, but the whole test may have to be redone."
+   ],
+   [
+    "集中在报告草稿完成后，逐页复核底稿",
+    "All three once the draft report is written, reading every working paper",
+    "发出前复核很有必要，但全部时间都放在最后，早期的错误已经影响了所有测试，没有余地慢慢补做。",
+    "Review before release is necessary. With all the time at the end, an early mistake has already spread through every test and little room is left to repair it."
+   ],
+   [
+    "集中在开工之前，详细讲解审计的方法",
+    "All three before work starts, explaining the method in detail",
+    "讲解能帮助新手起步，却看不到其实际怎样做测试、怎样判断例外，错误仍会留在底稿中。",
+    "An explanation helps a beginner to get started. It does not show how tests are carried out or exceptions judged, so mistakes would stay in the files."
+   ],
+   [
+    "集中在项目结束后，核对是否符合手册",
+    "All three after closing, checking against the manual",
+    "这是事后质量检查，适合改进日后的项目，本项目的报告却已经发出。",
+    "This is an after-the-fact quality check. It helps future engagements, but the report on this one has already gone out."
+   ]
+  ],
+  "refs": [
+   "ITAF1204"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 3,
+  "l": 2,
+  "zh": "茶叶集团的审计部三个月前启用新的底稿模板。审计主管想尽快知道各项目有没有照用，以便及时纠正。哪种安排最合适？",
+  "en": "The audit department of a tea group introduced a new working paper template three months ago. The head of audit wants to know soon whether it is being used, so that problems can be corrected. Which arrangement is MOST suitable?",
+  "opts": [
+   [
+    "由部门内熟悉手册的人员抽查近期底稿",
+    "Have staff who know the audit manual sample recent working papers",
+    "目的是尽早改正内部做法，内部评估又快又省，也熟悉模板要求。需要向董事会证明整个职能符合准则时，才值得动用外部评估。",
+    "The aim is to correct internal practice early. An internal check is quick, inexpensive and done by people who know the template. An external assessment is worth its cost when the board needs independent proof of conformance."
+   ],
+   [
+    "聘请外部专业机构提前进行质量评估",
+    "Engage an outside firm to bring forward its quality assessment",
+    "外部评估的独立性较高，适合评价整个职能是否符合准则。只为查看模板有没有使用，费时又费钱。",
+    "An outside assessment is more independent and suits an evaluation of the whole function. Using it to see whether a template is filled in costs too much time and money."
+   ],
+   [
+    "请审计委员会的委员抽查近期底稿",
+    "Ask audit committee members to sample recent working papers",
+    "审计委员会负责监督和听取结果，不参与底稿检查。委员也未必熟悉模板的细节。",
+    "The committee oversees quality and hears the results. Checking working papers is not its task, and members may not know the details of the template."
+   ],
+   [
+    "向各被审计单位发放模板使用问卷",
+    "Send audited units a questionnaire about use of the template",
+    "被审计单位可以评价沟通和服务，却看不到审计底稿，无法说明模板有没有使用。",
+    "Audited units can comment on communication and service. They never see the working papers and cannot say whether the template is used."
+   ]
+  ],
+  "refs": [
+   "ITAF1005",
+   "ITAF1204"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 4,
+  "l": 3,
+  "zh": "审计部全年有 60 项整改到期，57 项已经完成，完成率 95%。其余 3 项逾期未改，正是全年仅有的三项高风险问题。审计主管应怎样向审计委员会汇报？",
+  "en": "Of 60 corrective actions due during the year, 57 are complete, a rate of 95%. The other three are overdue, and they are the only high-risk issues of the year. How should the head of audit report this to the audit committee?",
+  "opts": [
+   [
+    "按风险级别列示，突出三项逾期问题",
+    "Show results by risk level and highlight the three overdue issues",
+    "95% 说明完成了多少，高风险问题的完成率却是零。分级列示，委员会才看得出主要风险没有下降，需要追问原因。",
+    "The 95% shows how much was completed, yet the rate for high-risk issues is zero. A breakdown by level lets the committee see that the main risks remain and ask why."
+   ],
+   [
+    "汇报总体完成率，在附件列出三项名称",
+    "Report the overall rate and list the three titles in an attachment",
+    "名称虽然有列出，却没有说明都是高风险。委员会很容易只记住 95%，以为整改进展良好。",
+    "The titles are disclosed, but nothing says that they are all high risk. The committee may remember only the 95% and think that progress is good."
+   ],
+   [
+    "等三项问题完成以后，才公布全年数字",
+    "Wait until all three are complete and then publish the figure",
+    "延后会令委员会在风险最高的时候不知情。逾期本身就是需要上报的消息。",
+    "Waiting keeps the committee uninformed while the risk is highest. The delay is itself something that has to be reported."
+   ],
+   [
+    "剔除三项逾期问题，重新计算完成率",
+    "Leave out the three overdue issues and recalculate the rate",
+    "剔除后完成率会变成 100%，却完全掩盖了最重要的问题，令指标失去意义。",
+    "Without them the rate becomes 100% and the most important issues disappear from view, which defeats the purpose of the measure."
+   ]
+  ],
+  "refs": [
+   "ITAF1402",
+   "ITAF1201"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 4,
+  "l": 2,
+  "zh": "农产品交易市场的审计主管打算按每名审计师写出的发现数量发放奖金，希望提高审计质量。最主要的风险是什么？",
+  "en": "To raise audit quality, the head of audit at a farm produce exchange plans to pay bonuses based on how many findings each auditor writes. What is the MAIN risk?",
+  "opts": [
+   [
+    "审计师会多报小问题，忽略重大风险",
+    "Auditors will pile up small findings and neglect major risks",
+    "数量指标奖励写得多，不奖励找得准。审计师会倾向容易凑数的小事，费时但重要的测试反而没有人愿意做。",
+    "A volume measure rewards writing many findings, not finding what matters. Auditors would drift toward easy minor points, while slow but important tests would be avoided."
+   ],
+   [
+    "被审计单位会因发现增加而不满",
+    "Audited units will resent the larger number of findings",
+    "对方的感受值得留意，但审计质量不以满意度为准。更大的损害是重要风险没有人查。",
+    "Their reaction deserves attention, but satisfaction is not the test of audit quality. The greater harm is that important risks go unexamined."
+   ],
+   [
+    "报告会因发现增加而较迟才能发出",
+    "Reports will take longer to issue because they hold more findings",
+    "延误会减低报告的及时性，可以靠排期处理。它没有触及这项奖励怎样改变审计师的选择。",
+    "Delay makes a report less timely and can be managed through scheduling. It does not touch on how the bonus changes what auditors choose to test."
+   ],
+   [
+    "奖金总额会超出审计部的年度预算",
+    "Total bonuses will exceed the department’s annual budget",
+    "预算可以设定上限来控制。即使奖金没有超支，这项指标仍会把工作引向错误的方向。",
+    "A cap can keep spending within budget. Even then the measure would still steer the work in the wrong direction."
+   ]
+  ],
+  "refs": [
+   "ITAF1003",
+   "ITAF1201"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 5,
+  "l": 2,
+  "zh": "审计团队两周后要检查一家玻璃厂的机器人控制系统，团队中没有人懂这项技术。哪个人选最适合提供专业支持？",
+  "en": "In two weeks an audit team will examine the robot control system at a glass factory. Nobody on the team knows the technology. Who is the BEST choice to provide specialist support?",
+  "opts": [
+   [
+    "熟悉同类系统、没有参与该厂项目的工程师",
+    "An engineer who knows similar systems and had no part in the factory’s project",
+    "专家既要懂技术，也要能客观评价。没有参与该厂项目，就不必评价自己的工作，审计团队才能放心依赖。",
+    "An expert needs both technical knowledge and an objective position. Having played no part in the project means not judging one’s own work, so the team can rely on the advice."
+   ],
+   [
+    "负责安装该系统、最了解设置的供应商顾问",
+    "The vendor consultant who installed the system and knows its settings best",
+    "这名顾问适合解答系统怎样设置，但由其评价自己安装的系统，难以期望会指出错误。",
+    "The consultant is a good source on how the system was set up. Asked to judge their own installation, vendors seldom point out their own mistakes."
+   ],
+   [
+    "上月才由该厂调入审计部的前系统负责人",
+    "The system’s former owner, who moved from the factory to audit last month",
+    "这个人选了解现场，但刚离开原来的岗位，等于检查自己的工作。可以介绍背景，不宜负责评价。",
+    "This person knows the site but has only just left the job and would be reviewing personal work. Giving background is fine, but not making the evaluation."
+   ],
+   [
+    "持有信息安全证书、没接触过机器人的审计师",
+    "An auditor with a security certificate who has never dealt with robots",
+    "证书说明具备一般的安全知识，填补不了机器人控制方面的缺口，两周内也难以补足。",
+    "A certificate shows general security knowledge. It does not close the gap in robot control, and two weeks is too short to do so."
+   ]
+  ],
+  "refs": [
+   "ITAF1206",
+   "ITAF1006"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 6,
+  "l": 3,
+  "zh": "质量检查发现，16 个项目中有 4 个没有写明范围限制，都由同一名新入职的审计师负责。其他审计师使用同一模板，全部有写明。最适当的处理是什么？",
+  "en": "A quality review finds that four of 16 engagements fail to state their scope limitations. The same newly hired auditor ran all four. Other auditors using the same template stated theirs every time. What is the MOST appropriate response?",
+  "opts": [
+   [
+    "补正四个项目，并加强对这名审计师的辅导",
+    "Correct the four files and give this auditor closer coaching",
+    "问题重复出现，但只集中在一人身上，模板在其他人手中运作正常。原因在个人的培训和督导，改正要针对这一点。",
+    "The problem repeats, but only with one person, and the template works for everyone else. The cause lies in that auditor’s training and supervision, so the fix should be aimed there."
+   ],
+   [
+    "只补正四个项目，因为模板已证明没有问题",
+    "Correct the four files only, since the template has proved sound",
+    "补正是必要的，但四次出现同一遗漏，已经超出偶然。没有辅导，下一个项目很可能再漏。",
+    "The corrections are needed, but the same omission four times is more than chance. Without coaching, the next engagement is likely to have it too."
+   ],
+   [
+    "修改部门的底稿模板，把范围限制设为必填",
+    "Change the department’s template to make scope limitations a required field",
+    "遗漏分散在多人时，改模板最有效。这里其他人用原模板都没有漏，修改它没有对准原因。",
+    "Changing the template works best when omissions are spread across many people. Here others left nothing out with the current one, so the change misses the cause."
+   ],
+   [
+    "安排全体审计师重新接受报告写作的培训",
+    "Send all auditors on refresher training in report writing",
+    "全体培训适合普遍的能力缺口。其他审计师都做得正确，这样会花掉时间，却没有特别帮助有需要的人。",
+    "Training everyone suits a common skills gap. The others do this correctly, so it would take up their time without giving the person in need any special help."
+   ]
+  ],
+  "refs": [
+   "ITAF1204",
+   "ITAF1006"
+  ]
+ }
+]

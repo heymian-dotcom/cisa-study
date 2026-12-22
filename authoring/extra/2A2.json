@@ -1,0 +1,293 @@
+[
+ {
+  "o": "a",
+  "d": 1,
+  "l": 1,
+  "zh": "机构的 IT 投资是否支持业务目标，IT 风险是否控制在限度以内，最终由谁承担责任？",
+  "en": "Who is ultimately accountable for ensuring that an organization’s IT investments support its business goals and that IT risk stays within limits?",
+  "opts": [
+   [
+    "董事会",
+    "The board of directors",
+    "这两件事正是 IT 治理的内容。董事会可以把工作交给委员会和高管，但仍要对方向、风险限度和结果作出交代。",
+    "These two matters are what IT governance is about. The board can assign work to committees and executives, yet it still answers for direction, risk limits and results."
+   ],
+   [
+    "首席信息官",
+    "The chief information officer",
+    "首席信息官负责执行 IT 战略和管理 IT 部门，并向上汇报。其工作在董事会定下的方向内进行。",
+    "The chief information officer carries out the IT strategy, runs the IT department and reports upward, all within the direction set by the board."
+   ],
+   [
+    "IT 指导委员会",
+    "The IT steering committee",
+    "指导委员会在管理层面排优先级、分配资源和监督重大项目，不承担整个机构的 IT 治理责任。",
+    "The steering committee ranks priorities, allocates resources and watches major projects at management level. It does not answer for IT governance as a whole."
+   ],
+   [
+    "内部审计主管",
+    "The head of internal audit",
+    "内部审计独立评价治理是否有效。若由其承担责任，便等于评价自己负责的事。",
+    "Internal audit gives an independent view of whether governance works. If its head were accountable, audit would be judging its own responsibility."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 2,
+  "zh": "钢铁厂的 IT 指导委员会每周开会，逐张审批系统变更单，三个严重超支的重大项目却从未讨论。最好怎样改善？",
+  "en": "The IT steering committee of a steel mill meets every week to approve individual change tickets. Three major projects that are far over budget have never been discussed. What is the BEST improvement?",
+  "opts": [
+   [
+    "把日常变更交回 IT 管理层，专注重大项目",
+    "Hand routine changes back to IT management and focus on major projects",
+    "指导委员会的职责是排优先级、分配资源和监督重大项目。变更单属于日常管理，交还以后，高管的时间才能用在超支项目上。",
+    "The committee exists to rank priorities, allocate resources and oversee major projects. Change tickets are daily management. Handing them back frees executives to deal with the overruns."
+   ],
+   [
+    "增加开会次数，兼顾变更单和重大项目",
+    "Meet more often to cover both change tickets and major projects",
+    "多开会可以腾出时间讨论项目，但高管仍在做日常审批，也容易令 IT 管理层推卸责任。",
+    "More meetings make room for the projects. Executives would still be doing daily approvals, and IT management could avoid its own responsibility."
+   ],
+   [
+    "把重大项目转交 IT 战略委员会负责监督",
+    "Move oversight of the major projects to the IT strategy committee",
+    "战略委员会就长期方向向董事会提建议，不跟踪项目的预算和进度，转交后仍然没有人做好这件事。",
+    "The strategy committee advises the board on long-term direction. It does not track project budgets and schedules, so the work would still go undone."
+   ],
+   [
+    "请董事会逐月审批三个项目的每项支出",
+    "Ask the board to approve each project expense every month",
+    "董事会应知道重大超支，并追问结果，但逐项批准支出属于管理工作，会越过自己的职责。",
+    "The board should know about large overruns and ask for results. Approving each expense is management work and goes beyond its role."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 3,
+  "l": 1,
+  "zh": "药品批发商的服务台按申请在定价系统中开设账户。谁最适合决定哪些员工可以修改售价？",
+  "en": "At a drug wholesaler, the service desk creates accounts in the pricing system on request. Who is in the BEST position to decide which employees may change prices?",
+  "opts": [
+   [
+    "定价业务的负责人",
+    "The business owner of pricing",
+    "业务负责人最清楚谁的工作需要改价，也要承担改错价的后果，所以由其决定权限。服务台按决定执行，属于负责操作的一方。",
+    "The business owner knows whose job requires price changes and answers for wrong prices, so this person decides on access. The service desk carries out the decision."
+   ],
+   [
+    "服务台的值班主管",
+    "The service desk shift supervisor",
+    "服务台可以检查申请是否齐全并准时开户，但不了解业务上谁应该有权改价。",
+    "The desk can check that a request is complete and create the account on time. It does not know who in the business ought to change prices."
+   ],
+   [
+    "定价系统的管理员",
+    "The administrator of the pricing system",
+    "系统管理员负责设定和维护权限，若同时决定谁有权限，执行和批准便集中在同一人手上。",
+    "The administrator sets up and maintains access. Deciding who gets it as well would put execution and approval in the same hands."
+   ],
+   [
+    "信息安全部门主管",
+    "The head of information security",
+    "安全主管可以制定权限管理的规则，并提醒职责冲突，但不承担定价业务的结果。",
+    "The head of security can set rules for managing access and warn about conflicting duties, but does not answer for pricing results."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 3,
+  "l": 3,
+  "zh": "农业信贷公司用 AI 建议是否放贷，信贷员有权推翻。三个月处理了 6,000 宗申请，全部照建议决定，平均每宗只用 4 秒。最合理的判断是什么？",
+  "en": "An agricultural lender uses AI to advise on loan decisions, and loan officers may override it. In three months they decided 6,000 applications, all as advised, in four seconds each on average. What is the MOST reasonable judgment?",
+  "opts": [
+   [
+    "人工监督可能流于形式，应查明怎样复核",
+    "Human oversight may be a formality, so the review process needs checking",
+    "4 秒不够看完一份申请。信贷员名义上作决定，实际可能只是按键确认，业务部门仍要对结果负责，所以要查清监督怎样进行。",
+    "Four seconds is too short to read an application. Officers decide in name but may only be clicking to confirm. The business still answers for the results, so the way they review must be examined."
+   ],
+   [
+    "模型的建议准确，信贷员没有理由要推翻",
+    "The model’s advice is accurate, so officers had no reason to override it",
+    "没有人推翻，不等于建议正确。要比较贷款其后的表现和被拒客户的情况，才知道模型是否准确。",
+    "The absence of overrides does not prove that the advice was right. Accuracy would have to be shown by how loans performed and by a look at rejected customers."
+   ],
+   [
+    "信贷员从未推翻，放贷责任已转给模型供应商",
+    "With no overrides, responsibility for lending has passed to the model’s vendor",
+    "供应商可以按合同对模型缺陷负责，但放贷是公司的业务决定，责任仍在批准这种用途的业务主管。",
+    "The vendor may answer under contract for defects in the model. Lending is the company’s decision, and the business executive who approved this use remains accountable."
+   ],
+   [
+    "推翻的权力没有用处，取消后可以加快放贷",
+    "The override serves no purpose, and removing it would speed up lending",
+    "权力没有使用，可能是人手、培训或考核方式造成。取消它，模型出错时便没有人能够制止。",
+    "The power may be unused because of workload, training or targets. Without it, nobody could step in when the model is wrong."
+   ]
+  ],
+  "refs": [
+   "AI_GOV",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 2,
+  "zh": "文具批发商的目标，是两年内把网上订货占销售的比例由 12% 提高到 40%。IT 部门的月报只列项目按时率和系统可用率，全部达标。最应加入哪项指标？",
+  "en": "A stationery wholesaler wants online orders to grow from 12% to 40% of sales within two years. The IT department’s monthly report shows only on-time projects and system availability, and all targets are met. Which measure should be added?",
+  "opts": [
+   [
+    "网上订货占全部销售的比例",
+    "Online orders as a share of all sales",
+    "这项指标直接反映业务目标有没有接近。项目按时、系统稳定，只说明 IT 工作做得顺利，不能证明客户真的改用网上订货。",
+    "This shows directly whether the business goal is getting closer. Projects on time and stable systems mean that IT work runs smoothly, not that customers have moved to online ordering."
+   ],
+   [
+    "订货网站每月的访问人次",
+    "Monthly number of visits to the ordering site",
+    "访问量反映客户有没有兴趣，可以帮助分析原因。但客户看完后仍可能打电话订货，目标并没有实现。",
+    "Visits show interest and may help to explain results. Customers can look at the site and still order by phone, which leaves the goal unmet."
+   ],
+   [
+    "项目按预算完成的百分比",
+    "Percentage of projects finished within budget",
+    "预算控制同样是项目管理指标，与按时率相似，仍看不出项目带来什么业务结果。",
+    "Budget control is another project management measure, much like on-time delivery. It does not reveal what the projects achieved for the business."
+   ],
+   [
+    "服务台解决问题的平均时间",
+    "Average time taken to resolve service desk calls",
+    "处理时间反映 IT 支持的效率，对员工有帮助，与网上订货的增长没有直接关系。",
+    "Resolution time reflects how efficient IT support is. That helps staff but has no direct link to growth in online orders."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 2,
+  "zh": "珠宝零售商只有一名系统管理员，同时负责录入薪资，五年来没有休过长假。公司暂时无法增聘。哪项安排最能揭露被掩盖的异常？",
+  "en": "A jewelry retailer has one system administrator, who also enters payroll data and has taken no long vacation in five years. Hiring is not possible for now. Which arrangement would BEST bring concealed irregularities to light?",
+  "opts": [
+   [
+    "强制其定期休假，由别人接手工作",
+    "Require regular leave during which another person does the work",
+    "掩盖异常往往要靠本人每天处理。休假期间由别人接手，被压下的差异和虚假记录便容易浮现，这是分不开职责时的补偿控制。",
+    "Concealment often depends on the same person handling things every day. When someone else takes over, hidden differences and false records tend to surface. This compensates for duties that cannot be separated."
+   ],
+   [
+    "要求其每季度签署没有违规的声明",
+    "Require a signed statement of good conduct every quarter",
+    "声明能提醒员工遵守规定，但出自同一个人，有意掩盖的人一样会签字。",
+    "A statement reminds staff of the rules. It comes from the same person, and someone hiding a problem would sign it too."
+   ],
+   [
+    "为其管理员账户启用多因素认证",
+    "Turn on multifactor authentication for the administrator account",
+    "多因素认证防止外人冒用账户。这里的风险来自账户的合法使用者，认证再严也拦不住。",
+    "Multifactor authentication keeps outsiders from using the account. The risk here comes from its legitimate user, whom stronger login does not stop."
+   ],
+   [
+    "在岗位说明书中分开列出两项职责",
+    "List the two duties separately in the job description",
+    "文件上分列，实际仍由同一人执行，没有任何人因此多看一眼其工作。",
+    "The paper may separate the duties, but one person still performs both and nobody else looks at the work."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 2,
+  "zh": "复印设备公司的多名员工调岗后，仍保留原来的系统权限。新的岗位说明书看不出职责冲突。审计师怎样最能查出实际存在的冲突？",
+  "en": "At a copier company, several employees changed jobs but kept their old system access. The new job descriptions show no conflicting duties. How can the auditor BEST find the conflicts that really exist?",
+  "opts": [
+   [
+    "从系统导出每人的权限，对照冲突清单",
+    "Extract each user’s access from the system and compare it with a conflict list",
+    "风险取决于一个人实际能做什么。新旧权限加起来才会形成冲突，只有系统内的现有权限能完整显示。",
+    "The risk depends on what a person can really do. The conflict arises from old and new access combined, and only the rights now in the system show that in full."
+   ],
+   [
+    "访谈各部门主管，了解下属目前的工作",
+    "Interview department managers about the work their staff now do",
+    "主管知道下属的工作安排，却多半不知道调岗前的权限仍然有效，得到的只是预期分工。",
+    "Managers know how work is assigned but are often unaware that earlier access is still active. They would describe the intended division of duties."
+   ],
+   [
+    "比较新旧岗位说明书，列出职责的变化",
+    "Compare the old and new job descriptions and list what changed",
+    "这样能知道哪些人换了工作，缩小检查范围，但说明书不反映系统里有没有收回权限。",
+    "This identifies who changed jobs and narrows the search. A job description does not show whether access was removed from the system."
+   ],
+   [
+    "查阅调岗申请，确认每宗都有主管批准",
+    "Check that a manager approved every request for a job change",
+    "批准证明调岗合规，与原有权限有没有取消是两回事。",
+    "Approval shows that the move was authorized. Whether earlier access was taken away is a separate matter."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 6,
+  "l": 3,
+  "zh": "家电零售商的首席信息安全官隶属首席信息官，风险警告常因赶上线而被压下。公司决定更改汇报关系，改由哪位高管领导安全官最合适？",
+  "en": "At an appliance retailer, the chief information security officer (CISO) works under the chief information officer, and risk warnings are often held back to meet launch dates. The company decides to change the reporting line. Which executive is the BEST choice to lead the CISO?",
+  "opts": [
+   [
+    "统筹全公司风险的首席风险官",
+    "The chief risk officer, who oversees risk across the company",
+    "首席风险官从全公司看风险，业绩不取决于系统何时上线，没有理由压下警告。审计主管虽然同样不受上线日期影响，却不能管理自己日后要评价的工作。",
+    "The chief risk officer views risk company-wide and is not judged on launch dates, so there is no reason to hold back a warning. The head of audit is also free of that pressure but cannot manage work that audit must later evaluate."
+   ],
+   [
+    "执行独立检查的内部审计主管",
+    "The head of internal audit, who carries out independent reviews",
+    "内部审计的独立性很适合评价安全工作，但一旦领导安全官，就等于参与设计和运行控制，日后难以客观检查。",
+    "Audit’s independence makes it well placed to evaluate security. Leading the CISO would involve it in designing and running controls, and later reviews would no longer be objective."
+   ],
+   [
+    "推动线上业务的首席数字官",
+    "The chief digital officer, who drives growth in online sales",
+    "这位高管同样要尽快推出线上功能，与首席信息官有相似的进度压力，警告仍可能被压下。",
+    "This executive also needs online functions launched quickly and faces much the same schedule pressure, so warnings could still be held back."
+   ],
+   [
+    "管理机房和网络的基础设施总监",
+    "The infrastructure director, who manages the data center and network",
+    "基础设施总监方便配合技术措施，但仍属 IT 部门，层级也较低，安全官会离高级管理层更远。",
+    "The infrastructure director could help with technical measures. The role is still inside IT and at a lower level, which would move the CISO further from senior management."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "ISO27001"
+  ]
+ }
+]

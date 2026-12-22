@@ -77,7 +77,7 @@
   "o": "b",
   "d": 2,
   "l": 3,
-  "zh": "一家拍卖行每 4 小时为竞投数据做一次快照，再用 1 小时传到异地。传送完成之前，异地只有上一次的快照。恢复点目标为 4 小时。如果主机房突然全毁，最坏情况会怎样？",
+  "zh": "一家拍卖行每 4 小时为竞拍数据做一次快照，再用 1 小时传到异地。传送完成之前，异地只有上一次的快照。恢复点目标为 4 小时。如果主机房突然全毁，最坏情况会怎样？",
   "en": "An auction house takes a snapshot of its bidding data every 4 hours and then needs 1 hour to send it off site. Until the transfer is complete, only the previous snapshot is available off site. The recovery point objective is 4 hours. If the main site is suddenly destroyed, what is the worst case?",
   "opts": [
    [
@@ -101,7 +101,7 @@
    [
     "丢失将近 1 小时的数据，符合目标",
     "Nearly 1 hour of data is lost, which meets the objective",
-    "1 小时是传送所需的时间。竞投数据每 4 小时才有一份新快照，其间的数据并没有副本。",
+    "1 小时是传送所需的时间。竞拍数据每 4 小时才有一份新快照，其间的数据并没有副本。",
     "One hour is the time needed for a transfer. A new snapshot is made only every 4 hours, and data in between has no copy."
    ]
   ],
@@ -114,32 +114,32 @@
   "o": "b",
   "d": 3,
   "l": 2,
-  "zh": "血库的主楼失火后，运作转到备用场地。备用场地 2 小时内启用，处理量和数据丢失都符合目标，但人手和物资最多只能支持 5 天。主楼的修复预计要 8 天。最大的缺口是什么？",
-  "en": "After a fire in its main building, a blood bank moves operations to a standby site. The site is running within 2 hours, and volume and data loss are within the objectives, but staff and supplies can sustain it for 5 days at most. Repairs to the main building are expected to take 8 days. What is the GREATEST gap?",
+  "zh": "血库的主楼失火后，运作转到备用场地。场地 2 小时内启用，处理量维持平日的六成，只丢失几分钟的数据，三项都在规定之内。备用场地的人手和物资最多支持 5 天，主楼却要 8 天才修好。哪项指标将无法满足？",
+  "en": "After a fire in its main building, a blood bank moves operations to a standby site. The site is running within 2 hours, handles 60% of normal volume and loses only a few minutes of data, all as required. Staff and supplies can sustain it for 5 days at most, but repairs to the main building will take 8. Which measure will not be met?",
   "opts": [
    [
-    "替代运作能维持的时间短于恢复正常所需",
-    "The alternate operation cannot last until normal service returns",
-    "最大可容忍中断是 5 天，主楼却要 8 天才修好，第六天起业务便会停下。应延长备用场地的支持，或缩短修复时间。",
-    "The maximum tolerable outage is 5 days, while repairs take 8. From day six the service would stop. The standby has to be supported for longer, or the repairs have to be faster."
+    "最大可容忍中断",
+    "Maximum tolerable outage",
+    "它限定替代方式最多能运行多久，这里是 5 天。主楼要 8 天才修好，第六天起业务便会停下，应延长备用场地的支持或缩短修复时间。服务交付目标管的是处理量，六成已经符合规定。",
+    "This limits how long the alternate operation can run, which is 5 days here. Repairs take 8, so the service would stop from day six unless the standby is supported for longer or repairs are faster. The service delivery objective concerns volume, and 60% is as required."
    ],
    [
-    "启用备用场地所花的时间超过业务的极限",
-    "Starting the standby site takes longer than the business can stand",
-    "备用场地 2 小时内启用，已经符合目标。问题出在之后能撑多久。",
-    "The site was running within 2 hours, as intended. The trouble lies in how long it can continue."
+    "恢复时间目标",
+    "Recovery time objective",
+    "它限定中断后多久要恢复运作。备用场地 2 小时内启用，已经在规定之内。",
+    "This limits how soon operations must resume after an interruption. The standby site was running within 2 hours, as required."
    ],
    [
-    "备用场地的处理量低于应维持的服务水平",
-    "Volume at the standby site is below the service level required",
-    "处理量已达到服务交付目标，缺口不在每天能处理多少。",
-    "The volume meets the service delivery objective, so the gap is not in how much is handled each day."
+    "恢复点目标",
+    "Recovery point objective",
+    "它限定最多可以丢失多久的数据。这次只丢失几分钟，没有超出规定。",
+    "This limits how much data may be lost, measured in time. Only a few minutes were lost, which is within the requirement."
    ],
    [
-    "备用场地使用的数据比容许的丢失量更旧",
-    "Data at the standby site is older than the permitted loss",
-    "数据丢失在恢复点目标之内，加密备份或复制都不能延长场地的支持时间。",
-    "Data loss is within the recovery point objective, and more frequent copies would not extend the time the site can be sustained."
+    "服务交付目标",
+    "Service delivery objective",
+    "它限定替代方式期间要维持多少处理量。平日的六成符合规定，缺口在于能维持多少天。",
+    "This sets the volume to be maintained during alternate operation. Sixty percent is as required. The gap lies in how many days it can continue."
    ]
   ],
   "refs": [

@@ -262,32 +262,32 @@
   "o": "e",
   "d": 6,
   "l": 3,
-  "zh": "化验所的仪器管理系统有一个高危漏洞，只能通过远程维护端口利用。补丁已经发布，但测试时令仪器数据无法上传，厂商正在修正。当前最适当的做法是什么？",
-  "en": "A laboratory's instrument management system has a serious vulnerability that can be exploited only through the remote maintenance port. A patch is out, but in testing it stopped instrument data from uploading, and the vendor is correcting it. What is the MOST appropriate action for now?",
+  "zh": "图书馆的自助借书机因旧扫描驱动与补丁冲突，获风险负责人批准例外，期限到明年六月，其间与办公网隔离。上月驱动已经更新，测试证实补丁可以正常安装。审计师最应建议什么？",
+  "en": "A library's self-checkout machines had an old scanner driver that conflicted with a security patch. The risk owner approved an exception until next June, and the machines were isolated from the office network. Last month the driver was updated, and tests confirm that the patch now installs properly. What should the auditor recommend?",
   "opts": [
    [
-    "先封闭维护端口，待修正版通过测试后再安装",
-    "Close the maintenance port now and install the corrected patch once it passes",
-    "封闭端口立即切断唯一的攻击途径，化验工作不受影响。这项临时缓解一直维持到修正版可用，比单靠批准例外更能降低风险。",
-    "Closing the port cuts off the only route of attack at once and leaves laboratory work unaffected. This interim measure holds until the corrected patch is ready and lowers the risk, which an approved exception alone would not do."
+    "提前结束例外，分批为借书机安装补丁",
+    "End the exception early and patch the machines in stages",
+    "例外的理由是补丁装不上，这个理由已经消失，继续留着漏洞没有好处。借书机已隔离，也没有正在发生的攻击，所以分批安装比当天全部安装稳妥。",
+    "The exception existed because the patch could not be installed. That reason is gone, and nothing is gained by keeping the flaw. The machines are isolated and not under attack, so a staged rollout is safer than doing all of them in one day."
    ],
    [
-    "照样安装补丁，仪器数据改由人工录入系统",
-    "Install the patch anyway and key in the instrument data by hand",
-    "已知补丁会中断业务，人工录入又容易抄错化验结果。有办法先堵住途径时，不必付出这个代价。",
-    "The patch is known to disrupt operations, and manual entry invites errors in test results. That price is unnecessary when the route of attack can be blocked."
+    "提前结束例外，当天为全部借书机安装补丁",
+    "End the exception early and patch every machine the same day",
+    "方向正确，步子太急。测试通过仍可能遇到个别机器的问题，全部同时安装会令借书服务一起停顿。",
+    "The direction is right but the pace is not. Individual machines may still have trouble after a successful test, and patching all at once could stop the whole service."
    ],
    [
-    "由风险负责人批准例外，在厂商修正前维持现状",
-    "Have the risk owner approve an exception and leave things as they are",
-    "例外要配上补偿控制。明明可以封闭端口却什么都不做，高危漏洞会一直暴露。",
-    "An exception should come with compensating controls. Doing nothing when the port could be closed leaves a serious flaw exposed."
+    "维持例外到明年六月，因为批准仍然有效",
+    "Keep the exception until next June, because the approval is still valid",
+    "到期日是最晚的期限，不是必须等到的日子。能修补却不修补，等于无故多承担几个月的风险。",
+    "The expiry date is the latest limit and not a date to wait for. Leaving a fixable flaw in place adds months of risk for no reason."
    ],
    [
-    "把系统恢复到上一个版本，待厂商修正后再升级",
-    "Roll the system back to its previous version until the vendor corrects the patch",
-    "退回用于变更失败的生产系统。补丁还没有装到生产环境，旧版本也未必没有这个漏洞。",
-    "A rollback is for a failed change in production. The patch was never installed there, and the older version may well contain the same flaw."
+    "维持例外并增加监控，因为隔离已降低风险",
+    "Keep the exception and add monitoring, because isolation lowers the risk",
+    "隔离和监控是不能修补时的补偿控制。它们降低被攻击的机会，漏洞本身仍在。",
+    "Isolation and monitoring compensate when patching is impossible. They make an attack less likely, but the flaw itself remains."
    ]
   ],
   "refs": [

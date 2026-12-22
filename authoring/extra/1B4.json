@@ -219,17 +219,17 @@
   "o": "d",
   "d": 5,
   "l": 3,
-  "zh": "百货公司的审计部编写脚本，每周找出异常的员工折扣。营运部觉得很有用，请审计部长期运行，并负责追查和关闭每个警报。审计部最应怎样做？",
+  "zh": "百货公司的审计部编写脚本，每周找出异常的员工折扣。运营部觉得很有用，请审计部长期运行，并负责追查和关闭每个警报。审计部最应怎样做？",
   "en": "The audit department of a department store wrote a script that finds unusual staff discounts each week. Operations finds it useful and asks audit to run it permanently and to investigate and close every alert. What should audit do?",
   "opts": [
    [
-    "把脚本交给营运部使用，日后测试成效",
+    "把脚本交给运营部使用，日后测试成效",
     "Hand the script to operations and later test how well it works",
     "日常查找并处理异常，属于管理层的持续监控。交出脚本后，流程多了一道自己的控制，审计部也能客观评价它。",
     "Finding and handling exceptions day to day is management’s continuous monitoring. Once operations owns the script, the process gains a control of its own and audit can evaluate it objectively."
    ],
    [
-    "答应请求，改由另一名审计师审计营运部",
+    "答应请求，改由另一名审计师审计运营部",
     "Agree and have a different auditor review operations in future",
     "换人可以处理个别审计师的利益冲突。这里是整个部门承担了营运工作，由哪名审计师评价都不够客观。",
     "Switching people can resolve one auditor’s conflict. Here the whole department would be doing operations work, so no auditor in it could evaluate that work objectively."

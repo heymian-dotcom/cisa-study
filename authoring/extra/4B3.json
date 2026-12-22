@@ -129,7 +129,7 @@
    ],
    [
     "保留同步复制，升级主机房的硬盘",
-    "Keep it synchronous and upgrade the main site’s disks",
+    "Keep it synchronous and upgrade the main site's disks",
     "更快的硬盘能解决本地读写的瓶颈。这里慢在等待远方确认，换硬盘帮助很小。",
     "Faster disks solve a local bottleneck. The delay here comes from waiting for the remote site, so new disks would help very little."
    ],
@@ -186,7 +186,7 @@
   "d": 4,
   "l": 3,
   "zh": "一家钢铁贸易商的云端备份 7 天内不可修改或删除，满 7 天自动清除，没有其他副本。安全部门估计，入侵者可能潜伏一个月才被发现。哪项改进最重要？",
-  "en": "A steel trader’s cloud backups cannot be changed or deleted for 7 days and are then purged automatically. There are no other copies. The security team estimates that an intruder could go unnoticed for a month. Which improvement is MOST important?",
+  "en": "A steel trader's cloud backups cannot be changed or deleted for 7 days and are then purged automatically. There are no other copies. The security team estimates that an intruder could go unnoticed for a month. Which improvement is MOST important?",
   "opts": [
    [
     "延长锁定和保留，使其超过潜伏时间",
@@ -223,7 +223,7 @@
   "d": 5,
   "l": 2,
   "zh": "一家工程顾问公司把完工项目的图纸移入归档系统，再从生产系统删除原件，并把归档系统排除在备份范围之外，理由是“归档就是备份”。主要风险是什么？",
-  "en": "An engineering consultancy moves drawings of finished projects to an archive and deletes the originals from production. It leaves the archive out of its backups because ‘an archive is a backup.’ What is the MAIN risk?",
+  "en": "An engineering consultancy moves drawings of finished projects to an archive and deletes the originals from production. It leaves the archive out of its backups because 'an archive is a backup.' What is the MAIN risk?",
   "opts": [
    [
     "归档成了唯一副本，损坏后无法找回",
@@ -259,13 +259,13 @@
   "d": 6,
   "l": 2,
   "zh": "备份月报显示成功率为 100%。审计师查看明细，发现软件把“完成但有警告”也算成功，而警告每晚都写着采购数据库正在使用、已跳过。这主要说明什么？",
-  "en": "A monthly report shows a 100% backup success rate. In the details, the auditor finds that the software counts ‘completed with warnings’ as success and that every night a warning says the purchasing database was in use and was skipped. What does this MAINLY show?",
+  "en": "A monthly report shows a 100% backup success rate. In the details, the auditor finds that the software counts 'completed with warnings' as success and that every night a warning says the purchasing database was in use and was skipped. What does this MAINLY show?",
   "opts": [
    [
     "采购数据库可能没有可用的备份",
     "The purchasing database may have no usable backup",
     "“成功”只表示作业跑完。数据库每晚都被跳过，就没有内容可以恢复。应查明从何时开始，马上补做一份，再实际恢复来证实。",
-    "‘Success’ means only that the job ran to the end. If the database was skipped every night, there is nothing to restore. Find out when this began, take a backup now and prove it with an actual restore."
+    "'Success' means only that the job ran to the end. If the database was skipped every night, there is nothing to restore. Find out when this began, take a backup now and prove it with an actual restore."
    ],
    [
     "备份时段太短，作业来不及做完",

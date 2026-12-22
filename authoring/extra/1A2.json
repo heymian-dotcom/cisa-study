@@ -227,7 +227,7 @@
   "en": "A childcare operator must decide within three weeks whether to adopt a payment platform that went live only last month. Which source of independent information about its security controls is MOST feasible before signing?",
   "opts": [
    [
-    "SOC 2 Type 1 报告，日后再要 Type 2",
+    "SOC 2 Type 1 报告，日后再要求 Type 2",
     "A SOC 2 Type 1 report, with a Type 2 to follow later",
     "平台刚运营，没有一段期间可供测试。Type 1 由独立会计师说明某一天的设计是否适当，现在就可以取得。运行是否有效，留待日后的 Type 2 证明。",
     "A new platform has no operating period to test. A Type 1 gives an independent view of control design on one date and can be obtained now. A later Type 2 can show whether controls operate."

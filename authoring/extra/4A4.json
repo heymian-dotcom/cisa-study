@@ -76,7 +76,7 @@
   "o": "b",
   "d": 2,
   "l": 3,
-  "zh": "残疾人补助平台遇到超时会重发请求，并沿用原来的编号。收款机构却每次都照付，上月有 18 人收到双份补助。要防止再次发生，最需要补上什么？",
+  "zh": "残疾人补助平台遇到超时会重发请求，并沿用原来的编号。付款机构却每次都照付，上月有 18 人收到双份补助。要防止再次发生，最需要补上什么？",
   "en": "A disability benefits platform resends a request after a timeout and keeps the original number. The paying agency nevertheless pays every time, and 18 people received double benefits last month. What is MOST needed to prevent a recurrence?",
   "opts": [
    [
@@ -164,10 +164,10 @@
     "The average comes from the total and the count. Both already match, so the average must match as well."
    ],
    [
-    "来源文件的最大金额",
-    "Largest amount in the source file",
-    "最大金额可用来检查单笔是否超出限额，账号改动不会影响它。",
-    "The largest amount can test for payments above a limit. A changed account number would not affect it."
+    "导入文件的总字节数",
+    "Size of the file in bytes",
+    "文件大小能发现传送中途截断。账号换成位数相同的另一个账号，大小不会变化。",
+    "File size can reveal a transfer that was cut short. Replacing an account number with another of the same length leaves the size unchanged."
    ],
    [
     "被拒绝记录的总笔数",

@@ -77,32 +77,32 @@
   "o": "b",
   "d": 2,
   "l": 1,
-  "zh": "哪项技术最能让组织在文件发给合作伙伴之后，仍可限制打印，并在合作结束时收回查看权限？",
-  "en": "Which of the following BEST allows an organization to restrict printing of a document already sent to a business partner and to withdraw viewing rights when the relationship ends?",
+  "zh": "组织只在互联网出口部署 DLP，网页流量也会先解密再检查。哪种外传最可能没有被发现？",
+  "en": "An organization runs DLP only at its internet gateway, where web traffic is decrypted and inspected. Which leak is MOST likely to go undetected?",
   "opts": [
    [
-    "信息权限管理",
-    "Information rights management",
-    "信息权限管理让权限跟着文件走，对方每次打开都要核实，因此发出后仍可收回。DLP 在文件离开前作出判断，文件一旦获准送出就不再受它控制。",
-    "Information rights management keeps the permissions with the file and checks them when it is opened, so access can be withdrawn later. DLP decides before a file leaves and has no further control once it has gone."
+    "在办公室打印客户名单后带走",
+    "Printing a customer list in the office and carrying it out",
+    "打印发生在电脑和打印机之间，数据没有经过互联网出口，所以网络 DLP 看不到，要靠终端 DLP 补上。网页上传虽然加密，但出口已先解密检查，仍有机会发现。",
+    "Printing takes place between a computer and a printer, so nothing crosses the internet gateway and network DLP sees nothing. Endpoint DLP is needed for that. Web uploads are encrypted, but the gateway decrypts them first and can still catch them."
    ],
    [
-    "终端数据防泄漏",
-    "Endpoint data loss prevention",
-    "它能阻止员工把文件复制到 U 盘或上传，管的是公司电脑，管不到合作伙伴手上的副本。",
-    "It can stop staff from copying a file to a USB drive or uploading it. It governs company computers, not the copy in the partner's hands."
+    "用公司邮箱寄名单到私人信箱",
+    "Emailing a list from a company account to a personal mailbox",
+    "外发邮件要经过公司出口，网络 DLP 可以检查正文和附件。",
+    "Outgoing email passes through the gateway, where network DLP can inspect both the message and its attachments."
    ],
    [
-    "传输加密",
-    "Encryption in transit",
-    "传输加密防止文件在途中被窃听。文件到达并解密后，对方可以随意打印和保存。",
-    "This prevents interception on the way. Once the file arrives and is decrypted, the partner can print and keep it freely."
+    "在办公室把名单上传到外部网盘",
+    "Uploading a list to an outside file-sharing site from the office",
+    "上传属于网页流量，会经过出口。这里已作解密检查，内容看得见。",
+    "An upload is web traffic and passes through the gateway. It is decrypted there, so the content is visible."
    ],
    [
-    "文件指纹识别",
-    "Document fingerprinting",
-    "文件指纹帮助 DLP 认出已登记的文件，用于识别外传，本身不能设定或收回权限。",
-    "Fingerprinting helps DLP to recognize registered documents as they leave. It does not set or withdraw permissions."
+    "在办公室把名单贴到网站的表单",
+    "Pasting a list into a form on an outside website from the office",
+    "粘贴的内容提交后同样变成网页流量，出口解密后可以识别。",
+    "Once submitted, pasted text also becomes web traffic, and it can be recognized after decryption at the gateway."
    ]
   ],
   "refs": [

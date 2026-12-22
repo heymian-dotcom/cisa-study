@@ -1,0 +1,296 @@
+[
+ {
+  "o": "b",
+  "d": 1,
+  "l": 1,
+  "zh": "审计师要找出一家公司在信息安全方面必须遵守的全部要求。除法律和监管规定外，还应查阅哪类文件？",
+  "en": "An auditor is identifying every information security requirement that binds a company. Besides laws and regulations, which documents should be examined?",
+  "opts": [
+   [
+    "已经签署的客户和供应商合同",
+    "Signed contracts with customers and suppliers",
+    "合同一经签署便有约束力，当中可能写明加密、认证或通报时限。最佳做法指南再有权威，公司没有承诺采用，就不是必须遵守的要求。",
+    "A signed contract is binding and may set terms on encryption, certification or incident notice. However respected a best practice guide is, it does not bind a company that never committed to it."
+   ],
+   [
+    "行业协会发布的最佳做法指南",
+    "Best practice guides issued by industry associations",
+    "这类指南适合用来比较和改进控制，除非法律或合同指明采用，否则由公司自行选择。",
+    "Such guides are useful for comparison and improvement. Unless a law or contract calls for them, adoption is the company’s choice."
+   ],
+   [
+    "同业公司公开的信息安全政策",
+    "Information security policies published by competitors",
+    "同业政策只约束该公司自己，可以参考写法，不会对本公司产生义务。",
+    "A competitor’s policy binds only that competitor. It may offer ideas on wording but creates no obligation here."
+   ],
+   [
+    "软件厂商提供的安全技术白皮书",
+    "Security white papers supplied by software vendors",
+    "白皮书说明产品有哪些安全功能，有助于设定系统，但没有约束力。",
+    "White papers describe the security features of a product and help with configuration. They have no binding force."
+   ]
+  ],
+  "refs": [
+   "ITAF1008"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 1,
+  "l": 2,
+  "zh": "瓷砖制造商打算停止续证 ISO/IEC 27001，以节省费用，理由是这项标准属于自愿采用。审计师最应建议先做什么？",
+  "en": "To save money, a tile manufacturer plans to let its ISO/IEC 27001 certification lapse because the standard is voluntary. What should the auditor recommend doing FIRST?",
+  "opts": [
+   [
+    "查明有没有合同或监管机构要求持证",
+    "Find out whether any contract or regulator requires the certificate",
+    "自愿标准写进合同或监管要求后，就成为义务。先查清这一点，管理层才知道停止续证会不会违约，费用高低是其后的考虑。",
+    "Once a contract or regulator calls for it, a voluntary standard becomes an obligation. Management needs to know whether a lapse would be a breach before weighing the savings."
+   ],
+   [
+    "计算停止续证后每年能节省多少费用",
+    "Work out how much money the lapse would save each year",
+    "节省多少是决定的一部分，但若因此违反客户合同，赔偿和失去订单可能远超省下的费用。",
+    "Savings are part of the decision. If the lapse breaches a customer contract, damages and lost orders could cost far more."
+   ],
+   [
+    "挑选另一项费用较低的自愿标准代替",
+    "Choose a less expensive voluntary standard as a replacement",
+    "换用其他标准或许可行，但客户若指明 ISO/IEC 27001，其他证书并不能满足要求。",
+    "Another standard may be possible. If a customer names ISO/IEC 27001, though, a different certificate will not satisfy the term."
+   ],
+   [
+    "通知全部客户，说明公司将不再持证",
+    "Tell all customers that the company will no longer be certified",
+    "通知要在作出决定以后才发出。未查清合同便公布，等于主动告诉客户公司可能违约。",
+    "Notice comes after the decision. Announcing it before checking the contracts could amount to telling customers about a breach."
+   ]
+  ],
+  "refs": [
+   "ISO27001",
+   "ITAF1008"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 2,
+  "l": 1,
+  "zh": "要判断哪些数据保护法律适用于一家机构，哪项信息最有用？",
+  "en": "Which information is MOST useful in determining which data protection laws apply to an organization?",
+  "opts": [
+   [
+    "客户、员工和数据所在的国家或地区",
+    "The locations of its customers, staff and data",
+    "许多数据保护法律跟着当地居民和数据走，可以约束境外机构。注册地只是其中一项线索，单看它会漏掉很多要求。",
+    "Many data protection laws follow the people and the data in a place and can bind organizations elsewhere. The place of incorporation is one clue, but relying on it alone misses many requirements."
+   ],
+   [
+    "机构注册成立和缴纳税款的国家或地区",
+    "The place where it is incorporated and pays its taxes",
+    "注册地决定公司法和税务上的责任。业务若及于其他地方，当地的数据保护法律仍可能适用。",
+    "Incorporation determines duties under company and tax law. Where the business reaches other places, their data protection laws may still apply."
+   ],
+   [
+    "机构自愿采用的安全标准和管理框架",
+    "The security standards and frameworks it has chosen to adopt",
+    "标准可以帮助机构落实控制，但属于自己的选择，不能说明受哪些法律约束。",
+    "Standards help an organization to put controls in place. They are its own choice and do not show which laws bind it."
+   ],
+   [
+    "主要信息技术供应商总部的所在地",
+    "The locations of its main IT vendors’ head offices",
+    "供应商总部在哪里，不等于数据在哪里。要看供应商实际在哪里存放和查看机构的数据。",
+    "A vendor’s head office is not necessarily where the data are. What matters is where the vendor stores and views the organization’s data."
+   ]
+  ],
+  "refs": [
+   "PRIVACY",
+   "ITAF1008"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 3,
+  "l": 3,
+  "zh": "规定要求电子钱包公司每年由独立人员做一次渗透测试。公司的安全团队每月自行测试，漏洞都已修补，但从未请过独立人员。审计师应怎样评价？",
+  "en": "A regulation requires e-wallet companies to have an independent party perform a penetration test each year. One company’s own security team tests monthly and fixes every weakness, but no independent party has ever been used. How should the auditor assess this?",
+  "opts": [
+   [
+    "内部测试有助安全，但没有满足独立测试的要求",
+    "Internal tests help security, but the independence requirement is not met",
+    "安全做得好和符合规定是两件事，要分开评价。规定指明由独立人员执行，次数再多也不能代替，同时应肯定每月测试降低了风险。",
+    "Good security and compliance are separate questions. The regulation names an independent party, which no number of internal tests can replace, although the monthly work deserves credit for lowering risk."
+   ],
+   [
+    "测试次数远超规定的下限，公司已经符合规定",
+    "Testing far exceeds the minimum frequency, so the company complies",
+    "次数只是要求的一部分。规定同时要求独立性，这一项没有做到，仍属不符合。",
+    "Frequency is only part of the requirement. Independence is the other part, and without it the company does not comply."
+   ],
+   [
+    "没有做过独立测试，公司的系统因此并不安全",
+    "No independent test was done, so the company’s systems are insecure",
+    "不符合规定不等于系统不安全。漏洞每月都有查找和修补，不能单凭缺少独立测试就断定不安全。",
+    "Noncompliance does not equal insecurity. Weaknesses are sought and fixed every month, so the missing independent test does not by itself prove that systems are unsafe."
+   ],
+   [
+    "内部测试效果较好，可以向管理层建议取代规定",
+    "Internal testing works better, so management may use it in place of the rule",
+    "机构可以做得比规定更多，但不能自行取代规定。想用其他方法，要先得到监管机构同意。",
+    "A company may do more than a rule demands but cannot swap the rule for something else. Any alternative would need the regulator’s agreement."
+   ]
+  ],
+  "refs": [
+   "ITAF1008",
+   "RISK_FRAMEWORKS"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 4,
+  "l": 2,
+  "zh": "玩具公司的法律顾问书面认定，手机应用在收集儿童资料之前，必须取得家长同意。审计师接下来最应做什么？",
+  "en": "A toy company’s legal counsel has concluded in writing that its mobile app must obtain a parent’s consent before collecting children’s data. What should the auditor do next?",
+  "opts": [
+   [
+    "测试应用是否先取得同意才收集资料",
+    "Test whether the app obtains consent before it collects data",
+    "法律问题已由顾问回答，审计师可以把它用作标准，再查明实际做法有没有达到。重新解释条文并非审计师的工作。",
+    "Counsel has answered the legal question, which gives the auditor a criterion. The auditor’s part is to find out whether practice meets it, not to interpret the law again."
+   ],
+   [
+    "自行研究条文，确认法律意见是否正确",
+    "Study the law to confirm that the legal opinion is right",
+    "审计师应了解意见的范围和依据，但判断法律意见对错超出其专业，也会延误真正的测试。",
+    "The auditor should understand the scope and basis of the opinion. Judging whether it is legally right is outside the auditor’s expertise and delays the actual testing."
+   ],
+   [
+    "把法律意见归档，作为公司合规的证据",
+    "File the opinion as evidence that the company complies",
+    "意见说明应该怎样做，没有说明公司已经做到。合规要靠应用实际运行的证据来证明。",
+    "The opinion states what must be done, not that it has been done. Compliance has to be shown by evidence of how the app really works."
+   ],
+   [
+    "请另一家律师事务所提供第二份意见",
+    "Obtain a second opinion from another law firm",
+    "意见互相矛盾或依据明显不足时，才值得再问。现有意见清楚，没有理由推迟测试。",
+    "Another opinion is worthwhile when views conflict or the basis looks weak. This one is clear, so there is no reason to put off the testing."
+   ]
+  ],
+  "refs": [
+   "ITAF1008",
+   "ITAF1206"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 2,
+  "zh": "一家薪酬外包服务商因数据保护不当，被监管机构处罚。审计师正在检查委托它发薪的园艺公司。审计重点最应放在哪里？",
+  "en": "A payroll provider has been penalized by a regulator for poor data protection. An auditor is reviewing a landscaping company that uses this provider. Where should the audit focus?",
+  "opts": [
+   [
+    "公司怎样挑选和持续监督这家服务商",
+    "How the company selected the provider and monitors it",
+    "工作外包以后，公司对员工资料仍有责任，要看它有没有做尽职调查、订明要求和定期检查。追讨赔偿是出事以后的补救。",
+    "The company is still responsible for its employees’ data after outsourcing. The audit should look at due diligence, contract terms and regular checks. Claiming compensation is only a remedy after the event."
+   ],
+   [
+    "公司按合同可以向服务商追讨多少赔偿",
+    "How much compensation the company can claim under the contract",
+    "赔偿条款能减少财务损失，但不能说明公司有没有尽到保护员工资料的责任。",
+    "A compensation clause limits financial loss. It does not show whether the company met its duty to protect employee data."
+   ],
+   [
+    "服务商有没有足够资金按时缴付罚款",
+    "Whether the provider has enough money to pay the penalty on time",
+    "财务状况会影响服务能否持续，可以列入监督内容，但它不是数据保护责任的核心。",
+    "Financial strength affects whether the service can continue and may be part of monitoring. It is not central to responsibility for data protection."
+   ],
+   [
+    "服务商的管理层怎样处分涉事的员工",
+    "How the provider’s management disciplined the staff involved",
+    "处分员工是服务商内部的事。公司应关心的是缺陷有没有修正，以及自己怎样得知和跟进。",
+    "Discipline is the provider’s own affair. The company should care whether the weakness was fixed and how it learned of and followed up on the problem."
+   ]
+  ],
+  "refs": [
+   "PRIVACY",
+   "ITAF1008"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 2,
+  "zh": "持牌信贷公司把客户系统交给母公司的数据中心运行，没有订立服务协议，理由是双方属于同一集团。审计师最应指出什么？",
+  "en": "A licensed lending company has its customer system run by its parent’s data center. There is no service agreement because both belong to the same group. What should the auditor point out?",
+  "opts": [
+   [
+    "信贷公司仍须负责，应订明要求并持续监督",
+    "The lender stays responsible and should set and monitor requirements",
+    "牌照和客户都属于信贷公司，集团内部外包一样没有转移责任。没有书面要求，母公司服务欠佳或资料外泄时，便没有依据追究。",
+    "The license and the customers belong to the lender, and outsourcing within a group transfers no responsibility. Without written requirements, it has no basis to act if service is poor or data leak."
+   ],
+   [
+    "母公司控制信贷公司，应由母公司承担责任",
+    "The parent controls the lender and should carry the responsibility",
+    "母公司可以决定集团政策，但监管机构按牌照追究信贷公司，控股关系改变不了这一点。",
+    "The parent may set group policy, but the regulator looks to the license holder. Ownership does not change that."
+   ],
+   [
+    "集团内部共用系统不属外包，风险可以接受",
+    "Sharing within a group is not outsourcing, so the risk is acceptable",
+    "工作由另一法律实体执行，风险与外包相似。未经评估就说可以接受，忽略了客户资料的控制。",
+    "Another legal entity does the work, so the risk is much like outsourcing. Calling it acceptable without an assessment ignores control over customer data."
+   ],
+   [
+    "信贷公司应收回系统，改由自己的团队运行",
+    "The lender should take the system back and run it with its own staff",
+    "使用母公司的数据中心可以是合理的选择。缺少的是协议和监督，补上便可，不一定要收回。",
+    "Using the parent’s data center can be a sound choice. What is missing is an agreement and monitoring, which can be added without bringing the system back."
+   ]
+  ],
+  "refs": [
+   "PRIVACY",
+   "ITAF1008"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 6,
+  "l": 3,
+  "zh": "一项规定只适用于用户满 100 万的平台。二手交易平台去年判定自己不适用，现在有 92 万用户，每月约增加 3 万。合规团队最应怎样做？",
+  "en": "A regulation applies only to platforms with at least 1 million users. A secondhand trading platform decided last year that it was not covered. It now has 920,000 users and gains about 30,000 a month. What should the compliance team do?",
+  "opts": [
+   [
+    "现在重新评估适用性，并开始差距分析",
+    "Reassess applicability now and begin a gap analysis",
+    "92 + 3 × 3 = 101，约三个月后便会达到门槛。适用性随业务改变，提早找出差距，才来得及安排改动，又不会未看清缺口就花钱。",
+    "920,000 + 3 × 30,000 = 1,010,000, so the threshold is about three months away. Applicability changes with the business. Finding the gaps early leaves time to act without spending blindly."
+   ],
+   [
+    "维持去年的结论，等年度复核再处理",
+    "Keep last year’s conclusion until the annual review",
+    "去年的判断当时正确，但用户数已接近门槛。等到年度复核，平台可能已受约束几个月而没有准备。",
+    "The decision was right at the time, but user numbers are now close to the threshold. By the annual review, the platform could have been covered for months without preparation."
+   ],
+   [
+    "立即改造系统，以满足规定的全部条文",
+    "Rebuild the systems at once to meet every provision",
+    "提早准备是对的，但还没有比较现有控制与条文，全面改造很可能花在已经做到或不相关的地方。",
+    "Early preparation is right. Without comparing current controls with the provisions, a full rebuild may spend money on things already done or not relevant."
+   ],
+   [
+    "限制新用户注册，使用户数低于门槛",
+    "Limit new registrations to stay below the threshold",
+    "是否放慢增长是业务决定，要由管理层衡量。合规团队应先说明规定带来多大影响。",
+    "Slowing growth is a business decision for management to weigh. The compliance team should first explain what the regulation would involve."
+   ]
+  ],
+  "refs": [
+   "ITAF1008"
+  ]
+ }
+]

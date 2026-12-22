@@ -151,7 +151,7 @@
   "d": 4,
   "l": 1,
   "zh": "办公楼到电信机房之间的线缆有时会被施工挖断。哪项安排最直接针对这个风险？",
-  "en": "Which of the following MOST directly protects an office against construction work that cuts the cable between its building and the carrier’s facility?",
+  "en": "Which of the following MOST directly protects an office against construction work that cuts the cable between its building and the carrier's facility?",
   "opts": [
    [
     "最后一公里的第二种接入",
@@ -199,7 +199,7 @@
     "再加一家移动运营商作为第二后备",
     "Add a second mobile carrier as another backup",
     "不同运营商能防一家公司的网络故障。没有查清基站怎样传输之前，不能认定路径独立。",
-    "A second carrier guards against trouble in one company’s network. Until the base station’s own connection is checked, its path cannot be assumed to be independent."
+    "A second carrier guards against trouble in one company's network. Until the base station's own connection is checked, its path cannot be assumed to be independent."
    ],
    [
     "沿同一山谷再铺设一条备用光缆",
@@ -223,13 +223,13 @@
   "d": 5,
   "l": 2,
   "zh": "健身连锁店的会员系统只部署在云服务商的一个可用区。该区停电 6 小时，会员无法预约，同一地区的其他可用区一直正常。最主要的缺口在哪里？",
-  "en": "A fitness chain runs its membership system in a single availability zone of a cloud provider. The zone lost power for 6 hours and members could not book, while the region’s other zones ran normally. Where does the MAIN gap lie?",
+  "en": "A fitness chain runs its membership system in a single availability zone of a cloud provider. The zone lost power for 6 hours and members could not book, while the region's other zones ran normally. Where does the MAIN gap lie?",
   "opts": [
    [
     "连锁店没有安排跨可用区运行",
     "The chain did not arrange to run across zones",
     "云服务商提供了几个独立机房，要不要分开部署由客户决定。只用一个可用区，单个机房停电就会停业，后果由客户承担。",
-    "The provider offers several independent facilities, and the customer decides whether to spread over them. With only one zone, a single facility’s power loss stops the business, and the customer bears the consequences."
+    "The provider offers several independent facilities, and the customer decides whether to spread over them. With only one zone, a single facility's power loss stops the business, and the customer bears the consequences."
    ],
    [
     "云服务商没有替客户迁移系统",
@@ -275,7 +275,7 @@
    ],
    [
     "供应商对集群设计的书面评审",
-    "The vendor’s written review of the cluster design",
+    "The vendor's written review of the cluster design",
     "评审能说明设计是否合理，没有触及这套系统实际切换的表现。",
     "A review can show whether the design is sound. It says nothing about how this system behaves when it switches."
    ],

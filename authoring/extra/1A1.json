@@ -112,14 +112,14 @@
   "o": "c",
   "d": 3,
   "l": 3,
-  "zh": "某保险公司的审计组只有一人懂大型机，八个月前此人还在 IT 部管理大型机的批处理作业。监管机构规定了审计期限，外部专家也请不到。向审计管理层披露后，哪种安排最合适？",
-  "en": "Only one member of an insurer's audit team understands the mainframe, and eight months ago that person ran its batch jobs in IT. A regulator has set the audit deadline, and no outside expert is available. After disclosure to audit management, which arrangement is MOST appropriate?",
+  "zh": "某保险公司的审计组只有一人懂老保单系统，而此人刚申请调往这个系统的开发组。监管机构规定了审计期限，外部专家也请不到。向审计管理层披露后，哪种安排最合适？",
+  "en": "Only one member of an insurer's audit team understands the old policy system, and that person has just applied to join the system's development team. A regulator has set the audit deadline, and no outside expert is available. After disclosure to audit management, which arrangement is MOST appropriate?",
   "opts": [
    [
     "由同事加强复核，并在报告中说明情况",
     "Have colleagues review the work closely and explain the situation in the report",
-    "换不了人时，要用更严格的复核来减少旧职责的影响，再让报告使用者知道这个限制。改派不懂大型机的人虽然避开了旧职责，结论却没有能力支持。",
-    "When reassignment is impossible, closer review limits the influence of the former duty, and the report tells readers about it. Someone without mainframe knowledge avoids the conflict but cannot support a conclusion."
+    "想加入被审计的团队，判断就可能偏软。换不了人时，要用更严格的复核减少影响，并让报告使用者知道这个情况。改派不懂系统的人虽然避开了利益关系，得出的结论却没有依据。",
+    "Hoping to join the audited team may soften judgment. When nobody else can do the work, closer review limits that influence and the report tells readers about it. Someone without knowledge of the system avoids the conflict but cannot support a conclusion."
    ],
    [
     "由本人签署客观性声明，然后照常执行",
@@ -128,16 +128,16 @@
     "A statement records a personal commitment, but nobody checks the judgments for bias and readers are not told about the situation."
    ],
    [
-    "改派不懂大型机的审计师单独完成审计",
-    "Assign an auditor without mainframe knowledge to do the audit alone",
-    "换人通常是首选，前提是接手的人有能力。这里会把客观性问题换成胜任能力问题。",
-    "Reassignment is usually the first choice, provided the new person is competent. Here it trades an objectivity problem for a proficiency problem."
+    "改派不懂这个系统的审计师单独完成",
+    "Assign an auditor without knowledge of the system to work alone",
+    "接手的人有能力时，换人是更好的办法。这里会把客观性问题换成胜任能力问题。",
+    "Reassignment is better when the new person is competent. Here it trades an objectivity problem for a proficiency problem."
    ],
    [
-    "请现任批处理管理员核对并确认测试结果",
-    "Have the current batch administrator check and confirm the test results",
-    "管理员可以核对事实，但属于被审计方，由其确认结果不能弥补审计师客观性的不足。",
-    "The administrator can check facts but belongs to the audited area, so that confirmation does not make up for the auditor's impaired objectivity."
+    "请开发组的组长核对并确认测试结果",
+    "Have the development team lead check and confirm the test results",
+    "开发组长可以核对事实，但属于被审计方，由其确认结果不能弥补审计师客观性的不足。",
+    "The team lead can check facts but belongs to the audited area, so that confirmation does not make up for the auditor's impaired objectivity."
    ]
   ],
   "refs": [

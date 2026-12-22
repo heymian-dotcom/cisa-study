@@ -3,7 +3,7 @@
   "o": "a",
   "d": 1,
   "l": 2,
-  "zh": "审计通知把审计目标写成“检查三个仓库四月至六月的盘点记录”。这项目标最需要怎样修改？",
+  "zh": "审计通知把审计目标写成“检查三个仓库四月至六月的盘点记录”。这个目标最需要怎样修改？",
   "en": "An audit notice states the audit objective as “Examine stocktake records at three warehouses from April to June.” What change does this objective need MOST?",
   "opts": [
    [
@@ -221,7 +221,7 @@
   "o": "c",
   "d": 5,
   "l": 2,
-  "zh": "审计网上订餐系统时，一名审计师发现打印服务器设置有误。审计师没有请示，用了 30 小时调查，结果高风险的支付测试没有做完。发现打印服务器的问题时，最应怎样做？",
+  "zh": "审计网上订餐系统时，一名审计师发现打印服务器设置有误。审计师没有请示，用了 30 小时调查，结果高风险的支付测试没有做完。审计师当初发现这个问题时，应怎样做？",
   "en": "While auditing an online meal ordering system, an auditor noticed a misconfigured print server and spent 30 hours on it without asking anyone. As a result, the high-risk payment tests were not finished. What should have been done when the print server issue was found?",
   "opts": [
    [
