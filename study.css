@@ -746,7 +746,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 .reading-main .lab-links{margin:12px 0 20px}
 .reading-main .card{margin-top:16px;padding:clamp(16px,2.4vw,28px)}
 .reading .md h2{display:flex;gap:12px;margin:30px 0 12px;border-top:1px solid var(--line);padding-top:24px;align-items:baseline;font-size:1.22em}
-.reading .md h2 small{font-size:.85em}
+.reading .md h2 small{flex:none;font-size:.85em}
 .reading .md h2:first-child{margin-top:0;border:0;padding-top:0}
 .reading .md h2 .reading-en,.reading .md h3 .reading-en{font-family:var(--font);font-size:.85em;margin-top:1px;font-weight:520}
 .reading .md h3{font-family:var(--font);font-size:1.07em;color:var(--primary);border:none;padding:0;margin:20px 0 6px}
@@ -947,3 +947,34 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 }
 .library-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .library-head .library-tools{flex:none;flex-wrap:nowrap}
+
+/* Japanese terms keep their own glyphs beside the Chinese text. */
+[lang=ja]{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP","Noto Sans CJK JP",sans-serif}
+.ja-in{margin:0 .3em;padding:.08em .4em;border-radius:5px;background:var(--primary-soft);color:var(--primary);font-size:.86em;font-weight:500;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.reading .ja-title{margin:4px 0 0;color:var(--ink-2);font-size:calc(15.5px * var(--size))}
+.ja-module{color:var(--ink-3);font-size:.78em;font-weight:500}
+.ja-list h3{margin:22px 0 4px;font-size:15px;color:var(--ink-2)}
+.ja-list h3:first-child{margin-top:4px}
+.ja-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;padding:12px 0;border-top:1px solid var(--line-2);overflow-wrap:anywhere}
+.ja-list>.ja-row:first-child,.ja-list h3+.ja-row{border-top:0}
+.ja-row>div>b{display:block;font-size:calc(16px * var(--size));color:var(--ink)}
+.ja-row>div>span,.ja-row small{display:block;font-size:13px;line-height:1.55;color:var(--ink-2)}
+.ja-row>p,.ja-row>blockquote,.ja-row>.row{grid-column:1/-1;margin:2px 0 0}
+.ja-row>p{font-size:14px;line-height:1.65;color:var(--ink-2)}
+.ja-row>blockquote{padding:9px 13px;border-radius:var(--r-sm);background:var(--card-2);font-size:14.5px;line-height:1.7}
+.ja-row>blockquote span{display:block}
+.ja-row>blockquote span+span{color:var(--ink-2);font-size:13.5px}
+.ja-note{margin:10px 0}
+.ja-note>b{font-size:12px;font-weight:500;color:var(--ink-2)}
+.ja-note ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:5px}
+.quiz .skill-note .ja-note li,.ja-note li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:10px;margin:0;line-height:1.5;overflow-wrap:anywhere}
+.ja-note li>span:first-child{color:var(--ink-2)}
+.ja-note small{margin-left:.6em;font-size:12.5px;color:var(--ink-2)}
+.term-names .term-ja{grid-column:1/-1}
+.term-ja small{margin-left:.6em;font-weight:400;font-size:12.5px;color:var(--ink-3)}
+@media(max-width:560px){
+  .ja-scope span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .terms .ja-scope button{padding-inline:11px}
+  .lab .page-head .row{gap:6px}
+  .lab .page-head .row .btn{padding-inline:9px}
+}

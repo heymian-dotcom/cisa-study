@@ -205,6 +205,7 @@
         ${mode!=='zh'?`<p lang="en">${C.esc(d.en)}</p>`:''}
         ${additional.length?`<div class="ref-item"><span>${en?'Further reading':'延伸阅读'}</span>${refButtons(C,additional)}</div>`:''}
       </details>
+      ${StudyJapanese.note(C,q)}
       ${StudyMethods.render(C,q,StudyGuide)}
       ${StudyTerms.note(C,q.topicId)}
       ${syllabusLinks(u?.id||q.topicId,mode)}

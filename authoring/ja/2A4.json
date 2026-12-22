@@ -1,0 +1,13 @@
+{"title":"エンタープライズアーキテクチャ（EA）",
+ "terms":[
+  {"zh":"供应商锁定","en":"Vendor lock-in","ja":"ベンダーロックイン"},
+  {"zh":"企业架构","en":"Enterprise architecture (EA)","ja":"エンタープライズアーキテクチャ（EA）","note":"从全公司看最合适叫「全体最適」，只顾本部门叫「個別最適」。"},
+  {"zh":"目标架构","en":"Target architecture","ja":"ターゲットアーキテクチャ","alt":["To-Beモデル"],"note":"日企资料常把目标写作「To-Be（あるべき姿）」，现状写作「As-Is」。"},
+  {"zh":"Zachman 框架","also":["Zachman"],"en":"Zachman Framework","ja":"ザックマンフレームワーク"},
+  {"zh":"架构开发方法","also":["ADM"],"en":"Architecture Development Method (ADM)","ja":"アーキテクチャ開発手法（ADM）","kana":"アーキテクチャかいはつしゅほう"},
+  {"zh":"技术债务","en":"Technical debt","ja":"技術的負債","kana":"ぎじゅつてきふさい"},
+  {"zh":"松耦合","en":"Loose coupling","ja":"疎結合","kana":"そけつごう"},
+  {"zh":"当前架构","en":"Current architecture","ja":"現行アーキテクチャ","kana":"げんこうアーキテクチャ","alt":["ベースラインアーキテクチャ","As-Isモデル"]},
+  {"zh":"路线图","en":"Roadmap","ja":"ロードマップ"},
+  {"zh":"集成","en":"System integration","ja":"システム連携","kana":"システムれんけい","alt":["システム統合"],"note":"系统之间交换数据叫「連携」，合并成一套叫「統合」。"}
+ ]}

@@ -6,7 +6,7 @@ const {withSite}=require('./support.cjs');
 withSite(async(browser,site)=>{
   // Every screen, at four widths, without sideways scrolling or leftovers.
   const routes=['#/home','#/plan?tab=path','#/plan','#/plan?tab=stats','#/learn','#/learn?part=5','#/learn/1B2','#/learn/4A11','#/learn/5A7','#/learn/N1','#/learn/N5','#/learn/exam',
-    '#/learn/checklist?part=2','#/learn/guide?part=1','#/learn/guide?part=4&tab=calc','#/learn/guide?part=2&tab=topical','#/learn/guide?part=5&tab=terms',
+    '#/learn/checklist?part=2','#/learn/guide?part=1','#/learn/guide?part=4&tab=calc','#/learn/guide?part=2&tab=topical','#/learn/guide?part=5&tab=terms','#/learn/guide?part=4&tab=ja',
     '#/practice?mode=setup&part=0','#/practice?mode=mock&paper=T','#/practice?mode=mock&paper=A','#/review','#/cards','#/cards?tab=glossary'];
   const visit=async(p,lang,width)=>{
     await p.setViewportSize({width,height:844});

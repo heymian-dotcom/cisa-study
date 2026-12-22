@@ -1,0 +1,15 @@
+{"title":"データ漏えい防止（DLP）",
+ "terms":[
+  {"zh":"数据防泄漏","en":"Data loss prevention (DLP)","ja":"データ漏えい防止（DLP）","kana":"データろうえいぼうし","alt":["情報漏えい対策"],"also":["DLP"],"note":"「漏えい」也写「漏洩」，都读ろうえい。法规和官方文件用前一种。"},
+  {"zh":"数据泄露","en":"Data breach","ja":"情報漏えい","kana":"じょうほうろうえい","alt":["データ侵害"],"also":["外泄"],"note":"个人信息保护法写「漏えい等」，包括「漏えい」「滅失」「毀損」三种情况。"},
+  {"zh":"外传","en":"Data exfiltration","ja":"情報の持ち出し","kana":"じょうほうのもちだし","alt":["不正持ち出し","外部流出"],"also":["外流"],"note":"「持ち出し」不一定违规，经批准带出也用。攻击者盗走数据写「窃取」。"},
+  {"zh":"填错收件人","en":"Misdirected email","ja":"メールの誤送信","kana":"メールのごそうしん","also":["误发"]},
+  {"zh":"存储中、传输中和使用中的数据","en":"Data at rest, in motion and in use","ja":"保存中・転送中・使用中のデータ","kana":"ほぞんちゅう・てんそうちゅう・しようちゅうのデータ"},
+  {"zh":"U 盘","en":"USB flash drive","ja":"USBメモリ","alt":["USBメモリー"]},
+  {"zh":"云盘","en":"Cloud storage","ja":"クラウドストレージ","alt":["オンラインストレージ"]},
+  {"zh":"数据发现","en":"Data discovery","ja":"機密データの検出","kana":"きみつデータのけんしゅつ","alt":["データディスカバリー"]},
+  {"zh":"精确数据匹配","en":"Exact data matching","ja":"完全データ一致（EDM）","kana":"かんぜんデータいっち","alt":["Exact Data Match"],"also":["精确匹配"],"note":"各厂商译法不同，写文件时最好附上 EDM。"},
+  {"zh":"文件指纹","en":"Document fingerprinting","ja":"ドキュメントフィンガープリント"},
+  {"zh":"DLP 的误报与漏报","en":"False positive and false negative in DLP","ja":"誤検知・検知漏れ","kana":"ごけんち・けんちもれ","alt":["過検知","見逃し"],"also":["误报","漏报"],"note":"「過検知」也指误报，「見逃し」指漏报。"},
+  {"zh":"监控员工通信","en":"Employee monitoring","ja":"従業員のモニタリング","kana":"じゅうぎょういんのモニタリング","alt":["従業者のモニタリング"],"also":["监控员工"],"note":"个人信息保护法用「従業者」，范围较广，包括董事和派遣员工。"}
+ ]}

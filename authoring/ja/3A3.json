@@ -1,0 +1,16 @@
+{"title":"システム開発手法",
+ "terms":[
+  {"zh":"程序","en":"Computer program","ja":"プログラム"},
+  {"zh":"源代码","en":"Source code","ja":"ソースコード"},
+  {"zh":"原型法","also":["原型"],"en":"Prototyping","ja":"プロトタイピング","alt":["プロトタイプ開発"]},
+  {"zh":"瀑布式开发","also":["瀑布式"],"en":"Waterfall model","ja":"ウォーターフォール型開発","kana":"ウォーターフォールがたかいはつ","alt":["ウォーターフォールモデル"],"note":"「型」在这里读「がた」。敏捷也可说「アジャイル型開発」。"},
+  {"zh":"冲刺","en":"Sprint","ja":"スプリント"},
+  {"zh":"完成的定义","en":"Definition of done","ja":"完成の定義","kana":"かんせいのていぎ","alt":["完了の定義"]},
+  {"zh":"开发、安全与运维一体化","also":["DevSecOps"],"en":"DevSecOps","ja":"DevSecOps","alt":["デブセックオプス"]},
+  {"zh":"模型漂移","en":"Model drift","ja":"モデルドリフト","alt":["モデル精度の劣化"]},
+  {"zh":"系统开发生命周期","also":["开发生命周期"],"en":"System development life cycle (SDLC)","ja":"システム開発ライフサイクル（SDLC）","kana":"システムかいはつライフサイクル"},
+  {"zh":"敏捷","en":"Agile development","ja":"アジャイル開発","kana":"アジャイルかいはつ"},
+  {"zh":"需求","en":"Requirement","ja":"要件","kana":"ようけん","alt":["要求事項"],"note":"「需要」（じゅよう）指市场需求。确定系统需求的阶段叫「要件定義」。"},
+  {"zh":"代码复核","en":"Code review","ja":"コードレビュー","alt":["ソースコードレビュー"]},
+  {"zh":"开源组件","en":"Open-source software (OSS)","ja":"OSS（オープンソースソフトウェア）","alt":["オープンソース"],"note":"公司资料里多直接写「OSS」。"}
+ ]}

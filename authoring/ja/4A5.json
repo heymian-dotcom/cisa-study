@@ -1,0 +1,15 @@
+{"title":"エンドユーザーコンピューティングとシャドーIT",
+ "terms":[
+  {"zh":"最终用户计算","en":"End-user computing (EUC)","ja":"EUC（エンドユーザーコンピューティング）"},
+  {"zh":"影子 IT","en":"Shadow IT","ja":"シャドーIT","alt":["シャドウIT"]},
+  {"zh":"电子表格","also":["表格"],"en":"Spreadsheet","ja":"スプレッドシート","alt":["表計算ソフト"],"note":"内控和审计文件写「スプレッドシート」，平时直接说「エクセル」。"},
+  {"zh":"影子 AI","en":"Shadow AI","ja":"シャドーAI","alt":["シャドウAI"]},
+  {"zh":"云访问安全代理","en":"Cloud access security broker (CASB)","ja":"CASB（クラウドアクセスセキュリティブローカー）","note":"缩写读作「キャスビー」。"},
+  {"zh":"低代码平台","en":"Low-code platform","ja":"ローコード開発プラットフォーム","kana":"ローコードかいはつプラットフォーム","alt":["ローコード開発ツール"]},
+  {"zh":"独立重算","en":"Independent recalculation","ja":"再計算","kana":"さいけいさん","note":"日本审计准则区分「再計算」和「再実施」，后者是重做一遍控制步骤。"},
+  {"zh":"自建工具风险分级","also":["分级"],"en":"EUC risk ranking","ja":"EUCのリスク評価","kana":"EUCのリスクひょうか","alt":["EUCの重要度分類"],"note":"分级之前要先登记，登记用的清单多叫「EUC管理台帳」（かんりだいちょう）。"},
+  {"zh":"宏","en":"Macro","ja":"マクロ"},
+  {"zh":"公式","en":"Spreadsheet formula","ja":"数式","kana":"すうしき","alt":["計算式"],"note":"日文「公式」多指“正式、官方”，单元格里的公式要说「数式」或「計算式」。"},
+  {"zh":"坏账准备","en":"Allowance for doubtful accounts","ja":"貸倒引当金","kana":"かしだおれひきあてきん"},
+  {"zh":"费用报销","en":"Expense claim","ja":"経費精算","kana":"けいひせいさん","note":"「精算」是算清费用，同音的「清算」指了结债务或公司清算。"}
+ ]}

@@ -1,0 +1,17 @@
+{"title":"統制の種類と留意点",
+ "terms":[
+  {"zh":"控制","en":"Control","ja":"統制","kana":"とうせい","alt":["コントロール"],"local":true,"note":"内控语境写「統制」。技术上的控制用「制御」，如「アクセス制御」。"},
+  {"zh":"内部控制","en":"Internal control","ja":"内部統制","kana":"ないぶとうせい"},
+  {"zh":"检测性控制","en":"Detective control","ja":"発見的統制","kana":"はっけんてきとうせい"},
+  {"zh":"IT 一般控制","also":["一般控制"],"en":"IT general controls (ITGC)","ja":"IT全般統制（ITGC）","kana":"ITぜんぱんとうせい","alt":["ITに係る全般統制"],"note":"日文说「全般」，不说「一般」。"},
+  {"zh":"预防性控制","en":"Preventive control","ja":"予防的統制","kana":"よぼうてきとうせい"},
+  {"zh":"纠正性控制","en":"Corrective control","ja":"是正的統制","kana":"ぜせいてきとうせい"},
+  {"zh":"补偿性控制","en":"Compensating control","ja":"補完統制","kana":"ほかんとうせい","alt":["補完的統制","代替統制"],"note":"「補償」在日文里多指赔偿，审计文件一般不这样写。PCI DSS 日文版写「代替コントロール」。"},
+  {"zh":"应用控制","en":"Application controls","ja":"IT業務処理統制（ITAC）","kana":"ITぎょうむしょりとうせい","alt":["ITに係る業務処理統制","アプリケーション統制"]},
+  {"zh":"设计有效性","also":["设计有效"],"en":"Design effectiveness","ja":"整備状況の有効性","kana":"せいびじょうきょうのゆうこうせい","alt":["デザインの有効性"],"note":"「整備」不是修整，指控制已设计好并落实到位。"},
+  {"zh":"运行有效性","also":["运行有效"],"en":"Operating effectiveness","ja":"運用状況の有効性","kana":"うんようじょうきょうのゆうこうせい","note":"「運用」在这里指控制有没有照做，不是系统的日常运维。"},
+  {"zh":"设计缺陷","en":"Design deficiency","ja":"整備上の不備","kana":"せいびじょうのふび","alt":["整備状況の不備"],"note":"J-SOX 现在说「不備」，不说「欠陥」。"},
+  {"zh":"运行缺陷","en":"Operating deficiency","ja":"運用の不備","kana":"うんようのふび","alt":["運用上の不備","運用状況の不備"]},
+  {"zh":"自动控制","en":"Automated control","ja":"自動化された統制","kana":"じどうかされたとうせい","alt":["自動統制"]},
+  {"zh":"人工控制","en":"Manual control","ja":"手作業による統制","kana":"てさぎょうによるとうせい","alt":["マニュアル統制","手作業統制"]}
+ ]}

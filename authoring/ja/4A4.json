@@ -1,0 +1,14 @@
+{"title":"システムインターフェース",
+ "terms":[
+  {"zh":"应用程序接口","en":"Application programming interface (API)","ja":"API（アプリケーション・プログラミング・インターフェース）"},
+  {"zh":"电子数据交换","en":"Electronic data interchange (EDI)","ja":"EDI（電子データ交換）"},
+  {"zh":"对账","en":"Reconciliation","ja":"照合","kana":"しょうごう","alt":["突合"],"note":"「突合」读「とつごう」，内控文件里也常见。应收应付的逐笔核销叫「消込」（けしこみ）。"},
+  {"zh":"唯一编号","en":"Unique transaction number","ja":"一意の取引番号","kana":"いちいのとりひきばんごう","alt":["トランザクションID"]},
+  {"zh":"暂记文件","en":"Suspense file","ja":"エラーファイル","alt":["保留データ"],"note":"片假名直译「サスペンスファイル」很少见。会计的暂记科目是「仮勘定」（かりかんじょう）。"},
+  {"zh":"对象级授权","en":"Object-level authorization","ja":"オブジェクトレベルの認可","kana":"オブジェクトレベルのにんか","note":"「認可」（にんか）是授权，「認証」（にんしょう）是确认身份，不要混用。"},
+  {"zh":"系统接口","en":"System interface","ja":"システムインターフェース","alt":["システム間連携","データ連携"],"note":"日常多用「連携」（れんけい），例如「会計システムに連携する」。"},
+  {"zh":"金额总数","en":"Control total","ja":"コントロールトータル"},
+  {"zh":"消息队列","en":"Message queue","ja":"メッセージキュー"},
+  {"zh":"文件传送","en":"File transfer","ja":"ファイル転送","kana":"ファイルてんそう"},
+  {"zh":"重复入账","en":"Duplicate posting","ja":"二重計上","kana":"にじゅうけいじょう","alt":["重複計上"],"note":"同一笔款付了两次，叫「二重払い」（にじゅうばらい）。"}
+ ]}

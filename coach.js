@@ -145,6 +145,7 @@ window.StudyCoach = (() => {
           <a href="${setup}&paper=sprint" class="btn sm">试用中英文 · 25 题</a>
           <a href="${StudyGuide.path(part)}" class="btn sm">易混考点对照</a>
           <a href="${StudyGuide.path(part,'terms')}" class="btn sm">两岸三地译名</a>
+          <a href="${StudyGuide.path(part,'ja')}" class="btn sm">日文用语</a>
           <a href="${StudyGuide.path(part,'calc')}" class="btn sm">计算练习</a>
           <a href="${StudyTopical.path(part)}" class="btn sm">新技术专题</a>
         </div>

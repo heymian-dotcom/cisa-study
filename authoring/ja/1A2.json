@@ -1,0 +1,15 @@
+{"title":"監査・評価・レビューの種類",
+ "terms":[
+  {"zh":"合理保证","en":"Reasonable assurance","ja":"合理的保証","kana":"ごうりてきほしょう","note":"同音词要分清，「保障」是安全保障，「補償」是赔偿。"},
+  {"zh":"商定程序","en":"Agreed-upon procedures","ja":"合意された手続","kana":"ごういされたてつづき","alt":["合意された手続業務","AUP"],"note":"会计和法律文件写「手続」，不加送假名「き」。"},
+  {"zh":"综合审计","en":"Integrated audit","ja":"統合監査","kana":"とうごうかんさ","note":"会计师说的「統合監査」多指财务报表与内部控制一起审，也叫「一体監査」。"},
+  {"zh":"SOC 1 报告","also":["SOC 1"],"en":"SOC 1 report","ja":"SOC1報告書","kana":"SOC1ほうこくしょ","alt":["SOC1レポート"],"note":"日本同类报告依据「保証業務実務指針3402」，以前叫「86号報告書」。"},
+  {"zh":"SOC 2 报告","also":["SOC 2"],"en":"SOC 2 report","ja":"SOC2報告書","kana":"SOC2ほうこくしょ","alt":["SOC2レポート"]},
+  {"zh":"Type 2 报告","also":["Type 2"],"en":"Type 2 report","ja":"Type2報告書","kana":"Type2ほうこくしょ","alt":["タイプ2報告書"],"note":"口头说「タイプツー」。"},
+  {"zh":"控制自我评估","en":"Control self-assessment (CSA)","ja":"統制自己評価（CSA）","kana":"とうせいじこひょうか","alt":["コントロール・セルフ・アセスメント"],"note":"各部门自己填检查表的做法，公司里常叫「自己点検」。"},
+  {"zh":"有限保证","en":"Limited assurance","ja":"限定的保証","kana":"げんていてきほしょう"},
+  {"zh":"财务审计","en":"Financial audit","ja":"会計監査","kana":"かいけいかんさ","alt":["財務諸表監査"]},
+  {"zh":"运营审计","en":"Operational audit","ja":"業務監査","kana":"ぎょうむかんさ","note":"「監査役」做的「業務監査」含义不同，检查董事执行职务是否合法。"},
+  {"zh":"服务商","en":"Service organization","ja":"受託会社","kana":"じゅたくがいしゃ","alt":["外部委託先","委託先"],"note":"SOC 报告的用语。使用服务的一方是「委託会社」，方向容易看反。"},
+  {"zh":"合规审计","en":"Compliance audit","ja":"コンプライアンス監査","kana":"コンプライアンスかんさ","alt":["準拠性監査"]}
+ ]}

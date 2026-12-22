@@ -93,3 +93,22 @@ test('Calculations vary, accept common number formats and explain likely mistake
   const q=Guide.make(4);
   assert.equal(Guide.matches('abc',q),null);
 });
+
+test('Japanese names cover every topic and match the text',()=>{
+  const J=require('../japanese.js');
+  assert.deepEqual(TOPICS.filter(t=>!J.titles[t.id]||J.lesson(t.id).length<5).map(t=>t.id),[]);
+  for(const m of Object.keys(SECTION_MAP))assert.ok(J.modules[m],m);
+  const seen=new Set();
+  for(const t of J.terms){
+    const k=t.en.toLowerCase();assert.ok(!seen.has(k),t.en);seen.add(k);
+    assert.equal(/[\u4e00-\u9fff]/.test(t.ja.replace(/（[^）]*）/g,'')),!!t.kana,t.ja);
+  }
+  for(const g of J.work)for(const t of g.terms){assert.equal(t.ex.length,2,t.ja);t.topics.forEach(k=>assert.ok(TOPICS.some(x=>x.id===k),k));}
+  // Most questions meet at least one term, and none more than six.
+  const n=QUESTIONS.map(q=>J.match([q.stemZh,...q.options.map(o=>o.zh),q.explanationZh,...q.whyWrongZh].join('\n'),q.topicId).length);
+  assert.ok(Math.max(...n)<=6);
+  assert.ok(n.filter(Boolean).length/n.length>.75,'covered '+(n.filter(Boolean).length/n.length).toFixed(2));
+  // The longer term wins over the shorter one inside it.
+  const long=J.terms.find(t=>J.terms.some(s=>s!==t&&s.topic===t.topic&&s.zh.length>1&&t.zh.length>s.zh.length&&t.zh.includes(s.zh)));
+  if(long)assert.deepEqual(J.match(long.zh,long.topic).map(t=>t.zh),[long.zh]);
+});

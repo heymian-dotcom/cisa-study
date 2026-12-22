@@ -2,7 +2,7 @@
 // A small in-memory copy of the app's index and answer records, so that the
 // rules can be tested over many study days without a browser.
 global.window=globalThis;
-for(const f of ['lessons','bank-1','bank-2','bank-3','bank-4','bank-5','library','methods','guide','terms','path'])require('../content/'+f+'.js');
+for(const f of ['lessons','bank-1','bank-2','bank-3','bank-4','bank-5','library','methods','guide','terms','ja','path'])require('../content/'+f+'.js');
 const Exam=require('../exam.js'),Objectives=require('../objectives.js'),P=require('../progress.js');
 const data=window.__CISA_DATA__,PARTS=data.syllabus.parts,QUESTIONS=data.questions;
 const Q_MAP=Object.fromEntries(QUESTIONS.map(q=>[q.id,q]));

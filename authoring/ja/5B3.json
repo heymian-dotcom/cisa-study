@@ -1,0 +1,15 @@
+{"title":"セキュリティテストの手法とツール",
+ "terms":[
+  {"zh":"漏洞扫描","en":"Vulnerability scanning","ja":"脆弱性診断","kana":"ぜいじゃくせいしんだん","alt":["脆弱性スキャン","脆弱性検査"],"note":"「脆弱性診断」也包含人工检查，只用工具时多写「脆弱性スキャン」。"},
+  {"zh":"渗透测试","en":"Penetration testing","ja":"ペネトレーションテスト","alt":["侵入テスト","ペンテスト"]},
+  {"zh":"红队演练","en":"Red team exercise","ja":"レッドチーム演習","kana":"レッドチームえんしゅう","alt":["レッドチーミング"],"note":"金融机构依据威胁情报做的同类测试叫「TLPT」。"},
+  {"zh":"测试规则","en":"Rules of engagement","ja":"実施ルール（ROE）","kana":"じっしルール","alt":["実施条件"],"note":"没有统一译名，外部测试公司也直接写英文或「ROE」。"},
+  {"zh":"登录扫描","en":"Authenticated scan","ja":"認証スキャン","kana":"にんしょうスキャン","note":"不登录的扫描叫「非認証スキャン」。"},
+  {"zh":"静态测试与动态测试","en":"SAST and DAST","ja":"静的解析（SAST）と動的解析（DAST）","kana":"せいてきかいせきとどうてきかいせき","also":["静态测试","动态测试"]},
+  {"zh":"漏报","en":"False negative","ja":"検知漏れ","kana":"けんちもれ","alt":["検出漏れ","フォールスネガティブ"],"note":"误报叫「誤検知」或「過検知」。"},
+  {"zh":"复测","en":"Retest","ja":"再診断","kana":"さいしんだん","alt":["再テスト"]},
+  {"zh":"CVSS","en":"Common Vulnerability Scoring System (CVSS)","ja":"CVSS（共通脆弱性評価システム）","also":["通用漏洞评分系统"]},
+  {"zh":"漏洞的严重程度","also":["技术严重程度"],"en":"Severity","ja":"深刻度","kana":"しんこくど","alt":["重大度"],"note":"IPA 把 CVSS 分为「緊急・重要・警告・注意」等级别。"},
+  {"zh":"黑盒","en":"Black-box testing","ja":"ブラックボックステスト"},
+  {"zh":"组件分析","en":"Software composition analysis (SCA)","ja":"ソフトウェア構成分析（SCA）","kana":"ソフトウェアこうせいぶんせき","alt":["ソフトウェアコンポジション解析"]}
+ ]}

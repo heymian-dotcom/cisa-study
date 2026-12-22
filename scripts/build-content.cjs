@@ -70,7 +70,25 @@ write('library.js','Study notes on standards and frameworks.','window.__CISA_LIB
   groups:groups.map(g=>({...g,keys:g.keys.filter(k=>items[k])})),items:Object.fromEntries(groups.flatMap(g=>g.keys).filter(k=>items[k]).map(k=>[k,items[k]]))})+';');
 write('methods.js','Worked examples.','window.__CISA_METHODS__='+rows(merge('methods').flat())+';');
 write('guide.js','Paired cases and technology topics.','window.__CISA_GUIDE__={pairs:'+rows(merge('pairs').flat())+',\ntopical:'+rows(merge('topical').flat())+'};');
-write('terms.js','Regional names of exam terms.','window.__CISA_TERMS__='+rows(merge('terms').flat())+';');
+// Japanese names. A term belongs to one topic; other topics that teach the same
+// idea are listed under more, and the regional glossary shares the entry.
+const key=s=>s.toLowerCase().replace(/\s*\([^)]*\)/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const list=load('ja/_worklist.json'),japanese=[],titles={},byKey=new Map();
+for(const id of Object.keys(lessons)){
+  if(!has('ja/'+id+'.json')){if(!allowMissing)throw Error('missing ja/'+id);continue;}
+  const x=load('ja/'+id+'.json');titles[id]=x.title;
+  // Two English names of one idea share a single row.
+  for(const t of x.terms){
+    const twin=japanese.find(p=>p.topic===id&&p.ja===t.ja&&(p.zh===t.zh||[t.zh,...t.also||[]].some(z=>p.zh.includes(z)||z.includes(p.zh))));
+    if(twin){twin.also=[...new Set([...twin.also||[],t.zh,...t.also||[]])].filter(z=>z!==twin.zh);byKey.set(key(t.en),twin);continue;}
+    const row={topic:id,...t};japanese.push(row);byKey.set(key(t.en),row);
+  }
+}
+for(const [id,x] of Object.entries(list))for(const k of x.shared){const t=byKey.get(k);if(t&&t.topic!==id)(t.more||=[]).push(id);}
+write('ja.js','Japanese names of exam terms and workplace vocabulary.','window.__CISA_JA__='+JSON.stringify({
+  ...(has('ja/_outline.json')?load('ja/_outline.json'):{}),titles,work:has('ja/_work.json')?load('ja/_work.json'):[]}).slice(0,-1)+',\nterms:'+rows(japanese)+'};');
+write('terms.js','Regional names of exam terms.','window.__CISA_TERMS__='+rows(merge('terms').flat().map(r=>{
+  const t=byKey.get(key(r.en));return t?{...r,ja:t.ja,...(t.kana?{kana:t.kana}:{})}:r;}))+';');
 const P=Object.assign({},...merge('path-'));
 write('path.js','Primers, module introductions and the exam guide.','window.__CISA_PATH__='+JSON.stringify({checked:P.checked,
   primers:Object.assign({},...merge('primer-')),modules:P.modules,exam:P.exam})+';');

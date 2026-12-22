@@ -1,0 +1,14 @@
+{"title":"ビジネスケースと実現可能性の検討",
+ "terms":[
+  {"zh":"业务论证","en":"Business case","ja":"ビジネスケース","note":"不少日企没有同名文件，相当的内容写在「投資稟議書」（とうしりんぎしょ）或「企画書」里。"},
+  {"zh":"征求建议书","en":"Request for proposal (RFP)","ja":"提案依頼書（RFP）","kana":"ていあんいらいしょ"},
+  {"zh":"可行性研究","en":"Feasibility study","ja":"フィージビリティスタディ","alt":["実現可能性調査","FS"]},
+  {"zh":"净现值","en":"Net present value (NPV)","ja":"正味現在価値（NPV）","kana":"しょうみげんざいかち"},
+  {"zh":"总拥有成本","en":"Total cost of ownership (TCO)","ja":"TCO（総所有コスト）","alt":["総保有コスト"]},
+  {"zh":"沉没成本","en":"Sunk cost","ja":"サンクコスト","alt":["埋没費用"]},
+  {"zh":"信息征询书","en":"Request for information (RFI)","ja":"情報提供依頼書（RFI）","kana":"じょうほうていきょういらいしょ"},
+  {"zh":"询价书","en":"Request for quotation (RFQ)","ja":"見積依頼書（RFQ）","kana":"みつもりいらいしょ","note":"向多家公司询价叫「相見積もり」（あいみつもり），口头略称「アイミツ」。"},
+  {"zh":"投资回报率","en":"Return on investment (ROI)","ja":"ROI（投資利益率）","alt":["投資収益率"],"note":"「稟議書」里更常写「投資対効果」或「費用対効果」，不一定按这个公式计算。"},
+  {"zh":"差异分析","en":"Fit-gap analysis","ja":"フィット＆ギャップ分析","kana":"フィット＆ギャップぶんせき"},
+  {"zh":"自行开发","en":"Custom development","ja":"スクラッチ開発","kana":"スクラッチかいはつ","alt":["内製","自社開発"],"note":"「スクラッチ開発」指从零开发，也可委托外部公司。由自己的员工开发叫「内製」。","local":true}
+ ]}

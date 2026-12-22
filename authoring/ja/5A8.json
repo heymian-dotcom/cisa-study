@@ -1,0 +1,17 @@
+{"title":"クラウドと仮想化環境",
+ "terms":[
+  {"zh":"云计算","en":"Cloud computing","ja":"クラウドコンピューティング","alt":["クラウド"]},
+  {"zh":"公有云","en":"Public cloud","ja":"パブリッククラウド"},
+  {"zh":"多租户","en":"Multitenancy","ja":"マルチテナント"},
+  {"zh":"软件即服务","en":"Software as a service (SaaS)","ja":"SaaS（サービスとしてのソフトウェア）","also":["SaaS"],"note":"口头读「サース」。PaaS 读「パース」，IaaS 读「イアース」或「アイアース」。"},
+  {"zh":"责任共担模型","en":"Shared responsibility model","ja":"責任共有モデル","kana":"せきにんきょうゆうモデル","alt":["共同責任モデル","共有責任モデル"],"also":["责任共担"],"note":"双方责任的分界线叫「責任分界点」（せきにんぶんかいてん）。"},
+  {"zh":"虚拟机","en":"Virtual machine (VM)","ja":"仮想マシン（VM）","kana":"かそうマシン","alt":["仮想サーバー"]},
+  {"zh":"虚拟机蔓延","en":"VM sprawl","ja":"VMスプロール","alt":["仮想サーバーの乱立"]},
+  {"zh":"容器","en":"Container","ja":"コンテナ"},
+  {"zh":"错误配置","en":"Misconfiguration","ja":"設定不備","kana":"せっていふび","alt":["設定ミス"],"also":["配置错误"],"note":"总务省的指南两种都用：「設定不備」较正式，「設定ミス」较口语。"},
+  {"zh":"基础设施即代码","en":"Infrastructure as code (IaC)","ja":"IaC（Infrastructure as Code）","alt":["インフラのコード化"],"also":["基础设施即代码（IaC）","IaC"]},
+  {"zh":"云安全态势管理","en":"Cloud security posture management (CSPM)","ja":"クラウドセキュリティ態勢管理（CSPM）","kana":"クラウドセキュリティたいせいかんり","also":["CSPM"],"note":"「態勢」指应对的状态，「体制」指组织架构，两个词都读たいせい。"},
+  {"zh":"混合云","en":"Hybrid cloud","ja":"ハイブリッドクラウド"},
+  {"zh":"分包服务商","en":"Subservice organization","ja":"再受託会社","kana":"さいじゅたくがいしゃ","alt":["再委託先"],"note":"合同里多写「再委託先」，SOC 报告写「再受託会社」。"},
+  {"zh":"例外","en":"Exception noted in a SOC report","ja":"逸脱","kana":"いつだつ","alt":["例外事項"],"local":true,"note":"SOC 报告里指测试发现的偏差。公司规定的“例外”是「例外措置」。"}
+ ]}

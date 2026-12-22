@@ -1,0 +1,15 @@
+{"title":"ITサービスレベル管理",
+ "terms":[
+  {"zh":"服务水平协议","en":"Service level agreement (SLA)","ja":"SLA（サービスレベル合意書）","alt":["サービス品質保証","サービスレベル契約"]},
+  {"zh":"运营水平协议","en":"Operational level agreement (OLA)","ja":"OLA（運用レベル合意書）","alt":["運用レベル契約"]},
+  {"zh":"支撑合同","en":"Underpinning contract (UC)","ja":"外部委託契約","kana":"がいぶいたくけいやく","alt":["業務委託契約"],"note":"实际合同多题为「業務委託契約書」，法律上再分「請負」（うけおい）和「準委任」。"},
+  {"zh":"服务水平指标","en":"Service level indicator (SLI)","ja":"SLI（サービスレベル指標）"},
+  {"zh":"服务水平目标","en":"Service level objective (SLO)","ja":"SLO（サービスレベル目標）"},
+  {"zh":"服务抵扣","en":"Service credit","ja":"サービスクレジット","alt":["利用料金の減額"]},
+  {"zh":"服务目录","en":"Service catalog","ja":"サービスカタログ"},
+  {"zh":"服务水平管理","en":"Service level management (SLM)","ja":"サービスレベル管理","kana":"サービスレベルかんり","alt":["SLM"]},
+  {"zh":"计划维护","also":["计划内维护"],"en":"Planned maintenance","ja":"計画メンテナンス","kana":"けいかくメンテナンス","alt":["計画停止"],"note":"SLA 的稼働率条款常写「計画停止を除く」，指因维护而停机的时间不计入。"},
+  {"zh":"停机时间","en":"Downtime","ja":"停止時間","kana":"ていしじかん","alt":["ダウンタイム"]},
+  {"zh":"未达标","en":"Missed service level","ja":"SLA未達","kana":"SLAみたつ","alt":["SLA違反"]},
+  {"zh":"标准条款","en":"Standard terms and conditions","ja":"約款","kana":"やっかん","alt":["利用規約"],"note":"云服务在网上公布的条款多叫「利用規約」（りようきやく）。"}
+ ]}

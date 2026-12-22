@@ -1,0 +1,14 @@
+{"title":"組織構造、ITガバナンス、IT戦略",
+ "terms":[
+  {"zh":"IT 治理","en":"IT governance","ja":"ITガバナンス"},
+  {"zh":"职责分离","en":"Segregation of duties (SoD)","ja":"職務分掌","kana":"しょくむぶんしょう","alt":["職務の分離"],"note":"「職務分掌規程」规定的是各部门和岗位的分工。强调互相牵制时说「職務の分離」。"},
+  {"zh":"最终责任","en":"Accountability","ja":"説明責任","kana":"せつめいせきにん","alt":["アカウンタビリティ","最終責任"],"note":"字面是说明的义务，在 RACI 表中指对结果负最终责任。","local":true},
+  {"zh":"IT 战略委员会","en":"IT strategy committee","ja":"IT戦略委員会","kana":"ITせんりゃくいいんかい"},
+  {"zh":"IT 指导委员会","en":"IT steering committee","ja":"ITステアリングコミッティ","alt":["IT運営委員会"],"note":"名称因公司而异。口语的「ステコミ」多指单个项目的决策会议。"},
+  {"zh":"战略一致","en":"Strategic alignment","ja":"戦略との整合性","kana":"せんりゃくとのせいごうせい","alt":["戦略との整合","戦略的整合性"]},
+  {"zh":"董事会","en":"Board of directors","ja":"取締役会","kana":"とりしまりやくかい"},
+  {"zh":"首席信息官","also":["CIO"],"en":"Chief information officer (CIO)","ja":"最高情報責任者（CIO）","kana":"さいこうじょうほうせきにんしゃ","note":"不设 CIO 的日企，常由「情報システム担当役員」负责。"},
+  {"zh":"汇报关系","en":"Reporting line","ja":"レポートライン","alt":["レポーティングライン","指揮命令系統"]},
+  {"zh":"负责执行","en":"Responsibility (RACI)","ja":"実行責任","kana":"じっこうせきにん","local":true},
+  {"zh":"会议记录","en":"Meeting minutes","ja":"議事録","kana":"ぎじろく"}
+ ]}

@@ -1,0 +1,16 @@
+{"title":"IT外部委託先の管理",
+ "terms":[
+  {"zh":"外包","en":"Outsourcing","ja":"外部委託","kana":"がいぶいたく","alt":["アウトソーシング"],"note":"J-SOX 的实施基准写「委託業務」，承接业务的一方叫「受託会社」。"},
+  {"zh":"尽职调查","en":"Due diligence","ja":"デューデリジェンス","alt":["委託先審査"],"note":"单说「デューデリ」或「DD」多指并购调查，对外包商常说「委託先審査」「選定評価」。"},
+  {"zh":"审计权条款","en":"Right-to-audit clause","ja":"監査条項","kana":"かんさじょうこう","alt":["監査権条項"],"note":"条文标题多写「監査」，正文例如「甲は乙に対し監査を行うことができる」。"},
+  {"zh":"SOC 2 Type 2 报告","also":["SOC 2 Type 2"],"en":"SOC 2 Type 2 report","ja":"SOC2報告書（Type2）","kana":"SOC2ほうこくしょ","alt":["SOC2 Type2レポート"],"note":"J-SOX 评价外包业务时通常看 SOC 1，SOC 2 不能直接代替。"},
+  {"zh":"用户实体补充控制","en":"Complementary user entity controls (CUECs)","ja":"委託会社の相補的な内部統制","kana":"いたくがいしゃのそうほてきなないぶとうせい","alt":["相補的統制","CUEC"],"note":"「相補的」指要由客户配合完成。补偿性控制是「補完統制」，两者不要混淆。"},
+  {"zh":"源代码托管","also":["源代码第三方托管"],"en":"Source code escrow","ja":"ソフトウェア・エスクロウ","alt":["ソースコード・エスクロー"]},
+  {"zh":"集中风险","en":"Concentration risk","ja":"集中リスク","kana":"しゅうちゅうリスク"},
+  {"zh":"软件物料清单","en":"Software bill of materials (SBOM)","ja":"SBOM（ソフトウェア部品表）","note":"读作「エスボム」。"},
+  {"zh":"供应商","en":"Vendor","ja":"委託先","kana":"いたくさき","alt":["ベンダー","サプライヤー"]},
+  {"zh":"分包商","en":"Subcontractor","ja":"再委託先","kana":"さいいたくさき"},
+  {"zh":"分包商排除在外","also":["公有云排除在外","Carve-out"],"en":"Carve-out method","ja":"除外方式","kana":"じょがいほうしき","note":"把分包商的控制也纳入报告的做法叫「一体方式」。"},
+  {"zh":"鉴证报告","en":"Independent assurance report","ja":"保証報告書","kana":"ほしょうほうこくしょ","note":"这里的「保証」是鉴证，不是担保。「保証・保障・補償」同音，注意汉字。"},
+  {"zh":"过渡函","en":"Bridge letter","ja":"ブリッジレター"}
+ ]}

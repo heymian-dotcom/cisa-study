@@ -1,0 +1,19 @@
+{"title":"モバイル端末・無線LAN・IoT機器",
+ "terms":[
+  {"zh":"移动设备","en":"Mobile device","ja":"モバイル端末","kana":"モバイルたんまつ","alt":["モバイル機器","スマートデバイス"],"note":"这里的「设备」不能写「設備」，日文「設備」指厂房、空调等。"},
+  {"zh":"自带设备","en":"Bring your own device (BYOD)","ja":"私物端末の業務利用（BYOD）","kana":"しぶつたんまつのぎょうむりよう","alt":["個人所有端末の業務利用"]},
+  {"zh":"无线接入点","en":"Wireless access point (AP)","ja":"無線アクセスポイント","kana":"むせんアクセスポイント","alt":["無線AP","アクセスポイント"],"also":["接入点"]},
+  {"zh":"远程擦除","en":"Remote wipe","ja":"リモートワイプ","alt":["遠隔消去"]},
+  {"zh":"移动设备管理","en":"Mobile device management (MDM)","ja":"MDM（モバイルデバイス管理）","alt":["モバイル端末管理"],"also":["MDM"]},
+  {"zh":"移动应用管理","en":"Mobile application management (MAM)","ja":"MAM（モバイルアプリケーション管理）","alt":["モバイルアプリ管理"],"also":["MAM"]},
+  {"zh":"BYOD","en":"BYOD (bring your own device)","ja":"BYOD（私物端末の業務利用）","alt":["個人所有端末の業務利用"]},
+  {"zh":"802.1X","en":"IEEE 802.1X","ja":"IEEE802.1X認証","kana":"IEEE802.1Xにんしょう","alt":["802.1X認証"]},
+  {"zh":"非授权接入点","en":"Rogue access point","ja":"不正アクセスポイント","kana":"ふせいアクセスポイント","alt":["不正AP","野良アクセスポイント"],"note":"员工私自装的，口语常叫「野良AP」，「野良」读「のら」。"},
+  {"zh":"仿冒热点","en":"Evil twin","ja":"偽アクセスポイント","kana":"にせアクセスポイント","alt":["エビルツイン"]},
+  {"zh":"物联网","en":"Internet of Things (IoT)","ja":"IoT（モノのインターネット）","also":["IoT"]},
+  {"zh":"越狱","en":"Jailbreak","ja":"脱獄","kana":"だつごく","alt":["ジェイルブレイク"],"note":"Android 手机取得最高权限另叫「root化」。"},
+  {"zh":"无线网络","en":"Wireless network","ja":"無線LAN","kana":"むせんLAN","alt":["Wi-Fi"]},
+  {"zh":"遗失","en":"Lost device","ja":"紛失","kana":"ふんしつ","alt":["紛失・盗難"],"note":"公司里写「紛失」「紛失届」。向警察报失交的是「遺失届」。"},
+  {"zh":"默认密码","en":"Default password","ja":"初期パスワード","kana":"しょきパスワード","alt":["デフォルトパスワード"]},
+  {"zh":"访客网络","en":"Guest network","ja":"ゲスト用Wi-Fi","kana":"ゲストようWi-Fi","alt":["来訪者用Wi-Fi","ゲストネットワーク"],"also":["访客无线网络"]}
+ ]}

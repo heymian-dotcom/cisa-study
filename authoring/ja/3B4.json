@@ -1,0 +1,13 @@
+{"title":"導入後レビュー",
+ "terms":[
+  {"zh":"实施后审阅","en":"Post-implementation review (PIR)","ja":"導入後レビュー","kana":"どうにゅうごレビュー","alt":["稼働後レビュー","事後評価"],"note":"IT 投资项目的审阅，公司和政府机关多写「事後評価」。"},
+  {"zh":"项目收尾","en":"Project closeout","ja":"プロジェクト完了","kana":"プロジェクトかんりょう","alt":["プロジェクト終結","プロジェクトクローズ"],"note":"PMBOK 日文版用「終結」（しゅうけつ）。总结文件叫「プロジェクト完了報告書」。"},
+  {"zh":"效益实现","en":"Benefits realization","ja":"効果の実現","kana":"こうかのじつげん","alt":["便益の実現","ベネフィットの実現"],"note":"COBIT 5 日文版写「効果の実現」。公司里核对效果的工作叫「効果測定」。"},
+  {"zh":"回收期","en":"Payback period","ja":"投資回収期間","kana":"とうしかいしゅうきかん","alt":["回収期間"]},
+  {"zh":"经验教训","en":"Lessons learned","ja":"教訓","kana":"きょうくん"},
+  {"zh":"上线","en":"Go-live","ja":"本番稼働","kana":"ほんばんかどう","alt":["カットオーバー","サービスイン"]},
+  {"zh":"移交","en":"Handover to operations","ja":"運用引継ぎ","kana":"うんようひきつぎ","alt":["運用移管"],"note":"一般的工作交接叫「引継ぎ」，也写「引き継ぎ」。"},
+  {"zh":"运维","en":"Operations and maintenance","ja":"運用保守","kana":"うんようほしゅ","alt":["運用・保守"]},
+  {"zh":"差距","en":"Variance between plan and actual","ja":"予実差異","kana":"よじつさい","alt":["計画と実績の差異"],"note":"「予実」是「予算と実績」的简称，读「よじつ」。"},
+  {"zh":"回顾","en":"Retrospective","ja":"振り返り","kana":"ふりかえり","alt":["レトロスペクティブ"]}
+ ]}

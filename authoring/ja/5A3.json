@@ -1,0 +1,18 @@
+{"title":"ID管理とアクセス管理（IAM）",
+ "terms":[
+  {"zh":"访问控制","en":"Access control","ja":"アクセス制御","kana":"アクセスせいぎょ","alt":["アクセス管理"],"note":"技术文件和 JIS 写「アクセス制御」，J-SOX 评价多写「アクセス管理」。"},
+  {"zh":"认证","en":"Authentication","ja":"認証","kana":"にんしょう","also":["身份认证"]},
+  {"zh":"授权","en":"Authorization","ja":"認可","kana":"にんか","alt":["権限付与"],"note":"「認可」指系统授权，不是中文的“认可”。主管批准申请用「承認」。"},
+  {"zh":"多因素认证","en":"Multifactor authentication (MFA)","ja":"多要素認証（MFA）","kana":"たようそにんしょう","note":"只用两类因素叫「二要素認証」。「二段階認証」只说明分两步，不一定用了两类因素。"},
+  {"zh":"生物识别","en":"Biometrics","ja":"生体認証","kana":"せいたいにんしょう","alt":["バイオメトリクス認証"]},
+  {"zh":"误识率","en":"False acceptance rate (FAR)","ja":"他人受入率（FAR）","kana":"たにんうけいれりつ","note":"误拒率写「本人拒否率（FRR）」，两者常成对出现。"},
+  {"zh":"相等错误率","en":"Equal error rate (EER)","ja":"等価エラー率（EER）","kana":"とうかエラーりつ","alt":["等誤り率"],"note":"没有统一译名，资料里常直接写 EER。"},
+  {"zh":"单点登录","en":"Single sign-on (SSO)","ja":"シングルサインオン（SSO）"},
+  {"zh":"联合身份","en":"Federated identity","ja":"ID連携","kana":"IDれんけい","alt":["フェデレーション","認証連携"]},
+  {"zh":"最小权限","en":"Least privilege","ja":"最小権限の原則","kana":"さいしょうけんげんのげんそく"},
+  {"zh":"基于角色的访问控制","en":"Role-based access control (RBAC)","ja":"ロールベースアクセス制御（RBAC）","kana":"ロールベースアクセスせいぎょ","alt":["役割ベースアクセス制御"],"also":["基于角色"]},
+  {"zh":"权限蔓延","en":"Privilege creep","ja":"権限の肥大化","kana":"けんげんのひだいか","alt":["特権クリープ"],"note":"没有固定说法。写审计发现时可以直接说明「異動前の権限が削除されていない」。"},
+  {"zh":"复核权限","en":"Access recertification","ja":"アクセス権の棚卸","kana":"アクセスけんのたなおろし","alt":["IDの棚卸","アクセス権のレビュー"],"also":["权限复核"],"note":"「棚卸」本指盘点存货，这里指逐项核对账户和权限。"},
+  {"zh":"特权账户","en":"Privileged account","ja":"特権ID","kana":"とっけんID","alt":["特権アカウント"],"note":"日企说的「ID」常指整个账户，例如「共有ID」「退職者のID」。"},
+  {"zh":"特权访问管理","en":"Privileged access management (PAM)","ja":"特権ID管理","kana":"とっけんIDかんり","alt":["特権アクセス管理"],"also":["PAM"]}
+ ]}

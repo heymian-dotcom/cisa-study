@@ -1,0 +1,15 @@
+{"title":"導入時の構成管理とリリース管理",
+ "terms":[
+  {"zh":"生产环境","en":"Production environment","ja":"本番環境","kana":"ほんばんかんきょう","alt":["商用環境"],"note":"不要写「生産環境」，那会让人想到工厂。口头只说「本番」。"},
+  {"zh":"回退","en":"Rollback","ja":"切り戻し","kana":"きりもどし","alt":["ロールバック"],"note":"数据库事务的回滚只说「ロールバック」。"},
+  {"zh":"配置项","en":"Configuration item (CI)","ja":"構成アイテム（CI）","kana":"こうせいアイテム","alt":["構成品目"],"note":"ITIL 用「構成アイテム」，JIS Q 20000 用「構成品目」。"},
+  {"zh":"发布管理","en":"Release management","ja":"リリース管理","kana":"リリースかんり"},
+  {"zh":"制品","en":"Artifact","ja":"ビルド成果物","kana":"ビルドせいかぶつ","alt":["アーティファクト"],"note":"单说「成果物」多指项目的交付文件和程序。"},
+  {"zh":"金丝雀发布","en":"Canary release","ja":"カナリアリリース","alt":["カナリアデプロイ"]},
+  {"zh":"配置漂移","en":"Configuration drift","ja":"構成ドリフト","kana":"こうせいドリフト","alt":["設定ドリフト"]},
+  {"zh":"部署","en":"Deployment","ja":"デプロイ","alt":["展開","配備"],"note":"日文的「部署」读「ぶしょ」，意思是部门。"},
+  {"zh":"版本控制","en":"Version control","ja":"バージョン管理","kana":"バージョンかんり","alt":["版管理"]},
+  {"zh":"代码库","en":"Code repository","ja":"リポジトリ","alt":["ソースコードリポジトリ"]},
+  {"zh":"测试环境","en":"Test environment","ja":"テスト環境","kana":"テストかんきょう","alt":["検証環境"]},
+  {"zh":"参数","en":"Parameter setting","ja":"パラメータ設定","kana":"パラメータせってい","alt":["設定値"]}
+ ]}

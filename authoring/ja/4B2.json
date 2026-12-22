@@ -1,0 +1,16 @@
+{"title":"システムと業務のレジリエンス",
+ "terms":[
+  {"zh":"运营韧性","en":"Operational resilience","ja":"オペレーショナル・レジリエンス","alt":["業務の強靱性"],"note":"金融机构口头缩成「オペレジ」。金融厅 2023 年发表过专门的文件。"},
+  {"zh":"故障转移","en":"Failover","ja":"フェイルオーバー","alt":["フェールオーバー"]},
+  {"zh":"冗余","en":"Redundancy","ja":"冗長化","kana":"じょうちょうか","alt":["冗長性","二重化"],"note":"「冗長化」是做法，「冗長性」是性质。这里没有啰唆的意思。"},
+  {"zh":"集群","en":"Cluster","ja":"クラスター","alt":["クラスタ"]},
+  {"zh":"中断容忍度","en":"Tolerance for disruption","ja":"耐性度","kana":"たいせいど","note":"金融厅用语，指重要业务中断时也要保住的「最低限維持すべき水準」。"},
+  {"zh":"共因故障","en":"Common-cause failure","ja":"共通原因故障","kana":"きょうつうげんいんこしょう","alt":["共通要因故障"]},
+  {"zh":"双活集群","also":["双活"],"en":"Active-active cluster","ja":"アクティブ/アクティブ構成","kana":"アクティブ/アクティブこうせい","alt":["Act/Act構成"]},
+  {"zh":"多样路由","en":"Diverse routing","ja":"多ルート化","kana":"たルートか","alt":["異ルート"],"note":"「異ルート」强调走不同的路线。想确认可以问「経路は物理的に分かれていますか」。"},
+  {"zh":"降级运行","en":"Graceful degradation","ja":"縮退運転","kana":"しゅくたいうんてん","alt":["縮退運用"]},
+  {"zh":"单点故障","en":"Single point of failure (SPOF)","ja":"単一障害点（SPOF）","kana":"たんいつしょうがいてん"},
+  {"zh":"主备集群","en":"Active-passive cluster","ja":"アクティブ/スタンバイ構成","kana":"アクティブ/スタンバイこうせい","alt":["Act/Sby構成"],"note":"工作的一台叫「現用系」，待命的一台叫「待機系」。"},
+  {"zh":"关键业务服务","en":"Critical business service","ja":"重要な業務","kana":"じゅうようなぎょうむ","alt":["重要業務"]},
+  {"zh":"备用路由","en":"Alternative routing","ja":"迂回経路","kana":"うかいけいろ","alt":["代替経路"]}
+ ]}

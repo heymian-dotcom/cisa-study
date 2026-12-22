@@ -1,0 +1,13 @@
+{"title":"監査プロセスの品質保証と改善",
+ "terms":[
+  {"zh":"质量保证与改进计划","en":"Quality assurance and improvement program (QAIP)","ja":"品質のアシュアランスと改善のプログラム","kana":"ひんしつのアシュアランスとかいぜんのプログラム","alt":["QAIP"],"note":"这是内部审计准则日文版的译名。公司里多说「内部監査の品質評価」。"},
+  {"zh":"持续监督","en":"Ongoing monitoring","ja":"継続的モニタリング","kana":"けいぞくてきモニタリング","note":"J-SOX 把融入日常业务的监督叫「日常的モニタリング」。"},
+  {"zh":"定期自我评估","en":"Periodic self-assessment","ja":"定期的自己評価","kana":"ていきてきじこひょうか"},
+  {"zh":"外部质量评估","also":["外部评估"],"en":"External quality assessment","ja":"外部評価","kana":"がいぶひょうか","alt":["外部品質評価"],"note":"IIA 2024 年版准则的日文版写「品質の外部評価」。"},
+  {"zh":"效果指标","en":"Outcome measure","ja":"成果指標","kana":"せいかしひょう","alt":["アウトカム指標"]},
+  {"zh":"技能缺口分析","en":"Skills gap analysis","ja":"スキルギャップ分析","kana":"スキルギャップぶんせき"},
+  {"zh":"被审计单位","en":"Auditee","ja":"被監査部門","kana":"ひかんさぶもん","alt":["監査対象部門"]},
+  {"zh":"内部评估","en":"Internal quality assessment","ja":"内部評価","kana":"ないぶひょうか"},
+  {"zh":"底稿复核","en":"Working paper review","ja":"監査調書のレビュー","kana":"かんさちょうしょのレビュー","alt":["調書の査閲"]},
+  {"zh":"持续专业教育","en":"Continuing professional education (CPE)","ja":"CPE（継続専門教育）","alt":["継続的専門教育"]}
+ ]}

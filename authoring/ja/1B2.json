@@ -1,0 +1,15 @@
+{"title":"監査テストとサンプリングの手法",
+ "terms":[
+  {"zh":"控制测试","also":["符合性测试"],"en":"Compliance testing","ja":"運用テスト","kana":"うんようテスト","alt":["準拠性テスト","運用評価手続"],"note":"J-SOX 用语，ISACA 写「準拠性テスト」。系统开发的「運用テスト」是上线前测试。"},
+  {"zh":"实质性测试","en":"Substantive testing","ja":"実証手続","kana":"じっしょうてつづき","alt":["実証性テスト"]},
+  {"zh":"属性抽样","en":"Attribute sampling","ja":"属性サンプリング","kana":"ぞくせいサンプリング"},
+  {"zh":"变量抽样","en":"Variable sampling","ja":"変数サンプリング","kana":"へんすうサンプリング"},
+  {"zh":"可容忍偏差率","en":"Tolerable deviation rate","ja":"許容逸脱率","kana":"きょよういつだつりつ","note":"控制没有照做叫「逸脱」。日文「偏差」多用于统计，如「標準偏差」。"},
+  {"zh":"抽样风险","en":"Sampling risk","ja":"サンプリングリスク"},
+  {"zh":"分层抽样","en":"Stratified sampling","ja":"層化抽出法","kana":"そうかちゅうしゅつほう","alt":["層別サンプリング"],"note":"日本公认会计士协会的抽样准则把分层叫「階層化」。"},
+  {"zh":"总体","en":"Population","ja":"母集団","kana":"ぼしゅうだん"},
+  {"zh":"样本量","en":"Sample size","ja":"サンプル件数","kana":"サンプルけんすう","alt":["サンプル数","サンプルサイズ"],"note":"J-SOX 实施基准举例，日常反复发生的交易至少抽 25 件。"},
+  {"zh":"统计抽样","en":"Statistical sampling","ja":"統計的サンプリング","kana":"とうけいてきサンプリング"},
+  {"zh":"非统计抽样","also":["判断抽样"],"en":"Nonstatistical sampling","ja":"非統計的サンプリング","kana":"ひとうけいてきサンプリング","note":"抽查统称「試査」（しさ），全部检查叫「精査」（せいさ）。"},
+  {"zh":"置信水平","en":"Confidence level","ja":"信頼度","kana":"しんらいど","alt":["信頼水準"]}
+ ]}

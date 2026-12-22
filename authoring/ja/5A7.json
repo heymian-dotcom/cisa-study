@@ -1,0 +1,17 @@
+{"title":"公開鍵基盤（PKI）",
+ "terms":[
+  {"zh":"公钥基础设施","en":"Public key infrastructure (PKI)","ja":"公開鍵基盤（PKI）","kana":"こうかいかぎきばん","also":["PKI"]},
+  {"zh":"数字证书","en":"Digital certificate","ja":"電子証明書","kana":"でんししょうめいしょ","alt":["デジタル証明書"],"also":["证书"],"note":"网站用的多叫「サーバー証明書」或「SSL証明書」。"},
+  {"zh":"数字签名","en":"Digital signature","ja":"デジタル署名","kana":"デジタルしょめい","alt":["電子署名"],"also":["签名"],"note":"「電子署名」是法律和电子合同用语，范围较广。「デジタル署名」专指公钥技术。"},
+  {"zh":"证书颁发机构","en":"Certificate authority (CA)","ja":"認証局（CA）","kana":"にんしょうきょく","also":["证书颁发机构（CA）"],"note":"「認証機関」多指 ISO 等管理体系的认证机构，不要混用。"},
+  {"zh":"注册机构","en":"Registration authority (RA)","ja":"登録局（RA）","kana":"とうろくきょく","also":["注册机构（RA）"]},
+  {"zh":"根 CA","en":"Root CA","ja":"ルート認証局","kana":"ルートにんしょうきょく","alt":["ルートCA"]},
+  {"zh":"自签名证书","en":"Self-signed certificate","ja":"自己署名証明書","kana":"じこしょめいしょうめいしょ","also":["自签名"],"note":"口头常戏称「オレオレ証明書」，正式文件不这样写。"},
+  {"zh":"认证业务声明","en":"Certification practice statement (CPS)","ja":"認証局運用規程（CPS）","kana":"にんしょうきょくうんようきてい","also":["CPS"]},
+  {"zh":"续期","en":"Certificate renewal","ja":"証明書の更新","kana":"しょうめいしょのこうしん","note":"「更新」用于证书和合同时指续期，不是修改内容。"},
+  {"zh":"撤销","en":"Certificate revocation","ja":"証明書の失効","kana":"しょうめいしょのしっこう","note":"证书的「失効」指到期前作废，到期说「有効期限切れ」。驾照等到期未续也叫「失効」。"},
+  {"zh":"证书撤销列表","en":"Certificate revocation list (CRL)","ja":"証明書失効リスト（CRL）","kana":"しょうめいしょしっこうリスト","also":["CRL"]},
+  {"zh":"在线证书状态协议","en":"Online Certificate Status Protocol (OCSP)","ja":"OCSP（オンライン証明書状態プロトコル）","also":["OCSP"]},
+  {"zh":"可信时间戳","en":"Trusted timestamp","ja":"タイムスタンプ","also":["时间戳"],"note":"「電子帳簿保存法」的保存要求里也常出现这个词。"},
+  {"zh":"不可否认","en":"Nonrepudiation","ja":"否認防止","kana":"ひにんぼうし"}
+ ]}

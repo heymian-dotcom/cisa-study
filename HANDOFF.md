@@ -21,13 +21,16 @@
 | --- | --- |
 | `authoring/SPEC.md`、`SPEC-REF.md` | 内容格式和写作规则 |
 | `authoring/topics`、`daily`、`extra`、`exam`、`ref` | 精讲、日常练习两批、诊断和整卷、参考内容 |
-| `authoring/check.cjs`、`check-ref.cjs` | 内容校验 |
+| `authoring/SPEC-JA.md` | 日文术语的写作规则和统一用词 |
+| `authoring/check.cjs`、`check-ref.cjs`、`check-ja.cjs` | 内容校验 |
+| `authoring/ja-context.cjs` | 构建后列出每个日文术语会接在哪些题目文字上，供检查词义 |
 | `scripts/build-content.cjs` | 生成 `content/`，并给新题写入永久编号 |
 | `scripts/release.cjs` | 更新 `index.html` 的完整性标记和 `sw.js` 的离线清单 |
 | `scripts/readme-table.cjs` | 按题库实际数量更新 `README.md` 的内容表 |
 | `scripts/claude-page.cjs` | 生成 claude.ai 版本，输出到 `dist-claude/` |
 | `scripts/similar.py` | 列出相似的题目，供编辑参考 |
 | `exam.js`、`adaptive.js`、`calendar.js`、`path.js`、`progress.js`、`objectives.js` | 不依赖页面的规则，可在 Node 测试 |
+| `japanese.js`、`authoring/ja/` | 日文对照：精讲、解析、日文用语页，可在语言设置关闭 |
 | `library.js`、`terms.js`、`guide.js`、`topical.js`、`methods.js` | 资料库、译名、对照与计算、新技术专题、例题 |
 | `cloud.js` | 只在 claude.ai 上生效的账户存储和文件保存 |
 | 其余 `*.js` | 界面，分工与 CIA 版相同 |
@@ -39,7 +42,7 @@
 ## 3　验证
 
 ```sh
-node authoring/check.cjs --full && node authoring/check-ref.cjs
+node authoring/check.cjs --full && node authoring/check-ref.cjs && node authoring/check-ja.cjs
 node scripts/build-content.cjs && node scripts/release.cjs && node scripts/release.cjs --check
 node --test tests/*.test.cjs
 for t in app screens offline sync account; do node tests/$t.cjs & done; wait
@@ -68,3 +71,11 @@ for t in app screens offline sync account; do node tests/$t.cjs & done; wait
 - 私人页面由 `scripts/claude-page.cjs` 生成的 `dist-claude/` 上传，声明 `db`、`user`、`downloads` 和 `ui`。更新时先重新生成，再按原路径上传全部有变动的文件。
 - 进度存于 `data/users/<使用者>/`，由 `head` 指向 a、b 两份副本之一。更新页面不影响已存的进度，但题号和 `cisa_` 存储键不可改名。
 - 该环境不支持离线缓存，需要联网打开。离线使用要部署到 GitHub Pages 一类的静态网站。
+
+## 7　日文对照
+
+- 为在日本企业工作的使用者而设，只列术语，不翻译整段。`ja` 是日本企业和官方文件的常用说法，`alt` 是其他说法，`kana` 是读音。
+- `zh` 和 `also` 决定界面在正文和题目中找哪个词。两三个字的词只在所属考点内匹配，四个字以上才跨考点。改动后用 `ja-context.cjs` 看有没有接错意思。
+- 题目作答前和整卷考试中都不显示日文。
+- 繁体由 OpenCC 转换，断词错误在 `language.js` 的 `swaps` 和 `words` 修正，`tests/script.test.cjs` 检查全部内容。加新内容后要跑这个测试。
+- 日文文字一律带 `lang="ja"` 和 `data-script="fixed"`，以使用日文字体，并避免被繁简转换改动。

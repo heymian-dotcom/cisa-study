@@ -1,0 +1,14 @@
+{"title":"ITパフォーマンスのモニタリングと報告",
+ "terms":[
+  {"zh":"关键绩效指标","en":"Key performance indicator (KPI)","ja":"KPI（重要業績評価指標）"},
+  {"zh":"关键成功因素","en":"Critical success factor (CSF)","ja":"重要成功要因","kana":"じゅうようせいこうよういん","alt":["主要成功要因","KSF"]},
+  {"zh":"关键目标指标","en":"Key goal indicator (KGI)","ja":"KGI（重要目標達成指標）"},
+  {"zh":"关键风险指标","en":"Key risk indicator (KRI)","ja":"KRI（重要リスク指標）","alt":["主要リスク指標"]},
+  {"zh":"IT 平衡计分卡","also":["平衡计分卡"],"en":"IT balanced scorecard","ja":"ITバランススコアカード","alt":["ITバランスト・スコアカード"]},
+  {"zh":"同业基准比较","also":["同业基准","同业比较"],"en":"Benchmarking","ja":"ベンチマーキング","alt":["ベンチマーク"],"bold":["基准比较"]},
+  {"zh":"滞后指标","en":"Lagging indicator","ja":"遅行指標","kana":"ちこうしひょう"},
+  {"zh":"可用率","en":"Availability rate","ja":"稼働率","kana":"かどうりつ"},
+  {"zh":"客户满意度","also":["满意度"],"en":"Customer satisfaction","ja":"顧客満足度","kana":"こきゃくまんぞくど","alt":["CS"]},
+  {"zh":"偏差","en":"Deviation from target","ja":"乖離","kana":"かいり","alt":["差異"],"note":"日文的「偏差」多见于「標準偏差」「偏差値」。实绩偏离目标时说「目標との乖離」。"},
+  {"zh":"门槛","en":"Threshold for action","ja":"しきい値","kana":"しきいち","alt":["閾値"],"note":"「閾値」本来读「いきち」，IT 现场多读「しきいち」，所以常写成「しきい値」。"}
+ ]}

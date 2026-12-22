@@ -1,0 +1,2348 @@
+{
+ "1A1": {
+  "en": "IS Audit Standards, Guidelines, Functions, and Codes of Ethics",
+  "zh": "信息系统审计准则、指南、职能与职业道德",
+  "own": [
+   {
+    "en": "Certified Information Systems Auditor (CISA)",
+    "zh": "注册信息系统审计师"
+   },
+   {
+    "en": "Internal audit",
+    "zh": "内部审计"
+   },
+   {
+    "en": "Audit charter",
+    "zh": "审计章程"
+   },
+   {
+    "en": "Due professional care",
+    "zh": "应有的职业谨慎"
+   },
+   {
+    "en": "ITAF",
+    "zh": "信息技术审计框架（ITAF）"
+   },
+   {
+    "en": "Engagement letter",
+    "zh": "业务约定书"
+   },
+   {
+    "en": "Organizational independence",
+    "zh": "组织独立性"
+   },
+   {
+    "en": "Objectivity",
+    "zh": "客观性"
+   },
+   {
+    "en": "Professional skepticism",
+    "zh": "职业怀疑"
+   }
+  ],
+  "shared": []
+ },
+ "1A2": {
+  "en": "Types of Audits, Assessments, and Reviews",
+  "zh": "审计、评估与审阅的类型",
+  "own": [
+   {
+    "en": "Reasonable assurance",
+    "zh": "合理保证"
+   },
+   {
+    "en": "Agreed-upon procedures",
+    "zh": "商定程序"
+   },
+   {
+    "en": "Integrated audit",
+    "zh": "综合审计"
+   },
+   {
+    "en": "SOC 1 report",
+    "zh": "SOC 1 报告"
+   },
+   {
+    "en": "SOC 2 report",
+    "zh": "SOC 2 报告"
+   },
+   {
+    "en": "Type 2 report",
+    "zh": "Type 2 报告"
+   },
+   {
+    "en": "Control self-assessment (CSA)",
+    "zh": "控制自我评估（CSA）"
+   }
+  ],
+  "shared": []
+ },
+ "1A3": {
+  "en": "Risk-Based Audit Planning",
+  "zh": "基于风险的审计规划",
+  "own": [
+   {
+    "en": "Materiality",
+    "zh": "重要性"
+   },
+   {
+    "en": "Detection risk",
+    "zh": "检查风险"
+   },
+   {
+    "en": "Audit universe",
+    "zh": "审计对象清单"
+   },
+   {
+    "en": "Inherent risk",
+    "zh": "固有风险"
+   },
+   {
+    "en": "Control risk",
+    "zh": "控制风险"
+   },
+   {
+    "en": "Residual risk",
+    "zh": "剩余风险"
+   },
+   {
+    "en": "Engagement planning",
+    "zh": "审计项目规划"
+   }
+  ],
+  "shared": []
+ },
+ "1A4": {
+  "en": "Types of Controls and Considerations",
+  "zh": "控制的类型与考虑因素",
+  "own": [
+   {
+    "en": "Internal control",
+    "zh": "内部控制"
+   },
+   {
+    "en": "Detective control",
+    "zh": "检测性控制"
+   },
+   {
+    "en": "IT general controls (ITGC)",
+    "zh": "IT 一般控制"
+   },
+   {
+    "en": "Preventive control",
+    "zh": "预防性控制"
+   },
+   {
+    "en": "Corrective control",
+    "zh": "纠正性控制"
+   },
+   {
+    "en": "Compensating control",
+    "zh": "补偿性控制"
+   },
+   {
+    "en": "Application controls",
+    "zh": "应用控制"
+   },
+   {
+    "en": "Design effectiveness",
+    "zh": "设计有效性"
+   }
+  ],
+  "shared": []
+ },
+ "1B1": {
+  "en": "Audit Project Management",
+  "zh": "审计项目管理",
+  "own": [
+   {
+    "en": "Audit program",
+    "zh": "审计方案"
+   },
+   {
+    "en": "Audit objective",
+    "zh": "审计目标"
+   },
+   {
+    "en": "Audit scope",
+    "zh": "审计范围"
+   },
+   {
+    "en": "Scope limitation",
+    "zh": "范围受限"
+   },
+   {
+    "en": "Working papers",
+    "zh": "工作底稿"
+   },
+   {
+    "en": "Supervision",
+    "zh": "督导"
+   },
+   {
+    "en": "Agile auditing",
+    "zh": "敏捷审计"
+   }
+  ],
+  "shared": []
+ },
+ "1B2": {
+  "en": "Audit Testing and Sampling Methodology",
+  "zh": "审计测试与抽样方法",
+  "own": [
+   {
+    "en": "Compliance testing",
+    "zh": "控制测试"
+   },
+   {
+    "en": "Substantive testing",
+    "zh": "实质性测试"
+   },
+   {
+    "en": "Attribute sampling",
+    "zh": "属性抽样"
+   },
+   {
+    "en": "Variable sampling",
+    "zh": "变量抽样"
+   },
+   {
+    "en": "Tolerable deviation rate",
+    "zh": "可容忍偏差率"
+   },
+   {
+    "en": "Sampling risk",
+    "zh": "抽样风险"
+   },
+   {
+    "en": "Stratified sampling",
+    "zh": "分层抽样"
+   }
+  ],
+  "shared": []
+ },
+ "1B3": {
+  "en": "Audit Evidence Collection Techniques",
+  "zh": "审计证据收集技术",
+  "own": [
+   {
+    "en": "Audit evidence",
+    "zh": "审计证据"
+   },
+   {
+    "en": "Walk-through",
+    "zh": "穿行测试"
+   },
+   {
+    "en": "Sufficient evidence",
+    "zh": "充分的证据"
+   },
+   {
+    "en": "Appropriate evidence",
+    "zh": "适当的证据"
+   },
+   {
+    "en": "Reperformance",
+    "zh": "重新执行"
+   },
+   {
+    "en": "Confirmation",
+    "zh": "函证"
+   },
+   {
+    "en": "Completeness and accuracy of a report",
+    "zh": "报告的完整性与准确性"
+   },
+   {
+    "en": "Hash value",
+    "zh": "哈希值"
+   }
+  ],
+  "shared": []
+ },
+ "1B4": {
+  "en": "Audit Data Analytics",
+  "zh": "审计数据分析",
+  "own": [
+   {
+    "en": "Computer-assisted audit techniques (CAATs)",
+    "zh": "计算机辅助审计技术"
+   },
+   {
+    "en": "Artificial intelligence (AI)",
+    "zh": "人工智能"
+   },
+   {
+    "en": "Generalized audit software (GAS)",
+    "zh": "通用审计软件"
+   },
+   {
+    "en": "Integrated test facility (ITF)",
+    "zh": "整体测试"
+   },
+   {
+    "en": "Parallel simulation",
+    "zh": "平行模拟"
+   },
+   {
+    "en": "Embedded audit module (EAM)",
+    "zh": "嵌入式审计模块"
+   },
+   {
+    "en": "Continuous auditing",
+    "zh": "持续审计"
+   },
+   {
+    "en": "False positive",
+    "zh": "误报"
+   }
+  ],
+  "shared": []
+ },
+ "1B5": {
+  "en": "Reporting and Communication Techniques",
+  "zh": "报告与沟通技巧",
+  "own": [
+   {
+    "en": "Remediation",
+    "zh": "整改"
+   },
+   {
+    "en": "Follow-up",
+    "zh": "跟进"
+   },
+   {
+    "en": "Disclaimer of opinion",
+    "zh": "无法表示意见"
+   },
+   {
+    "en": "Criteria",
+    "zh": "标准"
+   },
+   {
+    "en": "Root cause",
+    "zh": "根本原因"
+   },
+   {
+    "en": "Exit meeting",
+    "zh": "审计结束会议"
+   },
+   {
+    "en": "Qualified opinion",
+    "zh": "保留意见"
+   },
+   {
+    "en": "Risk acceptance",
+    "zh": "风险接受"
+   },
+   {
+    "en": "Follow-up activity",
+    "zh": "跟进活动"
+   }
+  ],
+  "shared": []
+ },
+ "1B6": {
+  "en": "Quality Assurance and Improvement of the Audit Process",
+  "zh": "审计过程的质量保证与改进",
+  "own": [
+   {
+    "en": "Quality assurance and improvement program (QAIP)",
+    "zh": "质量保证与改进计划"
+   },
+   {
+    "en": "Ongoing monitoring",
+    "zh": "持续监督"
+   },
+   {
+    "en": "Periodic self-assessment",
+    "zh": "定期自我评估"
+   },
+   {
+    "en": "External quality assessment",
+    "zh": "外部质量评估"
+   },
+   {
+    "en": "Outcome measure",
+    "zh": "效果指标"
+   },
+   {
+    "en": "Skills gap analysis",
+    "zh": "技能缺口分析"
+   }
+  ],
+  "shared": []
+ },
+ "2A1": {
+  "en": "Laws, Regulations, and Industry Standards",
+  "zh": "法律、法规与行业标准",
+  "own": [
+   {
+    "en": "Compliance",
+    "zh": "合规"
+   },
+   {
+    "en": "Regulator",
+    "zh": "监管机构"
+   },
+   {
+    "en": "Regulatory requirement",
+    "zh": "监管要求"
+   },
+   {
+    "en": "PCI DSS",
+    "zh": "支付卡行业数据安全标准"
+   },
+   {
+    "en": "Compliance gap analysis",
+    "zh": "合规差距分析"
+   },
+   {
+    "en": "Extraterritorial effect",
+    "zh": "域外效力"
+   },
+   {
+    "en": "Data localization",
+    "zh": "数据本地化"
+   },
+   {
+    "en": "Compliance register",
+    "zh": "合规要求清单"
+   },
+   {
+    "en": "Right to audit",
+    "zh": "审计权"
+   }
+  ],
+  "shared": []
+ },
+ "2A2": {
+  "en": "Organizational Structure, IT Governance, and IT Strategy",
+  "zh": "组织结构、IT 治理与 IT 战略",
+  "own": [
+   {
+    "en": "IT governance",
+    "zh": "IT 治理"
+   },
+   {
+    "en": "Segregation of duties (SoD)",
+    "zh": "职责分离"
+   },
+   {
+    "en": "Accountability",
+    "zh": "最终责任"
+   },
+   {
+    "en": "IT strategy committee",
+    "zh": "IT 战略委员会"
+   },
+   {
+    "en": "IT steering committee",
+    "zh": "IT 指导委员会"
+   },
+   {
+    "en": "Strategic alignment",
+    "zh": "战略一致"
+   }
+  ],
+  "shared": [
+   "compensating control"
+  ]
+ },
+ "2A3": {
+  "en": "IT Policies, Standards, Procedures, and Practices",
+  "zh": "IT 政策、标准、程序与实务",
+  "own": [
+   {
+    "en": "Policy",
+    "zh": "政策"
+   },
+   {
+    "en": "Guideline",
+    "zh": "指南"
+   },
+   {
+    "en": "Standard",
+    "zh": "标准"
+   },
+   {
+    "en": "Procedure",
+    "zh": "程序"
+   },
+   {
+    "en": "Baseline",
+    "zh": "基线"
+   },
+   {
+    "en": "Policy exception",
+    "zh": "政策例外"
+   },
+   {
+    "en": "Acceptable use policy",
+    "zh": "可接受使用政策"
+   }
+  ],
+  "shared": []
+ },
+ "2A4": {
+  "en": "Enterprise Architecture and Considerations",
+  "zh": "企业架构与考虑因素",
+  "own": [
+   {
+    "en": "Vendor lock-in",
+    "zh": "供应商锁定"
+   },
+   {
+    "en": "Enterprise architecture (EA)",
+    "zh": "企业架构"
+   },
+   {
+    "en": "Target architecture",
+    "zh": "目标架构"
+   },
+   {
+    "en": "Zachman Framework",
+    "zh": "Zachman 框架"
+   },
+   {
+    "en": "Architecture Development Method (ADM)",
+    "zh": "架构开发方法"
+   },
+   {
+    "en": "Technical debt",
+    "zh": "技术债务"
+   },
+   {
+    "en": "Loose coupling",
+    "zh": "松耦合"
+   }
+  ],
+  "shared": []
+ },
+ "2A5": {
+  "en": "Enterprise Risk Management (ERM)",
+  "zh": "企业风险管理",
+  "own": [
+   {
+    "en": "Risk appetite",
+    "zh": "风险偏好"
+   },
+   {
+    "en": "Vulnerability",
+    "zh": "漏洞"
+   },
+   {
+    "en": "Risk tolerance",
+    "zh": "风险容忍度"
+   },
+   {
+    "en": "Annual loss expectancy (ALE)",
+    "zh": "年度预期损失"
+   },
+   {
+    "en": "Risk register",
+    "zh": "风险登记册"
+   },
+   {
+    "en": "Risk owner",
+    "zh": "风险所有者"
+   }
+  ],
+  "shared": [
+   "residual risk"
+  ]
+ },
+ "2A6": {
+  "en": "Privacy Program and Principles",
+  "zh": "隐私计划与原则",
+  "own": [
+   {
+    "en": "Personal data",
+    "zh": "个人数据"
+   },
+   {
+    "en": "Data controller",
+    "zh": "数据控制者"
+   },
+   {
+    "en": "Data subject",
+    "zh": "数据主体"
+   },
+   {
+    "en": "Data protection officer (DPO)",
+    "zh": "数据保护官"
+   },
+   {
+    "en": "Privacy impact assessment (PIA)",
+    "zh": "隐私影响评估"
+   },
+   {
+    "en": "Data processor",
+    "zh": "数据处理者"
+   },
+   {
+    "en": "Purpose specification",
+    "zh": "目的明确原则"
+   },
+   {
+    "en": "Pseudonymization",
+    "zh": "假名化"
+   },
+   {
+    "en": "Privacy by design",
+    "zh": "隐私融入设计"
+   }
+  ],
+  "shared": []
+ },
+ "2A7": {
+  "en": "Data Governance and Classification",
+  "zh": "数据治理与分类",
+  "own": [
+   {
+    "en": "Data governance",
+    "zh": "数据治理"
+   },
+   {
+    "en": "Data owner",
+    "zh": "数据所有者"
+   },
+   {
+    "en": "Data classification",
+    "zh": "数据分类"
+   },
+   {
+    "en": "Metadata",
+    "zh": "元数据"
+   },
+   {
+    "en": "Data custodian",
+    "zh": "数据保管者"
+   },
+   {
+    "en": "Data lineage",
+    "zh": "数据血缘"
+   },
+   {
+    "en": "Legal hold",
+    "zh": "法律保全"
+   },
+   {
+    "en": "Cryptographic erase",
+    "zh": "加密擦除"
+   }
+  ],
+  "shared": []
+ },
+ "2B1": {
+  "en": "IT Resource Management",
+  "zh": "IT 资源管理",
+  "own": [
+   {
+    "en": "Job rotation",
+    "zh": "岗位轮换"
+   },
+   {
+    "en": "Portfolio management",
+    "zh": "项目组合管理"
+   },
+   {
+    "en": "Chargeback",
+    "zh": "计费"
+   },
+   {
+    "en": "Showback",
+    "zh": "成本展示"
+   },
+   {
+    "en": "Operating expenditure (OpEx)",
+    "zh": "运营支出"
+   },
+   {
+    "en": "Mandatory vacation",
+    "zh": "强制休假"
+   },
+   {
+    "en": "Key person dependency",
+    "zh": "关键人员依赖"
+   }
+  ],
+  "shared": [
+   "skills gap analysis"
+  ]
+ },
+ "2B2": {
+  "en": "IT Vendor Management",
+  "zh": "IT 供应商管理",
+  "own": [
+   {
+    "en": "Outsourcing",
+    "zh": "外包"
+   },
+   {
+    "en": "Due diligence",
+    "zh": "尽职调查"
+   },
+   {
+    "en": "Right-to-audit clause",
+    "zh": "审计权条款"
+   },
+   {
+    "en": "SOC 2 Type 2 report",
+    "zh": "SOC 2 Type 2 报告"
+   },
+   {
+    "en": "Complementary user entity controls (CUECs)",
+    "zh": "用户实体补充控制"
+   },
+   {
+    "en": "Source code escrow",
+    "zh": "源代码托管"
+   },
+   {
+    "en": "Concentration risk",
+    "zh": "集中风险"
+   },
+   {
+    "en": "Software bill of materials (SBOM)",
+    "zh": "软件物料清单"
+   }
+  ],
+  "shared": []
+ },
+ "2B3": {
+  "en": "IT Performance Monitoring and Reporting",
+  "zh": "IT 绩效监控与报告",
+  "own": [
+   {
+    "en": "Key performance indicator (KPI)",
+    "zh": "关键绩效指标"
+   },
+   {
+    "en": "Critical success factor (CSF)",
+    "zh": "关键成功因素"
+   },
+   {
+    "en": "Key goal indicator (KGI)",
+    "zh": "关键目标指标"
+   },
+   {
+    "en": "Key risk indicator (KRI)",
+    "zh": "关键风险指标"
+   },
+   {
+    "en": "IT balanced scorecard",
+    "zh": "IT 平衡计分卡"
+   },
+   {
+    "en": "Benchmarking",
+    "zh": "基准比较"
+   }
+  ],
+  "shared": [
+   "baseline"
+  ]
+ },
+ "2B4": {
+  "en": "Quality Assurance and Quality Management of IT",
+  "zh": "IT 质量保证与质量管理",
+  "own": [
+   {
+    "en": "Quality assurance (QA)",
+    "zh": "质量保证"
+   },
+   {
+    "en": "Quality control (QC)",
+    "zh": "质量控制"
+   },
+   {
+    "en": "PDCA cycle",
+    "zh": "PDCA 循环"
+   },
+   {
+    "en": "Corrective action",
+    "zh": "纠正措施"
+   },
+   {
+    "en": "CMMI Defined level",
+    "zh": "CMMI 已定义级"
+   },
+   {
+    "en": "Quality gate",
+    "zh": "质量关卡"
+   },
+   {
+    "en": "External failure cost",
+    "zh": "外部失败成本"
+   }
+  ],
+  "shared": []
+ },
+ "3A1": {
+  "en": "Project Governance and Management",
+  "zh": "项目治理与管理",
+  "own": [
+   {
+    "en": "Project",
+    "zh": "项目"
+   },
+   {
+    "en": "Steering committee",
+    "zh": "指导委员会"
+   },
+   {
+    "en": "Critical path",
+    "zh": "关键路径"
+   },
+   {
+    "en": "Project steering committee",
+    "zh": "项目指导委员会"
+   },
+   {
+    "en": "Work breakdown structure (WBS)",
+    "zh": "工作分解结构"
+   },
+   {
+    "en": "Function point analysis (FPA)",
+    "zh": "功能点分析"
+   },
+   {
+    "en": "Earned value (EV)",
+    "zh": "挣值"
+   },
+   {
+    "en": "Scope creep",
+    "zh": "范围蔓延"
+   },
+   {
+    "en": "Stage gate",
+    "zh": "阶段关口"
+   }
+  ],
+  "shared": []
+ },
+ "3A2": {
+  "en": "Business Case and Feasibility Analysis",
+  "zh": "业务论证与可行性分析",
+  "own": [
+   {
+    "en": "Business case",
+    "zh": "业务论证"
+   },
+   {
+    "en": "Request for proposal (RFP)",
+    "zh": "征求建议书"
+   },
+   {
+    "en": "Feasibility study",
+    "zh": "可行性研究"
+   },
+   {
+    "en": "Net present value (NPV)",
+    "zh": "净现值"
+   },
+   {
+    "en": "Total cost of ownership (TCO)",
+    "zh": "总拥有成本"
+   },
+   {
+    "en": "Sunk cost",
+    "zh": "沉没成本"
+   }
+  ],
+  "shared": [
+   "source code escrow"
+  ]
+ },
+ "3A3": {
+  "en": "System Development Methodologies",
+  "zh": "系统开发方法",
+  "own": [
+   {
+    "en": "Computer program",
+    "zh": "程序"
+   },
+   {
+    "en": "Source code",
+    "zh": "源代码"
+   },
+   {
+    "en": "Prototyping",
+    "zh": "原型法"
+   },
+   {
+    "en": "Waterfall model",
+    "zh": "瀑布式开发"
+   },
+   {
+    "en": "Sprint",
+    "zh": "冲刺"
+   },
+   {
+    "en": "Definition of done",
+    "zh": "完成的定义"
+   },
+   {
+    "en": "DevSecOps",
+    "zh": "开发、安全与运维一体化"
+   },
+   {
+    "en": "Model drift",
+    "zh": "模型漂移"
+   }
+  ],
+  "shared": [
+   "software bill of materials"
+  ]
+ },
+ "3A4": {
+  "en": "Control Identification and Design",
+  "zh": "控制的识别与设计",
+  "own": [
+   {
+    "en": "Check digit",
+    "zh": "校验位"
+   },
+   {
+    "en": "Hash total",
+    "zh": "散列总数"
+   },
+   {
+    "en": "Reasonableness check",
+    "zh": "合理性检查"
+   },
+   {
+    "en": "Run-to-run totals",
+    "zh": "逐段总数"
+   },
+   {
+    "en": "Exception report",
+    "zh": "例外报告"
+   },
+   {
+    "en": "Three-way match",
+    "zh": "三方匹配"
+   },
+   {
+    "en": "Prompt injection",
+    "zh": "提示注入"
+   }
+  ],
+  "shared": []
+ },
+ "3B1": {
+  "en": "System Readiness and Implementation Testing",
+  "zh": "系统就绪与实施测试",
+  "own": [
+   {
+    "en": "User acceptance testing (UAT)",
+    "zh": "用户验收测试"
+   },
+   {
+    "en": "Integration testing",
+    "zh": "集成测试"
+   },
+   {
+    "en": "Data masking",
+    "zh": "数据脱敏"
+   },
+   {
+    "en": "Stress testing",
+    "zh": "压力测试"
+   },
+   {
+    "en": "Regression testing",
+    "zh": "回归测试"
+   },
+   {
+    "en": "Requirements traceability matrix",
+    "zh": "需求追踪矩阵"
+   },
+   {
+    "en": "Sociability testing",
+    "zh": "共存测试"
+   }
+  ],
+  "shared": []
+ },
+ "3B2": {
+  "en": "Implementation Configuration and Release Management",
+  "zh": "实施配置与发布管理",
+  "own": [
+   {
+    "en": "Production environment",
+    "zh": "生产环境"
+   },
+   {
+    "en": "Rollback",
+    "zh": "回退"
+   },
+   {
+    "en": "Configuration item (CI)",
+    "zh": "配置项"
+   },
+   {
+    "en": "Release management",
+    "zh": "发布管理"
+   },
+   {
+    "en": "Artifact",
+    "zh": "制品"
+   },
+   {
+    "en": "Canary release",
+    "zh": "金丝雀发布"
+   },
+   {
+    "en": "Configuration drift",
+    "zh": "配置漂移"
+   }
+  ],
+  "shared": [
+   "baseline"
+  ]
+ },
+ "3B3": {
+  "en": "System Migration, Infrastructure Deployment, and Data Conversion",
+  "zh": "系统迁移、基础设施部署与数据转换",
+  "own": [
+   {
+    "en": "Data conversion",
+    "zh": "数据转换"
+   },
+   {
+    "en": "Data cleansing",
+    "zh": "数据清洗"
+   },
+   {
+    "en": "Data mapping",
+    "zh": "字段映射"
+   },
+   {
+    "en": "Parallel changeover",
+    "zh": "并行切换"
+   },
+   {
+    "en": "Abrupt changeover",
+    "zh": "直接切换"
+   },
+   {
+    "en": "Fallback plan",
+    "zh": "退回方案"
+   },
+   {
+    "en": "Proof of concept (PoC)",
+    "zh": "概念验证"
+   },
+   {
+    "en": "Rehost",
+    "zh": "原样迁移"
+   }
+  ],
+  "shared": []
+ },
+ "3B4": {
+  "en": "Post-Implementation Review",
+  "zh": "实施后审阅",
+  "own": [
+   {
+    "en": "Post-implementation review (PIR)",
+    "zh": "实施后审阅"
+   },
+   {
+    "en": "Project closeout",
+    "zh": "项目收尾"
+   },
+   {
+    "en": "Benefits realization",
+    "zh": "效益实现"
+   },
+   {
+    "en": "Payback period",
+    "zh": "回收期"
+   },
+   {
+    "en": "Lessons learned",
+    "zh": "经验教训"
+   }
+  ],
+  "shared": [
+   "baseline",
+   "total cost of ownership"
+  ]
+ },
+ "4A1": {
+  "en": "IT Components",
+  "zh": "IT 组件",
+  "own": [
+   {
+    "en": "Hardware and software",
+    "zh": "硬件与软件"
+   },
+   {
+    "en": "Operating system (OS)",
+    "zh": "操作系统"
+   },
+   {
+    "en": "Memory (RAM)",
+    "zh": "内存"
+   },
+   {
+    "en": "Firmware",
+    "zh": "固件"
+   },
+   {
+    "en": "Server",
+    "zh": "服务器"
+   },
+   {
+    "en": "Network",
+    "zh": "网络"
+   },
+   {
+    "en": "Local area network (LAN)",
+    "zh": "局域网"
+   },
+   {
+    "en": "Utility program",
+    "zh": "实用程序"
+   },
+   {
+    "en": "Hypervisor",
+    "zh": "虚拟机管理程序"
+   },
+   {
+    "en": "OSI model",
+    "zh": "OSI 模型"
+   },
+   {
+    "en": "Router and switch",
+    "zh": "路由器与交换机"
+   },
+   {
+    "en": "Preventive maintenance",
+    "zh": "预防性维护"
+   }
+  ],
+  "shared": []
+ },
+ "4A2": {
+  "en": "IT Asset Management",
+  "zh": "IT 资产管理",
+  "own": [
+   {
+    "en": "End of support (EOS)",
+    "zh": "停止支持"
+   },
+   {
+    "en": "Storage media",
+    "zh": "存储介质"
+   },
+   {
+    "en": "IT asset management (ITAM)",
+    "zh": "IT 资产管理"
+   },
+   {
+    "en": "Asset owner",
+    "zh": "资产所有者"
+   },
+   {
+    "en": "Completeness test of an inventory",
+    "zh": "清单完整性测试"
+   },
+   {
+    "en": "Purge",
+    "zh": "净化"
+   },
+   {
+    "en": "Concurrent-user license",
+    "zh": "同时使用许可"
+   }
+  ],
+  "shared": [
+   "software bill of materials"
+  ]
+ },
+ "4A3": {
+  "en": "Job Scheduling and Production Process Automation",
+  "zh": "作业调度与生产流程自动化",
+  "own": [
+   {
+    "en": "Job scheduling",
+    "zh": "作业调度"
+   },
+   {
+    "en": "Batch processing",
+    "zh": "批处理"
+   },
+   {
+    "en": "Robotic process automation (RPA)",
+    "zh": "机器人流程自动化"
+   },
+   {
+    "en": "AI agent",
+    "zh": "AI 智能体"
+   },
+   {
+    "en": "Job scheduler",
+    "zh": "作业调度软件"
+   },
+   {
+    "en": "Batch window",
+    "zh": "批处理窗口"
+   },
+   {
+    "en": "Checkpoint restart",
+    "zh": "断点续跑"
+   },
+   {
+    "en": "Operator override",
+    "zh": "临时干预"
+   }
+  ],
+  "shared": []
+ },
+ "4A4": {
+  "en": "System Interfaces",
+  "zh": "系统接口",
+  "own": [
+   {
+    "en": "Application programming interface (API)",
+    "zh": "应用程序接口"
+   },
+   {
+    "en": "Electronic data interchange (EDI)",
+    "zh": "电子数据交换"
+   },
+   {
+    "en": "Reconciliation",
+    "zh": "对账"
+   },
+   {
+    "en": "Unique transaction number",
+    "zh": "唯一编号"
+   },
+   {
+    "en": "Suspense file",
+    "zh": "暂记文件"
+   },
+   {
+    "en": "Object-level authorization",
+    "zh": "对象级授权"
+   }
+  ],
+  "shared": [
+   "hash total",
+   "data mapping"
+  ]
+ },
+ "4A5": {
+  "en": "End-User Computing and Shadow IT",
+  "zh": "最终用户计算与影子 IT",
+  "own": [
+   {
+    "en": "End-user computing (EUC)",
+    "zh": "最终用户计算"
+   },
+   {
+    "en": "Shadow IT",
+    "zh": "影子 IT"
+   },
+   {
+    "en": "Spreadsheet",
+    "zh": "电子表格"
+   },
+   {
+    "en": "Shadow AI",
+    "zh": "影子 AI"
+   },
+   {
+    "en": "Cloud access security broker (CASB)",
+    "zh": "云访问安全代理"
+   },
+   {
+    "en": "Low-code platform",
+    "zh": "低代码平台"
+   },
+   {
+    "en": "Independent recalculation",
+    "zh": "独立重算"
+   },
+   {
+    "en": "EUC risk ranking",
+    "zh": "自建工具风险分级"
+   }
+  ],
+  "shared": []
+ },
+ "4A6": {
+  "en": "Systems Availability and Capacity Management",
+  "zh": "系统可用性与容量管理",
+  "own": [
+   {
+    "en": "Load balancer",
+    "zh": "负载均衡器"
+   },
+   {
+    "en": "Availability",
+    "zh": "可用性"
+   },
+   {
+    "en": "Mean time between failures (MTBF)",
+    "zh": "平均故障间隔时间"
+   },
+   {
+    "en": "Mean time to repair (MTTR)",
+    "zh": "平均修复时间"
+   },
+   {
+    "en": "Capacity planning",
+    "zh": "容量规划"
+   },
+   {
+    "en": "Bottleneck",
+    "zh": "瓶颈"
+   },
+   {
+    "en": "Auto scaling",
+    "zh": "弹性伸缩"
+   }
+  ],
+  "shared": []
+ },
+ "4A7": {
+  "en": "Problem and Incident Management",
+  "zh": "问题与事件管理",
+  "own": [
+   {
+    "en": "Incident",
+    "zh": "事件"
+   },
+   {
+    "en": "Event and incident",
+    "zh": "事态与事件"
+   },
+   {
+    "en": "Workaround",
+    "zh": "变通办法"
+   },
+   {
+    "en": "Escalation",
+    "zh": "升级"
+   },
+   {
+    "en": "Problem",
+    "zh": "问题"
+   },
+   {
+    "en": "Known error",
+    "zh": "已知错误"
+   },
+   {
+    "en": "Hierarchical escalation",
+    "zh": "层级升级"
+   },
+   {
+    "en": "Major incident",
+    "zh": "重大事件"
+   },
+   {
+    "en": "Mean time to restore (MTTR)",
+    "zh": "平均恢复时间"
+   }
+  ],
+  "shared": []
+ },
+ "4A8": {
+  "en": "IT Change, Configuration, and Patch Management",
+  "zh": "IT 变更、配置与补丁管理",
+  "own": [
+   {
+    "en": "Configuration management",
+    "zh": "配置管理"
+   },
+   {
+    "en": "Patch",
+    "zh": "补丁"
+   },
+   {
+    "en": "Emergency change",
+    "zh": "紧急变更"
+   },
+   {
+    "en": "Back-out plan",
+    "zh": "回退方案"
+   },
+   {
+    "en": "Configuration baseline",
+    "zh": "配置基线"
+   },
+   {
+    "en": "Configuration management database (CMDB)",
+    "zh": "配置管理数据库"
+   },
+   {
+    "en": "Staged deployment",
+    "zh": "分批部署"
+   },
+   {
+    "en": "Patch exception",
+    "zh": "补丁例外"
+   }
+  ],
+  "shared": [
+   "configuration drift"
+  ]
+ },
+ "4A9": {
+  "en": "Operational Log Management",
+  "zh": "运营日志管理",
+  "own": [
+   {
+    "en": "Log",
+    "zh": "日志"
+   },
+   {
+    "en": "Audit trail",
+    "zh": "审计轨迹"
+   },
+   {
+    "en": "Network Time Protocol (NTP)",
+    "zh": "网络时间协议"
+   },
+   {
+    "en": "Write once, read many (WORM)",
+    "zh": "一次写入、多次读取"
+   },
+   {
+    "en": "Logging agent",
+    "zh": "日志代理程序"
+   },
+   {
+    "en": "Log retention period",
+    "zh": "日志保存期"
+   },
+   {
+    "en": "Alert threshold",
+    "zh": "告警阈值"
+   }
+  ],
+  "shared": [
+   "hash value"
+  ]
+ },
+ "4A10": {
+  "en": "IT Service Level Management",
+  "zh": "IT 服务水平管理",
+  "own": [
+   {
+    "en": "Service level agreement (SLA)",
+    "zh": "服务水平协议"
+   },
+   {
+    "en": "Operational level agreement (OLA)",
+    "zh": "运营水平协议"
+   },
+   {
+    "en": "Underpinning contract (UC)",
+    "zh": "支撑合同"
+   },
+   {
+    "en": "Service level indicator (SLI)",
+    "zh": "服务水平指标"
+   },
+   {
+    "en": "Service level objective (SLO)",
+    "zh": "服务水平目标"
+   },
+   {
+    "en": "Service credit",
+    "zh": "服务抵扣"
+   },
+   {
+    "en": "Service catalog",
+    "zh": "服务目录"
+   }
+  ],
+  "shared": []
+ },
+ "4A11": {
+  "en": "Database Management",
+  "zh": "数据库管理",
+  "own": [
+   {
+    "en": "Database",
+    "zh": "数据库"
+   },
+   {
+    "en": "Field",
+    "zh": "字段"
+   },
+   {
+    "en": "Row and column",
+    "zh": "行与列"
+   },
+   {
+    "en": "Database transaction",
+    "zh": "事务"
+   },
+   {
+    "en": "Normalization",
+    "zh": "规范化"
+   },
+   {
+    "en": "Primary key",
+    "zh": "主键"
+   },
+   {
+    "en": "Referential integrity",
+    "zh": "参照完整性"
+   },
+   {
+    "en": "Atomicity",
+    "zh": "原子性"
+   },
+   {
+    "en": "Deadlock",
+    "zh": "死锁"
+   },
+   {
+    "en": "Database administrator (DBA)",
+    "zh": "数据库管理员"
+   },
+   {
+    "en": "Data dictionary",
+    "zh": "数据字典"
+   }
+  ],
+  "shared": []
+ },
+ "4B1": {
+  "en": "Business Impact Analysis",
+  "zh": "业务影响分析",
+  "own": [
+   {
+    "en": "Business impact analysis (BIA)",
+    "zh": "业务影响分析"
+   },
+   {
+    "en": "Recovery time objective (RTO)",
+    "zh": "恢复时间目标"
+   },
+   {
+    "en": "Recovery point objective (RPO)",
+    "zh": "恢复点目标"
+   },
+   {
+    "en": "Maximum tolerable downtime (MTD)",
+    "zh": "最长可容忍停机时间"
+   },
+   {
+    "en": "Work recovery time (WRT)",
+    "zh": "工作恢复时间"
+   },
+   {
+    "en": "Service delivery objective (SDO)",
+    "zh": "服务交付目标"
+   },
+   {
+    "en": "Maximum tolerable outage (MTO)",
+    "zh": "最大可容忍中断"
+   }
+  ],
+  "shared": []
+ },
+ "4B2": {
+  "en": "System and Operational Resilience",
+  "zh": "系统与运营韧性",
+  "own": [
+   {
+    "en": "Operational resilience",
+    "zh": "运营韧性"
+   },
+   {
+    "en": "Failover",
+    "zh": "故障转移"
+   },
+   {
+    "en": "Redundancy",
+    "zh": "冗余"
+   },
+   {
+    "en": "Cluster",
+    "zh": "集群"
+   },
+   {
+    "en": "Tolerance for disruption",
+    "zh": "中断容忍度"
+   },
+   {
+    "en": "Common-cause failure",
+    "zh": "共因故障"
+   },
+   {
+    "en": "Active-active cluster",
+    "zh": "双活集群"
+   },
+   {
+    "en": "Diverse routing",
+    "zh": "多样路由"
+   },
+   {
+    "en": "Graceful degradation",
+    "zh": "降级运行"
+   }
+  ],
+  "shared": []
+ },
+ "4B3": {
+  "en": "Data Backup, Storage, and Restoration",
+  "zh": "数据备份、存储与恢复",
+  "own": [
+   {
+    "en": "Data replication",
+    "zh": "数据复制"
+   },
+   {
+    "en": "Data restoration",
+    "zh": "数据恢复"
+   },
+   {
+    "en": "Archive",
+    "zh": "归档"
+   },
+   {
+    "en": "Immutable backup",
+    "zh": "不可更改备份"
+   },
+   {
+    "en": "Incremental backup",
+    "zh": "增量备份"
+   },
+   {
+    "en": "Differential backup",
+    "zh": "差异备份"
+   },
+   {
+    "en": "Synchronous replication",
+    "zh": "同步复制"
+   },
+   {
+    "en": "3-2-1 rule",
+    "zh": "3-2-1 原则"
+   },
+   {
+    "en": "Grandfather-father-son rotation",
+    "zh": "祖父—父亲—儿子轮换"
+   }
+  ],
+  "shared": []
+ },
+ "4B4": {
+  "en": "Business Continuity Plan",
+  "zh": "业务连续性计划",
+  "own": [
+   {
+    "en": "Business continuity plan (BCP)",
+    "zh": "业务连续性计划"
+   },
+   {
+    "en": "Tabletop exercise",
+    "zh": "桌面推演"
+   },
+   {
+    "en": "Activation criteria",
+    "zh": "启动条件"
+   },
+   {
+    "en": "Call tree",
+    "zh": "联络树"
+   },
+   {
+    "en": "Full operational test",
+    "zh": "全面演练"
+   },
+   {
+    "en": "Crisis communication",
+    "zh": "危机沟通"
+   },
+   {
+    "en": "Business continuity coordinator",
+    "zh": "业务连续性协调人"
+   }
+  ],
+  "shared": []
+ },
+ "4B5": {
+  "en": "Disaster Recovery Plans",
+  "zh": "灾难恢复计划",
+  "own": [
+   {
+    "en": "Disaster recovery plan (DRP)",
+    "zh": "灾难恢复计划"
+   },
+   {
+    "en": "Hot site",
+    "zh": "热站"
+   },
+   {
+    "en": "Failback",
+    "zh": "切回"
+   },
+   {
+    "en": "Cold site",
+    "zh": "冷站"
+   },
+   {
+    "en": "Reciprocal agreement",
+    "zh": "互惠协议"
+   },
+   {
+    "en": "Parallel test",
+    "zh": "平行测试"
+   },
+   {
+    "en": "Full interruption test",
+    "zh": "完全中断测试"
+   }
+  ],
+  "shared": [
+   "recovery time objective"
+  ]
+ },
+ "5A1": {
+  "en": "Information Asset Security Policies, Frameworks, Standards, and Guidelines",
+  "zh": "信息资产安全政策、框架、标准与指南",
+  "own": [
+   {
+    "en": "Information security",
+    "zh": "信息安全"
+   },
+   {
+    "en": "Management system certification",
+    "zh": "管理体系认证"
+   },
+   {
+    "en": "Information security management system (ISMS)",
+    "zh": "信息安全管理体系"
+   },
+   {
+    "en": "Statement of Applicability (SoA)",
+    "zh": "适用性声明"
+   },
+   {
+    "en": "NIST CSF 2.0",
+    "zh": "NIST 网络安全框架 2.0"
+   },
+   {
+    "en": "Security baseline",
+    "zh": "安全基线"
+   },
+   {
+    "en": "Certification scope",
+    "zh": "认证范围"
+   }
+  ],
+  "shared": [
+   "data owner",
+   "data custodian"
+  ]
+ },
+ "5A2": {
+  "en": "Physical and Environmental Controls",
+  "zh": "物理与环境控制",
+  "own": [
+   {
+    "en": "Physical security controls",
+    "zh": "物理控制"
+   },
+   {
+    "en": "Uninterruptible power supply (UPS)",
+    "zh": "不间断电源"
+   },
+   {
+    "en": "Sprinkler system",
+    "zh": "喷淋"
+   },
+   {
+    "en": "Mantrap (access control vestibule)",
+    "zh": "双门互锁通道"
+   },
+   {
+    "en": "Tailgating",
+    "zh": "尾随"
+   },
+   {
+    "en": "Fail-safe lock",
+    "zh": "故障时开锁"
+   },
+   {
+    "en": "Fail-secure lock",
+    "zh": "故障时上锁"
+   },
+   {
+    "en": "Pre-action sprinkler",
+    "zh": "预作用喷淋"
+   },
+   {
+    "en": "Clean agent",
+    "zh": "洁净气体灭火剂"
+   }
+  ],
+  "shared": []
+ },
+ "5A3": {
+  "en": "Identity and Access Management",
+  "zh": "身份与访问管理",
+  "own": [
+   {
+    "en": "Access control",
+    "zh": "访问控制"
+   },
+   {
+    "en": "Authentication",
+    "zh": "认证"
+   },
+   {
+    "en": "Multifactor authentication (MFA)",
+    "zh": "多因素认证"
+   },
+   {
+    "en": "Biometrics",
+    "zh": "生物识别"
+   },
+   {
+    "en": "False acceptance rate (FAR)",
+    "zh": "误识率"
+   },
+   {
+    "en": "Privileged access management (PAM)",
+    "zh": "特权访问管理"
+   },
+   {
+    "en": "Equal error rate (EER)",
+    "zh": "相等错误率"
+   },
+   {
+    "en": "Federated identity",
+    "zh": "联合身份"
+   },
+   {
+    "en": "Role-based access control (RBAC)",
+    "zh": "基于角色的访问控制"
+   },
+   {
+    "en": "Privilege creep",
+    "zh": "权限蔓延"
+   }
+  ],
+  "shared": []
+ },
+ "5A4": {
+  "en": "Network and End-Point Security",
+  "zh": "网络与终端安全",
+  "own": [
+   {
+    "en": "Demilitarized zone (DMZ)",
+    "zh": "隔离区"
+   },
+   {
+    "en": "Intrusion detection system (IDS)",
+    "zh": "入侵检测系统"
+   },
+   {
+    "en": "Virtual private network (VPN)",
+    "zh": "虚拟专用网"
+   },
+   {
+    "en": "Endpoint detection and response (EDR)",
+    "zh": "终端检测与响应"
+   },
+   {
+    "en": "DMZ (demilitarized zone)",
+    "zh": "隔离区（DMZ）"
+   },
+   {
+    "en": "Network segmentation",
+    "zh": "网络分段"
+   },
+   {
+    "en": "Web application firewall (WAF)",
+    "zh": "Web 应用防火墙（WAF）"
+   },
+   {
+    "en": "IDS and IPS",
+    "zh": "入侵检测系统与入侵防御系统"
+   },
+   {
+    "en": "Zero trust",
+    "zh": "零信任"
+   },
+   {
+    "en": "Network access control (NAC)",
+    "zh": "网络准入控制（NAC）"
+   }
+  ],
+  "shared": []
+ },
+ "5A5": {
+  "en": "Data Loss Prevention",
+  "zh": "数据防泄漏",
+  "own": [
+   {
+    "en": "Data loss prevention (DLP)",
+    "zh": "数据防泄漏"
+   },
+   {
+    "en": "Data breach",
+    "zh": "数据泄露"
+   },
+   {
+    "en": "USB flash drive",
+    "zh": "U 盘"
+   },
+   {
+    "en": "Data at rest, in motion and in use",
+    "zh": "存储中、传输中和使用中的数据"
+   },
+   {
+    "en": "Exact data matching",
+    "zh": "精确数据匹配"
+   },
+   {
+    "en": "Document fingerprinting",
+    "zh": "文件指纹"
+   },
+   {
+    "en": "False positive and false negative in DLP",
+    "zh": "DLP 的误报与漏报"
+   },
+   {
+    "en": "Data discovery",
+    "zh": "数据发现"
+   }
+  ],
+  "shared": [
+   "cloud access security broker"
+  ]
+ },
+ "5A6": {
+  "en": "Data Encryption",
+  "zh": "数据加密",
+  "own": [
+   {
+    "en": "Hash function",
+    "zh": "哈希函数"
+   },
+   {
+    "en": "Encryption key",
+    "zh": "密钥"
+   },
+   {
+    "en": "Hardware security module (HSM)",
+    "zh": "硬件安全模块"
+   },
+   {
+    "en": "Symmetric encryption",
+    "zh": "对称加密"
+   },
+   {
+    "en": "Asymmetric encryption",
+    "zh": "非对称加密"
+   },
+   {
+    "en": "Salt",
+    "zh": "盐"
+   },
+   {
+    "en": "Post-quantum cryptography",
+    "zh": "后量子加密"
+   }
+  ],
+  "shared": [
+   "cryptographic erase"
+  ]
+ },
+ "5A7": {
+  "en": "Public Key Infrastructure (PKI)",
+  "zh": "公钥基础设施",
+  "own": [
+   {
+    "en": "Public key infrastructure (PKI)",
+    "zh": "公钥基础设施"
+   },
+   {
+    "en": "Digital certificate",
+    "zh": "数字证书"
+   },
+   {
+    "en": "Digital signature",
+    "zh": "数字签名"
+   },
+   {
+    "en": "Certificate authority (CA)",
+    "zh": "证书颁发机构"
+   },
+   {
+    "en": "Certificate revocation list (CRL)",
+    "zh": "证书撤销列表"
+   },
+   {
+    "en": "Certification practice statement (CPS)",
+    "zh": "认证业务声明"
+   },
+   {
+    "en": "Registration authority (RA)",
+    "zh": "注册机构（RA）"
+   },
+   {
+    "en": "Online Certificate Status Protocol (OCSP)",
+    "zh": "在线证书状态协议（OCSP）"
+   },
+   {
+    "en": "Nonrepudiation",
+    "zh": "不可否认"
+   }
+  ],
+  "shared": []
+ },
+ "5A8": {
+  "en": "Cloud and Virtualized Environments",
+  "zh": "云与虚拟化环境",
+  "own": [
+   {
+    "en": "Cloud computing",
+    "zh": "云计算"
+   },
+   {
+    "en": "Virtual machine (VM)",
+    "zh": "虚拟机"
+   },
+   {
+    "en": "Software as a service (SaaS)",
+    "zh": "软件即服务"
+   },
+   {
+    "en": "Shared responsibility model",
+    "zh": "责任共担模型"
+   },
+   {
+    "en": "Container",
+    "zh": "容器"
+   },
+   {
+    "en": "VM sprawl",
+    "zh": "虚拟机蔓延"
+   },
+   {
+    "en": "Infrastructure as code (IaC)",
+    "zh": "基础设施即代码（IaC）"
+   },
+   {
+    "en": "Cloud security posture management (CSPM)",
+    "zh": "云安全态势管理（CSPM）"
+   }
+  ],
+  "shared": [
+   "hypervisor",
+   "complementary user entity controls"
+  ]
+ },
+ "5A9": {
+  "en": "Mobile, Wireless, and Internet-of-Things Devices",
+  "zh": "移动、无线与物联网设备",
+  "own": [
+   {
+    "en": "Mobile device",
+    "zh": "移动设备"
+   },
+   {
+    "en": "Bring your own device (BYOD)",
+    "zh": "自带设备"
+   },
+   {
+    "en": "Wireless access point (AP)",
+    "zh": "无线接入点"
+   },
+   {
+    "en": "Remote wipe",
+    "zh": "远程擦除"
+   },
+   {
+    "en": "Mobile device management (MDM)",
+    "zh": "移动设备管理（MDM）"
+   },
+   {
+    "en": "Mobile application management (MAM)",
+    "zh": "移动应用管理（MAM）"
+   },
+   {
+    "en": "BYOD (bring your own device)",
+    "zh": "自带设备（BYOD）"
+   },
+   {
+    "en": "IEEE 802.1X",
+    "zh": "802.1X 接入认证"
+   },
+   {
+    "en": "Rogue access point",
+    "zh": "非授权接入点"
+   },
+   {
+    "en": "Evil twin",
+    "zh": "仿冒热点"
+   },
+   {
+    "en": "Internet of Things (IoT)",
+    "zh": "物联网（IoT）"
+   }
+  ],
+  "shared": []
+ },
+ "5B1": {
+  "en": "Security Awareness Training and Programs",
+  "zh": "安全意识培训与计划",
+  "own": [
+   {
+    "en": "Security awareness",
+    "zh": "安全意识"
+   },
+   {
+    "en": "Phishing",
+    "zh": "钓鱼"
+   },
+   {
+    "en": "Role-based training",
+    "zh": "岗位培训"
+   },
+   {
+    "en": "Phishing exercise",
+    "zh": "钓鱼演练"
+   },
+   {
+    "en": "Report rate",
+    "zh": "报告率"
+   },
+   {
+    "en": "Time to first report",
+    "zh": "首次报告用时"
+   },
+   {
+    "en": "Call-back verification",
+    "zh": "回拨核实"
+   }
+  ],
+  "shared": []
+ },
+ "5B2": {
+  "en": "Information System Attack Methods and Techniques",
+  "zh": "信息系统攻击方法与技术",
+  "own": [
+   {
+    "en": "Malware",
+    "zh": "恶意软件"
+   },
+   {
+    "en": "Ransomware",
+    "zh": "勒索软件"
+   },
+   {
+    "en": "Social engineering",
+    "zh": "社会工程"
+   },
+   {
+    "en": "Denial of service (DoS)",
+    "zh": "拒绝服务"
+   },
+   {
+    "en": "Business email compromise (BEC)",
+    "zh": "商业邮件欺诈"
+   },
+   {
+    "en": "SQL injection",
+    "zh": "SQL 注入"
+   },
+   {
+    "en": "Zero-day vulnerability",
+    "zh": "零日漏洞"
+   },
+   {
+    "en": "Password spraying",
+    "zh": "密码喷洒"
+   },
+   {
+    "en": "Credential stuffing",
+    "zh": "撞库"
+   },
+   {
+    "en": "Worm",
+    "zh": "蠕虫"
+   },
+   {
+    "en": "Cross-site scripting (XSS)",
+    "zh": "跨站脚本"
+   }
+  ],
+  "shared": [
+   "prompt injection"
+  ]
+ },
+ "5B3": {
+  "en": "Security Testing Tools and Techniques",
+  "zh": "安全测试工具与技术",
+  "own": [
+   {
+    "en": "Vulnerability scanning",
+    "zh": "漏洞扫描"
+   },
+   {
+    "en": "Penetration testing",
+    "zh": "渗透测试"
+   },
+   {
+    "en": "Red team exercise",
+    "zh": "红队演练"
+   },
+   {
+    "en": "Rules of engagement",
+    "zh": "测试规则"
+   },
+   {
+    "en": "Authenticated scan",
+    "zh": "登录扫描"
+   },
+   {
+    "en": "SAST and DAST",
+    "zh": "静态测试与动态测试"
+   },
+   {
+    "en": "False negative",
+    "zh": "漏报"
+   }
+  ],
+  "shared": [
+   "false positive"
+  ]
+ },
+ "5B4": {
+  "en": "Security Monitoring Logs, Tools, and Techniques",
+  "zh": "安全监控日志、工具与技术",
+  "own": [
+   {
+    "en": "Security information and event management (SIEM)",
+    "zh": "安全信息与事件管理"
+   },
+   {
+    "en": "Security operations center (SOC)",
+    "zh": "安全运营中心"
+   },
+   {
+    "en": "Indicator of compromise (IoC)",
+    "zh": "失陷指标"
+   },
+   {
+    "en": "Threat intelligence",
+    "zh": "威胁情报"
+   },
+   {
+    "en": "User and entity behavior analytics (UEBA)",
+    "zh": "用户与实体行为分析"
+   },
+   {
+    "en": "SOAR",
+    "zh": "安全编排、自动化与响应"
+   },
+   {
+    "en": "File integrity monitoring (FIM)",
+    "zh": "文件完整性监控"
+   },
+   {
+    "en": "Alert fatigue",
+    "zh": "告警疲劳"
+   },
+   {
+    "en": "Threat hunting",
+    "zh": "威胁狩猎"
+   }
+  ],
+  "shared": []
+ },
+ "5B5": {
+  "en": "Security Incident Response Management",
+  "zh": "安全事件响应管理",
+  "own": [
+   {
+    "en": "Security incident response",
+    "zh": "安全事件响应"
+   },
+   {
+    "en": "Containment",
+    "zh": "遏制"
+   },
+   {
+    "en": "Incident response plan",
+    "zh": "事件响应计划"
+   },
+   {
+    "en": "Eradication",
+    "zh": "根除"
+   },
+   {
+    "en": "Playbook",
+    "zh": "操作手册"
+   },
+   {
+    "en": "Post-incident review",
+    "zh": "事后总结"
+   },
+   {
+    "en": "Out-of-band communication",
+    "zh": "备用联络方式"
+   }
+  ],
+  "shared": [
+   "tabletop exercise"
+  ]
+ },
+ "5B6": {
+  "en": "Evidence Collection and Forensics",
+  "zh": "证据收集与取证",
+  "own": [
+   {
+    "en": "Digital forensics",
+    "zh": "数字取证"
+   },
+   {
+    "en": "Chain of custody",
+    "zh": "监管链"
+   },
+   {
+    "en": "Volatile data",
+    "zh": "易失性数据"
+   },
+   {
+    "en": "Order of volatility",
+    "zh": "易失次序"
+   },
+   {
+    "en": "Forensic image",
+    "zh": "取证镜像"
+   },
+   {
+    "en": "Write blocker",
+    "zh": "写保护设备"
+   },
+   {
+    "en": "Forensic readiness",
+    "zh": "取证准备"
+   },
+   {
+    "en": "Slack space",
+    "zh": "闲置空间"
+   }
+  ],
+  "shared": [
+   "legal hold"
+  ]
+ }
+}

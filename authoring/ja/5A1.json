@@ -1,0 +1,15 @@
+{"title":"情報セキュリティの方針・フレームワーク・基準",
+ "terms":[
+  {"zh":"信息安全","en":"Information security","ja":"情報セキュリティ","kana":"じょうほうセキュリティ"},
+  {"zh":"第三方认证","also":["独立的安全认证"],"en":"Management system certification","ja":"第三者認証","kana":"だいさんしゃにんしょう","alt":["ISMS認証","マネジメントシステム認証"],"note":"说公司通过了 ISO/IEC 27001，用「ISMS認証を取得している」。"},
+  {"zh":"信息安全管理体系","also":["ISMS"],"en":"Information security management system (ISMS)","ja":"情報セキュリティマネジメントシステム（ISMS）","kana":"じょうほうセキュリティマネジメントシステム"},
+  {"zh":"适用性声明","en":"Statement of Applicability (SoA)","ja":"適用宣言書","kana":"てきようせんげんしょ"},
+  {"zh":"NIST 网络安全框架 2.0","also":["NIST CSF 2.0","NIST CSF"],"en":"NIST CSF 2.0","ja":"NISTサイバーセキュリティフレームワーク（CSF）2.0","note":"IPA 译本的六项功能是「統治・識別・防御・検知・対応・復旧」。保护写「防御」。"},
+  {"zh":"安全基线","en":"Security baseline","ja":"セキュリティベースライン","alt":["セキュリティ設定基準"]},
+  {"zh":"认证范围","en":"Certification scope","ja":"認証範囲","kana":"にんしょうはんい","alt":["登録範囲","適用範囲"],"note":"「登録証」上常写「登録範囲」，管理体系本身的范围叫「適用範囲」。"},
+  {"zh":"安全政策","en":"Information security policy","ja":"情報セキュリティポリシー","kana":"じょうほうセキュリティポリシー","alt":["情報セキュリティ基本方針"],"note":"日企多分三层，依次是「基本方針」「対策基準」「実施手順」。"},
+  {"zh":"首席信息安全官","also":["CISO"],"en":"Chief information security officer (CISO)","ja":"最高情報セキュリティ責任者（CISO）","kana":"さいこうじょうほうセキュリティせきにんしゃ","note":"口头多直接说 CISO，读「シーソー」。"},
+  {"zh":"信息安全控制","also":["选定安全控制"],"en":"Information security control","ja":"管理策","kana":"かんりさく","alt":["セキュリティ対策"],"note":"JIS Q 27001 写「管理策」，平时说「セキュリティ対策」，内控文件写「統制」。"},
+  {"zh":"认证机构","en":"Certification body","ja":"認証機関","kana":"にんしょうきかん","alt":["審査機関"],"note":"认证机构上门检查叫「審査」，不叫「監査」。"},
+  {"zh":"管理评审","en":"Management review","ja":"マネジメントレビュー"}
+ ]}

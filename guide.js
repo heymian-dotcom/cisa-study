@@ -236,7 +236,7 @@
     const part=C.PARTS.some(p=>p.part===+params.get('part')) ? +params.get('part') : StudyCoach.focus(C);
     const calc=params.get('tab')==='calc';
     const topical=params.get('tab')==='topical';
-    const terms=params.get('tab')==='terms';
+    const terms=params.get('tab')==='terms',japanese=params.get('tab')==='ja';
     const tid=C.TOPICS.find(t=>t.id===params.get('topic')&&t.part===part)?.id||'';
     const esc=C.esc,enMode=C.state.settings.lang==='en';
     const local=(zh,en)=>enMode?en:zh;
@@ -247,18 +247,20 @@
     el.innerHTML=`<div class="lesson lab fade-in">
       ${C.studyReturnLink?.() || ''}
       <div class="crumb"><a href="#/learn?part=${part}">考点精讲</a> / 专项训练</div>
-      <div class="page-head"><div><h1>${terms?'两岸三地译名':topical?'新技术专题':calc?local('计算练习','Calculation practice'):'易混考点对照'}</h1>
-        <p>${terms?'同一个概念，内地、香港和台湾常有不同叫法。左边是本站和内地常用的写法，右边是港台常见的写法。':topical?'2024 年考纲加重了新技术的分量。每个专题先看要点，再做三个两选一判断。模拟考试另用四选一题。':calc?local('先列式再输入答案。只在最后一步四舍五入，保留两位小数即可。','Set up the calculation first. Round only the final result to two decimal places.'):'两种相似情境，先想清楚下一步，再展开对照。练习不占用模考题。'}</p>
+      <div class="page-head"><div><h1>${japanese?'日文用语':terms?'两岸三地译名':topical?'新技术专题':calc?local('计算练习','Calculation practice'):'易混考点对照'}</h1>
+        <p>${japanese?'日本企业和官方文件的常用说法，附读音。先列内控与审计的工作用语，再按领域列考点术语。':terms?'同一个概念，内地、香港和台湾常有不同叫法。左边是本站和内地常用的写法，右边是港台常见的写法。':topical?'2024 年考纲加重了新技术的分量。每个专题先看要点，再做三个两选一判断。模拟考试另用四选一题。':calc?local('先列式再输入答案。只在最后一步四舍五入，保留两位小数即可。','Set up the calculation first. Round only the final result to two decimal places.'):'两种相似情境，先想清楚下一步，再展开对照。练习不占用模考题。'}</p>
       </div><div class="row">
-        <a class="btn sm ${calc||topical||terms?'':'primary'}" href="${path(part)}">情境对照</a>
+        <a class="btn sm ${calc||topical||terms||japanese?'':'primary'}" href="${path(part)}">情境对照</a>
         <a class="btn sm ${calc?'primary':''}" href="${path(part,'calc')}">计算练习</a>
         <a class="btn sm ${topical?'primary':''}" href="${StudyTopical.path(part)}">新技术专题</a>
         <a class="btn sm ${terms?'primary':''}" href="${path(part,'terms')}">译名</a>
+        <a class="btn sm ${japanese?'primary':''}" href="${path(part,'ja')}">日文</a>
       </div></div>
       <section id="lab-content"></section>
     </div>`;
     const panel=el.querySelector('#lab-content');
     if(terms)return StudyTerms.render(C,panel,part,tid);
+    if(japanese)return StudyJapanese.render(C,panel,part,tid);
     if(topical)return StudyTopical.render(C,panel,part,params,bi);
     if(!calc){
       panel.innerHTML=`<div class="row between" style="margin-bottom:16px">

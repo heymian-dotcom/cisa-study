@@ -1,0 +1,19 @@
+{"title":"情報システムに対する攻撃手法",
+ "terms":[
+  {"zh":"恶意软件","en":"Malware","ja":"マルウェア","alt":["不正プログラム"],"note":"日常会话常笼统说「ウイルス」，规程里也写「不正プログラム」。","also":["恶意程序"]},
+  {"zh":"勒索软件","en":"Ransomware","ja":"ランサムウェア","alt":["身代金要求型ウイルス"]},
+  {"zh":"社会工程","en":"Social engineering","ja":"ソーシャルエンジニアリング"},
+  {"zh":"拒绝服务","en":"Denial of service (DoS)","ja":"DoS攻撃（サービス拒否攻撃）","kana":"DoSこうげき","alt":["サービス妨害攻撃"],"note":"「DoS」读「ドス」，分布式的「DDoS」读「ディードス」。"},
+  {"zh":"商业邮件欺诈","en":"Business email compromise (BEC)","ja":"ビジネスメール詐欺（BEC）","kana":"ビジネスメールさぎ"},
+  {"zh":"SQL 注入","en":"SQL injection","ja":"SQLインジェクション"},
+  {"zh":"零日漏洞","en":"Zero-day vulnerability","ja":"ゼロデイ脆弱性","kana":"ゼロデイぜいじゃくせい"},
+  {"zh":"密码喷洒","en":"Password spraying","ja":"パスワードスプレー攻撃","kana":"パスワードスプレーこうげき","alt":["パスワードスプレー"]},
+  {"zh":"撞库","en":"Credential stuffing","ja":"パスワードリスト攻撃","kana":"パスワードリストこうげき","alt":["リスト型攻撃","クレデンシャルスタッフィング"],"note":"名称与密码喷洒「パスワードスプレー攻撃」相近，别混淆。"},
+  {"zh":"蠕虫","en":"Worm","ja":"ワーム"},
+  {"zh":"跨站脚本","en":"Cross-site scripting (XSS)","ja":"クロスサイトスクリプティング（XSS）"},
+  {"zh":"暴力破解","en":"Brute-force attack","ja":"総当たり攻撃","kana":"そうあたりこうげき","alt":["ブルートフォース攻撃"]},
+  {"zh":"鱼叉式钓鱼","en":"Spear phishing","ja":"標的型攻撃メール","kana":"ひょうてきがたこうげきメール","alt":["スピアフィッシング"]},
+  {"zh":"木马","en":"Trojan horse","ja":"トロイの木馬","kana":"トロイのもくば"},
+  {"zh":"横向移动","en":"Lateral movement","ja":"ラテラルムーブメント","alt":["横展開","侵入拡大"],"note":"日常工作里的「横展開」指把好做法或整改推广到其他部门。"},
+  {"zh":"供应链攻击","en":"Supply chain attack","ja":"サプライチェーン攻撃","kana":"サプライチェーンこうげき","note":"在日本也常指先攻入子公司或外包商，再进入总公司。"}
+ ]}

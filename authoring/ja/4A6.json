@@ -1,0 +1,15 @@
+{"title":"システムの可用性とキャパシティ管理",
+ "terms":[
+  {"zh":"负载均衡器","en":"Load balancer","ja":"ロードバランサー","alt":["負荷分散装置"]},
+  {"zh":"可用性","en":"Availability","ja":"可用性","kana":"かようせい","note":"用百分比表示时，SLA 和运维报告多写「稼働率」（かどうりつ）。"},
+  {"zh":"平均故障间隔时间","en":"Mean time between failures (MTBF)","ja":"平均故障間隔","kana":"へいきんこしょうかんかく","alt":["MTBF"],"note":"「故障」多指设备本身坏了。系统停止或出错，日文多说「障害」（しょうがい）。"},
+  {"zh":"平均修复时间","en":"Mean time to repair (MTTR)","ja":"平均修復時間","kana":"へいきんしゅうふくじかん","alt":["MTTR"]},
+  {"zh":"容量规划","en":"Capacity planning","ja":"キャパシティプランニング","alt":["キャパシティ計画"]},
+  {"zh":"瓶颈","en":"Bottleneck","ja":"ボトルネック"},
+  {"zh":"弹性伸缩","en":"Auto scaling","ja":"オートスケーリング","alt":["オートスケール","自動スケーリング"]},
+  {"zh":"吞吐量","en":"Throughput","ja":"スループット"},
+  {"zh":"容量管理","en":"Capacity management","ja":"キャパシティ管理","kana":"キャパシティかんり","alt":["容量・能力の管理"],"note":"「容量・能力の管理」是 JIS Q 27001 附录 A 的写法。"},
+  {"zh":"响应时间","en":"Response time","ja":"応答時間","kana":"おうとうじかん","alt":["レスポンスタイム"]},
+  {"zh":"纵向扩展","en":"Vertical scaling","ja":"スケールアップ","alt":["垂直スケーリング"]},
+  {"zh":"横向扩展","en":"Horizontal scaling","ja":"スケールアウト","alt":["水平スケーリング"]}
+ ]}

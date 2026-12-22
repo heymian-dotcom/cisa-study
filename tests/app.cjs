@@ -135,6 +135,34 @@ withSite(async(browser,site)=>{
   await go('#/learn/guide?part=4&tab=terms');
   await p.locator('#term-search').fill('災');
   assert.ok(await p.locator('[data-term]').count()>=1);
+  // Japanese: beside the lesson, after an answer, searchable, never in a paper,
+  // and gone everywhere once it is switched off.
+  await go('#/learn/guide?part=4&tab=ja');
+  assert.ok(await p.locator('.ja-row blockquote').count()>=20);
+  await p.locator('#ja-search').fill('せいび');
+  assert.ok(await p.locator('.ja-row').count()>=1);
+  await p.locator('#ja-search').fill('監査');
+  assert.ok(await p.locator('.ja-row').count()>=3);
+  await go('#/learn/1B2');
+  assert.ok(await p.locator('#reading-ja .ja-row').count()>=5);
+  assert.ok(await p.locator('.md .ja-in').count()>=2);
+  await go('#/practice?mode=point&key=1B2.1');
+  assert.equal(await p.locator('.ja-note').count(),0);
+  await p.locator('[data-opt="1"]').click();
+  assert.equal(await p.locator('.ja-note').count(),1);
+  await p.locator('#q-exit').click();
+  await p.evaluate(()=>StudyLanguage.dialog(CISA));
+  await p.locator('[data-japanese="false"]').click();
+  await p.locator('#lang-close').click();
+  await go('#/learn/1B2');
+  assert.equal(await p.locator('#view [lang=ja]').count(),0);
+  await p.reload();await p.waitForSelector('#view .lesson');
+  assert.equal(await p.locator('#view [lang=ja]').count(),0);
+  await p.evaluate(()=>StudyLanguage.dialog(CISA));
+  await p.locator('[data-japanese="true"]').click();
+  await p.locator('#lang-close').click();
+  assert.ok(await p.locator('#view [lang=ja]').count()>5);
+  ok('Japanese terms');
   await go('#/learn/guide?part=4&tab=calc');
   await p.locator('#lab-value').fill('1');
   await p.locator('#lab-form button').click();

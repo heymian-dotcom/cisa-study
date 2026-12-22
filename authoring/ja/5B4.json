@@ -1,0 +1,17 @@
+{"title":"セキュリティ監視のログ・ツール・手法",
+ "terms":[
+  {"zh":"安全信息与事件管理","en":"Security information and event management (SIEM)","ja":"SIEM（セキュリティ情報イベント管理）","note":"口头读「シーム」。","also":["SIEM"]},
+  {"zh":"安全运营中心","en":"Security operations center (SOC)","ja":"SOC（セキュリティオペレーションセンター）","note":"读「ソック」。外包审计里的「SOC報告書」是另一个缩写。","also":["SOC"]},
+  {"zh":"失陷指标","en":"Indicator of compromise (IoC)","ja":"侵害指標（IoC）","kana":"しんがいしひょう","alt":["侵害の痕跡"]},
+  {"zh":"威胁情报","en":"Threat intelligence","ja":"脅威インテリジェンス","kana":"きょういインテリジェンス","alt":["脅威情報"],"note":"JIS Q 27001:2023 附属書A 5.7 就用「脅威インテリジェンス」。"},
+  {"zh":"用户与实体行为分析","en":"User and entity behavior analytics (UEBA)","ja":"UEBA（ユーザーとエンティティの行動分析）","also":["UEBA"]},
+  {"zh":"安全编排、自动化与响应","en":"SOAR","ja":"SOAR（セキュリティのオーケストレーション・自動化・対応）","note":"口头读「ソアー」。日文说明多写「セキュリティ運用の自動化」。","also":["SOAR"]},
+  {"zh":"文件完整性监控","en":"File integrity monitoring (FIM)","ja":"ファイル整合性監視（FIM）","kana":"ファイルせいごうせいかんし","alt":["改ざん検知","ファイル完全性監視"]},
+  {"zh":"告警疲劳","en":"Alert fatigue","ja":"アラート疲れ","kana":"アラートづかれ","alt":["アラート疲労"]},
+  {"zh":"威胁狩猎","en":"Threat hunting","ja":"脅威ハンティング","kana":"きょういハンティング","alt":["スレットハンティング"]},
+  {"zh":"关联分析","en":"Correlation analysis","ja":"相関分析","kana":"そうかんぶんせき","also":["关联"]},
+  {"zh":"分诊","en":"Alert triage","ja":"トリアージ"},
+  {"zh":"平均检测时间","en":"Mean time to detect (MTTD)","ja":"平均検知時間（MTTD）","kana":"へいきんけんちじかん","alt":["平均検出時間"]},
+  {"zh":"调校","en":"Rule tuning","ja":"チューニング"},
+  {"zh":"蜜罐","en":"Honeypot","ja":"ハニーポット"}
+ ]}

@@ -1,0 +1,15 @@
+{"title":"事業継続計画（BCP）",
+ "terms":[
+  {"zh":"业务连续性计划","en":"Business continuity plan (BCP)","ja":"事業継続計画（BCP）","kana":"じぎょうけいぞくけいかく","alt":["業務継続計画"],"note":"是「継続」，不是「連続」。政府机关和金融机构多写「業務継続計画」。"},
+  {"zh":"桌面推演","en":"Tabletop exercise","ja":"机上訓練","kana":"きじょうくんれん","alt":["机上演習","図上訓練"]},
+  {"zh":"启动条件","en":"Activation criteria","ja":"発動基準","kana":"はつどうきじゅん","note":"启动计划说「BCPを発動する」，不说「起動する」。"},
+  {"zh":"联络树","en":"Call tree","ja":"緊急連絡網","kana":"きんきゅうれんらくもう"},
+  {"zh":"全面演练","en":"Full operational test","ja":"総合訓練","kana":"そうごうくんれん","alt":["総合実動訓練"],"note":"真正动手做的演练统称「実動訓練」，与坐着讨论的「机上訓練」相对。"},
+  {"zh":"危机沟通","en":"Crisis communication","ja":"クライシスコミュニケーション","alt":["危機管理広報"]},
+  {"zh":"业务连续性协调人","also":["协调人"],"en":"Business continuity coordinator","ja":"BCP担当者","kana":"BCPたんとうしゃ","alt":["BCP事務局"],"note":"「BCP事務局」是推动工作的小组，多设在总务或风险管理部门，不是一个人。"},
+  {"zh":"演练","en":"Business continuity exercise","ja":"訓練","kana":"くんれん","alt":["演習"],"note":"日企的「BCP訓練」指演练。上课式的培训是「研修」或「教育」。"},
+  {"zh":"确认人员安全","also":["人员安全确认"],"en":"Confirming staff safety","ja":"安否確認","kana":"あんぴかくにん","note":"日企地震后会向员工发「安否確認」通知，员工要回报自己是否平安。"},
+  {"zh":"危机负责人","en":"Crisis leader","ja":"対策本部長","kana":"たいさくほんぶちょう","note":"启动计划时先设「対策本部」，「本部長」多由社长担任。"},
+  {"zh":"应急响应","en":"Emergency response","ja":"初動対応","kana":"しょどうたいおう","alt":["緊急時対応"]},
+  {"zh":"关键业务","en":"Critical business function","ja":"重要業務","kana":"じゅうようぎょうむ"}
+ ]}

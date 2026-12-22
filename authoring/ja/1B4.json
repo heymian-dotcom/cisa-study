@@ -1,0 +1,16 @@
+{"title":"監査におけるデータ分析",
+ "terms":[
+  {"zh":"计算机辅助审计技术","en":"Computer-assisted audit techniques (CAATs)","ja":"コンピュータ利用監査技法（CAAT）","kana":"コンピュータりようかんさぎほう","alt":["コンピュータ支援監査技法"]},
+  {"zh":"AI","also":["人工智能"],"en":"Artificial intelligence (AI)","ja":"AI（人工知能）","note":"日文写「人工知能」（じんこうちのう），不写“智能”。"},
+  {"zh":"通用审计软件","en":"Generalized audit software (GAS)","ja":"汎用監査ソフトウェア","kana":"はんようかんさソフトウェア","alt":["汎用監査ソフト"]},
+  {"zh":"整体测试","en":"Integrated test facility (ITF)","ja":"ITF法","kana":"ITFほう","note":"日文「統合テスト」指开发中的集成测试，不是这种审计技术。"},
+  {"zh":"平行模拟","en":"Parallel simulation","ja":"並行シミュレーション法","kana":"へいこうシミュレーションほう","note":"日文写「並行」，不写「平行」。"},
+  {"zh":"嵌入式审计模块","en":"Embedded audit module (EAM)","ja":"監査モジュール法","kana":"かんさモジュールほう"},
+  {"zh":"持续审计","en":"Continuous auditing","ja":"継続的監査","kana":"けいぞくてきかんさ"},
+  {"zh":"误报","en":"False positive","ja":"誤検知","kana":"ごけんち","alt":["偽陽性","フォールスポジティブ"],"note":"漏报说「検知漏れ」（けんちもれ）。"},
+  {"zh":"持续监控","en":"Continuous monitoring","ja":"継続的モニタリング","kana":"けいぞくてきモニタリング"},
+  {"zh":"测试数据","en":"Test data","ja":"テストデータ","alt":["テストデータ法"],"note":"作为审计技术时叫「テストデータ法」。"},
+  {"zh":"重复付款","en":"Duplicate payment","ja":"二重払い","kana":"にじゅうばらい","alt":["二重支払","重複支払"]},
+  {"zh":"只读权限","en":"Read-only access","ja":"参照権限","kana":"さんしょうけんげん","alt":["閲覧権限"],"note":"系统权限里的「参照」是只能查看，不是作为参考。"},
+  {"zh":"生成式 AI","en":"Generative AI","ja":"生成AI","kana":"せいせいAI"}
+ ]}

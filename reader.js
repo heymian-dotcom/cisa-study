@@ -80,7 +80,7 @@ window.StudyReader = (() => {
     const {settings:{lang},lessonsDone}=C.state;
     const {lesson,part,id}=t, english=lang==='en', done=!!lessonsDone[id];
     const local=(zh,en)=>english?en:zh;
-    const {body,links}=article(C,lesson,lang);
+    const {body:text,links}=article(C,lesson,lang),body=StudyJapanese.annotate(C,text,id),japanese=StudyJapanese.section(C,id);
     const refs=StudyLibrary.lesson(C,t,lang);
     const {esc,IC}=C;
     const sec=C.SECTION_MAP[t.sectionId],stats=C.getTopicStats(id);
@@ -88,7 +88,7 @@ window.StudyReader = (() => {
     const takeaways=local('核心要点','Key takeaways');
     const tips=local('答题提示','Exam tips');
     const index=[['reading-top',local('开头','Top')],...links,
-      ['takeaways',takeaways],['reading-tips',tips],['reading-scope',syllabus]];
+      ['takeaways',takeaways],['reading-tips',tips],...(japanese?[['reading-ja',local('日文对照','Japanese terms')]]:[]),['reading-scope',syllabus]];
     if(refs.sectionHtml)index.push(['lesson-ref-sec',local('准则与框架','Standards and frameworks')]);
     const jump=local('跳到段落','Jump to section');
     const count=t.questionIds.length;
@@ -115,6 +115,7 @@ window.StudyReader = (() => {
         <header tabindex="-1" id="reading-top">
           <div class="crumb"><a href="#/learn?part=${part}">${local('领域','Domain')} ${part}</a> / ${sec.id} ${esc(local(sec.titleZh,sec.titleEn))} / <b>${id}</b></div>
           <h1>${pair(C,lang,t.titleZh,t.titleEn)}</h1>
+          ${StudyJapanese.title(C,id)}
           <div class="reading-meta">
             <span>${esc(status)}</span>
             <button type="button" data-reading="reading-scope">${syllabus} · ${t.objectiveIds.length} ${IC.arrowR}</button>
@@ -141,6 +142,7 @@ window.StudyReader = (() => {
             ${lesson.examTips.map((s,i)=>`<li data-passage id="tip-${i}">${pair(C,lang,s,lesson.examTipsEn?.[i])}</li>`).join('')}
           </ul>
         </section>
+        ${japanese}
         <section tabindex="-1" id="reading-scope">
           ${Objectives.lesson(C,t)}
           <div class="row">

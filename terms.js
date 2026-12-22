@@ -15,7 +15,7 @@
         if(key.length>1&&key!==fold(r.cn)&&!names.has(key))names.set(key,fold(r.cn));
       }
       const keys=fold([...r.topics,r.cn,r.en,...others].join(' '));
-      search.push({r,hay:keys+' '+fold(r.tip)});
+      search.push({r,hay:keys+' '+fold([r.tip,r.ja||'',r.kana||''].join(' '))});
       for(const id of r.topics)words.set(id,(words.get(id)||'')+' '+keys);
     }
     return index={names,words,search};
@@ -25,7 +25,10 @@
     if(!/[\u3400-\u9fff]/.test(raw))return raw;
     return dictionary().names.get(raw)||raw;
   }
-  const words=id=>dictionary().words.get(/^\d[AB]\d+/.exec(id)?.[0])||'';
+  const words=id=>{
+    const tid=/^\d[AB]\d+/.exec(id)?.[0];
+    return (dictionary().words.get(tid)||'')+' '+StudyJapanese.words(tid);
+  };
   const has=id=>rows.some(r=>r.topics.includes(id));
   function note(C,tid){
     const list=rows.filter(r=>r.topic===tid);
@@ -66,7 +69,7 @@
       panel.querySelector('#term-count').textContent=`匹配 ${visible.length} 条`;
       panel.querySelector('#term-rows').innerHTML=visible.map(({r})=>`<article class="skill-row" data-term="${r.id}">
         <div class="row"><span class="tag p${r.part}">${r.topic}</span><b lang="en">${esc(r.en)}</b></div>
-        <div class="term-names"><span data-script="fixed" lang="zh-Hans">${esc(r.cn)}</span><span data-script="fixed" lang="zh-Hant">${esc(r.hk.join(' / '))}</span></div>
+        <div class="term-names"><span data-script="fixed" lang="zh-Hans">${esc(r.cn)}</span><span data-script="fixed" lang="zh-Hant">${esc(r.hk.join(' / '))}</span>${r.ja&&StudyJapanese.on(C)?`<span class="term-ja" lang="ja" data-script="fixed">${esc(r.ja)}${r.kana?`<small>${esc(r.kana)}</small>`:''}</span>`:''}</div>
         <p>${esc(r.tip)}</p>
         <div class="row">${r.topics.map(k=>`<a class="btn sm" href="#/learn/${k}">${k} 精讲</a>`).join('')}</div>
       </article>`).join('')||'<p class="muted">没有匹配的用词。可切换到全部领域，或简化关键词。</p>';

@@ -1,0 +1,20 @@
+{"title":"ITの構成要素",
+ "terms":[
+  {"zh":"硬件和软件","en":"Hardware and software","ja":"ハードウェアとソフトウェア"},
+  {"zh":"操作系统","en":"Operating system (OS)","ja":"OS（オペレーティングシステム）","alt":["基本ソフトウェア"]},
+  {"zh":"内存","en":"Memory (RAM)","ja":"メモリ","alt":["メモリー","主記憶装置"],"note":"IPA 信息处理考试写「主記憶装置」或「主記憶」。"},
+  {"zh":"固件","en":"Firmware","ja":"ファームウェア"},
+  {"zh":"服务器","en":"Server","ja":"サーバー","alt":["サーバ"]},
+  {"zh":"网络","en":"Network","ja":"ネットワーク","alt":["NW"]},
+  {"zh":"局域网","also":["LAN"],"en":"Local area network (LAN)","ja":"LAN（ローカルエリアネットワーク）","alt":["構内通信網"],"note":"公司网络叫「社内LAN」，Wi-Fi 多写「無線LAN」。"},
+  {"zh":"实用程序","en":"Utility program","ja":"ユーティリティプログラム","alt":["ユーティリティ"],"note":"JIS Q 27001 写「特権的なユーティリティプログラム」。"},
+  {"zh":"虚拟机管理程序","en":"Hypervisor","ja":"ハイパーバイザー","alt":["ハイパーバイザ"]},
+  {"zh":"OSI 模型","en":"OSI model","ja":"OSI参照モデル","kana":"OSIさんしょうモデル"},
+  {"zh":"路由器与交换机","also":["路由器","交换机"],"en":"Router and switch","ja":"ルーターとスイッチ","alt":["ルータとスイッチ"]},
+  {"zh":"预防性维护","en":"Preventive maintenance","ja":"予防保守","kana":"よぼうほしゅ","alt":["予防保全"],"note":"IT 设备多说「予防保守」，工厂设备多说「予防保全」。"},
+  {"zh":"网络图","en":"Network diagram","ja":"ネットワーク構成図","kana":"ネットワークこうせいず","alt":["NW構成図"]},
+  {"zh":"存储设备","en":"Storage device","ja":"ストレージ","alt":["記憶装置"]},
+  {"zh":"系统参数","en":"System parameter","ja":"システムパラメータ","alt":["設定値"],"note":"记录设置值的文件叫「パラメータシート」，审计时可以要来核对。"},
+  {"zh":"防火墙","en":"Firewall","ja":"ファイアウォール","alt":["FW"]},
+  {"zh":"维护记录","en":"Maintenance record","ja":"保守記録","kana":"ほしゅきろく","alt":["点検記録"]}
+ ]}

@@ -1,0 +1,13 @@
+{"title":"事業影響度分析（BIA）",
+ "terms":[
+  {"zh":"业务影响分析","en":"Business impact analysis (BIA)","ja":"事業影響度分析（BIA）","kana":"じぎょうえいきょうどぶんせき","alt":["ビジネスインパクト分析","事業影響分析"]},
+  {"zh":"恢复时间目标","also":["RTO"],"en":"Recovery time objective (RTO)","ja":"目標復旧時間（RTO）","kana":"もくひょうふっきゅうじかん"},
+  {"zh":"恢复点目标","also":["RPO"],"en":"Recovery point objective (RPO)","ja":"目標復旧時点（RPO）","kana":"もくひょうふっきゅうじてん","alt":["目標復旧ポイント"],"note":"末尾是「時点」，RTO 才是「時間」。ISACA 的日文资料写「目標復旧ポイント」。"},
+  {"zh":"最长可容忍停机时间","also":["MTD"],"en":"Maximum tolerable downtime (MTD)","ja":"最大許容停止時間（MTD）","kana":"さいだいきょようていしじかん","note":"日本的 BCP 资料也常用缩写 MTPD，日文说法相同。"},
+  {"zh":"工作恢复时间","also":["WRT"],"en":"Work recovery time (WRT)","ja":"WRT（業務復旧時間）","note":"没有固定译名，多写 WRT 再加说明。单写「業務復旧時間」容易被当成 RTO。"},
+  {"zh":"服务交付目标","also":["SDO"],"en":"Service delivery objective (SDO)","ja":"目標復旧レベル（RLO）","kana":"もくひょうふっきゅうレベル","note":"SDO 是 ISACA 用语，日企很少说。BCP 里「目標復旧レベル」最接近，但不完全相同。"},
+  {"zh":"最大可容忍中断","also":["MTO"],"en":"Maximum tolerable outage (MTO)","ja":"最大停止許容時間（MTO）","kana":"さいだいていしきょようじかん","note":"ISACA 的日文译法，与 MTD 的「最大許容停止時間」只差词序，要看缩写分辨。"},
+  {"zh":"恢复次序","also":["恢复优先次序"],"en":"Recovery priority","ja":"復旧優先順位","kana":"ふっきゅうゆうせんじゅんい","alt":["復旧の優先度"]},
+  {"zh":"依赖","also":["依赖关系"],"en":"Dependency","ja":"依存関係","kana":"いぞんかんけい"},
+  {"zh":"替代方式","en":"Alternate processing","ja":"代替手段","kana":"だいたいしゅだん"}
+ ]}

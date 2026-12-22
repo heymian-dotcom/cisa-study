@@ -1,0 +1,18 @@
+{"title":"ネットワークとエンドポイントのセキュリティ",
+ "terms":[
+  {"zh":"网络分段","en":"Network segmentation","ja":"ネットワークの分離","kana":"ネットワークのぶんり","alt":["ネットワークセグメンテーション"],"note":"「ネットワーク分離」也常专指把办公网与互联网隔开，要看语境。"},
+  {"zh":"隔离区","en":"Demilitarized zone (DMZ)","ja":"DMZ（非武装地帯）"},
+  {"zh":"DMZ","en":"DMZ (demilitarized zone)","ja":"DMZ（非武装地帯）","also":["隔离区（DMZ）"]},
+  {"zh":"防恶意软件","en":"Anti-malware software","ja":"ウイルス対策ソフト","kana":"ウイルスたいさくソフト","alt":["マルウェア対策ソフト"],"also":["防病毒软件"]},
+  {"zh":"Web 应用防火墙","en":"Web application firewall (WAF)","ja":"WAF（Webアプリケーションファイアウォール）","also":["Web 应用防火墙（WAF）","WAF"],"note":"口头读「ワフ」。"},
+  {"zh":"入侵检测系统","en":"Intrusion detection system (IDS)","ja":"侵入検知システム（IDS）","kana":"しんにゅうけんちシステム","also":["IDS"]},
+  {"zh":"入侵防御系统","en":"Intrusion prevention system (IPS)","ja":"侵入防止システム（IPS）","kana":"しんにゅうぼうしシステム","alt":["侵入防御システム"],"also":["IPS"]},
+  {"zh":"入侵检测系统与入侵防御系统","en":"IDS and IPS","ja":"IDS/IPS（侵入検知・防止システム）"},
+  {"zh":"虚拟专用网","en":"Virtual private network (VPN)","ja":"VPN（仮想プライベートネットワーク）","alt":["仮想専用網"],"also":["VPN"]},
+  {"zh":"零信任","en":"Zero trust","ja":"ゼロトラスト"},
+  {"zh":"网络准入控制","en":"Network access control (NAC)","ja":"ネットワークアクセス制御（NAC）","kana":"ネットワークアクセスせいぎょ","also":["网络准入控制（NAC）","NAC"],"note":"把不合格设备先放进隔离网段的做法，日企多叫「検疫ネットワーク」。"},
+  {"zh":"加固","en":"Hardening","ja":"堅牢化","kana":"けんろうか","alt":["要塞化","ハードニング"]},
+  {"zh":"允许清单","en":"Application allowlisting","ja":"許可リスト","kana":"きょかリスト","alt":["ホワイトリスト"],"also":["应用允许清单"],"note":"以前的说法「ホワイトリスト」在公司里仍然常用。"},
+  {"zh":"终端检测与响应","en":"Endpoint detection and response (EDR)","ja":"EDR（エンドポイントでの検知と対応）","also":["EDR"]},
+  {"zh":"纵深防御","en":"Defense in depth","ja":"多層防御","kana":"たそうぼうぎょ","alt":["縦深防御"]}
+ ]}
