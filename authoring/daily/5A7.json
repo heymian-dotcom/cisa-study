@@ -1,0 +1,441 @@
+[
+ {
+  "o": "b",
+  "d": 1,
+  "l": 1,
+  "zh": "医师公会为执业医生办理电子签名证书。职员核对执照和身份证件后批准申请，再由另一系统签发证书。这名职员履行的是哪个角色？",
+  "en": "A medical association arranges e-signature certificates for doctors. A clerk checks each license and identity document and approves the request, and a separate system then issues the certificate. Which role does the clerk perform?",
+  "opts": [
+   [
+    "注册机构",
+    "Registration authority",
+    "核实申请人身份并批准申请，是注册机构的职责。证书颁发机构用自己的私钥签发证书，在这里由另一系统完成，两项职责因此分开。",
+    "Verifying the applicant and approving the request is the registration authority's job. The certificate authority signs with its own private key, which the separate system does here, so the two duties are kept apart."
+   ],
+   [
+    "证书颁发机构",
+    "Certificate authority",
+    "证书颁发机构负责签发和撤销证书。这名职员只核对证件，没有使用签发私钥。",
+    "The certificate authority issues and revokes certificates. This clerk only checks documents and never uses the signing key."
+   ],
+   [
+    "依赖方",
+    "Relying party",
+    "依赖方是验证证书后才信任对方的一方，例如收到医生电子处方的药房。",
+    "A relying party verifies a certificate before trusting the other side, such as a pharmacy that receives a doctor's electronic prescription."
+   ],
+   [
+    "证书持有者",
+    "Certificate holder",
+    "证书持有者是取得证书并保管私钥的人，在这里是执业医生。",
+    "The certificate holder receives the certificate and safeguards the private key. Here that is the doctor."
+   ]
+  ],
+  "refs": [
+   "CRYPTO"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 1,
+  "l": 3,
+  "zh": "一所小型学院只有一名 PKI 管理员，既批准证书申请，也操作签发系统，短期内无法增加人手。哪项补偿控制最有效？",
+  "en": "A small college has only one PKI administrator, who both approves certificate requests and operates the issuing system. No one else can be hired soon. Which compensating control is MOST effective?",
+  "opts": [
+   [
+    "由独立人员核对签发记录与申请资料",
+    "An independent person reconciles issued certificates with approved requests",
+    "审批和签发无法分开时，就要由另一人检查结果，才能发现没有申请依据的证书。其余做法仍然依赖同一名管理员自律。",
+    "When approval and issuance cannot be separated, someone else has to check the outcome in order to find certificates with no supporting request. The other measures still depend on the same administrator behaving properly."
+   ],
+   [
+    "由管理员每月签署遵守 CPS 的声明",
+    "The administrator signs a monthly statement of compliance with the CPS",
+    "声明可提醒责任，但由被检查的人自己作出，发现不了违规签发。",
+    "A statement reminds the administrator of the duty, but it comes from the person being checked and would not reveal improper certificates."
+   ],
+   [
+    "每次签发前由管理员再次输入密码",
+    "The administrator reenters a password before each certificate is issued",
+    "再次验证可防止别人趁机使用已登录的系统，对管理员本人滥用权限没有作用。",
+    "Reauthentication stops someone else from using an open session. It has no effect on misuse by the administrator."
+   ],
+   [
+    "把全部证书的有效期缩短为 90 天",
+    "All certificates are limited to a validity period of 90 days",
+    "较短有效期可限制不当证书的使用时间，但管理员可以再次签发，问题也不会被发现。",
+    "A shorter life limits how long a bad certificate can be used, but the administrator could simply issue another, and nobody would notice."
+   ]
+  ],
+  "refs": [
+   "CRYPTO",
+   "COSO_IC"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 2,
+  "l": 2,
+  "zh": "医院评估一家云端预约服务商。对方说网站证书由知名 CA 签发，所以系统安全可靠。审计师应怎样看待这个说法？",
+  "en": "A hospital is assessing a cloud appointment service. The vendor says its system must be secure because a well-known CA issued its website certificate. How should the auditor regard this claim?",
+  "opts": [
+   [
+    "不能接受，证书只能证明域名归属",
+    "Unacceptable, because a certificate vouches only for the domain",
+    "CA 在签发前核实申请人控制这个域名，没有检查系统怎样保护病人资料。证书有效只支持连接加密和名称相符，系统安全要靠独立报告和测试来判断。",
+    "Before issuing, the CA verified control of the domain. It did not examine how the system protects patient data. A valid certificate supports only an encrypted connection and a matching name. System security has to be judged from independent reports and tests."
+   ],
+   [
+    "不能接受，医院必须自行签发证书",
+    "Unacceptable, because the hospital must issue the certificate itself",
+    "对外网站使用公共 CA 的证书完全正常。改由医院签发，也不会令对方的系统更安全。",
+    "A public CA's certificate is perfectly normal for a public site. Having the hospital issue it would not make the vendor's system any safer."
+   ],
+   [
+    "可以接受，签发前已审查系统安全",
+    "Acceptable, because system security was reviewed before issuance",
+    "CA 核实的是域名控制权，有些证书还会核实机构名称，但不包括应用系统的安全审查。",
+    "A CA verifies control of the domain and, for some certificates, the organization's name. That does not include a security review of the application."
+   ],
+   [
+    "可以接受，知名机构的证书难以伪造",
+    "Acceptable, because certificates from known CAs are hard to forge",
+    "证书难以伪造是事实，因此可以相信域名相符。这与服务商的系统有没有漏洞是两件事。",
+    "It is true that such certificates are hard to forge, so the domain match can be trusted. Whether the vendor's system has weaknesses is a separate matter."
+   ]
+  ],
+  "refs": [
+   "CRYPTO",
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 2,
+  "l": 2,
+  "zh": "航空公司发现自家网站的证书副本被贴在黑客论坛。调查确认私钥没有外泄。怎样回应最合适？",
+  "en": "An airline finds a copy of its website certificate posted on a hacker forum. An investigation confirms that the private key was not exposed. What is the MOST appropriate response?",
+  "opts": [
+   [
+    "记录事件，证书可以继续使用",
+    "Record the event and keep using the certificate",
+    "证书本来就会发给每一个访问网站的浏览器，副本流传不算泄密。冒充航空公司还要有对应的私钥，而私钥没有外泄，此时撤销只会带来不必要的中断。",
+    "A certificate is sent to every browser that visits the site, so a copy in circulation is no secret. Impersonating the airline would also take the matching private key, which was not exposed. Revoking now would only cause needless disruption."
+   ],
+   [
+    "立即撤销证书并更换密钥对",
+    "Revoke the certificate and replace the key pair at once",
+    "私钥泄露时应当这样做。现在流出的只是公开的证书，没有撤销的理由。",
+    "This is right when a private key is compromised. Here only the public certificate has circulated, so there is no reason to revoke."
+   ],
+   [
+    "更换网站域名并通知全部乘客",
+    "Change the domain name and notify all passengers",
+    "域名没有受到影响。更换域名反而会让乘客难以分辨真假网站。",
+    "The domain is unaffected. Changing it would only make it harder for passengers to tell the real site from a fake."
+   ],
+   [
+    "关闭网站，直到论坛删除副本",
+    "Close the site until the forum removes the copy",
+    "副本能否删除不影响网站安全，任何人随时可以从网站再次取得同一张证书。",
+    "Removing the copy would not affect security. Anyone can obtain the same certificate from the site at any time."
+   ]
+  ],
+  "refs": [
+   "CRYPTO",
+   "NIST_IR"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 3,
+  "l": 2,
+  "zh": "证券公司的系统在每天 0、6、12、18 时下载证书撤销列表，其余时间只用已下载的版本。某证书在 13:20 撤销，CA 同时公布新列表。系统还会继续接受该证书多久？",
+  "en": "A brokerage system downloads the certificate revocation list at 00:00, 06:00, 12:00 and 18:00 each day and otherwise relies on the copy it has. A certificate is revoked at 13:20, and the CA publishes a new list at the same moment. How much longer will the system accept the certificate?",
+  "opts": [
+   [
+    "4 小时 40 分",
+    "4 hours 40 minutes",
+    "系统手上是 12:00 的列表，要到 18:00 才取得新版。由 13:20 到 18:00 是 4 小时 40 分。CA 公布得再快，依赖方不更新，空档就仍然存在。",
+    "The system holds the 12:00 list and gets a new one only at 18:00. From 13:20 to 18:00 is 4 hours 40 minutes. However quickly the CA publishes, the gap stays until the relying party updates its copy."
+   ],
+   [
+    "1 小时 20 分",
+    "1 hour 20 minutes",
+    "这是由上次下载的 12:00 到撤销的 13:20，算的是过去的时间，不是撤销后的空档。",
+    "This is the time from the last download at 12:00 to the revocation at 13:20. It looks backward and does not measure the gap after revocation."
+   ],
+   [
+    "6 小时",
+    "6 hours",
+    "6 小时是完整的更新周期。只有证书在刚下载完列表后便撤销，空档才会接近这个长度。",
+    "Six hours is the full update cycle. The gap would be that long only if the certificate were revoked right after a download."
+   ],
+   [
+    "10 小时 40 分",
+    "10 hours 40 minutes",
+    "这是算到半夜 0 时的结果，漏看了 18:00 还有一次下载。",
+    "This counts to midnight and overlooks the download at 18:00."
+   ]
+  ],
+  "refs": [
+   "CRYPTO"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 3,
+  "l": 2,
+  "zh": "铁路售票系统用 OCSP 逐张查询证书状态，并设定查询没有回应时照样放行。审计师最应指出哪种后果？",
+  "en": "A rail ticketing system checks certificate status through OCSP and is set to accept a certificate when no response comes back. Which consequence should the auditor point out?",
+  "opts": [
+   [
+    "查询中断时，已撤销的证书仍会被接受",
+    "During an outage, revoked certificates would still be accepted",
+    "没有回应便放行，等于在中断期间不查撤销状态，攻击者甚至可以故意阻断查询。这样设定保住了售票服务，管理层要知道并接受这项代价，或加上备用的撤销列表。",
+    "Accepting on no response means that revocation is not checked during an outage, and an attacker might even block the query on purpose. The setting keeps ticketing available. Management should know and accept that price, or add a CRL as backup."
+   ],
+   [
+    "查询中断时，有效的证书会全部被拒绝",
+    "During an outage, all valid certificates would be rejected",
+    "这是设定为没有回应便拒绝时的后果，会影响可用性。这个系统的设定刚好相反。",
+    "This follows from rejecting when there is no response, which hurts availability. This system is set the other way."
+   ],
+   [
+    "查询中断时，过期的证书会恢复有效",
+    "During an outage, expired certificates would become valid again",
+    "有效期写在证书上，由系统自行核对，不依赖 OCSP 查询。",
+    "The validity period is written on the certificate and checked by the system itself, with no need for OCSP."
+   ],
+   [
+    "查询中断时，CA 会暂停签发新的证书",
+    "During an outage, the CA would stop issuing new certificates",
+    "状态查询与签发是两项服务。查询服务中断，不会令 CA 停止签发。",
+    "Status checking and issuance are separate services. An outage in one does not make the CA stop issuing."
+   ]
+  ],
+  "refs": [
+   "CRYPTO"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 4,
+  "l": 1,
+  "zh": "市图书馆的网站因证书过期停摆半天。续期日期原来只记在一名已离职员工的表格里。哪项措施最能防止再次发生？",
+  "en": "A city library's website was down for half a day because its certificate had expired. The renewal date had been kept only in a spreadsheet belonging to an employee who has since left. Which measure would BEST prevent this from happening again?",
+  "opts": [
+   [
+    "建立证书清单并自动续期",
+    "Keep a certificate inventory and automate renewal",
+    "清单让每张证书都有登记和负责人，自动续期则不再依赖某个人记得日期。每天浏览网站只能在停摆后较快发现。",
+    "An inventory gives every certificate a record and an owner, and automated renewal no longer depends on one person's memory. Visiting the site daily only finds the outage sooner."
+   ],
+   [
+    "购买有效期为三年的证书",
+    "Buy certificates that are valid for three years",
+    "公共网站证书的最长有效期已缩短到 200 天，并会继续缩短，买不到三年期的证书。",
+    "The maximum life of public website certificates has already dropped to 200 days and will keep shrinking, so three-year certificates are not available."
+   ],
+   [
+    "改用图书馆自签名的证书",
+    "Switch to certificates the library signs itself",
+    "自签名证书同样会到期，而且读者的浏览器会显示警告，不适合对外网站。",
+    "Self-signed certificates expire too, and visitors' browsers would show warnings. They do not suit a public site."
+   ],
+   [
+    "安排值班人员每天浏览网站",
+    "Have duty staff visit the website every day",
+    "这属于事后发现，证书过期后网站已经停摆，未能防止事件。",
+    "This detects the problem after the fact. By then the certificate has expired and the site is already down."
+   ]
+  ],
+  "refs": [
+   "CRYPTO",
+   "ITSM"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 4,
+  "l": 3,
+  "zh": "渡轮公司的售票服务器被入侵，私钥可能外泄。团队重装服务器，沿用原来的密钥对取得新证书，并撤销旧证书。最严重的问题是什么？",
+  "en": "A ferry company's ticketing server was breached, and its private key may have been exposed. The team rebuilt the server, obtained a new certificate for the existing key pair and revoked the old certificate. What is the MOST serious problem?",
+  "opts": [
+   [
+    "原私钥配上新证书仍可冒充网站",
+    "The old private key still works with the new certificate",
+    "新证书绑定的仍是同一把公钥。攻击者若已取得对应的私钥，拿到公开的新证书便能继续冒充售票网站，撤销旧证书就失去意义。应先产生新的密钥对，再用它申请证书。",
+    "The new certificate is bound to the same public key. An attacker who took the matching private key can pair it with the new certificate, which is public, and go on impersonating the ticketing site. Revoking the old certificate then achieves nothing. A new key pair should be generated before requesting the certificate."
+   ],
+   [
+    "旧证书没有等到期满便已撤销",
+    "The old certificate was revoked before it reached expiry",
+    "怀疑私钥外泄时，应当立即撤销。等到期满才处理，反而会让冒用者继续使用。",
+    "Revoking at once is correct when a key may be exposed. Waiting for expiry would let an impostor go on using it."
+   ],
+   [
+    "新证书没有改由另一家 CA 签发",
+    "The new certificate was not obtained from a different CA",
+    "这次外泄的是公司自己的私钥，CA 没有出问题，换一家签发不会增加保护。",
+    "It was the company's own key that leaked, and the CA was not at fault. Changing CAs adds no protection."
+   ],
+   [
+    "服务器重装后没有更换网站域名",
+    "The site kept its domain name after the server was rebuilt",
+    "域名没有失守。更换域名会令乘客混淆，也解决不了私钥外泄。",
+    "The domain was not compromised. A new name would confuse passengers and would not fix the exposed key."
+   ]
+  ],
+  "refs": [
+   "CRYPTO",
+   "NIST_IR"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 5,
+  "l": 1,
+  "zh": "港务局的投标网站供世界各地的供应商使用，供应商的电脑不受港务局管理。网站应使用哪种证书？",
+  "en": "A port authority's tender website is used by suppliers around the world, whose computers the authority does not manage. Which type of certificate should the site use?",
+  "opts": [
+   [
+    "由公共 CA 签发的证书",
+    "One issued by a public CA",
+    "供应商的浏览器已预先信任公共 CA 的根证书，打开网站便能验证。内部 CA 的根证书要逐台安装，而港务局管不到这些电脑。",
+    "Suppliers' browsers already trust the root certificates of public CAs, so they can verify the site immediately. An internal CA's root would have to be installed on each computer, and the authority does not manage them."
+   ],
+   [
+    "由港务局内部 CA 签发的证书",
+    "One issued by the authority's internal CA",
+    "内部 CA 适合员工系统，因为公司可以把根证书装到自己的设备上，对外部供应商行不通。",
+    "An internal CA suits staff systems, because the organization can install the root certificate on its own devices. That is not feasible for outside suppliers."
+   ],
+   [
+    "由网站服务器自签名的证书",
+    "One signed by the web server itself",
+    "自签名证书没有第三方担保，浏览器会发出警告，一般只用于测试。",
+    "A self-signed certificate has no third party behind it, and browsers warn about it. It is generally used only for testing."
+   ],
+   [
+    "由每家供应商签发的证书",
+    "One issued by each supplier",
+    "这张证书要证明的是港务局网站的身份，由使用者自行签发起不了证明作用。",
+    "The certificate must establish the identity of the authority's site. One issued by its users would prove nothing."
+   ]
+  ],
+  "refs": [
+   "CRYPTO"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 3,
+  "zh": "电力公司用内部根 CA 支持 4,000 个智能电表的证书。调查证实根 CA 的私钥已被复制。哪项补救最彻底？",
+  "en": "An electricity company's internal root CA supports the certificates in 4,000 smart meters. An investigation confirms that the root CA's private key has been copied. Which response addresses the problem MOST fully?",
+  "opts": [
+   [
+    "建立新的根 CA 并更换全部证书",
+    "Set up a new root CA and replace all the certificates",
+    "根私钥是整条信任链的起点。攻击者能用它签发看似有效的中间 CA 和电表证书，因此旧根以下的证书都不再可信，设备也要移除对旧根的信任。",
+    "The root key is where the whole chain of trust begins. The attacker can use it to issue intermediate and meter certificates that look valid, so nothing under the old root can be trusted. Devices must also stop trusting that root."
+   ],
+   [
+    "撤销私钥被复制后签发的证书",
+    "Revoke the certificates issued after the key was copied",
+    "攻击者自行签发的证书不会出现在公司记录里，只撤销已知的证书会有遗漏。",
+    "Certificates the attacker creates will not appear in the company's records, so revoking known ones leaves gaps."
+   ],
+   [
+    "保留根 CA，只更换中间 CA 密钥",
+    "Keep the root CA and replace only the intermediate CA keys",
+    "只有中间 CA 失守时可以这样做。现在根私钥已外泄，攻击者随时能造出新的中间 CA。",
+    "This works when only an intermediate CA is compromised. With the root key exposed, the attacker can create new intermediate CAs at will."
+   ],
+   [
+    "缩短证书有效期，并加强监测",
+    "Shorten certificate validity and step up monitoring",
+    "两项措施平时都有益处，但攻击者仍握有根私钥，签发的证书照样会通过验证。",
+    "Both are worthwhile in normal times. The attacker still holds the root key, however, and certificates made with it would keep verifying."
+   ]
+  ],
+  "refs": [
+   "CRYPTO",
+   "NIST_IR"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 6,
+  "l": 2,
+  "zh": "工程顾问公司让每名员工用同一对密钥签署图纸和解密文件，并保留私钥副本，以便员工离职后打开文件。怎样改进最合适？",
+  "en": "An engineering consultancy gives each employee one key pair for both signing drawings and decrypting files. It keeps copies of the private keys so that files can be opened after people leave. What is the BEST improvement?",
+  "opts": [
+   [
+    "分用两对密钥，只备份解密私钥",
+    "Use two key pairs and back up only the decryption key",
+    "解密密钥有备份，公司才不会失去文件。签名私钥只由本人控制，签署人才难以否认。同一对密钥无法同时满足这两个相反的要求。",
+    "A backup of the decryption key keeps the company from losing its files. A signing key held only by its owner makes the signature hard to deny. One key pair cannot meet both of these opposing needs."
+   ],
+   [
+    "停止备份私钥，全部由员工保管",
+    "Stop the backups and leave every private key with its owner",
+    "这样有利于不可否认，但员工离职或遗失密钥后，加密文件便打不开。",
+    "This helps nonrepudiation, but if an employee leaves or loses the key, the encrypted files can no longer be opened."
+   ],
+   [
+    "继续备份，副本改由人力资源保管",
+    "Continue the backups but move the copies to human resources",
+    "保管部门改变了，签名私钥仍有第二个人能用，签署人依然可以否认。",
+    "The custodian changes, but someone else could still use the signing key, so the signer could still deny signing."
+   ],
+   [
+    "沿用一对密钥，每年重新签发证书",
+    "Keep the single key pair and reissue certificates each year",
+    "每年换证书可限制有效时间，但私钥副本仍在公司手上，没有触及问题。",
+    "Annual reissue limits the validity period. The company would still hold copies of the private keys, so the problem is untouched."
+   ]
+  ],
+  "refs": [
+   "CRYPTO"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 6,
+  "l": 3,
+  "zh": "租赁公司拿出一份电子合同，签名可以验证。客户的签名证书两年前已撤销，客户声称合同在撤销之后才签。哪项证据最能证明签署时证书仍然有效？",
+  "en": "A leasing company produces an electronic contract whose signature verifies. The customer's signing certificate was revoked two years ago, and the customer claims that the contract was signed after that. Which evidence BEST shows that the certificate was still valid at signing?",
+  "opts": [
+   [
+    "签署时加上的第三方可信时间戳",
+    "A trusted third-party timestamp added at signing",
+    "争议在于签署的时间。可信时间戳由独立机构签发，把合同与某一刻绑定，再与撤销日期比较便有答案。公司电脑上的日期可由公司自行更改。",
+    "The dispute is about when the contract was signed. A trusted timestamp comes from an independent party and ties the contract to a moment, which can then be compared with the revocation date. The company could alter dates on its own computer."
+   ],
+   [
+    "租赁公司电脑上的文件修改日期",
+    "The file's modified date on the leasing company's computer",
+    "文件日期取决于电脑时钟，容易更改，又由争议的一方提供，证明力弱。",
+    "File dates depend on the computer clock, are easily changed and come from a party to the dispute, so they carry little weight."
+   ],
+   [
+    "合同文件目前的 SHA-256 哈希值",
+    "The current SHA-256 hash value of the contract file",
+    "哈希值可用来确认内容有没有改动，不包含任何关于签署时间的信息。",
+    "A hash value helps to confirm that content is unchanged. It holds no information about when the file was signed."
+   ],
+   [
+    "客户现任签署人的新签名证书",
+    "The new certificate of the customer's present signer",
+    "新证书说明现在由谁签署，与两年前那张证书何时使用没有关系。",
+    "The new certificate shows who signs now. It has no bearing on when the old one was used."
+   ]
+  ],
+  "refs": [
+   "CRYPTO",
+   "FORENSICS"
+  ]
+ }
+]

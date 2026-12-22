@@ -39,44 +39,6 @@
  },
  {
   "f": "A",
-  "o": "c",
-  "d": 4,
-  "l": 2,
-  "zh": "广播公司统计了一年的软件质量成本：培训和设计评审 8 万元，测试 45 万元，上线前返工 95 万元，上线后故障 12 万元。数据最支持哪项改进？",
-  "en": "A broadcaster's software quality costs for one year were $80,000 for training and design reviews, $450,000 for testing, $950,000 for rework before release and $120,000 for failures after release. Which improvement do the figures BEST support?",
-  "opts": [
-   [
-    "加强需求和设计阶段的评审",
-    "Strengthen reviews of requirements and design",
-    "上线后故障很少，说明测试已经拦下多数缺陷，钱主要花在返工上。把错误消灭在需求和设计阶段，才能减少返工，测试做得再多也只是继续找出缺陷。",
-    "Few failures after release suggest that testing already catches most defects, and the money goes into rework. Preventing errors in requirements and design reduces that rework, while more testing would only keep finding defects."
-   ],
-   [
-    "增加上线前系统测试的轮次",
-    "Add more rounds of system testing before release",
-    "上线后故障成本很高时，这样做有帮助。现在缺陷大多已在上线前找到，再加测试不会减少返工。",
-    "This would help if failures after release were costly. Most defects are already found before release, so extra testing would not reduce rework."
-   ],
-   [
-    "扩充上线后的技术支持团队",
-    "Expand the technical support team after release",
-    "支持团队处理的是上线后故障，这一类只有 12 万元，是四类中较小的一笔。",
-    "A support team deals with failures after release, and that category is only $120,000, one of the smaller amounts."
-   ],
-   [
-    "削减培训开支来抵消返工费",
-    "Cut training to offset the cost of rework",
-    "培训属于预防投入，本来就只有很小一部分。再削减，进入开发的错误会更多，返工费还会上升。",
-    "Training is a prevention cost and is already small. Cutting it would let more errors into development and push rework costs higher."
-   ]
-  ],
-  "refs": [
-   "SDLC",
-   "COBIT"
-  ]
- },
- {
-  "f": "A",
   "o": "d",
   "d": 6,
   "l": 3,
@@ -114,45 +76,7 @@
   ]
  },
  {
-  "f": "B",
-  "o": "a",
-  "d": 2,
-  "l": 2,
-  "zh": "制药实验室的质量保证人员集体离职，首席信息官请内部审计代做一年的项目质量审查。审计主管最应提出什么顾虑？",
-  "en": "All quality assurance staff at a pharmaceutical laboratory have resigned, and the CIO asks internal audit to perform the project quality reviews for a year. What should be the audit manager's PRIMARY concern?",
-  "opts": [
-   [
-    "审计人员日后难以客观评价这部分工作",
-    "Auditors could not later evaluate this work objectively",
-    "质量审查是管理层的职责。审计人员代做之后，再去审计质量保证，就等于评价自己的工作，这一点比人手或专业问题更根本。",
-    "Quality reviews are a management duty. If auditors perform them and later audit quality assurance, they would be judging their own work, which matters more than staffing or skills."
-   ],
-   [
-    "审计人员对实验室项目的了解可能不足",
-    "Auditors may know too little about laboratory projects",
-    "能力不足可以靠培训或外聘专家弥补。即使审计人员很懂实验室项目，角色冲突仍然存在。",
-    "A skills gap can be closed by training or outside experts. The conflict of roles would remain even if the auditors knew laboratory projects well."
-   ],
-   [
-    "年度审计计划的其他项目可能要延后",
-    "Other engagements in the annual audit plan may be delayed",
-    "占用工时要向审计委员会说明，但这是资源安排问题，调整计划便可处理。",
-    "The use of audit hours should be explained to the audit committee, but this is a resource issue that can be handled by adjusting the plan."
-   ],
-   [
-    "质量审查记录可能分散在两个部门保管",
-    "Quality review records may be split between two departments",
-    "记录分散会带来不便，约定保管办法即可解决，不影响审计结论的可信程度。",
-    "Split records are inconvenient, but an agreed filing arrangement solves that. They do not affect the credibility of audit conclusions."
-   ]
-  ],
-  "refs": [
-   "ITAF1002",
-   "ITAF1003"
-  ]
- },
- {
-  "f": "B",
+  "f": "A",
   "o": "c",
   "d": 5,
   "l": 2,
@@ -190,41 +114,117 @@
   ]
  },
  {
-  "f": "C",
-  "o": "b",
-  "d": 3,
+  "f": "B",
+  "o": "c",
+  "d": 4,
   "l": 3,
-  "zh": "地铁公司的票价程序曾多次算错换乘优惠。团队查明原因后，修改了测试标准并培训人员。哪项证据最能说明纠正措施有效？",
-  "en": "A metro operator's fare program repeatedly miscalculated transfer discounts. The team found the cause, revised the test standard and trained staff. Which evidence BEST shows that the corrective action worked?",
+  "zh": "广播公司两年来每年花 60 万元做培训、评审和测试，上线后的故障费用由 90 万元降到 10 万元。财务总监说故障已经很少，提议把这 60 万元减到 20 万元。这个理由最大的漏洞是什么？",
+  "en": "For two years a broadcaster has spent $600,000 a year on training, reviews and testing, and the cost of failures after release has dropped from $900,000 to $100,000. The CFO argues that failures are now rare and proposes cutting the $600,000 to $200,000. What is the MOST serious flaw in this argument?",
   "opts": [
    [
-    "此后各版本没有再出现同类计算错误",
-    "Later releases have shown no more errors of the same type",
-    "纠正措施的目的是防止同类错误再次发生，所以要看后来的结果。标准已修改、人员已受训，只说明措施做过。",
-    "Corrective action is meant to stop the same error from recurring, so later results are what count. A revised standard and completed training show only that the action was taken."
+    "故障减少可能正是这些投入的成果",
+    "The drop in failures may be the result of this very spending",
+    "预防和检查做得好，故障自然少。把低故障当作削减的理由，是假定少做这些工作以后结果仍然不变，原来的故障费用很可能回升。",
+    "Good prevention and checking lead to few failures. Treating low failures as grounds for cuts assumes that results will hold once this work is scaled back, and the earlier costs could well return."
    ],
    [
-    "新的测试标准已获批准并向全员发布",
-    "The new test standard was approved and issued to all staff",
-    "批准和发布说明措施已经落实到文件，但看不出团队有没有照做，也看不出错误是否减少。",
-    "Approval and issue show that the measure exists on paper. They do not show whether teams apply it or whether errors have fallen."
+    "故障费用没有把上线前的返工计算在内",
+    "The failure cost leaves out rework done before release",
+    "返工属于内部失败成本，完整分析时应当一并列出。即使补上，也改变不了因果被忽略的问题。",
+    "Rework is an internal failure cost and belongs in a full analysis. Adding it would not fix the overlooked link between spending and results."
    ],
    [
-    "原有的错误已改正并通过重新测试",
-    "The original errors were fixed and passed retesting",
-    "重测通过说明这几个错误已经改正，属于改正缺陷，不能说明以后不会再犯。",
-    "Passing the retest shows that these particular errors were corrected. That is correction, and it says nothing about recurrence."
+    "两年的数据太少，看不出费用变化的趋势",
+    "Two years of data are too few to show a trend in cost",
+    "更多数据能令估计更稳妥。由 90 万元降到 10 万元已是明显变化，真正要问的是变化从何而来。",
+    "More data would make the estimate firmer. A fall from $900,000 to $100,000 is already clear, and the real question is what caused it."
    ],
    [
-    "全体开发人员都已完成培训并通过考核",
-    "All developers completed the training and passed the test",
-    "考核说明人员学过相关内容。学过之后，实际工作中的错误有没有减少，仍要用产品结果来证明。",
-    "Passing the test shows that people learned the material. Whether errors have fallen in real work must still be shown by product results."
+    "培训和测试属于不同类别，不应合并比较",
+    "Training and testing are different categories and should not be combined",
+    "培训是预防，测试是评估，分开列示有助于决定先减哪一项。分类不影响整体论证是否成立。",
+    "Training is prevention and testing is appraisal, so separate figures would help to choose what to trim. Classification does not decide whether the argument holds."
    ]
   ],
   "refs": [
    "SDLC",
    "COBIT"
+  ]
+ },
+ {
+  "f": "B",
+  "o": "a",
+  "d": 2,
+  "l": 2,
+  "zh": "制药实验室的质量保证主管认为，样品系统有严重缺陷，应暂缓明天的上线。项目经理不同意，坚持如期进行。质量保证主管最应怎样做？",
+  "en": "The quality assurance manager at a pharmaceutical laboratory believes that a sample system has a serious defect and that tomorrow's launch should be postponed. The project manager disagrees and insists on the date. What should the quality assurance manager do?",
+  "opts": [
+   [
+    "把发现和建议上报项目以外的管理层决定",
+    "Escalate the finding and advice to management outside the project",
+    "质量保证的职责是独立提出问题，项目经理受工期压力影响，不能有最后决定权。争议要交给项目以外有权的人，由其衡量风险后决定。",
+    "Quality assurance exists to raise problems independently, and a project manager under deadline pressure should not have the last word. Someone with authority outside the project should weigh the risk and decide."
+   ],
+   [
+    "尊重项目经理的决定，并把意见记录存档",
+    "Accept the project manager's decision and file the objection",
+    "存档可以留下痕迹，但有权决定的人并不知道存在严重缺陷，系统明天就会带着它上线。",
+    "Filing leaves a trail, but those with authority would not know about the serious defect, and the system would launch with it tomorrow."
+   ],
+   [
+    "直接封锁发布权限，直到缺陷修好为止",
+    "Block the release access directly until the defect is fixed",
+    "质量保证负责评价和建议。除非管理层事先授权，自行封锁上线等于替业务承担决定，还可能忽略延后带来的损失。",
+    "Quality assurance evaluates and advises. Unless management has delegated that power, blocking the launch takes over a business decision and may ignore the cost of delay."
+   ],
+   [
+    "与项目经理商量，把缺陷等级降低后上线",
+    "Agree with the project manager on a lower rating and launch",
+    "等级应当反映缺陷的实际影响。为了赶上日期而改低等级，会令管理层得到错误的信息。",
+    "A rating should reflect the actual effect of the defect. Lowering it to meet a date gives management false information."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "ITAF1002"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "b",
+  "d": 3,
+  "l": 2,
+  "zh": "地铁公司的软件团队订有缺陷目标，也按标准开发和测试，每月把缺陷数与目标比较。两年来数字一直超标，报告归档后，标准和培训都没有改变。质量循环缺了哪一步？",
+  "en": "A metro operator's software team has a defect target, develops and tests to its standards and compares defect counts with the target every month. The counts have exceeded it for two years. The reports are filed, and neither the standards nor the training has changed. Which step of the quality cycle is missing?",
+  "opts": [
+   [
+    "改进，没有找出原因并调整做法",
+    "Act: causes are not found, and practice does not change",
+    "目标、执行和比较都有，唯独没有根据结果采取行动。不分析原因，也不修改标准或培训，同样的偏差就会每月重现。",
+    "Targets, execution and comparison are all in place, but nothing is done with the results. Without finding causes and changing standards or training, the same deviation returns each month."
+   ],
+   [
+    "策划，没有定出可以衡量的目标",
+    "Plan: no measurable objective has been set",
+    "策划要定出目标和标准。团队已有缺陷目标，每月才能得出超标的结论。",
+    "Planning sets objectives and standards. The team already has a defect target, which is why it can tell that the counts are too high."
+   ],
+   [
+    "实施，没有按既定标准开发和测试",
+    "Do: development and testing do not follow the standards",
+    "实施是照标准工作。现有资料显示团队照做，数字仍然超标，反而说明标准本身可能要改。",
+    "This step is working to the standard. The team does so and still misses the target, which suggests that the standards themselves may need to change."
+   ],
+   [
+    "检查，没有把缺陷数据与目标比较",
+    "Check: defect data is not compared with the target",
+    "检查就是用数据对照目标，团队每月都做。问题出在比较之后，报告只是归档。",
+    "Checking means comparing data with the target, which happens every month. The gap comes afterward, when the reports are simply filed."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "SDLC"
   ]
  },
  {

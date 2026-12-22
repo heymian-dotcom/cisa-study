@@ -1,0 +1,439 @@
+[
+ {
+  "o": "a",
+  "d": 1,
+  "l": 1,
+  "zh": "航空公司的货运办公楼因燃气泄漏封闭三天，IT 系统运作正常。员工怎样在别处继续处理货单，应写在哪份文件里？",
+  "en": "An airline's cargo office is closed for three days because of a gas leak, while IT systems work normally. Which document should explain how staff continue to process shipments from another place?",
+  "opts": [
+   [
+    "业务连续性计划",
+    "Business continuity plan",
+    "关键业务在中断期间怎样继续做，由业务连续性计划说明，大楼封闭这类没有 IT 故障的情况也包括在内。灾难恢复计划只管恢复系统。",
+    "The business continuity plan explains how critical work goes on during a disruption, including events with no IT failure such as a closed building. The disaster recovery plan deals only with restoring systems."
+   ],
+   [
+    "灾难恢复计划",
+    "Disaster recovery plan",
+    "灾难恢复计划说明怎样恢复 IT 系统和数据。这里系统一直正常，不需要启动它。",
+    "The disaster recovery plan explains how to restore IT systems and data. Here the systems never stopped, so it is not needed."
+   ],
+   [
+    "应急响应计划",
+    "Emergency response plan",
+    "应急响应计划处理眼前的危险，例如疏散大楼和通知燃气公司，不说明其后三天怎样办公。",
+    "The emergency response plan handles the immediate danger, such as evacuating the building and calling the gas company. It does not cover how to work for the next three days."
+   ],
+   [
+    "安全事件响应计划",
+    "Security incident response plan",
+    "这份计划处理入侵、数据泄露等信息安全事件，燃气泄漏不属于它的范围。",
+    "This plan handles information security events such as intrusions and data leaks. A gas leak is outside its scope."
+   ]
+  ],
+  "refs": [
+   "ISO22301"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 1,
+  "l": 2,
+  "zh": "珠宝批发商的系统停用两天，改用纸质单据出货。为了加快速度，公司暂停了大额出货的双人批准。系统恢复后，单据已全部补录。接下来哪项跟进最重要？",
+  "en": "A jewelry wholesaler's system was down for two days and it shipped with paper forms. To save time, the company suspended the rule that two people approve large shipments. All forms have since been entered. Which follow-up is MOST important?",
+  "opts": [
+   [
+    "把大额出货逐笔与订单和收款核对",
+    "Check each large shipment against its order and payment",
+    "手工期间失去了关键批准，可能有人发出没有订单支持的货物。录入完整只说明记录齐全，逐笔核对才知道出货是否正当。今后手工处理也要保留双人批准。",
+    "Without the key approval, goods may have left with no order behind them. Complete entry shows only that records exist, while matching shows whether each shipment was legitimate. Dual approval should stay in force in future manual work."
+   ],
+   [
+    "请主管在大额出货单据上补签批准",
+    "Have managers sign the forms for large shipments afterward",
+    "补签让文件看来齐全，货物却早已发出。没有核对就签名，会掩盖控制曾经失效。",
+    "Late signatures make the paperwork look complete after the goods have gone. Signing without checking would hide the fact that the control failed."
+   ],
+   [
+    "再抽查一次单据，确认录入没有遗漏",
+    "Sample the forms again to confirm that none was missed",
+    "录入是否完整值得核对，连续编号可以帮上忙。但它查不出已录入却不该发出的货物。",
+    "Completeness is worth checking, and numbered forms help. It would not reveal shipments that were entered but should never have gone out."
+   ],
+   [
+    "统计停用两天造成的销售损失总额",
+    "Work out the total sales lost during the two days",
+    "损失数字可用于保险理赔和改进计划，不能说明大额出货是否正当。",
+    "The figure is useful for an insurance claim and for improving the plan. It says nothing about whether the large shipments were proper."
+   ]
+  ],
+  "refs": [
+   "ISO22301",
+   "COSO_IC"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 2,
+  "zh": "网络大学完成了业务影响分析，管理层也认可结果：考试平台最多停 1 天。业务连续性项目的下一步应是什么？",
+  "en": "An online university has finished its business impact analysis, and management accepts the result that the exam platform can be down for no more than 1 day. What should the continuity project do NEXT?",
+  "opts": [
+   [
+    "提出可行的连续性策略，交管理层选择",
+    "Propose workable continuity strategies for management to choose from",
+    "已知能停多久，就要比较备用平台、改期或线下考试等办法的成本和效果。策略定了，各部门才知道步骤该怎样写。",
+    "With the time limit known, the project can compare the cost and effect of options such as a backup platform, rescheduling or in-person exams. Departments can write their steps only after the strategy is chosen."
+   ],
+   [
+    "请各部门写出系统停用时的详细步骤",
+    "Ask departments to write detailed steps for use during an outage",
+    "这是策略批准之后的工作。还没决定用备用平台还是线下考试，写出的步骤很可能要重来。",
+    "This follows approval of the strategy. Without knowing whether exams will move to a backup platform or a classroom, the steps would probably need rewriting."
+   ],
+   [
+    "召集各院系按考试情境进行全面演练",
+    "Bring all faculties together for a full exercise on an exam scenario",
+    "演练用来检验写好的计划。现在还没有策略和计划，没有东西可以检验。",
+    "Exercises test a plan that has been written. There is no strategy or plan yet, so there is nothing to test."
+   ],
+   [
+    "购买营业中断保险，弥补停考的损失",
+    "Buy business interruption insurance to cover the loss from canceled exams",
+    "保险能补偿部分损失，但不能让学生按时考试，只能在策略之外作为补充。",
+    "Insurance can compensate for some of the loss, but it does not let students sit their exams. It can only supplement a strategy."
+   ]
+  ],
+  "refs": [
+   "ISO22301"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 2,
+  "zh": "印刷厂新任的业务连续性协调人没有预算，各部门也不愿提供资料，因为公司从未发布过有关政策。协调人首先应做什么？",
+  "en": "The new business continuity coordinator at a printing company has no budget, and departments will not share information because the company has never issued a policy on the subject. What should the coordinator do FIRST?",
+  "opts": [
+   [
+    "取得高级管理层批准的政策和资源",
+    "Obtain a policy and resources approved by senior management",
+    "没有政策和授权，部门没有义务配合，分析也做不下去。先取得支持和范围，再开始业务影响分析。",
+    "Without a policy and authority, departments have no duty to cooperate and the analysis would stall. Support and scope come first, followed by the business impact analysis."
+   ],
+   [
+    "逐个部门进行业务影响分析的访谈",
+    "Interview each department for the business impact analysis",
+    "业务影响分析是取得授权之后的一步。现在部门不愿配合，得到的资料会残缺不全。",
+    "The business impact analysis comes after authority is obtained. Departments are unwilling now, so the information would be incomplete."
+   ],
+   [
+    "参考同行的计划，先写出一份初稿",
+    "Draft a plan based on those of similar companies",
+    "同行的关键业务和承受能力不同。没有分析就动笔，等于猜测哪些业务重要。",
+    "Other companies have different critical processes and limits. Writing without an analysis means guessing which processes matter."
+   ],
+   [
+    "组织一次桌面推演，引起各部门重视",
+    "Hold a tabletop exercise to win the departments' attention",
+    "推演能提高意识，但现在没有计划可以推演，也不能代替管理层授权。",
+    "An exercise can raise awareness, but there is no plan to walk through yet, and it cannot replace authority from management."
+   ]
+  ],
+  "refs": [
+   "ISO22301",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 3,
+  "l": 1,
+  "zh": "港口的报关系统停用时，要靠人工处理报关单。这套人工步骤最适合由谁编写？",
+  "en": "When a port's customs clearance system is down, declarations must be handled by hand. Who is BEST placed to write the manual procedures?",
+  "opts": [
+   [
+    "报关业务部门",
+    "The customs clearance department",
+    "报关部门最清楚单据、批准和先后次序，也要亲自执行。协调人可以提供格式和跟进进度，但不掌握业务细节。",
+    "This department knows the documents, approvals and sequence best and will carry out the work. The coordinator can supply a format and track progress but does not know the details."
+   ],
+   [
+    "业务连续性协调人",
+    "The business continuity coordinator",
+    "协调人推动各部门按时完成，并检查内容是否一致，不负责代写业务步骤。",
+    "The coordinator keeps departments on schedule and checks consistency. Writing business steps for them is not the role."
+   ],
+   [
+    "IT 灾难恢复小组",
+    "The IT disaster recovery team",
+    "该小组负责恢复报关系统。系统停用期间怎样处理单据，属于业务部门的工作。",
+    "This team restores the clearance system. Handling documents while it is down is the work of the business."
+   ],
+   [
+    "内部审计部门",
+    "The internal audit department",
+    "审计可以评价步骤是否可行。若由审计编写，日后就难以客观评价。",
+    "Audit can assess whether the procedures are workable. Writing them would impair its objectivity in a later review."
+   ]
+  ],
+  "refs": [
+   "ISO22301",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 3,
+  "l": 2,
+  "zh": "水族馆的计划规定，遇到“严重中断”就要启动。上月售票系统停机，IT 认为几小时能修好，不算严重，票务部认为已经很严重，争论了三小时。哪项修改最能防止这种情况？",
+  "en": "An aquarium's plan is to be activated in a 'serious disruption.' When the ticketing system went down last month, IT said that it could be fixed within hours and was not serious, while ticketing disagreed. The debate lasted three hours. Which change would BEST prevent this?",
+  "opts": [
+   [
+    "写明预计停机超过几小时就启动",
+    "State the expected outage, in hours, that triggers activation",
+    "“严重”各有各的理解，时间门槛可以直接判断。负责人对照预计停机时间就能决定，不用再争论。",
+    "People read 'serious' differently, but a time threshold is easy to judge. The person in charge can compare the expected outage with it and decide without debate."
+   ],
+   [
+    "规定各部门主管一致同意才启动",
+    "Require all department heads to agree before activation",
+    "一致同意能避免草率启动，但意见不同时会拖得更久，正是这次的问题。",
+    "Unanimity prevents hasty activation, but it takes even longer when views differ, which was the trouble here."
+   ],
+   [
+    "规定系统一有中断就自动启动",
+    "Activate the plan automatically at any system interruption",
+    "这样不会拖延，但几分钟的小故障也会启动，代价过高，员工很快会不当一回事。",
+    "This removes delay, but faults lasting minutes would trigger the plan too. The cost would be high, and staff would soon stop taking it seriously."
+   ],
+   [
+    "改由 IT 部门判断中断是否严重",
+    "Let the IT department judge whether a disruption is serious",
+    "IT 能估计修复时间，但不掌握停售门票对业务的影响。标准含糊，换谁判断都一样。",
+    "IT can estimate the repair time but does not know what lost ticket sales mean to the business. A vague standard stays vague whoever applies it."
+   ]
+  ],
+  "refs": [
+   "ISO22301"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 4,
+  "l": 1,
+  "zh": "地震后，呼叫中心大楼的墙体出现裂缝，员工仍在接听电话。值班经理首先应做什么？",
+  "en": "After an earthquake, cracks appear in the walls of a call center while staff are still answering calls. What should the duty manager do FIRST?",
+  "opts": [
+   [
+    "让员工撤到安全地点并清点人数",
+    "Move staff to a safe place and account for everyone",
+    "大楼可能不稳固，人员安全排在第一位。转接来电能维持服务，但要等人员撤离之后再安排。",
+    "The building may be unstable, and human safety comes first. Transferring calls keeps the service going but should wait until people are out."
+   ],
+   [
+    "把来电转接到另一城市的中心",
+    "Transfer incoming calls to the center in another city",
+    "这是维持业务的合适做法，应在人员安全之后进行。留下员工办理转接会有危险。",
+    "This is a sound way to keep the service going once people are safe. Keeping staff inside to arrange it would put them in danger."
+   ],
+   [
+    "拍照记录裂缝并通知保险公司",
+    "Photograph the cracks and notify the insurance company",
+    "记录损失有助理赔，但要等建筑确认安全后才能进入拍摄。",
+    "Recording damage helps with a claim, but nobody should go in to take pictures until the building is declared safe."
+   ],
+   [
+    "通知技术人员关闭并搬走服务器",
+    "Tell technicians to shut down and move the servers",
+    "设备和数据可以更换或恢复。派人进入受损大楼搬运，会增加伤亡风险。",
+    "Equipment and data can be replaced or restored. Sending people into a damaged building raises the risk of injury."
+   ]
+  ],
+  "refs": [
+   "ISO22301"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 4,
+  "l": 2,
+  "zh": "快递公司的计划规定，台风期间分拣员要在两小时内自行赶到 60 公里外的备用中心。审计师对这项规定最大的关注应是什么？",
+  "en": "A courier company's plan says that during a typhoon, sorting staff must make their own way to an alternate center 60 km away within two hours. What should concern the auditor MOST about this rule?",
+  "opts": [
+   [
+    "员工在台风中赶路有人身危险",
+    "Staff would be in danger traveling through a typhoon",
+    "计划不能让员工冒险去维持业务。应改为台风到达前预先调派，或由当地人员处理。其他问题影响效率，都排在人员安全之后。",
+    "A plan must not put people at risk to keep operations going. Staff could be moved before the storm arrives, or local workers could take over. The other issues affect efficiency and rank below safety."
+   ],
+   [
+    "两小时未必够启动分拣设备",
+    "Two hours may not be enough to start the sorting equipment",
+    "启动时间会影响能否按时开工，可以通过演练来检验，但不及员工冒险赶路严重。",
+    "Start-up time affects whether work begins on schedule and can be checked in an exercise. It matters less than sending staff into danger."
+   ],
+   [
+    "备用中心的容量可能比较小",
+    "The alternate center may have less capacity",
+    "容量不足时可以先处理药品等紧急包裹。这是需要核对的事项，不涉及人命。",
+    "With limited capacity, urgent parcels such as medicine can go first. This should be checked, but no lives are at stake."
+   ],
+   [
+    "自行前往会增加员工的交通费",
+    "Traveling on their own would raise staff transport costs",
+    "费用可以事先批准并报销，对这项规定是否合理影响很小。",
+    "Costs can be approved in advance and reimbursed, so they have little bearing on whether the rule is sound."
+   ]
+  ],
+  "refs": [
+   "ISO22301"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 2,
+  "zh": "滑雪度假村刚重写了业务连续性计划。旺季已经开始，管理层想在不影响营业的情况下，尽快找出职责和步骤上的漏洞。哪种演练最合适？",
+  "en": "A ski resort has just rewritten its business continuity plan. The peak season has begun, and management wants to find gaps in roles and steps quickly without affecting operations. Which exercise is MOST suitable?",
+  "opts": [
+   [
+    "各部门负责人按情境逐步讨论",
+    "Department heads talk through a scenario step by step",
+    "这是桌面推演，成本低，又不影响营业，最适合检验新计划的职责和步骤。漏洞修正后，再安排实际操作的演练。",
+    "This is a tabletop exercise. It costs little, leaves operations alone and suits checking roles and steps in a new plan. Practical exercises can follow once the gaps are closed."
+   ],
+   [
+    "让一条缆车线停用半天，改用人工售票",
+    "One lift line closes for half a day and tickets are sold by hand",
+    "这是局部演练，能检验实际操作，但旺季停用缆车会影响客人，应在讨论找出明显漏洞之后进行。",
+    "This partial exercise tests practice, but closing a lift in peak season affects guests. It should come after discussion has exposed the obvious gaps."
+   ],
+   [
+    "整个度假村按计划启动一次全面演练",
+    "The entire resort activates the plan in a full exercise",
+    "全面演练的证据最强，但对营业影响最大。新计划还没有讨论过，不宜直接进行。",
+    "A full exercise gives the strongest evidence and disrupts operations most. A new plan that has not even been discussed is not ready for it."
+   ],
+   [
+    "逐一拨打联络树，确认号码能够接通",
+    "Every number on the call tree is dialed to confirm that it works",
+    "这项检查简单而且有用，但只证明能联系到人，看不出职责和步骤有没有漏洞。",
+    "This check is simple and useful, but it shows only that people can be reached, not whether roles and steps have gaps."
+   ]
+  ],
+  "refs": [
+   "ISO22301",
+   "NIST_CP"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 3,
+  "zh": "机场的全面演练发现 7 项问题，全部记录在案。半年后审计师发现，记录没有写负责人和完成日期，问题一项也没有解决。哪项结论最恰当？",
+  "en": "A full exercise at an airport found 7 problems, and all were recorded. Six months later the auditor finds that the record names no owners or due dates and that none of the problems has been fixed. Which conclusion is MOST appropriate?",
+  "opts": [
+   [
+    "演练有效，但整改跟进存在缺陷",
+    "The exercise worked, but follow-up on the problems is deficient",
+    "演练找出问题，已达到目的。没有人负责，没有期限，半年没有进展，说明跟进这项控制失效。应指定负责人和日期，整改后重测。",
+    "The exercise did its job by finding problems. With no owner, no date and no progress in six months, the follow-up control has failed. Owners and dates should be set, and fixes should be retested."
+   ],
+   [
+    "演练失败，因为发现的问题太多",
+    "The exercise failed because it found too many problems",
+    "发现问题正是演练的价值。把它视为失败，会令部门日后隐瞒问题。",
+    "Finding problems is what an exercise is for. Treating that as failure would encourage departments to hide them."
+   ],
+   [
+    "演练应当作废，并尽快重做一次",
+    "The exercise should be declared void and repeated soon",
+    "问题未改就重做，多半会再次发现同样的 7 项。应先整改，再重测受影响的部分。",
+    "Repeating it without fixes would most likely find the same 7 problems. Correct them first and then retest the parts affected."
+   ],
+   [
+    "演练记录齐全，无须再提出意见",
+    "The exercise was fully recorded, so no comment is needed",
+    "记录只是第一步。问题长期没有解决，真正出事时仍会发生。",
+    "Recording is only the first step. Problems left open will occur again in a real event."
+   ]
+  ],
+  "refs": [
+   "ISO22301",
+   "ITAF1402"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 6,
+  "l": 3,
+  "zh": "审计师拨打慈善机构联络树上的 20 个号码，7 个属于已离职或调岗的人。计划每年一月复核一次，现在是十一月。哪项措施最能从根本上解决问题？",
+  "en": "An auditor dials 20 numbers from a charity's call tree and finds that 7 belong to people who have left or changed jobs. The plan is reviewed every January, and it is now November. Which measure BEST addresses the root cause?",
+  "opts": [
+   [
+    "人员离职或调岗时同步更新联络树",
+    "Update the call tree whenever someone leaves or changes jobs",
+    "错误来自人员变动后没有人改名单。把更新并入人事变动流程，名单才会一直可用，不必等到年度复核。",
+    "The errors arose because nobody changed the list when people moved. Building the update into the HR process keeps it usable all year instead of waiting for the annual review."
+   ],
+   [
+    "把每年的计划复核由一月提前到十月",
+    "Move the annual plan review from January to October",
+    "改日期只让十月的名单较新。之后的人事变动，仍要等近一年才会更正。",
+    "A new date makes the list fresh only in October. Later staff changes would still wait almost a year."
+   ],
+   [
+    "在联络树上为每个岗位多列两名联系人",
+    "List two more contacts for each position on the call tree",
+    "多列联系人能提高接通机会，但新增的人日后同样会离职或调岗。",
+    "More contacts raise the chance of reaching someone, but they too will leave or change jobs in time."
+   ],
+   [
+    "在本月内更正这 7 个已失效的号码",
+    "Correct the 7 outdated numbers before the end of this month",
+    "应当立即更正，但只处理了抽查到的错误，没有防止再次出错。",
+    "These should be corrected at once, but that fixes only the errors in the sample and does not prevent new ones."
+   ]
+  ],
+  "refs": [
+   "ISO22301"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 6,
+  "l": 3,
+  "zh": "啤酒集团收购一家酒厂后，协调人当周就把新厂写进业务连续性计划。下一次年度演练在十个月后。接着最应做哪项工作？",
+  "en": "After a brewing group acquired another brewery, the coordinator added the new plant to the business continuity plan within the week. The next annual exercise is ten months away. What should be done NEXT?",
+  "opts": [
+   [
+    "培训新厂员工，并演练新增的部分",
+    "Train staff at the new plant and exercise the added part",
+    "重大变化之后，更新文件只是第一步。新厂员工还不知道自己的任务，新增步骤也没有试过，应尽快培训并演练这一部分。",
+    "After a major change, updating the document is only the start. Staff at the new plant do not know their tasks and the new steps are untried, so that part should be taught and exercised soon."
+   ],
+   [
+    "等到年度演练时，把新厂一并检验",
+    "Wait for the annual exercise and test the new plant then",
+    "年度演练仍要包括新厂。但等十个月，其间一旦出事，新增部分能否执行仍不清楚。",
+    "The annual exercise should include the new plant. Waiting ten months, however, leaves nobody sure that the added part would work in the meantime."
+   ],
+   [
+    "请高级管理层重新签署整份计划",
+    "Have senior management sign the entire plan again",
+    "重大改动应由管理层批准，但签署不能证明新厂员工会做，也不能发现步骤的漏洞。",
+    "Management should approve major changes, but a signature does not show that staff at the new plant can carry them out, nor does it reveal gaps."
+   ],
+   [
+    "把新版计划放上内部网站供员工查阅",
+    "Post the new version on the intranet for staff to read",
+    "方便查阅是好事，但网络中断时看不到，单靠自行阅读也不能证明员工掌握步骤。",
+    "Easy access is good, but the site is out of reach when the network is down, and reading alone does not prove that staff know the steps."
+   ]
+  ],
+  "refs": [
+   "ISO22301"
+  ]
+ }
+]

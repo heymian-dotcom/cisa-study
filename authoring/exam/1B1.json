@@ -1,0 +1,380 @@
+[
+ {
+  "f": "T",
+  "o": "a",
+  "d": 1,
+  "l": 2,
+  "zh": "税务机关的审计组要检查网上报税系统。组员已从去年的审计复制了 30 项测试步骤，但今年要得出什么结论还没有定。组长首先应做什么？",
+  "en": "A tax agency's audit team will examine the online filing system. The team has copied 30 test steps from last year's audit, but no one has settled what this year's audit should conclude on. What should the lead do FIRST?",
+  "opts": [
+   [
+    "确定今年的审计目标，再挑选测试步骤",
+    "Set this year's audit objective, then select the test steps",
+    "目标决定要查哪些系统、做哪些测试。先有步骤再找目标，去年的重点就会代替今年的风险，真正要回答的问题可能没有测到。",
+    "The objective determines which systems and tests are needed. Starting from old steps lets last year's focus replace this year's risks and may leave the real question untested."
+   ],
+   [
+    "按现有的测试步骤归纳出今年的目标",
+    "Derive this year's objective from the existing test steps",
+    "次序颠倒了。这样得出的目标只能说明手上有什么测试，说明不了今年最需要知道什么。",
+    "This reverses the order. An objective built this way describes the tests at hand and not what most needs to be known this year."
+   ],
+   [
+    "为这 30 项测试步骤分配人员和工时",
+    "Assign staff and hours to each of the 30 steps",
+    "排人和排时间是项目计划的内容，要等目标和测试定下来才做，否则可能把工时花在不需要的测试上。",
+    "Staffing and hours belong in the project plan, which follows once the objective and tests are settled. Otherwise hours may go to tests nobody needs."
+   ],
+   [
+    "请报税系统的负责人挑选适用的步骤",
+    "Ask the system owner to pick the steps that apply",
+    "负责人可以说明系统有哪些变化，但由被审计方选测试，会影响审计的独立判断。",
+    "The owner can explain what has changed in the system, but letting the auditee choose the tests undermines independent judgment."
+   ]
+  ],
+  "refs": [
+   "ITAF1203"
+  ]
+ },
+ {
+  "f": "A",
+  "o": "a",
+  "d": 1,
+  "l": 2,
+  "zh": "审计师测得，律师事务所平均三天才停用离职律师的账户，却无法判断这算不算过慢。规划阶段最可能漏了什么？",
+  "en": "An auditor finds that a law firm takes three days on average to disable departing lawyers' accounts but cannot say whether that is too slow. What was MOST likely left out during planning?",
+  "opts": [
+   [
+    "评价标准",
+    "Audit criteria",
+    "评价标准说明应当怎样，例如政策规定离职当天停用。有了实际结果却没有标准可比，就下不了结论。范围只说明查哪里和哪段时间。",
+    "Criteria state what should happen, such as a policy requiring same-day closure. A measured result with nothing to compare it to cannot support a conclusion. Scope only says where and when to look."
+   ],
+   [
+    "审计范围",
+    "Audit scope",
+    "范围写明检查哪些系统、地点和期间。审计师已经知道要查律师账户，并取得了结果。",
+    "Scope defines the systems, locations and period covered. The auditor already knew to look at lawyers' accounts and obtained results."
+   ],
+   [
+    "抽样方法",
+    "Sampling method",
+    "抽样方法影响三天这个平均数是否可靠，但数字再可靠，也不能说明是否过慢。",
+    "The sampling method affects how reliable the three-day average is. Even a perfectly reliable figure does not show whether it is too slow."
+   ],
+   [
+    "项目计划",
+    "Project plan",
+    "项目计划安排人员、时间和工时，与怎样判断测试结果没有关系。",
+    "The project plan arranges people, dates and hours. It has no role in judging a test result."
+   ]
+  ],
+  "refs": [
+   "ITAF1008",
+   "ITAF1203"
+  ]
+ },
+ {
+  "f": "A",
+  "o": "b",
+  "d": 3,
+  "l": 3,
+  "zh": "广播公司的审计已用 60% 工时，完成 70% 步骤。余下三项都是高风险测试，还没有开始，而且比已完成的步骤复杂得多。组长最应怎样判断？",
+  "en": "An audit at a broadcaster has used 60% of its hours and completed 70% of its steps. The three remaining steps are all high-risk tests, have not started, and are far more complex than those already done. How should the lead judge this?",
+  "opts": [
+   [
+    "进度可能落后，应重新估计余下测试的工时",
+    "Progress may be behind, so re-estimate hours for the remaining tests",
+    "按步骤数看似超前，其实先做完的是容易的部分。余下 40% 工时够不够做三项复杂测试，要重新估计，才能及早申请调整。",
+    "The step count looks good because the easy work was done first. Whether 40% of the hours will cover three complex tests must be re-estimated so that any change can be requested early."
+   ],
+   [
+    "进度超前，可以先调一名审计师去其他项目",
+    "Progress is ahead, so move one auditor to another project",
+    "这是只比较两个百分比的结论，假设每个步骤所用时间相同。调走人手会令高风险测试更难完成。",
+    "This compares only the two percentages and assumes every step takes equal time. Losing an auditor would make the high-risk tests even harder to finish."
+   ],
+   [
+    "进度正常，按计划到下周例会时再检查一次",
+    "Progress is on track, so check again at next week's meeting",
+    "定期检查是好做法，但现在已看到最难的工作全部留在后面，再等一周会减少可以调整的时间。",
+    "Regular checks are good practice, but it is already clear that the hardest work lies ahead. Waiting a week leaves less time to adjust."
+   ],
+   [
+    "进度落后，应马上删去其中一项高风险测试",
+    "Progress is behind, so drop one of the high-risk tests now",
+    "还没有估算差多少，就先放弃高风险测试，次序和重点都错了。要减，也应先减低风险工作，并取得批准。",
+    "This gives up a high-risk test before the shortfall has been estimated. Any cut should start with low-risk work and needs approval."
+   ]
+  ],
+  "refs": [
+   "ITAF1203",
+   "ITAF1204"
+  ]
+ },
+ {
+  "f": "A",
+  "o": "d",
+  "d": 6,
+  "l": 2,
+  "zh": "审计师测试造船厂的图纸审批。底稿第一页记录两项例外，最后的结论却是没有例外，中间没有任何说明。复核人最应要求补充什么？",
+  "en": "A workpaper on drawing approvals at a shipyard lists two exceptions on its first page but concludes that there were none, with nothing in between to explain it. What should the reviewer ask for?",
+  "opts": [
+   [
+    "两项例外怎样排除，依据是什么",
+    "How the two exceptions were cleared and on what evidence",
+    "底稿要让没有参与的审计师看懂结论从何而来。例外可能有合理解释，但必须写明理由和证据，否则像是把问题抹掉了。",
+    "A workpaper must let an uninvolved auditor see how the conclusion was reached. The exceptions may have a good explanation, but without the reason and evidence it looks as if they were simply erased."
+   ],
+   [
+    "审计师对结论正确的书面声明",
+    "A signed statement that the conclusion is correct",
+    "签名说明由谁负责，不能说明例外为何消失。复核人仍然无法得出相同结论。",
+    "A signature shows who is responsible but not why the exceptions vanished. The reviewer still could not reach the same conclusion."
+   ],
+   [
+    "被审计部门对结论的书面同意",
+    "The audited department's written agreement with the conclusion",
+    "被审计部门的意见可以记录，但它当然欢迎没有例外的结论，同意不能当作证据。",
+    "The department's view can be recorded, but it would naturally welcome a clean result. Its agreement is not evidence."
+   ],
+   [
+    "全部样本图纸的完整复印件",
+    "Full copies of all the drawings in the sample",
+    "底稿写明图纸编号，日后能找到原件就够。附上全部复印件，仍解释不了两项例外。",
+    "Recording drawing numbers so the originals can be found is enough. Attaching every copy would still not explain the two exceptions."
+   ]
+  ],
+  "refs": [
+   "ITAF1204",
+   "ITAF1205"
+  ]
+ },
+ {
+  "f": "B",
+  "o": "a",
+  "d": 2,
+  "l": 2,
+  "zh": "制药实验室审计的目标，是判断配方文件是否只有研发团队能查看。哪项测试步骤最能直接支持这个目标？",
+  "en": "The objective of an audit at a pharmaceutical lab is to determine whether formula files can be viewed only by the research team. Which test step MOST directly supports this objective?",
+  "opts": [
+   [
+    "抽取文件，核对实际权限与研发团队名单",
+    "Select files and compare actual access with the research team list",
+    "目标问的是谁能看到文件，这一步直接比较实际权限与应有权限。政策、密码和培训都有帮助，但全部做好，仍可能有外人获授权。",
+    "The objective asks who can see the files, and this step compares actual access with intended access. Policy, passwords and training all help, yet outsiders could still hold access even if those were perfect."
+   ],
+   [
+    "查阅保密政策，确认今年已经更新和发布",
+    "Review the confidentiality policy to confirm it was updated this year",
+    "政策说明应当怎样做。它有没有更新，不能证明文件权限实际设得对。",
+    "A policy states what should happen. Its update date does not prove that file access is actually set correctly."
+   ],
+   [
+    "查看系统设置，确认密码长度符合政策",
+    "Check system settings to confirm password length meets policy",
+    "密码长度防止账户被猜中，适合支持账户安全的目标，不能说明哪些账户可以打开配方。",
+    "Password length protects accounts from guessing and would support an objective on account security. It does not show which accounts can open the formulas."
+   ],
+   [
+    "抽取研发人员，确认都已完成保密培训",
+    "Select researchers and confirm they completed confidentiality training",
+    "培训影响获授权的人怎样处理文件，不能说明研发团队以外有没有人能查看。",
+    "Training affects how authorized people handle the files. It does not show whether anyone outside the team can view them."
+   ]
+  ],
+  "refs": [
+   "ITAF1203",
+   "ITAF1205"
+  ]
+ },
+ {
+  "f": "B",
+  "o": "c",
+  "d": 4,
+  "l": 2,
+  "zh": "博物馆典藏部主管拒绝让审计师查看藏品估价资料。审计师已问清顾虑，也提出在现场只读查看，仍被拒绝。下一步最应怎样做？",
+  "en": "A museum's collections manager refuses to let an auditor see valuation data. The auditor has discussed the manager's concerns and offered to view the data read-only on site, but the answer is still no. What should the auditor do NEXT?",
+  "opts": [
+   [
+    "请审计管理层与主管的上级交涉",
+    "Have audit management take it up with the manager's superior",
+    "了解原因和提出替代办法都已做过，接着应逐级上报，由审计管理层依据审计章程交涉。写入报告是最后仍拿不到资料时才做的事。",
+    "Learning the reason and offering an alternative have been done, so the next step is escalation, with audit management relying on the charter. Reporting a limitation comes only if access is still denied in the end."
+   ],
+   [
+    "在报告中写明估价资料无法检查",
+    "State in the report that valuation data could not be examined",
+    "逐级交涉都没有结果时才这样写。现在放弃，等于让一名主管决定审计范围。",
+    "This is right once escalation has failed. Giving up now would let one manager decide the scope of the audit."
+   ],
+   [
+    "把估价的控制评为没有有效运行",
+    "Rate the controls over valuation as not operating effectively",
+    "拒绝提供资料值得关注，但没有测试就没有证据，不能直接认定控制无效。",
+    "A refusal is a concern, but without testing there is no evidence that the controls fail."
+   ],
+   [
+    "改查由主管自行整理的估价摘要",
+    "Examine a valuation summary prepared by the manager instead",
+    "摘要出自被审计的一方，内容可能经过挑选，可靠性低于直接查看原始资料。",
+    "The summary comes from the person being audited and may be selective. It is weaker evidence than seeing the original data."
+   ]
+  ],
+  "refs": [
+   "ITAF1001",
+   "ITAF1204"
+  ]
+ },
+ {
+  "f": "B",
+  "o": "c",
+  "d": 5,
+  "l": 3,
+  "zh": "审计太阳能公司的电站远程登录控制时，范围只有两个电站。审计师发现，承包商的一个共用账户可以登录全部六个电站。最适当的做法是什么？",
+  "en": "An audit of remote login controls at a solar company covers only two sites. The auditor finds that one shared contractor account can log in to all six. What is the MOST appropriate action?",
+  "opts": [
+   [
+    "请审计管理层批准把其余四站纳入范围",
+    "Ask audit management to approve adding the other four sites to the scope",
+    "同一个账户、同一个目标，风险显然超出两站，扩大范围有充分理由。但这会改变工时和方案，要先由审计管理层批准。",
+    "The account and the objective are the same, and the risk clearly goes beyond two sites, so a wider scope is justified. It changes hours and the audit program, so audit management must approve it first."
+   ],
+   [
+    "先自行测试其余四站，完成后再补办批准",
+    "Test the other four sites now and obtain approval afterward",
+    "方向有道理，但审计师无权自行扩大范围，未经安排登录其他电站也可能影响运行。",
+    "The direction makes sense, but an auditor cannot widen the scope alone, and unplanned access to other sites could disrupt operations."
+   ],
+   [
+    "只报告范围内的两站，其余留到明年处理",
+    "Report on the two sites and leave the others until next year",
+    "已知同一账户能进入其余四站，却等到明年才处理，会让已发现的风险长期存在。",
+    "The auditor already knows the account reaches the other four sites. Waiting a year would leave a known risk in place."
+   ],
+   [
+    "改为检查承包商合同，停止测试电站登录",
+    "Switch to reviewing the contractor's contract and stop testing site logins",
+    "合同有助于了解承包商应有的权限，但放下登录测试，就不能回答原定目标。",
+    "The contract helps show what access the contractor should have. Abandoning the login tests would leave the original objective unanswered."
+   ]
+  ],
+  "refs": [
+   "ITAF1203",
+   "ITAF1204"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "b",
+  "d": 2,
+  "l": 2,
+  "zh": "体育联盟的 IS 审计组有一名资深审计师和两名新人，正在分配测试。哪一项最应交给资深审计师？",
+  "en": "A sports league's IS audit team has one senior auditor and two new staff members and is assigning tests. Which one should go to the senior auditor?",
+  "opts": [
+   [
+    "判断特权账户的操作是否合理",
+    "Judging whether privileged account activity was justified",
+    "这项测试风险高，也没有现成的对错标准，要靠经验判断。其余三项都有明确的比对依据，新人在督导下可以完成。",
+    "This test is high risk and has no ready-made right answer, so it calls for experience. The other three compare against clear facts and can be done by new staff under supervision."
+   ],
+   [
+    "核对离职名单与账户停用日期",
+    "Comparing the leaver list with account closure dates",
+    "两份资料逐一比对，结果只有及时或不及时，步骤清楚，适合新人。",
+    "This matches two records line by line, and each account is either on time or late. The steps are clear and suit new staff."
+   ],
+   [
+    "统计变更单上缺少签名的数目",
+    "Counting change tickets that lack a signature",
+    "有没有签名一看便知，工作量大但不需要很多判断，可以交给新人。",
+    "A signature is either there or missing. The work may be lengthy but needs little judgment, so new staff can handle it."
+   ],
+   [
+    "重新加总每场赛事的票款收入",
+    "Re-adding ticket revenue for each event",
+    "重新加总是机械计算，也可以用工具完成，不需要动用唯一的资深人员。",
+    "Re-adding is mechanical and can be done with a tool. It does not need the team's only senior member."
+   ]
+  ],
+  "refs": [
+   "ITAF1203",
+   "ITAF1006"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "c",
+  "d": 4,
+  "l": 3,
+  "zh": "审计酒店集团是否按时删除住客资料时，隐私主管拒绝提供住客档案。哪种替代办法既能保护隐私，又足以支持审计结论？",
+  "en": "In an audit of whether a hotel group deletes guest data on time, the privacy manager refuses to hand over guest records. Which alternative BEST protects privacy while still supporting the audit conclusion?",
+  "opts": [
+   [
+    "由审计师自行提取住客编号、退房日和删除日",
+    "The auditor extracts only guest numbers, checkout dates and deletion dates",
+    "判断是否按时删除，只需要日期，不需要姓名和联系方式。由审计师直接提取，资料也没有经过被审计方挑选。",
+    "Dates alone show whether deletion was on time, so names and contact details are not needed. Because the auditor extracts the data directly, the auditee has not filtered it."
+   ],
+   [
+    "由隐私主管挑选二十份已删除的记录作示范",
+    "The privacy manager picks 20 deleted records as examples",
+    "隐私得到保护，但样本由被审计方挑选，只会看到做得好的记录，不能支持结论。",
+    "Privacy is protected, but the auditee chooses the sample and will show only cases that went well, so no conclusion can rest on it."
+   ],
+   [
+    "由审计师取得完整档案，再在审计部遮盖姓名",
+    "The auditor obtains full records and masks the names in the audit department",
+    "证据充分，但审计部仍收到了全部个人资料，没有解决对方的顾虑，也超出审计所需。",
+    "The evidence would be sufficient, but audit would still receive all the personal data. That ignores the manager's concern and takes more than the audit needs."
+   ],
+   [
+    "由隐私主管签署声明，确认资料都已按时删除",
+    "The privacy manager signs a statement that data was deleted on time",
+    "书面声明不涉及隐私，但只是被审计方的说法，不能代替对删除记录的检查。",
+    "A written statement raises no privacy issue, but it is only the auditee's word and cannot replace checking the deletion records."
+   ]
+  ],
+  "refs": [
+   "PRIVACY",
+   "ITAF1205"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "d",
+  "d": 6,
+  "l": 2,
+  "zh": "证券交易所的审计组写好报告后才复核底稿，发现漏做一项日志测试，而原始日志已按期清除。哪项改变最能避免类似情况？",
+  "en": "A stock exchange's audit team reviewed its workpapers only after drafting the report. It found that a log test had been missed, and the original logs had since been deleted on schedule. Which change would BEST prevent this?",
+  "opts": [
+   [
+    "在现场工作期间分阶段复核底稿",
+    "Review workpapers in stages while fieldwork is under way",
+    "督导应贯穿全程。边做边复核，发现漏做时日志还在，可以立即补测。报告前多加一位复核人，发现得仍然太晚。",
+    "Supervision should run through the whole audit. Reviewing as work proceeds would reveal the gap while the logs still exist. A second reviewer just before issue would still find it too late."
+   ],
+   [
+    "在报告发出前增加第二位复核人",
+    "Add a second reviewer before the report is issued",
+    "多一人复核可以提高发现遗漏的机会，但时间点没有改变，日志已经清除，补做不了。",
+    "Another reviewer makes it more likely that a gap is found, but the timing is unchanged and the logs would already be gone."
+   ],
+   [
+    "要求审计师完工时签署完整声明",
+    "Require auditors to sign a completeness statement at the end",
+    "声明可以加强责任感，但审计师往往不知道自己漏了什么，签名不能代替别人检查。",
+    "A statement may sharpen accountability, but auditors often do not know what they missed. A signature cannot replace a review by someone else."
+   ],
+   [
+    "把交易所系统日志的保存期限延长",
+    "Extend the retention period for the exchange's system logs",
+    "保存期限由业务和法规决定，不应为补救审计疏忽而改。延长后，漏做测试仍要到最后才发现。",
+    "Retention follows business and legal needs and should not change to cover audit oversights. The missed test would still surface only at the end."
+   ]
+  ],
+  "refs": [
+   "ITAF1204"
+  ]
+ }
+]

@@ -18,10 +18,11 @@ function stamp(kind,tid){
   if(!has(f)){if(!allowMissing)throw Error('missing '+f);return [];}
   const list=load(f),used={};
   const n=q=>+/(\d+)$/.exec(q.id)[1];
-  for(const q of list)if(q.id){const k=q.f||'';used[k]=Math.max(used[k]||0,n(q));}
+  const code=q=>kind==='extra'?'R':q.f||'';
+  for(const q of list)if(q.id){const k=code(q);used[k]=Math.max(used[k]||0,n(q));}
   let changed=false;
   for(const q of list)if(!q.id){
-    const k=q.f||'';used[k]=(used[k]||0)+1;changed=true;
+    const k=code(q);used[k]=(used[k]||0)+1;changed=true;
     q.id=tid+'-'+(k||'')+(k?used[k]:String(used[k]).padStart(2,'0'));
   }
   if(changed)fs.writeFileSync(path.join(dir,f),'[\n'+list.map(q=>JSON.stringify(q)).join(',\n')+'\n]\n');
@@ -46,7 +47,7 @@ const parts=S.domains.map(d=>({part:d.id,weight:d.weight,titleEn:d.en,titleZh:d.
       const t=load('topics/'+id+'.json');
       lessons[id]=t.lesson;
       t.flashcards.forEach((c,i)=>cards.push({id:id+'-F'+String(i+1).padStart(2,'0'),topicId:id,...c}));
-      (banks[d.id]||=[]).push(...stamp('daily',id).map(q=>question(id,q)),...stamp('exam',id).map(q=>question(id,q)));
+      (banks[d.id]||=[]).push(...stamp('daily',id).map(q=>question(id,q)),...stamp('extra',id).map(q=>question(id,q)),...stamp('exam',id).map(q=>question(id,q)));
       return {id,titleEn:en,titleZh:zh,objectives:t.objectives,decisions:t.decisions};
     })}))}));
 write('lessons.js','The outline, lessons, learning points, decision points and flashcards.',

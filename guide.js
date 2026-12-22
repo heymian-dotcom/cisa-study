@@ -143,10 +143,10 @@
     ['4B1','实际停机时间','Actual recovery time',pick=>{
       const h=pick(8,11),m=pick(0,5)*5,host=pick(4,9)*5,open=host+pick(3,10)*5,data=pick(2,9)*5,start=h*60+m;
       const t=x=>String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');
-      return [`订单系统 ${t(start)} 停止。服务器 ${t(start+host)} 启动，员工核对数据后，${t(start+open)} 才重新接单。备份数据截至 ${t(start-data)}。按业务恢复计算，停机了多少分钟？`,
-        `An order system stops at ${t(start)}. The server restarts at ${t(start+host)}, and after staff verify the data, orders resume at ${t(start+open)}. The backup holds data up to ${t(start-data)}. How many minutes of downtime did the business suffer?`,
-        open,'分钟 / minutes',`${t(start+open)} − ${t(start)}`,'与恢复时间目标（RTO）比较时，要算到业务能重新运作，不是服务器启动那一刻。','For comparison with the recovery time objective (RTO), count until the business can work again, not until the server starts.',
-        [[host,'服务器启动时，业务还不能接单。','The business could not take orders when the server started.'],
+      return [`订单系统 ${t(start)} 停止。服务器 ${t(start+host)} 启动，但数据库到 ${t(start+open)} 才恢复，员工这时才能使用系统。备份数据截至 ${t(start-data)}。要与恢复时间目标比较，系统停了多少分钟？`,
+        `An order system stops at ${t(start)}. The server restarts at ${t(start+host)}, but the database is not back until ${t(start+open)}, when staff can use the system again. The backup holds data up to ${t(start-data)}. For comparison with the recovery time objective, how many minutes was the system down?`,
+        open,'分钟 / minutes',`${t(start+open)} − ${t(start)}`,'恢复时间从中断算到系统恢复可用，不是算到服务器启动。之后补录单据的时间另外计算，与最长可容忍停机时间比较。','Recovery time runs from the outage until the system is usable, not until the server starts. Time spent entering the backlog is counted separately against the maximum tolerable downtime.',
+        [[host,'服务器启动时，数据库还没有恢复，系统仍不能使用。','When the server started, the database was still down and nobody could use the system.'],
         [data,'这是丢失的数据时段，应与恢复点目标（RPO）比较。','That is the period of lost data, to be compared with the recovery point objective (RPO).']]];
     },'downtime'],
     ['4B3','丢失数据的时段','Data loss window',pick=>{

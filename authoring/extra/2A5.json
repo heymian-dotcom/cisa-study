@@ -1,0 +1,81 @@
+[
+{"o":"a","d":1,"l":2,
+"zh":"一家连锁影院的售票系统上周中断 3 小时。审计师要判断这次中断有没有超出公司可以接受的程度，最应拿什么来比较？",
+"en":"A cinema chain's ticketing system was down for three hours last week. An auditor needs to judge whether the outage went beyond what the company accepts. What is the MOST useful benchmark?",
+"opts":[
+["售票系统中断时间的容忍度","The tolerance set for ticketing system downtime","容忍度给单个目标定出可衡量的界限，例如最长可以中断几小时，能直接与 3 小时比较。风险偏好说明公司的整体态度，范围太宽，判断不了一次具体的中断。","Tolerance puts a measurable limit on a single objective, such as the longest acceptable outage, so three hours can be compared with it directly. Risk appetite expresses an overall attitude and is too broad to judge one event."],
+["董事会批准的风险偏好声明","The risk appetite statement approved by the board","偏好声明说明公司总体上愿意承担哪些风险，是制定容忍度的依据，但不会写明售票系统可以停多久。","The statement describes the risk the company is generally willing to take and guides the setting of tolerances. It does not say how long ticketing may be down."],
+["公司最多能撑过的停业时间","The longest closure the company could survive","这是承受能力，用来防止偏好定得过高。拿它作标准，几乎所有中断都会显得可以接受。","This is risk capacity, which keeps appetite from being set too high. Measured against it, almost any outage would look acceptable."],
+["售票系统中断的固有风险评级","The inherent risk rating for ticketing outages","固有风险评级说明没有控制时风险有多高，可以帮助安排处理的先后，但没有说明多长的中断可以接受。","The inherent rating shows how high the risk is without controls and helps to set priorities. It does not say what length of outage is acceptable."]],
+"refs":["RISK_FRAMEWORKS","COBIT"]},
+
+{"o":"b","d":2,"l":2,
+"zh":"一个犯罪团伙近来专门攻击牙科诊所的预约系统。某诊所的系统、数据和防护都没有改变。更新风险评估时，最应怎样调整？",
+"en":"A criminal group has recently begun targeting appointment systems at dental clinics. At one clinic, the system, its data and its defenses have not changed. Which adjustment to the risk assessment is MOST appropriate?",
+"opts":[
+["威胁上升，重新估计发生的可能性","The threat has grown, so reassess likelihood","团伙是损害的来源。来源更活跃，即使弱点没有增加，遭到攻击的可能性也会上升。漏洞说的是诊所自身的弱点，这里没有变化。","The group is a source of harm. When the source becomes more active, an attack becomes more likely even if no weakness has been added. Vulnerabilities are the clinic's own weaknesses, and those are unchanged."],
+["漏洞增加，重新列出系统的弱点","Vulnerabilities have grown, so list weaknesses again","弱点在诊所一方，例如没有安装补丁。系统和防护没有改变，弱点不会因为团伙出现而增加。","Weaknesses sit on the clinic's side, such as a missing patch. With the system and defenses unchanged, the group's arrival does not add any."],
+["影响扩大，重新估计停诊的损失","The impact has grown, so re-estimate closure losses","停诊的损失取决于病人数量和业务规模，两者没有改变。诊所扩大业务时，才需要这样调整。","The loss from closing depends on patient numbers and the size of the practice, which are the same. This adjustment would fit if the clinic had expanded."],
+["资产增值，重新评定数据的价值","The assets are worth more, so revalue the data","病人数据的内容和用途没有改变。有人想要这些数据，不会改变它们对诊所运作的价值。","The content and use of the patient data are the same. Outside interest in the data does not change what they are worth to the clinic's operations."]],
+"refs":["RISK_FRAMEWORKS","NIST_CSF"]},
+
+{"o":"b","d":3,"l":3,
+"zh":"连锁超市给每项风险的可能性和影响各评 1 至 5 分，再把两者相乘。IT 主管据此报告，得 20 分的风险，损失会是得 10 分的两倍。审计师最应指出什么？",
+"en":"A supermarket chain rates the likelihood and impact of each risk from 1 to 5 and multiplies the two. The IT head reports that a risk scoring 20 will cost twice as much as one scoring 10. What should the auditor point out?",
+"opts":[
+["分数可以排先后，但没有量度损失金额","Scores can rank risks but do not measure the money lost","1 至 5 分只是由低到高的等级，4 分的影响不等于 2 分的两倍，相乘之后仍是等级。要说明损失相差多少，需要用金额估算，例如年度预期损失。","Ratings from 1 to 5 are ordered levels. An impact of 4 is not twice an impact of 2, and multiplying levels still gives levels. Comparing losses calls for money estimates such as annual loss expectancy."],
+["两项相乘会夸大差距，应当改为相加","Multiplying exaggerates the gap, so the ratings should be added","相加还是相乘，是评分方法的选择，会影响排序。两种算法得出的仍是等级，都不能换算成损失。","Adding or multiplying is a design choice that affects the ranking. Either way the result is still a level and cannot be converted into a loss."],
+["分数没有由财务部门核实，不能采用","The scores cannot be used because finance did not verify them","财务部门可以提供损失数据，但换谁来核实，等级也不会变成金额。这些分数仍可用来排序。","Finance can supply loss data, but no reviewer can turn a level into an amount. The scores remain usable for ranking."],
+["分数没有扣除处理费用，损失被高估","Losses are overstated because treatment cost was not deducted","处理费用用来判断控制是否划算，是选择应对时才比较的数字，与风险本身的损失大小无关。","Treatment cost is compared later, when deciding whether a control is worthwhile. It has no bearing on the size of the loss from the risk itself."]],
+"refs":["RISK_FRAMEWORKS","ITAF1201"]},
+
+{"o":"c","d":4,"l":1,
+"zh":"一家租车公司以往把顾客的护照影印件保存五年。评估风险后，公司仍收取影印件，但还车后一天内删除。这属于哪种风险应对？",
+"en":"A car rental company used to keep copies of customers' passports for five years. After a risk assessment, it still takes copies but deletes them within a day of the car's return. Which risk response is this?",
+"opts":[
+["降低","Mitigation","公司仍在收取影印件，外泄仍可能发生，但保存的数量和时间大减，后果随之变小。要完全不收影印件，才算规避。","The company still takes copies, so a leak remains possible, but far fewer are held for far less time and the consequences shrink. Only ceasing to take copies would be avoidance."],
+["规避","Avoidance","规避要停止产生风险的活动。公司仍会收取影印件并短暂保存，这项风险没有消失。","Avoidance means stopping the activity that creates the risk. The company still takes copies and holds them briefly, so the risk has not gone away."],
+["转移","Transfer","转移是由别人分担损失，例如购买保险。这里没有第三方承担外泄造成的损失。","Transfer has someone else bear part of the loss, for example through insurance. No third party takes on any loss from a leak here."],
+["接受","Acceptance","接受是了解风险后决定保留，不再采取措施。公司改变了保存做法，已经动手减少风险。","Acceptance means understanding a risk and deciding to keep it without further action. The company changed its retention practice and so acted to reduce the risk."]],
+"refs":["RISK_FRAMEWORKS","PRIVACY"]},
+
+{"o":"c","d":4,"l":3,
+"zh":"社区剧院的大堂显示屏偶尔死机，估计每年损失 3,000 元，在剧院的风险偏好以内。更换设备每年要花 4 万元。最适当的应对是什么？",
+"en":"Lobby screens at a community theater freeze now and then. The estimated loss is $3,000 a year, which is within the theater's risk appetite. Replacing the equipment would cost $40,000 a year. What is the MOST appropriate response?",
+"opts":[
+["由负责人批准保留风险，并定期复查","Have the owner approve keeping it and review it periodically","风险已在偏好以内，更换的费用又远高于能避免的损失，保留最合算。保留也是一项决定，要由负责人作出并留下记录，情况变化时再评估。","The risk is within appetite, and replacement costs far more than the loss it would prevent, so keeping the risk makes sense. That is still a decision for the owner to make, record and revisit when conditions change."],
+["更换全部设备，令显示屏不再死机","Replace all the equipment so that the screens stop freezing","每年花 4 万元去避免 3,000 元的损失并不划算。风险超出偏好，或者损失高于费用时，才值得这样做。","Paying $40,000 a year to prevent a $3,000 loss is not worthwhile. It would make sense if the risk exceeded appetite or the loss were larger than the cost."],
+["由于金额很小，从风险登记册中删除","Drop it from the risk register because the amount is small","金额小只说明可以接受。没有记录，就没有人知道由谁负责，情况恶化时也不会有人重新评估。","A small amount only shows that the risk may be acceptable. Without a record, nobody is answerable for it and nobody will reassess it if it gets worse."],
+["购买保险，由保险公司承担这些损失","Buy insurance so that an insurer bears these losses","每次死机的损失都很小，保费和理赔的工夫很可能超过赔款。风险既然已可接受，也没有必要再花钱分担。","Each freeze costs very little, so premiums and claims work would probably exceed any payout. The risk is already acceptable, so paying to share it is unnecessary."]],
+"refs":["RISK_FRAMEWORKS","COBIT"]},
+
+{"o":"c","d":5,"l":2,
+"zh":"一家二手奢侈品网站升级系统，把自动识别假货的检查停用了两个月。所卖商品和外部环境没有改变。这段时间的风险登记册应怎样更新？",
+"en":"During an upgrade, an online reseller of luxury goods switched off its automated check for counterfeits for two months. The goods sold and the business environment did not change. How should the risk register have been updated for that period?",
+"opts":[
+["调高剩余风险，固有风险不变","Raise residual risk and leave inherent risk unchanged","固有风险按没有控制的情况评定，商品和环境没变，它就不变。检查停用后，挡住假货的力量减弱，留下的风险随之上升。","Inherent risk is rated as if there were no controls, so it stays the same when the goods and environment do. With the check off, less stands in the way of counterfeits and the remaining risk goes up."],
+["调高固有风险，剩余风险不变","Raise inherent risk and leave residual risk unchanged","两者颠倒了。商品种类、数量或外部环境改变时才重评固有风险，控制停用影响的是剩余风险。","This reverses the two. Inherent risk is rerated when the goods, volumes or environment change, while losing a control affects residual risk."],
+["固有风险和剩余风险同时调高","Raise both inherent risk and residual risk","如果网站开始卖更容易仿冒的商品，两者可能一起上升。这里改变的只有控制，没有理由调整固有风险。","Both might rise if the site began to sell goods that are easier to fake. Only a control changed here, so there is no reason to adjust inherent risk."],
+["两项暂时不变，发现假货后再调整","Keep both for now and adjust once a counterfeit is found","评分反映可能发生的事，不必等损失出现。检查停用的那一天，风险就已经上升。","Ratings reflect what could happen and do not have to wait for a loss. The risk went up on the day the check was switched off."]],
+"refs":["RISK_FRAMEWORKS","ITAF1201"]},
+
+{"o":"c","d":5,"l":2,
+"zh":"应对措施落实之后，哪一项最能说明某个 IT 风险目前不需要进一步处理？",
+"en":"After risk responses have been put in place, which of the following BEST shows that an IT risk needs no further treatment for now?",
+"opts":[
+["剩余风险在批准的风险偏好以内","Residual risk falls within the approved risk appetite","应对的目的，是把留下的风险降到企业愿意承担的水平。控制全部按期完成，只说明工作做完了，留下的风险仍可能过高。","The aim of a response is to bring what remains down to the level the enterprise is willing to bear. Finishing every control on time shows only that the work was done, and the remaining risk could still be too high."],
+["计划中的控制全部按期实施完毕","All planned controls were implemented on schedule","这说明整改计划执行得好，但计划本身可能不足。还要评价控制的效果，再与偏好比较。","This speaks well of how the plan was carried out, but the plan itself may fall short. The effect of the controls still has to be assessed and compared with appetite."],
+["固有风险的评级已经由高改为中","The inherent risk rating was changed from high to medium","固有风险不计入控制，应对措施不会令它下降。评级改变要由业务或环境的变化来解释。","Inherent risk is rated before controls, so responses do not lower it. A new rating would have to be explained by a change in the business or its environment."],
+["过去一年没有发生过相关的事件","No related incident has occurred in the past year","没有出事可能只是运气，罕见而严重的风险尤其如此。事件记录有助于检验评分，但代替不了与偏好的比较。","The absence of incidents may be luck, especially for rare but severe risks. Incident records help to test the scores but do not replace a comparison with appetite."]],
+"refs":["RISK_FRAMEWORKS","COBIT"]},
+
+{"o":"d","d":6,"l":1,
+"zh":"按照三线模型，下列哪项工作最适合由企业的风险管理部门承担？",
+"en":"Under the Three Lines Model, which of the following tasks is MOST suitable for an enterprise's risk management function?",
+"opts":[
+["质疑各业务部门提交的风险评分","Challenging the risk scores submitted by business units","业务和 IT 部门拥有风险并自行评分，风险管理部门提供方法、提出质疑并汇总结果。它没有业绩压力，较容易看出哪些评分偏低。","Business and IT units own the risk and score it. The risk function supplies the method, challenges the scores and consolidates them. Without revenue targets of its own, it can more easily see which scores are too low."],
+["代替业务部门接受无力处理的风险","Accepting risks that business units cannot afford to treat","接受风险要由对业务结果负责的管理者决定，无力处理时应向上级申报。风险部门代为接受，责任就会落空。","Acceptance belongs to the manager who answers for the business result, who should escalate if funds are short. If the risk function accepts instead, nobody is truly accountable."],
+["执行系统账户的日常开通和停用","Opening and closing system accounts from day to day","这是 IT 或业务部门日常执行的控制。风险部门自己操作，就难以再对这项控制提出质疑。","This is a daily control run by IT or business staff. If the risk function operated it, it could hardly challenge how well the control works."],
+["向董事会独立保证风险管理有效","Giving the board independent assurance on risk management","独立评价整套安排的是内部审计。风险部门参与制定方法和汇总结果，评价这套安排等于评价自己。","Internal audit gives an independent view of the whole arrangement. The risk function designs the method and compiles the results, so it would be assessing its own work."]],
+"refs":["COBIT","ITAF1002"]}
+]

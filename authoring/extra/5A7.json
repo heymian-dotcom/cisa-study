@@ -1,0 +1,295 @@
+[
+ {
+  "o": "b",
+  "d": 1,
+  "l": 1,
+  "zh": "企业让各地分公司的人力资源部担任注册机构，办理员工证书。哪项工作仍应由证书颁发机构负责？",
+  "en": "An organization has the HR offices in its branches act as registration authorities for employee certificates. Which task should remain with the certificate authority?",
+  "opts": [
+   [
+    "用私钥签署并发出证书",
+    "Signing and issuing certificates with its private key",
+    "证书的可信程度来自颁发机构的签名，签名私钥不能分散到各分公司。注册机构可以批准申请，但批准只是说明身份已经核实，证书仍要由颁发机构签发。",
+    "Trust in a certificate comes from the authority's signature, so the signing key must not be spread across branches. A registration authority may approve a request, but that only confirms identity. The certificate authority still has to issue the certificate."
+   ],
+   [
+    "核对申请人的身份证件",
+    "Checking applicants' identity documents",
+    "这是注册机构的主要工作。分公司能当面见到员工，由其核对证件更为可靠。",
+    "This is the main work of a registration authority. The branches meet employees in person and are better placed to do it."
+   ],
+   [
+    "决定批准或退回申请",
+    "Deciding whether to approve or return applications",
+    "注册机构根据核实结果批准或退回申请，再把获准的申请交给颁发机构。",
+    "The registration authority approves or returns applications after its checks and passes the approved ones to the certificate authority."
+   ],
+   [
+    "保存身份核实的记录",
+    "Keeping records of the identity checks",
+    "谁做核实就由谁留下记录。颁发机构和审计师可以抽查，但不必代为保存。",
+    "Whoever performs the check keeps the record. The certificate authority and auditors can sample those records without holding them."
+   ]
+  ],
+  "refs": [
+   "CRYPTO"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 2,
+  "l": 2,
+  "zh": "有人在停车场缴费机上贴了假二维码。车主扫码后，浏览器显示连接安全，付款后才知道受骗。安全连接为什么没有保护车主？",
+  "en": "Someone stuck a fake QR code on a parking payment machine. A driver scanned it, the browser showed a secure connection, and only after paying did the driver learn it was a scam. Why did the secure connection not protect the driver?",
+  "opts": [
+   [
+    "证书只证明域名归属，不判断对方是否诚实",
+    "A certificate shows who controls a domain, not whether that party is honest",
+    "骗子为自己注册的域名申请证书，名称、有效期和信任链都能通过检查，浏览器自然没有警告。查询撤销状态也没有用，因为这张证书是正常签发的。",
+    "The scammer obtained a certificate for a domain that the scammer registered. The name, dates and chain all pass, so the browser has nothing to warn about. A revocation check would not help either, because the certificate was properly issued."
+   ],
+   [
+    "浏览器没有查询证书是否已被撤销",
+    "The browser did not check whether the certificate had been revoked",
+    "撤销查询对付的是私钥泄露或已作废的证书。骗子的证书没有作废，查了也会显示正常。",
+    "Revocation checks deal with leaked keys and withdrawn certificates. The scammer's certificate had not been withdrawn, so the result would have been normal."
+   ],
+   [
+    "这类连接只作加密，没有用到数字证书",
+    "Such connections only encrypt data and involve no certificate",
+    "浏览器显示连接安全，就说明已经核对过对方的证书。问题在于证书能证明的事情有限。",
+    "A secure connection in a browser means that a certificate was checked. The issue is how little a certificate can prove."
+   ],
+   [
+    "假网站盗用了停车场公司的证书和域名",
+    "The fake site was using the parking company's certificate and domain",
+    "证书可以公开取得，但冒充者没有对应的私钥，无法用它建立连接。扫码打开的是另一个域名。",
+    "A certificate is public, but an impostor without the matching private key cannot set up a connection with it. The code led to a different domain."
+   ]
+  ],
+  "refs": [
+   "CRYPTO"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 3,
+  "l": 1,
+  "zh": "证书在到期前被撤销后，哪种做法最能让依赖方尽早知道？",
+  "en": "Which of the following BEST enables a relying party to learn promptly that a certificate was revoked before its expiration date?",
+  "opts": [
+   [
+    "每次使用时通过 OCSP 查询状态",
+    "Querying its status through OCSP at each use",
+    "OCSP 查询的是这张证书当前的状态。撤销列表也能查到同样的信息，但两次下载之间撤销的证书要等到下次更新才会发现。",
+    "OCSP asks for the current status of that one certificate. A revocation list holds the same information, but a certificate revoked between downloads goes unnoticed until the next update."
+   ],
+   [
+    "每天下载一次证书撤销列表",
+    "Downloading the revocation list once a day",
+    "撤销列表适合不能随时联网的系统，但每天只更新一次，最多会落后将近一天。",
+    "A list suits systems that are not always online. With one update a day, the information could be nearly a day old."
+   ],
+   [
+    "每次使用时核对证书有效期",
+    "Checking the validity period at each use",
+    "有效期只说明原定何时失效。证书撤销后，上面的日期并不会改变。",
+    "The validity period shows only the planned end date. That date does not change when a certificate is revoked."
+   ],
+   [
+    "每次使用时追溯到根证书",
+    "Tracing the chain to the root at each use",
+    "信任链证明证书由可信机构签发。已撤销的证书同样能追到根证书。",
+    "The chain proves that a trusted authority issued the certificate. A revoked certificate leads to the same root."
+   ]
+  ],
+  "refs": [
+   "CRYPTO"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 3,
+  "l": 3,
+  "zh": "银行间结算系统每天处理约 40 笔大额付款，有人全天值守。系统用 OCSP 核实付款方的证书。查询服务没有回应时，哪种设定最合适？",
+  "en": "An interbank settlement system handles about 40 high-value payments a day and is staffed at all times. It checks payers' certificates through OCSP. Which setting is MOST suitable when the status service does not respond?",
+  "opts": [
+   [
+    "暂停该笔付款，由值守人员另行核实",
+    "Hold the payment and have staff verify by another channel",
+    "付款金额大、笔数少，又有人值守，稍等片刻的代价远低于付错一笔。沿用上次结果看似合理，但证书可能刚刚才被撤销，而攻击者也可以故意阻断查询。",
+    "The payments are large, few and handled by staff on duty, so a short delay costs far less than one wrong payment. Relying on the last status may sound reasonable, but the certificate could have been revoked since, and an attacker could block queries on purpose."
+   ],
+   [
+    "照常放行付款，待服务恢复后再补查",
+    "Release the payment and check once the service is back",
+    "这种设定适合金额小、不能停顿的业务。大额付款一旦送出就很难追回，补查已经太迟。",
+    "This suits low-value services that cannot pause. A large payment is hard to recover once sent, so a later check comes too late."
+   ],
+   [
+    "改为核对有效期，仍在期内便放行",
+    "Check the validity period instead and release if still in date",
+    "有效期与撤销状态是两回事。私钥外泄的证书通常还在有效期内。",
+    "Validity and revocation are separate matters. A certificate with a leaked key is usually still in date."
+   ],
+   [
+    "沿用该付款方上一次查得的状态",
+    "Use the last status obtained for that payer",
+    "暂存结果可用于短暂中断的低风险系统。上次查询之后才发生的撤销，这样做就看不到。",
+    "Stored results can help low-risk systems through brief outages. A revocation made after the last query would go unseen."
+   ]
+  ],
+  "refs": [
+   "CRYPTO",
+   "RISK_FRAMEWORKS"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 4,
+  "l": 2,
+  "zh": "一家旅行社的网站证书还有六天到期。监测显示，私钥文件昨晚被传到不明地址。应怎样处理？",
+  "en": "A travel agency's website certificate expires in six days. Monitoring shows that the private key file was sent to an unknown address last night. What should be done?",
+  "opts": [
+   [
+    "立即撤销，并用新密钥申请证书",
+    "Revoke it now and obtain a certificate for a new key pair",
+    "私钥已落入他人手中，旧证书多有效一天，网站就多一天可能被冒充。只换新证书而不撤销，拿到旧私钥的人在这六天里仍能使用旧证书。",
+    "Someone else has the private key, and the site can be impersonated for as long as the old certificate stays valid. If the certificate is replaced but not revoked, the thief can go on using the old one for six days."
+   ],
+   [
+    "用新密钥申请证书，旧的留待到期",
+    "Obtain a certificate for a new key pair and let the old one expire",
+    "旅行社自己换了新证书，但旧证书没有作废，冒充者照样能通过浏览器的检查。",
+    "The agency itself moves to a new certificate, but the old one has not been withdrawn, so an impostor would still pass browser checks."
+   ],
+   [
+    "提前续期，继续沿用现有的密钥",
+    "Renew early and keep the existing key pair",
+    "快到期而密钥安全时，续期才是正常做法。这里沿用外泄的密钥，新证书同样会被冒用。",
+    "Renewal is the normal step when a certificate is near expiry and its key is safe. Reusing a leaked key would leave the new certificate open to the same abuse."
+   ],
+   [
+    "先查明谁取走私钥，再决定怎样做",
+    "Find out who took the key before deciding what to do",
+    "调查应当进行，但可能要花几天。证书已不可信，处理不必等调查结果。",
+    "An investigation is needed, but it could take days. The certificate can no longer be trusted, so action should not wait for the findings."
+   ]
+  ],
+  "refs": [
+   "CRYPTO",
+   "NIST_IR"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 4,
+  "l": 2,
+  "zh": "业务员在 3 日报告签名令牌遗失，信息部到 10 日才提交撤销申请，CA 当天两小时内完成撤销。管理层报告“撤销在两小时内完成”。审计师应怎样评价？",
+  "en": "A sales employee reported a lost signing token on the 3rd. IT did not submit the revocation request until the 10th, and the CA completed it within two hours. Management reports that “revocation was completed within two hours.” How should the auditor assess this?",
+  "opts": [
+   [
+    "应由报告遗失时算起，冒用风险持续七天",
+    "Counted from the report of loss, the exposure lasted seven days",
+    "令牌遗失后就可能被人使用，风险由那时开始。CA 的速度没有问题，延误发生在内部提交申请的环节，整改也应针对这里。",
+    "The token could have been misused from the moment it was lost, so that is when the risk began. The CA was fast. The delay lay in the internal request step, and that is where corrective action belongs."
+   ],
+   [
+    "符合要求，CA 收到申请后已迅速处理",
+    "The result is acceptable because the CA acted fast on the request",
+    "这只能说明最后一步做得好。证书在此之前仍被外界接受了七天。",
+    "This speaks only for the last step. Before that, outside parties went on accepting the certificate for seven days."
+   ],
+   [
+    "影响有限，令牌遗失后证书便自动失效",
+    "The effect is limited because losing the token voids the certificate",
+    "证书不会因为令牌遗失而自动失效。依赖方要查到撤销状态，才知道不应再接受。",
+    "Losing a token does not void a certificate. Relying parties learn to reject it only when its revocation status is published."
+   ],
+   [
+    "责任在 CA，应由其主动查找遗失令牌",
+    "The CA is at fault because it should look for lost tokens itself",
+    "CA 根据申请撤销证书，无从得知某个令牌已经遗失。及时通知是持有者一方的责任。",
+    "A CA revokes on request and has no way of knowing that a token is missing. Prompt notice is the duty of the certificate holder's organization."
+   ]
+  ],
+  "refs": [
+   "CRYPTO",
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 5,
+  "l": 2,
+  "zh": "一家造纸厂要为 30 个只在厂内使用的系统启用加密连接。使用者全是工厂统一管理的电脑，系统名称也没有在互联网上登记。哪种证书安排最合适？",
+  "en": "A paper mill is turning on encrypted connections for 30 systems used only on site. All users are on computers that the mill manages centrally, and the system names are not registered on the internet. Which certificate arrangement is MOST suitable?",
+  "opts": [
+   [
+    "由内部 CA 签发，并统一分发根证书",
+    "Issue them from an internal CA and distribute its root centrally",
+    "电脑由工厂管理，根证书可以一次推送到全部设备。公共 CA 要核实申请人控制某个公开域名，这些内部名称无法核实，因此不会获签发。",
+    "The mill manages the computers, so the root certificate can be pushed to all of them at once. A public CA must verify control of a public domain. These internal names cannot be verified, so it would not issue for them."
+   ],
+   [
+    "由公共 CA 签发，沿用预装的根证书",
+    "Obtain them from a public CA whose root is preinstalled",
+    "公共 CA 适合外界要访问的网站。它不会为没有公开登记的内部名称签发证书。",
+    "A public CA suits sites that outsiders visit. It does not issue certificates for internal names that are not publicly registered."
+   ],
+   [
+    "由各系统自签名，员工看到警告可略过",
+    "Let each system sign its own and have staff skip the warnings",
+    "这样会让员工习惯略过警告。日后真有人冒充系统，同样的警告就不会引起注意。",
+    "This teaches staff to ignore warnings. If someone later impersonates a system, the same warning will go unnoticed."
+   ],
+   [
+    "改用共享密码加密，不再使用证书",
+    "Encrypt with a shared password and use no certificates",
+    "共享密码能加密，但 30 个系统和全部电脑都知道它，任何一方都可以冒充另一方。",
+    "A shared password can encrypt, but if 30 systems and every computer know it, any one of them could pose as another."
+   ]
+  ],
+  "refs": [
+   "CRYPTO",
+   "ISO27001"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 6,
+  "l": 3,
+  "zh": "一名货运经纪否认下过一份电子订单，称电脑当时中了恶意程序，签名由程序擅自产生。签名已验证通过。哪项证据最有助于判断是否由本人签署？",
+  "en": "A freight broker denies placing an electronic order, claiming that malware on the computer generated the signature. The signature verifies. Which evidence would be MOST helpful in deciding whether the broker signed in person?",
+  "opts": [
+   [
+    "签名令牌每次须按实体键确认的记录",
+    "Records of the physical button press the token requires for each signature",
+    "争议在于有没有人亲自操作私钥。恶意程序可以调用电脑上的密钥，却按不到令牌上的实体键，所以这份记录直接回应经纪的说法。证书有效只说明私钥当时可以使用。",
+    "The dispute is about whether a person operated the key. Malware can call a key stored on a computer but cannot press a button on a token, so this record answers the broker's claim directly. A valid certificate shows only that the key could be used at the time."
+   ],
+   [
+    "证书在下单那一刻仍然有效的查询结果",
+    "Status results showing that the certificate was valid at the time of the order",
+    "它能排除证书过期或撤销的疑问，但不能分辨由人还是由程序使用了私钥。",
+    "This rules out an expired or revoked certificate. It cannot tell whether a person or a program used the key."
+   ],
+   [
+    "订单与签署时哈希值一致的核对报告",
+    "A report confirming that the order matches the hash made at signing",
+    "哈希值一致说明内容没有改动。经纪质疑的是谁签署，不是内容有没有被改。",
+    "A matching hash shows that the content is unchanged. The broker is questioning who signed, not whether the content was altered."
+   ],
+   [
+    "电脑在下单当天装有防病毒软件的记录",
+    "Records that antivirus software was installed on the computer that day",
+    "装有软件不代表没有中毒，也可能漏掉新的恶意程序，只能作为旁证。",
+    "Installed software does not prove that the computer was clean, since new malware can be missed. This is supporting evidence at most."
+   ]
+  ],
+  "refs": [
+   "CRYPTO",
+   "FORENSICS"
+  ]
+ }
+]

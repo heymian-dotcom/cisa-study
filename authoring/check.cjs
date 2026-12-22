@@ -7,7 +7,7 @@ const ids=list.length?list:all;
 const REFS=new Set(('ITAF1001 ITAF1002 ITAF1003 ITAF1004 ITAF1005 ITAF1006 ITAF1007 ITAF1008 ITAF1201 ITAF1202 ITAF1203 ITAF1204 ITAF1205 ITAF1206 ITAF1207 ITAF1401 ITAF1402 '+
  'ISACA_ETHICS COBIT COSO_IC RISK_FRAMEWORKS ISO27001 ISO22301 NIST_CSF NIST_IR NIST_CP ITSM PRIVACY SDLC CMMI EA PCI_DSS SOC_REPORTS OWASP CLOUD ZERO_TRUST CRYPTO SANITIZE AI_GOV FORENSICS').split(' '));
 const plan=JSON.parse(fs.readFileSync(path.join(dir,'plan.json')));
-let errors=0,warnings=0,count={topics:0,daily:0,exam:0};
+let errors=0,warnings=0,count={topics:0,daily:0,extra:0,exam:0};
 const E=(w,m)=>{errors++;console.log('ERROR',w,m);},W=(w,m)=>{warnings++;console.log('warn ',w,m);};
 const han=s=>(s.match(/[\u4e00-\u9fff]/g)||[]).length;
 const str=x=>typeof x==='string'&&x.trim().length>0;
@@ -80,13 +80,18 @@ function questions(id,kind){
     const key=(q.zh||'').replace(/[^\u4e00-\u9fff]/g,'').slice(0,16);if(stems.has(key))E(w,'same opening as '+stems.get(key));stems.set(key,w);
   });
   const n=list.length;
-  if(n>=8&&(longest[0]/n>.4||longest[1]/n>.4))E(kind+'/'+id,'correct option is longest too often zh '+longest[0]+' en '+longest[1]+' of '+n+' (limit 40%)');
-  if(kind==='daily'){
+  if(n>=8&&kind!=='extra'&&(longest[0]/n>.4||longest[1]/n>.4))E(kind+'/'+id,'correct option is longest too often zh '+longest[0]+' en '+longest[1]+' of '+n+' (limit 40%)');
+  if(kind==='extra'){
+    if(n!==8)E('extra/'+id,'needs 8, has '+n);
+    if(longest[0]>3||longest[1]>3)E('extra/'+id,'correct option is longest too often zh '+longest[0]+' en '+longest[1]+' of 8 (limit 3)');
+    for(let d=1;d<=t.decisions.length;d++)if(!byD[d])E('extra/'+id,'decision '+d+' needs at least 1');
+    for(let o=0;o<t.objectives.length;o++){const c=String.fromCharCode(97+o);if(!byO[c])E('extra/'+id,'objective '+c+' needs at least 1');}
+  }else if(kind==='daily'){
     if(n<need.daily)E('daily/'+id,'needs '+need.daily+', has '+n);
     for(let d=1;d<=t.decisions.length;d++)if(!(byD[d]>=2))E('daily/'+id,'decision '+d+' needs at least 2');
     for(let o=0;o<t.objectives.length;o++){const c=String.fromCharCode(97+o);if(!(byO[c]>=2))E('daily/'+id,'objective '+c+' needs at least 2');}
   }else for(const f of 'TABC')if((forms[f]||0)!==need[f])E('exam/'+id,'form '+f+' needs '+need[f]+', has '+(forms[f]||0));
 }
-for(const id of ids){topic(id);if(T[id])for(const k of ['daily','exam'])questions(id,k);}
+for(const id of ids){topic(id);if(T[id])for(const k of ['daily','extra','exam'])questions(id,k);}
 console.log(JSON.stringify(count),errors+' errors, '+warnings+' warnings');
 process.exitCode=errors?1:0;

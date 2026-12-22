@@ -1,0 +1,294 @@
+[
+ {
+  "o": "a",
+  "d": 1,
+  "l": 2,
+  "zh": "审计通知把审计目标写成“检查三个仓库四月至六月的盘点记录”。这项目标最需要怎样修改？",
+  "en": "An audit notice states the audit objective as “Examine stocktake records at three warehouses from April to June.” What change does this objective need MOST?",
+  "opts": [
+   [
+    "写明要对盘点控制得出什么结论",
+    "State what the audit will conclude about stocktake controls",
+    "原文说的是查哪里和哪段时间，这是范围。目标要说明想回答的问题，例如差异是否及时查明，之后才能决定测试什么、抽多少。",
+    "The wording gives places and dates, which is scope. An objective states the question to answer, such as whether differences are resolved promptly. Tests and sample sizes follow from that."
+   ],
+   [
+    "写明要从每个仓库抽取多少记录",
+    "State how many records will be drawn from each warehouse",
+    "样本量属于审计方案。结论还没有定，也无从判断抽多少才够。",
+    "Sample size belongs in the audit program. Until the conclusion is defined, nobody can judge how many are enough."
+   ],
+   [
+    "写明由哪些审计师在何时去检查",
+    "State which auditors will do the work and when",
+    "人员和时间写在项目计划里，写进目标也不能说明审计要回答什么。",
+    "Staff and dates go in the project plan. Adding them would not say what the audit is meant to answer."
+   ],
+   [
+    "写明盘点记录存放在哪个系统内",
+    "State which system holds the stocktake records",
+    "这会令范围更清楚，但范围再细，也没有说明要得出什么结论。",
+    "This would sharpen the scope, but even a precise scope does not say what conclusion is sought."
+   ]
+  ],
+  "refs": [
+   "ITAF1203"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 2,
+  "l": 1,
+  "zh": "下列哪项内容应写在审计方案里，而不是项目计划里？",
+  "en": "Which of the following belongs in the audit program rather than in the project plan?",
+  "opts": [
+   [
+    "从变更系统抽取记录，核对批准日期",
+    "Select records from the change system and check approval dates",
+    "这是取证的测试步骤，说明做什么、怎样做，所以写在审计方案里。工时预算虽然与测试有关，但只说明用多少资源，属于项目计划。",
+    "This is a test step that says what to do and how, so it goes in the program. An hours budget relates to testing but only states resources, which is project planning."
+   ],
+   [
+    "变更测试的工时预算定为三十小时",
+    "Budget 30 hours for the change management tests",
+    "工时用来安排资源和监控进度，写在项目计划里。",
+    "Hours are used to allocate resources and track progress, so they belong in the project plan."
+   ],
+   [
+    "由资深审计师负责变更管理的测试",
+    "Assign the change management tests to a senior auditor",
+    "派工要看技能和风险，属于项目计划的内容。",
+    "Assignments reflect skills and risk and are part of the project plan."
+   ],
+   [
+    "在第二周结束之前完成变更的测试",
+    "Finish the change management tests by the end of week 2",
+    "完成日期帮助安排先后次序，也写在项目计划里。",
+    "Completion dates help to sequence the work and are also set in the project plan."
+   ]
+  ],
+  "refs": [
+   "ITAF1203",
+   "ITAF1204"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 3,
+  "l": 3,
+  "zh": "审计管理层比较四个进行中的项目，各步骤难度相近。已用工时和已完成步骤的比例依次为：支付审计 70% 和 75%，云端审计 40% 和 25%，备份审计 90% 和 90%，门禁审计 50% 和 45%。哪个项目最需要马上查明原因？",
+  "en": "Audit management compares four audits in progress whose steps are of similar difficulty. Hours used and steps completed are 70% and 75% for payments, 40% and 25% for cloud, 90% and 90% for backup, and 50% and 45% for door access. Which audit MOST needs its variance investigated now?",
+  "opts": [
+   [
+    "云端审计",
+    "The cloud audit",
+    "40% ÷ 25% = 160%，照这个速度要用原预算的 1.6 倍。它用掉的工时比备份审计少，超支却最严重，而且现在处理还来得及。",
+    "40% ÷ 25% = 160%, so at this pace it needs 1.6 times its budget. It has used fewer hours than the backup audit but has the worst overrun, and there is still time to act."
+   ],
+   [
+    "备份审计",
+    "The backup audit",
+    "90% ÷ 90% = 100%，虽然工时快用完，步骤也同样快做完，正好符合预算。",
+    "90% ÷ 90% = 100%. Its hours are nearly gone, but so are its steps, and it is right on budget."
+   ],
+   [
+    "门禁审计",
+    "The door access audit",
+    "50% ÷ 45% 约为 111%，有些超支，应当留意，但程度比云端审计轻。",
+    "50% ÷ 45% is about 111%. The overrun deserves attention but is much smaller than that of the cloud audit."
+   ],
+   [
+    "支付审计",
+    "The payments audit",
+    "70% ÷ 75% 约为 93%，步骤做得比工时快，目前没有落后。",
+    "70% ÷ 75% is about 93%. Steps are running ahead of hours, so it is not behind."
+   ]
+  ],
+  "refs": [
+   "ITAF1204"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 3,
+  "l": 2,
+  "zh": "百货公司的审计进行到第三周，组长发现工时用得比步骤完成得快。组长首先应做什么？",
+  "en": "In week 3 of a department store audit, the lead notices that hours are being used faster than steps are being completed. What should the lead do FIRST?",
+  "opts": [
+   [
+    "查明哪些步骤超时，以及原因",
+    "Find out which steps ran over and why",
+    "资料迟交、估计不足和发现新问题，处理办法各不相同。先知道原因，才能决定重排工作，还是申请延期。",
+    "Late data, poor estimates and new findings call for different remedies. The cause decides whether to reorder the work or ask for more time."
+   ],
+   [
+    "请审计管理层批准延长期限",
+    "Ask audit management to approve a later deadline",
+    "延期可能是最后的安排，但提出时要说明原因、影响和余下的风险。",
+    "An extension may be the outcome, but the request has to explain the cause, the effect and the remaining risk."
+   ],
+   [
+    "把低风险的测试移出范围",
+    "Remove the low-risk tests from the scope",
+    "缩小低风险部分是合理的办法，但要先知道缺多少工时，并取得审计管理层批准。",
+    "Trimming low-risk work is a reasonable option once the shortfall is known and audit management approves."
+   ],
+   [
+    "安排组员加班，追回进度",
+    "Have the team work overtime to catch up",
+    "若问题出在资料没有交来，加班也做不了测试。",
+    "If the delay comes from missing data, overtime will not help because the tests cannot be done."
+   ]
+  ],
+  "refs": [
+   "ITAF1204"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 2,
+  "zh": "被审计部门拒绝提供系统配置文件。IS 审计师首先应做什么？",
+  "en": "An audited department refuses to provide system configuration files. What should the IS auditor do FIRST?",
+  "opts": [
+   [
+    "了解拒绝的原因，商讨其他取得方式",
+    "Learn the reason for the refusal and discuss other ways to obtain them",
+    "对方可能担心外泄或影响运行，弄清楚后往往可以改为现场查看。直接上报审计委员会，会跳过本来就能解决问题的步骤。",
+    "The department may fear a leak or disruption, and on-site viewing often resolves this. Going straight to the audit committee skips steps that could settle the matter."
+   ],
+   [
+    "向审计委员会报告审计范围受到限制",
+    "Report a scope limitation to the audit committee",
+    "沟通和逐级上报都没有结果，而且影响重大时，才需要报告审计委员会。",
+    "This is right after discussion and escalation have failed and the effect is significant."
+   ],
+   [
+    "在审计报告中对配置控制作出保留",
+    "Qualify the conclusion on configuration controls in the report",
+    "报告中的保留用来说明最后仍拿不到资料的影响，现在还没有尝试解决。",
+    "A qualification explains the effect when the files are never obtained. No attempt to resolve the matter has been made yet."
+   ],
+   [
+    "改用另一部门相似系统的文件来测试",
+    "Test the files of a similar system in another department instead",
+    "相似系统的设置可能不同，测试结果不能支持对这个系统的结论。",
+    "A similar system may be set up differently, so its files cannot support a conclusion about this one."
+   ]
+  ],
+  "refs": [
+   "ITAF1204"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 3,
+  "zh": "审计殡仪服务集团的费用减免时，审计师要求查阅全年减免记录。客服主管表示欢迎，但只交出自己挑选的 30 份。审计师应怎样看待并处理？",
+  "en": "In an audit of fee waivers at a funeral services group, the auditor asks for the full year's waiver records. The customer service manager is welcoming but hands over only 30 records picked by the manager. How should the auditor view and handle this?",
+  "opts": [
+   [
+    "属于范围受限，应要求由审计师自行选样",
+    "As a scope limitation, and ask to select from the full records",
+    "对方虽然没有拒绝，审计师仍看不到全部记录，有问题的可能已被留下。要从完整清单选样，结论才能涵盖全年。",
+    "Although nobody refused, the auditor still cannot see the full records, and problem cases may have been held back. Selecting from the complete list lets the conclusion cover the year."
+   ],
+   [
+    "属于正常配合，30 份足以作出全年结论",
+    "As normal cooperation, since 30 records support a full-year conclusion",
+    "对人工控制来说，30 份可能是合适的数量，但由被审计方挑选，就不能代表全年。",
+    "Thirty may be a fair number for a manual control, but records picked by the auditee do not represent the year."
+   ],
+   [
+    "属于正常配合，再请主管补交 30 份即可",
+    "As normal cooperation, and ask the manager for 30 more records",
+    "增加数量没有解决由谁挑选的问题，补交的仍可能只是没有问题的记录。",
+    "More records do not fix who does the choosing. The additional ones may again be only clean cases."
+   ],
+   [
+    "属于范围受限，应立即把减免控制评为无效",
+    "As a scope limitation, and rate the waiver control ineffective now",
+    "这确实是范围受限，但资料不全只能说明还没有依据，不能证明控制无效。",
+    "It is a scope limitation, but incomplete records show only that there is no basis yet. They do not prove that the control failed."
+   ]
+  ],
+  "refs": [
+   "ITAF1204",
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 5,
+  "l": 2,
+  "zh": "审计网上订餐系统时，一名审计师发现打印服务器设置有误。审计师没有请示，用了 30 小时调查，结果高风险的支付测试没有做完。发现打印服务器的问题时，最应怎样做？",
+  "en": "While auditing an online meal ordering system, an auditor noticed a misconfigured print server and spent 30 hours on it without asking anyone. As a result, the high-risk payment tests were not finished. What should have been done when the print server issue was found?",
+  "opts": [
+   [
+    "记录问题并初步评估风险，交审计管理层决定",
+    "Record it, make an initial risk assessment and let audit management decide",
+    "范围外的问题要不要查，取决于风险和资源，由审计管理层决定。这样既不会漏掉问题，也不会占用支付测试的工时。",
+    "Whether to pursue an issue outside the scope depends on risk and resources, and audit management decides. The issue is not lost, and payment testing keeps its hours."
+   ],
+   [
+    "继续调查，但把时间控制在十小时之内",
+    "Go on investigating but keep the time within ten hours",
+    "限时能减少影响，但仍是自行扩大范围，十小时也可能令高风险测试做不完。",
+    "A time cap limits the damage, but it is still an unapproved scope change, and ten hours may be needed for high-risk tests."
+   ],
+   [
+    "不作记录，因为打印服务器与订餐无关",
+    "Leave it unrecorded, because the print server is unrelated to ordering",
+    "与目标无关，只表示不必马上测试。没有记录，就没有人能判断它是否需要处理。",
+    "Being unrelated means only that it need not be tested now. Without a record, nobody can judge whether it needs action."
+   ],
+   [
+    "先完成支付测试，再自行调查打印服务器",
+    "Finish the payment tests and then investigate the print server alone",
+    "先做高风险测试是对的，但之后仍要由审计管理层决定是否投入工时。",
+    "Putting the high-risk tests first is right, but audit management must still decide whether to spend hours on the server."
+   ]
+  ],
+  "refs": [
+   "ITAF1203",
+   "ITAF1204"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 6,
+  "l": 3,
+  "zh": "四份工作底稿都写着“备份控制有效”。哪一份最能支持这个结论？",
+  "en": "Four working papers all conclude that backup controls are effective. Which one BEST supports that conclusion?",
+  "opts": [
+   [
+    "列明所抽日期、日志来源、核对步骤和例外的处理",
+    "It lists the dates sampled, log source, checks performed and how an exception was resolved",
+    "没有参与的审计师可以按这些资料重做测试，看看会不会得出相同结论。完整日志虽然资料多，却没有说明查了什么、怎样判断。",
+    "An uninvolved auditor could repeat the test from this and see whether the result is the same. A full log contains more data but does not show what was checked or how it was judged."
+   ],
+   [
+    "附上全年备份日志的完整副本，并注明已经审阅",
+    "It attaches a full copy of the year's backup logs marked as reviewed",
+    "日志是有用的原始资料，但底稿要写出测试过程，不能让复核人自己从头找。",
+    "Logs are useful source data, but the paper must show the testing done and not leave the reviewer to work it out."
+   ],
+   [
+    "写明由资深审计师执行测试，并经审计组长签名",
+    "It says a senior auditor did the test and the audit lead signed it",
+    "编制人和复核人都应记录，但签名只证明有人看过，不能说明结论从何而来。",
+    "Preparer and reviewer should be recorded, but signatures show only that someone looked. They do not explain the basis of the conclusion."
+   ],
+   [
+    "附上备份管理员对全年备份情况所作的书面说明",
+    "It attaches the backup administrator's written account of the year's backups",
+    "书面说明可以帮助了解情况，但它来自被审计方，还需要用日志等证据核实。",
+    "The account helps with understanding, but it comes from the auditee and needs to be verified against evidence such as logs."
+   ]
+  ],
+  "refs": [
+   "ITAF1204",
+   "ITAF1205"
+  ]
+ }
+]

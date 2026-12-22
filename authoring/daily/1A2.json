@@ -6,9 +6,6 @@
   "zh": "一份关于仓储系统访问控制的报告写道：“我们主要进行了询问和分析，没有注意到任何重大问题。”这最可能是哪类工作的报告？",
   "en": "A report on access controls in a warehouse system reads, “We mainly performed inquiry and analysis, and nothing significant came to our attention.” Which type of work MOST likely produced this report?",
   "opts": [
-   "ITAF1401"
-  ],
-  "refs": [
    [
     "审阅",
     "A review",
@@ -33,6 +30,9 @@
     "自我评估由业务部门评价自己的控制，结果通常是评级和改进计划，不是审计师的保证结论。",
     "In a self-assessment the business unit rates its own controls. The result is usually ratings and improvement plans, not an auditor's conclusion."
    ]
+  ],
+  "refs": [
+   "ITAF1401"
   ]
  },
  {
@@ -42,10 +42,6 @@
   "zh": "一家基金会请审计师把受助机构的 60 笔拨款与银行记录逐笔核对，步骤由基金会指定，是否继续资助也由它自行判断。审计师的报告应包括什么？",
   "en": "A foundation asks an auditor to match 60 grant payments at a recipient charity with bank records. The foundation specified the steps and will decide by itself whether to continue funding. What should the auditor's report contain?",
   "opts": [
-   "ITAF1401",
-   "ITAF1203"
-  ],
-  "refs": [
    [
     "执行的步骤和查出的差异",
     "The steps performed and the differences found",
@@ -70,6 +66,10 @@
     "成熟度评级来自对照框架的评估。委托方没有要求比较框架或提出改进建议。",
     "A maturity rating comes from an assessment against a framework, which the client did not request."
    ]
+  ],
+  "refs": [
+   "ITAF1401",
+   "ITAF1203"
   ]
  },
  {
@@ -79,9 +79,6 @@
   "zh": "航空公司在机场设置自助值机设备。管理层想知道设备有没有缩短排队时间，运行成本是否合理。哪类审计最合适？",
   "en": "An airline has installed self-service check-in kiosks at airports. Management wants to know whether they have shortened lines and whether their running costs are reasonable. Which type of audit fits BEST?",
   "opts": [
-   "ITAF1203"
-  ],
-  "refs": [
    [
     "运营审计",
     "An operational audit",
@@ -106,6 +103,9 @@
     "专项舞弊审计用于有舞弊迹象时查明事实，这里没有任何这类迹象。",
     "A fraud investigation establishes the facts when there are signs of wrongdoing, and none appear here."
    ]
+  ],
+  "refs": [
+   "ITAF1203"
   ]
  },
  {
@@ -115,10 +115,6 @@
   "zh": "电力公司的停电工单都在法定的四小时内回应，但同一批电表每月反复出现相同故障。审计师应怎样理解这个结果？",
   "en": "An electric utility responds to every outage ticket within the four hours required by law, yet the same meters suffer the same fault month after month. How should the auditor interpret this result?",
   "opts": [
-   "ITAF1008",
-   "ITAF1401"
-  ],
-  "refs": [
    [
     "符合法规，但流程的效果不佳",
     "The law is met, but the process is not effective",
@@ -143,6 +139,10 @@
     "两项证据回答不同的问题，可以同时成立，不需要舍弃任何一项。",
     "The two pieces of evidence answer different questions and can both be true, so there is no reason to discard either."
    ]
+  ],
+  "refs": [
+   "ITAF1008",
+   "ITAF1401"
   ]
  },
  {
@@ -152,9 +152,6 @@
   "zh": "保险公司的审计委员会收到三份关于理赔流程的报告，分别由财务、运营和 IS 审计师撰写，看完仍不知道整体风险有多大。下次怎样安排最能解决这个问题？",
   "en": "An insurer's audit committee received three reports on the claims process, written separately by financial, operational and IS auditors. Members still could not tell how serious the overall risk was. Which arrangement would BEST solve this next time?",
   "opts": [
-   "ITAF1203"
-  ],
-  "refs": [
    [
     "三类审计师共同检查，得出一个整体结论",
     "The three groups examine the process together and reach one conclusion",
@@ -179,6 +176,9 @@
     "统一格式便于比较单项发现，各组仍然分开判断，看不到风险怎样互相影响。",
     "A common format helps in comparing single findings. The groups would still judge separately and miss how risks affect each other."
    ]
+  ],
+  "refs": [
+   "ITAF1203"
   ]
  },
  {
@@ -188,10 +188,6 @@
   "zh": "游戏公司发生一次云存储误设为公开的事件后，管理层只想独立确认其余存储空间是否都符合安全基准。哪种安排最合适？",
   "en": "After one cloud storage area was mistakenly made public, a game studio's management wants independent confirmation of a single point: whether all other storage areas meet the security baseline. Which arrangement is MOST suitable?",
   "opts": [
-   "ITAF1203",
-   "CLOUD"
-  ],
-  "refs": [
    [
     "由 IS 审计师对照基准检查配置",
     "An IS audit that compares settings with the baseline",
@@ -216,6 +212,10 @@
     "SOC 3 概要说明服务商自己的控制。存储空间由客户设定是否公开，报告不会检查。",
     "A SOC 3 report summarizes the provider's own controls. Customers decide whether storage is public, and the report does not check that."
    ]
+  ],
+  "refs": [
+   "ITAF1203",
+   "CLOUD"
   ]
  },
  {
@@ -225,9 +225,6 @@
   "zh": "市政府使用云端平台处理市民申请，希望在官网放一份独立报告，让公众了解该服务商的安全控制。应向服务商索取哪种报告？",
   "en": "A city government handles residents' applications on a cloud platform and wants to post an independent report on its website so that the public can learn about the provider's security controls. Which report should it request?",
   "opts": [
-   "SOC_REPORTS"
-  ],
-  "refs": [
    [
     "SOC 3 报告",
     "A SOC 3 report",
@@ -252,6 +249,9 @@
     "SOC 1 针对影响客户财务报告的控制，主要供客户和财务报表审计师使用。",
     "SOC 1 addresses controls that affect customers' financial reporting and is meant for customers and their financial statement auditors."
    ]
+  ],
+  "refs": [
+   "SOC_REPORTS"
   ]
  },
  {
@@ -261,9 +261,6 @@
   "zh": "医院依靠云端影像系统做急诊诊断，最担心服务中断。服务商交来的 SOC 2 Type 2 报告只涵盖安全，没有例外。审计师最应关注什么？",
   "en": "A hospital relies on a cloud imaging system for emergency diagnosis, and its main worry is an outage. The provider's SOC 2 Type 2 report covers security only and shows no exceptions. What should concern the auditor MOST?",
   "opts": [
-   "SOC_REPORTS"
-  ],
-  "refs": [
    [
     "报告没有涵盖可用性",
     "The report does not cover availability",
@@ -288,23 +285,22 @@
     "没有例外可以是正常结果。审计师仍会看测试范围，但单凭这一点不构成疑问。",
     "A clean result can be perfectly normal. The auditor still reads the scope of testing, but this alone is not a warning sign."
    ]
+  ],
+  "refs": [
+   "SOC_REPORTS"
   ]
  },
  {
   "o": "c",
   "d": 5,
   "l": 2,
-  "zh": "养老基金把供款入账和待遇计算外包给一家服务商。财务报表审计师要依赖服务商全年的控制。哪份报告最合适？",
+  "zh": "养老基金把缴费入账和待遇计算外包给一家服务商。财务报表审计师要依赖服务商全年的控制。哪份报告最合适？",
   "en": "A pension fund outsources contribution posting and benefit calculation to a service provider. The financial statement auditor intends to rely on the provider's controls for the full year. Which report is MOST appropriate?",
   "opts": [
-   "SOC_REPORTS",
-   "ITAF1205"
-  ],
-  "refs": [
    [
     "涵盖全年的 SOC 1 Type 2",
     "A SOC 1 Type 2 covering the full year",
-    "供款和待遇直接影响财务报表，应看 SOC 1。要依赖全年控制，就需要测试过运行情况的 Type 2，Type 1 只看某一天的设计。",
+    "缴费和待遇直接影响财务报表，应看 SOC 1。要依赖全年控制，就需要测试过运行情况的 Type 2，Type 1 只看某一天的设计。",
     "Contributions and benefits feed the financial statements, so SOC 1 is relevant. Reliance for the year calls for Type 2, which tests operation, while Type 1 covers design on one date."
    ],
    [
@@ -325,6 +321,10 @@
     "SOC 3 只有概要，没有测试细节，不足以支持审计师依赖控制。",
     "SOC 3 is a summary without test details and does not give the auditor enough support for reliance."
    ]
+  ],
+  "refs": [
+   "SOC_REPORTS",
+   "ITAF1205"
   ]
  },
  {
@@ -334,10 +334,6 @@
   "zh": "零售商的审计期是 1 月至 12 月，支付服务商的 SOC 2 Type 2 报告覆盖 1 月至 9 月，意见没有保留。审计师要依赖全年控制，最应怎样做？",
   "en": "A retailer's audit period runs from January to December. The payment provider's SOC 2 Type 2 report covers January to September with an unqualified opinion. To rely on the controls for the whole year, what should the auditor do?",
   "opts": [
-   "SOC_REPORTS",
-   "ITAF1205"
-  ],
-  "refs": [
    [
     "了解后三个月的变化，并补充证据",
     "Learn what changed in the last three months and add evidence",
@@ -362,6 +358,10 @@
     "Type 1 只说明某一天的控制设计，不能证明三个月内控制有没有运行。",
     "A Type 1 report addresses design on one date and cannot show that controls operated during the three months."
    ]
+  ],
+  "refs": [
+   "SOC_REPORTS",
+   "ITAF1205"
   ]
  },
  {
@@ -371,10 +371,6 @@
   "zh": "工厂引入控制自我评估后，几名车间主管请审计师代填评级，理由是审计师更懂控制。审计师最应怎样回应？",
   "en": "After a factory introduces control self-assessment, several shop floor supervisors ask the auditor to fill in the ratings for them because auditors know controls better. How should the auditor respond?",
   "opts": [
-   "COSO_IC",
-   "ITAF1003"
-  ],
-  "refs": [
    [
     "讲解评级方法，由主管自己评定",
     "Explain the rating method and let supervisors do the rating",
@@ -399,23 +395,23 @@
     "需要独立结论时才安排审计。主管不熟悉方法，靠讲解和引导就能解决。",
     "An audit is for cases that need an independent conclusion. Unfamiliarity with the method can be solved through guidance."
    ]
+  ],
+  "refs": [
+   "COSO_IC",
+   "ITAF1003"
   ]
  },
  {
   "o": "d",
   "d": 6,
   "l": 3,
-  "zh": "连锁酒店的采购部门在自我评估中给供应商管理评了“良好”，但去年发生了八宗供应商停服事件。有委员提议凭这份评估取消原定审计。审计负责人最应怎样建议？",
+  "zh": "连锁酒店的采购部门在自我评估中给供应商管理评了“良好”，但去年发生了八起供应商停服事件。有委员提议凭这份评估取消原定审计。审计负责人最应怎样建议？",
   "en": "A hotel chain's purchasing department rated its vendor management “good” in a self-assessment, although vendors caused eight service outages last year. An audit committee member proposes canceling the planned audit on the strength of the rating. What should the head of audit recommend?",
   "opts": [
-   "COSO_IC",
-   "ITAF1201"
-  ],
-  "refs": [
    [
     "保留审计，并用评估结果确定测试重点",
     "Keep the audit and use the results to focus testing",
-    "部门评价自己，可能看漏或评得过高，八宗事件也与“良好”不符。评估可以指出查哪里，不能代替独立测试。",
+    "部门评价自己，可能看漏或评得过高，八起事件也与“良好”不符。评估可以指出查哪里，不能代替独立测试。",
     "People rating themselves may overlook problems or be too generous, and eight outages do not fit a “good” rating. The results can direct the work but cannot replace independent tests."
    ],
    [
@@ -436,6 +432,10 @@
     "保留审计是对的。评估虽然偏乐观，仍有熟悉流程的人提供的有用线索。",
     "Keeping the audit is right, but even an optimistic assessment contains useful leads from people who know the process."
    ]
+  ],
+  "refs": [
+   "COSO_IC",
+   "ITAF1201"
   ]
  }
 ]

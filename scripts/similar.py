@@ -4,7 +4,7 @@ import json,sys,glob,re,os
 root=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','authoring')
 cut=float(sys.argv[1]) if len(sys.argv)>1 else .42
 rows=[]
-for kind in ('daily','exam'):
+for kind in ('daily','extra','exam'):
     for f in sorted(glob.glob(os.path.join(root,kind,'*.json'))):
         tid=os.path.basename(f)[:-5]
         for i,q in enumerate(json.load(open(f))):

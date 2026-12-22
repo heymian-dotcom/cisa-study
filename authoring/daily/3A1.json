@@ -115,7 +115,7 @@
   "en": "A port operator uses a matrix organization. In two months the operations manager has pulled the same tester off the gate system project three times, interrupting the tests. Which measure would BEST reduce such conflicts?",
   "opts": [
    [
-    "双方事先约定优先次序和裁决人",
+    "双方事先约定优先次序和争议裁决人",
     "Agree in advance on priorities and who settles disputes",
     "矩阵型组织由双方共同管理人手，冲突来自没有约定谁优先。事先说清次序和裁决人，运营和项目都能照此安排，不必每次临时争夺。",
     "A matrix shares authority over staff, and the conflict arises because nobody has settled whose work comes first. Fixing priorities and a decision maker lets both sides plan instead of competing each time."
@@ -259,7 +259,7 @@
   "en": "A factory's production management system project has been reported as “90% complete” for three months in a row. Which evidence is MOST reliable for verifying actual progress?",
   "opts": [
    [
-    "已验收的成果与计划的对照",
+    "已验收的成果与原定计划的对照",
     "Accepted deliverables compared with the plan",
     "已验收的成果表明工作确实完成，再按计划折算，就能看出真正的进度。这比付款和工时更直接，因为钱和时间可以花掉而工作没有做完。",
     "Accepted deliverables show that work is really finished, and comparing them with the plan reveals true progress. Payments and hours are weaker because both can be used up while work remains undone."
@@ -313,8 +313,8 @@
     "Reporting keeps people informed, but the features are already built and nobody has judged beforehand whether they were worthwhile."
    ],
    [
-    "拒绝需求确定以后的任何改动",
-    "Refuse any change once the requirements are set",
+    "需求确定以后不再接受新的改动",
+    "Accept no further changes once requirements are set",
     "完全不接受改动可能令系统不合用。需要的是受控的变更，不是禁止变更。",
     "Refusing everything could leave the system unfit for use. The aim is to control changes, not to ban them."
    ]
@@ -386,8 +386,8 @@
     "Controls are exactly what the auditor will evaluate later, so voting on them impairs objectivity even more directly."
    ],
    [
-    "上线以前不参加任何项目会议",
-    "Stay away from every project meeting until go-live",
+    "上线以前不出席项目组的会议",
+    "Stay away from project meetings until go-live",
     "完全不参与能避免角色冲突，但会错过在设计阶段提出控制建议的机会，那时修改最便宜。",
     "Staying away avoids a role conflict but gives up the chance to recommend controls during design, when changes are cheapest."
    ]

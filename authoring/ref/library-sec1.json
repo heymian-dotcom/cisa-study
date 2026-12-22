@@ -27,7 +27,7 @@
       "en": "Write a Statement of Applicability (SoA) listing the chosen controls, the reasons, whether each is in place, and why any Annex A control was left out."
      },
      {
-      "zh": "定期做内部审核和管理评审，发现不符合就查明原因并纠正。",
+      "zh": "定期做内部审核和管理评审。发现没有达到要求的地方，就查明原因并纠正。",
       "en": "Hold regular internal audits and management reviews, and when something does not conform, find the cause and correct it."
      }
     ]
@@ -132,16 +132,16 @@
     "headingEn": "Finding gaps with profiles and tiers",
     "items": [
      {
-      "zh": "当前概况写明现在做到哪些结果，目标概况写明将来要做到哪些。两者相减就是差距。",
-      "en": "A current profile states which outcomes are achieved today, and a target profile states which are wanted. The difference is the gap."
+      "zh": "概况（Profile）是一份对照清单。当前概况写明现在做到哪些结果，目标概况写明将来要做到哪些，两者相比就看出差距。",
+      "en": "A profile is a checklist of outcomes. The current profile states which are achieved today, the target profile states which are wanted, and comparing them shows the gap."
      },
      {
       "zh": "差距按风险、成本和依赖关系排序，变成有负责人和期限的行动计划。",
       "en": "Rank the gaps by risk, cost and dependency and turn them into an action plan with owners and dates."
      },
      {
-      "zh": "四个层级是部分实施、了解风险、可重复和自适应。它们描述风险管理做得多严谨。目标层级由管理层按需要选择，不必都做到第四级。",
-      "en": "The four tiers are Partial, Risk Informed, Repeatable and Adaptive. They describe how rigorous risk management is. Management picks the tier it needs, and not everyone needs tier 4."
+      "zh": "层级（Tier）描述风险管理做得多严谨，由低到高是部分实施、了解风险、可重复和自适应。目标层级由管理层按需要选择，不必都做到第四级。",
+      "en": "Tiers describe how rigorous risk management is. From lowest to highest they are Partial, Risk Informed, Repeatable and Adaptive. Management picks the tier it needs, and not everyone needs tier 4."
      }
     ]
    },
@@ -251,8 +251,8 @@
     ]
    }
   ],
-  "noteZh": "问零信任的核心，选不凭网络位置给予信任，并对每次访问作验证和授权。常见误选是“拒绝所有访问”或“换一套更强的防火墙”。VPN 加密了线路，登录后往往能到达大片内网，两者解决的问题不同。零信任是一套设计原则，买一件产品不能算完成。",
-  "noteEn": "The core of zero trust is giving no trust for network location and verifying and authorizing each access. Tempting wrong answers are denying all access and installing a stronger firewall. A VPN encrypts the line but often opens a large part of the network after login, so it solves a different problem. Zero trust is a set of design principles, and buying one product does not complete it.",
+  "noteZh": "问零信任的核心，选不凭网络位置给予信任，并对每次访问作验证和授权。常见误选是“拒绝所有访问”或“换一套更强的防火墙”。虚拟专用网（VPN）加密了线路，但登录后往往能到达大片内网，解决的是另一个问题。零信任是一套设计原则，买一件产品不能算完成。",
+  "noteEn": "The core of zero trust is giving no trust for network location and verifying and authorizing each access. Tempting wrong answers are denying all access and installing a stronger firewall. A virtual private network (VPN) encrypts the line but often opens a large part of the network after login, so it solves a different problem. Zero trust is a set of design principles, and buying one product does not complete it.",
   "links": [
    {
     "label": "NIST · SP 800-207",
@@ -276,12 +276,12 @@
       "en": "On-demand self-service: a customer can start a server from a web page in minutes without waiting for the provider. That also makes unregistered resources easy to create."
      },
      {
-      "zh": "网络访问：电脑、手机等设备都能通过网络使用，所以身份验证很重要。",
+      "zh": "广泛的网络访问：电脑、手机等设备都能通过网络使用，所以身份验证很重要。",
       "en": "Broad network access: computers, phones and other devices connect over the network, so authentication matters a great deal."
      },
      {
-      "zh": "资源池：许多客户共用同一批设备，彼此靠逻辑隔离分开。",
-      "en": "Resource pooling: many customers share the same equipment and are kept apart by logical separation."
+      "zh": "资源池：许多客户共用同一批设备，彼此靠软件隔开（逻辑隔离），并没有各自独立的机器。",
+      "en": "Resource pooling: many customers share the same equipment. Software keeps them apart, which is called logical separation, and they do not have machines of their own."
      },
      {
       "zh": "快速伸缩：促销时增加资源，过后减少。没有设上限，费用可能失控。",
@@ -358,10 +358,6 @@
    {
     "label": "NIST · SP 800-145",
     "url": "https://csrc.nist.gov/pubs/sp/800/145/final"
-   },
-   {
-    "label": "CSA · Cloud Controls Matrix",
-    "url": "https://cloudsecurityalliance.org/research/cloud-controls-matrix"
    }
   ]
  },
@@ -377,8 +373,8 @@
     "headingEn": "Choosing a tool by purpose",
     "items": [
      {
-      "zh": "只想让指定的人看到，用加密。大量数据用对称加密（如 AES），再用接收方的公钥保护这把对称密钥。",
-      "en": "To let only certain people read something, encrypt it. Use symmetric encryption such as AES for large amounts of data and protect that symmetric key with the recipient’s public key."
+      "zh": "只想让指定的人看到，用加密。大量数据用对称加密（如 AES），加密和解密用同一把密钥。再用接收方的公钥加密这把密钥，一起送出。公钥可以公开，私钥只由本人保管。",
+      "en": "To let only certain people read something, encrypt it. For large amounts of data, use symmetric encryption such as AES, where one key both locks and unlocks. Then encrypt that key with the recipient’s public key and send it along. A public key can be shared, while the private key stays with its owner."
      },
      {
       "zh": "想发现内容有没有改动，用哈希，例如 SHA-256。若担心有人连哈希值一起换掉，就用双方共有的密钥计算（称为 HMAC），或加上数字签名。",
@@ -389,8 +385,8 @@
       "en": "To prove who sent something, use a digital signature. The sender signs with a private key, and others verify with the sender’s public key. The content stays readable."
      },
      {
-      "zh": "保存用户密码，用加盐并且计算较慢的专用哈希算法。用可以解密的方式保存，密钥一旦泄露，全部密码都会暴露。",
-      "en": "To store user passwords, use a salted hash made to be slow. If passwords are stored in a form that can be decrypted, one leaked key exposes them all."
+      "zh": "保存用户密码，用计算较慢的专用哈希算法，并给每个密码加入一段随机内容（盐）。用可以解密的方式保存，密钥一旦泄露，全部密码都会暴露。",
+      "en": "To store user passwords, use a hash designed to be slow and add a random value, called a salt, to each password. If passwords are stored in a form that can be decrypted, one leaked key exposes them all."
      }
     ]
    },
@@ -425,8 +421,8 @@
     "headingEn": "Retiring old algorithms and preparing for quantum",
     "items": [
      {
-      "zh": "DES、RC4、MD5、SHA-1 以及 TLS 1.0 和 1.1 不应再用来保护重要数据。TLS 1.2 和 1.3 仍可使用，但要配置得当。",
-      "en": "DES, RC4, MD5, SHA-1 and TLS 1.0 and 1.1 should no longer protect important data. TLS 1.2 and 1.3 remain acceptable when configured properly."
+      "zh": "DES、RC4、MD5 和 SHA-1 不应再用来保护重要数据。TLS 是保护网页连接的协议，1.0 和 1.1 版也应停用，1.2 和 1.3 版配置得当仍可使用。",
+      "en": "DES, RC4, MD5 and SHA-1 should no longer protect important data. TLS is the protocol that secures web connections. Versions 1.0 and 1.1 should be retired too, while 1.2 and 1.3 remain acceptable when configured properly."
      },
      {
       "zh": "将来的量子计算机可能破解 RSA 和椭圆曲线。攻击者可以先保存密文，日后再解密，所以要保密多年的数据应优先处理。",
@@ -449,10 +445,6 @@
    {
     "label": "NIST · SP 800-57 Part 1",
     "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
-   },
-   {
-    "label": "NIST · Post-Quantum Cryptography",
-    "url": "https://csrc.nist.gov/projects/post-quantum-cryptography"
    }
   ]
  },

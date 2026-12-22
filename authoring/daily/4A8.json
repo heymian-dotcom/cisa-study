@@ -387,7 +387,7 @@
     "Faster installation helps once the patch exists, but the system stays exposed for two weeks while attacks are under way."
    ],
    [
-    "由风险负责人批准例外，两周后再作检讨",
+    "由风险负责人批准例外，两周后再重新评估",
     "Have the risk owner approve an exception and review it in two weeks",
     "有简单的缓解办法却直接接受风险，并不恰当。例外适合没有可行办法的情况。",
     "Accepting the risk is not suitable when a simple mitigation is available. An exception is for cases without a workable measure."

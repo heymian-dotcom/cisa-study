@@ -1,0 +1,294 @@
+[
+ {
+  "o": "a",
+  "d": 1,
+  "l": 1,
+  "zh": "要确认资产清单所列的服务器真实存在，哪种测试最合适？",
+  "en": "Which of the following tests BEST confirms that the servers listed in an asset inventory actually exist?",
+  "opts": [
+   [
+    "从清单抽样，到机房核对序列号",
+    "Select from the inventory and match serial numbers on site",
+    "要证明登记的资产存在，起点必须是清单，终点是实物。序列号相符，才能排除用另一台相似设备顶替。方向相反的测试查的是有没有漏记。",
+    "To prove that recorded assets exist, start from the inventory and end at the physical item. Matching serial numbers rules out a similar machine standing in. Testing the other way looks for unrecorded assets."
+   ],
+   [
+    "从机房抽样，回清单核对序列号",
+    "Select on site and match serial numbers to the inventory",
+    "样本来自实物，这些服务器必然存在。这种方向能找出没有登记的服务器，回答的是完整性。",
+    "The sample comes from physical machines, which obviously exist. This direction finds servers that were never recorded and answers a completeness question."
+   ],
+   [
+    "比较清单总数与去年的盘点总数",
+    "Compare the inventory total with last year's count",
+    "总数相近也可能是几台遗失、几台新增互相抵消。比较总数适合用来发现异常，不能确认每一台存在。",
+    "Similar totals can hide losses offset by additions. Comparing totals helps to spot unusual movements but does not confirm that each server exists."
+   ],
+   [
+    "请各部门书面确认名下的服务器",
+    "Ask departments to confirm their servers in writing",
+    "书面确认可以提醒部门核对，但属于被审计方的陈述，不如审计师亲自看到实物可靠。",
+    "Written confirmation prompts departments to check, but it is a statement from the auditee and is weaker than seeing the item directly."
+   ]
+  ],
+  "refs": [
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 1,
+  "l": 2,
+  "zh": "货运公司去年处置了一批手持终端。审计师担心部分终端已经处置，清单却仍显示在用，令每年的维保费多付。哪种测试最能直接发现这种情况？",
+  "en": "A freight company disposed of a batch of handheld terminals last year. The auditor is concerned that some still appear as in use in the inventory, which would inflate annual maintenance fees. Which test would find such cases MOST directly?",
+  "opts": [
+   [
+    "从处置记录抽样，查清单上的状态",
+    "Select from disposal records and check status in the inventory",
+    "处置记录里的终端都已离开公司，逐台查清单状态，仍显示在用的就是没有注销的项目，样本全部落在可能出错的地方。",
+    "Every terminal in the disposal records has left the company. Any that still shows as in use was not written off, so the whole sample falls where the error can occur."
+   ],
+   [
+    "从仓库现有终端抽样，查清单上的状态",
+    "Select terminals in the warehouse and check inventory status",
+    "仓库里的终端仍在公司手上，能查出漏记或状态填错，但抽不到已经处置的终端。",
+    "Terminals in the warehouse are still held by the company. This finds missing or wrong entries but can never reach terminals that are gone."
+   ],
+   [
+    "从采购订单抽样，查清单有没有登记",
+    "Select from purchase orders and check for inventory entries",
+    "采购订单用来查新设备有没有登记，针对生命周期的开头，与处置后有没有注销无关。",
+    "Purchase orders show whether new equipment was recorded. That is the start of the life cycle and says nothing about write-off after disposal."
+   ],
+   [
+    "从维保账单抽样，查付款有没有批准",
+    "Select from maintenance bills and check for payment approval",
+    "付款获批只说明走过审批。账单若按过时的清单计算，照样会获批，多付仍然存在。",
+    "Approval shows only that the process was followed. A bill based on an outdated inventory would still be approved and the overpayment would remain."
+   ]
+  ],
+  "refs": [
+   "ITAF1205",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 2,
+  "zh": "度假村要编列明年更换设备的预算，需要知道哪些设备明年停止支持、归哪个部门、原价多少。哪项资料最合适？",
+  "en": "A resort is preparing next year's equipment replacement budget. It needs to know which equipment goes out of support next year, which department owns it and what it cost. Which source is MOST suitable?",
+  "opts": [
+   [
+    "资产清单中的生命周期和成本资料",
+    "Life cycle and cost data in the asset inventory",
+    "停止支持日期、所有者和成本都属于资产管理的内容，正是资产清单要记录的。配置库关心组件之间怎样连接，回答不了花费和归属。",
+    "End-of-support dates, owners and costs are asset management data, which the inventory is meant to hold. A configuration database focuses on how components connect and does not answer questions of cost and ownership."
+   ],
+   [
+    "配置管理数据库中的组件关系资料",
+    "Component relationships in the configuration database",
+    "组件关系用来判断停用一台设备会影响哪些系统。安排更换次序时有用，但不能用来算预算。",
+    "Relationships show which systems a shutdown would affect. They help with sequencing the replacements but do not supply a budget figure."
+   ],
+   [
+    "网络扫描工具中的在线设备资料",
+    "Online devices reported by the network scanner",
+    "扫描能列出联网的设备和型号，适合核对清单有没有遗漏，没有原价和所属部门。",
+    "A scan lists connected devices and models and helps to test completeness. It does not hold cost or department."
+   ],
+   [
+    "服务台系统中的故障和维修资料",
+    "Faults and repairs recorded in the help desk system",
+    "故障多的设备可以考虑提早更换，但这些记录不会说明厂商何时停止支持。",
+    "Frequent faults may justify early replacement, but these records do not show when the vendor will stop support."
+   ]
+  ],
+  "refs": [
+   "ITSM",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 3,
+  "l": 2,
+  "zh": "救援机构有 300 部备用卫星电话，平日关机，分放在六个仓库。机构想确认它们是否都在。哪种方法最有效？",
+  "en": "A rescue organization keeps 300 spare satellite phones switched off in six warehouses. It wants to confirm that all of them are still there. Which method is MOST effective?",
+  "opts": [
+   [
+    "到各仓库逐部清点并核对编号",
+    "Count the phones at each warehouse and match their numbers",
+    "关机的设备不会在任何网络或管理平台出现，只有到现场清点才看得到。核对编号还能发现被其他电话顶替的情况。",
+    "Devices that are switched off do not appear on any network or management platform, so only a count on site can see them. Matching numbers also reveals substitutions."
+   ],
+   [
+    "用设备管理平台查看在线状态",
+    "Check online status on the device management platform",
+    "平台适合经常联网的手机和电脑。这批电话平日关机，显示离线是正常现象，分不出在库还是遗失。",
+    "A platform suits phones and computers that connect often. These are normally off, so an offline status is expected and cannot tell stored from lost."
+   ],
+   [
+    "核对运营商每月寄来的话费账单",
+    "Review the carrier's monthly call charges",
+    "账单能显示有没有人使用电话，也许能发现盗用，但没有通话不等于电话还在仓库。",
+    "Bills show whether anyone used a phone and may expose misuse. A lack of calls does not mean the phone is still in the warehouse."
+   ],
+   [
+    "比较采购数量与清单登记的数量",
+    "Compare the quantity bought with the quantity recorded",
+    "两个数字相符说明当初登记齐全，不能反映入库之后有没有遗失。",
+    "Matching figures show that the phones were recorded when bought. They do not reveal what has gone missing since."
+   ]
+  ],
+  "refs": [
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 2,
+  "zh": "电厂的数据库软件按所在物理主机的全部处理器核心计算许可，已购 16 个核心。软件装在一台分到 8 个核心的虚拟机上，主机共有 32 个核心。许可状况如何？",
+  "en": "A power plant's database software is licensed for every processor core on the physical host, and the plant owns licenses for 16 cores. The software runs in a virtual machine assigned 8 cores on a host with 32 cores. What is the license position?",
+  "opts": [
+   [
+    "不合规，短缺 16 个核心的许可",
+    "Noncompliant, short by 16 core licenses",
+    "合同按物理主机的全部核心计算，所以需要 32 个，32 - 16 = 16。虚拟机分到多少核心，在这份合同里不影响计算。",
+    "The contract counts every core on the physical host, so 32 are needed and 32 - 16 = 16. Under this contract, the number of cores assigned to the virtual machine does not matter."
+   ],
+   [
+    "不合规，短缺 24 个核心的许可",
+    "Noncompliant, short by 24 core licenses",
+    "24 是主机核心减去虚拟机核心，没有用到已购数量。短缺应由所需数量减去已购数量得出。",
+    "The figure 24 is the host cores minus the virtual machine cores and ignores what was bought. A shortfall is the quantity needed less the quantity owned."
+   ],
+   [
+    "合规，还余 8 个核心的许可",
+    "Compliant, with 8 core licenses to spare",
+    "合同若按虚拟机的核心计算，16 - 8 = 8 才正确。这里的合同明文按物理主机计算。",
+    "This would be right if the contract counted virtual machine cores, since 16 - 8 = 8. Here it expressly counts the physical host."
+   ],
+   [
+    "合规，因为只安装了一份软件",
+    "Compliant, because only one copy is installed",
+    "按安装数授权的软件才看装了几份。这份合同按核心计算，一份软件也可能需要许多许可。",
+    "The number of copies matters for software licensed per installation. This contract counts cores, so a single copy can need many licenses."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 1,
+  "zh": "发现某软件的安装数多于已购许可数时，审计师首先应做什么？",
+  "en": "What should an auditor do FIRST after finding that a software product has more installations than purchased licenses?",
+  "opts": [
+   [
+    "查看合同规定许可按什么计算",
+    "Check how the contract counts licenses",
+    "许可可能按安装数、用户数或同时使用人数计算。先弄清楚计算方式，才知道是不是真的短缺，然后才谈得上量化、报告和补救。",
+    "Licenses may be counted by installation, by user or by simultaneous use. The counting method decides whether a shortfall exists at all, and only then do measuring, reporting and correcting make sense."
+   ],
+   [
+    "建议立即补购差额数量的许可",
+    "Recommend buying the difference immediately",
+    "确认短缺、又没有闲置软件可以卸载时，补购才合适。现在补购可能为并不存在的短缺付费。",
+    "Buying is suitable once a shortfall is confirmed and no idle copies can be removed. Doing it now may pay for a gap that does not exist."
+   ],
+   [
+    "要求各部门卸载超出的软件",
+    "Ask departments to remove the extra copies",
+    "卸载闲置软件是常见的补救办法，但要先确认确实超额，也要分清哪些仍在使用。",
+    "Removing idle copies is a common fix, but only after a breach is confirmed and the copies still in use are identified."
+   ],
+   [
+    "向软件厂商通报超额的情况",
+    "Notify the software vendor of the overage",
+    "是否通报、怎样通报由管理层与法务决定，而且要以核实后的数字为依据。",
+    "Whether and how to notify the vendor is for management and legal counsel to decide, based on verified figures."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 3,
+  "zh": "眼科诊所的影像服务器操作系统上月已过厂商的标准支持期。诊所另外付费购买了 18 个月的延长安全更新。审计师应怎样评价？",
+  "en": "The operating system on an eye clinic's imaging server passed the end of the vendor's standard support last month. The clinic has paid separately for 18 months of extended security updates. How should the auditor assess the situation?",
+  "opts": [
+   [
+    "风险暂受控制，须核实更新到位和迁移计划",
+    "Risk is contained for now, so verify the updates and the migration plan",
+    "风险来自得不到安全更新。延长服务仍提供更新，但要确认已实际安装，而且 18 个月后便会终止，所以必须有按时完成的更换计划。",
+    "The risk comes from lacking security updates. The extended service still supplies them, but installation must be confirmed. It also ends in 18 months, so a replacement plan has to finish in time."
+   ],
+   [
+    "系统已停止支持，应当作没有更新来报告",
+    "Support has ended, so report the system as receiving no updates",
+    "标准支持结束不等于没有更新。付费的延长服务改变了事实，照没有更新来报告会夸大风险。",
+    "The end of standard support does not mean there are no updates. The paid service changes the facts, so reporting none would overstate the risk."
+   ],
+   [
+    "已购买延长服务，可以不再列入跟进事项",
+    "Extended service was bought, so no follow-up is needed",
+    "付了费不代表更新已经安装，服务也会到期。不跟进，18 个月后会回到同样的处境。",
+    "Payment does not prove that updates were installed, and the service will expire. Without follow-up, the same problem returns in 18 months."
+   ],
+   [
+    "系统已过支持期，应建议立即停用服务器",
+    "The support date has passed, so recommend immediate shutdown",
+    "更新仍在提供，立即停用会中断诊疗。没有更新又无法隔离时，才需要考虑停用。",
+    "Updates are still being supplied, and an immediate shutdown would interrupt care. Shutdown is an option when there are no updates and isolation is impossible."
+   ]
+  ],
+  "refs": [
+   "RISK_FRAMEWORKS"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 6,
+  "l": 3,
+  "zh": "典当行租用的服务器即将归还。硬盘明文存放客户资料两年，上月才启用全盘加密。IT 经理打算销毁密钥，作为归还前唯一的清理。审计师最应担心什么？",
+  "en": "A pawnshop is about to return a leased server. Its drives held customer data in plain text for two years, and full disk encryption was switched on only last month. The IT manager plans to destroy the key as the only sanitization before return. What should concern the auditor MOST?",
+  "opts": [
+   [
+    "加密前的明文可能仍残留在硬盘上",
+    "Plain text from before encryption may remain on the drives",
+    "加密擦除有效的前提，是数据从写入时起一直加密。过去两年的明文可能留在备用区域或未被改写的位置，销毁密钥对它不起作用，应改用净化级别的清理或销毁。",
+    "Cryptographic erase works only when data was encrypted from the moment it was written. Two years of plain text may survive in spare areas or places never rewritten, and destroying the key does nothing to it. Another purge method or destruction is needed."
+   ],
+   [
+    "销毁密钥后硬盘就不能再次使用",
+    "The drives cannot be used again once the key is destroyed",
+    "加密擦除后硬盘仍可重新格式化使用，这正是它的优点。粉碎才会令介质报废。",
+    "After cryptographic erase, a drive can be formatted and used again, which is one of its advantages. Shredding is what makes media unusable."
+   ],
+   [
+    "加密擦除只适合在机构内部转用",
+    "Cryptographic erase suits only reuse within the organization",
+    "数据若一直加密，加密擦除属于净化级别，可用于离开机构的设备。问题在于这里没有满足前提。",
+    "When data has always been encrypted, cryptographic erase counts as a purge method and suits equipment leaving the organization. The trouble here is that the condition is not met."
+   ],
+   [
+    "租赁公司可能要求取回原有的密钥",
+    "The leasing company may ask for the original key",
+    "密钥保护的是典当行的客户资料，不应交给出租方。合同只会要求归还可用的设备。",
+    "The key protects the pawnshop's customer data and should not go to the lessor. The lease requires only the return of working equipment."
+   ]
+  ],
+  "refs": [
+   "SANITIZE",
+   "CRYPTO"
+  ]
+ }
+]

@@ -617,7 +617,7 @@
       "en": "Obtain authorization, define the scope and have legal counsel confirm limits set by privacy and local law. An employee’s personal phone must not be searched on your own initiative."
      },
      {
-      "zh": "列出证据在哪里：电脑、手机、服务器、内存、邮件、门禁记录和云平台日志。日志可能几天后自动删除，要请法务尽早发出诉讼保全（Legal hold）通知，暂停清理。",
+      "zh": "列出证据在哪里：电脑、手机、服务器、内存、邮件、门禁记录和云平台日志。日志可能几天后自动删除，要请法务尽早发出法律保全（Legal hold）通知，暂停清理。",
       "en": "List where evidence may be: computers, phones, servers, memory, email, door access records and cloud logs. Logs may be deleted automatically within days, so have legal counsel issue a legal hold early to suspend the cleanup."
      },
      {

@@ -19,7 +19,7 @@
     "Handing over responsibility to operations is a core closeout task. If it waits six months, the operations team cannot support the system on its own in the meantime."
    ],
    [
-    "结清承建商的尾款和履约保函",
+    "结清承包商的尾款和履约保函",
     "Settle the contractor’s final payment and performance bond",
     "合同款项应在确认交付后结清，属于收尾。拖到半年后会引起付款争议。",
     "Contract payments are settled once delivery is confirmed, which is part of closeout. Waiting six months invites payment disputes."
@@ -334,7 +334,7 @@
   "d": 5,
   "l": 2,
   "zh": "机械厂的排产系统运行五个月，收到 90 份变更申请，多数要求加入夜班交接记录。现有功能计算正确，员工操作熟练。下一个项目最应改进什么？",
-  "en": "Five months after a machinery plant launched a production scheduling system, 90 change requests have come in, most of them asking for night shift handover records. Existing functions calculate correctly and staff use them with ease. What should the next project improve MOST?",
+  "en": "Five months after a machinery plant launched a production scheduling system, 90 change requests have come in, most of them asking for night shift handover records. Existing functions calculate correctly and staff use them with ease. What is MOST important for the next project to improve?",
   "opts": [
    [
     "让各班次的用户参与需求确认",

@@ -1,0 +1,293 @@
+[
+ {
+  "o": "a",
+  "d": 2,
+  "l": 1,
+  "zh": "下列哪一项应作为服务请求处理，而不是作为事件处理？",
+  "en": "Which of the following should be handled as a service request rather than an incident?",
+  "opts": [
+   [
+    "新员工需要开通共享盘的权限",
+    "A new employee needs access to the department shared drive",
+    "服务没有中断，用户只是需要一项平常的服务，按审批和开通步骤办理即可。共享盘原来能用、现在打不开，才属于需要恢复的故障。",
+    "Nothing has failed. The user needs a routine service that follows an approval and setup procedure. If a drive that used to work could no longer be opened, there would be a service to restore."
+   ],
+   [
+    "财务部全体员工突然打不开共享盘",
+    "Everyone in finance suddenly cannot open the shared drive",
+    "原本正常的服务意外中断，这是事件，要登记、定级并尽快恢复。",
+    "A working service has been interrupted without warning. That is an incident to be logged, prioritized and resolved quickly."
+   ],
+   [
+    "监控显示共享盘空间用到了七成",
+    "Monitoring shows the shared drive at 70% of capacity",
+    "这是系统状态的变化，用户没有受影响，属于事态，通常记录并留意趋势即可。",
+    "This is a change of state that affects no user. It is an event, normally recorded and watched as a trend."
+   ],
+   [
+    "共享盘因同一块硬盘老化多次断线",
+    "The shared drive keeps dropping because of one aging disk",
+    "这句话描述的是多次故障背后的原因，应建立问题记录，安排更换硬盘来消除它。",
+    "This describes the cause behind repeated failures. It belongs in a problem record that leads to replacing the disk."
+   ]
+  ],
+  "refs": [
+   "ITSM"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 1,
+  "l": 2,
+  "zh": "存储设备厂商公告，某版固件运行满约四年后会令控制器停机。一家档案馆的设备正使用这个版本，已运行三年半，至今没有故障。IT 部门最应怎样做？",
+  "en": "A storage vendor announces that one firmware version makes controllers shut down after about four years of operation. An archive runs that version, its units have been in use for three and a half years, and nothing has failed. What should the IT department do?",
+  "opts": [
+   [
+    "建立问题记录，经变更流程安排升级固件",
+    "Open a problem record and schedule the upgrade through change management",
+    "问题也包括将来可能引起故障的原因。原因和时间都已知道，趁还有半年按变更流程升级，就能让中断不发生。准备好应急步骤只能缩短停机。",
+    "A problem includes a cause that could lead to failures later. The cause and the timing are known, so there are six months to upgrade in a controlled way and avoid the outage. Response steps would only shorten it."
+   ],
+   [
+    "写好控制器停机后的应急步骤，供值班使用",
+    "Write emergency steps for the duty staff to follow after a shutdown",
+    "应急步骤有助于尽快恢复，却让一次可以避免的停机照样发生。",
+    "Emergency steps help restore service sooner, but they accept an outage that can still be avoided."
+   ],
+   [
+    "为每台设备登记一起事件，并按最高级处理",
+    "Log an incident for each unit and treat them all as top priority",
+    "服务没有中断也没有变差，没有需要恢复的对象。按最高级处理会挤占真正故障的人手。",
+    "No service has stopped or degraded, so there is nothing to restore. Top priority would draw staff away from real outages."
+   ],
+   [
+    "当天直接在生产设备上升级，事后再补记录",
+    "Upgrade the production units the same day and complete the records later",
+    "还有约半年时间，没有理由跳过测试和批准。未经测试的升级本身就可能造成停机。",
+    "About six months remain, so nothing justifies skipping testing and approval. An untested upgrade could itself cause an outage."
+   ]
+  ],
+  "refs": [
+   "ITSM",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 1,
+  "l": 3,
+  "zh": "航空公司的行李系统每晚 2 时左右崩溃。问题小组下午查明，是一个参数设错，更正只需两分钟，负责的工程师也有管理员权限。下一次崩溃预计在当晚发生。最适当的做法是什么？",
+  "en": "An airline's baggage system crashes at about 2 a.m. every night. This afternoon the problem team traced it to one wrong parameter. Correcting it takes two minutes, and the engineer has administrator rights. The next crash is expected tonight. What is the MOST appropriate action?",
+  "opts": [
+   [
+    "提交紧急变更，获批后当晚之前更正参数",
+    "Submit an emergency change and correct the parameter once approved, before tonight",
+    "原因已经查明，永久修复要经变更管理。紧急变更照顾到当晚的时限，也保留了批准、检查和退回安排，因此胜过由工程师立即自行更正。",
+    "The cause is known, and a permanent fix goes through change management. An emergency change meets tonight's deadline and keeps approval, checking and a way back, which an immediate correction by the engineer would lack."
+   ],
+   [
+    "由工程师立即更正，再写入问题记录",
+    "Have the engineer correct it now and note it in the problem record",
+    "有权限不等于获得批准。参数可能影响其他功能，跳过变更流程，出错时没有人事先评估过后果。",
+    "Having the rights is not the same as having approval. The parameter may affect other functions, and nobody would have assessed the consequences."
+   ],
+   [
+    "当晚照旧重启，等下月例行发布时更正",
+    "Restart it tonight as usual and correct it in next month's release",
+    "重启是原因未明或修复未就绪时的变通办法。原因和修复都已就绪，再等一个月会多出约三十次中断。",
+    "A restart is a workaround while a cause or a fix is missing. Both are now in hand, and waiting a month would allow about thirty more outages."
+   ],
+   [
+    "关闭问题记录，因为根本原因已经查明",
+    "Close the problem record because the root cause has been found",
+    "查明原因只是问题管理的中段。原因没有消除，当晚仍会崩溃，记录必须保持开启。",
+    "Finding the cause is only the middle of problem management. It has not been removed, so the system will crash again and the record must stay open."
+   ]
+  ],
+  "refs": [
+   "ITSM"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 3,
+  "l": 2,
+  "zh": "报社晚上 9 时有两起故障。采编系统主服务器损坏，备用机已自动接管，编辑工作正常。印刷厂的制版电脑无法启动，没有替代，11 时必须开印。应怎样排定先后？",
+  "en": "At 9 p.m. a newspaper has two failures. The main server of the editorial system broke down, but a standby took over and editors are working normally. A platemaking computer at the printing plant will not start, there is no substitute, and printing must begin at 11 p.m. How should the two be ranked?",
+  "opts": [
+   [
+    "先处理制版电脑，因为出版即将受阻且无替代",
+    "Platemaking computer first, because printing is about to be blocked with no substitute",
+    "优先级看实际影响和损失来得多快。编辑没有受影响，制版却会在两小时后令报纸印不出来。主服务器也要修，但可以排在后面。",
+    "Priority follows actual impact and how soon the loss arrives. Editors are unaffected, while the paper cannot be printed in two hours. The main server still needs repair, but it can wait."
+   ],
+   [
+    "先处理主服务器，因为采编系统是核心系统",
+    "Main server first, because the editorial system is a core system",
+    "核心系统故障通常影响大，但这次备用机已经接管。应按这起故障的影响定级，不能只看系统名称。",
+    "A failure in a core system usually has high impact, but here the standby has taken over. The ranking follows the effect of this failure, not the name of the system."
+   ],
+   [
+    "先处理主服务器，因为使用它的员工人数更多",
+    "Main server first, because more employees depend on it",
+    "使用人数是衡量影响的线索，前提是这些人真的受影响。编辑目前可以照常工作。",
+    "The number of users is a clue to impact only when those users are affected. Editors can work as usual at present."
+   ],
+   [
+    "同列最高级，因为两者都是出报所需的设备",
+    "Rank both at the top level, because both are needed to publish",
+    "两者对出报都有用，但目前的影响和紧急程度相差很大。一律列为最高级，就失去了排序的意义。",
+    "Both contribute to the paper, but their present impact and urgency differ widely. Giving both the top level defeats the purpose of ranking."
+   ]
+  ],
+  "refs": [
+   "ITSM"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 4,
+  "l": 2,
+  "zh": "处理事件时，下列哪种情况最需要作层级升级？",
+  "en": "During incident handling, which situation MOST calls for hierarchical escalation?",
+  "opts": [
+   [
+    "恢复方案要停用另一项业务，团队无权决定",
+    "The recovery plan would halt another business service, beyond the team's authority",
+    "层级升级是找更高级的管理者，取得资源、授权或决定。技术上已有方案，缺的是有权取舍两项业务的人。",
+    "Hierarchical escalation goes to more senior managers for resources, authority or a decision. The technical plan exists. What is missing is someone entitled to choose between two services."
+   ],
+   [
+    "故障涉及数据库内部错误，服务台没有相关技能",
+    "The fault lies inside the database, and the service desk lacks the skills",
+    "缺的是专门技术，应作职能升级，转给数据库团队。",
+    "What is missing is technical expertise. This calls for functional escalation to the database team."
+   ],
+   [
+    "同一故障本月第三次出现，每次重启都能恢复",
+    "The same fault has appeared three times this month, and a restart cures it",
+    "重复出现说明原因未除，应建立问题记录来分析，与升级给谁没有直接关系。",
+    "Repetition shows that the cause remains. A problem record should be opened, which is separate from the question of whom to escalate to."
+   ],
+   [
+    "工程师表示已经修好，用户却说仍不能使用",
+    "The engineer reports a repair, but the user says it still does not work",
+    "用户没有确认恢复，事件应保持开启并继续排查，目前没有需要高层决定的事。",
+    "The user has not confirmed recovery, so the incident stays open and work continues. Nothing here needs a senior decision yet."
+   ]
+  ],
+  "refs": [
+   "ITSM"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 5,
+  "l": 2,
+  "zh": "审计师发现，一家铁路公司有 35 项问题记录已开启一年以上。原因都已查明，也有变通办法，但没有人负责，也没有完成日期。最应建议什么？",
+  "en": "An auditor finds that a railway company has 35 problem records open for more than a year. The causes are known and workarounds exist, but nobody is responsible for them and no completion dates are set. What should the auditor recommend?",
+  "opts": [
+   [
+    "为每项指定负责人和期限，由管理层定期跟进",
+    "Assign an owner and a due date to each, with regular management review",
+    "原因已知却长期不修，缺的是责任和跟进。有了负责人和期限，每一项才会走到修复，或由管理层明确决定暂不修复。",
+    "The causes are known but nothing gets fixed, so accountability and follow-up are what is missing. An owner and a date move each record toward a fix or a clear management decision to defer it."
+   ],
+   [
+    "关闭已有变通办法的记录，只保留其余记录",
+    "Close the records that have a workaround and keep the others",
+    "变通办法只能让事件关闭。原因仍在，关闭问题记录会令缺陷从管理层视线中消失。",
+    "A workaround allows an incident to be closed. The cause remains, and closing the problem record would hide the defect from management."
+   ],
+   [
+    "重新进行根本原因分析，确认原先的结论",
+    "Repeat the root cause analysis to confirm the earlier findings",
+    "原因不明或结论受质疑时才需要重做。这些记录停滞，是因为没有人推动修复。",
+    "Repeating the analysis makes sense when the cause is unclear or disputed. These records are stuck because nobody is driving the fix."
+   ],
+   [
+    "改为事件工单，让恢复时限自动适用于它们",
+    "Convert them into incident tickets so that recovery targets apply",
+    "服务目前没有中断，恢复时限没有对象。改了类别，修复仍然没有人负责。",
+    "Service is not down, so a recovery target has nothing to measure. Changing the category still leaves nobody responsible for the fix."
+   ]
+  ],
+  "refs": [
+   "ITSM",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 5,
+  "l": 3,
+  "zh": "保险公司的平均恢复时间由 1 小时升到 9 天，停机记录却显示中断没有变长。审计师了解到，新规定要求查明根本原因后才可关闭事件工单。最应怎样改进？",
+  "en": "An insurer's mean time to restore has risen from one hour to nine days, yet downtime records show that outages are no longer than before. The auditor learns that a new rule keeps incident tickets open until the root cause is found. Which improvement is MOST appropriate?",
+  "opts": [
+   [
+    "用户确认恢复后关闭事件，原因转入问题记录",
+    "Close incidents once users confirm recovery, and track causes in problem records",
+    "事件的终点是服务恢复，查找原因属于问题管理。分开之后，恢复时间重新反映真实情况，原因也仍有人追查。如果只在统计中剔除部分工单，两个流程仍然混在一起。",
+    "An incident ends when service is back, and finding the cause belongs to problem management. Separating them makes the recovery figure meaningful again while causes are still pursued. Excluding tickets from the figure would leave the two mixed."
+   ],
+   [
+    "增加分析人员，使根本原因能在一天内查明",
+    "Add analysts so that root causes can be found within one day",
+    "有些原因本来就要调查数周。加人之后，指标量度的仍是调查时间，不是恢复时间。",
+    "Some causes take weeks to investigate. With more analysts, the figure would still measure the investigation and not the recovery."
+   ],
+   [
+    "把恢复时间的目标放宽，容纳原因分析所需时间",
+    "Relax the recovery target to allow time for cause analysis",
+    "放宽目标后数字会达标，但真正的停机变长时，管理层也看不出来。",
+    "A looser target would be met, but management could no longer see when outages really become longer."
+   ],
+   [
+    "计算平均恢复时间时，剔除原因未明的事件",
+    "Leave incidents with unknown causes out of the calculation",
+    "剔除后数字好看，却漏掉了一部分真实中断，已恢复的工单仍然堆积。",
+    "The figure would look better but would omit real outages, and tickets for restored services would keep piling up."
+   ]
+  ],
+  "refs": [
+   "ITSM"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 6,
+  "l": 3,
+  "zh": "某出租车平台第一季有 200 起事件，其中 60 起是重复故障。第二季有 150 起，其中 60 起是重复故障。两季的登记都经核实完整。这些数字最能说明什么？",
+  "en": "A taxi platform had 200 incidents in the first quarter, 60 of them repeats of earlier failures. In the second quarter it had 150, again with 60 repeats. Logging was verified as complete in both quarters. What do the figures BEST show?",
+  "opts": [
+   [
+    "重复占比由 30% 升到 40%，问题管理未见改善",
+    "Repeats rose from 30% to 40%, so problem management shows no improvement",
+    "60 ÷ 200 = 30%，60 ÷ 150 = 40%。减少的 50 起全是非重复故障，重复故障一起也没有少，说明旧原因仍未消除。",
+    "60 ÷ 200 = 30% and 60 ÷ 150 = 40%. The 50 fewer incidents were all one-time failures. Repeats did not fall at all, so the old causes are still there."
+   ],
+   [
+    "事件总数下降 25%，可见问题管理已经见效",
+    "Incidents fell by 25%, so problem management is taking effect",
+    "总数确实减少 25%，但问题管理要看重复故障。这 60 起没有减少，总数下降另有原因。",
+    "The total did fall by 25%, but problem management is judged by repeats. Those stayed at 60, so the drop has another explanation."
+   ],
+   [
+    "重复故障都是 60 起，可见恢复服务的速度没有变化",
+    "Repeats stayed at 60, so the speed of recovery has not changed",
+    "恢复速度要看平均恢复时间。重复故障的数量说明原因有没有消除，不能反映快慢。",
+    "Speed of recovery is measured by mean time to restore. The number of repeats shows whether causes are removed, not how fast service returns."
+   ],
+   [
+    "重复占比由 30% 升到 40%，可见事件管理变慢了",
+    "Repeats rose from 30% to 40%, so incident management has slowed down",
+    "占比算对了，但它对应的是问题管理。事件管理是否变慢，要有恢复时间的数据才能判断。",
+    "The percentages are right, but they speak for problem management. Recovery times would be needed to say whether incident handling has slowed."
+   ]
+  ],
+  "refs": [
+   "ITSM",
+   "ITAF1205"
+  ]
+ }
+]

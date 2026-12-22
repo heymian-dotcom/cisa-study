@@ -1,0 +1,438 @@
+[
+ {
+  "o": "a",
+  "d": 1,
+  "l": 1,
+  "zh": "地铁公司准备更换全线售票系统。哪项决定最应由董事会作出？",
+  "en": "A subway operator plans to replace its ticketing system on every line. Which decision MOST clearly belongs to the board?",
+  "opts": [
+   [
+    "批准可以承受的停运风险上限",
+    "Approve the limit on acceptable outage risk",
+    "设定风险限度属于治理，决定机构愿意承受多大后果。选供应商、排日程和分配人手，都是在这个限度内由管理层执行。",
+    "Setting risk limits is governance, because it decides what consequences the organization will accept. Choosing vendors, schedules and staff is management’s work within that limit."
+   ],
+   [
+    "选定售票系统的云服务供应商",
+    "Select the cloud provider for the ticketing system",
+    "选择供应商属于管理工作，由管理层按采购程序和风险限度进行。",
+    "Selecting a provider is management work, done under the purchasing process and within the risk limits."
+   ],
+   [
+    "安排各条线路的系统切换日期",
+    "Schedule the changeover date for each subway line",
+    "切换日期涉及运营细节，由项目和运营负责人安排较合适。",
+    "Changeover dates are operational details best handled by the project and operations leaders."
+   ],
+   [
+    "分配开发和测试人员的工作",
+    "Assign work to developers and testers",
+    "分配人手是日常管理，董事会介入会令职责不清。",
+    "Assigning staff is day-to-day management. Involvement by the board would blur responsibilities."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 1,
+  "l": 2,
+  "zh": "审计师查阅一家航空公司的董事会记录，发现董事会三次开会比较笔记本电脑的型号和报价，从未讨论移动订票项目有没有达到目标。最应关注什么？",
+  "en": "Reviewing minutes at an airline, an auditor sees that the board spent three meetings comparing laptop models and prices. It never discussed whether the mobile booking program was meeting its goals. What is the GREATEST concern?",
+  "opts": [
+   [
+    "董事会没有监督重大 IT 投资的成效",
+    "The board is not overseeing the results of a major IT investment",
+    "监督结果是治理的核心，没有人代替董事会做。采购笔记本电脑应交给管理层，花时间在这上面只是问题的表象。",
+    "Monitoring results is central to governance, and nobody does it in the board’s place. Buying laptops belongs to management, and the time spent on it is only a symptom."
+   ],
+   [
+    "董事会缺少挑选电脑型号的技术知识",
+    "The board lacks the technical knowledge to choose laptops",
+    "董事会本来就不需要选型号，补上这方面知识反而会鼓励越权。",
+    "The board does not need to choose models at all. Adding such knowledge would only encourage it to overstep."
+   ],
+   [
+    "采购部门没有向董事会提供足够报价",
+    "Purchasing did not give the board enough price quotations",
+    "报价多少影响采购决定的质量，但采购本身就不该由董事会处理。",
+    "The number of quotations affects a purchasing decision that the board should not be making in the first place."
+   ],
+   [
+    "董事会的会议次数不足以讨论两个议题",
+    "The board does not meet often enough to cover both topics",
+    "三次会议已经用在次要事项上，问题在议题选择，增加次数未必有用。",
+    "Three meetings went to a minor matter. The problem is the choice of topics, and more meetings may not help."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 1,
+  "zh": "一家家具厂只有一个开发小组，今年却同时想做仓库自动化和财务系统升级。先做哪一个，应由谁决定？",
+  "en": "A furniture manufacturer has one development team but wants both warehouse automation and a finance system upgrade this year. Who should decide which comes first?",
+  "opts": [
+   [
+    "IT 指导委员会",
+    "The IT steering committee",
+    "指导委员会由业务和 IT 高管组成，负责排优先级和分配资源。战略委员会讨论的是长期方向，不处理当年的项目次序。",
+    "The steering committee brings together business and IT executives to set priorities and allocate resources. The strategy committee deals with long-term direction, not this year’s project order."
+   ],
+   [
+    "IT 战略委员会",
+    "The IT strategy committee",
+    "战略委员会在董事会层面就 IT 方向提建议，例如工厂未来几年应否走向智能制造。",
+    "The strategy committee advises the board on IT direction, such as whether to move toward smart manufacturing over the coming years."
+   ],
+   [
+    "开发小组组长",
+    "The development team leader",
+    "组长可以估计工作量，但看不到两个项目对整体业务的价值，也没有权限取舍。",
+    "The leader can estimate the workload but cannot weigh the value to the whole business and has no authority to choose."
+   ],
+   [
+    "信息系统审计师",
+    "The IS auditor",
+    "审计师评价优先级是否按既定程序决定。参与决定会影响日后审查时的客观性。",
+    "The auditor evaluates whether priorities were set by a proper process. Taking part in the decision would impair later objectivity."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 2,
+  "zh": "医院 IT 指导委员会的成员是首席信息官、开发经理、网络经理和安全经理，临床部门没有人参加。这最可能带来什么后果？",
+  "en": "The IT steering committee of a hospital consists of the chief information officer and the managers of development, networks and security. No clinical department is represented. What is the MOST likely consequence?",
+  "opts": [
+   [
+    "项目优先级难以反映临床部门的需要",
+    "Project priorities will fail to reflect clinical needs",
+    "指导委员会的作用是由业务和 IT 共同取舍。没有临床代表，排序就容易以技术部门的看法为准。",
+    "The committee exists so that business and IT can weigh choices together. Without clinical members, priorities tend to follow the view of the technical departments."
+   ],
+   [
+    "重大项目的进度没有人定期跟踪",
+    "Nobody will regularly track the progress of major projects",
+    "现有成员都熟悉项目，仍可以跟踪进度，缺少临床代表不会直接造成这个问题。",
+    "The current members know the projects and can still track them. The missing clinical voice does not cause this directly."
+   ],
+   [
+    "系统的技术风险得不到充分评估",
+    "Technical risks of the systems will not be properly assessed",
+    "委员会有网络和安全经理，技术风险反而是最有人关注的部分。",
+    "With network and security managers on the committee, technical risk is the area most likely to receive attention."
+   ],
+   [
+    "董事会无法批准医院的 IT 战略",
+    "The board will be unable to approve the hospital’s IT strategy",
+    "董事会的批准权不取决于指导委员会的成员组成。",
+    "The board’s power to approve strategy does not depend on who sits on the steering committee."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 1,
+  "zh": "审计师准备评价一家航运公司的 IT 战略是否合适。首先应取得哪份资料？",
+  "en": "An auditor is about to evaluate whether the IT strategy of a shipping company is appropriate. Which document should be obtained FIRST?",
+  "opts": [
+   [
+    "公司的业务战略",
+    "The company’s business strategy",
+    "IT 战略好不好，要看它是否支持业务目标。没有业务战略作对照，预算和项目清单都无从判断。",
+    "An IT strategy is judged by how well it supports business goals. Without the business strategy as a reference, budgets and project lists cannot be evaluated."
+   ],
+   [
+    "本年度的 IT 预算",
+    "This year’s IT budget",
+    "预算显示钱花在哪里，要先知道业务目标，才能判断花得是否合适。",
+    "The budget shows where money goes. Whether it is well spent can be judged only after the business goals are known."
+   ],
+   [
+    "进行中的项目清单",
+    "The list of current projects",
+    "项目清单用来检查能否追溯到业务目标，是取得目标以后的一步。",
+    "The list is used to test whether projects trace to business goals, which is a later step."
+   ],
+   [
+    "同业的 IT 战略报告",
+    "Published IT strategies of competitors",
+    "同业做法可作参考，但各公司的目标和风险不同，不能用作主要标准。",
+    "Peers can offer ideas, but their goals and risks differ, so their strategies are not the main yardstick."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "ITAF1203"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 3,
+  "zh": "保险公司年中决定退出汽车保险。车险理赔系统仍按期开发，预算已用七成。IT 指导委员会最应怎样做？",
+  "en": "In midyear an insurer decides to leave the car insurance business. Development of a car claims system is still on schedule, with 70% of the budget spent. What should the IT steering committee do?",
+  "opts": [
+   [
+    "重新评估项目是否仍值得继续",
+    "Reassess whether the project is still justified",
+    "支持项目的业务目标已经消失，要按剩余费用和未来用途重新判断，例如处理未了结的理赔。已经花掉的钱不应影响决定。",
+    "The business goal behind the project is gone. The decision should rest on remaining cost and future use, such as handling open claims. Money already spent should not influence it."
+   ],
+   [
+    "按计划完成，以免浪费已投入的七成",
+    "Finish as planned so that the 70% is not wasted",
+    "已花的钱无论如何都收不回来。继续投入剩下三成，也可能得到没有人使用的系统。",
+    "Money already spent cannot be recovered either way. Spending the other 30% may produce a system nobody uses."
+   ],
+   [
+    "减少测试，尽快上线以控制费用",
+    "Cut testing and go live quickly to contain costs",
+    "减少测试会增加理赔出错的风险，也没有回答系统还有没有用。",
+    "Less testing raises the risk of claim errors and does not answer whether the system is still needed."
+   ],
+   [
+    "立即停止，并注销全部已投入成本",
+    "Stop immediately and write off everything spent",
+    "公司可能还要处理旧保单的理赔，没有分析便停止，或会丢掉仍有用的部分。",
+    "The company may still have claims on old policies. Stopping without analysis could discard parts that remain useful."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 2,
+  "zh": "污水处理公司的权限检查显示，四名员工各有两项权限。哪种组合最值得关注？",
+  "en": "An access review at a wastewater company shows that four employees each hold two rights. Which combination is the GREATEST concern?",
+  "opts": [
+   [
+    "修改供应商银行账号并批准付款",
+    "Change supplier bank accounts and approve payments",
+    "同一人可以把账号改成自己的，再批准付款，既能舞弊又能掩盖。其他组合都不能单独把钱转走。",
+    "One person could switch in a personal account and then approve the payment, committing fraud and concealing it. None of the others allows money to be moved single-handedly."
+   ],
+   [
+    "提出采购申请并跟踪到货情况",
+    "Raise purchase requests and track deliveries",
+    "申请仍需要别人批准，跟踪到货只是查看进度，单独舞弊的机会有限。",
+    "A request still needs approval from someone else, and tracking deliveries is only monitoring, so the scope for fraud is limited."
+   ],
+   [
+    "编写程序并编写自己的单元测试",
+    "Write programs and write their own unit tests",
+    "开发人员自测是正常做法，风险在于能否自行发布到生产环境。",
+    "Developers normally test their own units. The risk would lie in being able to release to production alone."
+   ],
+   [
+    "查看访问日志并编制安全月报",
+    "View access logs and prepare monthly security reports",
+    "两项都是监督工作，没有执行交易或分配权限，彼此没有冲突。",
+    "Both are monitoring tasks. Neither involves processing transactions or granting access, so they do not conflict."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 3,
+  "zh": "游戏工作室用自动化工具每天发布十几次程序，开发和运维属于同一个团队。哪项证据最能证明职责分离仍然有效？",
+  "en": "A game studio uses an automated tool to release code a dozen times a day, and developers and operations staff form one team. Which evidence BEST shows that duties are still segregated?",
+  "opts": [
+   [
+    "未经他人批准的改动，工具会拒绝发布",
+    "The tool refuses to release a change nobody else has approved",
+    "由工具强制要求另一人批准，作者就无法独自把改动送上生产环境。这是实际起作用的限制，胜过文件上的分工。",
+    "Because the tool enforces approval by a second person, an author cannot put a change into production alone. That is a working restriction, stronger than a division of duties on paper."
+   ],
+   [
+    "岗位说明书把开发和运维工作分别列出",
+    "Job descriptions list development and operations duties separately",
+    "岗位说明书反映原来的分工设想，实际权限可能允许同一人做完全部步骤。",
+    "Job descriptions show the intended division. Actual access may still let one person do every step."
+   ],
+   [
+    "工具会自动记录每次发布的时间和人员",
+    "The tool automatically records the time and person for every release",
+    "日志有助于事后追查，但不能阻止作者自行发布，有人独立检查才有补偿作用。",
+    "A log helps with later investigation but does not stop authors from releasing their own work. It compensates only if someone independent reviews it."
+   ],
+   [
+    "开发人员已签署不自行发布改动的承诺",
+    "Developers have signed a promise not to release their own changes",
+    "承诺依赖个人自觉，赶进度时容易被忽略，也不留下可核对的限制。",
+    "A promise depends on individual discipline, is easily ignored under pressure and imposes no restriction that can be checked."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "SDLC"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 6,
+  "l": 2,
+  "zh": "房地产公司为改善合作，打算把信息系统审计小组改为隶属首席信息官。最大的问题是什么？",
+  "en": "To improve cooperation, a property company plans to place its IS audit team under the chief information officer (CIO). What is the GREATEST problem with this?",
+  "opts": [
+   [
+    "审计小组难以客观评价首席信息官的工作",
+    "The team could hardly evaluate the CIO’s work objectively",
+    "首席信息官管理的正是主要审计对象，又掌握小组的考核和预算，独立性受到直接损害。审计应向审计委员会报告。",
+    "The CIO runs the very area being audited and would control the team’s appraisals and budget, which directly harms independence. Audit should report to the audit committee."
+   ],
+   [
+    "审计师会逐渐失去业务部门的信任",
+    "The auditors would gradually lose the trust of business units",
+    "业务部门的信任可能受影响，但这是独立性受损的结果，不是主要问题。",
+    "Trust may suffer, but that would be a result of the damaged independence rather than the main problem."
+   ],
+   [
+    "首席信息官要管理的下属人数会过多",
+    "The CIO would have too many direct reports to manage",
+    "管理幅度可以靠调整层级解决，不影响审计结论能否信赖。",
+    "The span of control can be adjusted by adding a level. It does not affect whether audit conclusions can be relied on."
+   ],
+   [
+    "审计师的技术培训费用会随之增加",
+    "The cost of technical training for auditors would rise",
+    "隶属关系与培训费用没有必然联系，费用也不是治理上的主要风险。",
+    "Reporting lines have no necessary link to training costs, and cost is not the main governance risk."
+   ]
+  ],
+  "refs": [
+   "ITAF1002"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 6,
+  "l": 2,
+  "zh": "支付公司的首席信息安全官向首席信息官汇报，后者曾为赶进度压下漏洞报告。董事会暂不改组架构。哪项安排最能降低风险？",
+  "en": "At a payment company, the chief information security officer (CISO) reports to the chief information officer (CIO), who once held back a vulnerability report to meet a deadline. The board will not reorganize for now. Which arrangement would BEST reduce the risk?",
+  "opts": [
+   [
+    "让安全官定期直接向风险委员会报告",
+    "Have the CISO report regularly and directly to the risk committee",
+    "风险在于消息在中途被压下。直达渠道绕过有利益冲突的一层，不改组也能生效。",
+    "The risk is that news gets blocked on the way up. A direct channel bypasses the conflicted level and works without a reorganization."
+   ],
+   [
+    "由信息官每季度向董事会汇总安全问题",
+    "Have the CIO summarize security issues for the board quarterly",
+    "报告仍经过压下漏洞的同一个人，内容可能继续被筛选。",
+    "The report would still pass through the person who held back the vulnerability and might be filtered again."
+   ],
+   [
+    "要求安全官把不同意见记入部门档案",
+    "Require the CISO to record any disagreement in department files",
+    "记录有助于日后追查，但有权处理的人当时仍不知道风险。",
+    "A record helps later inquiries, but those who can act would still be unaware of the risk at the time."
+   ],
+   [
+    "把安全官的奖金与项目按时上线挂钩",
+    "Tie the CISO’s bonus to on-time project delivery",
+    "这会令安全官也倾向赶进度，进一步削弱对风险的把关。",
+    "This would push the CISO toward deadlines as well and weaken the check on risk even further."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "ISO27001"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 3,
+  "l": 2,
+  "zh": "零售商购入 AI 工具筛选求职简历，由人力资源总监批准使用。工具后来被发现大量淘汰年长的应聘者。谁对招聘结果承担最终责任？",
+  "en": "A retailer buys an AI tool to screen job applications, and the human resources director approves its use. It is later found to reject older applicants in large numbers. Who is accountable for the hiring results?",
+  "opts": [
+   [
+    "批准使用工具的人力资源总监",
+    "The human resources director who approved its use",
+    "招聘是人力资源的业务决定，使用 AI 并没有改变这一点。供应商和技术人员可以负责修正，但不能代为交代结果。",
+    "Hiring is a business decision of human resources, and using AI does not change that. The vendor and technical staff may be responsible for fixing the tool but do not answer for the outcome."
+   ],
+   [
+    "开发并出售筛选工具的供应商",
+    "The vendor that developed and sold the screening tool",
+    "供应商按合同修正产品，零售商选择了怎样使用，仍要对应聘者和监管机构负责。",
+    "The vendor fixes its product under the contract. The retailer chose how to use it and still answers to applicants and regulators."
+   ],
+   [
+    "负责安装和设定工具的 IT 经理",
+    "The IT manager who installed and configured the tool",
+    "IT 经理负责执行安装和支持，属于做事的人，不拥有招聘决定。",
+    "The IT manager is responsible for installation and support but does not own hiring decisions."
+   ],
+   [
+    "使用筛选结果安排面试的招聘专员",
+    "The recruiter who scheduled interviews from the results",
+    "专员按批准的流程操作，可能参与发现问题，但无权决定是否采用工具。",
+    "The recruiter followed an approved process and might notice problems, but had no authority over whether to use the tool."
+   ]
+  ],
+  "refs": [
+   "AI_GOV",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 3,
+  "l": 3,
+  "zh": "大学发现多个院系自行使用外部 AI 工具处理录取、批改和科研资料，管理层不知道有哪些用途。第一步最应采取哪项治理措施？",
+  "en": "A university learns that several departments use outside AI tools on their own for admissions, grading and research data. Management does not know what all the uses are. Which governance measure should come FIRST?",
+  "opts": [
+   [
+    "登记现有的 AI 用途，并为每项指定负责人",
+    "List current AI uses and assign an owner to each",
+    "不知道有哪些用途，就无法评估风险或决定哪些该停。清单加上负责人，才能按风险采取下一步。",
+    "Without knowing the uses, the university cannot assess risk or decide which to stop. A list with owners makes it possible to act according to risk."
+   ],
+   [
+    "封锁所有外部 AI 工具，直到另行通知",
+    "Block all outside AI tools until further notice",
+    "全面封锁可能中断合理用途，也会促使人员改用私人设备。只有已知的严重风险才值得即时停用。",
+    "A total block may disrupt legitimate work and push staff to personal devices. Immediate suspension suits only uses with a known serious risk."
+   ],
+   [
+    "统一采购一套经过测试的企业版 AI 工具",
+    "Buy one tested enterprise AI tool for everyone",
+    "统一工具可能是日后的选择，但要先知道各院系的用途，才知道该买什么。",
+    "A common tool may be a later choice, but the university must first know what the departments need it for."
+   ],
+   [
+    "为全体教职员开设 AI 使用技巧的课程",
+    "Offer all staff a course on using AI effectively",
+    "技巧课程提高使用效率，不能让管理层掌握资料流向和责任归属。",
+    "Such a course improves productivity but does not tell management where data go or who is accountable."
+   ]
+  ],
+  "refs": [
+   "AI_GOV"
+  ]
+ }
+]

@@ -7,7 +7,7 @@
   "en": "An insurer's board has approved a willingness to bear up to $30 million a year in cyber losses. The CFO estimates that losses above $20 million would push the company below its regulatory minimum capital. What should concern the auditor MOST?",
   "opts": [
    [
-    "风险偏好已超出公司的承受能力",
+    "风险偏好超出公司的承受能力",
     "Risk appetite exceeds what the company can withstand",
     "3,000 万元是愿意承担的数额，2,000 万元是撑得住的上限。偏好必须定在上限以内，否则公司会按批准的计划走到资本不足。",
     "The $30 million is what the board is willing to bear, and $20 million is the most the company can survive. Appetite has to sit inside that limit, or the company could fail while acting within its own policy."
@@ -41,7 +41,7 @@
   "d": 1,
   "l": 2,
   "zh": "电信公司规定，逾期未做的权限复核不得超过 5%。近三个月分别是 7%、9% 和 12%，报告每月照发，却没有人处理。审计师最应建议什么？",
-  "en": "A telecom company allows no more than 5% of access reviews to be overdue. The last three months show 7%, 9% and 12%. Reports went out each month and nobody acted. What should the auditor recommend?",
+  "en": "A telecom company allows no more than 5% of access reviews to be overdue. The last three months show 7%, 9% and 12%. Reports went out each month and nobody acted. What is the BEST recommendation?",
   "opts": [
    [
     "超限时由风险所有者限期处理并上报",
@@ -118,7 +118,7 @@
   "en": "A city library records this risk scenario: a former employee still knows a shared administrator password and could log in, delete loan records and bring lending to a halt. Which element is the vulnerability?",
   "opts": [
    [
-    "离职后没有更换的共享密码",
+    "离职后未更换的共享密码",
     "A shared password left unchanged after a departure",
     "漏洞是可以被利用的弱点。密码没有更换，前员工才有机会登录，图书馆也可以自己动手把它补上。",
     "A vulnerability is a weakness that can be exploited. The unchanged password gives the former employee a way in, and the library is able to fix it."

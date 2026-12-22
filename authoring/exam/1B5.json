@@ -1,0 +1,377 @@
+[
+ {
+  "f": "T",
+  "o": "a",
+  "d": 1,
+  "l": 2,
+  "zh": "地铁运营商有 40 名承包商人员离场，其中 9 人的门禁卡仍然有效。审计师查明，制证部门从来收不到合同结束的通知。哪项建议最能防止问题再出现？",
+  "en": "Of 40 contractor staff who have left a metro operator, 9 still have working access cards. The auditor finds that the card office is never told when contracts end. Which recommendation would BEST keep the problem from recurring?",
+  "opts": [
+   [
+    "把合同到期日录入门禁系统，到期停卡",
+    "Enter contract end dates in the access system so cards expire",
+    "原因是合同结束的消息传不到制证部门。系统按到期日停卡，不再依赖通知，也不会像季度检查那样留下几个月空档。",
+    "The cause is that news of a contract’s end never reaches the card office. Expiry by date removes the need for a notice and leaves no gap of months, as a quarterly check would."
+   ],
+   [
+    "立即停用 9 张门禁卡，并检查使用记录",
+    "Disable the nine cards now and review how they were used",
+    "这应该马上做，用来纠正现状并评估影响。下一批承包商离场时，制证部门仍然不会知道。",
+    "This should be done at once to correct the condition and gauge the effect. When the next contractors leave, the card office still will not know."
+   ],
+   [
+    "每季度核对离场名单，停用仍有效的卡",
+    "Compare cards with leavers each quarter and disable any still active",
+    "定期核对可以作为补充的检查，但离场人员最长仍可进站三个月，原因也没有消除。",
+    "A periodic comparison is a useful extra check. Someone who has left could still get in for up to three months, and the cause remains."
+   ],
+   [
+    "提醒制证部门，提高停用门禁卡的意识",
+    "Remind the card office of the importance of disabling cards",
+    "员工知道要做却疏忽时，提醒才有用。这里是没有收到消息，意识再高也无从停用。",
+    "A reminder helps when staff know what to do and forget. Here they receive no information, so awareness gives them nothing to act on."
+   ]
+  ],
+  "refs": [
+   "ITAF1401"
+  ]
+ },
+ {
+  "f": "A",
+  "o": "c",
+  "d": 3,
+  "l": 3,
+  "zh": "体育联盟遭勒索软件攻击，十个受审系统中有九个失去审计期间的日志，也没有替代证据。余下一个系统的访问控制严重失效。审计师应表达哪种意见？",
+  "en": "After a ransomware attack on a sports league, nine of ten systems under audit have lost their logs for the audit period, and there is no alternative evidence. Access controls in the remaining system failed seriously. Which opinion should the auditor express?",
+  "opts": [
+   [
+    "无法表示意见",
+    "Disclaimer of opinion",
+    "九个系统没有证据，可能的影响重大而且广泛。唯一有证据的系统虽然很差，也不足以证明全部控制都失效。",
+    "There is no evidence for nine systems, and the possible effect is material and widespread. One poor system does not prove that controls failed everywhere."
+   ],
+   [
+    "否定意见",
+    "Adverse opinion",
+    "否定意见要有充分证据，证明问题重大而且广泛。这里只有一个系统的失效得到证实。",
+    "An adverse opinion needs sufficient evidence that problems are material and widespread. Failure has been proven in only one system."
+   ],
+   [
+    "保留意见",
+    "Qualified opinion",
+    "保留意见适用于影响只限于某一部分的情形。九成系统无法检查，已经不是局部限制。",
+    "A qualified opinion suits an effect confined to one part. When nine out of ten systems cannot be examined, the limitation is not local."
+   ],
+   [
+    "无保留意见",
+    "Unqualified opinion",
+    "无保留意见要求证据充分，而且没有重大问题，这两个条件现在都不符合。",
+    "An unqualified opinion requires sufficient evidence and no material problems. Neither condition is met here."
+   ]
+  ],
+  "refs": [
+   "ITAF1401"
+  ]
+ },
+ {
+  "f": "A",
+  "o": "b",
+  "d": 2,
+  "l": 2,
+  "zh": "酒店集团的审计结束会议上，前厅经理第一次听说有 14 个共用账户，并指出其中 9 个是系统接口账户。会议因此中断。哪项做法最能避免这种情况？",
+  "en": "At the exit meeting of a hotel group’s audit, the front office manager hears for the first time about 14 shared accounts and points out that 9 of them are used by system interfaces. The meeting breaks down. What would BEST have prevented this?",
+  "opts": [
+   [
+    "发现账户问题时，先与前厅经理核实",
+    "Checking the accounts with the front office manager when they were found",
+    "事实应在现场工作期间与流程负责人核对，对方才能及时补充资料。结束会议用来讨论风险和建议，不是第一次核实事实的场合。",
+    "Facts should be confirmed with the process owner during fieldwork, so that more information can come in on time. The exit meeting is for discussing risks and recommendations."
+   ],
+   [
+    "开会前，先向审计委员会汇报账户问题",
+    "Briefing the audit committee on the accounts before the meeting",
+    "审计委员会听取重要而且已核实的问题。未经核实便上报，只会把错误带到更高层。",
+    "The committee hears about important matters that have been verified. Reporting unverified facts only carries the error to a higher level."
+   ],
+   [
+    "把结束会议改为书面沟通，附上账户清单",
+    "Replacing the meeting with a written notice that lists the accounts",
+    "书面清单有助于保存记录，但经理仍是在最后才第一次看到，误会照样会发生。",
+    "A written list helps with the record. The manager would still see it for the first time at the end, so the misunderstanding would remain."
+   ],
+   [
+    "请 IT 专家出席会议，解释账户的风险",
+    "Having an IT specialist attend and explain the risk of the accounts",
+    "专家可以说明技术风险。这次的分歧在于事实有误，解释得再清楚也不能补救。",
+    "A specialist can explain technical risk. This dispute arose from a wrong fact, which a better explanation cannot repair."
+   ]
+  ],
+  "refs": [
+   "ITAF1401",
+   "ITAF1204"
+  ]
+ },
+ {
+  "f": "A",
+  "o": "e",
+  "d": 6,
+  "l": 2,
+  "zh": "电视台承诺每季度核对一次软件许可。新程序两周前获批，第一次核对要到下月才进行。管理层请审计师现在关闭这个整改事项。审计师应怎样做？",
+  "en": "A broadcaster has agreed to reconcile its software licenses every quarter. The new procedure was approved two weeks ago, and the first reconciliation is due next month. Management asks the auditor to close the item now. What should the auditor do?",
+  "opts": [
+   [
+    "保留事项，待首次核对完成后再验证",
+    "Keep the item open and verify it after the first reconciliation",
+    "控制还没有运行过，没有证据可以证明整改有效。程序获批只说明设计已经准备好。",
+    "The control has not yet operated, so there is nothing to show that the fix works. Approval of the procedure shows only that the design is ready."
+   ],
+   [
+    "审阅新程序，确认内容合理后便关闭",
+    "Review the new procedure and close the item if it is reasonable",
+    "审阅程序可以评价设计，是验证的一部分。核对有没有真的做、结果是否正确，仍然不知道。",
+    "Reading the procedure is part of verification because it covers design. Whether the reconciliation is done, and done correctly, is still unknown."
+   ],
+   [
+    "协助进行首次核对，确认无误后关闭",
+    "Help carry out the first reconciliation and close the item if it is correct",
+    "核对属于管理层的控制。审计师参与执行，等于日后评价自己的工作。",
+    "The reconciliation is management’s control. An auditor who takes part would later be assessing the auditor’s own work."
+   ],
+   [
+    "现在关闭，并列入明年审计的检查范围",
+    "Close the item now and include it in the scope of next year’s audit",
+    "低风险事项可以留到下次审计再跟进，但在取得证据前应保持未关闭，不能先当作完成。",
+    "Follow-up on a low-risk item can wait for the next audit. Until there is evidence, it stays open and should not be shown as done."
+   ]
+  ],
+  "refs": [
+   "ITAF1402"
+  ]
+ },
+ {
+  "f": "B",
+  "o": "d",
+  "d": 4,
+  "l": 3,
+  "zh": "审计草稿指出，律师事务所有 5 个账户没有审批记录。信息主管随后交来其中 3 张审批表，表上日期是半年前，文件属性却显示昨天才创建。审计师应怎样处理？",
+  "en": "A draft report says that 5 accounts at a law firm have no approval records. The IT manager then supplies approval forms for 3 of them. The forms are dated six months ago, but the file properties show that they were created yesterday. How should the auditor respond?",
+  "opts": [
+   [
+    "保留 5 项例外，并追查审批表的来历",
+    "Keep all five exceptions and look into where the forms came from",
+    "新资料要先核实才能改变发现。创建日期令人怀疑是事后补做，也可能只是昨天扫描，查清之前不能接受，也不能指责造假。",
+    "New material changes a finding only after it is verified. The creation date suggests forms made after the fact, but they may have been scanned yesterday. Neither acceptance nor accusation is justified yet."
+   ],
+   [
+    "接受 3 张审批表，把例外减为 2 项",
+    "Accept the three forms and reduce the exceptions to two",
+    "审批表若证实是当时签发，确实应该修改发现。现在日期互相矛盾，可靠性还没有确定。",
+    "If the forms prove to be genuine and issued at the time, the finding should change. The dates conflict, so their reliability is not yet established."
+   ],
+   [
+    "保留 5 项例外，不再审阅新交的表格",
+    "Keep all five exceptions and give the new forms no further review",
+    "管理层提出新证据，审计师就应审阅。不加理会，既不公平，也可能放过补造记录的问题。",
+    "When management offers new evidence, the auditor should examine it. Ignoring it is unfair and could overlook records made up after the event."
+   ],
+   [
+    "保留 5 项例外，写明主管伪造审批表",
+    "Keep all five exceptions and report that the manager forged the forms",
+    "伪造是严重指控，要有证据支持。文件属性只是疑点，扫描或复制文件也会产生新日期。",
+    "Forgery is a serious allegation that needs proof. File properties only raise a question, since scanning or copying also creates a new date."
+   ]
+  ],
+  "refs": [
+   "ITAF1401",
+   "ITAF1205"
+  ]
+ },
+ {
+  "f": "B",
+  "o": "d",
+  "d": 5,
+  "l": 2,
+  "zh": "证券交易所的风险接受表设有“内部审计批准”一栏。业务主管决定暂不修补一个漏洞，请审计师在这一栏签字。审计师最应怎样做？",
+  "en": "The risk acceptance form at a stock exchange has a field for “internal audit approval.” A business manager has decided to leave a vulnerability unpatched for now and asks the auditor to sign. What should the auditor do?",
+  "opts": [
+   [
+    "说明对风险的看法，由获授权的管理层批准",
+    "Give a view of the risk and leave approval to authorized management",
+    "接受风险是管理层的决定。审计师可以指出风险是否过高，但一旦批准，就参与了日后要评价的决定。",
+    "Accepting risk is management’s decision. The auditor may say whether it looks too high, but approving it would mean taking part in a decision to be audited later."
+   ],
+   [
+    "核实补偿控制有效，然后在批准栏签字",
+    "Confirm that compensating controls work and then sign as approver",
+    "核实补偿控制有助于评价剩余风险。即使控制有效，签字批准仍会损害客观性。",
+    "Checking compensating controls helps in assessing the residual risk. Even if they work, signing as approver impairs objectivity."
+   ],
+   [
+    "请审计主管代表审计部，在批准栏签字",
+    "Ask the head of audit to sign as approver for the audit function",
+    "换由更高职级的审计人员签字，仍是审计职能替管理层承担决定，问题没有改变。",
+    "A more senior signature still puts the audit function in the position of deciding for management, so the problem is the same."
+   ],
+   [
+    "退回表格，要求业务主管立即修补漏洞",
+    "Return the form and require the business manager to patch at once",
+    "审计师可以建议修补，做不做由管理层决定。有权限的人了解后果后，可以选择接受风险。",
+    "The auditor can recommend a patch, but management decides. Someone with the authority may accept the risk knowing its consequences."
+   ]
+  ],
+  "refs": [
+   "ITAF1003",
+   "ITAF1401"
+  ]
+ },
+ {
+  "f": "B",
+  "o": "c",
+  "d": 2,
+  "l": 1,
+  "zh": "建筑设计事务所的审计报告草稿列出未修补服务器的地址和漏洞。审计师赶着交英文版，打算使用公开的免费 AI 工具翻译。最大的风险是什么？",
+  "en": "A draft audit report at an architecture practice lists the addresses and weaknesses of unpatched servers. Pressed for time, the auditor plans to translate it with a free AI tool open to the public. What is the GREATEST risk?",
+  "opts": [
+   [
+    "漏洞细节会流到事务所以外",
+    "Details of the weaknesses could leave the practice",
+    "草稿等于一份攻击指引。上传到未经批准的公开工具后，事务所无法控制资料由谁保存和使用。术语错误可以校对，外泄无法收回。",
+    "The draft amounts to a guide for attackers. Once it is in an unapproved public tool, the practice cannot control who keeps or uses it. Wrong terms can be corrected, but a leak cannot be undone."
+   ],
+   [
+    "译文可能会误用审计专业术语",
+    "The translation could misuse technical audit terms",
+    "译错术语会令读者误解，所以要由人校对。这个问题在发出报告前可以改正。",
+    "Wrong terms can mislead readers, so a person should check the text. The mistake can be fixed before the report goes out."
+   ],
+   [
+    "译文的语气可能与原文不一致",
+    "The tone of the translation could differ from the original",
+    "语气影响阅读感受，编辑时可以调整，不会令事务所受到攻击。",
+    "Tone affects how the report reads and can be adjusted in editing. It does not expose the practice to attack."
+   ],
+   [
+    "管理层可能质疑译文由谁负责",
+    "Management could question who answers for the translation",
+    "报告内容始终由审计师负责，说明这一点即可，后果比漏洞外泄轻得多。",
+    "The auditor remains responsible for the report, which is easily explained. The consequence is far smaller than a leak of weaknesses."
+   ]
+  ],
+  "refs": [
+   "ITAF1401",
+   "AI_GOV"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "b",
+  "d": 2,
+  "l": 2,
+  "zh": "电信运营商的审计师发现，大量计费服务器没有及时安装关键补丁。向董事会报告时，摘要最应突出哪项内容？",
+  "en": "An auditor at a telecom operator finds that many billing servers did not receive critical patches on time. Which point should the summary for the board emphasize MOST?",
+  "opts": [
+   [
+    "计费系统可能停摆两天，影响当月收款",
+    "Billing could be down for two days and delay the month’s collections",
+    "董事会要知道问题对业务有多大影响，才能判断是否接受以及投入多少资源。技术资料留给系统主管使用。",
+    "The board needs to know the effect on the business in order to judge whether it is acceptable and what resources to commit. Technical data belongs with the system manager."
+   ],
+   [
+    "312 台服务器缺少关键补丁，名单见附件",
+    "Critical patches are missing on 312 servers, listed in the appendix",
+    "服务器名单是系统主管动手整改时需要的资料。董事会看到数量，仍不知道后果有多严重。",
+    "A system manager needs the list to fix the problem. The number alone does not tell the board how serious the consequences are."
+   ],
+   [
+    "补丁工具与新操作系统不兼容，未能安装",
+    "The patch tool does not work with the new operating system",
+    "这说明了原因，应写在发现的正文，供 IT 部门决定怎样处理。放在摘要会盖过业务风险。",
+    "This is the cause and belongs in the body of the finding, where IT can act on it. In the summary it would crowd out the business risk."
+   ],
+   [
+    "补丁平均 47 天才装好，超出标准 17 天",
+    "Patches took 47 days on average, 17 more than the standard allows",
+    "这项指标适合用来跟踪 IT 部门的表现，但没有说明延误会带来什么损失。",
+    "This measure is useful for tracking the IT department’s performance. It does not say what loss the delay could cause."
+   ]
+  ],
+  "refs": [
+   "ITAF1401"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "a",
+  "d": 1,
+  "l": 1,
+  "zh": "审计发现草稿写道：“博物馆藏品系统的机房有 29 度。一台空调已停用三个月。设备可能提早损坏。应修复空调并设高温警报。”草稿最缺少什么？",
+  "en": "A draft finding reads: “The server room for the museum’s collection system is at 29°C. One air conditioner has been off for three months. Equipment may fail early. Repair the unit and set a high-temperature alarm.” What does the draft lack MOST?",
+  "opts": [
+   [
+    "机房温度应该符合的要求",
+    "The temperature the room is required to meet",
+    "没有写出标准，读者就无法判断 29 度是否超标，管理层也可以说这个温度可以接受。现状、原因、影响和建议都已写到。",
+    "Without the criteria, readers cannot tell whether 29°C is too high, and management may say it is acceptable. Condition, cause, effect and recommendation are all there."
+   ],
+   [
+    "机房温度偏高背后的原因",
+    "The reason why the room is warm",
+    "草稿已写明一台空调停用三个月。可以再追问为何没有维修，但原因要素并非空白。",
+    "The draft says that one unit has been off for three months. The auditor could ask why it was not repaired, but the element is not missing."
+   ],
+   [
+    "机房温度偏高带来的影响",
+    "The effect of the room being warm",
+    "草稿指出设备可能提早损坏，已经交代影响。再估计停机损失会更有说服力。",
+    "The draft says that equipment may fail early, which gives the effect. An estimate of downtime would make it stronger."
+   ],
+   [
+    "改善机房温度问题的建议",
+    "A recommendation to deal with the temperature",
+    "草稿已建议修复空调和设警报。指定负责人和日期，通常由管理层回复时补上。",
+    "Repair and an alarm are already recommended. Management’s response normally adds the person in charge and the date."
+   ]
+  ],
+  "refs": [
+   "ITAF1401",
+   "ITAF1008"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "e",
+  "d": 6,
+  "l": 3,
+  "zh": "税务机关一项高风险整改已经两次延期。审计师跟进时，IT 主管又提出新的完成日期，理由是人手不足。审计师最应怎样做？",
+  "en": "A high-risk corrective action at a tax agency has already been postponed twice. When the auditor follows up, the IT manager proposes yet another completion date and cites a lack of staff. What should the auditor do?",
+  "opts": [
+   [
+    "重新评估风险，并向高级管理层报告延误",
+    "Reassess the risk and report the delay to senior management",
+    "IT 主管已多次未能完成，需要由能调配资源或接受风险的上级处理。重新评估可以说明暴露时间延长后风险有多大。",
+    "The IT manager has failed to deliver several times, so someone who can assign resources or accept the risk has to act. The reassessment shows how large the risk has become with longer exposure."
+   ],
+   [
+    "接受新的日期，并更新整改事项的跟踪表",
+    "Accept the new date and update the tracking sheet for the item",
+    "第一次小幅延期而理由充分时，更新日期或许足够。高风险事项第三次延期，只改表格会掩盖问题。",
+    "For a first short delay with good reason, a new date might do. For a third delay of a high-risk item, changing the sheet hides the problem."
+   ],
+   [
+    "抽调审计部人员，协助 IT 主管完成整改",
+    "Lend audit staff to help the IT manager complete the action",
+    "这能缓解人手问题，却令审计师参与整改，日后难以客观验证结果。",
+    "This would ease the staffing problem but involve audit in the fix, which makes objective verification difficult later."
+   ],
+   [
+    "降低事项的风险等级，配合可用的人手",
+    "Lower the item’s risk rating to match the staff available",
+    "风险等级取决于可能性和影响，不随人手多少改变。降级会令管理层误以为问题不急。",
+    "The rating depends on likelihood and impact, not on staffing. Lowering it would make management think that the matter can wait."
+   ]
+  ],
+  "refs": [
+   "ITAF1402"
+  ]
+ }
+]

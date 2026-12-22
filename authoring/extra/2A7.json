@@ -1,0 +1,81 @@
+[
+{"o":"a","d":1,"l":1,
+"zh":"数据所有者已经确定级别、访问人员和保留期。下列哪项工作属于数据保管者的职责？",
+"en":"A data owner has settled the classification, access and retention period. Which of the following tasks belongs to the data custodian?",
+"opts":[
+["按规定的频率备份数据并测试恢复","Backing up the data as required and testing restores","保管者通常是 IT，负责把所有者的决定落实到系统，存储、备份和权限设置都在其中。统一字段定义看似也是日常工作，但要由熟悉业务的数据管家负责。","The custodian, usually IT, puts the owner's decisions into effect through storage, backup and permission settings. Standardizing definitions may look like routine work too, but it belongs to a data steward who knows the business."],
+["批准新成立的业务团队查看数据","Approving access to the data for a new business team","谁可以查看由数据所有者决定。保管者在批准之后才设置权限。","The data owner decides who may view the data. The custodian sets permissions once approval has been given."],
+["判断业务改变后级别是否仍合适","Judging whether the level still fits after a business change","业务改变会影响泄露或出错的后果，只有所有者能作这个判断。","A business change alters what a leak or an error would do, and only the owner can judge that."],
+["统一各个部门对数据字段的定义","Standardizing how departments define the data fields","维护定义和质量规则是数据管家的工作，例如统一商品编码。保管者只负责在系统中照办。","Maintaining definitions and quality rules, such as common product codes, is the data steward's job. The custodian only applies them in the system."]],
+"refs":["COBIT","ISO27001"]},
+
+{"o":"a","d":2,"l":2,
+"zh":"两家银行合并后准备整合客户数据。双方对“活跃客户”的定义不同，也没有人有权拍板。开始整合之前，首先应做什么？",
+"en":"After a merger, two banks are preparing to combine their customer data. They define “active customer” differently, and nobody has the authority to settle the matter. What should be done FIRST, before integration starts?",
+"opts":[
+["确定由谁裁决定义，并定出统一标准","Decide who rules on definitions and set a common standard","用哪个定义是治理问题，要先有人能够拍板。定义没有统一，清理和转换都没有依据，整合后的数字仍会互相矛盾。","Choosing a definition is a governance question, so someone must first be able to decide. Without a common definition, cleanup and conversion have no basis and the combined figures will still conflict."],
+["找出并清理两边系统中重复的客户记录","Find and remove duplicate customer records in both systems","清理重复记录是整合时必需的数据管理工作。定义未定就动手，可能删掉另一方仍视为活跃的客户。","Removing duplicates is necessary data management during integration. Doing it before the definition is settled could delete customers that the other bank still counts as active."],
+["购买能自动转换两边数据格式的工具","Buy a tool that converts both banks' data formats","工具解决格式问题，例如日期写法不同。它只能按给定的规则转换，不能替银行选择定义。","A tool solves format problems, such as different date styles. It converts by the rules it is given and cannot choose a definition for the banks."],
+["请较大一方的 IT 部门选用一个定义","Ask the larger bank's IT department to pick a definition","IT 熟悉系统，但定义会影响业务报告和客户服务，应由获授权的业务方决定。","IT knows the systems, but the definition affects business reporting and customer service and should be set by an authorized business party."]],
+"refs":["COBIT"]},
+
+{"o":"b","d":3,"l":1,
+"zh":"对一家企业来说，推行数据分类最主要的好处是什么？",
+"en":"What is the PRIMARY benefit of data classification to an enterprise?",
+"opts":[
+["保护力度与数据的重要程度相称","Protection matches how important the data is","保护资源有限。分类后，严格的控制用在泄露或出错会造成大损害的数据上，其余数据采用较简单的做法，避免保护不足，也避免浪费。","Protection resources are limited. Classification puts strict controls on data whose leak or error would do great harm and lighter handling on the rest, which avoids both gaps and waste."],
+["每份数据都能得到最严格的加密","Every piece of data gets the strongest encryption","一律用最严格的控制，成本会上升，员工也会设法绕开。分类正是为了避免这种做法。","Applying the strictest control everywhere raises cost and drives staff to find ways around it. Classification exists to avoid exactly that."],
+["员工可以更快找到所需要的文件","Employees can find the files they need faster","查找文件主要靠目录和元数据。标签有时会带来方便，但这是附带的效果。","Finding files depends mainly on catalogs and metadata. Labels may help at times, but that is a side effect."],
+["数据出错的责任可转由 IT 承担","Accountability for data errors can pass to IT","分类需要业务所有者作判断，责任仍在业务一方。IT 只按级别落实控制。","Classification depends on judgments by the business owner, who stays accountable. IT only applies controls to match the level."]],
+"refs":["ISO27001","COBIT"]},
+
+{"o":"b","d":3,"l":3,
+"zh":"慈善机构的求助热线记录列有家庭暴力受害者的姓名和住处。负责人把记录定为内部级，理由是泄露不会给机构造成财务损失。哪种看法最恰当？",
+"en":"A charity's helpline records list the names and addresses of victims of domestic violence. The manager classified them as internal because a leak would cost the charity no money. Which view is MOST appropriate?",
+"opts":[
+["级别应提高，因为泄露会危及求助者","The level should go up because a leak could endanger callers","评估影响时，既看机构的损失，也看对个人的伤害。施暴者一旦得知住处，受害者可能有生命危险，后果十分严重。","Impact includes harm to individuals as well as loss to the organization. If an abuser learned an address, the victim's life could be at risk, which is as serious as consequences get."],
+["级别应提高，因为记录数量逐年增加","The level should go up because the records grow every year","数量会影响存储和处理成本。即使只有一条记录，泄露后的伤害也同样严重。","Volume affects storage and handling cost. A single record would cause equally serious harm if it leaked."],
+["级别可以保留，因为机构不会亏损","The level can stay because the charity would lose no money","财务损失只是影响的一种。只看这一项，就漏掉了求助者的人身安全。","Financial loss is only one kind of impact. Looking at nothing else overlooks the personal safety of callers."],
+["级别可以保留，但要给文件加上密码","The level can stay as long as the file has a password","密码是定级之后选用的控制，不会改变泄露的后果。级别偏低，其他应有的保护仍会缺失。","A password is a control chosen after classification and does not change what a leak would do. With the level too low, other required protection would still be missing."]],
+"refs":["ISO27001","PRIVACY"]},
+
+{"o":"b","d":4,"l":2,
+"zh":"下列哪种变化最需要数据所有者重新评定数据的级别？",
+"en":"Which of the following changes MOST calls for the data owner to reassess a classification?",
+"opts":[
+["匿名的员工意见调查开始附上工号","An anonymous staff survey starts to include employee numbers","加上工号后，每条意见都能对应到本人，泄露可能令员工遭到报复。泄露的影响变大，原来的级别便未必合适。","Once employee numbers are added, each opinion leads back to a person who could face retaliation if it leaked. The impact has grown, so the old level may no longer fit."],
+["存放资料的服务器换成更快的型号","The server holding the data is replaced with a faster model","内容没有改变，泄露的后果也一样。新服务器要提供与级别相称的保护，但不必重新定级。","The content is the same and so is the effect of a leak. The new server must give protection that fits the level, but the level itself can stand."],
+["资料的备份由每周一次改为每天一次","Backups of the data change from weekly to daily","备份频率关系到最多会丢失多少数据。备份内容与原件相同，沿用原来的级别即可。","Backup frequency determines how much data could be lost. The backups hold the same content and simply carry the original level."],
+["负责维护资料库的管理员离职换人","The administrator who maintains the database is replaced","保管者换人时，要收回旧权限并做好交接。数据本身和它的影响没有变化。","When a custodian changes, old permissions must be withdrawn and duties handed over. The data and its impact are unchanged."]],
+"refs":["ISO27001","COBIT"]},
+
+{"o":"c","d":5,"l":2,
+"zh":"一所中学把一台笔记本电脑由一位教师转给另一位教师使用。硬盘存有内部级的值班表，从未加密。哪种处理方法最合适？",
+"en":"A secondary school is passing a laptop from one teacher to another. Its disk holds duty rosters classified as internal and was never encrypted. Which treatment is MOST suitable?",
+"opts":[
+["用新数据覆盖整个硬盘，再检查结果","Overwrite the whole disk with new data and check the result","数据级别较低，电脑又留在校内，清除就能挡住一般的恢复工具，电脑还可以继续用。粉碎硬盘更彻底，但会浪费可用的设备。","The data is at a low level and the laptop stays inside the school, so clearing is enough to defeat ordinary recovery tools and keeps the laptop usable. Shredding is more thorough but wastes working equipment."],
+["删除全部值班表，然后清空回收站","Delete all the duty rosters and then empty the recycle bin","这样只是让系统不再显示文件，内容仍留在硬盘上，用普通恢复工具就能找回来。","This only stops the system from showing the files. Their content stays on the disk, where ordinary tools can recover it."],
+["拆出硬盘粉碎，再换上全新的硬盘","Remove and shred the disk and then install a new one","粉碎适合高度机密、又不再使用的介质。值班表级别低，这样做的花费与风险不相称。","Shredding suits restricted data on media that will not be used again. For low-level rosters the expense is out of proportion to the risk."],
+["销毁加密密钥，令硬盘内容无法读取","Destroy the encryption key so that the disk is unreadable","这种做法只对一直加密的数据有效。硬盘从未加密，没有密钥可以销毁，内容仍可直接读出。","This works only for data that was always encrypted. The disk never was, so there is no key to destroy and the content can still be read."]],
+"refs":["SANITIZE"]},
+
+{"o":"c","d":5,"l":2,
+"zh":"一家工程承包商的存储空间快要用完，IT 部门便让系统在一年后自动删除工程资料，没有询问其他部门。审计师最应关注什么？",
+"en":"A construction contractor is running out of storage, so the IT department set project records to be deleted automatically after one year without asking anyone else. What should concern the auditor MOST?",
+"opts":[
+["资料可能在法定或合同期满之前被删","Records may be deleted before legal or contract periods end","工程质量责任可能延续多年。保留期应由业务所有者按法律、合同和业务需要确定。只看存储空间，发生纠纷时就可能拿不出证据。","Liability for building work can last for years. The business owner should set retention from legal, contractual and business needs. Going by storage alone may leave the company without evidence in a dispute."],
+["资料删除后，腾出的空间可能仍不够用","The space freed by deletion may still not be enough","空间不足可以增购存储，或把旧资料移到较便宜的介质。这是容量问题，后果比违法删除资料轻。","More storage can be bought, or old records moved to cheaper media. This is a capacity problem and less serious than deleting records unlawfully."],
+["自动删除可能比人工删除更容易出错","Automatic deletion may go wrong more often than manual work","自动执行通常更一致，也容易留下日志。问题在于删除的期限定错了，执行方式不是关键。","Automation is usually more consistent and easy to log. The deletion period itself is wrong, and the way it is carried out is secondary."],
+["旧资料删除后，员工较难找到参考范例","Staff may find it harder to look up earlier examples","查找范例确实会不方便，但这不构成法律责任，也可以另外保留样板文件。","Losing examples is inconvenient, but it creates no legal liability, and a set of model files could be kept separately."]],
+"refs":["SANITIZE","COBIT"]},
+
+{"o":"d","d":6,"l":3,
+"zh":"停车场的收入报表把部分付款计算了两次。收费机等不到回复时会重发付款，财务系统收到后又再入账。哪项措施最能持久解决问题？",
+"en":"A parking operator's revenue report counts some payments twice. When a pay station gets no reply, it sends the payment again, and the finance system records it a second time. Which measure provides the MOST lasting fix?",
+"opts":[
+["让财务系统拒收交易编号重复的付款","Have the finance system reject repeated transaction numbers","重复入账的一刻，错误就产生了。在这里按编号拦住，数据从入账起便是对的。收费机仍可重发，网络中断时也不会漏收款项。","The error arises when the payment is recorded again. Blocking repeats by number at that point keeps the data right from entry. Pay stations can still resend, so nothing is lost when the network drops."],
+["让报表程序在汇总时剔除重复的付款","Have the report program drop repeated payments when totaling","报表的数字会变对，但财务系统里的错账还在，对账和其他报表照样出错。","The report would look right, but the wrong entries stay in the finance system and still distort reconciliations and other reports."],
+["关闭收费机在没有回复时重发的功能","Turn off resending at pay stations when no reply arrives","重发是为了防止网络中断时漏掉付款。关闭后不再重复，却会出现收入少记的新错误。","Resending prevents payments from being lost when the network fails. Turning it off ends the repeats but creates a new error of unrecorded revenue."],
+["安排财务人员每月核对并冲销重复款","Have finance staff find and reverse repeats every month","每月冲销可以改正已有的错账，适合作临时补救。新的重复付款仍会不断进入系统。","Monthly reversals correct existing entries and serve as a stopgap. New repeats would keep entering the system."]],
+"refs":["COBIT","ITAF1205"]}
+]

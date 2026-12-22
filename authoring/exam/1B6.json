@@ -1,0 +1,377 @@
+[
+ {
+  "f": "T",
+  "o": "b",
+  "d": 2,
+  "l": 2,
+  "zh": "博物馆的内部审计部门检查一个已完成的门票系统审计项目，留意到四种情况。哪一种最能说明项目督导没有发挥作用？",
+  "en": "The internal audit function of a museum looks back at a completed audit of the ticketing system and notes four facts. Which one BEST shows that supervision of the engagement did not work?",
+  "opts": [
+   [
+    "报告发出一周后，经理才提出复核意见",
+    "The manager raised review comments a week after the report was issued",
+    "督导要在报告发出前纠正错误。意见来得再详细，读者已经收到未经复核的结论。",
+    "Supervision has to correct errors before the report goes out. However thorough the comments were, readers had already received conclusions nobody had reviewed."
+   ],
+   [
+    "一名新审计师的底稿收到三十条复核意见",
+    "A new auditor’s working papers drew thirty review comments",
+    "意见多，说明经理认真看过底稿。新手需要较密切的督导，只要意见在报告前解决，就是督导在起作用。",
+    "Many comments show that the manager read the papers closely. New staff need closer supervision, and it works if the points are settled before the report."
+   ],
+   [
+    "复核只留下电子签署，没有手写签名",
+    "The review was recorded by electronic sign-off with no handwriting",
+    "电子签署同样可以显示由谁在何时复核。判断督导要看时间和内容，签署形式不重要。",
+    "An electronic sign-off also shows who reviewed and when. Timing and substance matter here, not the form of signature."
+   ],
+   [
+    "两名经理分工复核，各自签署不同部分",
+    "Two managers split the review and each signed off separate parts",
+    "分工可以让熟悉该领域的人复核。只要每部分都有人负责，并有人看整体结论，就没有问题。",
+    "Splitting the review lets each part go to someone who knows the field. It is fine as long as every part is covered and someone looks at the overall conclusion."
+   ]
+  ],
+  "refs": [
+   "ITAF1204"
+  ]
+ },
+ {
+  "f": "A",
+  "o": "c",
+  "d": 3,
+  "l": 2,
+  "zh": "酒庄集团的内部审计只有三人，从未接受外部评估。完整外部评估的费用超出预算。哪种安排最能为董事会提供可信赖的独立意见？",
+  "en": "The internal audit function of a winery group has three people and has never had an external assessment. A full one would exceed the budget. Which arrangement would BEST give the board an independent view it can rely on?",
+  "opts": [
+   [
+    "部门先自我评估，再由外部合格人员验证",
+    "A self-assessment validated by a qualified person from outside",
+    "自评省去大部分费用，最后仍由机构以外的合格人员查证结论，因此保留了独立意见。",
+    "The self-assessment saves most of the cost, and a qualified outsider still tests the result, so an independent view is preserved."
+   ],
+   [
+    "三名审计师互相抽查对方已完成的底稿",
+    "A check by the three auditors of one another’s completed work",
+    "互相抽查适合日常改进。三人同属一个部门，不能提供独立于部门的意见。",
+    "Checking one another’s work helps with everyday improvement. All three belong to the function, so the view is not independent of it."
+   ],
+   [
+    "由集团财务总监按照准则评审审计部门",
+    "A review of the function by the group finance director",
+    "财务总监在审计部门以外，但仍属同一机构，而且自己的部门也会被审计。",
+    "The finance director is outside the function but inside the organization, and the finance department is itself subject to audit."
+   ],
+   [
+    "与另一家酒庄的审计部门每年互相评估",
+    "An annual exchange of assessments with another winery’s audit function",
+    "对方来自机构以外，但两家互评容易彼此留情，不算独立。",
+    "The other party is external, but two functions that assess each other may go easy, so this does not count as independent."
+   ]
+  ],
+  "refs": [
+   "ITAF1002",
+   "ITAF1006"
+  ]
+ },
+ {
+  "f": "A",
+  "o": "e",
+  "d": 5,
+  "l": 2,
+  "zh": "制药实验室从半年后起，每年要审计三个机器学习模型。审计团队懂数据分析，但没有审计模型的经验。哪种安排最能为团队建立长期能力？",
+  "en": "Starting in six months, a pharmaceutical lab will audit three machine learning models every year. The audit team knows data analysis but has never audited a model. Which arrangement would BEST build lasting skills in the team?",
+  "opts": [
+   [
+    "现在开始培训，首个项目与专家合作",
+    "Begin training now and work with an expert on the first audit",
+    "需要每年都有，时间也够，值得把能力留在团队内。与专家一起完成首个项目，可以把知识用在实际工作中。",
+    "The need recurs every year and there is time, so it is worth keeping the skill in the team. Working beside an expert on the first audit turns the training into practice."
+   ],
+   [
+    "每年把三个项目全部外包给专业机构",
+    "Outsource all three audits to a specialist firm every year",
+    "外包能很快取得专业能力，适合偶尔一次的项目。每年都这样做，知识始终留在外面。",
+    "Outsourcing brings expertise quickly and suits a one-time need. Done every year, it leaves the knowledge outside."
+   ],
+   [
+    "每次开工前请研发部门讲解模型原理",
+    "Have the research department explain its models before each audit",
+    "研发部门的讲解有助于了解模型，但对方是被审计单位，不能代替团队自己的判断能力。",
+    "Such briefings help the team to understand the models. The department is the auditee, though, and cannot supply the team’s own judgment."
+   ],
+   [
+    "先安排其他审计，等模型技术成熟再说",
+    "Schedule other audits until model technology has matured",
+    "推迟项目会令模型风险无人检查，团队在等待期间也没有学到新技能。",
+    "Postponing leaves the risk of the models unexamined, and the team learns nothing while it waits."
+   ]
+  ],
+  "refs": [
+   "ITAF1006"
+  ]
+ },
+ {
+  "f": "A",
+  "o": "d",
+  "d": 4,
+  "l": 3,
+  "zh": "证券交易所内部审计的满意度连续三年接近满分，审计发现很少。监管机构其后按交易所自己的政策检查，在同一批部门找到多项已存在三年以上的重大问题。最合理的解释是什么？",
+  "en": "Audited units at a stock exchange have given internal audit near-perfect satisfaction scores for three years, and audits reported few findings. A regulator then applied the exchange’s own policies and found major problems in the same units that had existed for more than three years. What is the MOST reasonable explanation?",
+  "opts": [
+   [
+    "审计没有查出应该发现的重大问题",
+    "Audits did not detect major problems that they should have found",
+    "问题在审计期间已经存在，用的也是同一套政策，说明审计工作有漏洞。被审计单位满意，可能正因为审计师很少提出问题。",
+    "The problems existed during the audits and the criteria were the same, so the audit work fell short. Units may have been pleased precisely because auditors raised so little."
+   ],
+   [
+    "各部门的控制在审计完成后才变差",
+    "Controls in the units declined only after the audits were completed",
+    "控制可能在审计后变差，但这些问题已存在三年以上，审计时就应该看得到。",
+    "Controls can decline after an audit. These problems were more than three years old, so they were there to be seen at the time."
+   ],
+   [
+    "监管机构采用了比审计更严的标准",
+    "The regulator used stricter criteria than the auditors did",
+    "标准不同确实会令结果不同。这次监管机构用的是交易所自己的政策，标准没有提高。",
+    "Different criteria can produce different results. Here the regulator used the exchange’s own policies, so the bar was no higher."
+   ],
+   [
+    "满意度问卷没有涵盖足够多的员工",
+    "The satisfaction survey did not reach enough employees",
+    "回应人数会影响分数是否有代表性，不能解释审计为何没有发现重大问题。",
+    "The number of responses affects how representative the score is. It does not explain why audits missed major problems."
+   ]
+  ],
+  "refs": [
+   "ITAF1204",
+   "ITAF1006"
+  ]
+ },
+ {
+  "f": "B",
+  "o": "a",
+  "d": 1,
+  "l": 1,
+  "zh": "水务局的审计委员会想加强对审计质量的监督。哪项工作最适合由委员会亲自做？",
+  "en": "The audit committee of a water authority wants to strengthen its oversight of audit quality. Which activity is MOST appropriate for the committee itself?",
+  "opts": [
+   [
+    "听取质量评估结果，并追问改进进度",
+    "Hearing the results of quality assessments and following the improvements",
+    "委员会的角色是监督。了解评估结果和改进进度，就能督促审计主管，又不会代替审计主管管理部门。",
+    "The committee’s role is oversight. Knowing the results and the progress lets it hold the head of audit to account without running the function itself."
+   ],
+   [
+    "抽查审计底稿，核对每项结论的证据",
+    "Sampling working papers to match each conclusion with its evidence",
+    "核对证据属于项目督导，由项目经理和审计主管在报告发出前完成。",
+    "Matching evidence to conclusions is part of supervision, which engagement managers and the head of audit complete before the report is issued."
+   ],
+   [
+    "修订审计手册，加入新的抽样要求",
+    "Revising the audit manual to add new sampling requirements",
+    "维护手册和方法属于执行质量计划，应由审计主管安排。",
+    "Maintaining the manual and methods is part of running the quality program, which the head of audit arranges."
+   ],
+   [
+    "为每个审计项目选定经理和审计师",
+    "Choosing the manager and the auditors for each engagement",
+    "委派人员属于日常管理。委员会应关注整体资源是否足够，不必逐项安排。",
+    "Assigning people is everyday management. The committee should ask whether overall resources are adequate, not staff each job."
+   ]
+  ],
+  "refs": [
+   "ITAF1001",
+   "ITAF1002"
+  ]
+ },
+ {
+  "f": "B",
+  "o": "d",
+  "d": 6,
+  "l": 2,
+  "zh": "律师事务所的审计部去年抽查 15 个项目，6 个没有核对数据来源，于是加设核对清单。今年抽查 20 个项目，2 个没有核对。这个结果说明什么？",
+  "en": "Last year the audit function of a law firm sampled 15 engagements and found that 6 had not reconciled their data to the source. It then introduced a checklist. This year 2 of 20 sampled engagements had the same gap. What does the result show?",
+  "opts": [
+   [
+    "问题率由 40% 降至 10%，应继续跟踪",
+    "The rate fell from 40% to 10%, and tracking should continue",
+    "6 ÷ 15 = 40%，2 ÷ 20 = 10%。措施看来有用，但问题还没有消失，要查明余下两项的原因，并在下次评估时再看。",
+    "6 ÷ 15 = 40% and 2 ÷ 20 = 10%. The measure appears to help, but the gap has not gone. Look into the remaining two and check again at the next assessment."
+   ],
+   [
+    "问题率由 40% 降至 10%，可取消清单",
+    "The rate fell from 40% to 10%, and the checklist can go",
+    "比率算对了。问题减少很可能正因为有清单，取消后可能再度增加。",
+    "The rates are right. The checklist is probably why the problem shrank, and it could grow again without it."
+   ],
+   [
+    "两年抽查的数量不同，结果不能比较",
+    "The samples differ in size, so the years cannot be compared",
+    "数量不同时，不能直接比较 6 和 2。换算成比率后，两年仍可比较。",
+    "With different sample sizes, the counts of 6 and 2 should not be compared directly. Expressed as rates, the years are comparable."
+   ],
+   [
+    "今年仍有项目没有核对，清单没有用",
+    "Some engagements still have the gap, so the checklist has failed",
+    "改进措施很少一次便消除全部问题。问题率大幅下降，不能说没有作用。",
+    "Few measures remove a problem entirely at the first attempt. A large drop in the rate cannot be called a failure."
+   ]
+  ],
+  "refs": [
+   "ITAF1204"
+  ]
+ },
+ {
+  "f": "B",
+  "o": "b",
+  "d": 2,
+  "l": 3,
+  "zh": "出版社审计部有 12 份底稿，共 600 页，都在报告发出前由经理签字。系统显示，签字全部在同一晚的 8 分钟内完成，也没有任何复核意见。最合理的判断是什么？",
+  "en": "The audit function of a publisher has 12 working paper files with 600 pages in all, each signed by the manager before the report was issued. The system shows that every signature was made within eight minutes on one evening and that there are no review comments. What is the MOST reasonable judgment?",
+  "opts": [
+   [
+    "复核可能流于形式，督导是否有效存疑",
+    "The review may have been a formality, so its effect is in doubt",
+    "8 分钟看不完 600 页。签字虽然早于报告，却没有迹象显示有人检查过证据。日期只是条件之一，还要看实质内容。",
+    "Nobody can read 600 pages in eight minutes. The signatures came before the report, but nothing suggests that anyone examined the evidence. The date is only one condition, and substance counts too."
+   ],
+   [
+    "签字都早于报告，督导已按要求完成",
+    "All signatures preceded the report, so supervision was complete",
+    "时间先后符合要求，但督导的目的是检查证据能否支持结论，签字本身不能证明做过检查。",
+    "The order is right. Supervision exists to test whether evidence supports the conclusions, and a signature alone does not prove that this happened."
+   ],
+   [
+    "没有复核意见，说明底稿的质量良好",
+    "The absence of comments shows that the files were of good quality",
+    "质量好的底稿意见可能较少。12 份、600 页全无意见，又签得这么快，更像是没有细看。",
+    "Good files may draw fewer comments. None at all on 600 pages, signed so fast, suggests that they were not read closely."
+   ],
+   [
+    "签字时间过于接近，系统时钟出了错",
+    "The signatures are so close together that the system clock was wrong",
+    "时钟出错可以查证，但没有其他迹象。即使时间不准，也解释不了为何没有任何意见。",
+    "A clock fault can be checked, but nothing else points to one. It would not explain the complete lack of comments either."
+   ]
+  ],
+  "refs": [
+   "ITAF1204"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "b",
+  "d": 2,
+  "l": 2,
+  "zh": "电视台的审计师用获批的 AI 工具，把六场访谈录音整理成摘要，再据此写下审计发现。经理复核时，哪项做法最能确认摘要可靠？",
+  "en": "An auditor at a broadcaster uses an approved AI tool to turn six recorded interviews into summaries and then writes findings from them. During review, what would BEST tell the manager whether the summaries are reliable?",
+  "opts": [
+   [
+    "抽取支持发现的陈述，与原始录音核对",
+    "Tracing statements that support the findings to the recordings",
+    "录音是原始证据。逐项核对支持发现的陈述，可以查出 AI 有没有遗漏或编造。另一款工具的摘要也不是原始证据。",
+    "The recordings are the original evidence. Tracing the statements that matter shows whether the tool left out or invented anything. A second tool’s summary would not be original evidence either."
+   ],
+   [
+    "用另一款 AI 工具重做摘要，比较异同",
+    "Producing summaries with a second AI tool and comparing them",
+    "比较两份摘要可以提示哪里有出入，但两款工具可能犯同样的错，最后仍要听录音。",
+    "A comparison can point to differences. Both tools may make the same mistake, so someone still has to go back to the recordings."
+   ],
+   [
+    "查阅工具的批准文件和供应商测试报告",
+    "Reading the tool’s approval record and the vendor’s test report",
+    "批准文件说明工具可以使用，测试报告说明一般表现，都不能证明这六份摘要正确。",
+    "The approval shows that the tool may be used, and the report describes its general performance. Neither proves that these six summaries are right."
+   ],
+   [
+    "请审计师签字，保证摘要没有重大错误",
+    "Having the auditor sign that the summaries contain no major errors",
+    "签字可以明确责任。审计师若没有核对过录音，这项保证就没有依据。",
+    "A signature makes responsibility clear. If the auditor never checked the recordings, the assurance has no basis."
+   ]
+  ],
+  "refs": [
+   "ITAF1204",
+   "AI_GOV"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "c",
+  "d": 3,
+  "l": 3,
+  "zh": "物业管理公司的审计报告一直注明“完全按照专业准则执行”。外部评估刚认定，许多项目的结论缺少证据，属于重大不符合。审计主管应怎样处理这句声明？",
+  "en": "Audit reports at a property management company have always said that the work was “performed in full conformance with professional standards.” An external assessment has just found significant nonconformance because many conclusions lacked evidence. What should the head of audit do about the statement?",
+  "opts": [
+   [
+    "停止使用，并向审计委员会说明原因",
+    "Stop using it and explain the reason to the audit committee",
+    "声明已与事实不符，继续使用会误导依赖报告的人。委员会负责监督审计质量，应知道不符合之处和影响。",
+    "The statement is no longer true, and keeping it would mislead those who rely on the reports. The committee oversees audit quality and should know what went wrong and what it affects."
+   ],
+   [
+    "继续使用，待改进计划完成后再检讨",
+    "Keep using it and review it once the improvement plan is complete",
+    "有改进计划不等于已经符合准则。完成改进并重新评估后，才可以再用这句话。",
+    "Having a plan is not the same as conforming. The wording may return after the improvements are made and assessed."
+   ],
+   [
+    "继续使用，并在附注列出评估的日期",
+    "Keep using it and give the date of the assessment in a note",
+    "注明日期没有告诉读者评估发现了什么，报告仍然作出不实声明。",
+    "A date does not tell readers what the assessment found, so the report would still make a false claim."
+   ],
+   [
+    "只在受评估点名的项目报告中删去声明",
+    "Remove it only from reports on the engagements named in the assessment",
+    "评估针对整个审计职能，不只是被抽中的几个项目。其他报告同样不能声称完全符合。",
+    "The assessment covers the function as a whole, not just the engagements sampled. Other reports cannot claim full conformance either."
+   ]
+  ],
+  "refs": [
+   "ITAF1401",
+   "ITAF1006"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "e",
+  "d": 5,
+  "l": 1,
+  "zh": "在线教育公司的审计计划刚获批，新增了云平台和 AI 项目。审计主管要编制明年的团队培训计划。首先应做什么？",
+  "en": "The newly approved audit plan of an e-learning company adds audits of a cloud platform and AI. The head of audit has to prepare next year’s training plan for the team. What should be done FIRST?",
+  "opts": [
+   [
+    "比较审计计划所需技能与团队现有技能",
+    "Compare the skills the audit plan needs with those the team has",
+    "先找出缺口，才知道谁要学什么，哪些要靠招聘或专家补足。其他做法都是在不清楚缺口时分配资源。",
+    "Finding the gaps comes first. It shows who has to learn what and where hiring or an expert is needed. The other choices spend resources without knowing the gap."
+   ],
+   [
+    "安排全体审计师修读同一门云安全课程",
+    "Enroll every auditor in the same course on cloud security",
+    "云安全可能正是需要的课程，但未必每人都需要，也没有顾及 AI 方面的缺口。",
+    "Cloud security may be a skill the team needs. Not everyone may need it, and the choice ignores any gap in AI."
+   ],
+   [
+    "请每名审计师提交自己想参加的课程名单",
+    "Ask each auditor to submit a list of preferred courses",
+    "个人意愿有助于提高投入程度，可以在知道缺口以后参考，不能决定部门需要什么。",
+    "Personal preference helps motivation and can be considered once the gaps are known. It does not determine what the function needs."
+   ],
+   [
+    "参照去年的培训预算，平均分配每人课时",
+    "Divide training hours evenly on the basis of last year’s budget",
+    "预算限制最后要考虑。去年没有云平台和 AI 项目，平均分配也不会把课时用在缺口上。",
+    "The budget matters later. Last year’s plan had no cloud or AI audits, and an even split does not direct hours to the gaps."
+   ]
+  ],
+  "refs": [
+   "ITAF1006"
+  ]
+ }
+]

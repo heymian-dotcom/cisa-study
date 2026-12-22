@@ -1,0 +1,304 @@
+[
+ {
+  "f": "T",
+  "o": "b",
+  "d": 2,
+  "l": 2,
+  "zh": "电信运营商为优化网络收集用户的活动地点，并加密保存。后来它按号码把地点记录交给商场选址公司，双方签了保密合同，用户并不知情。哪种评价最准确？",
+  "en": "A telecom operator collects customers' locations to tune its network and stores them encrypted. It later passes the records, listed by phone number, to a firm that selects sites for shopping malls. The two companies signed a confidentiality agreement, and customers were not told. Which assessment is MOST accurate?",
+  "opts": [
+   [
+    "数据受到保护，但用途超出了告知的范围",
+    "The data is protected, but its use goes beyond what customers were told",
+    "收集时说明的用途是优化网络，交给选址公司是新的用途，违反使用限制。加密和保密合同处理的是安全，不能使未经告知的用途变得正当。",
+    "The stated purpose was network tuning. Site selection is a new purpose and breaches use limitation. Encryption and the agreement deal with security and cannot justify a use that customers never heard about."
+   ],
+   [
+    "加密和保密合同齐备，已经符合隐私要求",
+    "Encryption and a confidentiality agreement satisfy privacy requirements",
+    "两者都是合适的安全措施，可以防止别人偷看或转交。隐私还要看用途有没有告知，或有没有其他合法依据。",
+    "Both are sound safeguards against snooping and onward disclosure. Privacy also asks whether the use was disclosed or has some other lawful basis."
+   ],
+   [
+    "记录只有号码没有姓名，因此不是个人数据",
+    "The records show numbers without names, so they are not personal data",
+    "运营商和许多机构都能凭电话号码查到本人，间接识别也算识别。删去姓名并没有令数据变成匿名。",
+    "The operator and many others can trace a phone number to its user, and indirect identification counts. Leaving out names does not make data anonymous."
+   ],
+   [
+    "安全控制已经失效，应按黑客入侵事件处理",
+    "Security controls have failed, and this should be handled as a break-in",
+    "没有人突破控制，是公司自己决定交出数据。入侵事件程序用来控制和清除攻击，解决不了用途问题。",
+    "Nobody defeated a control. The company itself chose to hand over the data. Intrusion procedures contain and remove attackers and do not settle a question of purpose."
+   ]
+  ],
+  "refs": [
+   "PRIVACY"
+  ]
+ },
+ {
+  "f": "A",
+  "o": "a",
+  "d": 1,
+  "l": 2,
+  "zh": "在线教育公司把学员资料存放在云服务商那里，服务商只按公司的指示处理。一名学员直接写信给服务商，要求取得本人全部资料的副本。服务商应怎样做？",
+  "en": "An e-learning company keeps learner data with a cloud provider that acts only on the company's instructions. A learner writes directly to the provider and asks for a copy of all personal data held. What should the provider do?",
+  "opts": [
+   [
+    "把请求转给公司，并按公司指示协助",
+    "Pass the request to the company and assist as instructed",
+    "公司决定数据的用途和方式，是控制者，由它答复本人。服务商是处理者，应及时转交并协助。自行核实身份后交出数据，看似方便学员，却越过了控制者的决定。",
+    "The company decides purpose and means, so it is the controller and answers the individual. The provider is a processor and should forward the request promptly and help. Releasing data after its own identity check would bypass the controller."
+   ],
+   [
+    "核实学员的身份，然后直接交付副本",
+    "Verify the learner's identity and send the copy directly",
+    "核实身份是答复请求的必要步骤，但应由控制者负责或明确授权。服务商也可能不知道哪些内容需要遮盖。",
+    "An identity check is part of answering a request, but the controller must do it or authorize it. The provider may not know which details need to be withheld."
+   ],
+   [
+    "答复学员双方没有合同，然后结束处理",
+    "Tell the learner there is no contract and close the matter",
+    "服务商确实没有与学员订约。不转交会使公司错过答复期限，处理者也有协助控制者的义务。",
+    "The provider indeed has no contract with the learner. Failing to forward the request could make the company miss its deadline, and processors have a duty to assist."
+   ],
+   [
+    "先向监管机构请示，得到批准再作答复",
+    "Ask the regulator for approval before giving any reply",
+    "监管机构处理投诉和高风险处理的咨询，不逐一批准查阅请求。这样做只会耽误时间。",
+    "Regulators handle complaints and consultations on high-risk processing. They do not approve individual access requests, so this would only cause delay."
+   ]
+  ],
+  "refs": [
+   "PRIVACY",
+   "CLOUD"
+  ]
+ },
+ {
+  "f": "A",
+  "o": "c",
+  "d": 5,
+  "l": 3,
+  "zh": "税务机关计划用算法分析纳税人的社交媒体，适用的法律与 GDPR 相同。影响评估显示，采取全部可行措施后，对个人的风险仍然很高。处理开始之前应怎样做？",
+  "en": "A tax agency plans to analyze taxpayers' social media with an algorithm, under a law equivalent to the GDPR. The impact assessment shows that risk to individuals stays high even after every feasible measure. What should happen before processing starts?",
+  "opts": [
+   [
+    "就这项处理征询隐私监管机构的意见",
+    "Consult the privacy regulator about the processing",
+    "影响评估后风险仍高，GDPR 要求在处理开始前咨询监管机构。高层接受风险在一般 IT 项目中可行，这里承受风险的是纳税人，机构不能单方面替他们决定。",
+    "When risk remains high after the assessment, the GDPR requires consultation with the regulator before processing. Acceptance by senior management works for many IT risks, but here the taxpayers bear the risk and the agency cannot settle it alone."
+   ],
+   [
+    "由机构负责人签字接受剩余的风险",
+    "Have the head of the agency accept the residual risk",
+    "剩余风险不高时，由管理层批准就可以。风险仍高时，内部签字不能代替法律要求的外部咨询。",
+    "Management approval is enough when the remaining risk is not high. Once it is high, an internal signature cannot replace the consultation the law requires."
+   ],
+   [
+    "先选一个地区试行，再按投诉数量调整",
+    "Run a pilot in one region and adjust according to complaints",
+    "试点适合检验功能和流程。试行本身已经在处理个人数据，对该地区的人风险同样很高。",
+    "Pilots are useful for testing functions and workflow. A pilot already processes personal data, and the people in that region would face the same high risk."
+   ],
+   [
+    "把算法外包，由服务商承担有关的风险",
+    "Outsource the algorithm so that a vendor carries the risk",
+    "外包可以取得技术能力。用途和方式仍由税务机关决定，它还是控制者，责任没有转移。",
+    "Outsourcing can supply technical skill. The agency still decides purpose and means, so it remains the controller and keeps the responsibility."
+   ]
+  ],
+  "refs": [
+   "PRIVACY",
+   "AI_GOV"
+  ]
+ },
+ {
+  "f": "B",
+  "o": "c",
+  "d": 3,
+  "l": 2,
+  "zh": "酒庄网店必须核实买家已经成年，目前会长期保存买家的身份证照片。审计师提出哪项建议，最能减少隐私风险，又不影响核实年龄？",
+  "en": "A winery's online shop must verify that buyers are adults and currently keeps photos of their identity cards indefinitely. Which recommendation would reduce privacy risk MOST while still allowing age checks?",
+  "opts": [
+   [
+    "核实后只保存“已成年”的结果",
+    "Keep only an “adult” result after verification",
+    "网店真正需要的是买家是否成年，不需要证件上的姓名、号码和照片。没有保存的数据不会泄露，也不会被用于别的用途。加密后仍留着原件，数量和风险都还在。",
+    "The shop needs to know whether the buyer is an adult, not the name, number and photo on the card. Data that is not kept cannot leak or be put to other uses. Encrypting the photos leaves the same volume of data in place."
+   ],
+   [
+    "加密证件照片并限制查看人员",
+    "Encrypt the photos and limit who can view them",
+    "必须保存证件时，这是应有的安全措施。这里没有保存的需要，保护多余的数据不如不留。",
+    "These are proper safeguards when a document has to be kept. There is no such need here, and protecting surplus data is inferior to not having it."
+   ],
+   [
+    "在隐私声明中说明会保存证件",
+    "State in the privacy notice that the photos are kept",
+    "告知可以做到公开透明。收集和保存超出需要时，说清楚并不会使它变得必要。",
+    "A clear notice serves openness. Explaining that more data is kept than needed does not make keeping it necessary."
+   ],
+   [
+    "每年把旧证件照片移到离线存储",
+    "Move older photos to offline storage every year",
+    "离线存储可以减少网上攻击的机会。照片仍然存在，保存过久的问题没有解决。",
+    "Offline storage lowers exposure to online attacks. The photos still exist, so excessive retention is not resolved."
+   ]
+  ],
+  "refs": [
+   "PRIVACY"
+  ]
+ },
+ {
+  "f": "B",
+  "o": "c",
+  "d": 4,
+  "l": 3,
+  "zh": "广播公司用公开算法把订户的邮箱地址转成固定代码，交给广告商。广告商用同一算法转换自己的客户邮箱，再配对投放广告。哪种判断最恰当？",
+  "en": "A broadcaster uses a published algorithm to turn subscribers' email addresses into fixed codes and gives the codes to an advertiser. The advertiser converts its own customers' addresses the same way and matches the two lists to target ads. Which judgment is MOST appropriate?",
+  "opts": [
+   [
+    "代码仍能对应到个人，应按个人数据处理",
+    "The codes still lead to individuals and must be treated as personal data",
+    "配对成功就表示广告商知道代码属于哪位客户，可见数据没有真正匿名。算法不能反向还原也没有用，因为用已知邮箱重算一次就能对上。",
+    "A successful match tells the advertiser which customer a code belongs to, so the data was never anonymous. It does not help that the algorithm cannot be reversed, because recalculating from known addresses gives the same codes."
+   ],
+   [
+    "算法不能反向还原，因此数据已经匿名",
+    "The algorithm cannot be reversed, so the data is anonymous",
+    "不能反推是保护密码等数据的好处。匿名要求任何人都无法合理地重新识别本人，这里只需重算就能识别。",
+    "Being irreversible helps to protect items such as passwords. Anonymity requires that no one can reasonably identify the person, and here recalculation is enough."
+   ],
+   [
+    "代码由广播公司产生，广告商不必负责",
+    "The broadcaster made the codes, so the advertiser has no obligations",
+    "谁产生代码并不决定责任。广告商为自己的推广目的使用数据，也要遵守隐私法律。",
+    "Who produced the codes does not decide responsibility. The advertiser uses the data for its own promotion and must comply with privacy law too."
+   ],
+   [
+    "数据只用来投放广告，不会构成隐私风险",
+    "The data is used only for advertising, so it poses no privacy risk",
+    "用途看似普通，订户仍可能没有被告知，也没有机会拒绝。用途是否正当，要对照隐私声明和法律依据。",
+    "The use may seem ordinary, yet subscribers may not have been told or given a chance to refuse. Whether it is proper depends on the notice and the lawful basis."
+   ]
+  ],
+  "refs": [
+   "PRIVACY",
+   "CRYPTO"
+  ]
+ },
+ {
+  "f": "B",
+  "o": "d",
+  "d": 6,
+  "l": 2,
+  "zh": "物业公司误把 500 名租户的姓名、身份证号码和门锁密码发到一个陌生邮箱，无法确认收件人是谁。适用的法律与 GDPR 相同。更换门锁密码之后，最适当的做法是什么？",
+  "en": "A property manager mistakenly emails the names, ID numbers and door codes of 500 tenants to an unknown address and cannot establish who received them. The law is equivalent to the GDPR. After the door codes are changed, what is the MOST appropriate action?",
+  "opts": [
+   [
+    "按期通知监管机构，并尽快告知租户",
+    "Notify the regulator on time and tell the tenants promptly",
+    "身份证号码落入身份不明的人手中，可能被用来冒名，对个人的风险高。这时除了监管机构，还要告知本人，让租户可以防范。更换密码只消除了其中一种危险。",
+    "ID numbers in unknown hands can be used for impersonation, so risk to the individuals is high. The regulator must be told, and so must the tenants, who can then protect themselves. Changing door codes removed only one of the dangers."
+   ],
+   [
+    "按期通知监管机构，由它决定是否告知租户",
+    "Notify the regulator and let it decide whether to tell tenants",
+    "泄露不大可能造成高风险时，可以只通知监管机构。这里风险高，控制者应主动告知，不必等待指示。",
+    "Notifying the regulator alone is enough when high risk is unlikely. Here risk is high, and the controller should inform people without waiting to be told."
+   ],
+   [
+    "要求收件人删除邮件，得到回复后便结案",
+    "Ask the recipient to delete the message and close the case on reply",
+    "请收件人删除有助于控制事态。收件人身份不明，回复也无法核实，不能据此认为风险已经消除。",
+    "Asking for deletion helps to contain the event. With an unknown recipient the reply cannot be verified, so it does not show that the risk is gone."
+   ],
+   [
+    "先查明责任人并完成处分，然后对外通知",
+    "Identify and discipline the person responsible, then notify",
+    "查明原因和处理责任有助于防止再犯。通知有法定期限，拖到处分之后会使租户错过防范时间。",
+    "Finding the cause and dealing with responsibility help to prevent a repeat. Notification has a legal deadline, and waiting would cost tenants time to protect themselves."
+   ]
+  ],
+  "refs": [
+   "PRIVACY",
+   "NIST_IR"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "c",
+  "d": 5,
+  "l": 2,
+  "zh": "体育联盟的球迷应用会把观赛习惯分享给赞助商。安装时“同意分享”已经预先选中，用户可以在设置中关闭。哪项改动最能体现隐私融入设计？",
+  "en": "A sports league's fan app shares viewing habits with sponsors. At installation, “Allow sharing” is already selected, and users can switch it off in the settings. Which change BEST reflects privacy by design?",
+  "opts": [
+   [
+    "把分享设为默认关闭，由用户自行开启",
+    "Turn sharing off by default and let users switch it on",
+    "隐私融入设计要求默认设置最保护个人，用户什么都不做也受到保护。把关闭按钮放得更显眼，仍要靠用户自己发现并操作。",
+    "Privacy by design calls for defaults that protect people most, so users are covered even if they do nothing. A more visible switch still depends on users noticing it and acting."
+   ],
+   [
+    "把关闭分享的按钮移到应用的首页",
+    "Move the switch for turning off sharing to the home screen",
+    "这使用户较容易找到选择，是一项改进。没有留意的用户，数据仍会被分享出去。",
+    "This makes the choice easier to find and is an improvement. Data of users who do not notice it would still be shared."
+   ],
+   [
+    "在隐私声明中列出全部赞助商的名称",
+    "List the names of all sponsors in the privacy notice",
+    "说明数据交给谁，做到了公开透明。它没有改变预先选中的设置，保护仍要用户主动争取。",
+    "Naming recipients supports openness. It leaves the preselected setting as it is, so users still have to act to be protected."
+   ],
+   [
+    "每年提醒用户检查一次分享的设置",
+    "Remind users once a year to review their sharing setting",
+    "定期提醒有助于用户重新考虑。在第一次提醒之前，数据可能已经分享了一年。",
+    "Reminders help users reconsider. By the time the first one arrives, data may have been shared for a year."
+   ]
+  ],
+  "refs": [
+   "PRIVACY",
+   "SDLC"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "d",
+  "d": 1,
+  "l": 3,
+  "zh": "制药实验室的病人数据存放在本国的云端。云服务商最近改由海外支持团队远程查看数据，协助排除故障，没有把数据复制出境。审计师最应提出什么？",
+  "en": "A pharmaceutical laboratory keeps patient data in a cloud located in its own country. The provider now has an overseas support team view the data remotely to solve faults, without copying it abroad. What should the auditor raise?",
+  "opts": [
+   [
+    "远程查看可能属于跨境传输，要确认法律条件",
+    "Remote viewing may be a cross-border transfer, so legal conditions need checking",
+    "让境外人员看到个人数据，在许多法律中也可能视为跨境传输。实验室是控制者，要确认是否有合法安排。数据存放地点没有变，不等于没有出境问题。",
+    "Under many laws, letting staff abroad see personal data may count as a transfer. The laboratory is the controller and must confirm that a lawful arrangement exists. An unchanged storage location does not settle the question."
+   ],
+   [
+    "数据仍存放在本国境内，所以没有传输问题",
+    "Data is still stored in the country, so no transfer issue arises",
+    "存放地点确实是首先要看的因素。查看权限也会使境外人员取得数据内容，不能只看服务器在哪里。",
+    "Storage location is indeed the first thing to look at. Viewing rights also give people abroad access to the content, so the server's location is not the whole answer."
+   ],
+   [
+    "服务商更换支持团队，因此已经成为控制者",
+    "By changing its support team, the provider has become the controller",
+    "处理者安排自己的人手，不等于决定数据的用途。只有自行决定用途和方式时，服务商才承担控制者责任。",
+    "Arranging its own staff does not mean that a processor decides the purpose. It takes on controller duties only when it sets purpose and means itself."
+   ],
+   [
+    "海外团队负责查看，所以应由其答复病人",
+    "The overseas team views the data, so it should answer patients",
+    "实际接触数据的人要遵守保密要求。答复病人和监管机构的责任仍属于控制者，也就是实验室。",
+    "People who handle the data must keep it confidential. Answering patients and regulators remains the duty of the controller, which is the laboratory."
+   ]
+  ],
+  "refs": [
+   "PRIVACY",
+   "CLOUD"
+  ]
+ }
+]

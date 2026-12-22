@@ -1,0 +1,442 @@
+[
+ {
+  "o": "b",
+  "d": 1,
+  "l": 1,
+  "zh": "诊所准备归还租用的超声设备。设备已断电存放两个月，哪个部件最可能仍保留病人影像？",
+  "en": "A clinic is about to return leased ultrasound machines that have been unplugged and in storage for two months. Which part is MOST likely to still hold patient images?",
+  "opts": [
+   [
+    "内置的固态硬盘",
+    "The built-in solid-state drive",
+    "固态硬盘属于存储设备，断电后仍保留内容。其余三个部件只在通电时暂存数据，两个月后早已清空，所以归还前要清理的是硬盘。",
+    "A solid-state drive is storage and keeps its contents without power. The other three hold data only while powered and emptied long ago, so the drive is what must be sanitized before return."
+   ],
+   [
+    "主板上的内存条",
+    "The memory modules on the main board",
+    "内存存放正在处理的影像，断电后内容便消失，不会保留到两个月以后。",
+    "Memory holds images while they are being processed. Its contents disappear when power is cut and would not last two months."
+   ],
+   [
+    "处理器内的缓存",
+    "The cache inside the processor",
+    "缓存用来加快运算，只暂存极少量数据，同样需要通电才能保持。",
+    "The cache speeds up calculation by holding a very small amount of data, and it also needs power to keep it."
+   ],
+   [
+    "图形处理器的显存",
+    "The memory on the graphics processor",
+    "显存在显示和处理影像时使用，断电便清空，长期保存影像靠的是硬盘。",
+    "Graphics memory is used while images are processed and displayed. It clears without power, and long-term storage is left to the drive."
+   ]
+  ],
+  "refs": [
+   "SANITIZE"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 1,
+  "l": 2,
+  "zh": "游戏公司怀疑一台服务器中了只在内存中运行的恶意程序，已把它从网络隔离。管理员准备关机。关机前最需要先保存什么？",
+  "en": "A game studio suspects that a server is infected with malware that runs only in memory. The server has been isolated from the network, and the administrator is about to shut it down. What is MOST important to preserve first?",
+  "opts": [
+   [
+    "正在运行的进程和内存内容",
+    "The running processes and the contents of memory",
+    "内存断电便清空，而这类恶意程序只存在于内存。关机后就无法再查出它做过什么，所以要先采集这一项。",
+    "Memory is erased when power is cut, and this malware exists nowhere else. After shutdown there would be no way to learn what it did, so capture this first."
+   ],
+   [
+    "硬盘中过去一年的系统日志",
+    "The past year of system logs on the hard drive",
+    "日志对调查很有用，但存放在硬盘上，关机后仍然可以复制，不必抢在前面。",
+    "The logs are useful to the investigation, but they are on the drive and can still be copied after shutdown, so they are less urgent."
+   ],
+   [
+    "服务器当前的固件版本资料",
+    "The server’s current firmware version details",
+    "固件版本写在设备里，断电后不会改变，随时可以再读取。",
+    "The firmware version is stored in the device and does not change when power is off. It can be read again at any time."
+   ],
+   [
+    "备份库中上周的整机映像",
+    "Last week’s full server image in the backup library",
+    "备份映像不在这台服务器上，关机不会影响它。日后可以用它比较哪些内容被改动。",
+    "The image is not on this server, so shutdown does not affect it. It can be used later to see what has changed."
+   ]
+  ],
+  "refs": [
+   "FORENSICS",
+   "NIST_IR"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 2,
+  "l": 2,
+  "zh": "寿险公司的理赔系统规定大额赔付须由主管批准。审计师想知道谁能不经批准就改变赔付金额，最应检查哪类账户？",
+  "en": "A life insurer’s claims system requires a supervisor to approve large payouts. The auditor wants to know who could change a payout amount without that approval. Which accounts should be examined MOST closely?",
+  "opts": [
+   [
+    "能直接写入底层数据文件的运维账户",
+    "Operations accounts that can write directly to underlying data files",
+    "应用里的批准只管经过应用的操作。能在操作系统或数据库层直接改文件的人，可以绕过整个批准步骤。",
+    "Approval in the application covers only actions taken through the application. Someone who can change files at the operating system or database level bypasses the approval step entirely."
+   ],
+   [
+    "能在系统内批准大额赔付的主管账户",
+    "Supervisor accounts that can approve large payouts in the system",
+    "主管的批准就是这项控制本身。应查批准是否合理，但主管账户并没有绕过批准。",
+    "The supervisor’s approval is the control itself. Its quality deserves testing, but these accounts do not go around it."
+   ],
+   [
+    "能录入赔付申请但不能批准的账户",
+    "Accounts that can enter payout requests but cannot approve them",
+    "录入后仍要经主管批准才能付款，系统的控制对这类账户有效。",
+    "What these users enter still needs approval before payment, so the system’s control works on them."
+   ],
+   [
+    "能查询并导出赔付明细的财务账户",
+    "Finance accounts that can view and export payout details",
+    "查询和导出带来资料外泄的风险，但不能改变赔付金额。",
+    "Viewing and exporting raises the risk of a data leak, but it does not allow a payout amount to be changed."
+   ]
+  ],
+  "refs": [
+   "ITAF1204",
+   "ISO27001"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 2,
+  "l": 3,
+  "zh": "燃气公司的运维人员每月约三次在夜间用数据修复工具改正损坏的抄表记录。工具不经过应用校验，但自带操作日志。哪项控制最合适？",
+  "en": "About three times a month, operations staff at a gas company use a data repair tool at night to fix corrupted meter records. The tool skips the application’s validation but keeps its own log. Which control is MOST appropriate?",
+  "opts": [
+   [
+    "每次使用先获批准，并由他人复核日志",
+    "Approve each use in advance and have someone else review the log",
+    "修复工作确有需要，风险在于有人借工具随意改数据而无人察觉。事先批准限制用途，他人复核日志能发现超出范围的改动。",
+    "The repairs are needed. The danger is that someone uses the tool to change other data unnoticed. Prior approval limits the purpose, and independent log review exposes changes beyond it."
+   ],
+   [
+    "把工具移除，损坏记录留待厂商处理",
+    "Remove the tool and leave corrupted records to the vendor",
+    "没有业务需要时应移除这类工具。这里每月都要用，移除会令账单延误。",
+    "Such tools should be removed when there is no need for them. Here they are used every month, and removal would delay billing."
+   ],
+   [
+    "只准在低峰时段使用，以免影响业务",
+    "Allow use only in quiet hours to avoid disrupting business",
+    "限定时段可以减少对服务的影响，但夜间人少，未经授权的改动更不容易被看见。",
+    "Limiting the hours protects service levels, but fewer people are around at night, and unauthorized changes are even less likely to be seen."
+   ],
+   [
+    "由使用者在每月底自行核对所改的记录",
+    "Have the users check their own changes at each month-end",
+    "自行核对能找出手误，却不能发现使用者有意作出的不当改动。",
+    "Self-checking may catch slips but will not reveal improper changes that the user made on purpose."
+   ]
+  ],
+  "refs": [
+   "ISO27001",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 3,
+  "l": 1,
+  "zh": "航空公司规定订座服务器在五次登录失败后锁定账户。审计师要确认这项规定是否已在服务器上生效，哪项证据最可靠？",
+  "en": "An airline requires its reservation servers to lock an account after five failed sign-ins. The auditor needs to confirm that the rule is in effect on the servers. Which evidence is MOST reliable?",
+  "opts": [
+   [
+    "审计师自行导出的服务器配置",
+    "Server configuration extracted by the auditor",
+    "配置参数反映服务器实际执行什么，而且由审计师直接取得，没有经过他人转述，可靠性高于书面确认。",
+    "The parameters show what the server actually enforces, and the auditor obtained them directly. That makes them more reliable than a written confirmation from someone else."
+   ],
+   [
+    "安全部门批准的账户管理政策",
+    "The account policy approved by the security department",
+    "政策说明应该怎样设置，可用作比较标准，不能证明服务器已照做。",
+    "The policy states what the setting should be and serves as the criterion. It does not prove that the servers comply."
+   ],
+   [
+    "系统管理员签署的书面确认",
+    "A written confirmation signed by the system administrator",
+    "书面确认来自负责设置的人，可以帮助理解，但不如直接查看参数可靠。",
+    "The confirmation comes from the person responsible for the setting. It is helpful background but weaker than looking at the parameter itself."
+   ],
+   [
+    "厂商手册所列的默认设置值",
+    "The default values listed in the vendor manual",
+    "默认值说明出厂时的设置，管理员可能早已改动，不能代表现况。",
+    "Default values describe the product as shipped. Administrators may have changed them since, so they do not show the current state."
+   ]
+  ],
+  "refs": [
+   "ITAF1205",
+   "ISO27001"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 3,
+  "l": 3,
+  "zh": "社保机构的政策要求保留系统日志 180 天。审计师看到服务器参数只设 30 天，管理员解释说日志每晚已转存到中央日志平台。审计师接下来应做什么？",
+  "en": "A social insurance agency’s policy requires system logs to be kept for 180 days. The auditor sees a server parameter of only 30 days, and the administrator explains that logs are copied to a central log platform every night. What should the auditor do NEXT?",
+  "opts": [
+   [
+    "到中央平台核对 180 天的日志",
+    "Look for 180 days of this server’s logs on the platform",
+    "政策要的是日志保留 180 天，没有规定存放在哪里。解释合理但还没有证据，查看中央平台能直接证实或推翻它。",
+    "The policy requires 180 days of logs and does not say where. The explanation is reasonable but unproven, and checking the platform directly confirms or refutes it."
+   ],
+   [
+    "以参数不符合政策为由报告缺陷",
+    "Report a deficiency because the parameter conflicts with policy",
+    "参数只说明本机保留多久。若中央平台已保留足够日志，这个缺陷便不成立。",
+    "The parameter shows only how long logs stay on the server. If the platform keeps them long enough, there is no deficiency to report."
+   ],
+   [
+    "接受解释并记录控制符合政策要求",
+    "Accept the explanation and record the control as compliant",
+    "口头解释本身不足以支持结论，转存作业可能失败，也可能漏掉这台服务器。",
+    "An oral explanation cannot support a conclusion by itself. The nightly copy may be failing or may leave this server out."
+   ],
+   [
+    "建议把服务器参数改为 180 天",
+    "Recommend changing the server parameter to 180 days",
+    "平台若已保留日志，本机再存 180 天只会占用空间。还没有确认有缺口就提建议，为时过早。",
+    "If the platform already keeps the logs, storing them locally for 180 days only uses up space. It is too early to recommend a change before a gap is confirmed."
+   ]
+  ],
+  "refs": [
+   "ITAF1205",
+   "ITAF1204"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 1,
+  "zh": "酒店要让住客的无线设备可以上网，但不能连接前台系统。哪种设备最适合按来源、目的地和服务逐条决定放行或拦截？",
+  "en": "A hotel wants guests’ wireless devices to reach the internet but not the front desk system. Which device is BEST suited to allow or block traffic according to its source, destination and service?",
+  "opts": [
+   [
+    "防火墙",
+    "A firewall",
+    "防火墙的主要工作就是按规则放行或拦截流量，可以准许住客网络上网，同时拦下通往前台系统的连接。",
+    "Allowing or blocking traffic by rule is a firewall’s main job. It can let the guest network reach the internet while stopping connections to the front desk system."
+   ],
+   [
+    "路由器",
+    "A router",
+    "路由器负责在不同网络之间选路，把流量送到目的地。它主要解决怎样到达，不是为逐条审查流量而设。",
+    "A router chooses paths between networks and gets traffic to its destination. Its main purpose is delivery, not rule-by-rule inspection."
+   ],
+   [
+    "交换机",
+    "A switch",
+    "交换机按 MAC 地址在同一网络内传送数据，主要用来连接设备。",
+    "A switch delivers data within one network by MAC address. Its main purpose is to connect devices."
+   ],
+   [
+    "负载均衡器",
+    "A load balancer",
+    "负载均衡器把请求分给多台服务器，用来提高性能和可用性。",
+    "A load balancer spreads requests across several servers to improve performance and availability."
+   ]
+  ],
+  "refs": [
+   "NIST_CSF"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 4,
+  "l": 2,
+  "zh": "快餐连锁的一家分店无法把销售数据传到总部，用 IP 地址也连不上。店内各收银机可以互相连接，其他分店一切正常。首先应检查哪个组件？",
+  "en": "One restaurant in a fast food chain cannot send sales data to head office, even by IP address. Its cash registers can reach one another, and all other restaurants are working normally. Which component should be checked FIRST?",
+  "opts": [
+   [
+    "分店连接外网的路由器",
+    "The router that links the restaurant to outside networks",
+    "店内互通说明内部网络正常，其他分店正常说明总部也没有问题。故障落在本店通往外部的一段，由路由器负责。",
+    "The registers can reach one another, so the internal network works. Other restaurants are fine, so head office works too. The fault lies on this site’s path to the outside, which the router handles."
+   ],
+   [
+    "分店连接收银机的交换机",
+    "The switch that connects the restaurant’s cash registers",
+    "交换机坏了，店内收银机之间也会断开，与现在的情况不符。",
+    "If the switch had failed, the registers would also lose contact with one another, which is not the case."
+   ],
+   [
+    "总部接收数据的应用服务器",
+    "The application server that receives data at head office",
+    "服务器若有故障，全部分店都会受影响，不会只有一家。",
+    "A server fault would affect every restaurant, not just one."
+   ],
+   [
+    "公司负责解析的 DNS 服务器",
+    "The company’s DNS server that resolves names",
+    "DNS 出错时，直接用 IP 地址通常仍能连上。这里用 IP 地址也不通。",
+    "When DNS fails, a connection by IP address usually still works. Here even the IP address does not work."
+   ]
+  ],
+  "refs": [
+   "ITSM"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 5,
+  "l": 2,
+  "zh": "市图书馆把网站搬到新服务器，旧服务器仍在运行。搬迁次日，部分读者输入同一网址仍进入旧网站。最可能的原因是什么？",
+  "en": "A city library moves its website to a new server while the old one keeps running. The next day, some readers who enter the same web address still land on the old site. What is the MOST likely cause?",
+  "opts": [
+   [
+    "部分 DNS 查询结果仍是旧地址",
+    "Some DNS lookups still return the old address",
+    "DNS 把网址翻译成 IP 地址，查询结果会在各处暂存一段时间。更新还没有传遍时，部分读者仍会被带到旧服务器。",
+    "DNS translates the web address into an IP address, and results are held in various places for a while. Until the update has spread, some readers are still directed to the old server."
+   ],
+   [
+    "DHCP 没有分给读者新的地址",
+    "DHCP has not given the readers new addresses",
+    "DHCP 给读者自己的设备分配地址，网站搬到哪里与它无关。",
+    "DHCP assigns addresses to the readers’ own devices. It has nothing to do with where the website is hosted."
+   ],
+   [
+    "防火墙拦截了连往新网站的流量",
+    "A firewall is blocking traffic to the new site",
+    "被拦截时读者会看到无法连接，不会顺利打开旧网站。",
+    "Blocked readers would see a connection failure. They would not arrive at the old site."
+   ],
+   [
+    "交换机没有登记新服务器的位置",
+    "A switch has not learned where the new server is",
+    "交换机只影响本地网络内的传送，不会把外面的读者带到另一台服务器。",
+    "A switch affects delivery within its local network and does not direct outside readers to a different server."
+   ]
+  ],
+  "refs": [
+   "ITSM"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 5,
+  "l": 2,
+  "zh": "培训中心的访客把笔记本插上教室网口，自动取得内部 IP 地址，随后扫描到人事服务器。哪项措施最能从源头降低这种风险？",
+  "en": "A visitor to a training center plugs a laptop into a classroom network port, automatically receives an internal IP address and then finds the personnel server by scanning. Which measure BEST reduces this risk at its source?",
+  "opts": [
+   [
+    "核实设备身份以后，才准许接入网络",
+    "Verify a device’s identity before letting it onto the network",
+    "问题在于任何设备插上就能进入内部网络。接入前先核实，陌生设备连内部地址都拿不到，也就无从扫描。",
+    "The problem is that any device can join the internal network by plugging in. If identity is verified first, an unknown device gets no internal address and cannot scan anything."
+   ],
+   [
+    "关闭 DHCP，由管理员逐台设定地址",
+    "Turn off DHCP and have administrators set each address",
+    "访客可以自己填一个地址接入。这样做增加管理工作，却没有核实设备。",
+    "A visitor could simply enter an address by hand. This adds administrative work without verifying any device."
+   ],
+   [
+    "缩短 DHCP 分配地址的有效时间",
+    "Shorten how long an address from DHCP stays valid",
+    "有效时间缩短有助于回收地址，但陌生设备到期后可以再领一个。",
+    "Shorter validity helps to recover unused addresses, but an unknown device can simply obtain another one."
+   ],
+   [
+    "从 DNS 中删除人事服务器的名称",
+    "Delete the personnel server’s name from DNS",
+    "访客是按地址扫描找到服务器的，隐藏名称不能阻止连接，还会影响正常用户。",
+    "The visitor found the server by scanning addresses. Hiding the name does not stop connections and would inconvenience legitimate users."
+   ]
+  ],
+  "refs": [
+   "ISO27001",
+   "ZERO_TRUST"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 6,
+  "l": 2,
+  "zh": "剧院的维护记录显示，票务服务器按厂商建议每季检查一次，全部由有资质的人员完成，但四次都在周五傍晚停机进行，正是售票最忙的时候。审计师最应提出什么？",
+  "en": "A theater’s maintenance records show that its ticketing server was inspected every quarter, as the vendor recommends, by qualified staff. All four inspections took the server down on Friday evening, the busiest time for ticket sales. What is the auditor’s BEST recommendation?",
+  "opts": [
+   [
+    "把停机维护改到售票低谷时段",
+    "Move the maintenance downtime to a quiet sales period",
+    "次数和人员都符合要求，唯一的问题是停机时间与业务高峰重叠。改时段便能保留维护的好处，又不影响售票。",
+    "Frequency and staffing are both in order. The only problem is that downtime falls on the business peak. A new time slot keeps the benefit of maintenance without hurting sales."
+   ],
+   [
+    "把定期检查的次数增加到每月",
+    "Increase the regular inspections to once a month",
+    "已达到厂商建议的周期，没有迹象显示要更频繁。增加次数会令停机更多。",
+    "The vendor’s interval is already met and nothing suggests that more is needed. More inspections would mean more downtime."
+   ],
+   [
+    "今后改由原厂商人员执行检查",
+    "Have the vendor’s own staff carry out future inspections",
+    "执行人员已具备资格，换人不能解决停机时间不当的问题。",
+    "The people doing the work are already qualified, and changing them does not fix the poor timing."
+   ],
+   [
+    "取消停机检查，出现故障再修",
+    "Drop the inspections and repair the server when it fails",
+    "这样做短期内减少停机，却增加突然故障的可能，而故障也可能发生在周五。",
+    "This would cut downtime for a while but raise the chance of sudden failure, which could also strike on a Friday."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "ITSM"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 6,
+  "l": 3,
+  "zh": "超市总部的存储报告显示，同一块硬盘四周内的读取错误由每周 2 次升到 26 次，均已自动纠正，没有丢失数据。运维主管打算等两个月后的定期维护再处理。审计师最应建议什么？",
+  "en": "Storage reports at a supermarket head office show that read errors on one disk rose from 2 to 26 a week over four weeks. All were corrected automatically and no data was lost. The operations manager plans to wait for scheduled maintenance in two months. What is the auditor’s BEST recommendation?",
+  "opts": [
+   [
+    "尽快更换该硬盘，并明确报警由谁跟进",
+    "Replace the disk soon and make someone responsible for alerts",
+    "错误持续增加是硬盘将要损坏的先兆，等两个月可能先出故障。明确跟进责任，才能防止下一次报警又被搁置。",
+    "Steadily rising errors warn that the disk is about to fail, possibly well before two months are up. Clear responsibility for alerts keeps the next warning from being set aside."
+   ],
+   [
+    "按原计划等待，届时优先检查该硬盘",
+    "Wait as planned and inspect that disk first when the time comes",
+    "定期维护适合状况稳定的设备。错误已增加十多倍，继续等待会冒丢失数据的风险。",
+    "Scheduled maintenance suits equipment in a stable condition. Errors have risen more than tenfold, and waiting risks losing data."
+   ],
+   [
+    "调高报警门槛，减少已纠正错误的提示",
+    "Raise the alert threshold to cut notices of corrected errors",
+    "提示太多而又无害时才应调整门槛。这里的趋势有意义，减少提示会掩盖它。",
+    "Thresholds should be adjusted when alerts are numerous and harmless. This trend matters, and fewer notices would hide it."
+   ],
+   [
+    "把全部硬盘的定期维护改为每月一次",
+    "Change scheduled maintenance of all disks to once a month",
+    "其他硬盘没有异常，全面增加维护成本高，也没有立即处理这块硬盘。",
+    "The other disks show no problem. More maintenance for all of them is costly and still does not deal with this one now."
+   ]
+  ],
+  "refs": [
+   "ITSM",
+   "COBIT"
+  ]
+ }
+]

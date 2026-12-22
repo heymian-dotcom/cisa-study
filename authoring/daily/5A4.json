@@ -1,0 +1,437 @@
+[
+ {
+  "o": "a",
+  "d": 1,
+  "l": 1,
+  "zh": "一所大学设置邮件网关，接收互联网来信并过滤垃圾邮件，再转交校内的邮箱服务器。网关最适合放在哪里？",
+  "en": "A university is installing a mail gateway that receives messages from the internet, filters spam and passes the rest to mailbox servers on campus. Where is the BEST place for the gateway?",
+  "opts": [
+   [
+    "互联网与校内之间的隔离区",
+    "The DMZ between the internet and campus",
+    "网关必须接受外来连接，被攻破的机会较高。放在隔离区，即使网关失守，攻击者要到校内服务器仍须通过防火墙。放进校内网段就少了这一层。",
+    "The gateway has to accept outside connections, so it is more likely to be breached. In the DMZ, an attacker who takes it over still has a firewall to pass before reaching campus servers. That layer is missing if the gateway sits on an internal segment."
+   ],
+   [
+    "校内邮箱服务器所在的网段",
+    "The segment that holds the mailbox servers",
+    "同在一个网段虽然方便转信，但外来连接会直接进入内部，网关失守后全部邮箱都可被接触。",
+    "Sharing a segment makes delivery simple, but outside connections would then land on the internal network, and a breached gateway could reach every mailbox."
+   ],
+   [
+    "防火墙外侧的互联网线路上",
+    "The internet line outside the firewall",
+    "放在防火墙外，所有端口都暴露给攻击者，网关连基本的流量过滤也得不到。",
+    "Outside the firewall every port is exposed to attackers, and the gateway loses even basic traffic filtering."
+   ],
+   [
+    "管理员专用的设备管理网段",
+    "The segment reserved for device administration",
+    "管理网段只供管理员进入设备的管理界面，应尽量封闭，不应接收互联网来信。",
+    "The management segment exists so that administrators can reach device consoles. It should be tightly closed and should never receive internet mail."
+   ]
+  ],
+  "refs": [
+   "ISO27001"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 1,
+  "l": 2,
+  "zh": "自来水公司把办公电脑和泵站控制电脑分成两个 VLAN，并报告分段已经完成。路由器准许两个 VLAN 之间的全部流量。审计师最应关注什么？",
+  "en": "A water utility puts office computers and pump station control computers on two VLANs and reports that segmentation is complete. The router allows all traffic between the two VLANs. What should concern the auditor MOST?",
+  "opts": [
+   [
+    "办公电脑感染后仍可波及泵站",
+    "An infected office computer can still reach the pump stations",
+    "VLAN 只划出区域，限制扩散要靠区域之间的规则。这里全部放行，攻击者控制一台办公电脑后照样能连到泵站。共用交换机是常见做法，影响小得多。",
+    "A VLAN only marks out a zone. Rules between zones are what limit the spread. With everything allowed, an attacker on an office computer can still connect to the pump stations. Sharing a switch is common and matters far less."
+   ],
+   [
+    "两个 VLAN 共用同一台交换机",
+    "The two VLANs run on the same physical switch",
+    "一台交换机承载多个 VLAN 很常见，配置正确就可以接受。真正的缺口是路由规则没有限制流量。",
+    "Several VLANs on one switch is normal and acceptable when configured correctly. The real gap is that routing rules do not restrict traffic."
+   ],
+   [
+    "泵站 VLAN 内的流量没有加密",
+    "Traffic inside the pump station VLAN is not encrypted",
+    "加密可以防止窃听，但不能阻止办公网段的电脑连接控制电脑，而后者才是眼前的缺口。",
+    "Encryption guards against eavesdropping, but it does not stop office computers from connecting to the control computers, which is the gap here."
+   ],
+   [
+    "办公 VLAN 没有再按部门细分",
+    "The office VLAN is not divided further by department",
+    "细分可以缩小影响范围，但只要区域之间全部放行，分得再细也限制不了流量。",
+    "Finer zones can narrow the impact, but while all traffic between zones is allowed, more VLANs would restrict nothing."
+   ]
+  ],
+  "refs": [
+   "ISO27001",
+   "NIST_CSF"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 2,
+  "zh": "游戏公司要让美术部使用网页版设计工具，同时禁止全体员工使用外部网盘。两种服务都走同一个网页端口。哪类设备最能执行这项规定？",
+  "en": "A game studio wants its art team to use a browser-based design tool and wants to block outside file-sharing services for all staff. Both use the same web port. Which device can BEST enforce this?",
+  "opts": [
+   [
+    "下一代防火墙",
+    "Next-generation firewall",
+    "它能识别应用和用户，因此可以在同一端口上为美术部放行设计工具，并对所有人拦下网盘。状态检测只看连接，分不出这两种服务。",
+    "It recognizes applications and users, so on a single port it can allow the design tool for the art team and block file sharing for everyone. Stateful inspection sees only connections and cannot tell the two services apart."
+   ],
+   [
+    "状态检测防火墙",
+    "Stateful inspection firewall",
+    "它记住已建立的连接并核对回应，适合一般边界。两种服务的端口相同，它会一并放行或一并拦下。",
+    "It tracks connections and checks replies, which suits an ordinary boundary. Because both services share a port, it would allow both or block both."
+   ],
+   [
+    "包过滤路由器",
+    "Packet-filtering router",
+    "它按地址和端口粗筛。网盘地址很多而且常变，单靠这些信息认不出应用，也认不出是谁在使用。",
+    "It screens by address and port. File-sharing services use many changing addresses, and this information identifies neither the application nor the user."
+   ],
+   [
+    "Web 应用防火墙",
+    "Web application firewall",
+    "它保护公司自己的网站，检查外来请求有没有攻击内容，不用来管理员工可以使用哪些外部服务。",
+    "It protects the company's own websites by inspecting incoming requests for attacks. It is not meant to control which outside services employees use."
+   ]
+  ],
+  "refs": [
+   "ISO27001"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 3,
+  "zh": "慈善机构在捐款网站前装了 WAF，加密连接要到后面的网站服务器才解密。测试人员在表单里提交恶意脚本，WAF 没有反应。最可能的原因是什么？",
+  "en": "A charity placed a WAF in front of its donation website. Encrypted connections are not decrypted until they reach the web server behind it. A tester submits a malicious script in a form, and the WAF does not react. What is the MOST likely reason?",
+  "opts": [
+   [
+    "WAF 看到的只是密文",
+    "The WAF sees only encrypted content",
+    "恶意脚本藏在请求内容里，WAF 要读到明文才能比对，所以应让它先解密检查，再加密送往服务器。规则过旧也会漏报，但这里的连接方式已说明它读不到内容。",
+    "The script is inside the request, and a WAF must read plaintext to recognize it. It should decrypt, inspect and re-encrypt before passing traffic on. Old signatures can also cause misses, but the setup described already means that it cannot read the content."
+   ],
+   [
+    "WAF 的攻击特征过旧",
+    "The attack signatures are out of date",
+    "特征过旧会漏掉新手法，应定期更新。可是内容没有解密，特征再新也无从比对。",
+    "Old signatures miss newer techniques and should be updated. Yet without decryption there is nothing for even the newest signature to match."
+   ],
+   [
+    "WAF 只检查地址和端口",
+    "A WAF checks only addresses and ports",
+    "这是包过滤设备的特点。WAF 正是为检查网页请求的内容而设，前提是读得到内容。",
+    "That describes a packet-filtering device. A WAF is built to inspect the content of web requests, provided it can read them."
+   ],
+   [
+    "WAF 只能拦截数据库指令",
+    "A WAF stops only database commands",
+    "WAF 也能拦截跨站脚本等多种网页攻击，数据库指令只是其中一类。",
+    "A WAF also stops cross-site scripting and other web attacks. Database commands are only one category."
+   ]
+  ],
+  "refs": [
+   "OWASP"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 3,
+  "l": 1,
+  "zh": "月末，一家银行的入侵防御系统把分行正常上传的对账文件当成攻击，并中断了连接。这种情况称为什么？",
+  "en": "At month-end a bank's intrusion prevention system treats a branch's normal upload of reconciliation files as an attack and cuts the connection. What is this called?",
+  "opts": [
+   [
+    "误报",
+    "False positive",
+    "正常流量被当成攻击，就是误报。入侵防御系统串在线路上，误报会直接中断业务，所以阻断之前要先调校规则。漏报的方向相反，是攻击没有被发现。",
+    "Treating normal traffic as an attack is a false positive. Because an IPS sits in line, the mistake interrupts business directly, so rules need tuning before blocking is turned on. A false negative is the reverse, an attack that goes unnoticed."
+   ],
+   [
+    "漏报",
+    "False negative",
+    "漏报是真正的攻击没有触发告警。这里没有攻击，系统却作出反应，方向刚好相反。",
+    "A false negative is a real attack that raises no alert. Here there was no attack, yet the system reacted, which is the reverse."
+   ],
+   [
+    "会话劫持",
+    "Session hijacking",
+    "会话劫持是攻击者接管别人已建立的连接。这条连接由分行正常发起，没有被人接管。",
+    "Session hijacking is an attacker taking over someone else's established connection. The branch started this connection normally, and nobody took it over."
+   ],
+   [
+    "拒绝服务攻击",
+    "Denial-of-service attack",
+    "拒绝服务攻击由攻击者用大量请求拖垮系统。这次中断来自银行自己设备的判断错误。",
+    "In a denial-of-service attack, an attacker overwhelms a system with requests. This interruption came from a wrong decision by the bank's own device."
+   ]
+  ],
+  "refs": [
+   "NIST_CSF"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 3,
+  "l": 2,
+  "zh": "电信公司想知道哪些攻击流量实际穿过了边界防火墙。网络入侵检测系统的探头最应接在哪里？",
+  "en": "A telecom company wants to know which attack traffic actually gets past its perimeter firewall. Where should the network intrusion detection sensor be connected?",
+  "opts": [
+   [
+    "防火墙内侧的第一个网段",
+    "The first segment inside the firewall",
+    "内侧看到的是防火墙已经放行的流量，正好回答哪些攻击穿了过去。外侧能看到全部尝试，却分不出其中哪些已被拦下。",
+    "A sensor on the inside sees what the firewall let through, which answers the question. One on the outside sees every attempt but cannot tell which ones were later stopped."
+   ],
+   [
+    "防火墙外侧的互联网线路",
+    "The internet line outside the firewall",
+    "外侧适合了解公司受到多少攻击尝试，但大部分随后会被防火墙拦下，说明不了有没有穿透。",
+    "The outside position shows how many attempts the company faces. Most are then stopped by the firewall, so it does not show what got through."
+   ],
+   [
+    "对外网站服务器的操作系统",
+    "The operating system of the public web server",
+    "这属于主机型检测，能查看这台服务器的日志和文件改动，看不到流向其他系统的流量。",
+    "This would be host-based detection. It covers the logs and file changes of that one server and misses traffic going to other systems."
+   ],
+   [
+    "核心数据库所在的服务器网段",
+    "The server segment that holds the core database",
+    "在这里能发现针对数据库的活动，但穿过防火墙后去了办公区或其他服务器的攻击就看不到。",
+    "A sensor here can find activity aimed at the database, but it would miss attacks that passed the firewall and went to offices or other servers."
+   ]
+  ],
+  "refs": [
+   "NIST_CSF"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 1,
+  "zh": "会计师事务所采用零信任架构。一名员工在总部用网线接入办公室网络，要打开客户档案。系统应怎样决定是否放行？",
+  "en": "An accounting firm has adopted a zero trust architecture. An employee plugs into the office network at headquarters and tries to open client files. How should access be decided?",
+  "opts": [
+   [
+    "核实身份、设备状况和档案权限",
+    "By verifying identity, device condition and file permissions",
+    "零信任不因身处内部网络就给予信任，每次会话都按人、设备和资源判断。网络位置最多作参考，不能单独成为放行的理由。",
+    "Zero trust gives no credit for being on the internal network. Each session is judged on the person, the device and the resource. Location may be one signal, but it cannot justify access alone."
+   ],
+   [
+    "确认请求来自内部网络便放行",
+    "By confirming that the request comes from the internal network",
+    "这是传统边界的做法。内部电脑一旦被控制，攻击者就能凭位置到达客户档案。",
+    "This is the traditional perimeter approach. Once an internal computer is taken over, location alone would give the attacker the client files."
+   ],
+   [
+    "要求连上 VPN 后开放整个内网",
+    "By requiring a VPN and then opening the whole network",
+    "VPN 保护线路上的数据。登录后就开放整片内网，正是零信任想避免的情况。",
+    "A VPN protects data on the line. Opening the entire network after login is exactly what zero trust is meant to avoid."
+   ],
+   [
+    "登记办公室网口后给予长期信任",
+    "By registering the office port as permanently trusted",
+    "网口可能由别人使用，长期信任也反映不了设备当前是否安全。",
+    "Someone else may use the port, and lasting trust says nothing about whether the device is safe now."
+   ]
+  ],
+  "refs": [
+   "ZERO_TRUST"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 2,
+  "zh": "港口的起重机厂商经 VPN 远程维护设备，已使用多因素认证。厂商登录后能到达港口的整个内网。哪项改进最能缩小厂商电脑中毒的影响？",
+  "en": "A crane manufacturer maintains equipment at a port through a VPN with multifactor authentication. Once logged in, it can reach the port's entire internal network. Which improvement would MOST limit the damage if the manufacturer's computer were infected?",
+  "opts": [
+   [
+    "只开放起重机控制服务器",
+    "Allow access only to the crane control server",
+    "厂商只维护起重机，没有理由到达其他系统。收窄可达范围后，恶意程序即使随连接进来，也碰不到其余内网。复核记录只能在事后发现问题。",
+    "The manufacturer maintains only cranes and has no reason to reach anything else. With a narrow scope, malware that arrives over the connection cannot touch the rest of the network. Reviewing records finds problems only afterward."
+   ],
+   [
+    "缩短 VPN 的闲置断开时间",
+    "Shorten the idle time before the VPN disconnects",
+    "这样可以减少无人看管的连接。厂商工作期间，恶意程序仍能到达整个内网。",
+    "This reduces unattended connections, but while the manufacturer is working, malware could still reach the whole network."
+   ],
+   [
+    "采用密钥更长的 VPN 加密",
+    "Use a longer encryption key for the VPN",
+    "更强的加密可防线路被窃听。恶意程序来自已登录的电脑，会和正常数据一起通过隧道。",
+    "Stronger encryption prevents eavesdropping on the line. Malware on a logged-in computer travels through the tunnel along with normal data."
+   ],
+   [
+    "每月复核厂商的登录记录",
+    "Review the login records of the manufacturer monthly",
+    "复核有助于发现异常登录，但属于事后检查，不能阻止感染当时的扩散。",
+    "A review helps to spot unusual logins, but it happens after the fact and cannot stop an infection from spreading."
+   ]
+  ],
+  "refs": [
+   "ZERO_TRUST"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 2,
+  "zh": "快递公司的资产清单有 1,250 台在用电脑。EDR 控制台显示 1,175 台，其中 25 台已经报废，不在清单上。在用电脑的实际覆盖率是多少？",
+  "en": "A courier company's inventory lists 1,250 computers in use. The EDR console shows 1,175, of which 25 have been scrapped and are not in the inventory. What share of the computers in use is actually covered?",
+  "opts": [
+   [
+    "92%",
+    "92%",
+    "先剔除报废电脑，1,175 − 25 = 1,150，再除以 1,250，得 92%。直接用控制台数字会高估覆盖率。其余 100 台没有保护，审计师要查明原因。",
+    "Remove the scrapped computers first: 1,175 − 25 = 1,150, and 1,150 ÷ 1,250 = 92%. Using the console figure directly overstates coverage. The other 100 computers are unprotected, and the auditor should find out why."
+   ],
+   [
+    "94%",
+    "94%",
+    "这是 1,175 ÷ 1,250 的结果，把 25 台已报废的电脑也算成了受保护的在用电脑。",
+    "This is 1,175 ÷ 1,250. It counts 25 scrapped computers as protected computers in use."
+   ],
+   [
+    "96%",
+    "96%",
+    "这是把 25 台加到控制台数字，再用 1,200 除以 1,250。报废电脑应当减去，不应加上。",
+    "This adds the 25 to the console figure and divides 1,200 by 1,250. Scrapped computers should be subtracted, not added."
+   ],
+   [
+    "90%",
+    "90%",
+    "这是把 25 台扣了两次，用 1,125 除以 1,250。报废电脑只在控制台数字里出现，扣一次就够。",
+    "This subtracts the 25 twice and divides 1,125 by 1,250. The scrapped computers appear only in the console figure, so they are removed once."
+   ]
+  ],
+  "refs": [
+   "ITAF1205",
+   "ISO27001"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 3,
+  "zh": "攻击者入侵律师事务所后，只用系统自带的管理工具收集并传走文件，没有放入恶意文件，防病毒软件也没有报警。哪项措施最可能及早发现？",
+  "en": "An intruder at a law firm used only administration tools built into the operating system to collect files and send them out. No malicious file was introduced, and the antivirus software raised no alert. Which measure would MOST likely have detected this early?",
+  "opts": [
+   [
+    "监测程序行为的 EDR",
+    "EDR that monitors program behavior",
+    "EDR 持续记录程序在做什么，管理工具突然大量读取并外传文件就会显得异常。允许清单通常会放行这些工具，因为它们是获准的系统程序。",
+    "EDR records what programs do, so an administration tool that suddenly reads and sends out many files looks abnormal. An allowlist would normally let these tools run because they are approved system programs."
+   ],
+   [
+    "批准程序的允许清单",
+    "An allowlist of approved programs",
+    "允许清单适合功能固定的设备，可以阻止陌生程序。系统自带的管理工具通常在清单内，照样能运行。",
+    "An allowlist suits devices with a fixed function and blocks unknown programs. Built-in administration tools are normally on the list, so they still run."
+   ],
+   [
+    "每小时更新的病毒特征库",
+    "Virus signatures that are updated hourly",
+    "特征库用来认出已知的恶意文件。这次没有恶意文件，更新再快也没有可比对的对象。",
+    "Signatures recognize known malicious files. No such file was used here, so faster updates would have nothing to match."
+   ],
+   [
+    "接入时检查补丁的 NAC",
+    "NAC that checks patches when devices connect",
+    "NAC 在设备接入时检查身份和补丁状况，不会观察设备接入后程序在做什么。",
+    "NAC checks identity and patch status as a device connects. It does not observe what programs do afterward."
+   ]
+  ],
+  "refs": [
+   "NIST_CSF"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 6,
+  "l": 2,
+  "zh": "审计师导出防火墙规则。第 3 条准许办公网段连接任何服务器，第 9 条禁止办公网段连接薪资服务器。设备由上往下执行第一条相符的规则。实际结果是什么？",
+  "en": "An auditor exports firewall rules. Rule 3 allows the office segment to reach any server. Rule 9 denies the office segment access to the payroll server. The device applies the first matching rule from the top. What is the actual result?",
+  "opts": [
+   [
+    "办公网段可以连接薪资服务器",
+    "The office segment can reach the payroll server",
+    "去往薪资服务器的连接先符合第 3 条，立即获得放行，第 9 条没有机会执行。只看清单上有禁止规则，就会误以为控制有效。应把第 9 条移到前面，并收窄第 3 条。",
+    "A connection to the payroll server matches rule 3 first and is allowed at once, so rule 9 never runs. Seeing a deny rule on the list could give false comfort. Rule 9 should move up, and rule 3 should be narrowed."
+   ],
+   [
+    "办公网段不能连接薪资服务器",
+    "The office segment cannot reach the payroll server",
+    "这是规则设计者的原意。若第 9 条排在第 3 条之前，结果才会如此。",
+    "This is what the rule writer intended. It would be the result only if rule 9 came before rule 3."
+   ],
+   [
+    "办公网段不能连接任何服务器",
+    "The office segment cannot reach any server",
+    "第 9 条只针对薪资服务器，而第 3 条已经放行其余连接，因此不会全部中断。",
+    "Rule 9 concerns only the payroll server, and rule 3 allows the other connections, so not everything is cut off."
+   ],
+   [
+    "两条规则抵消，由末条规则决定",
+    "The two rules cancel out and the last rule decides",
+    "防火墙不会把规则互相抵消。遇到第一条相符的规则后，后面的规则就不再比对。",
+    "A firewall does not offset rules against each other. After the first match, it does not check the rest."
+   ]
+  ],
+  "refs": [
+   "ITAF1205",
+   "ISO27001"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 6,
+  "l": 3,
+  "zh": "博物馆声称访客无线网络到不了薪资服务器。审计师要证明目前确实如此。哪项证据最可靠？",
+  "en": "A museum states that its guest wireless network cannot reach the payroll server. The auditor needs to show that this is true at present. Which evidence is MOST reliable?",
+  "opts": [
+   [
+    "审计师从访客网络尝试连接的结果",
+    "The auditor's own connection attempts from the guest network",
+    "尝试连接直接检验现在能不能到达，而且由审计师亲自取得。规则文件很有用，但可能只涵盖一台设备，漏掉绕过它的其他路径。",
+    "A connection attempt tests directly whether the server can be reached now, and the auditor obtains the result personally. A rule file is useful, but it may cover one device and miss other paths around it."
+   ],
+   [
+    "网络管理员导出的防火墙规则文件",
+    "A firewall rule file exported by the network administrator",
+    "规则文件显示设备的配置，应当审查。它由被审计方提供，也未必包括所有可能的网络路径。",
+    "The file shows how a device is configured and should be reviewed. It comes from the auditee, however, and may not cover every possible path."
+   ],
+   [
+    "信息部上月批准的最新版网络图",
+    "The latest network diagram, approved by IT last month",
+    "网络图说明设计应当怎样，适合作为检查的起点，不能证明设备现在就是这样运行。",
+    "A diagram shows what the design should be and is a good starting point. It does not prove that devices operate that way now."
+   ],
+   [
+    "外部公司去年出具的渗透测试报告",
+    "A penetration test report issued by an outside firm last year",
+    "独立测试有参考价值，但一年来规则和设备可能已经改动，说明不了目前的情况。",
+    "An independent test is informative, but rules and devices may have changed in a year, so it does not show the present position."
+   ]
+  ],
+  "refs": [
+   "ITAF1205"
+  ]
+ }
+]

@@ -1,0 +1,296 @@
+[
+ {
+  "o": "a",
+  "d": 1,
+  "l": 1,
+  "zh": "面向全体员工的安全意识活动，最主要的目的是什么？",
+  "en": "What is the PRIMARY purpose of a security awareness campaign aimed at all employees?",
+  "opts": [
+   [
+    "让员工留意风险并知道向谁报告",
+    "Help staff notice risks and know whom to tell",
+    "意识活动面向所有人，内容浅而广，作用是引起注意并让人知道报告渠道。教会某个岗位怎样操作控制，要靠针对岗位的培训。",
+    "A campaign for everyone is broad and basic. It draws attention to risk and points people to the reporting channel. Teaching a role how to operate a control takes training built for that role."
+   ],
+   [
+    "让各岗位熟练执行自己的控制步骤",
+    "Make each role proficient in its own control steps",
+    "这是岗位培训的目的，需要按职责安排练习，一项全员活动照顾不到每个岗位的做法。",
+    "That is the aim of role-based training, which needs practice designed around the duties. One campaign for everyone cannot cover how each role works."
+   ],
+   [
+    "让员工具备独立评估安全方案的能力",
+    "Enable staff to evaluate security solutions independently",
+    "独立评估要懂得原理，属于教育的层次，对象通常是安全专业人员。",
+    "Independent evaluation requires an understanding of principles. That is the level of education and is usually meant for security professionals."
+   ],
+   [
+    "让公司取得员工已接受政策的凭证",
+    "Give the company proof that staff accepted the policies",
+    "要留下凭证，应请员工签署政策确认书。签收记录有助于追究责任，却不代表员工留意到风险。",
+    "Proof comes from a signed policy acknowledgment. It helps with accountability but does not show that people notice risks."
+   ]
+  ],
+  "refs": [
+   "ISO27001",
+   "NIST_CSF"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 2,
+  "zh": "保险公司的培训平台只为新入职者自动派发课程。审计师发现，去年由理赔部调任数据库管理员的员工，只上过入职时的全员课程。哪项建议最合适？",
+  "en": "An insurer's training platform assigns courses automatically to new hires only. An auditor finds that an employee who moved from claims to database administration last year has taken nothing but the general course given at hiring. Which recommendation is MOST appropriate?",
+  "opts": [
+   [
+    "调岗时派发新岗位课程，完成后才开通权限",
+    "Assign the new role's course on transfer, before access opens",
+    "缺口出在调岗没有触发培训。把课程与调岗和权限开通连在一起，员工接触新系统之前就学会该岗位的做法，以后的调岗也不会遗漏。",
+    "The gap is that a transfer triggers no training. Linking the course to the transfer and to the opening of access means people learn the role before touching the systems, and later transfers are covered too."
+   ],
+   [
+    "调岗时重修全员课程，通过测验才能上任",
+    "Have staff retake the general course and pass a test on transfer",
+    "全员课程适合更新基本知识，但里面没有数据库管理的内容，重修后仍不知道怎样使用高权限账户。",
+    "The general course refreshes the basics but contains nothing on database administration. After retaking it, the employee still would not know how to handle privileged accounts."
+   ],
+   [
+    "由新主管在年度考核时评估培训需要",
+    "Have the new manager assess training needs at the yearly appraisal",
+    "年度考核可以发现长期的能力差距，但员工可能已带着高权限工作了几个月。",
+    "A yearly appraisal can reveal longer-term skill gaps, but by then the employee may have worked with powerful access for months."
+   ],
+   [
+    "由人力资源部每年统计各部门的完成率",
+    "Have human resources report completion by department every year",
+    "统计能发现谁没有完成已派发的课程。这里的课程从未派发，完成率看不出问题。",
+    "The figures show who has not finished an assigned course. Here the course was never assigned, so completion rates would look fine."
+   ]
+  ],
+  "refs": [
+   "ISO27001",
+   "NIST_CSF"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 3,
+  "zh": "农产品合作社今年的预算只够为一个部门定制安全培训。各部门最近都做过同一次钓鱼演练。应最先选哪个部门？",
+  "en": "An agricultural cooperative can afford tailored security training for only one department this year. All departments recently took part in the same phishing exercise. Which department should come FIRST?",
+  "opts": [
+   [
+    "点击率居中，但可直接放款的结算组",
+    "Settlements, with an average click rate and power to release payments",
+    "选择要看出错的可能和后果。结算组的点击率不是最高，但一次受骗就会直接损失资金，综合风险最大。只看点击率会忽略后果。",
+    "The choice depends on both likelihood and consequence. Settlements does not click the most, but one mistake there loses money directly, so its overall risk is highest. Going by click rate alone ignores the consequence."
+   ],
+   [
+    "点击率最高，但只能查看排班的仓库",
+    "The warehouse, with the highest click rate and access only to rosters",
+    "点击率高说明容易受骗，应靠全员内容改善。仓库账户只能查看排班，被盗用的影响有限。",
+    "A high click rate shows that people are easily fooled, and general content should address that. A stolen warehouse account reveals only rosters, so the impact is limited."
+   ],
+   [
+    "测验分数最低，但只管理公开网页的宣传组",
+    "Publicity, with the lowest quiz scores and only public web pages to manage",
+    "分数低反映知识不足，网页被改也会影响声誉，但损失通常比资金被转走容易补救。",
+    "Low scores point to weak knowledge, and a defaced page would hurt the reputation. That is usually easier to recover from than money sent to a criminal."
+   ],
+   [
+    "人数最多，但不使用公司邮箱的分拣组",
+    "Sorting, with the most employees and no company email accounts",
+    "人数多可以摊低培训成本，但这些员工收不到钓鱼邮件，接触风险的机会较少。",
+    "A large group lowers the cost per person, but these employees receive no phishing email at work and are less exposed."
+   ]
+  ],
+  "refs": [
+   "RISK_FRAMEWORKS",
+   "NIST_CSF"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 3,
+  "l": 2,
+  "zh": "出版社刚结束“离开前清理桌面文件”的宣传活动。哪项数据最能证明活动改变了员工的习惯？",
+  "en": "A publisher has just finished a campaign that asks staff to clear papers from their desks before leaving. Which data would BEST show that the campaign changed habits?",
+  "opts": [
+   [
+    "活动前后各做一次不预告的晚间巡查",
+    "Unannounced evening checks made before and after the campaign",
+    "巡查直接看到员工平日的做法，活动前的结果又提供了比较的起点。只有活动后的数据，就不知道习惯有没有变。",
+    "The checks observe what people normally do, and the earlier one supplies a starting point. With figures from afterward only, nobody could tell whether habits changed."
+   ],
+   [
+    "活动结束后连续三晚不预告的巡查",
+    "Unannounced evening checks on three nights after the campaign",
+    "巡查方法可靠，能说明现在的情况，但没有活动前的数据，无法判断是否由活动带来改变。",
+    "The method is sound and describes the present situation. Without figures from before the campaign, it cannot show that anything changed."
+   ],
+   [
+    "活动前后各做一次的员工自评问卷",
+    "Staff self-assessment surveys taken before and after the campaign",
+    "问卷有前后比较，适合了解态度，但员工往往会填写公司想要的答案，不等于实际做法。",
+    "The surveys allow a comparison and are useful for attitudes, but people tend to give the answer the company wants, which may differ from what they do."
+   ],
+   [
+    "活动期间各部门提交的执行情况汇报",
+    "Progress reports submitted by departments during the campaign",
+    "汇报有助于管理层跟进活动进度，但由各部门自己陈述，没有经过实际观察。",
+    "Progress reports help management follow the campaign. They are the departments' own statements and rest on no observation."
+   ]
+  ],
+  "refs": [
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 3,
+  "zh": "两次钓鱼演练难度相近，点击率却由 7% 升至 46%。记录显示，新增的点击大多在邮件送达后两秒内发生。公司在两次演练之间启用了会自动打开链接检查的邮件网关。审计师应建议先做什么？",
+  "en": "Two phishing exercises were equally difficult, yet the click rate rose from 7% to 46%. Logs show that most of the extra clicks came within two seconds of delivery. Between the exercises, the company began using an email gateway that opens links automatically to inspect them. What should the auditor recommend doing FIRST?",
+  "opts": [
+   [
+    "剔除网关产生的点击，再重新比较",
+    "Remove clicks made by the gateway and compare again",
+    "两秒内的点击很可能来自网关，数据混入了机器的动作。先把统计口径改回只计员工的点击，才能判断员工的表现有没有改变。",
+    "Clicks within two seconds very likely came from the gateway, so machine activity is mixed into the figures. Counting only staff clicks again is what allows any judgment about how staff behaved."
+   ],
+   [
+    "安排所有被记录点击的员工接受补训",
+    "Schedule extra training for everyone recorded as clicking",
+    "员工确实点击时，应及时提示和辅导。这里许多人可能从未点击，补训名单本身就不可靠。",
+    "Prompt coaching is right for people who really clicked. Here many may never have done so, and the list itself is unreliable."
+   ],
+   [
+    "停用网关的链接检查，再做一次演练",
+    "Turn off link inspection and repeat the exercise",
+    "停用后数据会较干净，但等于为了统计而削弱真实的防护。用现有记录就能把两类点击分开。",
+    "The data would be cleaner, but real protection would be weakened for the sake of a statistic. Existing logs are enough to separate the two kinds of clicks."
+   ],
+   [
+    "向董事会报告员工的警觉性明显下降",
+    "Tell the board that staff alertness has dropped sharply",
+    "重大的行为恶化应该上报，但数字尚未核实，现在上报会令董事会得出错误判断。",
+    "A serious decline in behavior would deserve reporting. The figures have not been verified, so reporting now would mislead the board."
+   ]
+  ],
+  "refs": [
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 5,
+  "l": 2,
+  "zh": "钓鱼演练结束后，用哪种方式公布结果，最能让员工从中学习，日后也愿意报告自己的失误？",
+  "en": "After a phishing exercise, which way of sharing the results is MOST likely to help staff learn and keep them willing to report their own mistakes?",
+  "opts": [
+   [
+    "公布整体结果和邮件中的破绽",
+    "Share company-wide results and the clues in the email",
+    "整体结果让员工知道情况，破绽让人学会辨认，也没有人因此难堪。个别点击者另由主管私下辅导，员工日后出错才敢说。",
+    "Overall figures tell staff how things stand, the clues teach them what to look for, and nobody is embarrassed. Individuals who clicked can be coached in private, so people remain willing to speak up."
+   ],
+   [
+    "按部门列出点击者的员工编号",
+    "List the employee numbers of those who clicked, by department",
+    "编号代替了姓名，同事仍认得出是谁，效果与公开点名差不多，会令人隐瞒失误。",
+    "Numbers replace names, but colleagues can still work out who is meant. The effect is close to public naming and encourages people to hide mistakes."
+   ],
+   [
+    "公布部门排名，并计入年终奖金",
+    "Rank departments and count the result toward bonuses",
+    "排名能引起主管重视，但与奖金挂钩后，部门有动机不报告失误，数字也会失真。",
+    "A ranking gets managers' attention, but once bonuses depend on it, departments have a reason to keep mistakes quiet and the figures lose their value."
+   ],
+   [
+    "只向管理层报告，不通知员工",
+    "Report to management only and tell staff nothing",
+    "管理层需要结果来决定改进措施，但员工得不到反馈，就学不到这次邮件的破绽。",
+    "Management needs the results to decide on improvements. Without feedback, however, staff never learn what gave the email away."
+   ]
+  ],
+  "refs": [
+   "NIST_CSF",
+   "ISO27001"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 6,
+  "l": 3,
+  "zh": "工程顾问公司的系统强制每份文件选定密级，员工都有照做。抽查发现约三分之一选错，访谈显示多数人分不清“内部”与“机密”。哪项改进最对症？",
+  "en": "The system at an engineering consultancy forces staff to choose a classification for every document, and they do. A sample shows that about one-third are wrong, and interviews reveal that most people cannot tell \"internal\" from \"confidential\". Which improvement addresses the problem BEST?",
+  "opts": [
+   [
+    "用公司真实文件作例子，培训分级方法",
+    "Teach classification using examples from the firm's own documents",
+    "系统已确保每份文件都有密级，出错是因为员工不懂怎样判断。这种情况缺的正是知识，用熟悉的文件练习能直接补上，再加技术限制也判断不了内容。",
+    "The system already ensures that every document has a label. The errors arise because people do not know how to decide, so knowledge is what is missing, and practice with familiar documents supplies it. More technical limits cannot judge content."
+   ],
+   [
+    "在未选定密级时，禁止保存和发送文件",
+    "Block saving or sending until a classification is chosen",
+    "这项控制适合员工漏选密级的情况。这里每份文件都已选定，问题是选得不对。",
+    "This control suits staff who skip the label. Here every document already has one, and the trouble is that the choice is wrong."
+   ],
+   [
+    "把所有文件的默认密级调到最高一级",
+    "Set the default classification of all documents to the highest level",
+    "调高默认密级可减少泄露，但大量普通文件会受到过严限制，员工也仍然不懂怎样区分。",
+    "A higher default lowers the chance of leaks, but ordinary documents would be restricted needlessly and staff still would not know the difference."
+   ],
+   [
+    "由部门主管逐份批准员工选定的密级",
+    "Have department heads approve every classification that staff choose",
+    "逐份批准适合极少量的敏感文件。全面实行会拖慢工作，而主管很可能同样分不清。",
+    "Approval of each item suits a small number of sensitive documents. Applied to everything it slows work, and department heads may be just as unsure of the difference."
+   ]
+  ],
+  "refs": [
+   "ISO27001",
+   "COSO_IC"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 6,
+  "l": 2,
+  "zh": "员工受过培训，仍可能在假网站输入密码。哪项控制最能防止骗子用这个密码登录？",
+  "en": "Even trained employees may still enter a password on a fake website. Which control BEST prevents the scammer from logging in with it?",
+  "opts": [
+   [
+    "登录时须同时使用实体安全密钥",
+    "Require a physical security key at login",
+    "骗子只有密码，没有员工手上的密钥，就无法登录。这项控制不依赖每个人每次都识破骗局，能补上培训留下的缺口。",
+    "With only the password and not the key in the employee's possession, the scammer cannot log in. The control does not depend on everyone spotting every scam, so it covers what training leaves open."
+   ],
+   [
+    "规定密码最少有十六个字符",
+    "Require passwords of at least sixteen characters",
+    "长密码能抵挡猜测和破解，但员工已亲手把完整密码交给骗子，长短没有分别。",
+    "Long passwords resist guessing and cracking. Here the employee has handed over the whole password, so its length makes no difference."
+   ],
+   [
+    "强制员工每三个月更换密码",
+    "Force a password change every three months",
+    "更换密码可限制旧密码的使用时间，但骗子往往在几分钟内就会登录。",
+    "A change limits how long an old password works, but scammers often log in within minutes."
+   ],
+   [
+    "把钓鱼演练改为每月进行一次",
+    "Hold phishing exercises every month",
+    "多做演练可降低受骗的机会，却不能保证无人受骗，密码一旦泄露仍可使用。",
+    "More exercises lower the chance of being fooled but cannot bring it to zero, and a disclosed password would still work."
+   ]
+  ],
+  "refs": [
+   "ISO27001",
+   "ZERO_TRUST"
+  ]
+ }
+]

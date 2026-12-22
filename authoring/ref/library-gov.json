@@ -386,10 +386,6 @@
   "noteEn": "Using data beyond the stated purpose is a privacy violation even if nothing leaks, and encryption does not fix it. Pseudonymized data can be re-identified, so it is still personal data. When a vendor leaks data, a common mistake is to think the contract moved the responsibility away. For a new system, the impact assessment usually comes first and controls are chosen afterward.",
   "links": [
    {
-    "label": "EUR-Lex · GDPR",
-    "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
-   },
-   {
     "label": "European Parliament · Digital Omnibus",
     "url": "https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1866785"
    }
@@ -842,10 +838,6 @@
   "noteZh": "最终责任在使用 AI 的机构和业务负责人，不在算法，也不在供应商。问第一步时，先建立清单和评估风险，再选工具或写详细控制。常见误选是用模型准确率高来证明治理有效，没有考虑偏差、数据来源和上线后的变化。",
   "noteEn": "Accountability rests with the organization using the AI and its business owner, not with the algorithm or the vendor. When asked for the first step, build the inventory and assess risk before choosing tools or writing detailed controls. A common mistake is using high model accuracy as proof of good governance while ignoring bias, data sources and changes after launch.",
   "links": [
-   {
-    "label": "NIST · AI Risk Management Framework",
-    "url": "https://www.nist.gov/itl/ai-risk-management-framework"
-   },
    {
     "label": "European Parliament · Digital Omnibus on AI",
     "url": "https://www.europarl.europa.eu/legislative-train/package-digital-package/file-digital-omnibus-on-ai"

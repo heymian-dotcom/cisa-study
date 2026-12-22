@@ -6,7 +6,7 @@ const S=JSON.parse(fs.readFileSync(path.join(dir,'syllabus.json'))),topics=S.mod
 const order=k=>[0,1,2,3].map(i=>[hash(k+'#'+i),i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 function all(){
   const rows=[];
-  for(const t of topics)for(const kind of ['daily','exam']){
+  for(const t of topics)for(const kind of (process.env.KINDS||'daily,exam').split(',')){
     const f=path.join(dir,kind,t+'.json');
     if(fs.existsSync(f))JSON.parse(fs.readFileSync(f)).forEach((q,i)=>rows.push({key:kind+'/'+t+'#'+(i+1),t,q}));
   }

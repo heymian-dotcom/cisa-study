@@ -1,0 +1,304 @@
+[
+ {
+  "f": "T",
+  "o": "d",
+  "d": 5,
+  "l": 2,
+  "zh": "酒店集团的预订系统规定，超过 30% 的折扣必须由两名经理批准。审计师测试过这项控制，结果有效。数据库里却有 12 笔超过 30% 的折扣，预订系统中找不到任何申请或批准记录。最可能的原因是什么？",
+  "en": "A hotel group's reservation system requires two managers to approve any discount above 30%. The auditor tested this control and found it effective. Yet the database holds 12 discounts above 30%, and the system shows no request or approval for any of them. What is the MOST likely cause?",
+  "opts": [
+   [
+    "有人绕过预订系统，直接改了数据表",
+    "Someone changed the tables directly, going around the system",
+    "应用里的审批只对经过应用的操作有效。连申请都没有留下，说明这些折扣不是从系统输入的，最可能是用查询工具直接写入。应查数据库日志和写入权限。",
+    "Approval built into an application works only on what passes through it. With no request on record, these discounts were not entered there and were most likely written with a query tool. Check the database log and write permissions."
+   ],
+   [
+    "有经理把自己的账户借给同事使用",
+    "A manager lent an account to a colleague",
+    "借用账户批准时，系统仍会留下以该经理名义的批准记录。现在完全没有记录，不符合这种情况。",
+    "Approval through a borrowed account would still leave a record in that manager's name. No record at all does not fit."
+   ],
+   [
+    "两名经理同时批准，记录互相覆盖",
+    "Two managers approved at once and overwrote each other",
+    "同时修改可能丢失其中一次更新，但至少会留下申请和一次批准，也不会恰好十二次全部消失。",
+    "Simultaneous updates may lose one change, but the request and one approval would remain, and it would not wipe out all 12."
+   ],
+   [
+    "折扣字段没有设定允许的数值范围",
+    "The discount field has no limit on allowed values",
+    "缺少范围规则会让错误的数值得以存入，但从系统输入时仍要经过两级批准，不能解释没有申请。",
+    "A missing range rule lets wrong values be stored, but entries made in the system would still need two approvals. It does not explain the missing requests."
+   ]
+  ],
+  "refs": [
+   "ITAF1205",
+   "ISO27001"
+  ]
+ },
+ {
+  "f": "A",
+  "o": "b",
+  "d": 3,
+  "l": 3,
+  "zh": "水务局的数据库日志显示，夜间出账和收款两个作业偶尔各自锁住对方需要的记录，数据库撤销其中一个，另一个继续完成。审计师最应确认什么？",
+  "en": "A water authority's database log shows that the nightly billing and payment jobs now and then each lock a record the other needs. The database cancels one transaction and lets the other finish. What is it MOST important for the auditor to confirm?",
+  "opts": [
+   [
+    "被撤销的事务事后有没有重新执行",
+    "Whether the cancelled transaction was run again afterward",
+    "发生死锁时，数据库撤销一方是正常处理。撤销后数据回到原状，若程序没有重做，这笔出账或收款就漏掉了，这才是业务上的风险。",
+    "Cancelling one side is the normal way to resolve a deadlock. The data returns to its earlier state, so unless the program repeats the work, that bill or payment is simply missing. That is the business risk."
+   ],
+   [
+    "另一个事务有没有完整提交到数据库",
+    "Whether the other transaction was fully committed",
+    "没有被撤销的一方会照常提交或回滚，由数据库保证完整，出错的机会远低于被撤销的一方。",
+    "The surviving transaction commits or rolls back as usual under the control of the database. It is far less exposed than the one that was cancelled."
+   ],
+   [
+    "两个作业的锁定功能有没有及时关闭",
+    "Whether locking was switched off for the two jobs in time",
+    "关闭锁定可以避免互相等待，却会让两个作业覆盖对方的更新，造成更严重的错误。",
+    "Without locks the jobs would no longer wait for each other, but they could overwrite each other's updates, which is a worse error."
+   ],
+   [
+    "服务器的处理能力是否足够应付作业",
+    "Whether the server has enough processing power for the jobs",
+    "死锁由两个事务锁定记录的次序造成，换更快的机器仍可能发生。应用容量数据来判断速度问题。",
+    "A deadlock comes from the order in which transactions lock records and can occur on a faster machine too. Capacity data answers questions about speed."
+   ]
+  ],
+  "refs": [
+   "ITAF1205"
+  ]
+ },
+ {
+  "f": "A",
+  "o": "d",
+  "d": 1,
+  "l": 2,
+  "zh": "审计师查看出版社数据库管理员上月的工作记录。哪一项最值得关注？",
+  "en": "An auditor reviews last month's work log of a publisher's database administrator. Which entry is of GREATEST concern?",
+  "opts": [
+   [
+    "应编辑部来电，更正三名作者的版税金额",
+    "Corrected the royalty amounts of three authors after a call from the editors",
+    "这是业务数据的改动，应由业务人员在系统内更正，或经数据所有者书面批准并由他人复核。管理员凭电话动手，绕过了控制，也不符合分工。",
+    "This changes business data. The business should correct it in the application, or the data owner should approve it in writing and someone else should check it. Acting on a phone call bypasses control and breaches segregation of duties."
+   ],
+   [
+    "按数据所有者的批准，为两名员工开通查询",
+    "Gave two employees query access as approved by the data owner",
+    "由数据所有者批准、管理员设置权限，正是应有的分工。审计师可抽查批准记录是否齐全。",
+    "Approval by the data owner and setup by the administrator is the proper division of work. The auditor can sample the approvals for completeness."
+   ],
+   [
+    "在维护时段，安装已测试的数据库安全补丁",
+    "Installed tested database security patches in the maintenance window",
+    "安装补丁属于管理员的职责。已经测试并在维护时段进行，符合变更管理的要求。",
+    "Patching is part of the job. Testing beforehand and using the maintenance window meet change management requirements."
+   ],
+   [
+    "把昨晚的备份还原到隔离环境，检查能否使用",
+    "Restored last night's backup to an isolated environment to check that it works",
+    "定期还原测试能证明备份有效，是良好做法。环境已隔离，还要留意测试后有没有清除数据。",
+    "Regular restore tests prove that backups work and are good practice. The environment is isolated, though the data should be cleared afterward."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "ISO27001"
+  ]
+ },
+ {
+  "f": "B",
+  "o": "a",
+  "d": 2,
+  "l": 2,
+  "zh": "体育联盟的球员表中，两名球员使用同一个球员编号，奖金因此汇给了错误的人。哪项设计最能防止这种情况？",
+  "en": "In a sports league's player table, two players carry the same player number, and prize money was sent to the wrong one as a result. Which design would BEST prevent this?",
+  "opts": [
+   [
+    "把球员编号设为球员表的主键",
+    "Make the player number the primary key of the player table",
+    "主键不能重复，也不能为空。存入第二名球员时，数据库会直接拒绝相同的编号，错误在源头就被挡住。",
+    "A primary key can be neither repeated nor blank. The database would refuse the second player with the same number, stopping the error at its source."
+   ],
+   [
+    "把球员编号设为奖金表的外键",
+    "Make the player number a foreign key in the prize table",
+    "外键保证奖金记录指向存在的球员。两名球员编号相同时，编号确实存在，仍分不清是谁。",
+    "A foreign key makes sure that a prize points to a player who exists. When two players share a number, the number does exist, but it does not tell them apart."
+   ],
+   [
+    "限定奖金金额必须大于零",
+    "Require every prize amount to be greater than zero",
+    "这是对数值范围的规则，可以防止输入负数或零，与收款人是谁无关。",
+    "This rule controls the range of values and keeps out zero or negative amounts. It does not concern who receives the money."
+   ],
+   [
+    "把汇款和记账放进同一事务",
+    "Put the transfer and the bookkeeping entry in one transaction",
+    "同一事务可以避免只汇款而没有记账，但会把错误的收款人完整地处理完。",
+    "One transaction prevents a transfer without a matching entry, but it would process the wrong payee just as completely."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "f": "B",
+  "o": "c",
+  "d": 5,
+  "l": 3,
+  "zh": "律师事务所把案件文件转入向量数据库，供内部 AI 助手回答提问。原文件按案件限制查阅，AI 助手则对全体律师开放。审计师最应关注什么？",
+  "en": "A law firm loads its case files into a vector database so that an internal AI assistant can answer questions. The original files are restricted by case, while the assistant is open to all lawyers. What should concern the auditor MOST?",
+  "opts": [
+   [
+    "律师可能从回答中得知无权查阅的案情",
+    "Lawyers may learn from answers about cases closed to them",
+    "文件转入后，原来按案件设定的限制若没有一并带过去，助手就会引用任何文件。保密隔离被绕过，后果比回答不准更严重。",
+    "If the case-by-case limits did not move with the files, the assistant can quote from any of them. Confidential walls between cases are bypassed, which is more serious than an inaccurate answer."
+   ],
+   [
+    "助手可能按相似程度找到不相关的文件",
+    "The assistant may find unrelated files based on similarity",
+    "向量查找确实可能找错，会影响回答质量，应核对引用来源。但律师仍会复核，影响小于泄露案情。",
+    "Similarity search can return poor matches, which affects quality and calls for checking the sources cited. Lawyers still review the answers, so the harm is smaller than disclosing a case."
+   ],
+   [
+    "向量数据库可能占用比原文件更多的空间",
+    "The vector database may take more space than the original files",
+    "占用空间属于容量和成本的考虑，可以扩充解决，不会损害客户的保密权利。",
+    "Space is a matter of capacity and cost and can be expanded. It does not harm clients' right to confidentiality."
+   ],
+   [
+    "原文件更新后，数据库中的内容可能较旧",
+    "The database content may lag after the original files are updated",
+    "内容滞后会令回答过时，应定期同步。它影响的是准确程度，不会让人看到无权查阅的案件。",
+    "Lagging content makes answers outdated and calls for regular updates. It affects accuracy but does not expose restricted cases."
+   ]
+  ],
+  "refs": [
+   "AI_GOV",
+   "ISO27001"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "b",
+  "d": 3,
+  "l": 3,
+  "zh": "地铁公司计划把储值卡余额移到一个分布在三地的 NoSQL 数据库。更新先写入一地，几秒后才同步到其他两地。审计师最应关注什么？",
+  "en": "A metro operator plans to move stored-value card balances to a NoSQL database spread over three sites. An update is written to one site first and reaches the other two a few seconds later. What should concern the auditor MOST?",
+  "opts": [
+   [
+    "同步完成之前，同一余额可能被重复使用",
+    "The same balance could be spent twice before the sites agree",
+    "一地扣款后，另外两地仍显示旧余额，短时间内再次刷卡便可能超额扣用。余额要求各处立即一致，采用前应评估并补上控制。",
+    "After a deduction at one site, the others still show the old balance, and a second use within seconds could overspend it. Balances need immediate agreement, so assess this and add controls before adoption."
+   ],
+   [
+    "三地各存一份数据，会占用更多存储空间",
+    "Keeping data at three sites takes up more storage space",
+    "多份存放会增加费用，也换来一地停运时继续服务的能力，不会令余额出错。",
+    "Several copies cost more but keep the service going when one site is down. They do not cause wrong balances."
+   ],
+   [
+    "其中一地停运时，另外两地不能继续服务",
+    "When one site is down, the other two cannot carry on",
+    "分布在多地正是为了避免这种情况。其余两地通常可以接手，但会缺少最后几秒的更新。",
+    "Spreading data over several sites is meant to avoid exactly this. The others can normally take over, though the last few seconds of updates may be missing."
+   ],
+   [
+    "卡片资料的格式多变，数据库难以存放",
+    "Card data comes in changing formats that are hard to store",
+    "格式多变正是 NoSQL 擅长处理的情况。何况储值卡余额的格式固定，不构成困难。",
+    "Changing formats are what NoSQL handles well. Card balances have a fixed format anyway, so this is not a difficulty."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "CLOUD"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "c",
+  "d": 4,
+  "l": 2,
+  "zh": "广播公司的版权交易库把数据拆成多张表，录入准确，但月度分析报表要连接 14 张表，十分缓慢。开发组建议在交易库的每条记录里重复存入节目名称和代理商资料。哪项做法最合适？",
+  "en": "A broadcaster's rights database splits data into many tables. Entry is accurate, but the monthly analysis report joins 14 tables and is very slow. Developers propose repeating program names and agent details in every record of this live database. Which approach is MOST suitable?",
+  "opts": [
+   [
+    "另建分析库保留冗余，交易库保持不变",
+    "Build a separate analysis database with repetition and leave the live one as it is",
+    "日常录入需要每项事实只存一处，分析则需要查得快。分开处理，两边都得到适合的设计，资料更新时交易库也不会互相矛盾。",
+    "Daily entry needs each fact stored once, while analysis needs speed. Separating them gives each a suitable design, and updates do not create contradictions in the live database."
+   ],
+   [
+    "按建议修改交易库，由代理商核对资料",
+    "Change the live database as proposed and have agents check the details",
+    "报表会变快，但代理商资料一改，就要同时更新大量记录，漏改便互相矛盾，事后核对也很费力。",
+    "The report would speed up, but one change to an agent would mean updating many records. Missed ones would contradict each other, and checking afterward takes much effort."
+   ],
+   [
+    "把交易库的 14 张表合并为一张大表",
+    "Merge the 14 tables of the live database into one large table",
+    "合并后不用连接，却把重复推到极端，录入和更新都容易出错，不适合日常交易。",
+    "One table removes the joins but takes repetition to the extreme. Entry and updates become error-prone, which does not suit daily transactions."
+   ],
+   [
+    "取消月度报表，由各部门直接查交易库",
+    "Drop the monthly report and let departments query the live database",
+    "分散查询会加重交易库的负担，各部门的算法也可能不同，管理层仍需要统一的报表。",
+    "Scattered queries would load the live database further, and each department might calculate differently. Management still needs one consistent report."
+   ]
+  ],
+  "refs": [
+   "EA",
+   "COBIT"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "c",
+  "d": 6,
+  "l": 2,
+  "zh": "电影节主办方的票务程序使用云端托管数据库。供应商通知，下月会把数据库引擎升级到新的大版本。主办方最应做什么？",
+  "en": "A film festival's ticketing program runs on a managed cloud database. The provider gives notice that it will upgrade the database engine to a new major version next month. What is it MOST important for the festival organizer to do?",
+  "opts": [
+   [
+    "在测试环境验证票务程序能否配合新版",
+    "Test the ticketing program against the new version in a test environment",
+    "引擎升级由供应商执行，程序和数据却由客户负责。新版可能改变查询结果或停用旧功能，只有客户自己能验证票务程序是否正常。",
+    "The provider carries out the engine upgrade, but the program and data belong to the customer. A new version may change query results or drop old functions, and only the customer can verify its own program."
+   ],
+   [
+    "请供应商书面保证票务程序不受影响",
+    "Ask the provider for written assurance that the program is unaffected",
+    "供应商不了解客户自己编写的程序，难以作出这种保证。它能提供的是新版的变动说明。",
+    "The provider does not know the customer's own program and can hardly promise this. What it can supply is a list of changes in the new version."
+   ],
+   [
+    "由主办方的工程师自行安装引擎新版本",
+    "Have the organizer's engineers install the new engine version themselves",
+    "托管服务的引擎由供应商维护，客户一般没有安装权限。客户的工作是准备自己的程序。",
+    "In a managed service the provider maintains the engine, and customers normally cannot install it. The customer's task is to prepare its own program."
+   ],
+   [
+    "等升级完成以后，再处理出现的故障",
+    "Wait until the upgrade is complete and then deal with any failures",
+    "升级后才发现不兼容，售票便会中断。已有一个月的通知期，应在事前测试。",
+    "Finding an incompatibility after the upgrade would interrupt ticket sales. With a month of notice, testing should come first."
+   ]
+  ],
+  "refs": [
+   "CLOUD",
+   "SDLC"
+  ]
+ }
+]

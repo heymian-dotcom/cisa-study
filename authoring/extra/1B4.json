@@ -1,0 +1,292 @@
+[
+ {
+  "o": "a",
+  "d": 1,
+  "l": 2,
+  "zh": "铁路货运公司的审计部买了一套分析工具，内附 260 个现成测试。审计师下周开始检查燃油采购，应怎样选用这些测试？",
+  "en": "The audit department of a rail freight company has bought an analytics tool with 260 built-in tests. An audit of fuel purchasing starts next week. How should the auditor choose among the tests?",
+  "opts": [
+   [
+    "选出能回应燃油采购主要风险的测试",
+    "Pick the tests that address the main fuel purchasing risks",
+    "测试要回答审计问题，例如有没有虚报加油量。由风险选测试，结果才用得上。手上有数据，只说明测试做得到，不说明值得做。",
+    "A test should answer an audit question, such as whether fuel quantities were overstated. Starting from risk makes the results useful. Having the data on hand shows only that a test can be run, not that it is worth running."
+   ],
+   [
+    "全部运行一次，再从例外最多的测试入手",
+    "Run every test and begin with those showing the most exceptions",
+    "例外多少取决于筛选条件的宽窄，不代表风险高低。260 个测试一起运行，会留下大量与燃油无关的项目要追查。",
+    "The number of exceptions depends on how wide the criteria are, not on how serious the risk is. Running all 260 tests would leave many items to chase that have nothing to do with fuel."
+   ],
+   [
+    "选出现有数据已经足够运行的测试",
+    "Pick the tests that the data already on hand can support",
+    "数据是否齐备，是定下问题之后才安排的事。以手上的数据为起点，需要另外取数的重要风险就会被略过。",
+    "Data availability is worked out after the question is set. Starting from what is on hand means that major risks needing other data would be skipped."
+   ],
+   [
+    "选出同业审计部门最常使用的测试",
+    "Pick the tests that audit teams in the industry use most",
+    "同业做法可以用来检查有没有遗漏，但各公司的流程和风险不同，不能代替对本公司的风险评估。",
+    "Industry practice can help to spot omissions, but processes and risks differ between companies. It does not replace an assessment of this company’s risks."
+   ]
+  ],
+  "refs": [
+   "ITAF1203"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 2,
+  "zh": "会展公司的付款明细，笔数和金额合计都与系统及总账一致。审计师要检查有没有提前付款，但日期字段在取数时转换过格式。接下来最应做什么？",
+  "en": "The record count and total of a payment file at an exhibition company agree with the system and the general ledger. The auditor will test for early payments, but the date fields were converted during extraction. What is the BEST next step?",
+  "opts": [
+   [
+    "抽取若干行，与原始单据上的日期核对",
+    "Compare the dates in a sample of rows with source documents",
+    "笔数和金额一致只证明文件完整，不能说明日期没有变形，例如日和月对调。追查原始单据，直接检验这次测试所依赖的字段。",
+    "Matching counts and totals show that the file is complete. They say nothing about distorted dates, such as a swapped day and month. Tracing rows to source documents checks the very field that this test relies on."
+   ],
+   [
+    "再核对一次笔数，确认文件没有遗漏",
+    "Reconcile the record count again to confirm that nothing is missing",
+    "完整性已经由笔数和合计证明。再做一次得到同样结果，仍不知道日期有没有变错。",
+    "Completeness has already been shown by the count and the total. Repeating the step gives the same answer and still says nothing about the dates."
+   ],
+   [
+    "按日期排序，删去格式异常的记录",
+    "Sort the file by date and delete rows with unusual formats",
+    "排序可以帮助找出异常，但删去记录会令文件不完整，而且日月对调的日期看起来往往很正常。",
+    "Sorting can help to spot oddities, but deleting rows makes the file incomplete. Dates with the day and month swapped also tend to look normal."
+   ],
+   [
+    "直接运行测试，再逐笔追查标出的付款",
+    "Run the test now and follow up each payment it flags",
+    "追查标出的项目能排除误报。日期若已变形，真正提前的付款可能显示为正常，根本不会被标出。",
+    "Following up flagged items removes false positives. If dates were distorted, payments that really were early may look normal and never be flagged."
+   ]
+  ],
+  "refs": [
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 3,
+  "zh": "拍卖行的交易文件比系统报告少 340 笔。IT 人员说，取数时排除了已经取消的交易。审计师接下来最应做什么？",
+  "en": "A file of auction house transactions has 340 fewer records than the system report. IT staff say that canceled transactions were left out during extraction. What should the auditor do next?",
+  "opts": [
+   [
+    "取得这 340 笔，核实是否都属取消交易",
+    "Obtain the 340 records and verify that all were canceled",
+    "解释听来合理，但仍未经证实，差额里可能混有正常交易。这些记录可以取得，直接查证后才知道文件能否使用，取消的交易是否也要测试。",
+    "The explanation sounds reasonable but is unproven, and valid sales may be hidden in the gap. The records are available, so checking them shows whether the file can be used and whether canceled items also need testing."
+   ],
+   [
+    "在底稿记下这项解释，然后开始分析",
+    "Document the explanation and begin the analysis",
+    "记录解释是必要的，但只有口头说法，不足以证明缺少的都是取消交易。",
+    "The explanation should be documented, but a verbal account alone does not prove that every missing record was a canceled sale."
+   ],
+   [
+    "按缺少的比例，放大分析得出的结果",
+    "Scale up the results in proportion to the missing records",
+    "按比例推算适合随机样本。缺少的记录属于特定类别，性质与其余交易不同，放大后的数字没有意义。",
+    "Projection suits a random sample. The missing records belong to one particular class and differ from the rest, so a scaled figure would mean nothing."
+   ],
+   [
+    "在报告中说明，文件不包括这 340 笔",
+    "State in the report that the file excludes the 340 records",
+    "确实无法取得数据时，才需要披露范围限制。这些记录还在系统里，应先取回查证。",
+    "Disclosing a scope limitation is right when data truly cannot be obtained. These records are still in the system and should be retrieved and checked first."
+   ]
+  ],
+  "refs": [
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 3,
+  "l": 2,
+  "zh": "矿业公司三个月前才启用超额付款的自动拦截。审计师输入测试交易，证明拦截有效。要知道今年有没有付出过超额款项，应怎样做？",
+  "en": "A mining company switched on automatic blocking of over-limit payments three months ago. Test transactions show that the block works. How should the auditor find out whether any over-limit payments were made this year?",
+  "opts": [
+   [
+    "用审计软件筛选全年的真实付款",
+    "Filter the full year’s real payments with audit software",
+    "问题问的是已经发生的付款，要看真实记录。测试交易只说明程序现在会怎样反应，说明不了启用之前的九个月或绕过程序的付款。",
+    "The question concerns payments already made, so real records must be examined. Test transactions show how the program reacts now, not what happened before the block existed or outside the program."
+   ],
+   [
+    "在程序副本中输入更多超额交易",
+    "Enter more over-limit transactions in the program copy",
+    "增加测试交易可以检验更多边界情况，例如刚好等于限额，但对象仍是程序逻辑，看不到过去的付款。",
+    "More test transactions would cover more boundary cases, such as an amount equal to the limit. They still examine program logic and reveal no past payments."
+   ],
+   [
+    "在生产系统设虚拟单位提交付款",
+    "Submit payments through a dummy entity in production",
+    "整体测试能检验正在运行的程序，但提交的是虚拟交易，回答不了真实款项有没有超额。",
+    "An integrated test facility examines the live program, but it uses dummy transactions and cannot tell whether real payments exceeded the limit."
+   ],
+   [
+    "比较程序副本与生产系统的版本",
+    "Compare the version of the copy with the one in production",
+    "版本一致才能把测试结果套用到生产系统，这有助于证明拦截现在有效，与年初的付款没有关系。",
+    "Matching versions let the test result be applied to production. That supports the claim that the block works today and says nothing about payments made earlier in the year."
+   ]
+  ],
+  "refs": [
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 1,
+  "zh": "与在程序副本中运行测试数据相比，整体测试的主要优点是什么？",
+  "en": "What is the MAIN advantage of an integrated test facility over running test data in a copy of the program?",
+  "opts": [
+   [
+    "检验的是生产环境实际运行的程序",
+    "It examines the program actually running in production",
+    "虚拟单位设在生产系统中，虚拟交易经过正式程序，不必再证明副本与生产版本相同。代价是要防止虚拟交易混入正式报表。",
+    "The dummy entity sits in the live system, so its transactions pass through the real program and no proof is needed that a copy matches production. The price is that dummy items must be kept out of official reports."
+   ],
+   [
+    "能重新计算机构全年的真实交易",
+    "It recalculates the organization’s real transactions for the year",
+    "用真实数据重算是平行模拟的做法。整体测试处理的是审计师设计的虚拟交易。",
+    "Recalculating real data is what parallel simulation does. An integrated test facility processes dummy transactions designed by the auditor."
+   ],
+   [
+    "虚拟交易不会影响机构的正式报表",
+    "Its dummy transactions pose no threat to official reports",
+    "这一点正好相反。副本与正式数据分开，整体测试的虚拟交易却在生产系统内，必须标识和隔离。",
+    "The reverse is true. A copy is separate from live data, while the dummy transactions of an integrated test facility are in production and must be marked and isolated."
+   ],
+   [
+    "省去预先设计正确和错误交易的工作",
+    "It avoids the work of designing valid and invalid transactions",
+    "两种技术都要由审计师自编交易，并预先算好应有的结果，这项工作没有省去。",
+    "Both techniques need transactions made up by the auditor, with expected results worked out beforehand. That effort is not avoided."
+   ]
+  ],
+  "refs": [
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 3,
+  "zh": "租车平台的审计师向开发人员取得计费模块的代码，稍加改写后，用来重算 9 万张真实账单，结果全部一致。这项测试最大的弱点是什么？",
+  "en": "An auditor at a car rental platform obtains the billing module’s code from the developers, adapts it slightly and recalculates 90,000 real bills. Every result matches. What is the GREATEST weakness of this test?",
+  "opts": [
+   [
+    "两套程序可能含有相同的错误",
+    "Both programs may contain the same errors",
+    "平行模拟靠独立编写的程序发现差异。代码同出一源，公式若有错，两边会一起错，结果一致也证明不了账单正确。应按批准的收费规则自行编写。",
+    "Parallel simulation finds differences because the auditor’s program is written independently. With shared code, a wrong formula is wrong on both sides, so a match proves little. The auditor should build from the approved pricing rules."
+   ],
+   [
+    "重算时没有加入格式错误的账单",
+    "The recalculation included no bills with invalid formats",
+    "输入错误格式是测试数据的用途，用来看程序会否拒绝。平行模拟的目的是核对真实账单的计算。",
+    "Invalid formats belong in a test data exercise, which shows whether a program rejects them. Parallel simulation is meant to check calculations on real bills."
+   ],
+   [
+    "重算在账单发出以后才进行",
+    "The recalculation took place after the bills had been sent",
+    "事后重算会迟一些发现错误，但仍能查出并更正。只要重算程序独立，结论就有价值。",
+    "Checking afterward finds errors later, yet they can still be corrected. The conclusion would have value as long as the auditor’s program was independent."
+   ],
+   [
+    "开发人员因此知道了审计的方法",
+    "The developers now know which method the auditor used",
+    "开发人员知道方法，不会改变 9 万张已经发出的账单。真正的问题在于审计师的计算没有独立来源。",
+    "Knowing the method does not change 90,000 bills already issued. The real problem is that the auditor’s calculation has no independent basis."
+   ]
+  ],
+  "refs": [
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 3,
+  "zh": "百货公司的审计部编写脚本，每周找出异常的员工折扣。营运部觉得很有用，请审计部长期运行，并负责追查和关闭每个警报。审计部最应怎样做？",
+  "en": "The audit department of a department store wrote a script that finds unusual staff discounts each week. Operations finds it useful and asks audit to run it permanently and to investigate and close every alert. What should audit do?",
+  "opts": [
+   [
+    "把脚本交给营运部使用，日后测试成效",
+    "Hand the script to operations and later test how well it works",
+    "日常查找并处理异常，属于管理层的持续监控。交出脚本后，流程多了一道自己的控制，审计部也能客观评价它。",
+    "Finding and handling exceptions day to day is management’s continuous monitoring. Once operations owns the script, the process gains a control of its own and audit can evaluate it objectively."
+   ],
+   [
+    "答应请求，改由另一名审计师审计营运部",
+    "Agree and have a different auditor review operations in future",
+    "换人可以处理个别审计师的利益冲突。这里是整个部门承担了营运工作，由哪名审计师评价都不够客观。",
+    "Switching people can resolve one auditor’s conflict. Here the whole department would be doing operations work, so no auditor in it could evaluate that work objectively."
+   ],
+   [
+    "停用脚本，避免影响审计部的客观性",
+    "Retire the script so that audit’s objectivity is not affected",
+    "客观性是合理的顾虑，但问题在于由谁运行和处理警报。停用有用的脚本，异常折扣就没有人发现。",
+    "Objectivity is a fair concern, but it depends on who runs the script and handles the alerts. Retiring a useful script would leave unusual discounts undetected."
+   ],
+   [
+    "答应请求，每季度向审计委员会汇报警报",
+    "Agree and report the alerts to the audit committee each quarter",
+    "汇报能提高透明度，却没有改变审计部代替管理层执行控制的事实。",
+    "Reporting adds transparency but does not change the fact that audit would be operating a control in management’s place."
+   ]
+  ],
+  "refs": [
+   "ITAF1003",
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 6,
+  "l": 2,
+  "zh": "审计师用获批的 AI 工具审阅 600 份供应商合同，工具指出其中 14 份没有数据保护条款。写成审计发现之前，最应做什么？",
+  "en": "An auditor uses an approved AI tool to review 600 supplier contracts. The tool reports that 14 of them have no data protection clause. What should the auditor do before writing a finding?",
+  "opts": [
+   [
+    "查阅 14 份原合同，并抽查没有标出的合同",
+    "Read the 14 contracts and spot-check some that were not flagged",
+    "原合同才是证据。逐份查阅可以排除误报，例如条款写在附件里。抽查其余合同，则可以知道工具有没有漏报。",
+    "The contracts themselves are the evidence. Reading them removes false positives, such as a clause placed in an appendix. Checking some of the others shows whether the tool missed any."
+   ],
+   [
+    "请工具逐份说明，为何判断合同缺少条款",
+    "Ask the tool to explain its judgment on each contract",
+    "解释有助于了解工具怎样判断，但仍出自同一工具，可能把错误说得很有道理，不能代替原合同。",
+    "An explanation helps in understanding the tool, but it comes from the same source and can make an error sound convincing. It does not replace the contract."
+   ],
+   [
+    "用同一工具再审阅一次，比较两次的结果",
+    "Run the same tool again and compare the two results",
+    "重复运行可以看出结果是否稳定。工具若每次都忽略附件，两次结果会一样错。",
+    "A second run shows whether results are stable. If the tool ignores appendices every time, both runs will be wrong in the same way."
+   ],
+   [
+    "请采购部书面确认 14 份合同缺少条款",
+    "Have purchasing confirm in writing that the 14 clauses are missing",
+    "采购部可以补充背景，但审计师手上已有合同，直接查阅所得的证据更可靠。",
+    "Purchasing can add background, but the auditor already has the contracts. Reading them directly gives more reliable evidence."
+   ]
+  ],
+  "refs": [
+   "ITAF1205",
+   "AI_GOV"
+  ]
+ }
+]

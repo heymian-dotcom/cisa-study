@@ -1,0 +1,303 @@
+[
+ {
+  "f": "T",
+  "o": "a",
+  "d": 1,
+  "l": 2,
+  "zh": "博物馆的目标是让访客一次完成网上预约。IT 每月报告服务器可用率 99.9%，达到目标，但有 35% 的访客中途放弃，改为到现场购票。审计师应怎样评价？",
+  "en": "A museum wants visitors to be able to complete an online booking in one attempt. IT reports server availability of 99.9% each month, which meets its target, yet 35% of visitors give up midway and buy tickets at the door. How should the auditor assess this?",
+  "opts": [
+   [
+    "现有指标没有衡量预约目标是否实现",
+    "The present measure does not show whether the booking goal is met",
+    "目标是访客能完成预约，应有完成率之类的结果指标。服务器全年开着，流程仍可能难用或出错。可用率可以保留，但不能代替结果指标。把可用率目标提得更高，访客还是会放弃。",
+    "The goal is a completed booking, so a result such as the completion rate has to be measured. Servers can run all year while the process is confusing or faulty. Availability may stay as a supporting measure, but raising its target would not keep visitors from giving up."
+   ],
+   [
+    "可用率目标定得太低，应提高到 99.99%",
+    "The availability target is too low and should rise to 99.99%",
+    "停机是访客放弃的主要原因时，提高可用率才有帮助。99.9% 的可用率解释不了三成半的人放弃。",
+    "A higher target helps when downtime is what drives visitors away. Availability of 99.9% cannot explain why more than a third give up."
+   ],
+   [
+    "可用率的数据有误，应重新收集再计算",
+    "The availability data is wrong and should be collected again",
+    "数据来源可疑时，应重新核对。服务器正常运行与访客放弃可以同时成立，两者并不矛盾。",
+    "Data should be checked again when its source is doubtful. Running servers and visitors who give up can both be true, so there is no contradiction."
+   ],
+   [
+    "放弃预约属于市场问题，与 IT 绩效无关",
+    "Abandoned bookings are a marketing matter unrelated to IT performance",
+    "票价或宣传可能影响访客来不来。已经开始预约却没有完成，很可能与系统流程有关，IT 不能置身事外。",
+    "Prices or promotion may affect whether people come. Visitors who start and do not finish may well be stopped by the system, so IT is involved."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "f": "A",
+  "o": "b",
+  "d": 2,
+  "l": 2,
+  "zh": "太阳能电站用“已停止厂商支持的控制器数量”作为关键风险指标，现在要决定达到多少就必须上报。门槛最应依据什么来定？",
+  "en": "A solar farm uses the number of controllers no longer supported by their maker as a key risk indicator. It must now decide what number triggers escalation. What should the threshold be based on?",
+  "opts": [
+   [
+    "管理层就这项风险批准的容忍度",
+    "The tolerance management has approved for this risk",
+    "关键风险指标用来提示风险正在接近可以接受的界限，所以门槛要从容忍度推出，并留出行动时间。去年的数字只是现况，现况本身可能已经不可接受。",
+    "A key risk indicator warns that risk is nearing the acceptable limit, so the trigger is derived from tolerance, with time left to act. Last year's figure merely describes the situation, which may already be unacceptable."
+   ],
+   [
+    "去年各月控制器数量的平均值",
+    "The average monthly number of controllers last year",
+    "历史数字可以作为基线，用来看趋势。以它为门槛，等于假设去年的风险水平可以接受。",
+    "Past figures serve as a baseline for judging trends. Using them as the trigger assumes that last year's level of risk was acceptable."
+   ],
+   [
+    "同类电站公布的控制器数量",
+    "The number of such controllers reported by similar farms",
+    "同业数字说明相对位置。别的电站规模和防护不同，它们能接受的数量不一定适合自己。",
+    "Peer figures show relative position. Other farms differ in size and protection, so what they accept may not suit this one."
+   ],
+   [
+    "监控工具出厂时预设的警报值",
+    "The alert value preset in the monitoring tool",
+    "预设值方便启动监控。厂商不了解电站愿意承担多少风险，预设值只能作临时参考。",
+    "A preset value makes it easy to start monitoring. The toolmaker does not know how much risk the farm will accept, so it can only be a stopgap."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "RISK_FRAMEWORKS"
+  ]
+ },
+ {
+  "f": "A",
+  "o": "c",
+  "d": 4,
+  "l": 2,
+  "zh": "律师事务所去年有 70% 的 IT 请求当天解决，今年的目标是 90%，实际做到 82%。同行平均是 75%。怎样解读这个结果最准确？",
+  "en": "Last year a law firm resolved 70% of IT requests on the same day. This year's target was 90%, and the result was 82%. The average among peers is 75%. Which reading of the result is MOST accurate?",
+  "opts": [
+   [
+    "有进步，也高于同行，但没有达到自己的目标",
+    "It improved and beats its peers but missed its own target",
+    "82% 高于 70% 的基线，说明有进步；高于 75% 的基准，说明位置不错；低于 90%，说明还没有满足事务所自己的需要。三种比较回答不同的问题，不能互相代替。",
+    "At 82%, the firm is above its 70% baseline, so it improved, and above the 75% benchmark, so it compares well. It is below 90%, so its own need is unmet. The three comparisons answer different questions and cannot stand in for one another."
+   ],
+   [
+    "已经高于同行平均，因此可以视为达到目标",
+    "It is above the peer average, so the target can be considered met",
+    "同行平均只说明相对位置。目标来自事务所自己的业务需要，胜过同行不等于满足需要。",
+    "The peer average shows relative position only. The target reflects the firm's own needs, and beating others does not mean those needs are met."
+   ],
+   [
+    "没有达到目标，说明今年的改进措施没有效果",
+    "It missed the target, so this year's improvement efforts failed",
+    "与基线相比提高了 12 个百分点，措施很可能有作用。没有达标说明还不够，不是完全无效。",
+    "The result rose 12 points above the baseline, so the efforts probably helped. Missing the target means they were not enough, not that they did nothing."
+   ],
+   [
+    "目标高出同行太多，应当把它调低到 75%",
+    "The target is far above peers and should be lowered to 75%",
+    "目标脱离业务需要或无法做到时，可以检讨。仅仅因为高于同行便调低，会放弃本来需要的服务水平。",
+    "A target may be reviewed if it no longer fits business needs or cannot be reached. Lowering it just because peers do less gives up a service level the firm wanted."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "ITSM"
+  ]
+ },
+ {
+  "f": "B",
+  "o": "c",
+  "d": 3,
+  "l": 3,
+  "zh": "出版社的 IT 平衡计分卡显示，员工培训时数连跌三季，变更失败率其后开始上升，用户满意度和收入目前仍然良好。管理层最应得出什么结论？",
+  "en": "A publisher's IT balanced scorecard shows that staff training hours have fallen for three quarters and that the change failure rate has since begun to rise. User satisfaction and revenue are still good. What should management conclude?",
+  "opts": [
+   [
+    "用户满意度日后可能转差，应及早处理",
+    "User satisfaction may decline later, so action is needed early",
+    "计分卡的角度互相影响。能力不足会令变更出错，出错增多才会影响用户，最后影响收入。前面的指标已经转差，等到满意度下跌才行动就晚了。",
+    "The perspectives influence one another. Weaker skills lead to failed changes, more failures reach users, and revenue follows. The leading measures have already turned, and waiting for satisfaction to fall would be too late."
+   ],
+   [
+    "用户仍然满意，说明现有表现无须理会",
+    "Users are still satisfied, so nothing needs attention",
+    "满意度反映的是已经发生的服务。只看它，会错过计分卡提早给出的警讯。",
+    "Satisfaction reflects service already delivered. Looking at it alone ignores the early warning that the scorecard provides."
+   ],
+   [
+    "各角度的走势不同，说明数据可能有误",
+    "The perspectives move differently, so the data may be wrong",
+    "数据可疑时应核对来源。各角度变化有先后，短期内走势不同很正常，本身不表示出错。",
+    "Sources should be checked when data looks doubtful. The perspectives change at different times, so short-term differences are normal and not a sign of error."
+   ],
+   [
+    "收入没有下降，因此培训可以继续削减",
+    "Revenue has not fallen, so training can be cut further",
+    "削减培训可以在短期内省钱。收入通常最后才反映能力下降，这时已经有变更失败增多的迹象。",
+    "Cutting training saves money in the short run. Revenue is usually the last to reflect weaker skills, and failed changes are already increasing."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "f": "B",
+  "o": "d",
+  "d": 5,
+  "l": 3,
+  "zh": "电信公司规定，只有事先公布的停机才不计入可用率。某月共 720 小时，停机 14.4 小时，其中 10.8 小时事后才改列为计划内停机。IT 报告可用率为 99.5%。按规定重算，应是多少？",
+  "en": "A telecom operator excludes downtime from its availability figure only if the downtime was announced in advance. In a 720-hour month, service was down for 14.4 hours, of which 10.8 hours were relabeled as planned after the event. IT reports 99.5% availability. What is the correct figure under the rule?",
+  "opts": [
+   [
+    "98.0%",
+    "98.0%",
+    "事后改列的 10.8 小时没有事先公布，应当计入。停机 14.4 ÷ 720 = 2.0%，可用率是 98.0%。报告的 99.5% 只计算了余下的 3.6 小时，掩盖了四分之三的停机。",
+    "The 10.8 hours were not announced in advance and must be counted. Downtime is 14.4 ÷ 720 = 2.0%, which leaves 98.0%. The reported 99.5% counted only the other 3.6 hours and hid three quarters of the downtime."
+   ],
+   [
+    "98.5%",
+    "98.5%",
+    "这只扣除了改列的 10.8 小时，即 10.8 ÷ 720 = 1.5%，却漏掉了原本就要计入的 3.6 小时。",
+    "This deducts only the relabeled 10.8 hours, or 10.8 ÷ 720 = 1.5%. It leaves out the 3.6 hours that had to be counted in any case."
+   ],
+   [
+    "99.5%",
+    "99.5%",
+    "这是 IT 的算法，只计入 3.6 小时，即 3.6 ÷ 720 = 0.5%。事后改列不符合事先公布的规定。",
+    "This is IT's method, which counts just 3.6 hours, or 3.6 ÷ 720 = 0.5%. Relabeling after the event does not meet the rule on advance notice."
+   ],
+   [
+    "97.5%",
+    "97.5%",
+    "这是把 3.6 小时重复计算，变成 18 ÷ 720 = 2.5%。14.4 小时已经是全部停机时间。",
+    "This counts the 3.6 hours twice, giving 18 ÷ 720 = 2.5%. The 14.4 hours already include all downtime."
+   ]
+  ],
+  "refs": [
+   "ITAF1205",
+   "ITSM"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "d",
+  "d": 6,
+  "l": 2,
+  "zh": "酒店集团打算用生成式 AI 把 IT 绩效数据写成月度摘要，供高级管理层决策。启用之前，最重要的控制是什么？",
+  "en": "A hotel group plans to use generative AI to turn IT performance data into a monthly summary on which senior management will base decisions. Which control is MOST important before it is put into use?",
+  "opts": [
+   [
+    "重要结论可以追回原始数据，并由人核对",
+    "Key conclusions can be traced to source data and are checked by a person",
+    "生成式 AI 可能写出通顺但不正确的内容，管理层又会据此作决定。能追回数据并由人核对，才能在发送前发现错误。注明由 AI 产生只提醒读者，没有查出错误。",
+    "Generative AI can produce fluent text that is wrong, and management will act on it. Traceability and a human check catch errors before the summary goes out. A label that AI wrote it warns readers but finds nothing."
+   ],
+   [
+    "每份摘要都注明内容由人工智能工具产生",
+    "Every summary states that it was produced by an AI tool",
+    "注明来源可以增加透明度，值得去做。读者仍无法知道哪个数字或结论是错的。",
+    "A label adds transparency and is worth having. Readers still cannot tell which figure or conclusion is wrong."
+   ],
+   [
+    "每月由服务商更新模型，以保持文字流畅",
+    "The vendor updates the model monthly to keep the writing fluent",
+    "更新可能改善文字，也可能令输出改变，因此需要测试。流畅的文字不等于准确的内容。",
+    "Updates may improve the wording but may also change the output, so they need testing. Fluent writing is not the same as accurate content."
+   ],
+   [
+    "把摘要的篇幅限制在一页，方便高层阅读",
+    "The summary is limited to one page for busy executives",
+    "篇幅适中有助于高层抓住重点，符合按读者设计报告的做法。它没有处理内容可能出错的风险。",
+    "A short report suits executives and fits the idea of designing for the reader. It does not deal with the risk that the content is wrong."
+   ]
+  ],
+  "refs": [
+   "AI_GOV",
+   "COBIT"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "a",
+  "d": 1,
+  "l": 2,
+  "zh": "制药实验室的目标是按期向监管机构提交新药数据。管理层正在分别列出成功因素和各类指标。哪一项属于关键成功因素？",
+  "en": "A pharmaceutical laboratory's goal is to submit new drug data to the regulator on time. Management is listing success factors and measures separately. Which item is a critical success factor?",
+  "opts": [
+   [
+    "各试验中心能及时交齐可用的数据",
+    "Trial sites deliver complete, usable data promptly",
+    "关键成功因素是目标要实现就必须做好的事，本身不是度量。数据交不齐，便无法按期提交。确定它之后，才能选出衡量它的指标，例如每周核对完成的比例。",
+    "A critical success factor is something that must go right for the goal to be met and is not itself a measurement. Without the data, submission cannot be on time. Once it is identified, measures such as the weekly share of checked data can be chosen."
+   ],
+   [
+    "全年按期提交的申报所占的比例",
+    "Share of the year's submissions filed on time",
+    "这衡量目标最后有没有达到，事后才知道，是关键目标指标。",
+    "This shows whether the goal was finally met and is known only afterward, which makes it a key goal indicator."
+   ],
+   [
+    "每周按计划核对完的数据所占比例",
+    "Share of data checked on schedule each week",
+    "这衡量过程做得好不好，能提早看出进度，是关键绩效指标。",
+    "This measures how well the process is running and gives an early view of progress, which makes it a key performance indicator."
+   ],
+   [
+    "负责核对数据的人员空缺数目的变化",
+    "Change in the number of vacant data-checking posts",
+    "空缺增加，延误的可能便上升。它用来提示风险，是关键风险指标。",
+    "As vacancies rise, a delay becomes more likely. The figure signals risk, which makes it a key risk indicator."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "b",
+  "d": 5,
+  "l": 2,
+  "zh": "物业公司按关闭工单的数量给服务台发奖金。三个月内，关闭数量增加四成，租户因同一问题再次求助的电话却增加一倍。最应增加哪项指标？",
+  "en": "A property manager pays its help desk a bonus based on the number of tickets closed. Within three months, closures rose 40%, but calls from tenants about the same problem doubled. Which measure would be the BEST addition?",
+  "opts": [
+   [
+    "关闭后因同一问题重新打开的工单比例",
+    "Share of closed tickets reopened for the same problem",
+    "奖金促使员工先关单，问题却没有解决。重开比例直接显示关闭的质量，与数量一起考核，就不能靠草率关单取得好成绩。",
+    "The bonus rewards closing tickets whether or not the problem is solved. The reopening rate shows the quality of closure directly, and judged together with volume it removes the gain from closing too soon."
+   ],
+   [
+    "每名员工平均每天处理的工单的数量",
+    "Average number of tickets each employee handles a day",
+    "这有助于安排人手。它同样只看数量，会进一步鼓励员工尽快关单。",
+    "This helps with staffing. Like the bonus, it looks only at volume and would push staff to close tickets even faster."
+   ],
+   [
+    "从收到求助到第一次回应的平均时间",
+    "Average time from a request to the first response",
+    "回应时间反映租户要等多久才有人理会，值得监察。很快回应之后草率关单，这个数字依然好看。",
+    "Response time shows how long tenants wait for attention and is worth monitoring. It still looks good when a quick reply is followed by a careless closure."
+   ],
+   [
+    "服务台每月的人工成本与预算的差额",
+    "Monthly gap between help desk labor cost and budget",
+    "成本差额用于控制开支。它看不出租户的问题有没有解决，也不影响员工关单的做法。",
+    "The gap helps to control spending. It does not show whether problems are solved and does not affect how staff close tickets."
+   ]
+  ],
+  "refs": [
+   "ITSM",
+   "COBIT"
+  ]
+ }
+]

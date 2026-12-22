@@ -332,7 +332,7 @@
   "o": "d",
   "d": 5,
   "l": 3,
-  "zh": "零售集团的行政总裁与审计主管商讨后，仍书面接受以普通快递运送未加密备份磁带的风险。审计主管认为这超出董事会批准的风险容忍度。下一步应怎样做？",
+  "zh": "零售集团的首席执行官与审计主管商讨后，仍书面接受以普通快递运送未加密备份磁带的风险。审计主管认为这超出董事会批准的风险容忍度。下一步应怎样做？",
   "en": "After discussing the matter with the head of audit, the chief executive of a retail group still accepts in writing the risk of sending unencrypted backup tapes by ordinary courier. The head of audit believes this exceeds the risk tolerance approved by the board. What should the head of audit do next?",
   "opts": [
    [
@@ -342,9 +342,9 @@
     "Discussion with top management has not resolved the issue, and the board set the limit in question. Those charged with oversight must judge it. A note in the files alone would leave the board unaware."
    ],
    [
-    "结束跟进，因为行政总裁有权接受风险",
+    "结束跟进，因为首席执行官有权接受风险",
     "Close the item because the chief executive may accept risk",
-    "行政总裁可以在授权范围内接受风险，但这项风险超出了董事会批准的容忍度。",
+    "首席执行官可以在授权范围内接受风险，但这项风险超出了董事会批准的容忍度。",
     "A chief executive may accept risk within delegated limits, but this one exceeds the tolerance the board approved."
    ],
    [

@@ -1,0 +1,342 @@
+[
+ {
+  "f": "T",
+  "o": "b",
+  "d": 2,
+  "l": 2,
+  "zh": "一个体育联盟的会员网站只开放网页端口，防火墙规则也刚经过复核。攻击者仍在网站搜索框输入数据库指令，读走了会员名单。防火墙为什么没有挡住？",
+  "en": "A sports league's member website exposes only the web port, and its firewall rules were recently reviewed. An attacker still typed database commands into the site's search box and read the member list. Why did the firewall not stop this?",
+  "opts": [
+   [
+    "攻击写在请求内容里，防火墙只看连接",
+    "The attack was in the request content, and the firewall sees only connections",
+    "请求的地址、端口和连接状态全都正常，一般网络防火墙没有理由拒绝。要由 WAF 读取请求内容，才能认出并拦下数据库指令。",
+    "The address, port and connection state were all normal, so an ordinary network firewall had no reason to refuse. It takes a WAF, which reads the request itself, to recognize and block database commands."
+   ],
+   [
+    "网页端口没有关闭，让攻击有路可走",
+    "The web port was left open, which gave the attack a way in",
+    "关闭不需要的端口是对的，但会员网站必须开放网页端口。关掉它，会员也进不来。",
+    "Closing unneeded ports is right, but a member website has to keep the web port open. Closing it would shut members out as well."
+   ],
+   [
+    "末尾没有拒绝规则，让攻击漏了过去",
+    "A missing final deny rule let the attack slip through",
+    "末尾的拒绝规则拦的是没有获准的流量。这个请求走的是获准的网页端口，不会轮到它。",
+    "A final deny rule stops traffic that has not been allowed. This request used the permitted web port and would never get to that rule."
+   ],
+   [
+    "防火墙放在网站前面，看不到后面的数据库",
+    "The firewall sits before the site and cannot see the database behind it",
+    "放在网站前面正是应有的位置，恶意请求也确实从这里经过。问题是它读不懂请求的内容。",
+    "In front of the site is the right position, and the malicious request did pass through it. The trouble is that it does not read the content."
+   ]
+  ],
+  "refs": [
+   "OWASP",
+   "ISO27001"
+  ]
+ },
+ {
+  "f": "A",
+  "o": "a",
+  "d": 1,
+  "l": 2,
+  "zh": "一家酒庄的网店服务器中毒后，连续三周把订单资料传到境外地址。防火墙的入站规则很严，出站流量则全部放行。哪项改变最能限制这类损失？",
+  "en": "After a winery's online store server was infected, it sent order data to a foreign address for three weeks. The firewall's inbound rules are strict, but all outbound traffic is allowed. Which change would BEST limit this kind of loss?",
+  "opts": [
+   [
+    "出站只准连到业务所需的地址",
+    "Allow outbound connections only to destinations the business needs",
+    "恶意程序要连回攻击者的服务器，才能传走资料。服务器只能连到支付和物流等获准地址时，这条路就断了，即使中毒也传不出去。",
+    "Malware has to connect back to the attacker's server to send data out. If the store server can reach only approved destinations, such as payment and delivery services, that path is cut even after an infection."
+   ],
+   [
+    "入站再关闭几个较少使用的端口",
+    "Close a few more rarely used inbound ports",
+    "减少入站端口有助于防止入侵。这次的损失发生在入侵之后，数据是经出站连接离开的。",
+    "Fewer inbound ports help to prevent a break-in. This loss came after the break-in, and the data left over an outbound connection."
+   ],
+   [
+    "在防火墙外侧加装入侵检测系统",
+    "Add an intrusion detection system outside the firewall",
+    "检测系统能看到更多攻击尝试并报警，但它不会切断连接，资料仍会继续外传。",
+    "This would reveal more attack attempts and raise alerts, but it does not cut connections, so the data would keep flowing out."
+   ],
+   [
+    "把网店服务器移回内部网络存放",
+    "Move the store server back to the internal network",
+    "网店要给公众访问，放进内部网络会让中毒的服务器更接近其他系统，扩大影响。",
+    "The store has to be open to the public. Placing it on the internal network would bring an infected server closer to other systems and widen the damage."
+   ]
+  ],
+  "refs": [
+   "ISO27001",
+   "NIST_CSF"
+  ]
+ },
+ {
+  "f": "A",
+  "o": "b",
+  "d": 2,
+  "l": 3,
+  "zh": "出版社仍用包过滤路由器作边界防护。为了让员工上网时收到网站回应，规则准许互联网向内部大量端口发送数据包。改用哪类设备最能直接消除这个缺口？",
+  "en": "A publisher still uses a packet filtering router at its boundary. So that staff can receive replies from websites, the rules let the internet send packets to a wide range of internal ports. Which device would MOST directly close this gap?",
+  "opts": [
+   [
+    "状态检测防火墙",
+    "Stateful inspection firewall",
+    "它记住由内部发起的连接，只放行属于这些连接的回应，所以不必长期开放大批端口。包过滤逐个看数据包，分不清回应和主动进来的流量。",
+    "It remembers connections started from inside and admits only replies that belong to them, so a wide range of ports no longer has to stay open. A packet filter judges each packet alone and cannot tell a reply from unsolicited traffic."
+   ],
+   [
+    "Web 应用防火墙",
+    "Web application firewall",
+    "它保护对外网站，检查访客提交的请求内容。这里的缺口在员工上网的回应流量。",
+    "It protects a public website by examining what visitors submit. The gap here concerns replies to staff who are browsing the internet."
+   ],
+   [
+    "网络入侵检测系统",
+    "Network intrusion detection system",
+    "它能看到有人利用这些端口并报警，但端口仍然开放，缺口没有消除。",
+    "It could notice someone using these ports and raise an alert, but the ports would stay open and the gap would remain."
+   ],
+   [
+    "网络准入控制系统",
+    "Network access control system",
+    "它在设备接入内部网络时检查身份和补丁，管不到由互联网发来的数据包。",
+    "It checks identity and patch status when a device joins the internal network. It does not deal with packets arriving from the internet."
+   ]
+  ],
+  "refs": [
+   "ISO27001"
+  ]
+ },
+ {
+  "f": "A",
+  "o": "d",
+  "d": 5,
+  "l": 2,
+  "zh": "一家造船厂的钢板切割控制电脑只运行一个程序，图纸用 U 盘拷入，软件又不能经常更新。哪项控制最能防止恶意程序在上面运行？",
+  "en": "A shipbuilder's steel-cutting controller runs a single program, receives drawings by USB drive and cannot be updated often. Which control would BEST keep malware from running on it?",
+  "opts": [
+   [
+    "只准运行批准程序的允许清单",
+    "An allowlist that permits only approved programs",
+    "这台电脑功能固定，批准一个程序就够。其余程序无论新旧、由哪里带入，都不能启动，也不依赖经常更新特征库。",
+    "The controller has a fixed function, so approving one program is enough. Anything else, new or old and whatever its source, cannot start, and no frequent signature updates are needed."
+   ],
+   [
+    "每日更新特征库的防病毒软件",
+    "Antivirus software with daily signature updates",
+    "特征比对适合能经常更新的办公电脑。这台电脑更新困难，对没见过的恶意程序也认不出来。",
+    "Signature matching suits office computers that can be updated often. This controller cannot, and signatures would also miss malware not seen before."
+   ],
+   [
+    "持续记录程序行为的终端检测",
+    "Endpoint detection that records program behavior",
+    "它适合软件多变的笔记本，能发现异常并协助调查，但恶意程序往往已经运行，才触发告警。",
+    "This suits laptops with changing software and helps to spot and investigate unusual activity, but the malware has usually started running before an alert appears."
+   ],
+   [
+    "在网段入口安装入侵防御系统",
+    "An intrusion prevention system at the segment entrance",
+    "它能拦截经网络进来的攻击。这里的文件由 U 盘带入，根本不经过网段入口。",
+    "It can block attacks arriving over the network. Files here come in on a USB drive and never pass through the segment entrance."
+   ]
+  ],
+  "refs": [
+   "NIST_CSF",
+   "ISO27001"
+  ]
+ },
+ {
+  "f": "B",
+  "o": "a",
+  "d": 1,
+  "l": 2,
+  "zh": "一家渡轮公司的订票网站放在隔离区。防火墙规则准许这台网站服务器连到内部网络的所有主机和端口。审计师最应关注什么？",
+  "en": "A ferry company's booking website is in the DMZ. The firewall lets that web server connect to every host and port on the internal network. What should concern the auditor MOST?",
+  "opts": [
+   [
+    "网站一旦失守，攻击者可直入内网",
+    "If the site is breached, the attacker can move straight inside",
+    "隔离区的作用，是让对外服务器失守时还有一道防火墙挡着。这条规则等于取消了那道防线，应只准连到所需数据库的指定端口。",
+    "A DMZ is meant to leave another firewall in the way when a public server falls. This rule removes that barrier. The server should reach only the database it needs, on the specified port."
+   ],
+   [
+    "互联网用户无需登录就能打开网站",
+    "Internet users can open the site without signing in",
+    "订票网站本来就要让公众访问，所以才放在隔离区。这符合设计，不是规则过宽造成的问题。",
+    "A booking site is supposed to be open to the public, which is why it sits in the DMZ. This is by design and does not result from the broad rule."
+   ],
+   [
+    "内部员工可能经网站向外传送数据",
+    "Staff could send company data out through the site",
+    "那要看由内部网络连到隔离区和互联网的规则。这里过宽的是相反方向的连接。",
+    "That depends on rules for connections from the internal network to the DMZ and the internet. The overly broad rule here covers the opposite direction."
+   ],
+   [
+    "过多的内部连接会拖慢订票的速度",
+    "Too many internal connections could slow down bookings",
+    "性能可能受影响，但网站不会因为规则宽松就建立更多连接。安全后果比这个严重得多。",
+    "Performance matters, but the site does not open more connections just because a rule is broad. The security consequence is far more serious."
+   ]
+  ],
+  "refs": [
+   "ISO27001",
+   "PCI_DSS"
+  ]
+ },
+ {
+  "f": "B",
+  "o": "e",
+  "d": 6,
+  "l": 3,
+  "zh": "审计师在律师事务所的防火墙里发现，八个月前为供应商临时开放的规则仍准许任意来源连接。管理员当场把它删除。审计师接下来最应做什么？",
+  "en": "In a law firm's firewall, an auditor finds that a temporary rule opened for a vendor eight months ago still allows connections from any source. The administrator deletes it on the spot. What should the auditor do NEXT?",
+  "opts": [
+   [
+    "查明为何到期未删，期间有无异常连接",
+    "Find out why it was not removed and whether it was misused meanwhile",
+    "删除只堵住这一处。规则开放了八个月，可能已被利用，其他临时规则也可能同样没人跟进。查清原因和影响，才能提出有效的建议。",
+    "Deleting the rule closes one hole. It was open for eight months and may have been used, and other temporary rules may have been forgotten the same way. Cause and effect are needed for a useful recommendation."
+   ],
+   [
+    "问题已经解决，不必写进审计报告",
+    "Leave it out of the report because the problem is solved",
+    "已整改可在报告中注明，但发现仍要记录。不写出来，管理层就不知道到期清理的机制失灵。",
+    "The report can note that the rule was removed, but the finding still belongs there. Otherwise management will not learn that expired rules are not being cleared."
+   ],
+   [
+    "请管理员先恢复规则，保留现场证据",
+    "Have the administrator restore the rule to preserve the evidence",
+    "先前导出的配置已是证据。为了取证重新开放任意来源的连接，会让事务所再次暴露在风险中。",
+    "The configuration exported earlier is already evidence. Reopening access from any source for the sake of evidence would expose the firm again."
+   ],
+   [
+    "建议今后的临时规则改由审计师批准",
+    "Recommend that auditors approve temporary rules from now on",
+    "临时规则确实需要审批和到期日，但批准属于管理层的职责。审计师参与会损害日后检查时的独立性。",
+    "Temporary rules do need approval and an expiry date, but approving them is management's job. An auditor who took part would lose independence in later reviews."
+   ]
+  ],
+  "refs": [
+   "ITAF1205",
+   "ITAF1204"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "b",
+  "d": 3,
+  "l": 3,
+  "zh": "证券交易所的委托入口启用了 IPS 拦截。上周成交量急升时，两条按流量异常判断的规则误拦了正常委托，其余规则一直准确。哪项处理最适当？",
+  "en": "A stock exchange runs an IPS in blocking mode at its order gateway. During last week's volume surge, two rules based on unusual traffic blocked legitimate orders. The other rules have been accurate. What is the MOST appropriate response?",
+  "opts": [
+   [
+    "两条规则先改为告警，调准后再拦截",
+    "Set those two rules to alert only until they are tuned",
+    "问题只在两条误报的规则。让它们先告警不拦截，委托不再受阻，仍能看到可疑流量。其余准确的规则继续拦截攻击，保护没有减少。",
+    "Only two rules produce false positives. With those set to alert, orders flow and suspicious traffic stays visible, while the accurate rules keep blocking attacks."
+   ],
+   [
+    "把整台 IPS 换成只会报警的 IDS",
+    "Replace the whole IPS with an IDS that only alerts",
+    "规则普遍不准时，先用 IDS 观察是合理的。这里只有两条有问题，全部换掉会失去当场拦截的能力。",
+    "Starting with an IDS makes sense when rules in general are unproven. Here only two are at fault, and replacing everything gives up the ability to block on the spot."
+   ],
+   [
+    "把会员券商的地址全部列为免检",
+    "Exempt all member brokers' addresses from inspection",
+    "误拦会减少，但券商系统若被入侵，攻击就会从免检的地址长驱直入。",
+    "False blocking would fall, but if a broker's system were compromised, the attack would come in unchecked from an exempt address."
+   ],
+   [
+    "调高两条规则的灵敏度后继续拦截",
+    "Make the two rules more sensitive and keep blocking",
+    "提高灵敏度用来减少漏报。现在的问题是误报，这样做会拦下更多正常委托。",
+    "Greater sensitivity reduces false negatives. The problem here is false positives, so this would block even more legitimate orders."
+   ]
+  ],
+  "refs": [
+   "NIST_CSF"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "c",
+  "d": 4,
+  "l": 2,
+  "zh": "一家建筑设计事务所为减轻 VPN 拥堵，拟让员工电脑在连接公司 VPN 的同时直接上网。这项改动带来的最大风险是什么？",
+  "en": "To ease VPN congestion, an architecture practice plans to let staff computers go straight to the internet while they are connected to the company VPN. What is the GREATEST risk of this change?",
+  "opts": [
+   [
+    "直接上网的流量绕过公司检查",
+    "Direct internet traffic escapes company inspection",
+    "这就是分离隧道。电脑可能从没有检查的上网流量中毒，同时又连着公司内网，恶意程序便有了一条进入内网的路。",
+    "This is split tunneling. The computer can pick up malware from uninspected traffic while it is connected to the internal network, which gives the malware a way in."
+   ],
+   [
+    "发往公司的数据不再受到加密",
+    "Data sent to the company is no longer encrypted",
+    "发往公司的流量仍走 VPN 隧道，加密不变。改变的只是去往互联网的那部分流量。",
+    "Traffic to the company still goes through the encrypted tunnel. Only the traffic bound for the internet changes."
+   ],
+   [
+    "员工登录时不再需要核实身份",
+    "Staff identity is no longer verified at sign-in",
+    "VPN 的认证方式没有改变。有没有多因素认证，要另外检查。",
+    "The way the VPN authenticates people does not change. Whether multifactor authentication is in use is a separate check."
+   ],
+   [
+    "公司 VPN 设备的负荷更加沉重",
+    "The load on the company VPN device becomes heavier",
+    "上网流量不再经过 VPN，负荷会减轻。这正是事务所考虑这项改动的原因。",
+    "Internet traffic no longer passes through the VPN, so the load falls. That is the reason the practice is considering the change."
+   ]
+  ],
+  "refs": [
+   "ISO27001",
+   "ZERO_TRUST"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "d",
+  "d": 5,
+  "l": 2,
+  "zh": "一家酒店集团的 EDR 对一台前台电脑发出高危告警，九天后住客资料外传，才有人打开这条告警。哪项建议最能解决问题？",
+  "en": "A hotel group's EDR raised a high-severity alert on a front desk computer. Nobody opened the alert until guest data was leaked nine days later. Which recommendation BEST addresses the problem?",
+  "opts": [
+   [
+    "指定告警负责人并规定响应时限",
+    "Name who handles alerts and set response times",
+    "工具已经发现问题，缺的是有人处理。明确由谁跟进、多久内回应，告警才能变成行动。换产品或扩大安装都补不上这一环。",
+    "The tool found the problem, but nobody acted. Stating who follows up and how quickly turns alerts into action. A new product or wider installation would not fill that gap."
+   ],
+   [
+    "改用误报率更低的终端检测产品",
+    "Move to an endpoint product with fewer false positives",
+    "告警泛滥令人麻木时，应考虑调校或换产品。这里没有误报过多的迹象，新产品的告警同样会没人看。",
+    "Tuning or replacing the product makes sense when staff are swamped with alerts. Nothing suggests that here, and alerts from a new product would go unread too."
+   ],
+   [
+    "任何告警一出现就自动隔离电脑",
+    "Isolate a computer automatically on every alert",
+    "对准确的高危告警可以考虑自动隔离。所有告警都隔离，一次误报就会让前台无法办理入住。",
+    "Automatic isolation can be considered for reliable high-severity alerts. Applied to every alert, one false positive would stop the front desk from checking guests in."
+   ],
+   [
+    "在尚未覆盖的电脑上补装检测代理",
+    "Install the agent on computers not yet covered",
+    "覆盖率不足时应补装。这台电脑已有代理并发出告警，问题出在告警之后。",
+    "Coverage gaps should be closed where they exist. This computer had the agent and raised the alert, so the failure came afterward."
+   ]
+  ],
+  "refs": [
+   "NIST_CSF",
+   "NIST_IR"
+  ]
+ }
+]

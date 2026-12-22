@@ -1,0 +1,302 @@
+[
+ {
+  "f": "T",
+  "o": "c",
+  "d": 3,
+  "l": 2,
+  "zh": "网上教育公司已改用敏捷开发。旧审计程序要求查看每个阶段的签字文件，现在大多找不到。审计师应怎样调整审计程序？",
+  "en": "An e-learning company has switched to agile development. The old audit program calls for signed documents from each phase, most of which no longer exist. How should the auditor adapt the program?",
+  "opts": [
+   [
+    "保留控制目标，改查敏捷过程留下的记录",
+    "Keep the control objectives and test records that agile work leaves",
+    "需求要确认、代码要复核、测试要通过、上线要批准，这些目标不随方法改变。待办列表、复核和测试记录可以提供同样的证明。",
+    "Requirements must still be confirmed, code reviewed, tests passed and releases approved, whatever the method. Backlog, review and test records can prove the same points."
+   ],
+   [
+    "保留签字要求，请团队补写缺少的文件",
+    "Keep the sign-off requirement and have the team write the missing documents",
+    "事后补写的文件不能证明当时做过什么，还会迫使团队为审计而做文件。先看现有记录能否达到同样目标。",
+    "Documents written afterward do not prove what was done at the time and make the team produce paper for auditors. Existing records should be examined first."
+   ],
+   [
+    "取消开发过程的检查，只测上线后的结果",
+    "Drop checks on the process and test only the results after release",
+    "上线后的测试能找出部分错误，却发现不了未经复核或未获批准的改动，过程控制有没有效仍不清楚。",
+    "Testing after release finds some errors but not changes that skipped review or approval, so the effectiveness of process controls stays unknown."
+   ],
+   [
+    "把没有签字文件直接列为重大控制缺陷",
+    "Report the absence of signed documents as a major deficiency",
+    "没有传统文件只说明记录的形式变了。只有在其他记录也证明不了控制做过时，才构成缺陷。",
+    "Missing traditional documents show only that the form of the record has changed. It is a deficiency only if other records also fail to show that controls operated."
+   ]
+  ],
+  "refs": [
+   "SDLC",
+   "ITAF1205"
+  ]
+ },
+ {
+  "f": "A",
+  "o": "d",
+  "d": 4,
+  "l": 2,
+  "zh": "体育联盟的直播应用只在立项时编制过一次软件物料清单，之后开发人员几乎每周加入新的开源组件。这会带来什么主要风险？",
+  "en": "A sports league's streaming app had a software bill of materials prepared once, when the project was approved. Developers have since added open-source components almost every week. What is the MAIN risk?",
+  "opts": [
+   [
+    "组件爆出漏洞时，查不准应用是否受影响",
+    "When a component flaw is announced, exposure cannot be determined reliably",
+    "物料清单的用处是快速查出哪些系统用了某个组件。清单停留在立项时，后来加入的组件都查不到，应在每次构建时自动更新。",
+    "The purpose of the list is to show quickly which systems use a component. Frozen at approval, it misses everything added since, so it should be regenerated with every build."
+   ],
+   [
+    "自己编写的代码若有漏洞，便无法找出来",
+    "Flaws in the code written in-house can no longer be found",
+    "自己写的代码靠代码复核和静态测试检查，与物料清单是否更新没有关系。",
+    "In-house code is checked by peer review and static testing, whether or not the bill of materials is current."
+   ],
+   [
+    "新组件与旧组件冲突，会令应用经常中断",
+    "New components conflict with old ones and cause frequent outages",
+    "组件之间是否兼容，要靠集成测试和回归测试发现。清单更新了，也不会自动消除冲突。",
+    "Compatibility between components is checked by integration and regression testing. An updated list would not remove a conflict."
+   ],
+   [
+    "开发人员加入组件前，要多花时间写说明",
+    "Developers must spend more time on paperwork before adding components",
+    "清单可以由流水线自动生成，不必人工填写。工作量也属于效率问题，不及漏洞查不清严重。",
+    "The pipeline can generate the list automatically, so no manual writing is needed. Workload is also an efficiency matter, less serious than unknown exposure."
+   ]
+  ],
+  "refs": [
+   "SDLC",
+   "OWASP"
+  ]
+ },
+ {
+  "f": "A",
+  "o": "b",
+  "d": 2,
+  "l": 2,
+  "zh": "博物馆用原型收集藏品系统的需求。策展人每看一版都有新想法，现在已做到第九版，仍没有一份获批的需求。哪项控制最能改善这种情况？",
+  "en": "A museum is using prototypes to gather requirements for a collection system. Curators have new ideas with every version. The team is now on the ninth, and there are still no approved requirements. Which control would BEST improve the situation?",
+  "opts": [
+   [
+    "限定试用轮次，最后一轮后批准需求基线",
+    "Limit the trial rounds and approve a requirements baseline after the last",
+    "原型的目的是弄清需求，总要有结束的时候。约定轮次并形成基线，以后的新想法就要经过变更评估，项目才能推进。",
+    "Prototypes serve to clarify requirements, and that must end at some point. With agreed rounds and a baseline, later ideas go through change assessment and the project can move on."
+   ],
+   [
+    "停用原型，改为逐一访谈来收集需求",
+    "Stop prototyping and collect requirements through interviews",
+    "访谈对象若说不清想要什么，效果会比原型差。问题在于没有收尾的规则，不在原型这个工具。",
+    "Interviews work less well when people cannot describe what they want. The problem is the lack of a rule for closing the work, not the tool."
+   ],
+   [
+    "在第九版上补做安全功能，然后投入使用",
+    "Add security features to the ninth version and put it into use",
+    "需求还没有批准，就拿样品改成正式系统，设计、测试和文档都会缺失，范围也仍然会变。",
+    "Turning the sample into the real system before requirements are approved leaves out design, testing and documentation, and the scope would still keep changing."
+   ],
+   [
+    "每一版原型都完成全部回归测试再展示",
+    "Run full regression tests on every version before showing it",
+    "原型是用来讨论的样品，完整测试只会令每一轮更慢，对需求不断增加没有帮助。",
+    "A prototype is a sample for discussion. Full testing would only slow each round and does nothing about growing requirements."
+   ]
+  ],
+  "refs": [
+   "SDLC"
+  ]
+ },
+ {
+  "f": "B",
+  "o": "b",
+  "d": 1,
+  "l": 3,
+  "zh": "税务机关要开发新的报税系统。税款计算规则由法规写死，但纳税人怎样填报最方便，目前没有人说得清。哪种开发安排最合适？",
+  "en": "A tax agency is building a new filing system. Tax calculation rules are fixed by law, but nobody can yet say what form of data entry would suit taxpayers best. Which development arrangement is MOST suitable?",
+  "opts": [
+   [
+    "计算部分逐阶段批准，填报界面多轮试用",
+    "Phase approvals for the calculations and repeated trials for the interface",
+    "两部分的需求确定程度不同。计算规则稳定而且出错代价高，适合逐阶段批准。界面需求不清，要靠用户多次试用来弄明白。",
+    "The two parts differ in how certain their requirements are. Stable, high-stakes calculations suit approval by phase, while an unclear interface needs repeated trials with users."
+   ],
+   [
+    "整个系统逐阶段批准，编程前确定全部需求",
+    "Phase approvals for the whole system, with every requirement fixed before coding",
+    "计算部分适合这样做。界面需求没有人说得清，硬要先写死，纳税人要到完工时才发现不好用。",
+    "This suits the calculations. Freezing interface requirements that nobody can describe means taxpayers discover the problems only when the system is finished."
+   ],
+   [
+    "整个系统短周期迭代，规则和界面边做边改",
+    "Short iterations for the whole system, refining rules and interface together",
+    "界面可以边做边改。税款规则没有商量余地，迭代的好处不大，反而会令法规要求分散在多轮之中，较难整体核对。",
+    "The interface benefits from refinement. Tax rules leave nothing to negotiate, so iteration adds little and scatters legal requirements over many rounds, making them harder to verify as a whole."
+   ],
+   [
+    "整个系统先做原型，用户满意后直接启用",
+    "A prototype of the whole system, put into use once users are satisfied",
+    "原型有助于弄清界面需求。它通常缺少权限和错误处理，用户满意也不代表可以正式处理税款。",
+    "A prototype helps to clarify the interface. It usually lacks access control and error handling, so user satisfaction does not make it fit to process taxes."
+   ]
+  ],
+  "refs": [
+   "SDLC"
+  ]
+ },
+ {
+  "f": "B",
+  "o": "e",
+  "d": 6,
+  "l": 2,
+  "zh": "酒店集团用 AI 模型建议房价，已运行一年。监控显示可用率 99.9%，响应不到一秒，错误日志为空。审计师最应关注监控缺少什么？",
+  "en": "A hotel group has used an AI model to recommend room rates for a year. Monitoring shows 99.9% availability, responses under one second and an empty error log. Which gap in the monitoring should concern the auditor MOST?",
+  "opts": [
+   [
+    "没有比较建议房价与实际订房结果",
+    "Recommended rates are not compared with actual booking results",
+    "模型可以运行得很顺畅，同时越来越不准。旅客习惯改变后，只有把建议与结果比较，才能发现准确度下降。",
+    "A model can run smoothly while becoming less accurate. When travelers' habits change, only a comparison with actual results reveals the decline."
+   ],
+   [
+    "没有统计员工采用了多少条建议",
+    "The share of recommendations that staff accept is not counted",
+    "采用率低，可能暗示员工不信任模型。但员工也会照单采用错误的建议，采用率高低都不能直接说明房价准不准。",
+    "A low acceptance rate may hint that staff distrust the model. They may also accept wrong advice, so the rate does not show directly whether the prices are sound."
+   ],
+   [
+    "没有把可用率目标提高到 99.99%",
+    "The availability target has not been raised to 99.99%",
+    "可用率已经不错，房价建议晚几分钟影响有限。模型给出错误的建议，才会直接影响收入。",
+    "Availability is already good, and rate advice that arrives a few minutes late does little harm. Wrong advice affects revenue directly."
+   ],
+   [
+    "没有规定错误日志应保存多久",
+    "No retention period is set for the error log",
+    "保存期限关系到日后能否追查故障，应当订明。但日志只记录程序出错，房价建议得不准，不会在里面留下记录。",
+    "Retention matters for later investigation of failures and should be defined. The log records only program errors, though, and an inaccurate rate leaves no entry in it."
+   ]
+  ],
+  "refs": [
+   "AI_GOV"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "d",
+  "d": 5,
+  "l": 2,
+  "zh": "地铁公司的乘客应用连续四次发布前的渗透测试，都发现新功能漏了权限检查，每次都赶在上线前修好。哪项改进最有效？",
+  "en": "Before each of the last four releases of a metro operator's passenger app, penetration testing found new functions without permission checks, and each was fixed just before launch. Which improvement would be MOST effective?",
+  "opts": [
+   [
+    "在需求和设计中写明每项功能的权限规则",
+    "State permission rules for each function in requirements and design",
+    "同一类漏洞反复出现，说明权限一直没有人在设计时考虑。规则在早期写明，开发和测试才有依据，不必每次临近上线再返工。",
+    "The same flaw keeps returning because nobody considers permissions during design. Early rules give developers and testers something to work from and avoid rework just before launch."
+   ],
+   [
+    "把渗透测试改为在每个冲刺结束时进行",
+    "Run penetration tests at the end of every sprint",
+    "提早测试能减少临近上线的压力，比现在好。但它仍然是等漏洞写进程序后才去找，没有解决为什么总是漏做。",
+    "Earlier tests ease the pressure before launch and improve on today. They still look for flaws after they are coded and do not address why the checks keep being missed."
+   ],
+   [
+    "另聘一家公司轮流执行发布前的渗透测试",
+    "Rotate in a second firm for the tests before release",
+    "换人测试可以带来新的视角，适合担心漏洞没有找全的情况。现在漏洞每次都找到了，问题在于不断产生。",
+    "A second firm brings a fresh view when flaws may be going unnoticed. Here they are found every time, and the problem is that they keep being created."
+   ],
+   [
+    "在上线后监控异常访问，再及时修补漏洞",
+    "Monitor unusual access after launch and patch flaws promptly",
+    "上线后监控是必要的后备，能发现漏网的问题。单靠它，乘客资料在修补前已经暴露。",
+    "Monitoring after launch is a necessary backstop for what slips through. Relying on it would expose passenger data before a patch arrives."
+   ]
+  ],
+  "refs": [
+   "SDLC",
+   "OWASP"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "a",
+  "d": 1,
+  "l": 1,
+  "zh": "出版社按 V 模型开发投稿系统，现在正与编辑部确认业务需求。这个阶段应同时准备哪一级测试？",
+  "en": "A publisher is developing a manuscript submission system under the V-model and is now confirming business requirements with its editors. Which level of testing should be prepared at the same time?",
+  "opts": [
+   [
+    "用户验收测试",
+    "User acceptance testing",
+    "V 模型让每个开发阶段对应一级测试。业务需求对应验收测试，趁现在写出验收条件，也能及早看出哪些需求无法验证。",
+    "The V-model pairs each development phase with a test level. Business requirements pair with acceptance testing, and drafting its criteria now also exposes requirements that cannot be verified."
+   ],
+   [
+    "系统集成测试",
+    "Integration testing",
+    "集成测试检查模块之间的数据传递，依据是设计文件，应在设计阶段准备。",
+    "Integration testing checks the data passed between modules. It is based on the design and is prepared in the design phase."
+   ],
+   [
+    "程序单元测试",
+    "Unit testing",
+    "单元测试检查一小段程序，要等详细设计说明每段程序做什么，才写得出来。",
+    "Unit testing checks small pieces of code. It can be written only after detailed design describes what each piece does."
+   ],
+   [
+    "系统压力测试",
+    "Stress testing",
+    "压力测试看负荷超出设计上限时怎样失效，要先有性能设计，不与业务需求这个阶段直接对应。",
+    "Stress testing shows how a system fails beyond its design limit. It depends on performance design and is not the level paired with business requirements."
+   ]
+  ],
+  "refs": [
+   "SDLC"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "e",
+  "d": 6,
+  "l": 3,
+  "zh": "证券交易所的异常交易识别模型每周用新数据自动重新训练，训练完成后立即取代旧版。流程运行稳定，从未中断。最需要增加哪项控制？",
+  "en": "A stock exchange's model for spotting abnormal trades is retrained automatically every week with new data and replaces the old version as soon as training ends. The process is stable and has never been interrupted. Which control is MOST needed?",
+  "opts": [
+   [
+    "新版在独立测试数据上达标后，才可取代旧版",
+    "Replace the old version only after the new one passes on independent test data",
+    "重新训练等于改动系统的规则，新版可能比旧版差。用没有参与训练的数据比较两版，达到门槛才替换，不合格就保留旧版。",
+    "Retraining changes the system's rules, and the new version may be worse. Comparing both on data not used in training and switching only when a threshold is met keeps a poor version out."
+   ],
+   [
+    "每周训练前后，都备份模型和全部训练数据",
+    "Back up the model and all its training data before and after each run",
+    "备份有助于出错后恢复旧版。没有人比较新旧两版的表现，也就不知道什么时候应该恢复。",
+    "Backups help to restore an old version after an error. If nobody compares performance, nobody will know when to restore it."
+   ],
+   [
+    "把重新训练由每周一次，减为每季度一次",
+    "Reduce retraining from once a week to once a quarter",
+    "减少次数会令模型跟不上市场变化，每次替换仍然没有检验，风险只是出现得较少。",
+    "Less frequent training leaves the model behind the market, and every replacement would still go unchecked. The risk would only arise less often."
+   ],
+   [
+    "在训练程序中断时，自动通知值班的工程师",
+    "Alert the engineer on duty automatically if the training job stops",
+    "中断通知保障流程能跑完。流程从未中断，真正没有人看的是训练出来的结果好不好。",
+    "Such alerts make sure the job completes. The job has never stopped, and what nobody checks is whether its results are any good."
+   ]
+  ],
+  "refs": [
+   "AI_GOV",
+   "SDLC"
+  ]
+ }
+]

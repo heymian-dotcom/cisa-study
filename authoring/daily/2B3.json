@@ -1,0 +1,441 @@
+[
+ {
+  "o": "a",
+  "d": 1,
+  "l": 1,
+  "zh": "一家医院的远程门诊以“病人能按约定时间见到医生”为目标。哪项指标最适合作为关键目标指标（KGI）？",
+  "en": "A hospital's telehealth service aims for patients to see a doctor at the agreed time. Which measure is BEST suited as the key goal indicator (KGI)?",
+  "opts": [
+   [
+    "每月按约定时间开始的问诊比例",
+    "Share of consultations that start on time each month",
+    "KGI 事后说明目标达到没有。问诊准时开始的比例直接衡量病人得到的结果，其余指标只反映准备工作或风险。",
+    "A KGI shows afterward whether the goal was met. The share starting on time measures the result patients receive. The others reflect preparation or risk."
+   ],
+   [
+    "按计划完成的视频线路测试比例",
+    "Share of planned video line tests completed",
+    "线路测试是准备过程，做得好会提高准时的机会，属于 KPI。",
+    "Line testing is part of the preparation. Doing it well improves the odds of starting on time, which makes it a KPI."
+   ],
+   [
+    "接受过平台操作培训的医生比例",
+    "Share of doctors trained to use the platform",
+    "培训比例能提早显示准备是否充分，属于 KPI。医生受过训练，病人仍可能要等候。",
+    "Training gives an early sign of readiness and is a KPI. Patients may still wait even if every doctor is trained."
+   ],
+   [
+    "厂商已停止支持的视频终端数量",
+    "Number of video terminals no longer supported by the maker",
+    "终端失去支持会令故障和入侵的可能上升，属于 KRI，不说明本月问诊的结果。",
+    "Unsupported terminals raise the chance of failures and attacks, so this is a KRI. It does not show how consultations went this month."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 1,
+  "l": 2,
+  "zh": "港口希望旺季时九成五的货车在三十分钟内通过闸口。距离旺季还有两个月，管理层想提早知道目标有没有把握达到。最应跟踪哪项指标？",
+  "en": "A port wants 95% of trucks to clear its gates within thirty minutes in peak season. Peak season is two months away, and management wants an early sign of whether the goal is within reach. Which measure is BEST to track?",
+  "opts": [
+   [
+    "旺季前按期完成的闸口压力测试比例",
+    "Share of gate load tests completed on schedule before peak season",
+    "压力测试是达到目标的准备过程，旺季之前就有数据。进度落后时，港口还来得及加快或增加设备。",
+    "Load testing is preparation for the goal and yields data before the season starts. If it falls behind, the port still has time to speed up or add equipment."
+   ],
+   [
+    "旺季期间在三十分钟内放行的货车比例",
+    "Share of trucks cleared within thirty minutes during peak season",
+    "它最直接衡量目标，应作为 KGI 保留。但旺季开始后才有数据，不能提早预警。",
+    "This measures the goal most directly and should be kept as the KGI. Its data arrives only once the season has begun, too late for a warning."
+   ],
+   [
+    "旺季结束后货车司机的满意度评分",
+    "Truck driver satisfaction score after the season ends",
+    "满意度反映使用者的感受，有助于总结经验，但比放行比例来得更迟。",
+    "Satisfaction reflects the users' experience and helps with lessons learned. It arrives even later than the clearance rate."
+   ],
+   [
+    "本年度闸口系统的累计维护支出",
+    "Total maintenance spending on the gate system this year",
+    "支出说明花了多少钱，不能说明系统承受得了旺季的车流。",
+    "Spending shows how much money went out. It does not show whether the system can handle peak traffic."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 2,
+  "l": 1,
+  "zh": "航空公司的信息安全部要选一项关键风险指标（KRI），提早显示越权访问的可能性正在上升。哪一项最合适？",
+  "en": "The information security department of an airline wants a key risk indicator (KRI) that gives early notice of a rising likelihood of unauthorized access. Which is MOST suitable?",
+  "opts": [
+   [
+    "员工离职后仍未停用的账户数量",
+    "Number of accounts still active after employees have left",
+    "这些账户随时可能被人利用，数量上升就表示越权访问的机会增加，所以能提早预警。",
+    "Such accounts can be misused at any time. A growing number means more opportunity for unauthorized access, which gives an early warning."
+   ],
+   [
+    "在两天内完成的权限申请比例",
+    "Share of access requests completed within two days",
+    "它衡量申请流程的速度，属于 KPI。处理得快，不表示批准得当。",
+    "This measures how fast the request process works and is a KPI. Quick handling does not mean that approval was sound."
+   ],
+   [
+    "服务台每月收到的密码重置数量",
+    "Number of password resets handled by the service desk each month",
+    "这个数字主要用来安排人手。员工忘记密码增多，不等于外人更容易进入。",
+    "This figure is mainly used for staffing. More forgotten passwords do not mean outsiders can get in more easily."
+   ],
+   [
+    "安全部本年度培训预算的使用比例",
+    "Share of the department's training budget used this year",
+    "预算使用率说明开支进度，与越权访问的可能性没有直接关系。",
+    "Budget use shows spending progress and has no direct link to the likelihood of unauthorized access."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "RISK_FRAMEWORKS"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 2,
+  "l": 2,
+  "zh": "大学的报告显示，备份任务成功率为 99%，高于 97% 的目标。同一时期，没有纳入备份计划的数据库由 2 个增加到 17 个。审计师应怎样解读？",
+  "en": "A university report shows a backup job success rate of 99% against a target of 97%. Over the same period, the number of databases with no backup plan rose from 2 to 17. How should the auditor read this?",
+  "opts": [
+   [
+    "备份流程表现达标，数据丢失的风险却在上升",
+    "The backup process meets its target, while the risk of data loss is rising",
+    "成功率只计算已安排的任务，说明流程表现。没有备份的数据库增加，是风险上升的信号，两者并不矛盾。",
+    "The success rate covers only scheduled jobs and describes the process. More databases without backup signal rising risk. The two findings do not conflict."
+   ],
+   [
+    "备份流程表现达标，新增数据库不影响结论",
+    "The backup process meets its target, and the new databases do not matter",
+    "成功率确实达标，但 17 个数据库一旦损坏就无法恢复，忽略它们会低估风险。",
+    "The rate is on target, but 17 databases could not be recovered if damaged. Ignoring them understates the risk."
+   ],
+   [
+    "两项数字互相矛盾，其中一项必定算错",
+    "The two figures contradict each other, so one must be wrong",
+    "两项指标的计算范围不同，可以同时成立。没有证据显示哪一项出错。",
+    "The two measures have different scopes and can both be true. Nothing suggests that either was miscalculated."
+   ],
+   [
+    "成功率高于目标，应把目标提高到 99%",
+    "The rate exceeds its target, so the target should rise to 99%",
+    "调高目标适合推动流程进步，但没有备份的数据库仍在计算范围以外。",
+    "A higher target can drive process improvement. The databases without backup would still be outside the calculation."
+   ]
+  ],
+  "refs": [
+   "RISK_FRAMEWORKS",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 3,
+  "l": 1,
+  "zh": "电视台的 IT 平衡计分卡包含一项指标：每位工程师每年用于学习和试验新技术的天数。它属于哪个角度？",
+  "en": "A broadcaster's IT balanced scorecard includes the number of days a year each engineer spends learning and trying out new technology. Which perspective does this measure belong to?",
+  "opts": [
+   [
+    "未来导向",
+    "Future orientation",
+    "学习和试验为以后的需要培养能力，当年未必看到效果，所以属于未来导向。卓越运营看的是现有流程是否稳定高效。",
+    "Learning and experiments build ability for later needs and may show no effect this year. Operational excellence looks at whether today's processes are stable and efficient."
+   ],
+   [
+    "卓越运营",
+    "Operational excellence",
+    "这个角度衡量现有流程，例如变更失败率或故障修复时间。",
+    "This perspective measures current processes, for example the change failure rate or time to repair."
+   ],
+   [
+    "用户导向",
+    "User orientation",
+    "这个角度衡量用户对服务的感受，例如满意度和请求按时完成率。",
+    "This perspective measures how users experience the service, for example satisfaction and requests completed on time."
+   ],
+   [
+    "企业贡献",
+    "Corporate contribution",
+    "这个角度衡量 IT 给业务带来的价值，例如新系统增加的收入。",
+    "This perspective measures the value IT brings to the business, for example revenue from a new system."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 3,
+  "l": 2,
+  "zh": "物流公司的 IT 计分卡现有三项指标：新接口带来的收入、变更失败率、取得安全认证的员工比例。为了全面反映 IT 表现，最应增加哪一项？",
+  "en": "A logistics company's IT scorecard has three measures: revenue from a new customer interface, change failure rate and share of staff with security certificates. Which additional measure would BEST complete the view of IT performance?",
+  "opts": [
+   [
+    "仓库员工的请求按时完成的比例",
+    "Share of warehouse staff requests completed on time",
+    "现有指标涵盖企业贡献、卓越运营和未来导向，唯独看不到用户得到的服务。请求按时完成率正好补上用户导向。",
+    "The scorecard already covers corporate contribution, operational excellence and future orientation. It shows nothing about service to users, which this measure adds."
+   ],
+   [
+    "自动化每年为公司节省的人工成本",
+    "Labor cost saved each year through automation",
+    "节省成本属于企业贡献，已有新接口的收入代表这个角度。",
+    "Savings belong to corporate contribution, which revenue from the interface already represents."
+   ],
+   [
+    "核心系统发生故障后的平均修复时间",
+    "Average time to repair core system failures",
+    "修复时间属于卓越运营，与变更失败率在同一个角度。",
+    "Repair time belongs to operational excellence, the same perspective as the change failure rate."
+   ],
+   [
+    "每位员工每年接受技术培训的小时数",
+    "Hours of technical training per employee each year",
+    "培训时数属于未来导向，已有安全认证比例反映能力建设。",
+    "Training hours belong to future orientation, where the share of certified staff already reflects skill building."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 3,
+  "zh": "零售商的网店可用率是 99.2%，计划内停机也算在内。同业报告是 99.7%，不计计划内停机。管理层想拨款 200 万元追上同业。审计师最应建议先做什么？",
+  "en": "A retailer reports 99.2% availability for its web shop, counting planned downtime. A peer reports 99.7%, leaving planned downtime out. Management wants to spend $2 million to catch up. What should the auditor recommend doing FIRST?",
+  "opts": [
+   [
+    "按相同的定义重算，再判断差距",
+    "Recalculate on the same definition and then judge the gap",
+    "两个数字的算法不同，不能直接相减。剔除计划内停机后，差距可能缩小甚至消失，再决定应否花 200 万元。",
+    "The figures are calculated differently and cannot be compared as they stand. Without planned downtime the gap may shrink or vanish, and the spending decision should follow from that."
+   ],
+   [
+    "把目标定为 99.7%，再批准拨款",
+    "Set the target at 99.7% and then approve the funding",
+    "目标应根据本企业的需要来定。以定义不同的同业数字为目标，可能花钱解决不存在的差距。",
+    "Targets should follow the company's own needs. Aiming at a peer figure with another definition may mean paying to close a gap that does not exist."
+   ],
+   [
+    "另找一家可用率较低的同业比较",
+    "Choose another peer with lower availability for comparison",
+    "挑选较差的对象会使结果好看，但没有解决定义不同的问题，也失去比较的意义。",
+    "A weaker peer makes the result look better. The definitions would still differ, and the comparison would lose its purpose."
+   ],
+   [
+    "停止公布可用率，改用收入指标",
+    "Stop publishing availability and report revenue instead",
+    "收入受很多因素影响，看不出系统是否稳定。可用率有用，只是要统一算法。",
+    "Revenue depends on many factors and does not show whether the system is stable. Availability is useful once it is calculated consistently."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "ITSM"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 4,
+  "l": 2,
+  "zh": "市政府推行新的网上许可流程半年，平均处理时间是 3.2 天。部门想说明新流程带来了改善。最缺少哪项资料？",
+  "en": "A city government has run a new online permit process for six months, with an average processing time of 3.2 days. The department wants to show that the new process brought an improvement. Which information is it MOST lacking?",
+  "opts": [
+   [
+    "推行之前的平均处理时间",
+    "Average processing time before the rollout",
+    "要证明有改善，就要与原来的水平比较，这就是基线。没有基线，3.2 天可能更快，也可能更慢。",
+    "Showing improvement means comparing with the earlier level, which is the baseline. Without it, 3.2 days could be faster or slower than before."
+   ],
+   [
+    "其他城市的平均处理时间",
+    "Average processing time in other cities",
+    "同业基准说明相对位置。比别的城市快，也不能证明是新流程带来的进步。",
+    "A benchmark shows relative position. Being faster than other cities does not prove that this process improved anything."
+   ],
+   [
+    "今年设定的处理时间目标",
+    "The processing time target set for this year",
+    "目标用来判断是否满足需要。达到目标，仍不知道与过去相比有没有进步。",
+    "A target shows whether needs are met. Reaching it still does not say whether things are better than before."
+   ],
+   [
+    "处理时间最长的个案记录",
+    "Records of the case that took longest",
+    "最长个案能揭示平均值掩盖的问题，适合检查服务质量，但不能显示前后变化。",
+    "The longest case can reveal what an average hides and helps in checking service quality. It does not show change over time."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 5,
+  "l": 3,
+  "zh": "餐饮集团的 IT 服务台上月处理总部 900 宗请求，98% 按时完成。分店有 100 宗，60% 按时完成。目标是整体 90%。审计师应怎样评价？",
+  "en": "Last month, the IT service desk of a restaurant group handled 900 requests from headquarters, 98% of them on time, and 100 from restaurants, 60% on time. The overall target is 90%. How should the auditor assess this?",
+  "opts": [
+   [
+    "整体 94.2% 达标，但分店得到的服务明显不足",
+    "The overall 94.2% meets the target, but restaurants are clearly underserved",
+    "按时完成 882 + 60 = 942 宗，占 1,000 宗的 94.2%。总数由总部主导，掩盖了分店每十宗就有四宗逾期。",
+    "On-time requests total 882 + 60 = 942 out of 1,000, or 94.2%. Headquarters dominates the figure and hides the fact that four in ten restaurant requests were late."
+   ],
+   [
+    "整体 94.2% 达标，分店数量少，不必单独说明",
+    "The overall 94.2% meets the target, and restaurants are too few to mention",
+    "总数算对了，但分店直接服务顾客，四成逾期可能影响营业，应当在报告中列出。",
+    "The total is right. Restaurants serve customers directly, though, so 40% late requests could disrupt business and should be reported."
+   ],
+   [
+    "整体 79% 未达标，总部和分店都要改善",
+    "The overall 79% misses the target, and both groups must improve",
+    "79% 是把 98% 和 60% 直接平均的结果，没有按请求数量加权。总部的表现其实很好。",
+    "The 79% comes from averaging 98% and 60% without weighting by volume. Headquarters is in fact doing well."
+   ],
+   [
+    "整体 94.2% 达标，可以把目标降到 60%",
+    "The overall 94.2% meets the target, which can drop to 60%",
+    "目标应反映业务需要。迁就最差的结果会使分店的问题变成正常现象。",
+    "Targets reflect business need. Lowering one to match the worst result would make poor service to restaurants look normal."
+   ]
+  ],
+  "refs": [
+   "ITSM",
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 3,
+  "zh": "外卖平台的 IT 报告称可用率为 99.95%，加盟店却经常投诉晚餐时段无法接单。审计师得知，数字由运维组从服务器状态算出。哪种做法最能得出可靠的结论？",
+  "en": "A food delivery platform reports 99.95% availability, yet restaurants often complain that they cannot receive orders at dinner time. The auditor learns that the operations team derives the figure from server status. Which approach would give the MOST reliable conclusion?",
+  "opts": [
+   [
+    "从系统日志取原始记录，按能否接单重算",
+    "Take raw records from system logs and recalculate by whether orders could be received",
+    "服务器开着，接单功能仍可能失灵。审计师直接取得原始记录，按用户能否完成操作来计算，既独立又符合服务目标。",
+    "A server can be running while ordering fails. Taking raw records directly and measuring whether users could complete the task is independent and matches the purpose of the service."
+   ],
+   [
+    "请运维组书面确认，现有算法没有错误",
+    "Ask the operations team to confirm in writing that its method is correct",
+    "运维组算的可能没有错，错在衡量的对象。书面确认来自被考核的一方，证据也较弱。",
+    "The arithmetic may be fine while the thing being measured is wrong. A confirmation from the team under review is also weak evidence."
+   ],
+   [
+    "向加盟店发问卷，用满意度代替可用率",
+    "Survey the restaurants and use satisfaction in place of availability",
+    "问卷能补充使用者的感受，但受记忆和情绪影响，得不出停顿的时间和次数。",
+    "A survey adds the users' view. It is affected by memory and mood and cannot establish how long or how often ordering failed."
+   ],
+   [
+    "把可用率目标提高到 99.99%，再观察一季",
+    "Raise the availability target to 99.99% and watch for a quarter",
+    "目标再高，仍以服务器状态计算，接单失灵还是不会反映在数字里。",
+    "However high the target, a figure based on server status would still miss failures in ordering."
+   ]
+  ],
+  "refs": [
+   "ITAF1205",
+   "ITSM"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 6,
+  "l": 2,
+  "zh": "海运集团董事会每季度听取一次 IT 汇报，时间只有十五分钟。哪项内容最应列入？",
+  "en": "The board of a shipping group hears an IT report once a quarter and allows fifteen minutes for it. Which item belongs in the report MOST?",
+  "opts": [
+   [
+    "订舱系统更换延误，将推迟新航线启用",
+    "A booking system delay that will hold up a new route",
+    "董事会关心投资能否支持业务目标，以及有哪些事项需要决定。这项延误直接影响新航线，要由董事会权衡。",
+    "The board cares whether investments support business goals and what needs its decision. This delay affects the new route directly and calls for its judgment."
+   ],
+   [
+    "各数据中心处理器用量的每日变化",
+    "Daily changes in processor use at each data center",
+    "这类明细供运营团队调整容量，应随时更新。放进董事会报告，只会占去讨论重点的时间。",
+    "This detail helps operations teams adjust capacity and needs constant updating. In a board report, it takes time away from what matters."
+   ],
+   [
+    "服务台各班次关闭工单的数量排名",
+    "A ranking of service desk shifts by tickets closed",
+    "排名供服务台主管安排人手，不涉及董事会要决定的事项。",
+    "The ranking helps the service desk manager with staffing and involves nothing the board has to decide."
+   ],
+   [
+    "本季安装的全部补丁及其版本编号",
+    "All patches installed this quarter with version numbers",
+    "完整清单适合 IT 管理层核对。董事会只需要知道重大漏洞是否带来超出偏好的风险。",
+    "A full list suits IT management. The board needs to know only whether serious vulnerabilities create risk beyond appetite."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "ITAF1401"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 6,
+  "l": 2,
+  "zh": "发电厂的 IT 月报连续四个月列出“存储容量超出门槛”和原因，管理层每次都阅读，容量问题却没有改善。报告最应增加什么？",
+  "en": "For four months, a power plant's monthly IT report has listed “storage capacity above threshold” with the cause. Management reads it each time, yet capacity has not improved. What does the report need MOST?",
+  "opts": [
+   [
+    "应采取的行动、负责人和完成日期",
+    "The action required, the person responsible and the due date",
+    "读者已经知道问题和原因，缺的是由谁在何时前做什么。写明这三项，下个月就能检查有没有完成。",
+    "Readers already know the problem and its cause. What is missing is who does what by when. With these three items, completion can be checked the following month."
+   ],
+   [
+    "过去三年每天容量的完整明细表",
+    "A full table of daily capacity for the past three years",
+    "明细有助于技术人员分析趋势，但管理层需要的是决定和行动，数据再多也不会自动解决问题。",
+    "Detail helps technical staff study trends. Management needs a decision and an action, and more data does not solve the problem by itself."
+   ],
+   [
+    "同业发电厂存储容量的平均水平",
+    "The average storage capacity at peer power plants",
+    "同业水平能说明相对位置，不能改变本厂已经超出门槛的事实。",
+    "Peer figures show relative position. They do not change the fact that this plant has passed its own threshold."
+   ],
+   [
+    "存储容量这项指标的计算公式",
+    "The formula used to calculate storage capacity",
+    "公式应在设计指标时写明，方便核对数字。这里没有人质疑数字，问题在于没有跟进。",
+    "The formula should be documented when the measure is designed so that figures can be checked. Nobody disputes the figure here, and the gap is in follow-up."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "ITAF1402"
+  ]
+ }
+]

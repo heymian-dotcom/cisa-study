@@ -1,0 +1,298 @@
+[
+ {
+  "o": "a",
+  "d": 1,
+  "l": 2,
+  "zh": "旅行社去年 45% 的变更按紧急变更处理，事后审阅都按时完成。审计师抽查发现，其中多数是业务部门临近旺季才提出的新功能。最应建议什么？",
+  "en": "Last year 45% of the changes at a travel agency went through as emergency changes, and all follow-up reviews were done on time. Sampling shows that most were new features requested just before the peak season. What should the auditor recommend?",
+  "opts": [
+   [
+    "写明紧急变更的条件，不符合的退回常规流程",
+    "Define what qualifies as an emergency and return the rest to the normal process",
+    "紧急变更只为正在中断或漏洞正被利用而设。新功能提得晚，不会变成紧急情况。把好入口，这些改动才会在上线前经过完整评估，事后审阅再及时也补不回这一步。",
+    "The emergency route exists for outages and flaws under attack. A late request for a feature does not become an emergency. Controlling entry puts these changes through full assessment before release, which even a prompt later review cannot replace."
+   ],
+   [
+    "把事后审阅的时限由五天缩短到一天",
+    "Shorten the deadline for follow-up reviews from five days to one",
+    "事后审阅已经按时完成，问题在于这些改动本来不该走紧急流程。",
+    "Follow-up reviews are already on time. The trouble is that these changes should never have used the emergency route."
+   ],
+   [
+    "增加有权批准紧急变更的值班经理人数",
+    "Increase the number of duty managers who can approve emergency changes",
+    "真正的紧急变更等不到人批准时，加人才有用。在这里只会让绕过流程更容易。",
+    "More approvers help when real emergencies wait for a decision. Here they would only make it easier to go around the process."
+   ],
+   [
+    "把旺季前的新功能列为预先批准的标准变更",
+    "Class features requested before peak season as preapproved standard changes",
+    "标准变更适合低风险、步骤固定的重复工作。每个新功能内容不同，需要逐次评估。",
+    "Standard changes suit low-risk, repeated work with fixed steps. Each new feature is different and has to be assessed on its own."
+   ]
+  ],
+  "refs": [
+   "ITSM",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 1,
+  "zh": "薪资系统修改了加班费的计算规则。确认结果正确并同意上线，最应由谁负责？",
+  "en": "The overtime calculation in a payroll system has been changed. Who should confirm that the results are correct and agree to the release?",
+  "opts": [
+   [
+    "负责薪资业务的部门主管",
+    "The manager who owns the payroll process",
+    "计算规则是否正确属于业务判断，出错的后果也由薪资部门承担，所以由业务负责人验收并同意上线。开发主管只能说明程序按设计写成。",
+    "Whether the rule is right is a business judgment, and payroll bears the consequences of an error, so the process owner accepts it and agrees to release. The development lead can only say that the program was built as designed."
+   ],
+   [
+    "编写这次修改的开发主管",
+    "The development lead who wrote the change",
+    "开发人员负责编写和自测。由其同意上线，等于自己批准自己的工作。",
+    "Developers write and test their own code. If they also agreed to the release, they would be approving their own work."
+   ],
+   [
+    "执行部署的系统运维主管",
+    "The operations manager who deploys the change",
+    "运维负责按批准的内容部署，并确认系统运行正常，不能判断加班费算得对不对。",
+    "Operations deploys what was approved and confirms that the system runs. It cannot judge whether overtime is calculated correctly."
+   ],
+   [
+    "熟悉薪资控制的内部审计师",
+    "The internal auditor who knows payroll controls",
+    "审计师可以评价批准流程。若参与批准上线，日后审计时就失去客观性。",
+    "Auditors can evaluate the approval process. Approving a release would impair their objectivity in later audits."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "SDLC"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 3,
+  "zh": "一家支付公司的流水线设定为代码须经另一人审阅才能上线，全年记录没有例外。审计师打算依赖这项控制。哪一发现最能动摇这个打算？",
+  "en": "At a payments company, the pipeline is set to release code only after review by a second person, and the year's records show no exceptions. The auditor plans to rely on this control. Which finding would MOST undermine that plan?",
+  "opts": [
+   [
+    "开发人员可以自行修改流水线的审阅设定",
+    "Developers can change the review setting in the pipeline themselves",
+    "自动控制是否可靠，取决于谁能改动它。开发人员可以暂时取消审阅，上线后再改回，记录上未必看得出来。审阅者来自同一团队，仍是两个人在把关。",
+    "An automated control is only as reliable as the protection around its settings. Developers could turn the review off, release and turn it back on, and the records might not show it. Reviewers from the same team still mean two people are involved."
+   ],
+   [
+    "审阅者与编写者多数来自同一个开发团队",
+    "Most reviewers belong to the same development team as the authors",
+    "同一团队的人懂得代码，互相审阅是常见做法。独立性稍弱，但仍有第二个人把关。",
+    "Teammates understand the code, and reviewing one another is common practice. Independence is a little weaker, but a second person still checks."
+   ],
+   [
+    "约两成的代码在下班以后才完成审阅和上线",
+    "About 20% of the code is reviewed and released after office hours",
+    "流水线在任何时间都执行同样的设定，上线时间不影响控制是否有效。",
+    "The pipeline applies the same setting at any hour, so the time of release does not affect whether the control works."
+   ],
+   [
+    "审阅意见很简短，平均只写了十几个字",
+    "Review comments are brief, with only a few words on average",
+    "意见简短可能反映审阅不够深入，值得跟进，但不能说明控制可以被绕过。",
+    "Short comments may point to shallow reviews and deserve follow-up, but they do not show that the control can be bypassed."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 3,
+  "l": 2,
+  "zh": "要证明生产环境正在运行的程序就是经批准的版本，下列哪项证据最有力？",
+  "en": "Which of the following provides the BEST evidence that the program running in production is the approved version?",
+  "opts": [
+   [
+    "生产程序与批准版本的哈希值比对结果一致",
+    "Matching hash values for the production program and the approved release",
+    "哈希值由文件内容计算得出，改动一个字符，结果就不同。直接比对正在运行的程序，才能证明内容一致。日期相符，只说明那天有文件放进来。",
+    "A hash is calculated from the content of a file, and changing one character changes the result. Comparing the running program directly shows that the content is the same. Matching dates show only that some file arrived that day."
+   ],
+   [
+    "生产程序的修改日期与工单上线日期相符",
+    "A production modification date that matches the release date on the ticket",
+    "日期相符是有用的线索，但当天放进去的也可能是另一个版本。",
+    "A matching date is a useful clue, but a different version could have been placed there on the same day."
+   ],
+   [
+    "变更工单上有业务负责人和测试人员的签署",
+    "Sign-off on the change ticket by the business owner and the testers",
+    "签署说明这个版本获得批准，不能说明生产环境装的就是它。",
+    "The signatures show that a version was approved. They do not show that this version is what was installed."
+   ],
+   [
+    "运维主管书面确认已按工单内容完成部署",
+    "Written confirmation from operations that the ticket was deployed as approved",
+    "这是负责部署一方的陈述，可靠性低于审计师直接比对所得的结果。",
+    "This is a statement by the party that did the deployment. It is weaker than a comparison the auditor makes directly."
+   ]
+  ],
+  "refs": [
+   "ITAF1205",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 3,
+  "l": 3,
+  "zh": "审计师取得流水线全年 90 次部署的记录，逐项追查，都有批准。信息部门因此认为生产环境没有未经授权的改动。审计师还最需要做什么？",
+  "en": "An auditor traces all 90 deployments recorded by the pipeline during the year and finds approval for each. IT concludes that production contains no unauthorized changes. What does the auditor MOST need to do in addition?",
+  "opts": [
+   [
+    "取得服务器和数据库自身的修改日志，查找其他改动",
+    "Use the servers' and databases' own modification logs to look for other changes",
+    "流水线只记录经它部署的改动。有人直接登录服务器或数据库修改，不会留在这份清单里。要用生产环境自身的日志，才能看到流水线以外的情况。",
+    "The pipeline records only what passes through it. A change made by logging in directly to a server or database would not be on this list. Production's own logs are needed to see what happened outside the pipeline."
+   ],
+   [
+    "从已批准的工单中另外抽样，核对有没有按时完成部署",
+    "Draw another sample from approved tickets and check for timely deployment",
+    "这样可以确认批准的变更有没有做好。没有工单的改动，仍然不会出现在样本里。",
+    "This confirms that approved changes were carried out. Changes without a ticket would still never appear in the sample."
+   ],
+   [
+    "请开发和运维人员书面声明没有绕过流水线",
+    "Ask developers and operators to declare in writing that nobody bypassed the pipeline",
+    "声明来自有能力绕过流水线的人，说服力不足，应以系统记录为主。",
+    "The statement would come from the people able to bypass the pipeline. It carries little weight compared with system records."
+   ],
+   [
+    "扩大到前一年的部署记录，再逐项追查批准",
+    "Extend the trace to the previous year's deployment records",
+    "多查一年仍用同一来源，流水线以外的改动照样看不见。",
+    "Another year from the same source has the same blind spot for changes outside the pipeline."
+   ]
+  ],
+  "refs": [
+   "ITAF1205",
+   "ITAF1204"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 4,
+  "l": 2,
+  "zh": "博彩公司的工具每晚比较服务器与配置基线，并自动改正差异。报告显示，同一台服务器的日志功能连续三周每天被关闭，每晚又被改回。首先应做什么？",
+  "en": "A gaming company runs a tool that compares servers with the configuration baseline every night and corrects any difference. Reports show that logging on one server has been switched off every day for three weeks and restored every night. What should be done FIRST?",
+  "opts": [
+   [
+    "查明每天是谁或哪个程序关闭了日志",
+    "Find out who or what turns logging off each day",
+    "每天重复，说明有人或程序在主动改动，不是设置慢慢走样。关闭日志还可能是为了掩盖操作，要先查清来源，再决定怎样处理。",
+    "A daily repeat points to a person or program making the change, not to a setting that slipped over time. Logging may also be off to hide activity, so the source must be known before deciding what to do."
+   ],
+   [
+    "把比较和自动改正的频率提高到每小时一次",
+    "Run the comparison and correction every hour",
+    "这可以缩短日志关闭的时间，但改动仍会继续，也不知道是谁在做。",
+    "This shortens the time without logging, but the change continues and nobody knows who is making it."
+   ],
+   [
+    "修订基线，允许这台服务器不开启日志功能",
+    "Revise the baseline to allow this server to run without logging",
+    "有正当理由并经批准，才可设例外。原因未明就放宽标准，等于默许未经授权的改动。",
+    "An exception needs a valid reason and approval. Relaxing the standard before the cause is known would accept an unauthorized change."
+   ],
+   [
+    "停用自动改正，改由管理员逐项手工处理",
+    "Turn off automatic correction and have administrators fix each item",
+    "自动改正在这里起了作用，停用只会让日志关闭得更久。",
+    "Automatic correction is doing its job here. Turning it off would leave logging disabled for longer."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "ISO27001"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 5,
+  "l": 2,
+  "zh": "快递公司的远程接入网关有一个漏洞，评分 7.4，按规定 30 天内修补。第六天，公开的漏洞目录把它列为已被利用，评分没有变。应怎样处理？",
+  "en": "The remote access gateway at a courier company has a vulnerability scored 7.4, which policy says must be patched within 30 days. On day six a public catalog lists the flaw as exploited, with no change in the score. How should this be handled?",
+  "opts": [
+   [
+    "提前测试并部署补丁，不再等 30 天的期限",
+    "Bring testing and deployment of the patch forward",
+    "网关面向互联网，漏洞又已有人利用，被攻破的可能已经上升。评分反映漏洞本身的严重程度，不会随本单位的处境改变，所以排序要跟着实际风险调整。",
+    "The gateway faces the internet and the flaw is now being used by attackers, so a breach has become more likely. The score describes the flaw itself and does not reflect the company's situation, so the ranking must follow the actual risk."
+   ],
+   [
+    "维持 30 天期限，因为漏洞评分没有改变",
+    "Keep the 30-day limit because the score is unchanged",
+    "期限按一般情况而定。出现新的威胁信息，仍按旧期限处理，会把已知的攻击途径多留二十多天。",
+    "The limit was set for ordinary conditions. Keeping it despite new threat information leaves a known way in open for more than three weeks."
+   ],
+   [
+    "请风险负责人批准例外，下季度再作评估",
+    "Ask the risk owner for an exception and reassess next quarter",
+    "例外适用于无法修补的情况。这里已有补丁，风险又在上升，不应推迟。",
+    "Exceptions are for cases where patching is not possible. A patch exists here and the risk is growing, so delay is not justified."
+   ],
+   [
+    "先完成评分更高的内部系统，再处理网关",
+    "Finish internal systems with higher scores before the gateway",
+    "按评分排队忽略了是否暴露和是否已被利用。内部系统较难从外面接触到。",
+    "Working down the scores ignores exposure and active exploitation. Internal systems are harder to reach from outside."
+   ]
+  ],
+  "refs": [
+   "RISK_FRAMEWORKS",
+   "NIST_CSF"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 6,
+  "l": 3,
+  "zh": "化验所的仪器管理系统有一个高危漏洞，只能通过远程维护端口利用。补丁已经发布，但测试时令仪器数据无法上传，厂商正在修正。当前最适当的做法是什么？",
+  "en": "A laboratory's instrument management system has a serious vulnerability that can be exploited only through the remote maintenance port. A patch is out, but in testing it stopped instrument data from uploading, and the vendor is correcting it. What is the MOST appropriate action for now?",
+  "opts": [
+   [
+    "先封闭维护端口，待修正版通过测试后再安装",
+    "Close the maintenance port now and install the corrected patch once it passes",
+    "封闭端口立即切断唯一的攻击途径，化验工作不受影响。这项临时缓解一直维持到修正版可用，比单靠批准例外更能降低风险。",
+    "Closing the port cuts off the only route of attack at once and leaves laboratory work unaffected. This interim measure holds until the corrected patch is ready and lowers the risk, which an approved exception alone would not do."
+   ],
+   [
+    "照样安装补丁，仪器数据改由人工录入系统",
+    "Install the patch anyway and key in the instrument data by hand",
+    "已知补丁会中断业务，人工录入又容易抄错化验结果。有办法先堵住途径时，不必付出这个代价。",
+    "The patch is known to disrupt operations, and manual entry invites errors in test results. That price is unnecessary when the route of attack can be blocked."
+   ],
+   [
+    "由风险负责人批准例外，在厂商修正前维持现状",
+    "Have the risk owner approve an exception and leave things as they are",
+    "例外要配上补偿控制。明明可以封闭端口却什么都不做，高危漏洞会一直暴露。",
+    "An exception should come with compensating controls. Doing nothing when the port could be closed leaves a serious flaw exposed."
+   ],
+   [
+    "把系统恢复到上一个版本，待厂商修正后再升级",
+    "Roll the system back to its previous version until the vendor corrects the patch",
+    "退回用于变更失败的生产系统。补丁还没有装到生产环境，旧版本也未必没有这个漏洞。",
+    "A rollback is for a failed change in production. The patch was never installed there, and the older version may well contain the same flaw."
+   ]
+  ],
+  "refs": [
+   "NIST_CSF",
+   "RISK_FRAMEWORKS"
+  ]
+ }
+]

@@ -1,0 +1,441 @@
+[
+ {
+  "o": "a",
+  "d": 1,
+  "l": 1,
+  "zh": "地铁闸机平均每正常运行 190 小时发生一次故障，每次平均 10 小时修好。闸机的可用性约为多少？",
+  "en": "Subway fare gates run normally for an average of 190 hours between failures, and each repair takes 10 hours on average. What is their approximate availability?",
+  "opts": [
+   [
+    "95%",
+    "95%",
+    "可用性是 MTBF ÷（MTBF + MTTR），即 190 ÷（190 + 10）= 95%。分母要包括正常运行和修复两段时间，不能只用 190 小时。",
+    "Availability is MTBF ÷ (MTBF + MTTR), so 190 ÷ (190 + 10) = 95%. The denominator covers both running time and repair time, not just the 190 hours."
+   ],
+   [
+    "94.7%",
+    "94.7%",
+    "这是（190 - 10）÷ 190，把修复时间从正常运行时间中扣除，但 190 小时本来就没有包含停机。",
+    "This is (190 - 10) ÷ 190. It subtracts repair time from running time, but the 190 hours never included downtime."
+   ],
+   [
+    "90%",
+    "90%",
+    "这是（190 - 10）÷ 200，修复时间被扣了两次，一次在分子，一次在分母。",
+    "This is (190 - 10) ÷ 200, which counts repair time twice, once in the numerator and once in the denominator."
+   ],
+   [
+    "5%",
+    "5%",
+    "10 ÷ 200 = 5% 是停机所占的比例，用 100% 减去它才是可用性。",
+    "10 ÷ 200 = 5% is the share of time the gates are down. Subtract it from 100% to get availability."
+   ]
+  ],
+  "refs": [
+   "ITSM"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 1,
+  "l": 3,
+  "zh": "渡轮公司的登船闸机过去每月故障 8 次，每次修 1 小时。换用新型号后，每月只故障 2 次，但每次因等候零件要修 9 小时。应怎样理解并处理？",
+  "en": "A ferry company’s boarding gates used to fail 8 times a month and take 1 hour each to repair. New gates fail only twice a month, but waiting for parts makes each repair take 9 hours. How should this be understood and addressed?",
+  "opts": [
+   [
+    "停机时间增加，应先改善零件供应",
+    "Downtime has risen, so improve the supply of parts first",
+    "每月停机由 8 小时增至 2 × 9 = 18 小时。故障已经很少，时间主要花在等零件上。备好零件若能回到 1 小时修好，每月停机只剩 2 小时。",
+    "Monthly downtime rose from 8 hours to 2 × 9 = 18. Failures are already rare, and most of the time is spent waiting for parts. With parts on hand and 1-hour repairs, downtime would be only 2 hours a month."
+   ],
+   [
+    "停机时间增加，应先减少故障次数",
+    "Downtime has risen, so reduce the number of failures first",
+    "停机增加的判断正确，但每月只有 2 次故障。即使再减少一次，仍有 9 小时停机，效果不如缩短修复。",
+    "Downtime has indeed risen, but there are only two failures a month. Even with one fewer, 9 hours of downtime remain, so shorter repairs help more."
+   ],
+   [
+    "停机时间减少，应保持现有的安排",
+    "Downtime has fallen, so keep the present arrangements",
+    "只看故障次数会得出这个结论。计入每次 9 小时，停机其实增加了一倍多。",
+    "Counting failures alone suggests this. With 9 hours for each one, downtime has more than doubled."
+   ],
+   [
+    "停机时间不变，应先观察一段时间",
+    "Downtime is unchanged, so watch for a while first",
+    "8 × 1 = 8 小时，2 × 9 = 18 小时，两者并不相抵，原因也已经清楚。",
+    "8 × 1 = 8 hours and 2 × 9 = 18 hours, so the changes do not cancel out. The cause is also already known."
+   ]
+  ],
+  "refs": [
+   "ITSM",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 2,
+  "zh": "网上挂号要依次经过网页服务器、支付接口和数据库，可用性分别为 99.5%、99% 和 95%，三者缺一不可。整体可用性约为多少，应先加强哪里？",
+  "en": "Online hospital registration passes through a web server, a payment interface and a database, which are available 99.5%, 99% and 95% of the time. All three are required. What is the approximate overall availability, and what should be strengthened first?",
+  "opts": [
+   [
+    "约 93.6%，先加强数据库",
+    "About 93.6%; strengthen the database first",
+    "0.995 × 0.99 × 0.95 ≈ 93.6%。缺一不可的组件要相乘，所以整体比最弱的一环还低。数据库拖低整体最多，先为它准备后备效果最大。",
+    "0.995 × 0.99 × 0.95 ≈ 93.6%. Required components are multiplied, so the whole is lower than its weakest link. The database pulls the result down most, so a backup there helps most."
+   ],
+   [
+    "约 95.0%，先加强数据库",
+    "About 95.0%; strengthen the database first",
+    "先加强的对象对了，但整体不等于最弱一环的数字，其余两环也会令它再降低。",
+    "The target is right, but the overall figure is not simply that of the weakest link. The other two reduce it further."
+   ],
+   [
+    "约 97.8%，先加强数据库",
+    "About 97.8%; strengthen the database first",
+    "97.8% 是三个数字的平均值。任何一环停止，整项服务都会停，不能取平均。",
+    "97.8% is the average of the three. When any link stops the whole service stops, so averaging does not apply."
+   ],
+   [
+    "约 93.6%，先加强网页服务器",
+    "About 93.6%; strengthen the web server first",
+    "整体算对了，但网页服务器已有 99.5%，再加强最多只能把整体提高到约 94%。",
+    "The overall figure is right, but the web server is already at 99.5%. Improving it could raise the whole to only about 94%."
+   ]
+  ],
+  "refs": [
+   "ITSM",
+   "RISK_FRAMEWORKS"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 2,
+  "zh": "广播公司用两台直播服务器互为后备，每台可用性 98%，据此声称合计达到 99.96%。审计师发现两台接在同一个电源上。这对声称的数字有什么影响？",
+  "en": "A broadcaster uses two streaming servers to back each other up. Each is available 98% of the time, and the company claims 99.96% for the pair. The auditor finds both servers on the same power supply. What does this mean for the claim?",
+  "opts": [
+   [
+    "高估，因为两台可能一起断电",
+    "Overstated, because both could lose power together",
+    "99.96% 假设两台各自独立发生故障。电源一停，两台会同时停止，这个前提不成立，实际的可用性会较低。应分开供电并测试切换。",
+    "The 99.96% assumes that the two fail independently. If the shared power goes, both stop at once, so the assumption fails and real availability is lower. They need separate power, and switching over should be tested."
+   ],
+   [
+    "低估，因为两台可以分担负载",
+    "Understated, because the two can share the load",
+    "分担负载可以提高处理能力，不会令断电的机会减少。",
+    "Sharing the load increases processing capacity. It does not make a power failure less likely."
+   ],
+   [
+    "准确，因为两台是独立的主机",
+    "Accurate, because the two are separate machines",
+    "主机分开只排除了单台硬件故障，共用的电源仍会令两台一起停。",
+    "Separate machines remove only the risk of a single hardware fault. The shared power supply can still stop both."
+   ],
+   [
+    "高估，因为应取两台的平均数",
+    "Overstated, because the two should be averaged",
+    "互为后备时，计算的是两台同时不可用的机会，不是平均数。取平均等于否定了后备的作用。",
+    "For servers that back each other up, the calculation uses the chance that both are down at once. Averaging would deny any benefit from having a backup."
+   ]
+  ],
+  "refs": [
+   "ITSM",
+   "ISO22301"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 3,
+  "l": 2,
+  "zh": "基因检测所的存储共 50 TB，已用 35 TB，每月增加 1 TB，预警线为 80%。采购和安装要 2 个月。要在到达预警线时已备妥新设备，最迟应在几个月内下单？",
+  "en": "A genetic testing laboratory has 50 TB of storage and uses 35 TB, growing by 1 TB a month. The warning level is 80%, and buying and installing takes 2 months. To have new equipment ready when the warning level is reached, within how many months must the order be placed?",
+  "opts": [
+   [
+    "3 个月",
+    "3 months",
+    "预警线是 50 × 80% = 40 TB，还差 5 TB，即 5 个月后到达。减去采购和安装的 2 个月，最迟 3 个月内要下单。",
+    "The warning level is 50 × 80% = 40 TB, which is 5 TB away, or 5 months. Subtract 2 months for buying and installing, and the order must be placed within 3 months."
+   ],
+   [
+    "5 个月",
+    "5 months",
+    "5 个月是到达预警线的时间。到那时才下单，新设备要到第 7 个月才可用。",
+    "Five months is when the warning level is reached. An order placed then would deliver usable equipment only in month 7."
+   ],
+   [
+    "7 个月",
+    "7 months",
+    "把采购时间加到 5 个月上，方向相反。所需时间应从期限往前减。",
+    "This adds the lead time to the 5 months, which is the wrong direction. Lead time is counted back from the deadline."
+   ],
+   [
+    "13 个月",
+    "13 months",
+    "15 个月后存储才写满，减 2 得 13。这是按写满计算，忽略了 80% 的预警线。",
+    "Storage would be full in 15 months, and 15 - 2 = 13. That works back from full storage and ignores the 80% warning level."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 3,
+  "l": 1,
+  "zh": "网上教育公司按过去两年的用户增长制定容量计划。春季推广令用户数翻倍，平台停顿，容量团队事后才知道有这次推广。计划最大的不足是什么？",
+  "en": "An online education company based its capacity plan on two years of user growth. A spring promotion doubled the number of users and the platform stopped. The capacity team learned of the promotion only afterward. What was the GREATEST weakness of the plan?",
+  "opts": [
+   [
+    "没有取得业务部门的推广计划",
+    "It did not take in the business’s promotion plans",
+    "历史趋势反映不出还没有发生的推广。容量计划要把业务计划一并计入，才能提前准备资源，这是单看过去数据补不上的。",
+    "Past trends cannot show a promotion that has not happened yet. A capacity plan must include business plans so that resources are ready in advance, and more history cannot make up for that."
+   ],
+   [
+    "没有采用五年以上的历史数据",
+    "It did not use more than five years of past data",
+    "较长的数据有助于看清季节变化，仍然预测不到一次新的推广。",
+    "Longer data shows seasonal patterns more clearly, but it still cannot predict a new promotion."
+   ],
+   [
+    "没有每天处理各服务器的警报",
+    "It did not have server alerts handled every day",
+    "处理警报属于日常监控，能应付眼前的状况，来不及在推广当天补足资源。",
+    "Handling alerts is daily monitoring. It deals with present conditions and could not supply enough resources on the day of a promotion."
+   ],
+   [
+    "没有把使用率预警线设得更低",
+    "It did not set a lower warning level for utilization",
+    "预警线较低可以早些提示，但用户在推广时突然倍增，提示后仍来不及采购。",
+    "A lower level gives earlier warning, but with users doubling suddenly, there would still be no time to add equipment."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "ITSM"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 1,
+  "zh": "税务局的报税网站全年平均使用率只有 35%，报税截止日却达到 97%。决定网站容量时，最应依据哪项数据？",
+  "en": "A tax bureau’s filing website averages only 35% utilization over the year but reaches 97% on the filing deadline. Which data should MOST guide decisions about the site’s capacity?",
+  "opts": [
+   [
+    "截止日前后的高峰使用率",
+    "Peak utilization around the deadline",
+    "纳税人最需要网站的时候就是截止日前后，这时不够用会造成逾期申报。平均值被大量空闲日子拉低，会令人误以为容量充裕。",
+    "Taxpayers need the site most around the deadline, and a shortage then causes late filings. The average is pulled down by many quiet days and gives a false sense of ample capacity."
+   ],
+   [
+    "全年各小时的平均使用率",
+    "Average hourly utilization across the year",
+    "平均值适合估计长期成本，但会掩盖截止日的短缺。",
+    "Averages help to estimate long-term cost, but they hide the shortage at the deadline."
+   ],
+   [
+    "全年已登记的纳税人总数",
+    "Total number of registered taxpayers",
+    "登记总数说明潜在需求，看不出有多少人会在同一时间使用。",
+    "The total shows potential demand. It does not show how many will use the site at the same time."
+   ],
+   [
+    "去年采购服务器的总成本",
+    "Total cost of servers bought last year",
+    "采购成本有助于编制预算，不能说明需要多少容量。",
+    "Purchase cost helps with budgeting. It does not show how much capacity is needed."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 4,
+  "l": 2,
+  "zh": "银行月报显示，网上转账平均 0.8 秒完成，优于 2 秒的目标，但客户多次投诉早上九点很慢。哪项资料最能说明实际情况？",
+  "en": "A bank’s monthly report shows online transfers completing in 0.8 seconds on average, better than the 2-second target. Customers, however, repeatedly complain that the service is slow at 9:00 a.m. Which data BEST shows what is really happening?",
+  "opts": [
+   [
+    "按时段列出的响应时间",
+    "Response times broken down by time of day",
+    "全月平均混入大量清闲时段，会盖住早上的缓慢。按时段列出，就能看到九点前后有没有超过 2 秒，直接验证客户的说法。",
+    "A monthly average mixes in many quiet hours and hides a slow morning. A breakdown by time shows whether transfers around nine take longer than 2 seconds and tests the complaint directly."
+   ],
+   [
+    "过去一年的每月平均值",
+    "Monthly averages for the past year",
+    "更多平均值能看长期趋势，但每个月都同样掩盖了高峰。",
+    "More averages show a long-term trend, but every one of them hides the peak in the same way."
+   ],
+   [
+    "网站全天的可用性比例",
+    "The site’s availability over the full day",
+    "可用性说明网站有没有停机。网站开着但反应慢，这个数字仍然很高。",
+    "Availability shows whether the site was down. If it is up but slow, this figure stays high."
+   ],
+   [
+    "每月收到的投诉总件数",
+    "The total number of complaints per month",
+    "件数反映不满有多普遍，不能说明转账实际要等多久。",
+    "The number shows how widespread the dissatisfaction is. It does not show how long transfers actually take."
+   ]
+  ],
+  "refs": [
+   "ITAF1205",
+   "ITSM"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 2,
+  "zh": "证券公司把网页服务器由 4 台增加到 8 台，行情查询仍然很慢。监控显示网页服务器大多空闲，请求都在等候数据库连接，而 100 个连接一直用满。下一步最应查明什么？",
+  "en": "A brokerage doubled its web servers from 4 to 8, but price lookups are still slow. Monitoring shows that the web servers are mostly idle while requests wait for a database connection, and all 100 connections are constantly in use. What should be investigated NEXT?",
+  "opts": [
+   [
+    "数据库连接一直用满的原因",
+    "Why the database connections are always in use",
+    "最先用满的资源才是瓶颈。连接不足可能来自查询太慢、程序没有释放连接或上限太低，查明后处理，才能解开等候。",
+    "The resource that fills up first is the bottleneck. Connections may run out because queries are slow, programs do not release them or the limit is too low. Dealing with the cause ends the waiting."
+   ],
+   [
+    "网页服务器的台数是否不够",
+    "Whether there are still too few web servers",
+    "台数加倍也没有改善，而且大多空闲，再增加只会多出闲置的机器。",
+    "Doubling them made no difference and most sit idle. Adding more would only create more unused machines."
+   ],
+   [
+    "网页服务器的处理器是否太慢",
+    "Whether the web servers’ processors are too slow",
+    "处理器太慢时，使用率会接近满载。这里服务器大多空闲，不缺运算能力。",
+    "If processors were too slow, their utilization would be near the limit. These servers are mostly idle and have power to spare."
+   ],
+   [
+    "公司连接互联网的带宽够不够",
+    "Whether the company’s internet bandwidth is too low",
+    "带宽不足时，请求会慢在网络上。监控已显示请求到达后在等数据库连接。",
+    "With too little bandwidth, requests would be held up in the network. Monitoring shows that they arrive and then wait for the database."
+   ]
+  ],
+  "refs": [
+   "ITSM"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 3,
+  "zh": "电子厂的生产系统在每天三次换班时变慢。监控显示，一份管理报表也在这时运行，令磁盘满负荷，其余时间各项资源都有富余。哪项措施最合算？",
+  "en": "An electronics factory’s production system slows down at each of the three daily shift changes. Monitoring shows that a management report runs at the same times and drives the disk to full load, while all resources have room to spare otherwise. Which measure is MOST cost-effective?",
+  "opts": [
+   [
+    "把报表移到换班以外的时间运行",
+    "Run the report outside the shift changes",
+    "瓶颈是磁盘，而占用它的是一份可以改时间的报表。错开时段不用增加设备，就能解除拥堵，也符合先调配现有资源的做法。",
+    "The disk is the bottleneck, and what fills it is a report that can run at another time. Moving it clears the congestion without buying equipment and makes better use of what already exists."
+   ],
+   [
+    "为生产系统换用更快的处理器",
+    "Give the production system faster processors",
+    "处理器没有用满，换得更快也要继续等磁盘，花费却不少。",
+    "The processors are not at their limit. Faster ones would still wait for the disk and would cost a good deal."
+   ],
+   [
+    "为系统换用更高速的整套磁盘",
+    "Replace all the disks with faster ones",
+    "新磁盘也能减轻拥堵，但其余时间已有富余，为一份可以改时间的报表添置设备并不合算。",
+    "New disks would also ease the congestion, but there is spare capacity at other times. Buying equipment for a report that can be moved is poor value."
+   ],
+   [
+    "限制换班时可以登录的工人数",
+    "Limit how many workers can sign in at shift changes",
+    "换班时工人必须登录交接，限制人数会妨碍生产，报表仍会占满磁盘。",
+    "Workers have to sign in to hand over. A limit would hinder production while the report kept the disk full."
+   ]
+  ],
+  "refs": [
+   "ITSM",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 6,
+  "l": 2,
+  "zh": "手机游戏的配对服务不保存玩家数据，请求可交给任何一台服务器。每晚人数急升，公司还要求一台服务器故障时服务不中断。哪种扩容方式最合适？",
+  "en": "A mobile game’s matchmaking service stores no player data, so any server can take any request. Player numbers surge every evening, and the company also wants the service to continue if one server fails. Which way of adding capacity is MOST suitable?",
+  "opts": [
+   [
+    "增加多台服务器并分配请求",
+    "Add more servers and spread requests across them",
+    "请求可以分给任何一台，正适合增加台数。高峰时加机器，清闲时减少，其中一台故障也有其他台接手，两项要求都能满足。",
+    "Requests can go to any machine, which is ideal for adding servers. Machines can be added at the peak and removed later, and others take over if one fails, so both needs are met."
+   ],
+   [
+    "把现有服务器换成最强型号",
+    "Replace the present server with the most powerful model",
+    "换用更强的机器做法简单，但仍只有一台，一旦故障，服务就会中断。",
+    "Moving to a stronger machine is simple, but there is still only one, and the service stops if it fails."
+   ],
+   [
+    "为现有服务器增加存储空间",
+    "Add more storage to the present server",
+    "服务不保存玩家数据，存储不是限制，增加空间不会加快配对。",
+    "The service stores no player data, so storage is not the limit. More of it will not speed up matchmaking."
+   ],
+   [
+    "限制每晚可以同时在线的人数",
+    "Limit how many players can be online each evening",
+    "限制人数能保护现有服务器，却把需要服务的玩家拒于门外，也没有解决故障问题。",
+    "A limit protects the present server but turns players away and does nothing about a failure."
+   ]
+  ],
+  "refs": [
+   "CLOUD",
+   "EA"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 6,
+  "l": 3,
+  "zh": "慈善机构的捐款网站为应付募捐高峰使用弹性伸缩，没有设定上限。一晚遭恶意程序大量访问，服务器由 3 台增至 90 台，产生巨额费用。哪项控制最适合防止重演？",
+  "en": "A charity’s donation website uses auto scaling to cope with fundraising peaks, but no upper limit is set. One night, malicious programs flooded it with traffic, the number of servers grew from 3 to 90 and the bill was enormous. Which control is MOST suitable for preventing a repeat?",
+  "opts": [
+   [
+    "设定扩容上限，并启用费用警报",
+    "Set a cap on scaling and turn on cost alerts",
+    "上限直接限制最多能增加多少台，费用警报让人及时介入。真正的捐款高峰仍可在上限之内自动扩容。",
+    "A cap directly limits how many servers can be added, and cost alerts let people step in quickly. Genuine donation peaks can still be handled automatically within the cap."
+   ],
+   [
+    "关闭弹性伸缩，固定使用三台",
+    "Turn off auto scaling and stay with three servers",
+    "费用受到控制，但筹款活动带来正常高峰时，三台可能不够，捐款会流失。",
+    "Costs would be under control, but three servers may be too few for a real fundraising peak, and donations would be lost."
+   ],
+   [
+    "改用一台更强的服务器来处理",
+    "Move to one more powerful server instead",
+    "单台费用固定，却有处理上限，也会成为单点故障，恶意访问仍可拖垮它。",
+    "One machine has a fixed cost but a limited capacity. It becomes a single point of failure, and a flood of traffic could still bring it down."
+   ],
+   [
+    "每季度核对云账单与预算差额",
+    "Compare cloud bills with the budget every quarter",
+    "核对账单能发现超支，但那时费用已经产生，一晚的急升要数周后才会看到。",
+    "Reviewing bills reveals overspending only after it has happened. A one-night surge might not be noticed for weeks."
+   ]
+  ],
+  "refs": [
+   "CLOUD"
+  ]
+ }
+]

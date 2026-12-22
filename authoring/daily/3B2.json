@@ -1,0 +1,435 @@
+[
+ {
+  "o": "a",
+  "d": 1,
+  "l": 1,
+  "zh": "医疗集团收到通知，影像查看软件的 5.1 版有缺陷。IT 主管要马上知道哪些医院正在使用这个版本。应查询哪项管理活动的记录？",
+  "en": "A medical group is told that version 5.1 of its image viewing software is faulty. The IT head needs to know at once which hospitals are running that version. Which activity's records should be consulted?",
+  "opts": [
+   [
+    "配置管理",
+    "Configuration management",
+    "配置管理记录有哪些部分、各是什么版本、用在哪里，可以直接列出使用 5.1 版的医院。发布记录只说明曾经送出什么，未必等于现在的情况。",
+    "Configuration management records which parts exist, in what versions and where they are used, so it can list the hospitals running 5.1 directly. Release records show what was sent out, which may differ from what runs today."
+   ],
+   [
+    "变更管理",
+    "Change management",
+    "变更管理评估并批准改动，适合决定应否升级到新版本，不负责列出现时的版本分布。",
+    "Change management assesses and approves changes. It suits the decision on whether to upgrade and does not list the versions currently in place."
+   ],
+   [
+    "发布管理",
+    "Release management",
+    "发布管理安排已批准的改动怎样上线。发布记录说明曾经送出什么，不一定等于各院现在运行的版本。",
+    "Release management arranges how approved changes go live. Its records show what was sent out, which may not match what each hospital runs now."
+   ],
+   [
+    "项目组合管理",
+    "Portfolio management",
+    "项目组合管理为全公司的投资排先后、分资源，不记录软件版本。",
+    "Portfolio management ranks and funds investments across the organization. It does not record software versions."
+   ]
+  ],
+  "refs": [
+   "ITSM"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 1,
+  "l": 2,
+  "zh": "航空公司上周分四次上线了四项改动，都涉及订票程序。每项改动都已获批，单独测试也通过，合在一起却令订票中断。最应改进哪项工作？",
+  "en": "Last week an airline put four changes live on four separate occasions, all affecting its booking program. Each had been approved and passed its own tests, but together they brought booking down. What needs improvement MOST?",
+  "opts": [
+   [
+    "把相关改动合并测试，统一安排发布",
+    "Test related changes together and coordinate their release",
+    "每项改动本身没有问题，出错的是彼此的配合。发布管理把相关改动打包，一起测试并统一排期，冲突会在上线前暴露。",
+    "Each change was sound alone, and the failure came from how they interacted. Release management packages related changes, tests them together and schedules them as one, so conflicts show up before go-live."
+   ],
+   [
+    "增加每一项改动所需的审批人数目",
+    "Require more approvers for each individual change",
+    "更多人审批能加强单项改动的评估，但每项都已获批，问题出在组合之后。",
+    "More approvers strengthen the assessment of a single change. Every change here was approved, and the trouble arose in combination."
+   ],
+   [
+    "记录更多配置项，并每周更新一次",
+    "Record more configuration items and update them weekly",
+    "更完整的配置记录有助于看出影响范围，但记录本身不会安排合并测试和发布。",
+    "Fuller configuration records help to show what may be affected, but records alone do not arrange combined testing and release."
+   ],
+   [
+    "延长单项改动在测试环境的运行时间",
+    "Run each change longer in the test environment",
+    "单项改动测试再久，也看不到它与其他三项同时存在时的结果。",
+    "However long a change is tested alone, its behavior alongside the other three stays unseen."
+   ]
+  ],
+  "refs": [
+   "ITSM"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 3,
+  "zh": "一家小型美术馆只有一名程序员，既写程序又负责上线。作为补偿，系统自动记录每次部署，经理每周对照批准单复核。哪种情况最会令这项补偿控制失效？",
+  "en": "A small art gallery has one programmer, who both writes and deploys programs. To compensate, the system logs every deployment and a manager checks the log against approvals each week. What would undermine this compensating control MOST?",
+  "opts": [
+   [
+    "程序员能修改或删除部署日志",
+    "The programmer can alter or delete the deployment log",
+    "复核的价值取决于日志是否完整可信。程序员若能改日志，未经批准的部署就不会出现在经理面前，复核再认真也看不出来。",
+    "The review is only as good as the log. If the programmer can change it, an unapproved deployment never reaches the manager, however careful the check."
+   ],
+   [
+    "经理没有能力读懂程序的内容",
+    "The manager is not able to read the program code",
+    "能读懂程序当然更好，但经理要做的是核对每次部署有没有批准，不必读代码。",
+    "Reading code would be a bonus, but the manager's task is to match each deployment with an approval, which needs no code."
+   ],
+   [
+    "复核每周一次而不是逐日进行",
+    "The review takes place weekly and not every day",
+    "间隔较长会令问题晚几天才被发现，但仍然能够发现。",
+    "A longer interval delays discovery by a few days, but problems would still be found."
+   ],
+   [
+    "部分部署安排在闭馆以后进行",
+    "Some deployments take place after the gallery closes",
+    "非开放时间部署可以减少影响，只要日志照常记录，复核不受影响。",
+    "Deploying outside opening hours reduces disruption. As long as the log captures it, the review is unaffected."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 2,
+  "l": 2,
+  "zh": "审计师要查证券公司有没有未经批准便放进生产环境的程序改动。从哪里抽样最合适？",
+  "en": "An auditor wants to find out whether any program changes reached production at a securities firm without approval. Which source should the sample be drawn from?",
+  "opts": [
+   [
+    "生产环境的自动部署日志",
+    "Automatic deployment logs from production",
+    "从实际发生的改动抽样，再追查批准记录，没有批准的改动才会现形。从单据出发，没有单据的改动永远抽不到。",
+    "Sampling actual changes and tracing them back to approvals exposes any that lack one. Starting from tickets can never reach a change that has no ticket."
+   ],
+   [
+    "变更系统里已结案的变更单",
+    "Closed tickets in the change system",
+    "从变更单出发，可以检查已登记的改动有没有完整批准，但看不到没有登记的改动。",
+    "Starting from tickets shows whether recorded changes were fully approved. Unrecorded changes stay out of sight."
+   ],
+   [
+    "变更委员会的会议纪要",
+    "Minutes of the change board meetings",
+    "纪要只列出曾提交讨论的改动，绕过程序的改动不会在其中。",
+    "Minutes list only changes that were brought forward. One that bypassed the process will not be there."
+   ],
+   [
+    "开发经理整理的上线清单",
+    "A go-live list compiled by the development manager",
+    "清单由被审计方整理，可能遗漏，也可能不提违规的改动，完整性没有保证。",
+    "The list comes from the party being audited and may omit changes or leave out violations. Its completeness is not assured."
+   ]
+  ],
+  "refs": [
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 3,
+  "l": 1,
+  "zh": "保险公司比较测试通过的制品与生产环境中的制品，发现两者的哈希值不同。这说明什么？",
+  "en": "An insurer compares the artifact that passed testing with the one in production and finds that their hash values differ. What does this show?",
+  "opts": [
+   [
+    "生产中的内容与测试过的不同",
+    "The content in production differs from what was tested",
+    "内容改动一个字符，哈希值就会不同，所以可以确定两者不一致。至于谁改了什么、有没有批准，还要另外追查。",
+    "Changing a single character changes the hash, so the two are certainly not identical. Who changed what, and whether it was approved, still has to be traced."
+   ],
+   [
+    "生产中的制品已被植入恶意程序",
+    "Malicious code was planted in the production artifact",
+    "恶意改动是可能的原因之一，但重新构建或漏发版本也会造成差异，哈希值不能说明原因。",
+    "Tampering is one possible cause, but a rebuild or a missed release also produces a difference. The hash does not give the reason."
+   ],
+   [
+    "测试通过的制品没有得到批准",
+    "The artifact that passed testing was never approved",
+    "哈希值只反映内容，不显示审批情况，要查变更记录才知道。",
+    "A hash reflects content only. Approval has to be checked in the change records."
+   ],
+   [
+    "两个环境的服务器设置不一致",
+    "Server settings in the two environments are inconsistent",
+    "制品的哈希值由制品本身计算，服务器设置不同不会改变它。",
+    "The hash is calculated from the artifact itself, so different server settings would not affect it."
+   ]
+  ],
+  "refs": [
+   "CRYPTO"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 3,
+  "l": 3,
+  "zh": "游戏公司每月初比对生产程序与获批版本的源代码，连续两个月都没有差异。部署日志却显示，上月中旬有两次没有批准单的上线。最合理的解释是什么？",
+  "en": "At the start of each month a game company compares production source code with the approved version. Two months in a row there was no difference. Yet the deployment log shows two releases without approval in the middle of last month. What is the BEST explanation?",
+  "opts": [
+   [
+    "程序在两次比对之间改过又改回",
+    "The program was changed and changed back between comparisons",
+    "比对只反映当时的状态。改动在月中加入，月底前撤回，月初便看不出来。日志记录每次部署，能补上这个盲点。",
+    "A comparison shows only the state at that moment. A change added mid-month and removed before month end leaves nothing to see. The log records every deployment and covers this blind spot."
+   ],
+   [
+    "比对工具只检查了部分源代码",
+    "The comparison tool checked only part of the source code",
+    "覆盖不全是可能的缺陷，但情境没有这样的迹象，两次上线恰好一来一回更符合事实。",
+    "Partial coverage is a possible defect, but nothing points to it, and two releases fit a change that was made and then reversed."
+   ],
+   [
+    "部署日志重复记录了同一次上线",
+    "The deployment log recorded a single release twice",
+    "即使记录重复，也仍有一次没有批准的上线需要解释。",
+    "Even if one entry were a duplicate, a release without approval would still need explaining."
+   ],
+   [
+    "两次上线只改动了程序的注释",
+    "The two releases changed only comments in the program",
+    "注释也是源代码的一部分，改动后比对时会显示差异。",
+    "Comments are part of the source code, so a comparison would show the change."
+   ]
+  ],
+  "refs": [
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 4,
+  "l": 1,
+  "zh": "电商平台的抢购功能要随周四的例行版本一起上线，但按促销协议，下周一上午十点才可以开放，届时不希望再次部署。哪种做法最合适？",
+  "en": "An online store wants its flash sale function to ship with Thursday's regular release. Under a promotion agreement it may not open until 10 a.m. the following Monday, and the store does not want another deployment then. Which approach is MOST suitable?",
+  "opts": [
+   [
+    "使用功能开关",
+    "Use a feature flag",
+    "功能开关让程序先上线而保持关闭，到时打开即可，不用重新部署。打开开关会改变生产系统，仍要控制权限并留下记录。",
+    "A feature flag lets the program go live while the function stays off, and turning it on needs no deployment. Doing so changes production, so the switch still needs access control and a record."
+   ],
+   [
+    "采用蓝绿部署",
+    "Use blue-green deployment",
+    "蓝绿部署用两套环境，方便整体切回旧版。版本切换后，抢购功能会马上对所有人开放。",
+    "Blue-green deployment keeps two environments so that the whole system can return to the old version. After the switch, the sale would open to everyone at once."
+   ],
+   [
+    "采用金丝雀发布",
+    "Use a canary release",
+    "金丝雀发布先让少数用户使用新版，这些用户会在协议日期之前看到抢购。",
+    "A canary release gives the new version to a few users first, and they would see the sale before the agreed date."
+   ],
+   [
+    "安排紧急发布",
+    "Schedule an emergency release",
+    "紧急发布用来处理故障等突发情况，也需要在周一再次部署。",
+    "Emergency releases are for sudden problems such as failures, and this would mean deploying again on Monday."
+   ]
+  ],
+  "refs": [
+   "ITSM"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 4,
+  "l": 2,
+  "zh": "电信公司的新版应用先给 5% 的用户试用一周，没有异常，便推广给全部用户，结果旧款手机大量闪退。这 5% 全部是使用新款手机的员工。问题主要出在哪里？",
+  "en": "A telecom company gave a new app version to 5% of users for a week, saw nothing wrong and released it to everyone. It then crashed on many older phones. The 5% were all employees with new phones. What was the main problem?",
+  "opts": [
+   [
+    "先行用户不能代表全部用户",
+    "The first users did not represent all users",
+    "金丝雀发布靠少数用户提早暴露问题。这批人用的都是新款手机，旧款手机的缺陷在试用期间根本没有机会出现。",
+    "A canary release relies on a few users to expose problems early. All of these had new phones, so a defect on older ones had no chance to appear."
+   ],
+   [
+    "先行用户所占的比例太低",
+    "The share of first users was too small",
+    "只要选取得当，5% 也能发现问题。同样只选员工，提高到 20% 仍会漏掉旧款手机。",
+    "Five percent can reveal problems if chosen well. Taking 20% from employees alone would still miss the older phones."
+   ],
+   [
+    "试用观察的时间过于短暂",
+    "The observation period was too short",
+    "闪退在旧款手机上会很快出现，观察再久，新款手机也不会显示这个问题。",
+    "The crash shows up quickly on older phones. Watching new phones for longer would not have revealed it."
+   ],
+   [
+    "没有事先准备第二套环境",
+    "A second environment had not been prepared",
+    "第二套环境用于蓝绿部署，方便切回旧版，不能帮助提早发现机型问题。",
+    "A second environment serves blue-green deployment and makes going back easy. It does not help to detect a problem with certain phones."
+   ]
+  ],
+  "refs": [
+   "ITSM"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 3,
+  "zh": "货运平台的新版拆分了客户数据表，上线后已写入 6,000 张新订单，旧版读不出这些数据。这时发现运费尾数进位有误，影响轻微。发布计划中两种处理方案都演练过。最合适的做法是什么？",
+  "en": "A freight platform's new version split its customer table and has since written 6,000 new orders that the old version cannot read. A minor rounding error in freight charges is then found. Both ways of responding in the release plan were rehearsed. What is the MOST appropriate action?",
+  "opts": [
+   [
+    "按演练方案尽快发布修正版本",
+    "Release a corrected version under the rehearsed plan",
+    "新数据已按新结构写入，退回旧版会令 6,000 张订单读不出来。错误轻微，新版仍可使用，向前修补的代价最小。",
+    "New data is already stored in the new structure, and going back would leave 6,000 orders unreadable. The error is minor and the new version still works, so fixing forward costs least."
+   ],
+   [
+    "立即把程序换回上线前的旧版",
+    "Put the previous program version back at once",
+    "只改了界面等程序内容时，这样做最快。这里数据库结构已改，旧版读不出新订单。",
+    "This is quickest when only programs such as screens have changed. The database structure changed here, and the old version cannot read the new orders."
+   ],
+   [
+    "用上线前的备份恢复数据库",
+    "Restore the database from the pre-release backup",
+    "恢复备份能让旧版运行，却会丢失上线后的 6,000 张订单，损失远大于进位误差。",
+    "Restoring the backup would let the old version run but lose 6,000 orders, a far greater loss than the rounding error."
+   ],
+   [
+    "停用平台，等下个例行版本修正",
+    "Take the platform down until the next regular release",
+    "停用适合会造成严重损害的错误。为轻微误差停止接单，得不偿失。",
+    "Shutting down suits errors that cause serious harm. Refusing orders over a minor error would cost more than it saves."
+   ]
+  ],
+  "refs": [
+   "ITSM"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 2,
+  "zh": "银行的发布窗口为凌晨 0 时至 5 时。演练显示，部署需 1.5 小时，验证需 1 小时，回退需 2 小时。若必须在窗口内完成回退，最晚应在几点决定？",
+  "en": "A bank's release window runs from midnight to 5 a.m. Rehearsal shows that deployment takes 1.5 hours, verification 1 hour and rollback 2 hours. If a rollback must finish within the window, what is the latest time to decide on it?",
+  "opts": [
+   [
+    "凌晨 3 时",
+    "3 a.m.",
+    "窗口在 5 时结束，回退要 2 小时，所以最晚 3 时必须决定。部署和验证到 2 时 30 分完成，还有半小时可以判断结果。",
+    "The window ends at 5 a.m. and rollback takes 2 hours, so the decision has to be made by 3 a.m. Deployment and verification end at 2:30, which leaves half an hour to judge the results."
+   ],
+   [
+    "凌晨 2 时 30 分",
+    "2:30 a.m.",
+    "这是部署和验证完成的时间，即最早能根据完整结果作决定的时间，不是最晚的时限。",
+    "This is when deployment and verification are complete, the earliest point for a decision based on full results. It is not the deadline."
+   ],
+   [
+    "凌晨 3 时 30 分",
+    "3:30 a.m.",
+    "从 3 时 30 分开始回退，要到 5 时 30 分才完成，已超出窗口。",
+    "A rollback begun at 3:30 would not finish until 5:30, which is beyond the window."
+   ],
+   [
+    "凌晨 5 时",
+    "5 a.m.",
+    "5 时是窗口结束的时间。到这时才决定，回退要到 7 时才完成，会影响开门营业。",
+    "This is when the window closes. A rollback decided then would run until 7 a.m. and disrupt the start of business."
+   ]
+  ],
+  "refs": [
+   "ITSM"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 6,
+  "l": 2,
+  "zh": "支付公司的流水线规定，测试通过并有他人批准才能发布。审计师发现，九名开发人员可以自行修改流水线的设置，而且不留记录。最大的风险是什么？",
+  "en": "A payment company's pipeline allows a release only after tests pass and another person approves. The auditor finds that nine developers can change the pipeline's settings themselves, with no record kept. What is the GREATEST risk?",
+  "opts": [
+   [
+    "开发人员可关闭审批，自行发布程序",
+    "Developers could turn off approval and release programs alone",
+    "流水线的规则就是职责分离的保障。能改规则的人可以先关掉审批，发布后再恢复，而且没有记录可查。设置改动也应经过批准和留痕。",
+    "The pipeline's rules are what enforce segregation of duties. Anyone able to change them could switch approval off, release and switch it back, leaving no trace. Changes to settings need approval and a record too."
+   ],
+   [
+    "不同人员的设置会令构建速度变慢",
+    "Different settings could make builds run more slowly",
+    "设置不一致可能影响效率，但速度慢容易察觉，后果也远小于绕过审批。",
+    "Inconsistent settings may affect efficiency, but slowness is easy to notice and matters far less than bypassing approval."
+   ],
+   [
+    "代码库会积累过多没有合并的分支",
+    "Unmerged branches could pile up in the repository",
+    "分支过多会增加整理工作，与能否修改流水线的设置没有关系。",
+    "Too many branches create cleanup work and are unrelated to who can change the pipeline's settings."
+   ],
+   [
+    "新加入的开发人员难以学会使用流水线",
+    "New developers may find the pipeline hard to learn",
+    "培训和说明文档能解决学习问题，它不会令未经批准的程序进入生产。",
+    "Training and documentation solve this, and it does not let unapproved programs into production."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "SDLC"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 6,
+  "l": 2,
+  "zh": "传媒公司用基础设施文件自动建立全部服务器。例行比对发现，一台生产防火墙多开了一个端口，文件里没有这项设置，近三个月也没有改过文件。最可能的原因是什么？",
+  "en": "A media company builds all its servers automatically from infrastructure files. A routine comparison shows an extra port open on a production firewall. The files do not contain this setting and have not changed for three months. What is the MOST likely cause?",
+  "opts": [
+   [
+    "有人绕过文件，直接改了生产设置",
+    "Someone bypassed the files and changed production directly",
+    "文件没有这项设置，也没有改动，差异只能来自文件以外的操作。这是配置漂移，应查明是谁改的、有没有批准，再决定保留还是恢复。",
+    "The files neither contain the setting nor changed, so it came from an action outside them. This is configuration drift. Find out who did it and whether it was approved, then keep or reverse it."
+   ],
+   [
+    "自动工具把文件的错误复制到了生产",
+    "The tool copied an error in the files to production",
+    "文件写错时，错误会复制到所有环境，也能在文件里看到。这里文件没有这项设置。",
+    "An error in the files would be copied to every environment and would be visible there. The files do not contain this setting."
+   ],
+   [
+    "开发人员合并了没有经过复核的分支",
+    "A developer merged a branch that had not been reviewed",
+    "合并分支会令文件改变并留下记录，而文件三个月来没有改动。",
+    "A merge would change the files and leave a record, but they have not changed for three months."
+   ],
+   [
+    "新版软件发布时附带更改了默认密码",
+    "A new software release also changed default passwords",
+    "更改默认密码是上线前应做的加固，与防火墙多开端口无关。",
+    "Changing default passwords is a hardening step before go-live and has nothing to do with an open port on a firewall."
+   ]
+  ],
+  "refs": [
+   "ITSM"
+  ]
+ }
+]

@@ -1,0 +1,440 @@
+[
+ {
+  "o": "a",
+  "d": 1,
+  "l": 1,
+  "zh": "制药公司要决定临床试验数据可以发给哪些外部机构，再据此设定 DLP 规则。谁最适合作出这个决定？",
+  "en": "A drug company must decide which outside parties may receive clinical trial data before it sets its DLP rules. Who is the MOST appropriate person to make this decision?",
+  "opts": [
+   [
+    "负责临床试验的业务主管",
+    "The business head in charge of clinical trials",
+    "业务主管是这批数据的所有者，了解用途、合作方和泄露后果，因此由其决定分类和流向。信息部负责保管和执行，不应代替业务作决定。",
+    "The business head owns this data and understands its use, the partners and the harm a leak would do, so classification and permitted flows are decided there. IT stores the data and enforces the rules but should not decide for the business."
+   ],
+   [
+    "负责操作 DLP 的管理员",
+    "The administrator who operates the DLP tool",
+    "管理员把已批准的要求写成规则并维护工具，不清楚哪些合作方有正当理由取得数据。",
+    "The administrator turns approved requirements into rules and maintains the tool, but does not know which partners have a legitimate need for the data."
+   ],
+   [
+    "保管数据库的信息部主管",
+    "The IT manager who maintains the database",
+    "信息部主管是数据保管人，负责存放、备份和技术保护，流向应由业务决定。",
+    "The IT manager is the data custodian, responsible for storage, backup and technical protection. Permitted flows are a business decision."
+   ],
+   [
+    "负责审查规则的内部审计师",
+    "The internal auditor who reviews the rules",
+    "审计师评价规则是否适当。若亲自决定流向，日后审查同一批规则时就会失去客观性。",
+    "The auditor evaluates whether the rules are appropriate. Deciding the flows would impair objectivity when the same rules are reviewed later."
+   ]
+  ],
+  "refs": [
+   "ISO27001",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 1,
+  "l": 2,
+  "zh": "玩具公司启用了 DLP 厂商提供的全部模板，主要识别各国身份证号和银行卡号。公司最怕泄露的是尚未发布的产品设计。哪个问题最根本？",
+  "en": "A toy company turned on every template supplied with its DLP tool, mostly for national ID and payment card numbers. What it fears most is a leak of unreleased product designs. What is the MOST fundamental problem?",
+  "opts": [
+   [
+    "规则没有依据公司的数据分类",
+    "The rules do not follow the company's own data classification",
+    "公司没有先确定要保护什么，便用了别人的规则，最重要的设计图因此完全没有覆盖。扩大安装或更新模板，都只会更努力地保护次要数据。",
+    "The company used ready-made rules without first deciding what to protect, so its most valuable designs are not covered at all. Wider installation or newer templates would only protect less important data harder."
+   ],
+   [
+    "模板没有更新到厂商最新版本",
+    "The templates are not the vendor's latest version",
+    "新版模板能更准确地识别证件和卡号，但仍然不认识这家公司的产品设计。",
+    "Newer templates may recognize ID and card numbers better, but they still know nothing about this company's product designs."
+   ],
+   [
+    "告警没有接入安全监控中心",
+    "Alerts are not sent to the security operations center",
+    "集中处理告警有助于及时响应。可是设计图外传根本不会产生告警，接入也没有内容可处理。",
+    "Central handling speeds up response, but a leaked design would raise no alert, so there would be nothing to handle."
+   ],
+   [
+    "工具没有安装到全部办公电脑",
+    "The tool is not installed on every office computer",
+    "覆盖不全是常见缺口，应当查明。规则若不包括设计图，装满全部电脑也拦不住它。",
+    "Incomplete coverage is a common gap worth checking. If no rule covers the designs, installing the tool everywhere would still not stop them."
+   ]
+  ],
+  "refs": [
+   "ISO27001",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 1,
+  "zh": "医院担心多年来有人把病人名单留在权限过宽的共享文件夹里。哪种 DLP 功能最适合找出这些文件？",
+  "en": "A hospital worries that over the years staff have left patient lists in shared folders that too many people can open. Which DLP function is BEST for finding these files?",
+  "opts": [
+   [
+    "扫描文件服务器上的存储",
+    "Scanning of storage on file servers",
+    "这些文件静止存放，没有正在外传。存储扫描会逐个读取文件，找出放错位置的敏感数据，并显示谁能打开。其他几种功能要等数据移动才起作用。",
+    "These files are at rest, and nobody is sending them anywhere. Storage scanning reads files where they lie, finds sensitive data in the wrong place and shows who can open it. The other functions act only when data moves."
+   ],
+   [
+    "检查邮件网关的外发附件",
+    "Inspection of outgoing attachments at the mail gateway",
+    "网关检查能发现正在寄出的名单，对多年前放进共享文件夹、一直没有外发的文件没有作用。",
+    "The gateway can catch a list being emailed out. It does nothing about files that have sat in a shared folder for years."
+   ],
+   [
+    "监测办公电脑的 U 盘复制",
+    "Monitoring of USB copying on office computers",
+    "这项功能针对正在使用中的数据，有人复制时才会记录，不能主动清查旧文件。",
+    "This covers data in use and records an event only when someone copies a file. It does not search for old files."
+   ],
+   [
+    "解密并检查员工的网页上传",
+    "Decryption and inspection of staff web uploads",
+    "这项功能针对传输中的网页流量，可发现上传到外部网站的内容，看不到存放中的文件。",
+    "This covers web traffic in motion and can find content uploaded to outside sites. It does not see files in storage."
+   ]
+  ],
+  "refs": [
+   "ISO27001"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 2,
+  "zh": "咨询公司禁止把客户合同粘贴到公共生成式 AI 工具。顾问常在客户现场用公司笔记本直接上网。哪项措施最能执行这项禁令？",
+  "en": "A consulting firm forbids pasting client contracts into public generative AI tools. Consultants often work at client sites, where company laptops connect straight to the internet. Which measure can BEST enforce the ban?",
+  "opts": [
+   [
+    "在公司笔记本启用终端 DLP",
+    "Endpoint DLP on company laptops",
+    "粘贴动作发生在笔记本上，流量又不经过公司出口。终端 DLP 随电脑走，在客户现场也能识别合同内容并阻止粘贴。",
+    "The pasting happens on the laptop, and the traffic never passes the company gateway. Endpoint DLP travels with the computer, so it can recognize contract text and stop the paste even at a client site."
+   ],
+   [
+    "在总部出口部署网络 DLP",
+    "Network DLP at the headquarters gateway",
+    "网络 DLP 能检查经过总部出口的流量。顾问在客户现场直接上网，这些流量不会经过总部。",
+    "Network DLP inspects traffic that passes the headquarters gateway. Consultants who connect directly from client sites never send traffic through it."
+   ],
+   [
+    "定期扫描总部的文件服务器",
+    "Regular scans of headquarters file servers",
+    "存储扫描可找出放错位置的合同，看不到顾问正在浏览器里粘贴什么。",
+    "Storage scanning finds contracts kept in the wrong place. It cannot see what a consultant is pasting into a browser."
+   ],
+   [
+    "每年要求顾问重读使用规定",
+    "Annual rereading of the usage rules by consultants",
+    "提醒规定有助于减少无心之失，但禁令已经存在，这种做法仍然依赖自觉，起不到执行作用。",
+    "Reminders reduce careless mistakes, but the ban already exists. This still relies on goodwill and enforces nothing."
+   ]
+  ],
+  "refs": [
+   "ISO27001",
+   "AI_GOV"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 3,
+  "l": 2,
+  "zh": "保险公司用精确数据匹配识别保单号。上季度公司并购了一家同业。原有保单外传会触发告警，并购得来的保单外传却没有。最可能的原因是什么？",
+  "en": "An insurer uses exact data matching to recognize policy numbers. Last quarter it acquired a competitor. Sending out its original policies triggers alerts, but sending out the acquired policies does not. What is the MOST likely cause?",
+  "opts": [
+   [
+    "比对用的名单没有随业务更新",
+    "The reference list was not kept up to date",
+    "精确匹配只认得名单里的真实记录。并购后没有把新保单加进去，对 DLP 来说它们就等于不存在。号码格式属于模式匹配的问题，与这种方法无关。",
+    "Exact matching knows only the real records on its list. If the acquired policies were never added after the deal, they do not exist as far as DLP is concerned. Number formats matter to pattern matching, which is a different method."
+   ],
+   [
+    "号码格式的范围设得过于宽松",
+    "The range of number formats is set too loosely",
+    "格式范围是模式匹配的设定。设得太宽会带来更多误报，不会令某一批保单完全没有告警。",
+    "Formats are a pattern matching setting. A loose range creates more false positives and would not leave one group of policies with no alerts."
+   ],
+   [
+    "机器学习的训练样本数量太少",
+    "Too few samples were used to train machine learning",
+    "训练样本不足会影响机器学习分类。这家公司用的是精确匹配，靠名单比对，没有训练过程。",
+    "A shortage of samples affects machine learning classification. This company uses exact matching, which compares against a list and involves no training."
+   ],
+   [
+    "新增告警没有指派给处理人员",
+    "New alerts have not been assigned to an analyst",
+    "没有指派会令告警积压，但告警仍会出现在系统里。这里根本没有触发。",
+    "Unassigned alerts pile up, but they still appear in the system. Here none were triggered at all."
+   ]
+  ],
+  "refs": [
+   "ISO27001"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 3,
+  "l": 3,
+  "zh": "连锁超市的 DLP 查找 16 位数字来识别银行卡号，物流单号常被误判为卡号。超市按规定不保存顾客卡号。怎样改进最合适？",
+  "en": "A supermarket chain's DLP looks for 16-digit numbers to recognize payment cards, and shipment numbers often trigger it. By rule, the chain does not store customers' card numbers. What is the BEST improvement?",
+  "opts": [
+   [
+    "加入校验位和邻近词语的判断",
+    "Add a check digit test and look for nearby keywords",
+    "真卡号的最后一位可以验算，附近也常有“有效期”等字样，两项条件能排除大部分物流单号。精确匹配虽然更准，却需要一份卡号名单，而超市没有这份名单。",
+    "The last digit of a real card number can be verified, and words such as “expires” often appear nearby. Together these exclude most shipment numbers. Exact matching is more accurate but needs a list of card numbers, which the chain does not hold."
+   ],
+   [
+    "改用顾客卡号名单作精确匹配",
+    "Switch to exact matching against a customer card list",
+    "精确匹配误报少，适合有现成名单的数据。为此收集并保存卡号，会违反规定并制造新的风险。",
+    "Exact matching has few false positives and suits data with an existing list. Collecting card numbers for this purpose would break the rule and create a new risk."
+   ],
+   [
+    "一封邮件超过百个号码才告警",
+    "Alert only when an email holds over 100 numbers",
+    "提高数量门槛会减少告警，但几十个卡号外泄也会被放过，漏报随之增加。",
+    "A higher threshold cuts alerts, but a leak of several dozen card numbers would then go unnoticed. False negatives would rise."
+   ],
+   [
+    "把物流部门的邮件全部设为免检",
+    "Exempt all email sent by the logistics department",
+    "免检能去掉部分误报，却让整个部门的外发内容都没有保护，代价过大。",
+    "An exemption removes some false positives but leaves everything that department sends unprotected, which is too high a price."
+   ]
+  ],
+  "refs": [
+   "PCI_DSS",
+   "ISO27001"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 4,
+  "l": 3,
+  "zh": "慈善机构的 DLP 已试运行六周。批量外传捐款人账号的规则几乎没有误报，“机密”关键词规则的误报达 85%。下一步怎样做最合适？",
+  "en": "A charity's DLP has run in trial mode for six weeks. The rule for bulk transfers of donor account numbers has almost no false positives. The rule for the word “confidential” has 85%. What is the BEST next step?",
+  "opts": [
+   [
+    "阻断账号外传，关键词规则继续调校",
+    "Block bulk account transfers and keep tuning the keyword rule",
+    "账号规则已经准确，外泄后果又严重，继续只记录等于看着数据流走。关键词规则误报太多，现在阻断会影响正常工作，所以两条规则应分开处理。",
+    "The account rule is accurate and a leak would be serious, so continuing only to record means watching data leave. The keyword rule is wrong too often to block without disrupting normal work. The two rules should be handled separately."
+   ],
+   [
+    "两条规则都改为阻断，再处理投诉",
+    "Set both rules to block and then deal with complaints",
+    "账号规则可以阻断，但关键词规则每 100 宗约有 85 宗是正常邮件，阻断会令日常工作大受影响。",
+    "The account rule can block. With the keyword rule, about 85 of every 100 hits are normal emails, and blocking them would badly disrupt daily work."
+   ],
+   [
+    "两条规则都继续记录，再观察六周",
+    "Keep both rules recording and observe for six more weeks",
+    "刚上线时先记录是对的。账号规则的准确度已有六周数据支持，再拖延只会延长没有保护的时间。",
+    "Recording first was right at launch. Six weeks of data already support the account rule, so more delay only prolongs the time without protection."
+   ],
+   [
+    "停用关键词规则，账号规则只作提醒",
+    "Turn off the keyword rule and only warn on account transfers",
+    "关键词规则调校后仍可能有用，不必放弃。对准确而高风险的规则只作提醒，也拦不住故意外传。",
+    "The keyword rule may still be useful after tuning. And merely warning on an accurate, high-risk rule would not stop a deliberate leak."
+   ]
+  ],
+  "refs": [
+   "NIST_CSF"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 4,
+  "l": 2,
+  "zh": "酒店集团的市场部每周要把会员名单发给签约的邮寄公司，常被 DLP 拦下。市场部一打电话，管理员就把对方域名设为永久免检。怎样改进最好？",
+  "en": "A hotel group's marketing team sends a member list each week to a contracted mailing company, and DLP often blocks it. Whenever marketing calls, the administrator permanently exempts the recipient's domain. What is the BEST improvement?",
+  "opts": [
+   [
+    "由数据所有者批准有期限的例外",
+    "Have the data owner approve exceptions that expire",
+    "业务需要是真实的，所以应准许例外，但要由对会员数据负责的人批准，只限指定名单和收件人，并在到期时重新评估。只登记来电，仍然没有人作出授权。",
+    "The business need is real, so an exception is right. It should be approved by the person accountable for member data, be limited to this list and recipient, and be reassessed at expiry. Merely logging the calls leaves nobody authorizing them."
+   ],
+   [
+    "由管理员把每次来电登记备查",
+    "Have the administrator log each call for reference",
+    "登记可留下记录，但永久免检仍由没有业务权限的管理员决定，风险没有减少。",
+    "A log leaves a trail, but an administrator without business authority would still be granting permanent exemptions, so the risk stays the same."
+   ],
+   [
+    "把会员名单规则全部改为提醒",
+    "Change the member list rule to a warning for everyone",
+    "为一个部门的正当需要放松全集团的规则，会让其他人的不当外传也能通过。",
+    "Relaxing the rule for the whole group to serve one legitimate need would also let improper transfers by others through."
+   ],
+   [
+    "让市场部使用不受检查的邮箱",
+    "Give marketing a mailbox that DLP does not inspect",
+    "专用免检邮箱会成为没有保护的出口，任何数据都可由此送出。",
+    "An uninspected mailbox becomes an unprotected exit through which any data could leave."
+   ]
+  ],
+  "refs": [
+   "ISO27001",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 5,
+  "l": 3,
+  "zh": "证券公司放宽 DLP 规则后，每月告警由 400 宗降到 100 宗，核实属实的由 60 宗降到 20 宗。外发邮件量没有变化。审计师最应担心什么？",
+  "en": "After a brokerage loosened its DLP rules, monthly alerts fell from 400 to 100, and confirmed leaks fell from 60 to 20. The volume of outgoing email did not change. What should concern the auditor MOST?",
+  "opts": [
+   [
+    "规则可能放过了真正的外传",
+    "The rules may be letting real leaks through",
+    "属实个案减少了三分之二，而邮件量不变，较可能是漏报增加。误报比例由 85% 降到 80%，改善很少，代价却可能是一批看不见的外泄。",
+    "Confirmed cases fell by two-thirds while email volume stayed the same, so an increase in false negatives is the likely reason. The false positive rate moved only from 85% to 80%, a small gain that may have cost a number of unseen leaks."
+   ],
+   [
+    "误报比例比放宽之前更高",
+    "The false positive rate is higher than before",
+    "放宽前误报占 340 ÷ 400 = 85%，放宽后占 80 ÷ 100 = 80%，比例实际略有下降。",
+    "False positives were 340 ÷ 400 = 85% before and 80 ÷ 100 = 80% after, so the rate actually fell slightly."
+   ],
+   [
+    "处理告警的人手依然不足",
+    "There are still too few people to handle alerts",
+    "告警降到原来的四分之一，工作量随之减少，数据没有显示人手不足。",
+    "Alerts dropped to a quarter of the earlier number, which cuts the workload. Nothing in the figures suggests a staff shortage."
+   ],
+   [
+    "更多正常邮件会受到阻碍",
+    "More legitimate emails will be held up",
+    "放宽规则会令命中的正常邮件减少。这个担心适用于收紧规则的时候。",
+    "Loosening rules means fewer legitimate emails are caught. This would be the worry if the rules had been tightened."
+   ]
+  ],
+  "refs": [
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 5,
+  "l": 2,
+  "zh": "大学考试中心担心试卷外泄。审计师想确认 DLP 真的能识别并拦下试卷。哪项工作提供的证据最有力？",
+  "en": "A university's examination center worries about leaked papers. The auditor wants to confirm that DLP really recognizes and stops them. Which procedure provides the STRONGEST evidence?",
+  "opts": [
+   [
+    "经同意后用虚构试卷试行外发",
+    "Sending out fictitious papers with prior permission",
+    "试发直接检验系统会不会反应，也能发现漏报。已结案的告警只包含系统认出的个案，漏掉的外传不会出现在里面。",
+    "A trial transfer tests directly whether the system reacts, and it can reveal false negatives. Closed alerts contain only cases the system recognized, so missed leaks never appear there."
+   ],
+   [
+    "查看规则清单有没有试卷类别",
+    "Checking the rule list for an exam paper category",
+    "清单能说明规则存在，适合评价设计。规则写得对不对、有没有生效，仍要靠测试。",
+    "The list shows that a rule exists, which helps in judging design. Whether it is written correctly and works still has to be tested."
+   ],
+   [
+    "审阅厂商公布的识别准确率",
+    "Reading the vendor's published accuracy figures",
+    "厂商数字来自自己的测试环境，没有反映考试中心的文件格式和设定，也缺少独立性。",
+    "The vendor's figures come from its own test environment. They do not reflect the center's file formats and settings, and they are not independent."
+   ],
+   [
+    "抽查上月已结案的试卷告警",
+    "Sampling last month's closed exam paper alerts",
+    "这项工作适合评价告警处理得是否及时、有没有依据，看不到系统漏掉的外传。",
+    "This is useful for judging whether alerts were handled promptly and with support. It cannot show leaks the system missed."
+   ]
+  ],
+  "refs": [
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 6,
+  "l": 1,
+  "zh": "游戏公司准备用 DLP 检查员工在工作聊天软件里的内容，以防剧本外泄。启用之前最需要做什么？",
+  "en": "A game company plans to use DLP to inspect what employees write in its work chat tool, to keep scripts from leaking. What is MOST needed before it is switched on?",
+  "opts": [
+   [
+    "由法务确认依据并告知员工",
+    "Legal confirms the basis and staff are informed",
+    "检查员工通信涉及隐私，要先有合法依据，并说明目的和范围，否则保护剧本的做法本身就可能违法。识别准确率可以在启用后的监测期逐步改进。",
+    "Inspecting staff communications affects privacy. There must first be a lawful basis, and the purpose and scope must be explained, or the measure itself may break the law. Detection accuracy can be improved during a monitoring period after launch."
+   ],
+   [
+    "由信息部保存全部聊天记录",
+    "IT keeps copies of all chat records",
+    "这会收集大量与剧本无关的个人内容，超出必要范围，增加隐私风险。",
+    "This would collect a great deal of personal content unrelated to the scripts, beyond what is necessary, and add privacy risk."
+   ],
+   [
+    "由厂商证明识别准确率达标",
+    "The vendor certifies that accuracy meets the target",
+    "准确率影响告警质量，可用监测模式验证和调校，不能代替合法依据和告知。",
+    "Accuracy affects alert quality and can be verified and tuned in monitoring mode. It does not replace a legal basis and notice."
+   ],
+   [
+    "由主管挑选要监控的员工",
+    "Managers choose which employees to monitor",
+    "凭主管个人判断挑选对象容易不公平，也没有解决法律依据和告知的问题。",
+    "Selection at a manager's discretion may be unfair, and it leaves the legal basis and notice unresolved."
+   ]
+  ],
+  "refs": [
+   "PRIVACY"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 6,
+  "l": 2,
+  "zh": "航运公司的 DLP 告警附有员工邮件全文，部分涉及病假和家庭状况。25 名技术支持人员都能打开这些告警。哪项建议最合适？",
+  "en": "DLP alerts at a shipping company include the full text of employees' emails, some of which mention sick leave and family matters. All 25 help desk staff can open the alerts. Which recommendation is BEST?",
+  "opts": [
+   [
+    "只限调查人员查看并遮盖无关内容",
+    "Restrict viewing to investigators and mask unrelated content",
+    "调查外泄需要看到证据，但只有少数人有此需要。限制人员并遮盖无关内容，可以同时保住调查能力和员工隐私。保密协议没有减少看到内容的人数。",
+    "Investigating a leak takes evidence, but only a few people need to see it. Restricting access and masking unrelated content preserves both the ability to investigate and employee privacy. A confidentiality agreement would not reduce the number of people reading the content."
+   ],
+   [
+    "要求全部支持人员签署保密协议",
+    "Have all help desk staff sign confidentiality agreements",
+    "协议可作辅助，但 25 人仍能看到与工作无关的个人内容，不符合最小权限。",
+    "An agreement is a helpful addition, but 25 people could still read personal content they do not need, contrary to least privilege."
+   ],
+   [
+    "从告警中删除所有邮件正文",
+    "Delete the body of every email from the alerts",
+    "这样保护了隐私，却令调查人员无法判断外传了什么，告警也难以核实。",
+    "This protects privacy, but investigators could no longer tell what was sent, and alerts would be hard to verify."
+   ],
+   [
+    "停止用 DLP 检查员工的邮件",
+    "Stop using DLP to inspect employee email",
+    "问题在于谁能看告警内容。停止检查会令公司失去对敏感数据外传的保护。",
+    "The problem is who can read the alerts. Ending inspection would remove protection against leaks of sensitive data."
+   ]
+  ],
+  "refs": [
+   "PRIVACY",
+   "ISO27001"
+  ]
+ }
+]

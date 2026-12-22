@@ -17,7 +17,7 @@
 | 文件 | 作用 |
 | --- | --- |
 | `authoring/SPEC.md`、`SPEC-REF.md` | 内容格式和写作规则 |
-| `authoring/topics`、`daily`、`exam`、`ref` | 精讲、日常练习、诊断和整卷、参考内容 |
+| `authoring/topics`、`daily`、`extra`、`exam`、`ref` | 精讲、日常练习两批、诊断和整卷、参考内容 |
 | `authoring/check.cjs`、`check-ref.cjs` | 内容校验 |
 | `scripts/build-content.cjs` | 生成 `content/`，并给新题写入永久编号 |
 | `scripts/release.cjs` | 更新 `index.html` 的完整性标记和 `sw.js` 的离线清单 |

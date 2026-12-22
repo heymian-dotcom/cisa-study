@@ -1,0 +1,294 @@
+[
+ {
+  "o": "a",
+  "d": 1,
+  "l": 1,
+  "zh": "多家机构要互相传送机密文件，此前没有共享过任何密钥。与对称加密相比，非对称加密在这里最大的好处是什么？",
+  "en": "Several organizations need to exchange confidential files and have never shared a key. Compared with symmetric encryption, what is the GREATEST benefit of asymmetric encryption here?",
+  "opts": [
+   [
+    "不必事先经安全渠道传递密钥",
+    "No secret key has to be delivered beforehand",
+    "公钥可以公开发布，别人拿它加密，只有持有私钥的一方能解开，所以省去了秘密传递密钥的难题。处理大量数据时速度较慢，因此常再配合对称加密使用。",
+    "A public key can be published. Others encrypt with it, and only the holder of the private key can decrypt, so the problem of secretly delivering a key disappears. It is slow for large volumes, which is why it is often combined with symmetric encryption."
+   ],
+   [
+    "处理大量数据时的速度更快",
+    "Large volumes of data are processed faster",
+    "方向相反。对称加密快得多，适合大文件和磁盘，非对称加密多用来交换密钥和签名。",
+    "The reverse is true. Symmetric encryption is much faster and suits large files and disks, while asymmetric encryption is mostly used for key exchange and signatures."
+   ],
+   [
+    "使用较短的密钥就有同等强度",
+    "Shorter keys provide the same strength",
+    "非对称密钥通常要长得多。例如 RSA 要用几千位，才接近 AES 128 位的强度。",
+    "Asymmetric keys usually have to be much longer. RSA, for example, needs thousands of bits to approach the strength of 128-bit AES."
+   ],
+   [
+    "私钥外泄之后也不必更换",
+    "A leaked private key does not need replacing",
+    "私钥一旦外泄，别人就能解密或冒签，必须立即更换。这一点与对称密钥相同。",
+    "Anyone holding a leaked private key can decrypt files or forge signatures, so it must be replaced at once, just like a symmetric key."
+   ]
+  ],
+  "refs": [
+   "CRYPTO"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 2,
+  "l": 2,
+  "zh": "法院把庭审录音归档。录音可以公开收听，但日后必须能查出有没有被人改动。哪项做法最合适？",
+  "en": "A court archives recordings of its hearings. The recordings are open to the public, but it must be possible to tell later whether anyone has altered them. Which practice is MOST suitable?",
+  "opts": [
+   [
+    "归档时计算哈希值，另存在受控位置",
+    "Compute a hash at archiving and store it separately under access control",
+    "录音稍有改动，重新计算的哈希值就不同。把原值放在别处并限制修改，改动录音的人就不能连哈希值一起换掉。放在同一处时，两者可能同时被替换。",
+    "Any change to a recording produces a different hash. With the original value held elsewhere and protected, someone who alters the recording cannot replace the hash as well. Kept side by side, both could be swapped."
+   ],
+   [
+    "归档时计算哈希值，与录音放在一起",
+    "Compute a hash at archiving and keep it next to the recording",
+    "这样能发现意外损坏。有心改动的人却可以重新计算哈希值，再把旧值换掉。",
+    "This reveals accidental damage. A person who alters the recording on purpose could simply recalculate the hash and overwrite the old one."
+   ],
+   [
+    "归档时用 AES 加密，由专人保管密钥",
+    "Encrypt with AES at archiving and appoint a key custodian",
+    "加密适合不想让人读到的内容。录音本来就公开，而单靠加密也不能可靠地证明内容没有改动。",
+    "Encryption is for content that others should not read. These recordings are public, and encryption alone is not dependable proof that content is unchanged."
+   ],
+   [
+    "归档后每年重算哈希值，取代旧值",
+    "Recompute the hash every year and replace the earlier value",
+    "重算之后应与原值比较。若直接取代旧值，此前发生的改动就会被当成正常内容。",
+    "A recomputed value should be compared with the original. Overwriting the original would make any earlier change look normal."
+   ]
+  ],
+  "refs": [
+   "CRYPTO",
+   "FORENSICS"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 3,
+  "l": 1,
+  "zh": "收件人要核实一份电子合同上的数字签名，确认由发件人签署而且内容没有改动。收件人应使用哪把密钥？",
+  "en": "A recipient wants to verify the digital signature on an electronic contract, to confirm that the sender signed it and that the content is unchanged. Which key should the recipient use?",
+  "opts": [
+   [
+    "发件人的公钥",
+    "The sender's public key",
+    "签名由发件人的私钥产生，只有同一对的公钥能验证。发件人的私钥也与签名有关，但它只应由发件人持有，收件人不可能也不需要拿到。",
+    "The signature was made with the sender's private key, and only the matching public key can verify it. The private key also plays a part in signing, but the sender alone holds it, and the recipient neither has nor needs it."
+   ],
+   [
+    "发件人的私钥",
+    "The sender's private key",
+    "发件人签署时用这把密钥。若收件人也持有，就能冒充发件人签名，签名便失去意义。",
+    "The sender uses this key to sign. If the recipient held it too, the recipient could sign as the sender, and the signature would prove nothing."
+   ],
+   [
+    "收件人的公钥",
+    "The recipient's public key",
+    "别人要给收件人发送保密内容时，用这把密钥加密。它与发件人的签名没有配对关系。",
+    "Others use this key to encrypt confidential content for the recipient. It does not pair with the sender's signature."
+   ],
+   [
+    "收件人的私钥",
+    "The recipient's private key",
+    "收件人用它解开以自己公钥加密的内容，或签署自己的文件，不能验证别人的签名。",
+    "The recipient uses this to decrypt content encrypted with the matching public key, or to sign documents. It cannot verify another party's signature."
+   ]
+  ],
+  "refs": [
+   "CRYPTO"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 3,
+  "l": 2,
+  "zh": "水库管理机构向沿岸居民发布泄洪通知。内容无须保密，但任何人都要能确认由该机构发出，而且没有改动。哪项做法最合适？",
+  "en": "A reservoir authority sends flood release notices to residents downstream. The content is not confidential, but anyone must be able to confirm that the authority issued a notice and that it is unaltered. Which practice is MOST suitable?",
+  "opts": [
+   [
+    "用该机构的私钥签署通知",
+    "Sign each notice with the authority's private key",
+    "只有该机构持有这把私钥，居民用公开的公钥验证，就能同时确认来源和内容。单独附上哈希值，冒充者也能替假通知算出一个相符的值。",
+    "Only the authority holds this key. Residents verify with the published public key, which confirms both origin and content. With a hash alone, an impostor could calculate a matching value for a fake notice."
+   ],
+   [
+    "用该机构的公钥加密通知",
+    "Encrypt each notice with the authority's public key",
+    "这样只有该机构自己能解开，居民反而读不到通知，也证明不了由谁发出。",
+    "Only the authority could decrypt this, so residents would be unable to read the notice. It would not prove who sent it either."
+   ],
+   [
+    "在通知后附上 SHA-256 值",
+    "Append a SHA-256 value to each notice",
+    "哈希值能帮助发现传送途中的损坏，但计算时不用密钥，谁都能做，不能说明来源。",
+    "A hash helps to detect damage in transit. It uses no key, so anyone can produce one, and it says nothing about the source."
+   ],
+   [
+    "用每位居民的公钥加密通知",
+    "Encrypt each notice with every resident's public key",
+    "这是保密的做法。公钥人人可得，冒充者同样可以用它加密一份假通知。",
+    "This is a way to keep content secret. Public keys are available to all, so an impostor could encrypt a fake notice in the same way."
+   ]
+  ],
+  "refs": [
+   "CRYPTO"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 2,
+  "zh": "物流集团每周把客户数据库的备份磁带运往外地保管库，担心磁带在途中遗失后被人读取。哪项加密最能应付这种风险？",
+  "en": "A logistics group ships backup tapes of its customer database to an out-of-town vault every week. It worries that a tape could be lost on the way and read by others. Which form of encryption BEST addresses this risk?",
+  "opts": [
+   [
+    "数据库透明加密，备份也保持密文",
+    "Transparent database encryption that also covers backups",
+    "要保护的是离开机房的数据文件。透明加密让数据文件和备份都以密文保存，拾到磁带的人没有密钥就读不到。服务器的全磁盘加密只保护那台服务器的硬盘，不会跟着磁带走。",
+    "What needs protection is the data file that leaves the site. Transparent encryption keeps data files and backups in ciphertext, so a finder without the key can read nothing. Disk encryption covers only the server's own drives and does not travel with the tape."
+   ],
+   [
+    "数据库服务器启用的全磁盘加密",
+    "Full disk encryption on the database server",
+    "它防的是服务器硬盘被偷。系统读取数据时会自动解密，写到磁带上的可能就是明文。",
+    "This guards against theft of the server's drives. Data is decrypted when the system reads it, so what is written to tape may be plaintext."
+   ],
+   [
+    "应用程序连接数据库时的 TLS",
+    "TLS between the application and the database",
+    "TLS 防止线路上的窃听。磁带由车辆运送，不经过这条连接，所以没有帮助。",
+    "TLS prevents interception on a network connection. The tapes travel by road and never pass over that connection."
+   ],
+   [
+    "只对客户身份证号码作字段加密",
+    "Field encryption of customer identity numbers only",
+    "字段加密适合防止管理员看到特定字段。磁带上的姓名、地址和运单仍是明文。",
+    "Field encryption is useful for hiding selected fields from administrators. Names, addresses and shipment details on the tape would still be readable."
+   ]
+  ],
+  "refs": [
+   "CRYPTO",
+   "PCI_DSS"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 2,
+  "zh": "哪项技术最能防止云服务商的管理员读到客户在内存中正在处理的敏感数据？",
+  "en": "Which of the following BEST prevents a cloud provider's administrators from reading a customer's sensitive data while it is being processed in memory?",
+  "opts": [
+   [
+    "利用硬件隔离区的机密计算",
+    "Confidential computing in a hardware-isolated area",
+    "数据运算时通常要还原成明文。机密计算把这一步放进硬件隔离区，连主机管理员也看不到。客户自管密钥能控制存储中的数据，但数据载入内存后保护就到此为止。",
+    "Data normally has to be in plaintext while it is processed. Confidential computing does this inside a hardware-isolated area that even host administrators cannot see. Customer-held keys control stored data, but that protection ends once the data is loaded into memory."
+   ],
+   [
+    "由客户掌管密钥的存储加密",
+    "Storage encryption with keys held by the customer",
+    "它适合防止服务商读取存放中的数据，也方便客户收回访问。运算时数据仍会在内存中解密。",
+    "This helps to keep the provider from reading stored data and lets the customer withdraw access. The data is still decrypted in memory for processing."
+   ],
+   [
+    "客户与云端之间的 TLS 1.3",
+    "TLS 1.3 between the customer and the cloud",
+    "它保护传送途中的数据，到达云端后便会解密，不涉及内存中的处理。",
+    "This protects data on its way to the cloud. It is decrypted on arrival, so processing in memory is outside its reach."
+   ],
+   [
+    "云主机虚拟磁盘的全盘加密",
+    "Full encryption of the server's virtual disks",
+    "它对付磁盘或快照被人取走的情况。主机启动后，内存里的数据不受它保护。",
+    "This deals with the loss of a disk or snapshot. Once the server is running, data in memory is not covered."
+   ]
+  ],
+  "refs": [
+   "CRYPTO",
+   "CLOUD"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 3,
+  "zh": "一家市场调研公司终止云服务，以销毁密钥的方式处理留在云端的受访者资料。哪项证据最能支持“资料已经无法读取”的结论？",
+  "en": "A market research company ended its cloud service and dealt with the respondent data left there by destroying the encryption key. Which evidence BEST supports the conclusion that the data can no longer be read?",
+  "opts": [
+   [
+    "资料一直加密、密钥副本全部销毁的记录",
+    "Records showing that the data was always encrypted and all key copies were destroyed",
+    "这种做法要靠两个前提：云端从来没有明文，密钥也没有任何副本留下。只看到主密钥被销毁，还不能排除备份或管理员手上另有一份。",
+    "This method rests on two conditions: no plaintext was ever stored in the cloud, and no copy of the key survives. Seeing the master key destroyed does not rule out another copy in a backup or with an administrator."
+   ],
+   [
+    "管理员在控制台销毁主密钥的操作截图",
+    "A console screenshot of the administrator destroying the master key",
+    "截图说明做过一次销毁，但看不到密钥有没有备份，也看不到资料有没有明文副本。",
+    "The screenshot shows one act of destruction. It says nothing about key backups or plaintext copies of the data."
+   ],
+   [
+    "云服务商确认合同终止和资料删除的函件",
+    "The provider's letter confirming contract closure and data deletion",
+    "函件有助于说明服务商履行了合同，但属于对方的陈述，也没有说明密钥是否还在。",
+    "The letter helps to show that the provider met its contract duties. It is the provider's own statement and does not cover whether the key still exists."
+   ],
+   [
+    "采用 AES-256 而且算法未被破解的说明",
+    "Documentation that AES-256 was used and remains unbroken",
+    "算法可靠，才值得用销毁密钥的方式处理。但只要密钥还有副本，再强的算法也能正常解密。",
+    "A sound algorithm is what makes key destruction worthwhile. If a copy of the key remains, though, even a strong algorithm decrypts as designed."
+   ]
+  ],
+  "refs": [
+   "CRYPTO",
+   "SANITIZE"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 6,
+  "l": 3,
+  "zh": "审计师检查一家智能门锁厂商怎样使用密码技术，记录了四处情况。哪一处最应优先整改？",
+  "en": "An auditor reviews how a smart lock manufacturer uses cryptography and records four uses. Which one should be corrected FIRST?",
+  "opts": [
+   [
+    "用 SHA-1 签署发给门锁的软件更新",
+    "SHA-1 in signatures on software updates sent to the locks",
+    "门锁靠签名判断更新是否可信。SHA-1 已能造出内容不同而摘要相同的文件，攻击者可能借此让恶意更新通过验证。MD5 更旧，但用来找重复照片时没有安全作用，风险低得多。",
+    "The locks rely on the signature to decide whether to trust an update. Different files with the same SHA-1 digest can be produced, so a malicious update might pass the check. MD5 is older, but finding duplicate photos has no security role, so the risk there is far lower."
+   ],
+   [
+    "用 MD5 找出产品图库里的重复照片",
+    "MD5 to find duplicate photos in the product image library",
+    "MD5 不应再用于安全用途。这里只是整理照片，即使结果出错，也不过多留或误删一张图片。",
+    "MD5 should no longer be used for security. Here it only helps to tidy up photos, and an error would mean an extra or missing picture."
+   ],
+   [
+    "用 TLS 1.2 传送经销商每天的订单",
+    "TLS 1.2 to carry daily orders from dealers",
+    "TLS 1.2 配置得当时仍可接受，应停用的是 1.0 和 1.1。日后可以规划升级到 1.3。",
+    "TLS 1.2 is still acceptable when configured properly. Versions 1.0 and 1.1 are the ones to retire, and a move to 1.3 can be planned."
+   ],
+   [
+    "用 AES-256 加密离线存放的旧备份",
+    "AES-256 to encrypt old backups that are kept offline",
+    "AES-256 目前仍是可靠的算法，受量子计算的影响也较小，没有急需更换的理由。",
+    "AES-256 remains a strong algorithm and is less affected by quantum computing, so there is no urgent reason to replace it."
+   ]
+  ],
+  "refs": [
+   "CRYPTO"
+  ]
+ }
+]

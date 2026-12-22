@@ -1,0 +1,438 @@
+[
+ {
+  "o": "a",
+  "d": 3,
+  "l": 1,
+  "zh": "航空公司的首席执行官问，为什么要拨款建立企业架构。哪项回答最能说明它的主要目的？",
+  "en": "The chief executive of an airline asks why the company should fund an enterprise architecture. Which answer BEST states its main purpose?",
+  "opts": [
+   [
+    "让 IT 投资配合公司的业务目标",
+    "To keep IT investment in line with business goals",
+    "企业架构从业务需要出发，联系数据、应用和技术，使投资决定看得到全局。绘制系统图只是达到这个目的的手段。",
+    "Enterprise architecture starts from business needs and connects data, applications and technology, so that investment decisions consider the whole picture. Drawing diagrams is only a means to that end."
+   ],
+   [
+    "画出全部系统和网络的详细图",
+    "To draw detailed diagrams of all systems and networks",
+    "详细图有助于了解现状，但没有目标和业务联系，不能指导投资。",
+    "Detailed diagrams help to understand the current state. Without a target and a link to the business, they cannot guide investment."
+   ],
+   [
+    "集中采购设备以取得更大折扣",
+    "To buy equipment centrally at larger discounts",
+    "统一标准可能带来折扣，这是附带好处，采购部门也可以自行争取。",
+    "Common standards may lead to discounts, but that is a side benefit that purchasing could pursue by itself."
+   ],
+   [
+    "使单个项目的开发速度更快",
+    "To make individual projects faster to develop",
+    "架构审查有时会令单个项目慢一些，关注的是全公司的长远效果。",
+    "Architecture review sometimes slows a single project. Its concern is the long-term result for the whole company."
+   ]
+  ],
+  "refs": [
+   "EA"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 3,
+  "l": 2,
+  "zh": "家电厂的业务目标是减少延迟交货，而延迟主要由库存数字不准造成。架构委员会应优先支持哪项提议？",
+  "en": "An appliance maker wants to reduce late deliveries, which are caused mainly by inaccurate inventory figures. Which proposal should the architecture review board favor?",
+  "opts": [
+   [
+    "打通销售、库存和生产系统的数据",
+    "Connect data across sales, inventory and production",
+    "延迟来自库存数字不准，统一三方数据直接针对这个原因。其他提议技术上可能不错，却对应不到这项业务目标。",
+    "Late deliveries come from wrong inventory figures, and shared data addresses that cause directly. The other proposals may be sound technology but do not serve this goal."
+   ],
+   [
+    "在每条生产线安装 AI 质检摄像头",
+    "Install AI inspection cameras on every production line",
+    "摄像头能减少次品，适合以质量为目标的情况，不会令库存数字更准确。",
+    "Cameras reduce defects and suit a quality goal. They do not make inventory figures more accurate."
+   ],
+   [
+    "把现有应用全部改成容器来运行",
+    "Move all existing applications into containers",
+    "容器便于部署和扩展，但数据若仍不一致，换运行方式不会减少延迟。",
+    "Containers make deployment and scaling easier. If the data still disagree, a new way of running the applications will not reduce delays."
+   ],
+   [
+    "把机房网络升级到最新一代标准",
+    "Upgrade the data center network to the latest standard",
+    "网络升级能提高速度，没有迹象显示速度是延迟交货的原因。",
+    "An upgrade improves speed, but nothing suggests that network speed is causing the late deliveries."
+   ]
+  ],
+  "refs": [
+   "EA",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 1,
+  "l": 1,
+  "zh": "市政府已记录当前架构，目标架构也获得批准。在排定项目次序和预算之前，接下来应先做什么？",
+  "en": "A city government has documented its current architecture, and its target architecture has been approved. What should it do next, before setting the order and budget of projects?",
+  "opts": [
+   [
+    "比较两者，找出需要改变的部分",
+    "Compare the two to find what must change",
+    "差距分析说明要新建、合并或停用什么。有了这份清单，才能排出路线图，再安排预算和招标。",
+    "Gap analysis shows what must be built, merged or retired. Only with that list can the roadmap be drawn up, followed by budgets and tenders."
+   ],
+   [
+    "邀请供应商就新系统提交报价",
+    "Invite vendors to submit prices for new systems",
+    "还不知道缺哪些系统，此时招标，范围和要求都写不清楚。",
+    "Without knowing which systems are missing, a tender could not state a clear scope or requirements."
+   ],
+   [
+    "先迁移最不重要的系统作试验",
+    "Migrate the least important system as a trial",
+    "试验可以降低迁移风险，但属于路线图中的过渡步骤，要先知道迁移什么。",
+    "A trial lowers migration risk, but it is a transition step within the roadmap and requires knowing what to migrate."
+   ],
+   [
+    "为当前架构图补上更多技术细节",
+    "Add more technical detail to the current diagrams",
+    "现状已经记录，再加细节也不会指出与目标相差多少。",
+    "The current state is already recorded. More detail will not show how far it is from the target."
+   ]
+  ],
+  "refs": [
+   "EA"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 1,
+  "l": 3,
+  "zh": "大学两年前决定以线上教学为主。审计师发现，路线图中的 14 个项目仍按四年前制定的目标架构推进。最大的问题是什么？",
+  "en": "Two years ago a university decided to teach mainly online. An auditor finds that the 14 projects on its roadmap still follow a target architecture set four years ago. What is the GREATEST concern?",
+  "opts": [
+   [
+    "投资正走向已不符合战略的目标",
+    "Investment is heading toward a target that no longer fits the strategy",
+    "目标架构早于战略改变，项目做得再好，也可能建成不需要的东西。应先更新目标，再重新检查 14 个项目。",
+    "The target predates the change in strategy. Even well-run projects may build things nobody needs, so the target should be updated and the 14 projects checked against it."
+   ],
+   [
+    "同时进行的项目太多，进度难以控制",
+    "Too many projects are running at once to control the schedule",
+    "项目数量影响管理难度，但方向错误时，按时完成反而会浪费更多。",
+    "The number of projects affects how hard they are to manage. If the direction is wrong, finishing on time only wastes more."
+   ],
+   [
+    "当前架构图可能漏记了部分新接口",
+    "The current architecture diagrams may be missing some new interfaces",
+    "现状图不完整会影响差距分析，但可以补查，不及目标过时严重。",
+    "Gaps in the diagrams affect the gap analysis but can be filled. An outdated target is more serious."
+   ],
+   [
+    "路线图没有列出各项目的供应商名称",
+    "The roadmap does not name the vendor for each project",
+    "路线图应说明步骤、次序、负责人和预算，供应商可以在采购阶段决定。",
+    "A roadmap should show steps, order, owners and budget. Vendors can be settled at the purchasing stage."
+   ]
+  ],
+  "refs": [
+   "EA"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 2,
+  "l": 1,
+  "zh": "保险公司的架构师想从高管、业务负责人和设计人员的角度，逐项检查架构描述有没有漏掉“谁”“何时”“为什么”等内容。最适合用哪个框架？",
+  "en": "An architect at an insurer wants to check, from the viewpoints of executives, business owners and designers, whether the architecture descriptions omit any who, when or why. Which framework is MOST suitable?",
+  "opts": [
+   [
+    "Zachman 框架",
+    "The Zachman Framework",
+    "Zachman 用六个问题和不同角色的视角组成表格，空格就是遗漏。TOGAF 着重步骤，回答的是怎样一步步开发。",
+    "Zachman forms a table of six questions and the viewpoints of different roles, and an empty cell reveals an omission. TOGAF focuses on the steps of development."
+   ],
+   [
+    "TOGAF 的架构开发方法",
+    "The Architecture Development Method of TOGAF",
+    "这套方法指导团队按阶段建立和管理架构，适合需要工作步骤的情况。",
+    "This method guides a team through phases of building and managing an architecture. It suits a need for steps."
+   ],
+   [
+    "COBIT 框架",
+    "The COBIT framework",
+    "COBIT 用于 IT 治理和管理，帮助确定目标和职责，不是架构描述的分类表。",
+    "COBIT is for the governance and management of IT and helps set goals and responsibilities. It does not classify architecture descriptions."
+   ],
+   [
+    "ITIL 的服务管理实务",
+    "The service management practices of ITIL",
+    "ITIL 指导 IT 服务的提供和支持，例如事件和变更管理。",
+    "ITIL guides the delivery and support of IT services, such as incident and change management."
+   ]
+  ],
+  "refs": [
+   "EA"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 2,
+  "l": 2,
+  "zh": "一家只有 60 人的环保机构打算按 TOGAF 的架构开发方法建立企业架构，团队担心步骤和文件太多，无力完成。最适当的建议是什么？",
+  "en": "An environmental group with only 60 employees plans to build its enterprise architecture with TOGAF’s Architecture Development Method. The team fears that it cannot manage so many steps and documents. What is the BEST advice?",
+  "opts": [
+   [
+    "按机构规模裁剪方法，保留必要步骤",
+    "Tailor the method to the organization and keep the essential steps",
+    "TOGAF 的方法可以按需要裁剪，也可以反复进行。小机构仍能由愿景、差距走到迁移，只是减少文件和深度。",
+    "The TOGAF method can be tailored and repeated. A small organization can still go from vision through gaps to migration, with fewer documents and less depth."
+   ],
+   [
+    "完整执行每个步骤，才算符合框架",
+    "Carry out every step in full to comply with the framework",
+    "框架是参考方法，没有规定必须全部照做。为了齐全而做，会耗尽小团队的人手。",
+    "The framework is a reference method and does not demand that everything be done. Aiming for completeness would exhaust a small team."
+   ],
+   [
+    "改用 Zachman 框架来排定工作步骤",
+    "Use the Zachman Framework instead to set the order of work",
+    "Zachman 是检查描述是否齐全的分类表，没有规定先做什么、后做什么。",
+    "Zachman is a classification table for checking that descriptions are complete. It does not say what to do first or next."
+   ],
+   [
+    "暂不建立架构，等机构扩大后再做",
+    "Postpone the architecture until the organization has grown",
+    "系统越多，日后整理越难。规模小正适合用简化的方法早点开始。",
+    "The more systems there are, the harder the task becomes later. A small organization is well placed to start early with a simplified method."
+   ]
+  ],
+  "refs": [
+   "EA"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 4,
+  "l": 2,
+  "zh": "银行规定，所有新系统在上线前一周接受架构审查。审查常发现系统无法与核心平台连接，但那时已经付款。怎样改进最有效？",
+  "en": "A bank requires an architecture review of every new system one week before go-live. Reviews often find that a system cannot connect to the core platform, but by then it has been paid for. Which improvement would be MOST effective?",
+  "opts": [
+   [
+    "把审查提前到采购和设计之前",
+    "Move the review ahead of purchase and design",
+    "连接问题在选型时就能发现，那时可以换方案，成本最低。留在上线前审查，再仔细也只能在付款后补救。",
+    "Connection problems can be spotted when options are compared, and changing course costs least then. However thorough, a review just before go-live can only repair things after payment."
+   ],
+   [
+    "把审查时间由一周延长到三周",
+    "Extend the review from one week to three",
+    "时间较充裕，能找出更多问题，但合同已经签订，改正成本依然很高。",
+    "More time may reveal more problems, but the contract is already signed and corrections remain expensive."
+   ],
+   [
+    "增加核心平台的专家参与审查",
+    "Add experts on the core platform to the review",
+    "专家能提高判断质量，现有审查其实已经找到问题，缺的是早一点找到。",
+    "Experts improve the quality of the review, but it already finds the problems. It needs to find them sooner."
+   ],
+   [
+    "由项目经理自行确认连接能力",
+    "Have project managers confirm connectivity themselves",
+    "项目经理有赶进度的压力，自行确认会削弱独立审查的作用。",
+    "Project managers are under pressure to deliver. Letting them confirm their own work weakens the check."
+   ]
+  ],
+  "refs": [
+   "EA",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 4,
+  "l": 3,
+  "zh": "能源公司去年采购了 30 套系统，架构委员会审查了其中 12 套，全部符合标准。IT 部门据此称架构治理有效。这些数字最能支持哪种看法？",
+  "en": "An energy company bought 30 systems last year. Its architecture review board examined 12 of them, and all 12 met the standards. IT concludes that architecture governance is effective. Which view do these figures BEST support?",
+  "opts": [
+   [
+    "多数采购绕过了审查，是否符合标准并不清楚",
+    "Most purchases bypassed review, and their compliance is unknown",
+    "12 ÷ 30 = 40%，有 18 套没有接受审查。通过率只反映送审的系统，治理的缺口在于其余系统可以不经审查就采购。",
+    "12 ÷ 30 = 40%, so 18 systems were never reviewed. The pass rate speaks only for those submitted. The gap in governance is that the rest could be bought without review."
+   ],
+   [
+    "全年采购的系统都符合标准，治理确实有效",
+    "All systems bought in the year met the standards, so governance works",
+    "送审的 12 套可能正是较规范的项目，不能推断其余 18 套也一样。",
+    "The 12 submitted may well be the better-run projects. Nothing can be inferred from them about the other 18."
+   ],
+   [
+    "全部通过审查，说明架构标准订得过于宽松",
+    "Everything passed review, which shows that the standards are too loose",
+    "全部通过也可能因为项目事前准备充分，要看标准内容才能判断是否宽松。",
+    "Everything may have passed because the projects were well prepared. The content of the standards would have to be examined to call them loose."
+   ],
+   [
+    "没有送审的 18 套系统都违反了架构标准",
+    "The 18 systems that were not submitted all breach the standards",
+    "没有审查只表示不知道结果，其中可能有符合标准的系统。",
+    "Without review, the result is simply not known. Some of the 18 may meet the standards."
+   ]
+  ],
+  "refs": [
+   "EA",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 5,
+  "l": 2,
+  "zh": "医院集团的放射科想自行购买影像系统，报价低，一个月就能用，但影像以专用格式保存。架构委员会最应考虑什么？",
+  "en": "The radiology department of a hospital group wants to buy its own imaging system. The price is low and it could be running in a month, but it stores images in a proprietary format. What should the architecture review board weigh MOST heavily?",
+  "opts": [
+   [
+    "集团其他医院能否读取这些影像",
+    "Whether the group’s other hospitals can read the images",
+    "病人会在各医院之间转诊，影像读不到，就会重复检查或延误治疗。架构决定要看对整个集团的影响，不只看一个部门是否划算。",
+    "Patients move between hospitals, and unreadable images lead to repeat scans or delays. An architecture decision looks at the effect on the whole group, not only at the benefit to one department."
+   ],
+   [
+    "系统的报价是否低于市场的平均价",
+    "Whether the price is below the market average",
+    "价格是采购部门的考虑之一。日后转换格式和连接系统的费用，可能远高于差价。",
+    "Price is one consideration for purchasing. Converting formats and connecting systems later could cost far more than the saving."
+   ],
+   [
+    "放射科能否在一个月内完成上线",
+    "Whether radiology can go live within a month",
+    "上线快只对部门有利，不能补偿集团日后无法共享影像的损失。",
+    "Speed benefits the department but does not make up for images that the group cannot share."
+   ],
+   [
+    "放射科本年度是否有足够的预算",
+    "Whether radiology has enough budget this year",
+    "有预算只说明付得起，不说明这套系统适合集团的整体架构。",
+    "Having the budget shows that it can be paid for, not that it fits the group’s architecture."
+   ]
+  ],
+  "refs": [
+   "EA"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 5,
+  "l": 2,
+  "zh": "食品集团要更换五家工厂的维修系统。财务部比较后认为，各厂分别选最便宜的产品，购买总价比统一采购低 10%。这项比较最需要补充什么？",
+  "en": "A food group is replacing the maintenance systems at its five plants. Finance finds that letting each plant choose its cheapest product would cost 10% less to buy than one common system. What does this comparison MOST need to include?",
+  "opts": [
+   [
+    "连接五套系统和统一数据所需的费用",
+    "The cost of connecting five systems and aligning their data",
+    "分开采购只在购买时便宜。集团要汇总设备和备件资料，就得长期维护五套接口，这笔费用可能超过省下的 10%。",
+    "Separate purchases are cheaper only on the day of buying. To combine equipment and parts data, the group must maintain interfaces to five systems, which may cost more than the 10% saved."
+   ],
+   [
+    "五家供应商还可以再提供多少折扣",
+    "The further discounts that the five vendors might offer",
+    "折扣仍属于购买价，只会令分开采购看起来更便宜，忽略了日后的费用。",
+    "Discounts are still part of the purchase price. They would make separate buying look even cheaper while later costs stay hidden."
+   ],
+   [
+    "各厂安装自己的系统分别需要几天",
+    "The number of days each plant needs for installation",
+    "安装时间影响停工安排，属于一次性因素，对集团长期成本的影响较小。",
+    "Installation time matters for planning downtime, but it is a one-time factor with little effect on the group’s long-term cost."
+   ],
+   [
+    "各厂员工比较喜欢哪套系统的界面",
+    "The interface that staff at each plant like best",
+    "使用感受影响培训和接受程度，但不能说明五套系统能否支持集团整体运作。",
+    "User preference affects training and acceptance. It does not show whether five systems can support the group as a whole."
+   ]
+  ],
+  "refs": [
+   "EA"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 6,
+  "l": 2,
+  "zh": "港口比较两套调度系统，计划使用五年。甲方案购买价 300 万元，每年运行 80 万元，退出 150 万元。乙方案分别是 420 万元、60 万元和 30 万元。不考虑折现，哪个结论正确？",
+  "en": "A port is comparing two dispatch systems for five years of use. Plan A costs 3.0 million yuan to buy, 0.8 million a year to run and 1.5 million to exit. Plan B costs 4.2 million, 0.6 million a year and 0.3 million. Ignoring discounting, which conclusion is correct?",
+  "opts": [
+   [
+    "乙方案总成本低 100 万元",
+    "Plan B costs 1.0 million yuan less in total",
+    "甲是 300 + 80 × 5 + 150 = 850 万元，乙是 420 + 60 × 5 + 30 = 750 万元。乙买价较高，但运行和退出成本低，全期反而省 100 万元。",
+    "Plan A costs 3.0 + 0.8 × 5 + 1.5 = 8.5 million yuan, and Plan B costs 4.2 + 0.6 × 5 + 0.3 = 7.5 million. B is dearer to buy but cheaper to run and leave, saving 1.0 million over the period."
+   ],
+   [
+    "甲方案总成本低 120 万元",
+    "Plan A costs 1.2 million yuan less in total",
+    "120 万元只是购买价的差额，没有计算五年的运行费和退出成本。",
+    "The 1.2 million is only the difference in purchase price. Five years of running costs and the exit cost are left out."
+   ],
+   [
+    "甲方案总成本低 20 万元",
+    "Plan A costs 0.2 million yuan less in total",
+    "这是漏算退出成本的结果，即 700 万元与 720 万元之差，忽略了服务商锁定的代价。",
+    "This omits the exit cost and compares 7.0 million with 7.2 million, which ignores the price of being locked in."
+   ],
+   [
+    "乙方案总成本低 20 万元",
+    "Plan B costs 0.2 million yuan less in total",
+    "这里只算了一年的运行费，即 530 万元与 510 万元之差，没有乘以五年。",
+    "This counts only one year of running costs and compares 5.3 million with 5.1 million, instead of using five years."
+   ]
+  ],
+  "refs": [
+   "CLOUD",
+   "EA"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 6,
+  "l": 3,
+  "zh": "一家网络电台把听众平台放在某云服务商上，声称随时可以迁走。哪项证据最能支持这个说法？",
+  "en": "An online radio company runs its listener platform with one cloud provider and claims that it could move elsewhere at any time. Which evidence BEST supports the claim?",
+  "opts": [
+   [
+    "把数据导出，并在另一平台成功运行的演练记录",
+    "Records of a trial in which exported data ran on another platform",
+    "演练证明数据导得出，应用也能在别处运行。合同和计划说明有权离开、打算离开，不证明技术上做得到。",
+    "A trial proves that the data can be extracted and that the application works elsewhere. A contract or plan shows a right or an intention to leave, not that it is technically possible."
+   ],
+   [
+    "合同中允许提前 90 天通知终止服务的条款",
+    "A contract clause allowing termination on 90 days’ notice",
+    "条款给予离开的权利。平台若用了专用功能，90 天内可能改写不完。",
+    "The clause gives a right to leave. If the platform relies on proprietary features, 90 days may not be enough to rewrite it."
+   ],
+   [
+    "服务商声明听众数据归电台所有的书面文件",
+    "The provider’s written statement that the company owns the data",
+    "拥有数据不等于能以可用的格式取回，更不涉及应用能否搬走。",
+    "Owning data does not mean getting it back in a usable format, and it says nothing about moving the application."
+   ],
+   [
+    "首席信息官已经批准的云服务退出计划",
+    "A cloud exit plan approved by the chief information officer",
+    "计划说明想怎样做，没有试过，便不知道步骤和时间是否可行。",
+    "A plan describes the intention. Until it has been tried, nobody knows whether its steps and timing will work."
+   ]
+  ],
+  "refs": [
+   "CLOUD"
+  ]
+ }
+]

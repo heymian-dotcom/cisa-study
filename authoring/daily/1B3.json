@@ -1,0 +1,439 @@
+[
+ {
+  "o": "a",
+  "d": 1,
+  "l": 1,
+  "zh": "审计师要核实一所职业学校向软件厂商购买了多少个许可证。哪项证据最可靠？",
+  "en": "An auditor needs to verify how many licenses a vocational school bought from a software vendor. Which evidence is MOST reliable?",
+  "opts": [
+   [
+    "厂商直接寄给审计师的确认函",
+    "A confirmation the vendor sends directly to the auditor",
+    "厂商独立于学校，回复又没有经过学校的手，来源和传递方式都可靠。合同扫描件虽然也来自外部，却由学校转交，可能被改动。",
+    "The vendor is independent of the school, and its reply does not pass through the school's hands. A scanned contract also comes from outside, but the school supplied it and could have altered it."
+   ],
+   [
+    "采购部门交来的合同扫描件",
+    "A scanned contract supplied by the purchasing department",
+    "合同是有用的书面证据，但经被审计方转交，又是扫描件，可靠性低于直接确认。",
+    "A contract is useful written evidence, but a scan passed on by the auditee is less reliable than direct confirmation."
+   ],
+   [
+    "IT 主管维护的许可证电子表格",
+    "A license spreadsheet maintained by the IT manager",
+    "表格能显示学校自己的记录，但由内部人员编制，也容易修改。",
+    "The spreadsheet shows the school's own records, but it is prepared internally and is easy to change."
+   ],
+   [
+    "财务主管在会议上所作的说明",
+    "An explanation the finance manager gives in a meeting",
+    "口头说明可以提供线索，单独使用时证明力最弱。",
+    "An oral explanation offers leads but is the weakest evidence when used alone."
+   ]
+  ],
+  "refs": [
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 1,
+  "l": 2,
+  "zh": "审计师要确认一名离职保安的门禁卡现在能否打开证券公司的数据中心。哪项证据最有力？",
+  "en": "An auditor wants to confirm whether a former security guard's badge can still open a brokerage firm's data center. Which evidence is STRONGEST?",
+  "opts": [
+   [
+    "审计师在门禁读卡器上测试该卡的结果",
+    "The auditor's own test of the badge at the door",
+    "问题是这张卡现在能不能开门，亲自测试直接给出答案。系统截图由他人提供，也只显示截图当时的设定。",
+    "The question is whether the badge opens the door now, and a direct test answers it. A screenshot comes from someone else and shows only the setting at that time."
+   ],
+   [
+    "保安主管发来的门禁系统停用截图",
+    "A screenshot of the disabled badge from the security manager",
+    "截图能支持停用的说法，但由被审计方提供，审计师无法确定它有没有被改动或已经过时。",
+    "It supports the claim, but it comes from the auditee, and the auditor cannot tell whether it was altered or is out of date."
+   ],
+   [
+    "人事部门在离职当天提交的停用申请",
+    "The deactivation request that HR filed on the last day",
+    "申请证明有人要求停用，不能证明门禁系统已经执行。",
+    "The request proves that someone asked for deactivation, not that the badge system carried it out."
+   ],
+   [
+    "数据中心经理签署的门禁卡停用声明",
+    "A statement signed by the data center manager",
+    "书面声明比口头说明好，但仍是被审计方的陈述，没有直接证明卡片失效。",
+    "A written statement is better than an oral one, but it is still the auditee's assertion and does not prove that the badge fails."
+   ]
+  ],
+  "refs": [
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 1,
+  "zh": "邮政公司规定，录入付款和批准付款须由不同员工负责。审计师想知道日常工作中是否真的分开。哪种方法最合适？",
+  "en": "A postal company requires different employees to enter and approve payments. An auditor wants to know whether the duties are really kept apart in daily work. Which approach is MOST suitable?",
+  "opts": [
+   [
+    "观察员工操作，并与经办人员面谈",
+    "Observe the work and interview those involved",
+    "问题在于实际怎样做。观察能看到谁在录入和批准，面谈可以补充审计师不在场时的情况。岗位说明只写明应当怎样分工。",
+    "The question is what happens in practice. Observation shows who enters and approves, and interviews add what happens when the auditor is away. Job descriptions show only the intended division."
+   ],
+   [
+    "查阅组织结构图，并核对岗位说明",
+    "Study the organization chart and compare job descriptions",
+    "这些文件说明职责应当怎样分配，不能证明员工日常真的这样做。",
+    "These documents show how duties should be assigned, not how staff actually work from day to day."
+   ],
+   [
+    "向银行函证付款，并核对账户余额",
+    "Confirm payments with the bank and compare balances",
+    "函证可以证明付款和余额属实，但银行不知道公司内部由谁录入和批准。",
+    "Confirmation verifies payments and balances, but the bank does not know who entered or approved them inside the company."
+   ],
+   [
+    "重新计算付款金额，并比较汇总数",
+    "Recalculate the payment amounts and compare totals",
+    "重新计算能证明金额是否正确，与职责有没有分开无关。",
+    "Recalculation shows whether amounts are right and says nothing about who performed each duty."
+   ]
+  ],
+  "refs": [
+   "ITAF1204",
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 3,
+  "zh": "水族馆的部门经理每季度复核员工的系统权限，并在清单上签名。审计师想知道这项复核能否真正找出多余的权限。哪种方法提供的证据最强？",
+  "en": "Department managers at an aquarium review staff access rights every quarter and sign the list. An auditor wants to know whether these reviews really identify excess access. Which method gives the STRONGEST evidence?",
+  "opts": [
+   [
+    "用同一份权限清单独立再复核一次",
+    "Independently repeat the review using the same access list",
+    "重新执行可以把审计师找出的多余权限与经理的结果比较，直接显示复核有没有效果。签名只证明有人签过。",
+    "Reperformance lets the auditor compare the excess access found with the manager's results, which shows directly whether the review works. A signature proves only that someone signed."
+   ],
+   [
+    "检查全年四份清单上的经理签名",
+    "Inspect the managers' signatures on all four quarterly lists",
+    "检查签名能证明复核按时留下记录，但经理可能没有细看就签名。",
+    "Signatures show that a review was recorded on time, but a manager may sign without looking closely."
+   ],
+   [
+    "请经理说明复核时留意哪些内容",
+    "Ask managers what they look for when reviewing",
+    "询问有助于了解做法，但经理说得好，不等于实际做得好。",
+    "Inquiry helps in learning the approach, but a good explanation does not prove good performance."
+   ],
+   [
+    "在下一季度观察经理怎样复核",
+    "Observe how managers perform the next quarterly review",
+    "观察能看到当时的做法，但经理在旁人注视下会格外小心，也看不出结果对不对。",
+    "Observation shows what is done at that moment. Managers take extra care when watched, and the auditor still would not know whether the result is right."
+   ]
+  ],
+  "refs": [
+   "ITAF1204",
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 3,
+  "l": 1,
+  "zh": "一名初级审计师从头到尾跟踪一笔旅行保险理赔，看到每个控制步骤都有执行，因此写道：“控制全年有效。”这个结论最主要的问题是什么？",
+  "en": "A junior auditor followed one travel insurance claim from start to finish, saw every control step performed and wrote, “The controls were effective all year.” What is the MAIN problem with this conclusion?",
+  "opts": [
+   [
+    "一笔理赔不能证明全年一直执行",
+    "One claim cannot prove consistent operation all year",
+    "穿行测试用来确认流程和控制设计。要证明控制全年有效，须从整个期间抽查多笔理赔。",
+    "A walk-through confirms the process and the design of its controls. Showing that controls worked all year requires testing a sample of claims from the whole period."
+   ],
+   [
+    "应当选择金额最大的一笔来跟踪",
+    "The largest claim should have been followed",
+    "金额大的理赔可能较重要，但只看一笔，同样不能说明全年情况。",
+    "A large claim may matter more, but following just one still says nothing about the full year."
+   ],
+   [
+    "应当由理赔部门自行跟踪并记录",
+    "The claims department should have done the tracing",
+    "理赔部门可以协助说明流程，但审计证据应由审计师亲自取得。",
+    "The department can explain the process, but the auditor should gather the audit evidence personally."
+   ],
+   [
+    "应当先取得客户对赔款的确认函",
+    "Customer confirmation of the payment was needed first",
+    "函证能证明客户收到赔款，但不能证明各项控制全年有执行。",
+    "Confirmation can prove that the customer was paid. It does not show that controls operated all year."
+   ]
+  ],
+  "refs": [
+   "ITAF1204"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 3,
+  "l": 2,
+  "zh": "审计师对酒厂的采购流程做穿行测试时，发现员工先下单、后补批准，与制度不同。审计师应怎样处理这个差异？",
+  "en": "During a walk-through of purchasing at a brewery, an auditor finds that staff place orders first and obtain approval afterward, contrary to policy. How should the auditor handle the difference?",
+  "opts": [
+   [
+    "按实际做法更新流程记录，并评估控制风险",
+    "Update the process notes to match practice and assess the control risk",
+    "穿行测试的价值在于发现实际流程与制度不同。记录实情并评估风险，才能决定后面要测试什么。只看一笔，还不能断定全年无效。",
+    "A walk-through is valuable because it shows where practice differs from policy. Recording the facts and assessing the risk guides later testing. One transaction does not yet prove failure all year."
+   ],
+   [
+    "按制度规定写流程记录，把差异当作个别情况",
+    "Document the process as the policy states and treat this as a one-off",
+    "没有证据说明只是个别情况。按制度来写，会令后续测试建立在错误的理解上。",
+    "Nothing shows that this is a one-off. Documenting the policy version would base later tests on a wrong understanding."
+   ],
+   [
+    "根据这笔采购，在报告中断定批准控制全年无效",
+    "Report from this purchase that the approval control failed all year",
+    "这个做法可能很普遍，但只看了一笔，还要抽查更多采购才能下结论。",
+    "The practice may be widespread, but one purchase is not enough. More purchases must be tested before concluding."
+   ],
+   [
+    "请员工按制度重做一遍，再把结果记为符合",
+    "Have staff redo it as the policy requires and record it as compliant",
+    "重做只显示员工懂得制度，掩盖了平时的做法，记录也不真实。",
+    "Redoing the step shows only that staff know the policy. It hides normal practice and makes the record untrue."
+   ]
+  ],
+  "refs": [
+   "ITAF1204"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 2,
+  "zh": "IT 部门从超市的采购系统导出一份“本年新增供应商”清单。审计师担心清单有遗漏。哪种测试最能回答这个疑问？",
+  "en": "The IT department exports a list of suppliers added this year from a supermarket's purchasing system. The auditor is worried about omissions. Which test BEST addresses this concern?",
+  "opts": [
+   [
+    "从采购系统抽取新增供应商，到清单中查找",
+    "Select new suppliers in the purchasing system and look for them on the list",
+    "要发现遗漏，就要从源数据出发，看清单里有没有。从清单出发，永远碰不到漏掉的项目。",
+    "To find omissions, start from the source data and see whether each item appears on the list. Starting from the list can never lead to the items it left out."
+   ],
+   [
+    "从清单抽取供应商，回到采购系统核对资料",
+    "Select suppliers on the list and check their details in the purchasing system",
+    "这个方向测试清单内容是否真实和准确，抽到的都是已经列出的供应商。",
+    "This direction tests whether the listed items are genuine and accurate. Every item selected is already on the list."
+   ],
+   [
+    "重新计算清单上的供应商数目，与页尾比较",
+    "Recount the suppliers on the list and compare with the total at the end",
+    "这能查出清单本身有没有加错，但漏掉的供应商也不会算在页尾总数里。",
+    "This checks the arithmetic of the list itself. Omitted suppliers would be missing from its total as well."
+   ],
+   [
+    "请导出清单的人员书面确认，没有供应商遗漏",
+    "Obtain written confirmation from the person who exported the list",
+    "编制人未必知道筛选条件有错，书面确认不能代替与源数据核对。",
+    "The person may not realize that a filter was wrong. A written statement does not replace a comparison with the source."
+   ]
+  ],
+  "refs": [
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 3,
+  "zh": "远程审计一家海外分公司时，对方用电子邮件发来一张系统参数截图，看不到系统名称和日期。哪项做法最能提高这份证据的可靠性？",
+  "en": "During a remote audit of an overseas subsidiary, staff email a screenshot of system settings that shows neither the system name nor the date. Which step would MOST improve the reliability of this evidence?",
+  "opts": [
+   [
+    "请对方共享屏幕，当场登录系统显示参数",
+    "Have staff share their screen, log in and display the settings live",
+    "审计师能亲眼看到登录的是哪个系统、什么时间和怎样查询，最接近亲自取得。其他做法都没有核实截图从何而来。",
+    "The auditor sees which system is opened, when and with what query, which comes closest to obtaining the evidence in person. The other steps leave the origin of the screenshot unverified."
+   ],
+   [
+    "计算截图的哈希值，与审计底稿一起保存",
+    "Compute a hash of the screenshot and store it with the working papers",
+    "哈希值能证明收到后没有改动，不能证明截图在发来之前是真实的。",
+    "A hash shows that the file has not changed since it was received. It does not show that the image was genuine beforehand."
+   ],
+   [
+    "请对方在截图上注明系统名称、日期并签名",
+    "Ask staff to write the system name and date on it and sign",
+    "补写的文字仍然是对方的陈述，不能证明截图来自正式系统。",
+    "Added notes are still the auditee's assertion and do not prove that the image came from the live system."
+   ],
+   [
+    "请对方改用加密的电子邮件重新发送截图",
+    "Ask staff to send the screenshot again by encrypted email",
+    "加密可以防止传送途中被看到或改动，但内容和来源仍没有核实。",
+    "Encryption protects the file in transit, but its content and origin would still be unverified."
+   ]
+  ],
+  "refs": [
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 2,
+  "zh": "审计师要评价游戏平台今年的退款批准是否有效，手上有 500 份前年的退款批准记录，全部合格。应怎样评价这批证据？",
+  "en": "An auditor must evaluate whether refund approvals at a gaming platform were effective this year. The evidence on hand is 500 approval records from two years ago, all compliant. How should this evidence be judged?",
+  "opts": [
+   [
+    "数量很多，但与今年的结论不相关",
+    "Plentiful but not relevant to a conclusion on this year",
+    "适当的证据要与审计目标相关。前年的记录说明不了今年的控制，再多取几百份也没有用。",
+    "Appropriate evidence must relate to the audit objective. Records from two years ago say nothing about this year's control, and hundreds more would not help."
+   ],
+   [
+    "十分相关，但数量不足以支持结论",
+    "Relevant but too few to support a conclusion",
+    "500 份已经不少。问题在于期间不对，增加数量解决不了。",
+    "Five hundred is a large number. The problem is the wrong period, which more records cannot fix."
+   ],
+   [
+    "充分而适当，可以认定今年控制有效",
+    "Sufficient and appropriate to conclude that it was effective",
+    "两年间的人员、系统和流程都可能改变，旧结果不能直接推到今年。",
+    "People, systems and processes may have changed in two years, so old results cannot simply be carried forward."
+   ],
+   [
+    "数量充足，再补一次主管访谈便可采用",
+    "Sufficient once supported by a manager interview",
+    "访谈可以了解今年有没有变化，但口头说明不能代替今年的批准记录。",
+    "An interview can reveal changes, but oral explanations cannot stand in for this year's approval records."
+   ]
+  ],
+  "refs": [
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 2,
+  "zh": "外卖平台的程序在云端容器中运行，容器用完几分钟就删除，日志只保留 14 天。现场工作在两个月后开始。怎样做最能确保取得足够证据？",
+  "en": "A food delivery platform runs its programs in cloud containers that are deleted within minutes, and logs are kept for only 14 days. Fieldwork starts in two months. What would BEST ensure that enough evidence is available?",
+  "opts": [
+   [
+    "现在就请平台保留并定期导出日志",
+    "Ask the platform now to preserve and regularly export the logs",
+    "这类证据很快消失，要在规划时安排保存。等到现场工作才加大抽样，这两个月的记录早已不在。",
+    "This evidence disappears quickly, so its preservation must be arranged during planning. Sampling more during fieldwork cannot bring back two months of deleted records."
+   ],
+   [
+    "在现场工作期间抽查更多容器",
+    "Examine a larger number of containers during fieldwork",
+    "这样只能看到现场工作当时的情况，之前运行的容器和日志已经删除。",
+    "This shows only conditions at that time. Earlier containers and logs will already be gone."
+   ],
+   [
+    "以管理员访谈代替缺少的日志",
+    "Use administrator interviews in place of missing logs",
+    "访谈可以说明容器怎样运作，但单靠口头说明，证据太弱。",
+    "Interviews can explain how containers are used, but oral explanations alone are weak evidence."
+   ],
+   [
+    "在审计报告中说明日志已经删除",
+    "Explain in the audit report that the logs were deleted",
+    "确实拿不到证据时才在报告中披露限制。现在仍有时间安排保留。",
+    "A limitation is disclosed when evidence truly cannot be obtained. There is still time to preserve it."
+   ]
+  ],
+  "refs": [
+   "ITAF1205",
+   "ITAF1203"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 6,
+  "l": 3,
+  "zh": "制药公司的门禁记录显示，某日没有人进入机房。访客登记表却写着，当天有外部工程师进入机房维修两小时。审计师最应怎样做？",
+  "en": "Door access records at a pharmaceutical company show that nobody entered the server room on a certain day. The visitor log, however, says that an outside engineer did repairs there for two hours. What should the auditor do?",
+  "opts": [
+   [
+    "向维修公司取得工单，查明哪份记录有误",
+    "Check the repair company's work order to see which record is wrong",
+    "证据矛盾时要追加程序。维修公司是独立来源，它的工单能帮助判断工程师有没有到场，以及门禁为何没有记录。",
+    "Conflicting evidence calls for more procedures. The repair company is an independent source, and its work order helps show whether the engineer came and why the door system has no record."
+   ],
+   [
+    "采用门禁记录，因为系统生成的证据较可靠",
+    "Accept the door records because system evidence is more reliable",
+    "系统记录通常较可靠，但前提是门禁控制良好。有人跟随他人进入或门没有上锁，系统都不会记录。",
+    "System records are usually reliable if the system is well controlled. Someone who followed another person in, or used an unlocked door, would leave no record."
+   ],
+   [
+    "采用访客登记表，因为有工程师的亲笔签名",
+    "Accept the visitor log because the engineer signed it by hand",
+    "签名提供了线索，但登记表可以事后补写，单凭它不能推翻门禁记录。",
+    "The signature is a lead, but a log can be filled in later and does not by itself outweigh the door records."
+   ],
+   [
+    "两份都不采用，改为抽查另一天的进出记录",
+    "Set both aside and test entry records for another day",
+    "换一天避开了矛盾，可能错过门禁失效或有人绕过门禁的问题。",
+    "Choosing another day avoids the conflict and could miss a faulty door system or someone bypassing it."
+   ]
+  ],
+  "refs": [
+   "ITAF1205",
+   "ITAF1204"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 6,
+  "l": 3,
+  "zh": "救援机构的 IT 经理说五月做过灾难恢复演练，但拿不出报告。机房供应商回复审计师，没有当月演练的记录。查找邮件和工单后仍无结果。审计师应怎样报告？",
+  "en": "The IT manager of a relief agency says a disaster recovery test took place in May but has no report. The data center provider tells the auditor that it has no record of a test that month. A search of emails and tickets finds nothing. How should the auditor report this?",
+  "opts": [
+   [
+    "说明没有取得证据证明五月曾经演练",
+    "State that no evidence of a May test was found",
+    "追加程序已经做完，应按实际证据报告。没有找到证据是事实，至于演练是否做过、经理是否说谎，都超出了证据能支持的范围。",
+    "The additional procedures are complete, so report what the evidence shows. The lack of evidence is a fact, while claiming that the test happened or that the manager lied would go beyond it."
+   ],
+   [
+    "根据经理的说明，认定演练已经完成",
+    "Conclude from the manager's account that the test took place",
+    "经理的口头说明没有任何佐证，又与供应商的回复不符，不能单独支持结论。",
+    "The oral account has no support and conflicts with the provider's reply, so it cannot carry the conclusion alone."
+   ],
+   [
+    "认定经理故意作出虚假陈述，要求处分",
+    "Conclude that the manager lied and call for discipline",
+    "缺少记录可能只是记错或没有存档。没有证据显示故意，处分也由管理层决定。",
+    "Missing records may reflect a mistake or poor filing. Nothing shows intent, and discipline is up to management."
+   ],
+   [
+    "略去这个事项，因为双方的说法无法核实",
+    "Leave the matter out because neither account can be verified",
+    "没有可证明的演练，本身就是重要的恢复风险。略去会令读者以为没有问题。",
+    "Having no provable recovery test is an important risk in itself. Leaving it out would suggest that all is well."
+   ]
+  ],
+  "refs": [
+   "ITAF1205",
+   "ITAF1401"
+  ]
+ }
+]

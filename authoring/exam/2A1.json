@@ -1,0 +1,339 @@
+[
+ {
+  "f": "T",
+  "o": "e",
+  "d": 6,
+  "l": 2,
+  "zh": "监管机构公布关键能源设施的网络安全规定，六个月后生效。一家太阳能公司有 30 座电站，规模和接入电网的方式各不相同。合规经理首先应做什么？",
+  "en": "A regulator publishes cybersecurity rules for critical energy facilities that take effect in six months. A solar company runs 30 plants that differ in size and in how they connect to the grid. What should the compliance manager do FIRST?",
+  "opts": [
+   [
+    "确认哪些电站属于规定的适用范围",
+    "Determine which of the plants the rules cover",
+    "电站情况不同，可能只有一部分受约束。先弄清范围，差距分析才知道要比较哪些电站，也不会为不受约束的电站花钱。",
+    "The plants differ, so perhaps only some are covered. The scope tells the gap analysis which plants to compare and avoids spending money on plants outside the rules."
+   ],
+   [
+    "逐条比较规定与现有控制的差距",
+    "Compare each rule with the controls now in place",
+    "差距分析是必要的下一步。适用范围未定就比较 30 座电站，可能做了许多不需要的工作。",
+    "A gap analysis is the necessary next step. Comparing all 30 plants before the scope is known may be largely wasted effort."
+   ],
+   [
+    "为全部电站加装统一的监控系统",
+    "Install one monitoring system at every plant",
+    "统一监控也许是补救措施之一，但要在知道范围和差距之后，才能决定值不值得投入。",
+    "Common monitoring may turn out to be one remedy. Whether it is worth the money can be judged only once scope and gaps are known."
+   ],
+   [
+    "请设备供应商书面保证符合规定",
+    "Obtain written assurance of compliance from equipment suppliers",
+    "供应商的保证可以作为日后的佐证。规定约束的是公司，供应商也无法判断哪些电站受约束。",
+    "Supplier assurance may support the case later. The rules bind the company, and suppliers cannot say which plants are covered."
+   ]
+  ],
+  "refs": [
+   "ITAF1008",
+   "NIST_CSF"
+  ]
+ },
+ {
+  "f": "A",
+  "o": "d",
+  "d": 5,
+  "l": 2,
+  "zh": "体育联盟使用云端服务管理球员合同。服务商提供独立审计报告，涵盖其数据中心，期间为 1 月至 6 月。联盟要用它支持全年的合规评价。最需要留意什么？",
+  "en": "A sports league manages player contracts in a cloud service. The provider supplies an independent audit report that covers its data centers from January to June. The league wants to use it to support its compliance assessment for the full year. What matters MOST?",
+  "opts": [
+   [
+    "报告没有涵盖所用服务和下半年",
+    "The report omits the service used and the second half of the year",
+    "独立报告能作证据，前提是范围和期间对得上。合同管理服务和 7 月至 12 月都在范围以外，联盟仍要另外取证。",
+    "An independent report is evidence only where scope and period match. The contract service and the months from July to December fall outside it, so the league needs other evidence for them."
+   ],
+   [
+    "报告由服务商委托并且支付费用",
+    "The provider commissioned the report and paid for it",
+    "由服务商付费是常见安排。只要审计机构独立而且合格，报告仍有价值。",
+    "Payment by the provider is the usual arrangement. The report still has value if the audit firm is independent and qualified."
+   ],
+   [
+    "报告没有引用联盟自己的安全政策",
+    "The report does not refer to the league’s own security policy",
+    "这类报告供许多客户使用，会采用通用标准。联盟可以自行比较报告内容与政策要求。",
+    "Such reports serve many customers and use common criteria. The league can compare their content with its own policy."
+   ],
+   [
+    "报告没有保证日后不会发生泄露",
+    "The report does not promise that no breach will occur later",
+    "审计报告只评价过去期间的控制，没有审计机构能保证将来，这不是这份报告特有的不足。",
+    "An audit report assesses controls over a past period. No auditor can guarantee the future, so this is not a flaw of this report."
+   ]
+  ],
+  "refs": [
+   "CLOUD",
+   "SOC_REPORTS"
+  ]
+ },
+ {
+  "f": "A",
+  "o": "c",
+  "d": 3,
+  "l": 2,
+  "zh": "博物馆的网上售票系统 3 月通过支付卡行业数据安全标准的评估。5 月，团队在付款页面加入第三方营销脚本，并认为明年 3 月前不必理会合规。审计师最应建议什么？",
+  "en": "A museum’s online ticketing system passed its assessment against the payment card industry standard in March. In May, the team added a third party’s marketing script to the payment page. It believes that compliance needs no attention until next March. What should the auditor recommend?",
+  "opts": [
+   [
+    "现在评价脚本对卡数据和合规的影响",
+    "Assess now how the script affects card data and compliance",
+    "评估说明 3 月当时的状况，没有涵盖 5 月的改动。脚本可能读到卡号，而标准的要求全年适用，所以要在改动时评价，不能等到下次评估。",
+    "The assessment describes the position in March and does not cover the change in May. The script may be able to read card numbers, and the requirements apply all year, so the effect has to be assessed at the time of the change."
+   ],
+   [
+    "请脚本供应商提供安全认证的证书",
+    "Obtain a security certificate from the supplier of the script",
+    "证书有助于评价供应商，但不说明脚本放在这个付款页面上能读到什么。博物馆仍要自己评价。",
+    "A certificate helps in assessing the supplier. It does not show what the script can read on this payment page, so the museum still has to find out."
+   ],
+   [
+    "把明年的年度评估提前到 12 月做",
+    "Bring next year’s annual assessment forward to December",
+    "提前评估可以缩短空档，卡数据却仍要暴露七个月。以后每次改动也会遇到同样问题。",
+    "An earlier assessment shortens the gap but leaves card data exposed for seven months. The same problem would return with every later change."
+   ],
+   [
+    "重新核对 3 月的评估报告是否准确无误",
+    "Check again whether the March assessment report was accurate",
+    "报告对 3 月的系统可能完全正确。问题来自其后的改动，重看旧报告找不到答案。",
+    "The report may be entirely right about the system in March. The issue comes from a later change, which an old report cannot address."
+   ]
+  ],
+  "refs": [
+   "PCI_DSS"
+  ]
+ },
+ {
+  "f": "A",
+  "o": "e",
+  "d": 1,
+  "l": 3,
+  "zh": "制药实验室的政策规定，试验记录保存十年后销毁。法律顾问刚确认，新法律要求保存十五年，也适用于现有记录。一批满十年的记录下周就要销毁。最应怎样做？",
+  "en": "A pharmaceutical lab’s policy says that trial records are destroyed after ten years. Legal counsel has just confirmed that a new law requires fifteen years and applies to existing records. A batch that has reached ten years is due for destruction next week. What should be done?",
+  "opts": [
+   [
+    "停止销毁，并立即修改保存期政策",
+    "Stop the destruction and revise the retention policy right away",
+    "法律高于内部政策，记录销毁后也无法恢复，所以先停止销毁。政策要同时修改，否则其他批次仍会按十年销毁。",
+    "The law outranks internal policy, and destroyed records cannot be recovered, so destruction must stop first. The policy has to change as well, or other batches will still be destroyed after ten years."
+   ],
+   [
+    "按政策销毁，在年度审阅时再修改",
+    "Destroy the batch under current policy and revise it at the annual review",
+    "政策仍然有效，不能成为违反法律的理由。等到年度审阅，还会有更多记录被销毁。",
+    "A policy in force is no excuse for breaking the law. By the annual review, more records would have been destroyed."
+   ],
+   [
+    "停止销毁这一批，年度审阅时再改政策",
+    "Stop the destruction of this batch and revise the policy at the annual review",
+    "这样保住了眼前的一批，但政策仍写着十年。年度审阅之前到期的其他记录，会继续按旧规定销毁。",
+    "This saves the batch at hand, but the policy still says ten years. Other records that fall due before the annual review would be destroyed under the old rule."
+   ],
+   [
+    "请内部审计批准，把这批记录留下",
+    "Ask internal audit to approve an exception and keep this batch",
+    "结果能保住这一批，但内部审计不应批准业务例外。政策没有改，下一批又会到期销毁。",
+    "This would save one batch, but approving business exceptions is not internal audit’s role. With the policy unchanged, the next batch would still be destroyed."
+   ]
+  ],
+  "refs": [
+   "ITAF1008"
+  ]
+ },
+ {
+  "f": "B",
+  "o": "a",
+  "d": 2,
+  "l": 3,
+  "zh": "一家在线教育公司在香港注册，没有海外办事处。哪项事实最能说明欧盟《通用数据保护条例》（GDPR）可能适用？",
+  "en": "An e-learning company is incorporated in Hong Kong and has no offices abroad. Which fact MOST strongly suggests that the EU General Data Protection Regulation (GDPR) may apply?",
+  "opts": [
+   [
+    "课程以波兰文宣传，并按兹罗提收费",
+    "Courses are advertised in Polish and priced in Polish zloty",
+    "语言和货币显示公司有意向欧盟境内的人提供服务，这正是域外适用的重要依据。单单能打开网站，还不足以说明有这种意图。",
+    "The language and currency show an intention to serve people in the EU, which is a key basis for applying the law abroad. The mere fact that a site can be opened there does not show that intention."
+   ],
+   [
+    "欧盟境内的人可以浏览公司英文网站",
+    "People in the EU can view the company’s English website",
+    "几乎所有网站都能在各地打开。只有可以浏览这一点，通常不足以说明公司以欧盟客户为对象。",
+    "Almost any site can be opened anywhere. Accessibility alone is normally not enough to show that the company targets customers in the EU."
+   ],
+   [
+    "公司的教学平台由一家德国企业开发",
+    "A German company developed the teaching platform",
+    "软件由谁开发，不会决定公司受哪里的资料保护法约束，要看处理哪些人的资料。",
+    "Who wrote the software does not decide which data protection law binds the company. Whose data it handles does."
+   ],
+   [
+    "公司的主要股东是法国的投资基金",
+    "The company’s main shareholder is a French investment fund",
+    "股东所在地会影响公司治理和税务。它本身不表示公司向欧盟的个人提供服务。",
+    "The location of shareholders may affect governance and tax. It does not mean that the company serves individuals in the EU."
+   ]
+  ],
+  "refs": [
+   "PRIVACY"
+  ]
+ },
+ {
+  "f": "B",
+  "o": "c",
+  "d": 6,
+  "l": 2,
+  "zh": "出版社的合规要求清单仍列出已废止的规定，又漏了去年两项修订。清单由前任合规经理编制，离职后没有人接手。哪项建议最能长期解决问题？",
+  "en": "A publisher’s register of compliance requirements still lists rules that have been repealed and misses two amendments made last year. A former compliance manager prepared it, and nobody took it over. Which recommendation would BEST solve the problem for the long term?",
+  "opts": [
+   [
+    "指定负责人，规定改变时随即更新",
+    "Assign an owner who updates it whenever the rules change",
+    "清单过时的原因是没有人负责，也没有更新机制。同时补上这两点，以后的变化才会反映出来。",
+    "The register went stale because nobody owned it and nothing prompted an update. Fixing both means that later changes will be captured."
+   ],
+   [
+    "补上两项修订，并删去废止的规定",
+    "Add the two amendments and delete the repealed rules",
+    "这应该马上做，用来改正现有错误。没有负责人，下一次修订仍会漏掉。",
+    "This should be done now to correct existing errors. Without an owner, the next amendment will be missed as well."
+   ],
+   [
+    "请律师事务所每三年重新编制清单",
+    "Have a law firm rebuild the register every three years",
+    "律师事务所可以帮助解释条文，但三年之间的变化仍会漏掉，日常责任也没有落实。",
+    "A law firm can help to interpret the rules. Changes within the three years would still be missed, and nobody would own the register from day to day."
+   ],
+   [
+    "由内部审计接手，每个季度更新清单",
+    "Have internal audit take over and update it every quarter",
+    "内部审计可以独立检查清单是否完整。若自己维护，日后就要评价自己的工作。",
+    "Internal audit can check independently whether the register is complete. If it also maintained the register, it would later assess its own work."
+   ]
+  ],
+  "refs": [
+   "ITAF1008"
+  ]
+ },
+ {
+  "f": "B",
+  "o": "d",
+  "d": 5,
+  "l": 2,
+  "zh": "酒店集团打算把住客资料迁到另一国家的云服务商，以降低成本。项目经理希望下周先用真实资料试用。试用之前首先应做什么？",
+  "en": "A hotel group plans to move guest data to a cloud provider in another country to cut costs. The project manager wants to run a trial with real data next week. What should be done FIRST, before the trial?",
+  "opts": [
+   [
+    "确认资料能否出境和要满足哪些条件",
+    "Confirm whether the data may leave the country and on what conditions",
+    "试用真实资料已经是一次跨境传输，违规从第一天便会发生。先确认可不可以传出，其他准备才有意义。",
+    "A trial with real data is already a cross-border transfer, so any violation would begin on the first day. The other preparations matter only if the transfer is allowed."
+   ],
+   [
+    "与服务商签订保密协议并加密资料",
+    "Sign a confidentiality agreement with the provider and encrypt the data",
+    "这些措施能降低外泄风险，通常也应该做。若法律不准资料出境，签约和加密都不能令传输变得合法。",
+    "These steps reduce the risk of a leak and should normally be taken. If the law bars the transfer, neither one makes it legal."
+   ],
+   [
+    "取得服务商最近一年的独立审计报告",
+    "Obtain the provider’s independent audit report for the past year",
+    "审计报告有助于评价服务商的控制，属于尽职调查的一部分，但不回答资料能否离境。",
+    "The report helps in assessing the provider’s controls and is part of due diligence. It does not answer whether the data may leave."
+   ],
+   [
+    "比较新旧服务的总成本和可用率水平",
+    "Compare the total cost and availability of the two services",
+    "成本和可用率可以决定值不值得搬迁。合规条件未明之前，连总成本也算不准。",
+    "Cost and availability show whether the move is worthwhile. Until the legal conditions are clear, even the total cost cannot be calculated properly."
+   ]
+  ],
+  "refs": [
+   "PRIVACY",
+   "CLOUD"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "b",
+  "d": 1,
+  "l": 2,
+  "zh": "建筑设计事务所购买了 40 份绘图软件许可，合同按安装数量计算。扫描发现 55 台电脑装有软件，其中 18 台已三个月没有打开过它。这说明什么？",
+  "en": "An architecture practice bought 40 licenses for drawing software under a contract that counts installations. A scan finds the software on 55 computers, 18 of which have not opened it for three months. What does this show?",
+  "opts": [
+   [
+    "超装 15 份，应移除或补购许可",
+    "There are 15 excess installations, to be removed or licensed",
+    "55 − 40 = 15。合同按安装数量计算，没有打开的也算在内。超出部分既违反合同，也可能侵犯版权。",
+    "55 − 40 = 15. The contract counts installations, so unopened copies count too. The excess breaches the contract and may infringe copyright."
+   ],
+   [
+    "在用 37 份，没有超出许可数量",
+    "Only 37 copies are in use, which is within the license",
+    "55 − 18 = 37 是使用中的数量。只有合同按实际使用者计算时，才可以这样比较。",
+    "55 − 18 = 37 is the number in use. That comparison would be right only if the contract counted active users."
+   ],
+   [
+    "超装 18 份，应移除闲置的软件",
+    "There are 18 excess installations, and the idle copies must go",
+    "18 是闲置数量，不是超出数量。移除全部闲置软件可以解决问题，但超装的只有 15 份。",
+    "The figure 18 is the number of idle copies, not the excess. Removing them all would cure the breach, but only 15 are over the limit."
+   ],
+   [
+    "超装 33 份，应移除或补购许可",
+    "There are 33 excess installations, to be removed or licensed",
+    "这是把超装的 15 份与闲置的 18 份相加。闲置电脑已包括在 55 台之内，不能重复计算。",
+    "This adds the 18 idle copies to the 15 in excess. The idle computers are already part of the 55 and must not be counted twice."
+   ]
+  ],
+  "refs": [
+   "ITAF1008"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "e",
+  "d": 4,
+  "l": 3,
+  "zh": "水务局发生客户资料外泄。审计师已核实事实，法律顾问也认为必须向监管机构报告。行政总裁却要求暂不上报，并从审计报告中删去此事。审计师最应怎样做？",
+  "en": "Customer data has leaked from a water authority. The auditor has verified the facts, and legal counsel advises that the regulator must be told. The chief executive nevertheless wants to hold off and to have the matter removed from the audit report. What should the auditor do?",
+  "opts": [
+   [
+    "保留发现，并向审计委员会报告",
+    "Keep the finding and report the matter to the audit committee",
+    "阻止上报的是最高管理层，应提交给监督管理层的审计委员会。由委员会督促机构履行法律义务，审计师也保持了客观。",
+    "Top management itself is blocking the notice, so the matter goes to the body that oversees management. The committee can press the authority to meet its legal duty, and the auditor stays objective."
+   ],
+   [
+    "代表水务局，直接通报监管机构",
+    "Notify the regulator directly on the authority’s behalf",
+    "对外通报由机构按法律决定。除非法律规定审计师有报告义务，否则应先用尽内部的上报途径。",
+    "The organization decides under the law on outside notices. Unless the law places a duty on the auditor, internal channels should be used first."
+   ],
+   [
+    "删去发现，只在工作底稿中记录",
+    "Remove the finding and record it only in the working papers",
+    "底稿应保存证据，但只有审计部看得到。删去重大而且已核实的发现，会误导报告的读者。",
+    "Working papers should hold the evidence, but only audit sees them. Removing a verified major finding misleads those who read the report."
+   ],
+   [
+    "请另一位法律顾问重新提供意见",
+    "Ask another legal adviser for a fresh opinion",
+    "法律意见含糊或互相冲突时，可以再征询一次。这里意见明确，再等只会拖延上报。",
+    "A second opinion makes sense when advice is unclear or conflicting. This advice is clear, and waiting only delays the notice."
+   ]
+  ],
+  "refs": [
+   "ITAF1207",
+   "ITAF1401"
+  ]
+ }
+]

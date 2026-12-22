@@ -43,9 +43,9 @@
   "en": "An auditor at a port operator wants to know whether anyone was paid overtime for a day on which that person was not at the terminal. Linking the overtime payments to which data would BEST answer this?",
   "opts": [
    [
-    "员工出入闸口的刷卡记录",
+    "员工进出大门的刷卡记录",
     "Gate badge records for employees",
-    "问题是人有没有到场，刷卡记录由闸口系统自动产生，最直接。获批的申请只说明主管同意加班，不证明员工来过。",
+    "问题是人有没有到场，刷卡记录由门禁系统自动产生，最直接。获批的申请只说明主管同意加班，不证明员工来过。",
     "The question is whether the person was there, and badge records produced by the gate system show this most directly. An approved request proves only that a supervisor agreed to the overtime."
    ],
    [

@@ -98,10 +98,10 @@
     "The cause is unknown, so the correction may not work. A change that skips testing and approval may also cause another failure."
    ],
    [
-    "召集各部门讨论改善闸口流程",
-    "Meet with all departments to improve the gate process",
-    "流程改进适合在恢复之后讨论。现在开会，货车仍然无法进出码头。",
-    "Process improvement is a topic for after recovery. While the meeting takes place, trucks still cannot enter or leave."
+    "先上报管理层，等批准后重启",
+    "Report to management and wait for approval to restart",
+    "重大中断应通报管理层，但手册已规定重启这项处理。边恢复边通报即可，等候批准只会延长停顿。",
+    "Management should hear about a major outage, but the runbook already provides for a restart. Inform them while restoring. Waiting for approval only prolongs the stop."
    ]
   ],
   "refs": [
@@ -165,8 +165,8 @@
     "Many people are affected, but notices can go out by email or other means, and a short outage hardly touches patient care."
    ],
    [
-    "财务部 40 人无法使用十天后结账的系统",
-    "Forty finance staff cannot use a system needed for closing in ten days",
+    "财务部 40 人打不开十天后才用的结账系统",
+    "Forty finance staff cannot open a closing system needed in ten days",
     "结账重要，但还有十天，紧急程度低，可以排在后面。",
     "Closing the books matters, but it is ten days away. The low urgency allows it to wait."
    ],
@@ -373,25 +373,25 @@
   "opts": [
    [
     "45 分钟，反映恢复服务的速度",
-    "45 minutes, how quickly service is restored",
+    "45 minutes, showing how quickly service is restored",
     "总停机 180 分钟除以 4 次，等于 45 分钟。它衡量事件处理的快慢，不能说明故障原因有没有消除。",
     "The total of 180 minutes divided by 4 outages is 45 minutes. It measures the speed of incident handling and says nothing about whether causes were removed."
    ],
    [
     "45 分钟，反映两次故障的间隔",
-    "45 minutes, how far apart failures are",
+    "45 minutes, showing how far apart the failures are",
     "数值算对了，含义却弄错。故障间隔要用两次停机之间的正常运行时间来计算。",
     "The figure is right but the meaning is wrong. Time between failures is based on the normal running time between outages."
    ],
    [
     "180 分钟，反映恢复服务的速度",
-    "180 minutes, how quickly service is restored",
+    "180 minutes, showing how quickly service is restored",
     "180 分钟是全季停机总和，没有除以停机次数，不能代表一次恢复需要多久。",
     "The figure of 180 minutes is the total for the quarter. It has not been divided by the number of outages, so it does not describe one recovery."
    ],
    [
     "32.5 分钟，反映故障的严重程度",
-    "32.5 minutes, how serious the failures are",
+    "32.5 minutes, showing how serious the failures are",
     "32.5 是中间两个数 25 和 40 的平均，也就是中位数。它也不能反映业务受损有多重。",
     "The figure of 32.5 is the median, halfway between 25 and 40. It also does not show how badly the business was hurt."
    ]

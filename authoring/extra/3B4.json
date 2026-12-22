@@ -1,0 +1,295 @@
+[
+ {
+  "o": "a",
+  "d": 1,
+  "l": 2,
+  "zh": "连锁药房的会员系统上周交付。项目经理提议把项目收尾并入九个月后的实施后审阅，两份报告合成一份。这样安排最大的风险是什么？",
+  "en": "A pharmacy chain took delivery of a membership system last week. The project manager proposes to fold closeout into the post-implementation review nine months from now and issue one report. What is the GREATEST risk of this arrangement?",
+  "opts": [
+   [
+    "未决缺陷和合同事项长期无人负责",
+    "Open defects and contract items go without an owner",
+    "收尾要在交付后不久把未决事项、合同和运维责任交到具体的人手上。团队散去九个月后再办，缺陷没人跟，保修和尾款的期限也可能错过。效益留到那时衡量反而正常。",
+    "Closeout assigns open items, contracts and support duties to named people soon after delivery. Nine months later the team is gone, defects have drifted and warranty deadlines may have passed. Measuring benefits at that point, by contrast, is normal."
+   ],
+   [
+    "会员业务的效益要很久才能衡量",
+    "Membership benefits cannot be measured for a long time",
+    "效益本来就要等运行数据积累后才量，九个月属于常见做法，不是合并报告造成的风险。",
+    "Benefits always wait until operating data has built up, and nine months is a common interval. Merging the reports does not create this delay."
+   ],
+   [
+    "用户没有机会确认系统符合需求",
+    "Users lose the chance to confirm the system meets needs",
+    "用户确认需求靠上线前的验收测试，与收尾什么时候办没有关系。",
+    "Users confirm that needs are met through acceptance testing before launch, which does not depend on when closeout takes place."
+   ],
+   [
+    "两份报告的格式和读者并不相同",
+    "The two reports differ in their format and their readers",
+    "格式和读者的差别可以分章处理，只影响阅读，不会令系统或合同出现损失。",
+    "Different formats and readers can be handled with separate chapters. That affects presentation and does not expose the system or the contracts to loss."
+   ]
+  ],
+  "refs": [
+   "SDLC",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 2,
+  "l": 1,
+  "zh": "确定实施后审阅在哪一天衡量效益时，最应以什么为依据？",
+  "en": "Which of the following is the BEST basis for choosing the date on which a post-implementation review measures benefits?",
+  "opts": [
+   [
+    "运行数据何时能反映正常业务",
+    "When operating data will reflect normal business",
+    "效益要靠数据证明。员工熟练、缺陷减少、业务走完应有的周期后，数据才代表正常水平。保修期等日期由合同决定，与数据是否成熟无关。",
+    "Benefits are proven with data, and data represents normal performance only after staff are proficient, defects have settled and the business cycle has run. Dates such as the end of a warranty come from a contract and say nothing about that."
+   ],
+   [
+    "供应商的保修期会何时届满",
+    "When the vendor's warranty period will expire",
+    "保修期届满前应清点未修复的缺陷并向供应商追讨，这是合同管理的时间点，不能说明业务数据已经稳定。",
+    "Outstanding defects should be claimed before the warranty ends. That is a contract management date and does not show that business data has stabilized."
+   ],
+   [
+    "项目的预算何时会全部用完",
+    "When the project budget will be fully spent",
+    "预算用完可以提示结清账目，属于项目收尾，与系统有没有带来效益没有关系。",
+    "A spent budget is a cue to settle the accounts at closeout. It has no bearing on whether the system has delivered benefits."
+   ],
+   [
+    "年度审计计划何时会有空档",
+    "When the annual audit plan will have an opening",
+    "审计资源影响由谁来做、怎样安排，但衡量日期要先看数据是否可靠，不能只迁就人手。",
+    "Audit resources affect who does the work and how it is scheduled. The measurement date should first depend on whether the data is reliable."
+   ]
+  ],
+  "refs": [
+   "SDLC"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 3,
+  "l": 3,
+  "zh": "图书电商的业务论证承诺把发货差错率降到 1%，按出错的订单计算。项目组报告差错率为 0.6%，却是按出错的件数计算，每张订单平均四件。审计师应怎样评价这个目标？",
+  "en": "An online bookseller's business case promised to cut the shipping error rate to 1%, counting orders with an error. The project team reports 0.6%, but it counted wrong items, and an order averages four items. How should the auditor assess the target?",
+  "opts": [
+   [
+    "先按订单重新计算，再与 1% 比较",
+    "Recalculate by order, then compare with 1%",
+    "目标按订单计，实际结果也要按订单计才可比。一张订单只要错一件就算出错，所以订单差错率会高于 0.6%，高多少要看错件怎样分布，必须用原始记录重算。",
+    "The target counts orders, so the result must count orders as well. One wrong item spoils a whole order, so the order rate is likely higher than 0.6%. How much higher depends on how the errors are spread, which only the source records can show."
+   ],
+   [
+    "以 0.6% 为准，认定目标已经达到",
+    "Accept 0.6% and conclude the target is met",
+    "0.6% 与 1% 的分母不同，直接比较会低估差错。只有两边口径一致时才能这样下结论。",
+    "The two rates have different denominators, so a direct comparison understates errors. This conclusion would be sound only if both used the same definition."
+   ],
+   [
+    "把 0.6% 乘以四，认定没有达到",
+    "Multiply 0.6% by four and conclude it is missed",
+    "2.4% 是每个错件都落在不同订单时的上限。若错件集中在少数订单，实际比率会低得多，不能当作结果。",
+    "The product, 2.4%, is an upper limit that assumes every wrong item is in a different order. If errors cluster in a few orders, the real rate is much lower."
+   ],
+   [
+    "请指导委员会把目标改为按件计算",
+    "Ask the steering committee to restate the target by item",
+    "事后更改目标来迁就现有数据，会失去与当初承诺的比较。目标口径本身没有问题，要改的是计量方法。",
+    "Changing the target afterward to fit the available data breaks the link with the original promise. The definition was fine, and it is the measurement that needs correcting."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "ITAF1008"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 4,
+  "l": 2,
+  "zh": "市政许可系统承诺把平均审批时间由十天减到五天，现在是四天。不过系统半年内停机六次，前台人员评价很低。哪种结论最符合这些事实？",
+  "en": "A city permit system was expected to cut average approval time from ten days to five, and the average is now four. However, it has gone down six times in half a year and counter staff rate it poorly. Which conclusion BEST fits these facts?",
+  "opts": [
+   [
+    "审批提速的效益已实现，稳定性须改善",
+    "The faster approval benefit is realized, but stability needs work",
+    "效益和系统表现要分开判断。四天已经把停机的影响算在内，仍优于承诺的五天，所以效益已实现。停机是另一项问题，应列入整改并指定负责人。",
+    "Benefits and system performance are judged separately. The four-day average already includes the effect of the outages and still beats the promise, so the benefit is realized. The outages are a separate issue that needs an owner and a fix."
+   ],
+   [
+    "审批提速的效益未实现，因为经常停机",
+    "The faster approval benefit is unrealized because of frequent outages",
+    "停机说明系统不够稳定，但承诺的指标是审批时间，而这个指标已经超额达到。",
+    "Outages show weak stability, but the promised measure was approval time, and that measure has been exceeded."
+   ],
+   [
+    "审批提速的效益已实现，停机无须跟进",
+    "The faster approval benefit is realized, so outages need no action",
+    "效益部分判断正确，但半年停机六次会影响服务，也可能令成绩倒退，应报告并跟进。",
+    "The part about the benefit is right. Six outages in half a year still disrupt service and could reverse the gain, so they should be reported and followed up."
+   ],
+   [
+    "审批提速的效益待定，等前台满意再量",
+    "The faster approval benefit is undecided until staff are satisfied",
+    "满意度有助于找出使用上的问题，但业务论证没有以它为目标，不能用来推翻已量到的时间。",
+    "Satisfaction helps to reveal usability problems. It was not the target in the business case and cannot override the time actually measured."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 5,
+  "l": 2,
+  "zh": "工资系统的需求写明，两千人同时使用时须在三秒内响应。上线后平日正常，月末却要等四十秒，计算结果一直正确。审计师应首先查阅哪份项目资料？",
+  "en": "Requirements for a payroll system call for a response within three seconds with 2,000 people using it at once. In production it is fine on most days, but month-end users wait forty seconds. Calculations are always right. Which project record should the auditor examine FIRST?",
+  "opts": [
+   [
+    "按高峰人数进行的负载测试结果",
+    "Load test results at peak user numbers",
+    "需求写得清楚，计算也正确，只有人多时才变慢，最可能是上线前没有按高峰人数测试，或测试不达标仍然放行。负载测试结果能直接说明是哪一种。",
+    "The requirement was clear and the results are right, yet the system slows only under heavy use. Either peak load was never tested or a failed test was accepted. The load test results show directly which one happened."
+   ],
+   [
+    "业务用户签署的验收测试案例",
+    "Acceptance test cases signed by users",
+    "验收测试主要确认功能是否满足业务，通常由少数用户执行，看不出两千人同时使用的表现。",
+    "Acceptance testing mainly confirms that functions suit the business. A small group usually performs it, so it does not reveal behavior with 2,000 people online."
+   ],
+   [
+    "上线之前的员工培训出席记录",
+    "Staff training attendance before launch",
+    "培训不足会造成误用或输入错误。这里操作和结果都正确，只是系统在高峰时变慢。",
+    "Poor training leads to misuse or wrong input. Here the use and results are correct, and the system is simply slow at peak times."
+   ],
+   [
+    "需求评审会议的参加人员名单",
+    "List of attendees at requirements reviews",
+    "需求遗漏时才要查谁没有参与。响应时间和人数已经写进需求，问题出在后面的环节。",
+    "Attendance matters when a requirement was missed. The response time and user numbers were specified, so the failure lies in a later stage."
+   ]
+  ],
+  "refs": [
+   "SDLC"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 5,
+  "l": 3,
+  "zh": "旧流程中，更改客户信用额度须由主管在纸质表格上签字。新销售系统按设计让业务员直接更改额度，测试全部按需求通过，操作手册也这样写。这个控制缺口最可能怎样产生？",
+  "en": "Under the old process, a supervisor had to sign a paper form before a customer's credit limit was changed. The new sales system is designed to let sales staff change limits directly. All tests passed against the requirements, and the user manual describes the same steps. How did this control gap MOST likely arise?",
+  "opts": [
+   [
+    "收集需求时没有列出原有的审批控制",
+    "The existing approval control was left out of the requirements",
+    "设计、测试和手册彼此一致，都忠实地反映了需求，说明缺口在需求阶段已经存在。流程改造时要把旧流程中的人工控制逐项列出，决定保留、自动化还是取代。",
+    "Design, tests and manual all agree with one another and follow the requirements, so the gap was there from the start. When a process is redesigned, each manual control should be listed and then kept, automated or replaced."
+   ],
+   [
+    "系统测试时没有执行更改额度的案例",
+    "The limit change function was not exercised in system testing",
+    "测试以需求为准，全部通过说明功能按需求运行。需求没有写审批，照着需求测也不会报错。",
+    "Tests are written against requirements, and passing them shows the function works as specified. With no approval in the specification, such tests would not fail."
+   ],
+   [
+    "培训员工时没有讲清主管的审批职责",
+    "Training did not explain the supervisor's approval duty",
+    "系统里根本没有审批步骤，培训讲得再清楚，主管也没有地方可以批准。",
+    "The system contains no approval step, so even clear training would leave the supervisor with nowhere to approve."
+   ],
+   [
+    "上线切换时给业务员分配了过多权限",
+    "Sales staff were granted excessive access at cutover",
+    "权限分配出错时，实际权限会超出设计。这里业务员的权限与设计一致，问题在设计所依据的需求。",
+    "An access setup error would give people more than the design allows. Here the access matches the design, so the fault lies in the requirements behind it."
+   ]
+  ],
+  "refs": [
+   "SDLC",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 6,
+  "l": 3,
+  "zh": "保险公司有一半分公司启用新理赔系统，另一半沿用旧系统，两组规模和业务相近。一年后两组的客户投诉都下降 15%。项目组把下降列为系统效益。审计师最适当的看法是什么？",
+  "en": "Half of an insurer's branches adopted a new claims system while the other half kept the old one. The two groups are similar in size and business. A year later, customer complaints have fallen 15% in both groups, and the project team reports the drop as a system benefit. Which view is MOST appropriate for the auditor?",
+  "opts": [
+   [
+    "投诉下降来自两组共有的因素",
+    "The drop comes from something both groups share",
+    "没有启用新系统的分公司也下降 15%，说明即使不换系统，投诉也会减少。原因可能是全公司的服务政策或市场变化，不能计作系统效益，应继续查明。",
+    "Branches without the new system improved by the same 15%, so complaints would have fallen anyway. A companywide service policy or a market change may explain it. The drop cannot be counted as a system benefit, and the cause should be traced."
+   ],
+   [
+    "投诉下降证明新系统达到目标",
+    "The drop proves that the new system met its goal",
+    "只看启用的一组才会得出这个结论。对照组的降幅相同，系统的额外作用接近于零。",
+    "This follows only if the adopting branches are viewed alone. The comparison group fell just as much, so the added effect of the system is close to zero."
+   ],
+   [
+    "新系统的效益带动了其他分公司",
+    "The new system's benefit spread to other branches",
+    "其他分公司仍用旧系统，现有事实没有显示它们从新系统得到什么。要有证据才能这样主张。",
+    "The other branches still use the old system, and nothing here shows that they gained from the new one. Such a claim would need evidence."
+   ],
+   [
+    "两组的比较无效，应当放弃使用",
+    "The comparison is invalid and should be dropped",
+    "两组规模和业务相近，正好可以排除外部影响。若两组条件相差很大，才要质疑这个比较。",
+    "Groups of similar size and business are well suited to ruling out outside influences. The comparison would be doubtful only if the groups differed greatly."
+   ]
+  ],
+  "refs": [
+   "ITAF1204",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 1,
+  "l": 2,
+  "zh": "铁路公司的票务系统项目中途取消，合同已经结清，资料也已归档。管理层问审计师，对这个项目再做一次审阅还能回答什么问题。最合适的答复是什么？",
+  "en": "A railway canceled its ticketing system project partway through. Contracts have been settled and the records archived. Management asks the auditor what question a further review of the project could still answer. What is the BEST reply?",
+  "opts": [
+   [
+    "立项和监督在哪些环节有不足",
+    "Where approval and oversight fell short",
+    "项目虽然没有交付系统，投入的钱和取消的原因仍值得查。审阅可以找出当初的假设、阶段审批和监督哪里失灵，供以后的项目改进。",
+    "No system was delivered, but the money spent and the reasons for cancellation still deserve study. A review can show where assumptions, stage approvals and oversight failed, so later projects improve."
+   ],
+   [
+    "承包商的尾款是否已全部付清",
+    "Whether contractors were paid in full",
+    "结清款项属于项目收尾，情境中已经完成，再查一次不会带来新的认识。",
+    "Settling payments belongs to closeout, which is already done here. Checking it again would add nothing new."
+   ],
+   [
+    "旅客买票的时间是否已经缩短",
+    "Whether passengers now buy tickets faster",
+    "系统没有投入使用，不会有运行效益可量。这个问题适合已上线的项目。",
+    "The system never went into use, so there is no operating benefit to measure. The question suits a project that has gone live."
+   ],
+   [
+    "剩余的预算应当转给哪个项目",
+    "Which project should get the unspent budget",
+    "预算怎样重新分配由管理层按投资组合的优先次序决定，不是审阅已取消项目所要回答的问题。",
+    "Management reallocates funds according to portfolio priorities. That is not a question for a review of the canceled project."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "ITAF1402"
+  ]
+ }
+]

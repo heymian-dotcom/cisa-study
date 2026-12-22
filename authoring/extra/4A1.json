@@ -1,0 +1,295 @@
+[
+ {
+  "o": "b",
+  "d": 1,
+  "l": 2,
+  "zh": "测量公司的笔记本已启用全盘加密。公司仍规定，外勤人员离开车辆前必须关机，不可只让电脑休眠待机。这样规定最主要的理由是什么？",
+  "en": "A surveying company's laptops all have full disk encryption. Company rules still require field staff to shut a laptop down, and not just let it sleep, before leaving a vehicle. What is the MAIN reason for this rule?",
+  "opts": [
+   [
+    "待机时内存仍通电，可能留有解密密钥",
+    "Memory stays powered in sleep and may hold the decryption key",
+    "电脑使用期间，解开硬盘的密钥放在内存里。待机仍给内存供电，偷走电脑的人就可能取得密钥。关机后内存清空，硬盘才真正处于锁住的状态。",
+    "While a laptop is in use, the key that unlocks the disk sits in memory. Sleep keeps memory powered, so a thief might extract the key. Shutting down empties memory and leaves the disk truly locked."
+   ],
+   [
+    "待机时硬盘仍通电，加密会自动解除",
+    "The disk stays powered in sleep and is then decrypted automatically",
+    "硬盘上的内容始终以密文存放，待机不会把它改写成明文。风险来自仍在内存中的密钥。",
+    "Data on the disk is always stored in encrypted form, and sleep does not rewrite it as plain text. The risk comes from the key that remains in memory."
+   ],
+   [
+    "待机时网络仍连接，文件会继续外传",
+    "The network stays connected in sleep and files keep leaving",
+    "待机时多数程序已暂停，一般不会持续传送文件。外传要靠网络和终端控制来防范。",
+    "Most programs are paused during sleep, so files do not normally keep flowing out. Data leakage is handled by network and endpoint controls."
+   ],
+   [
+    "待机时固件停止运行，安全更新会失效",
+    "Firmware stops running in sleep and its updates lose effect",
+    "已安装的固件更新保存在设备里，不会因待机而失效。更新是否及时是另一项控制。",
+    "Installed firmware updates are stored in the device and are not lost during sleep. Keeping firmware current is a separate control."
+   ]
+  ],
+  "refs": [
+   "CRYPTO"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 2,
+  "l": 2,
+  "zh": "批发商的一张订单数量录错。系统的更正功能要经理批准，但经理当天休假，客服便请运维人员直接改数据库，数字也改对了。这种做法的主要问题是什么？",
+  "en": "A wholesaler finds a wrong quantity on an order. The system's correction function needs a manager's approval, but the manager is off that day, so customer service asks an operations technician to change the database directly. The new figure is right. What is the MAIN problem with this approach?",
+  "opts": [
+   [
+    "改动绕过了批准，应用内也没有记录",
+    "The change skipped approval and left no record in the application",
+    "结果正确不代表过程受控。经应用更正会校验、要求批准并留下记录。直接改数据库时三样都没有，下一次改错或有人借机作假也不会被发现。",
+    "A right result does not mean the process was controlled. A correction in the application is validated, approved and recorded. A direct edit has none of these, so the next error or fraud could go unnoticed."
+   ],
+   [
+    "改动由运维人员做，业务知识不够",
+    "The change was made by operations staff who lack business knowledge",
+    "业务知识不足可能令人改错，但这次数字正确。即使由熟悉业务的人直接改数据库，仍然没有批准和记录。",
+    "Limited business knowledge could cause a mistake, but the figure was right. Even an expert editing the database directly would leave no approval or record."
+   ],
+   [
+    "改动在营业时间做，可能拖慢系统",
+    "The change was made in business hours and could slow the system",
+    "修改一笔数据对性能影响很小。大批量处理才需要避开业务高峰。",
+    "Changing one record has little effect on performance. Large batch jobs are the ones to keep away from busy hours."
+   ],
+   [
+    "改动没有先备份，原来的数量会丢失",
+    "The change was made without a backup, so the old value is lost",
+    "备份有助于还原，但不能说明谁批准、为什么改。客服也保留着原来的订单资料。",
+    "A backup helps restore the value but does not show who approved the change or why. Customer service also still has the original order details."
+   ]
+  ],
+  "refs": [
+   "ISO27001",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 3,
+  "l": 3,
+  "zh": "审计师直接读取婚庆公司全部服务器的参数，发现日志开关都已打开，默认账户都已停用。公司却没有任何书面规定说明服务器应怎样设置。审计师应作出什么结论？",
+  "en": "An auditor reads the parameters of every server at a wedding services company. Logging is switched on and default accounts are disabled everywhere. Yet the company has no written standard describing how servers should be configured. What should the auditor conclude?",
+  "opts": [
+   [
+    "目前设置良好，但缺少可依循的基线",
+    "Current settings are sound, but there is no baseline to follow",
+    "参数证明系统现在怎样运行，所以应肯定现状。没有书面基线，新服务器和日后的改动就没有依据，也没有标准可用来发现偏离，应建议补上。",
+    "Parameters prove how the systems run today, so the present state deserves credit. Without a written baseline, new servers and later changes have no reference and drift cannot be detected, so one should be recommended."
+   ],
+   [
+    "没有书面规定，日志控制应视为无效",
+    "With no written rule, the logging control is ineffective",
+    "直接读取的参数已证明日志正在运行。缺少文件是管理上的缺口，不能推翻实际运行的证据。",
+    "Parameters read directly show that logging is running. Missing documentation is a governance gap and does not overturn evidence of actual operation."
+   ],
+   [
+    "目前设置良好，无须再提任何建议",
+    "Current settings are sound, so no recommendation is needed",
+    "现在良好可能只靠某位管理员的习惯。人员一换，设置便可能改变，而没有人知道标准是什么。",
+    "Today's good state may rest on one administrator's habits. A change of staff could alter it, and nobody would know the standard."
+   ],
+   [
+    "缺少评价标准，须等规定写好再评价",
+    "Without criteria, assessment must wait for a written rule",
+    "审计师可以先用公认的安全基准作为标准，并与管理层商定，不必停下工作等待文件。",
+    "The auditor can agree with management to use a recognized security benchmark as criteria, so the work need not stop until a document exists."
+   ]
+  ],
+  "refs": [
+   "ITAF1205",
+   "ITAF1008"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 1,
+  "zh": "审计师想知道一层办公室有哪些墙面网口仍处于启用状态，以及每个网口接着哪台设备。最应取得哪种设备的配置和状态？",
+  "en": "An auditor wants to know which wall ports on an office floor are still enabled and which device is attached to each one. The configuration and status of which equipment should be obtained?",
+  "opts": [
+   [
+    "交换机",
+    "Switch",
+    "墙面网口的网线都接到交换机。交换机逐个端口记录是否启用，并按 MAC 地址登记所接的设备。路由器只在网络之间选路，看不到每个网口。",
+    "Cables from wall ports end at a switch, which holds the status of each port and lists attached devices by MAC address. A router chooses paths between networks and does not see individual wall ports."
+   ],
+   [
+    "路由器",
+    "Router",
+    "路由器按 IP 地址在不同网络之间转送数据，适合用来查分店与总部之间怎样连接。",
+    "A router moves data between networks by IP address. It would help in finding out how branches connect to head office."
+   ],
+   [
+    "防火墙",
+    "Firewall",
+    "防火墙说明哪些流量获准通过，适合查访问规则，但不登记每个墙面网口的状态。",
+    "A firewall shows which traffic may pass and is the place to check access rules. It does not list the status of wall ports."
+   ],
+   [
+    "DNS 服务器",
+    "DNS server",
+    "DNS 服务器把网址翻译成 IP 地址，与网口是否启用没有关系。",
+    "A DNS server translates names into IP addresses and has nothing to do with whether a port is enabled."
+   ]
+  ],
+  "refs": [
+   "NIST_CSF"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 4,
+  "l": 3,
+  "zh": "食品厂的办公电脑与生产控制电脑接在同一局域网。管理层打算在互联网出口加装防火墙，防止办公电脑中毒后传染生产控制电脑。审计师最应指出什么？",
+  "en": "At a food factory, office computers and the computers that control production sit on the same local network. Management plans to install a firewall at the internet connection to stop an infected office computer from spreading malware to production. What is MOST important for the auditor to point out?",
+  "opts": [
+   [
+    "同一局域网内的流量不会经过出口防火墙",
+    "Traffic inside one local network never crosses the internet firewall",
+    "同一局域网的电脑经交换机直接互传，数据不到出口。要达到目的，应先把办公和生产分成两个网络，再把防火墙放在两者之间。",
+    "Computers on one local network exchange data through switches, and that traffic never reaches the internet connection. To meet the goal, split office and production into two networks and place the firewall between them."
+   ],
+   [
+    "出口防火墙的规则须由专人定期复核",
+    "Rules on the internet firewall need regular review by a named person",
+    "规则复核是必要的日常管理，但这里防火墙放错位置，规则再好也管不到内部传染。",
+    "Rule review is a necessary routine. Here the firewall is in the wrong place, so even good rules would not touch internal spread."
+   ],
+   [
+    "出口防火墙可能拖慢生产数据的传送",
+    "The internet firewall may slow the transfer of production data",
+    "生产控制的流量留在内部，不经过出口，速度基本不受影响，这也不是计划达不到目的的原因。",
+    "Production control traffic stays inside and does not cross the internet connection, so speed is hardly affected. Speed is also not why the plan fails."
+   ],
+   [
+    "办公电脑应先装好补丁再加装防火墙",
+    "Office computers should be patched before the firewall is installed",
+    "装补丁能减少中毒的机会，值得做，但没有指出这个方案本身挡不住内部传染。",
+    "Patching lowers the chance of infection and is worthwhile. It does not reveal that the proposed design cannot stop internal spread."
+   ]
+  ],
+  "refs": [
+   "NIST_CSF",
+   "ZERO_TRUST"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 5,
+  "l": 1,
+  "zh": "公司唯一的 DNS 服务器停止运行，其他设备一切正常。用户最可能首先遇到什么情况？",
+  "en": "A company's only DNS server stops working while all other equipment runs normally. What are users MOST likely to notice first?",
+  "opts": [
+   [
+    "输入网址打不开，但服务器仍在运行",
+    "Web addresses fail to open although the servers still run",
+    "DNS 负责把网址翻译成 IP 地址。没有它，电脑不知道该连到哪里，看起来像网站停了，其实服务器和线路都正常。",
+    "DNS turns web addresses into IP addresses. Without it, computers do not know where to connect. The sites appear to be down even though servers and lines are fine."
+   ],
+   [
+    "新接入的电脑取不到自己的 IP 地址",
+    "Newly connected computers receive no IP address",
+    "自动分配 IP 地址是 DHCP 的工作。DHCP 停止时才会出现这种情况。",
+    "Handing out IP addresses is the job of DHCP. This symptom would point to a DHCP failure."
+   ],
+   [
+    "同一楼层的电脑之间完全不能通信",
+    "Computers on the same floor cannot communicate at all",
+    "同层电脑经交换机相连，交换机故障才会令它们完全断开。",
+    "Computers on one floor are linked by a switch. A complete loss of contact among them would suggest that the switch had failed."
+   ],
+   [
+    "原先被拦截的外部流量全部获准进入",
+    "Outside traffic that was blocked is now let in",
+    "放行或拦截由防火墙规则决定，不受 DNS 停止影响。",
+    "Firewall rules decide what is allowed or blocked, and a DNS failure does not change them."
+   ]
+  ],
+  "refs": [
+   "NIST_CSF"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 5,
+  "l": 2,
+  "zh": "旅游局的入侵检测系统显示，三周前凌晨有一个内部 IP 地址大量下载文件。办公电脑的地址都是自动分配，经常变动。要查出当时是哪台电脑，哪项记录最有用？",
+  "en": "An intrusion detection system at a tourism bureau shows that an internal IP address downloaded a large number of files in the early hours three weeks ago. Office computers get their addresses automatically, and the addresses change often. Which record is MOST useful for identifying the computer?",
+  "opts": [
+   [
+    "DHCP 服务器的地址分配日志",
+    "Address assignment logs on the DHCP server",
+    "DHCP 日志记录每个 IP 地址在什么时间分给哪个 MAC 地址，正好能把三周前的地址对应到具体电脑。它只在日志仍保留时有用，所以要尽快取得。",
+    "DHCP logs show which MAC address held each IP address at a given time, so they link the old address to a specific computer. They help only while retained, so they should be secured quickly."
+   ],
+   [
+    "DNS 服务器的网址解析记录",
+    "Name lookup records on the DNS server",
+    "解析记录说明某个地址查过哪些网址，有助于了解行为，但认不出当时使用这个地址的是哪台电脑。",
+    "Lookup records show which names an address asked for. That helps to explain behavior but does not tell which computer held the address."
+   ],
+   [
+    "路由器当前使用的路由表",
+    "The routing table currently in use on the router",
+    "路由表说明怎样到达各个网络，不保存单台电脑过去的地址。",
+    "A routing table shows how to reach each network and keeps no history of addresses held by individual computers."
+   ],
+   [
+    "办公电脑现时的地址清单",
+    "A list of the addresses office computers have now",
+    "地址经常变动，今天使用这个地址的电脑很可能不是三周前那一台，照此追查会找错对象。",
+    "Because addresses change often, the computer using this one today is probably not the one from three weeks ago. Relying on it could point to the wrong machine."
+   ]
+  ],
+  "refs": [
+   "FORENSICS",
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 6,
+  "l": 2,
+  "zh": "冷链公司的硬件错误报告半年来没有任何记录。运维主管据此取消了厂商建议的季度风扇清洁和电池检测。审计师最适当的回应是什么？",
+  "en": "The hardware error reports at a cold storage company have been empty for six months. On that basis, the operations manager canceled the quarterly fan cleaning and battery checks recommended by the vendor. What is the auditor's MOST appropriate response?",
+  "opts": [
+   [
+    "恢复定期维护，因为报告只反映已发生的错误",
+    "Resume the maintenance, since reports show only errors that have occurred",
+    "错误报告在问题出现后才有记录，积尘和电池老化往往没有预警。预防性维护要在故障前处理这些情况，两项控制不能互相代替。",
+    "Error reports record a problem only after it appears, while dust and aging batteries often give no warning. Preventive maintenance deals with them before failure, so neither control replaces the other."
+   ],
+   [
+    "同意取消维护，因为报告证明设备状况良好",
+    "Accept the cancellation, since the reports prove equipment is sound",
+    "没有错误只说明目前没有被记录的故障，也可能是监控没有正常运行，不能证明设备状况良好。",
+    "An absence of errors shows only that no fault was recorded. Monitoring may even have stopped working, so it does not prove that the equipment is sound."
+   ],
+   [
+    "改为每年维护一次，因为设备的故障率很低",
+    "Move to yearly maintenance, since the failure rate is low",
+    "改变周期应以厂商意见和故障数据为依据。只凭半年没有报错便拉长到一年，理由不足。",
+    "A change in interval should rest on vendor advice and failure data. Six quiet months are not enough to justify a yearly cycle."
+   ],
+   [
+    "改为更换全部设备，因为维护已经中断",
+    "Replace all of the equipment, since maintenance has lapsed",
+    "中断维护后应尽快补做检查。没有证据显示设备已损坏，全部更换花费过高。",
+    "Lapsed maintenance calls for a prompt catch-up inspection. Nothing shows the equipment is damaged, so replacing it all would be excessive."
+   ]
+  ],
+  "refs": [
+   "ITSM",
+   "COBIT"
+  ]
+ }
+]

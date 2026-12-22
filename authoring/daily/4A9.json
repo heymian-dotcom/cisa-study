@@ -1,0 +1,444 @@
+[
+ {
+  "o": "a",
+  "d": 1,
+  "l": 1,
+  "zh": "保险公司的理赔系统为每次操作写日志。审计师抽查时，哪项内容最应要求删去或遮盖？",
+  "en": "An insurer's claims system writes a log entry for every action. When reviewing a sample, which content should the auditor MOST want removed or masked?",
+  "opts": [
+   [
+    "客户登录时输入的密码",
+    "The password a client typed at login",
+    "日志常有多人查看，也会转存到多个地方。密码写进去就多了一条泄露途径，而排查故障只需要知道登录成功还是失败。",
+    "Logs are read by many people and copied to several places. A password in them adds another way to leak it, while troubleshooting needs only the login result."
+   ],
+   [
+    "执行操作的账户编号",
+    "The account that performed the action",
+    "没有账户，就无法知道谁做了什么。这是日志必须保留的内容。",
+    "Without the account, nobody can tell who did what. A log must keep this."
+   ],
+   [
+    "每次操作的准确时间",
+    "The exact time of each action",
+    "时间用来排列事件的先后，也用来与其他系统的记录对照，应当保留。",
+    "The time puts events in order and allows comparison with other systems, so it should stay."
+   ],
+   [
+    "操作成功或失败的结果",
+    "Whether the action succeeded or failed",
+    "结果能显示出错和被拒绝的访问，是排查故障和发现异常的重要线索。",
+    "The result reveals errors and refused access. It is an important clue for troubleshooting and spotting anomalies."
+   ]
+  ],
+  "refs": [
+   "PRIVACY"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 1,
+  "l": 2,
+  "zh": "货运公司五名夜班操作员共用一个账户。一项路线设置被误删，日志记下了时间、终端和动作，仍查不出是谁。哪项改进最有效？",
+  "en": "Five night operators at a freight company share one account. A route setting was deleted by mistake. The log shows the time, terminal and action, but not which person did it. Which improvement is MOST effective?",
+  "opts": [
+   [
+    "为每名操作员分配个人账户",
+    "Give each operator a personal account",
+    "日志只能记下账户。账户对应一个人，动作才能追到个人，其他内容再详细也弥补不了。",
+    "A log can record only the account. When an account belongs to one person, actions can be traced to that person. No amount of other detail makes up for that."
+   ],
+   [
+    "在日志中增加更多操作细节",
+    "Add more detail about each action to the log",
+    "时间、终端和动作都已齐全，缺少的是身份。增加细节仍然指不出是哪一人。",
+    "Time, terminal and action are already there. Identity is missing, and more detail would not supply it."
+   ],
+   [
+    "安排操作员在交班时签到签退",
+    "Have operators sign in and out at each shift",
+    "签到表能说明当晚有谁值班，五人同时在场时仍无法分辨由谁操作。",
+    "A sign-in sheet shows who was on duty that night. With five people present, it still cannot tell who acted."
+   ],
+   [
+    "把操作日志的保存期延长一倍",
+    "Double the retention period of the operation log",
+    "延长保存适合需要追查旧记录的情况。这次的记录还在，只是认不出人。",
+    "Longer retention helps when old entries are needed. This entry is still available but does not identify the person."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "ISO27001"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 2,
+  "zh": "银行的中央日志平台显示，有 212 台服务器持续送来记录，状态正常。要判断关键系统的日志是否齐全，最有力的测试是什么？",
+  "en": "A bank's central log platform shows 212 servers sending records steadily with normal status. Which test BEST shows whether logs from all critical systems are present?",
+  "opts": [
+   [
+    "把平台的来源清单与资产清单逐项核对",
+    "Compare the platform's source list with the asset inventory",
+    "平台只看得到正在送日志的 212 台，看不到从来没有接入的系统。用独立的资产清单核对，才找得出缺少了谁。",
+    "The platform sees only the 212 servers that send records, not systems that were never connected. Comparison with an independent inventory reveals what is missing."
+   ],
+   [
+    "从这 212 台服务器抽查记录是否完整",
+    "Sample records from the 212 servers for completeness",
+    "这能说明已接入的服务器记录得好不好，没有接入的系统不会出现在样本中。",
+    "This shows how well connected servers are logged. Systems that were never connected would not appear in the sample."
+   ],
+   [
+    "查看日志平台过去一年的可用性报告",
+    "Review the log platform's availability report for the year",
+    "平台一直运行，不代表每个关键系统都有把记录送进来。",
+    "A platform that was always running does not mean that every critical system was sending records to it."
+   ],
+   [
+    "请平台管理员书面确认没有遗漏系统",
+    "Ask the platform administrator to confirm in writing that none is missing",
+    "书面确认只反映管理员所知的情况，证明力低于审计师自己核对的结果。",
+    "A written statement reflects only what the administrator knows and is weaker than the auditor's own comparison."
+   ]
+  ],
+  "refs": [
+   "ITAF1205",
+   "ISO27001"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 1,
+  "zh": "电视台的播出服务器平时每天产生约 30 条警告，近九天却一条都没有。期间没有维护、升级或节目调整。最可能的原因是什么？",
+  "en": "A television station's broadcast server normally produces about 30 warnings a day. For nine days there have been none, with no maintenance, upgrade or schedule change. What is the MOST likely reason?",
+  "opts": [
+   [
+    "日志代理程序已停止发送",
+    "The logging agent has stopped sending",
+    "没有任何改动，警告却突然归零，说明记录没有送到平台。应先查来源状态，不能当作运行良好。",
+    "Nothing changed, yet warnings suddenly fell to zero, which points to records not arriving. Check the state of the source before assuming that all is well."
+   ],
+   [
+    "服务器的故障已全部排除",
+    "All faults on the server have been cleared",
+    "排除全部故障要有维护或升级，这段期间都没有。即使状况良好，也很少一条警告都没有。",
+    "Clearing every fault would take maintenance or an upgrade, and there was none. Even a healthy server rarely produces no warnings at all."
+   ],
+   [
+    "服务器的时钟与平台不一致",
+    "The server clock differs from the platform's",
+    "时钟偏差会令记录的时间错位，记录仍会送达，不会连续九天归零。",
+    "A clock difference puts the wrong time on records, but they would still arrive. It would not cause nine days of zero."
+   ],
+   [
+    "平台的告警阈值设得太低",
+    "The alert threshold on the platform is too low",
+    "阈值太低会令告警变多，与没有任何警告的现象相反。",
+    "A threshold set too low produces more alerts, which is the opposite of what was seen."
+   ]
+  ],
+  "refs": [
+   "ITSM",
+   "ISO27001"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 3,
+  "l": 2,
+  "zh": "机房门禁记录显示技术员 21:40 进门，服务器记录显示同一账户 21:34 在机房内的控制台登录。经核对，服务器时钟准确，门禁时钟快了 9 分钟。应怎样理解？",
+  "en": "Door records show that a technician entered the computer room at 21:40. Server records show the same person's account logging in at the console inside the room at 21:34. The server clock is accurate, and the door clock is 9 minutes fast. How should this be read?",
+  "opts": [
+   [
+    "进门 3 分钟后登录，次序合理",
+    "Login came 3 minutes after entry, which is consistent",
+    "门禁快了 9 分钟，实际进门时间是 21:40 减 9 分钟，即 21:31。登录在 21:34，相隔 3 分钟，没有矛盾。",
+    "The door clock runs 9 minutes ahead, so entry was really at 21:31. Login at 21:34 followed 3 minutes later, and nothing conflicts."
+   ],
+   [
+    "登录比进门早 6 分钟，账户可能被冒用",
+    "Login came 6 minutes before entry, suggesting account misuse",
+    "这样算直接比较了 21:34 和 21:40，没有先校正门禁时钟的偏差。",
+    "This compares 21:34 with 21:40 directly and does not first correct the error in the door clock."
+   ],
+   [
+    "登录比进门早 15 分钟，账户可能被冒用",
+    "Login came 15 minutes before entry, suggesting account misuse",
+    "时钟快了应减去 9 分钟。这里反而加上，把进门时间算成了 21:49。",
+    "A fast clock is corrected by subtracting 9 minutes. This adds them and puts the entry at 21:49."
+   ],
+   [
+    "进门 9 分钟后登录，次序合理",
+    "Login came 9 minutes after entry, which is consistent",
+    "次序判断正确，但 9 分钟是门禁时钟的偏差，不是进门和登录的间隔。",
+    "Entry did come first, but 9 minutes is the error in the door clock, not the gap between entry and login."
+   ]
+  ],
+  "refs": [
+   "FORENSICS",
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 3,
+  "l": 2,
+  "zh": "酒店集团三个国家的系统各按本机时钟和当地时间写日志。订房服务中断后，总部花了两天也排不出事件次序。哪项措施最能避免同样的困难？",
+  "en": "Systems of a hotel group in three countries log by their own clocks in local time. After a booking outage, headquarters spent two days and still could not put events in order. Which measure BEST prevents the same difficulty?",
+  "opts": [
+   [
+    "全部系统同步同一时间源，并统一用协调世界时",
+    "Synchronize all systems to one source and log in UTC",
+    "困难来自时钟偏差和时区不同。同步加上统一的时间标准，各地记录便可以直接排在一条时间线上。",
+    "The difficulty comes from clock drift and different time zones. Synchronization and one time standard let all records be placed on a single timeline."
+   ],
+   [
+    "把三个国家的日志实时集中到总部的平台",
+    "Send all three countries' logs to a platform at headquarters",
+    "集中后查找更方便，但每条记录仍带着原来不一致的时间，次序照样排不出来。",
+    "Central storage makes searching easier, but each record still carries its original inconsistent time, so the order remains unclear."
+   ],
+   [
+    "要求各国团队在中断后一天内提交时间表",
+    "Require each country to submit a timeline within a day",
+    "时间表仍是根据各自的时钟整理的，合并时会遇到同样的矛盾。",
+    "Each timeline would still be built from local clocks and would conflict in the same way when combined."
+   ],
+   [
+    "把三个国家的日志保存期统一延长到两年",
+    "Extend log retention in all three countries to two years",
+    "保存期决定旧记录还在不在。这次记录都在，只是时间互相对不上。",
+    "Retention decides whether old records still exist. Here the records exist, but their times do not agree."
+   ]
+  ],
+  "refs": [
+   "ISO27001",
+   "ITSM"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 3,
+  "zh": "市政府把服务器日志实时送往中央平台。平台与服务器由同一组系统管理员维护，管理员可以删除平台上的记录。审计师应怎样评价？",
+  "en": "A city government sends server logs to a central platform in real time. The same system administrators run both the servers and the platform, and they can delete records on it. How should the auditor evaluate this?",
+  "opts": [
+   [
+    "保护不足，管理员仍可抹去自己的操作",
+    "Inadequate, since administrators can erase their own actions",
+    "关键在于被记录的人能否改动记录。换了存放地点，权限却没有分开，管理员的日志仍缺乏证明力。",
+    "What matters is whether the people being logged can change the log. The location moved but the rights did not, so records of administrator actions still prove little."
+   ],
+   [
+    "保护足够，记录已离开产生它的服务器",
+    "Adequate, since records have left the servers that made them",
+    "离开原服务器能防止只攻入一台服务器的人删改，却挡不住同时管理两处的人。",
+    "This stops someone who has broken into one server, but not a person who manages both places."
+   ],
+   [
+    "保护足够，实时传送没有留下删改时间",
+    "Adequate, since real-time transfer leaves no time to alter",
+    "实时传送减少了传送前被改动的机会。记录到达平台之后，仍然可以被删除。",
+    "Real-time transfer reduces the chance of changes before sending. Records can still be deleted after they arrive."
+   ],
+   [
+    "保护不足，日志应保留在各服务器本机",
+    "Inadequate, since logs should stay on each server",
+    "留在本机更容易被有权限的人或攻击者删改。集中的做法正确，要改的是平台权限。",
+    "Local logs are easier for privileged users or attackers to alter. Central storage is right, and the rights on the platform need to change."
+   ]
+  ],
+  "refs": [
+   "ISO27001",
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 1,
+  "zh": "基金公司每天为归档日志计算哈希值，并交由另一部门保存。这样做的主要目的是什么？",
+  "en": "A fund manager calculates a hash value for its archived logs every day and has another department keep it. What is the PRIMARY purpose?",
+  "opts": [
+   [
+    "发现日志内容有没有被改动",
+    "To detect whether log content was altered",
+    "日志改动一处，重新计算的哈希值就会不同。另一部门保管原值，改动者便无法同时换掉它。",
+    "If anything in the log changes, a new hash will differ. With the original value held elsewhere, whoever alters the log cannot replace it too."
+   ],
+   [
+    "防止无关人员看到日志内容",
+    "To keep unrelated people from reading the logs",
+    "防止阅读要靠访问控制或加密。计算哈希值之后，日志原文仍然可以直接打开。",
+    "Preventing people from reading requires access control or encryption. After hashing, the log itself can still be opened."
+   ],
+   [
+    "在日志损坏后还原原来内容",
+    "To rebuild the content after logs are damaged",
+    "哈希值无法倒推出原文。要还原内容，必须另外保存备份。",
+    "A hash cannot be turned back into the original text. Rebuilding the content needs a separate backup."
+   ],
+   [
+    "减少归档日志占用的空间",
+    "To reduce the space taken by archived logs",
+    "节省空间要用压缩。哈希值是额外产生的一串字符，日志大小没有变化。",
+    "Saving space is done by compression. A hash is an extra string, and the size of the log does not change."
+   ]
+  ],
+  "refs": [
+   "CRYPTO",
+   "FORENSICS"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 2,
+  "zh": "慈善机构的备份作业连续失败 26 晚，每晚都有告警送到一个公用邮箱，没有人打开。哪项改进最能防止重演？",
+  "en": "A charity's backup job failed on 26 nights in a row. Each night an alert went to a shared mailbox that nobody opened. Which improvement BEST prevents a repeat?",
+  "opts": [
+   [
+    "指定责任人，并让失败告警自动开立工单",
+    "Name a responsible person and open a ticket for each failure",
+    "告警已经产生，缺的是有人负责和跟进。工单有负责人和期限，未处理时会继续升级。",
+    "The alerts were there. What was missing was someone to own and follow them. A ticket has an owner and a due date and escalates if ignored."
+   ],
+   [
+    "让备份作业在日志中写入更多出错细节",
+    "Have the backup job write more error detail to the log",
+    "细节有助于查明失败原因，但首先要有人打开告警。",
+    "Detail helps to find the cause of a failure, but someone has to open the alert first."
+   ],
+   [
+    "把告警同时送到全体 IT 人员的个人邮箱",
+    "Send the alerts to the personal mailbox of every IT employee",
+    "收件人越多，越容易各自以为别人会处理。没有指定责任人，告警仍可能被忽略。",
+    "The more people receive it, the easier it is to assume that someone else will act. With no named owner, alerts may still be ignored."
+   ],
+   [
+    "把公用邮箱内的告警多保存一年以备查",
+    "Keep alerts in the shared mailbox for another year",
+    "延长保存方便事后追查，却不会让人更早发现备份失败。",
+    "Longer storage helps a later inquiry, but it does not lead anyone to notice the failure sooner."
+   ]
+  ],
+  "refs": [
+   "ITSM",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 3,
+  "zh": "大学 IT 部门表示每天都有审阅关键系统的日志。哪项测试最能证明审阅真正起了作用？",
+  "en": "A university's IT department says it reviews the logs of critical systems every day. Which test gives the BEST evidence that the review really works?",
+  "opts": [
+   [
+    "抽取已触发的告警，追查到处理记录",
+    "Trace a sample of triggered alerts to records of action taken",
+    "从已发生的告警追到工单和处理结果，能看出异常有没有被发现和跟进。签名和登录次数只说明有人到过。",
+    "Following alerts to tickets and outcomes shows whether anomalies were noticed and handled. Signatures and login counts show only that someone was there."
+   ],
+   [
+    "核对每日审阅表上的签名是否齐全",
+    "Check that the daily review forms are all signed",
+    "签名齐全只表示表格填了。没有细看日志的人，同样可以每天签名。",
+    "Complete signatures show that the form was filled in. Someone who never read the logs could also sign every day."
+   ],
+   [
+    "查看审阅程序有没有获得管理层批准",
+    "Check that management approved the review procedure",
+    "批准程序说明设计上有要求，没有说明每天的执行效果。",
+    "An approved procedure shows what is required by design, not how the review performs from day to day."
+   ],
+   [
+    "统计审阅人员每天登录平台的次数",
+    "Count how often reviewers log in to the platform each day",
+    "登录次数说明人员打开过平台，不能说明看懂了异常并作出处理。",
+    "Login counts show that reviewers opened the platform, not that they understood an anomaly and acted on it."
+   ]
+  ],
+  "refs": [
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 6,
+  "l": 2,
+  "zh": "电信公司要定下计费日志的保存期。客户合同要求 6 个月，法规要求 12 个月，处理账单争议一般需要 9 个月，存储设备目前只能放 4 个月。至少应保存多久？",
+  "en": "A telecom company is setting the retention period for billing logs. Customer contracts require 6 months, regulation requires 12, billing disputes usually need 9, and current storage holds 4. What is the minimum retention?",
+  "opts": [
+   [
+    "12 个月，同时满足三项要求",
+    "12 months, which meets all three requirements",
+    "三项要求同时有效，保存到最长的一项才全部符合。存储不足可以改用低成本归档解决，不能用来缩短期限。",
+    "All three requirements apply together, so the longest one satisfies them all. Limited storage can be solved with cheaper archiving and is no reason to shorten the period."
+   ],
+   [
+    "9 个月，符合处理争议的需要",
+    "9 months, which covers billing disputes",
+    "这满足了业务需要和合同，却比法规要求少了 3 个月。",
+    "This covers the business need and the contract but falls 3 months short of the regulation."
+   ],
+   [
+    "27 个月，三项要求相加的总和",
+    "27 months, the total of the three requirements",
+    "各项要求在同一时间开始计算，不会互相叠加。多存 15 个月还会增加隐私风险。",
+    "The requirements run at the same time and do not add up. Keeping logs 15 months longer also adds privacy risk."
+   ],
+   [
+    "4 个月，配合目前的存储容量",
+    "4 months, which fits the current storage",
+    "容量是可以改变的技术条件，不能凌驾法规和合同。",
+    "Capacity is a technical condition that can be changed. It does not override regulation and contracts."
+   ]
+  ],
+  "refs": [
+   "PRIVACY",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 6,
+  "l": 3,
+  "zh": "铁路公司的站场系统日志将在本周末到期并自动删除。法务部门刚通知，其中一部分涉及一宗正在审理的事故诉讼。IT 部门现在应怎样处理？",
+  "en": "Yard system logs at a railroad will reach the end of their retention period this weekend and be deleted automatically. The legal department has just said that some of them concern an accident case now in court. What should IT do?",
+  "opts": [
+   [
+    "暂停删除涉案日志，其余的按期处置",
+    "Hold the logs in the case and delete the rest on schedule",
+    "诉讼期间要保住可能成为证据的记录，与案件无关的日志仍按规定删除，也不会超期保存个人数据。",
+    "Records that may be evidence must be kept during the case. Unrelated logs are still deleted as required, so personal data is not held too long."
+   ],
+   [
+    "全部按期删除，因为已经符合保存规定",
+    "Delete everything on schedule because retention was met",
+    "保存期届满不能凌驾诉讼的要求。明知涉案仍然删除，可能被视为毁灭证据。",
+    "An expired retention period does not override litigation. Deleting records known to be relevant may be treated as destroying evidence."
+   ],
+   [
+    "停止删除任何日志，直到诉讼完全结束",
+    "Stop deleting any logs until the case is completely over",
+    "证据保住了，但无关日志中的个人数据也会长期超期保存，范围过宽。",
+    "The evidence would be safe, but unrelated logs with personal data would also be kept far too long. The scope is too wide."
+   ],
+   [
+    "把涉案日志摘要交给法务，再按期删除原件",
+    "Give legal a summary and delete the originals on schedule",
+    "摘要经过挑选和改写，不能代替原始记录，也无法再核实真伪。",
+    "A summary is selected and reworded. It cannot replace the original records or be checked for authenticity later."
+   ]
+  ],
+  "refs": [
+   "FORENSICS",
+   "PRIVACY"
+  ]
+ }
+]

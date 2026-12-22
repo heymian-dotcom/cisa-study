@@ -1,0 +1,441 @@
+[
+ {
+  "o": "a",
+  "d": 1,
+  "l": 1,
+  "zh": "航空公司把常旅客服务交给新的外包客服团队。这个团队可以查看哪些会员资料，应由谁批准？",
+  "en": "An airline hands its frequent-flyer service to a new outsourced support team. Who should approve which member data the team may view?",
+  "opts": [
+   [
+    "负责会员业务的主管",
+    "The manager in charge of the loyalty program",
+    "会员业务的主管知道每类资料有什么用、外泄会造成什么损害，是数据所有者。IT 和安全人员只负责落实批准的结果。",
+    "This manager knows what each data item is for and what harm a leak would cause, and is therefore the data owner. IT and security staff carry out the approved access."
+   ],
+   [
+    "维护会员系统的数据库管理员",
+    "The database administrator who maintains the member system",
+    "数据库管理员是保管者，负责按批准结果设置权限。有技术能力开放访问，不等于有权决定。",
+    "The administrator is the custodian and sets permissions as approved. Being able to open access is not the same as having authority to decide."
+   ],
+   [
+    "制定访问标准的安全经理",
+    "The security manager who writes access standards",
+    "安全经理制定规则并提供意见，但不了解每类会员资料的业务用途，不应代替所有者批准。",
+    "The security manager sets rules and advises. This person does not know the business use of each data item and should not approve in the owner's place."
+   ],
+   [
+    "管理外包合同的采购主管",
+    "The purchasing manager who runs the outsourcing contract",
+    "采购主管确保合同写明数据保护要求。合同由谁管理，与谁对会员资料负责是两件事。",
+    "The purchasing manager makes sure the contract covers data protection. Managing the contract is separate from being accountable for member data."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "ISO27001"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 1,
+  "l": 3,
+  "zh": "港口的船舶位置数据由调度、计费和安保三个部门使用，没有一方承认是所有者，访问申请一直由 IT 自行批准。审计师最应建议什么？",
+  "en": "Vessel position data at a port is used by the scheduling, billing and security departments. None accepts ownership, and IT has been approving access requests on its own. What is the BEST recommendation?",
+  "opts": [
+   [
+    "由管理层指定一位业务主管为所有者",
+    "Have management name one business manager as the owner",
+    "责任要落在一个有权决定的业务主管身上。多方使用同一数据时，由管理层指定，其他部门可以提出需要，但由一人作主。",
+    "Accountability needs one business manager with the authority to decide. When several departments share data, management appoints that person, and the others can state their needs."
+   ],
+   [
+    "正式任命 IT 主管为这些数据的所有者",
+    "Formally appoint the IT manager as owner of the data",
+    "正式任命只会使现状合法化。IT 不了解数据出错或外泄对航运业务的损害，适合当保管者。",
+    "This would only formalize the present situation. IT does not know how errors or leaks would hurt port operations and is suited to the custodian role."
+   ],
+   [
+    "由三个部门的主管共同担任所有者",
+    "Make the three department managers joint owners",
+    "三人共同负责，意见不同时没有人能拍板，容易回到互相推让。三方可以组成咨询小组。",
+    "With three equal owners, nobody can settle a disagreement and responsibility drifts again. The three could serve as an advisory group."
+   ],
+   [
+    "由使用量最大的部门自动成为所有者",
+    "Let the department with the highest usage become owner by default",
+    "使用最多的部门未必最了解数据的影响。所有权应由管理层按责任指定，不能靠用量推定。",
+    "The heaviest user may not understand the impact best. Ownership is assigned by management according to responsibility and cannot be inferred from usage."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "ISO27001"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 2,
+  "l": 1,
+  "zh": "一所大学的数据办公室列出下季度的四项工作。哪一项属于数据治理，应提交数据治理委员会决定？",
+  "en": "A university's data office lists four pieces of work for next quarter. Which one is a data governance matter that should go to the data governance committee?",
+  "opts": [
+   [
+    "规定谁有权裁决学籍数据的定义争议",
+    "Settling who may rule on disputes over student record definitions",
+    "治理决定谁有权作主、按什么规则使用数据。其余三项都是按既定规则进行的日常工作，属于数据管理。",
+    "Governance settles who has authority and which rules apply. The other three are routine work done under existing rules, which is data management."
+   ],
+   [
+    "合并学籍系统中重复的学生记录",
+    "Merging duplicate student records in the enrollment system",
+    "清理重复记录能提高数据质量，但属于执行工作。用什么规则判断重复，才需要治理层决定。",
+    "Removing duplicates improves data quality, but it is execution. Only the rule for deciding what counts as a duplicate needs governance."
+   ],
+   [
+    "把成绩数据库的备份改为每晚进行",
+    "Changing backups of the grades database to run every night",
+    "备份安排由保管者按所有者的要求落实，属于数据管理。",
+    "The custodian arranges backups to meet the owner's requirements, which is data management."
+   ],
+   [
+    "为成绩查询程序增加索引以加快速度",
+    "Adding an index so that grade queries run faster",
+    "这是技术调优，由 IT 自行处理即可，不涉及责任或规则。",
+    "This is technical tuning that IT can handle alone. It touches neither accountability nor rules."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 2,
+  "l": 2,
+  "zh": "自来水公司两年前购买了数据目录工具，并公布了数据标准。现在各部门仍按自己的做法记录用户信息，违反标准也没有后果。最可能的根本原因是什么？",
+  "en": "A water company bought a data catalog tool two years ago and published data standards. Departments still record customer data their own way, and ignoring the standards has no consequence. What is the MOST likely root cause?",
+  "opts": [
+   [
+    "没有指定有权推动执行的业务负责人",
+    "No business leader has been given authority to enforce the standards",
+    "标准和工具都有了，缺的是有人负责并能要求各部门遵守。治理先要落实责任和权力，工具只起辅助作用。",
+    "Standards and a tool exist. What is missing is someone accountable who can require compliance. Governance starts with responsibility and authority, and a tool only supports it."
+   ],
+   [
+    "目录工具没有连接到全部业务系统",
+    "The catalog tool is not connected to every business system",
+    "连接不全会使目录有遗漏，但即使全部连上，各部门仍可以不理会标准。",
+    "Missing connections leave gaps in the catalog. Even with all of them in place, departments could go on ignoring the standards."
+   ],
+   [
+    "员工没有参加目录工具的进阶课程",
+    "Staff have not taken the advanced course on the catalog tool",
+    "培训能改善工具的使用。员工知道怎样操作，仍不会改变违反标准没有后果的情况。",
+    "Training would improve use of the tool. It would not change the fact that breaking the standards has no consequence."
+   ],
+   [
+    "公布的标准没有列出字段的技术格式",
+    "The published standards do not list the technical format of fields",
+    "格式说明可以使标准更好用，但各部门是有标准而不遵守，补充细节解决不了执行问题。",
+    "Format details would make the standards more useful. The departments are ignoring standards they already have, so more detail would not fix enforcement."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 3,
+  "l": 3,
+  "zh": "净水厂把加药参数文件定为公开级，理由是参数取自公开的行业标准，泄露没有损害。控制设备每天直接读取这份文件。定级最主要的缺陷是什么？",
+  "en": "A water treatment plant classifies its chemical dosing file as public because the settings come from a published industry standard and disclosure does no harm. Control equipment reads the file every day. What is the MAIN flaw in this classification?",
+  "opts": [
+   [
+    "没有评估参数被篡改的后果",
+    "The effect of altered settings was not assessed",
+    "定级要看泄露、篡改和不可用三种影响。参数被改会使加药过量，危及用水安全，因此仍需要严格保护。",
+    "Classification considers disclosure, alteration and loss of access. Altered settings could cause overdosing and endanger the public, so the file still needs strong protection."
+   ],
+   [
+    "没有评估参数被复制的数量",
+    "The number of copies in circulation was not assessed",
+    "副本数量影响怎样落实保护。内容本来公开，副本再多也不会增加泄露的损害。",
+    "The number of copies affects how protection is applied. The content is already public, so more copies do not raise the harm of disclosure."
+   ],
+   [
+    "没有由安全经理来确定级别",
+    "The security manager did not set the level",
+    "定级应由业务所有者负责，安全经理提供意见。换人来定，若仍只看泄露，结果也一样。",
+    "The business owner sets the level with advice from security. Someone else looking only at disclosure would reach the same result."
+   ],
+   [
+    "没有计算重新编制文件的费用",
+    "The cost of recreating the file was not calculated",
+    "重新编制费用与不可用的影响有关，但标准是公开的，重做很容易，真正的危险在于内容被改。",
+    "Recreation cost relates to loss of access. The standard is public and easy to reapply, so the real danger is changed content."
+   ]
+  ],
+  "refs": [
+   "ISO27001"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 3,
+  "l": 1,
+  "zh": "押运公司正在给四批数据定级。哪一批应定为最高级别？",
+  "en": "A cash transport company is classifying four sets of data. Which set should receive the HIGHEST classification?",
+  "opts": [
+   [
+    "共享文件夹里下周的运钞路线表",
+    "Next week's cash delivery routes, kept in a shared folder",
+    "路线一旦泄露，劫匪就能预先埋伏，员工的生命和大量现金都会受到威胁。级别看的是这种影响，存放位置不影响定级。",
+    "If the routes leak, robbers could lie in wait, putting staff lives and large sums at risk. That impact sets the level, whatever the storage location."
+   ],
+   [
+    "花 300 万元购买的公开地图数据",
+    "Publicly available map data bought for $3 million",
+    "价格高说明取得成本高。同样的地图别人也能买到，泄露几乎没有损害。",
+    "The price shows what it cost to obtain. Anyone can buy the same maps, so disclosure would do almost no harm."
+   ],
+   [
+    "占用 80 TB 空间的企业宣传影片",
+    "Company promotional films that take up 80 TB",
+    "容量大只影响存储费用。宣传影片本来就要给公众看，属于公开级。",
+    "Size affects only storage cost. Promotional films are meant for the public and belong at the public level."
+   ],
+   [
+    "存放在加密机房的员工食堂菜单",
+    "Staff cafeteria menus kept in an encrypted data center",
+    "存放在安全的地方不会使内容变得敏感。应由级别决定保护措施，次序不能倒过来。",
+    "A secure location does not make content sensitive. Classification determines protection, not the other way around."
+   ]
+  ],
+  "refs": [
+   "ISO27001"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 4,
+  "l": 2,
+  "zh": "电网公司每座变电站的检修日期都是内部级。为了方便承包商，员工把全国变电站的位置、检修日期和备用状态合并成一份文件，仍标为内部级。审计师最应建议什么？",
+  "en": "At a grid operator, the maintenance date of each substation is classified as internal. To help contractors, staff combined the location, maintenance date and backup status of every substation in the country into one file, still labeled internal. What is the BEST recommendation?",
+  "opts": [
+   [
+    "由所有者按汇总后的影响重新定级",
+    "Have the owner reclassify the file by its combined impact",
+    "单条日期影响有限，合并后却能看出全国电网何时何地最薄弱。内容汇总使影响变大，要重新评定。",
+    "One date reveals little. Together, the data shows where and when the whole grid is weakest. Aggregation raises the impact and calls for a new assessment."
+   ],
+   [
+    "沿用各份原始数据中的最高级别",
+    "Keep the highest level found among the original data",
+    "取最高级别适合作为起点，但原始数据全是内部级，结果仍是内部级，反映不了汇总带来的风险。",
+    "Taking the highest source level is a sensible starting point. All the sources are internal, so the result would miss the added risk of combining them."
+   ],
+   [
+    "由承包商按实际用途选定合适的级别",
+    "Let the contractors choose a level that fits their use",
+    "承包商是数据用户，应按级别的要求处理文件。级别由电网公司的所有者决定。",
+    "Contractors are data users and must handle the file as its level requires. The grid operator's data owner sets that level."
+   ],
+   [
+    "为文件设置密码，级别维持不变",
+    "Protect the file with a password and leave the level as it is",
+    "密码是一项保护措施，但级别不改，其他副本和传送方式仍会按较低的要求处理。",
+    "A password is one safeguard. With the level unchanged, other copies and transfers would still follow the weaker rules."
+   ]
+  ],
+  "refs": [
+   "ISO27001"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 4,
+  "l": 2,
+  "zh": "银行把生产系统的客户资料原样复制到测试环境，并标为内部级，理由是“只用于测试”。对此最恰当的看法是什么？",
+  "en": "A bank copies live customer data unchanged into a test environment and labels it internal because it is “only for testing.” What is the BEST view of this?",
+  "opts": [
+   [
+    "内容没有改变，副本应沿用原来的级别",
+    "The content is the same, so the copy should keep the original level",
+    "从测试环境泄露的客户资料，与从生产系统泄露的伤害相同。要降低级别，应先遮蔽或去除敏感内容，再由所有者评定。",
+    "Customer data leaked from a test system does the same harm as data leaked from the live one. To lower the level, first mask or remove the sensitive content and have the owner reassess it."
+   ],
+   [
+    "测试环境没有真实交易，可以降低级别",
+    "A test environment handles no real transactions, so a lower level is fine",
+    "没有真实交易减少了系统中断的影响，但客户资料是真的，泄露的损害没有减少。",
+    "The absence of real transactions lowers the impact of an outage. The customer data is still real, and so is the harm if it leaks."
+   ],
+   [
+    "级别由测试经理按环境需要自行决定",
+    "The test manager may set the level to suit the environment",
+    "测试经理是使用数据的人，负责遵守处理要求。级别由客户数据的业务所有者决定。",
+    "The test manager uses the data and must follow handling rules. The level is set by the business owner of the customer data."
+   ],
+   [
+    "副本用完便会删除，所以无须定级",
+    "The copy will be deleted after use, so no level is needed",
+    "按时删除能缩短风险存在的时间。副本存在期间仍可能泄露，也要按级别保护。",
+    "Prompt deletion shortens the exposure. While the copy exists, it can leak and needs protection to match its level."
+   ]
+  ],
+  "refs": [
+   "ISO27001",
+   "PRIVACY"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 5,
+  "l": 2,
+  "zh": "大学的旧答卷今晚会按保留期自动删除。下午，学校收到两名学生就考试评分提出的诉讼通知。首先应做什么？",
+  "en": "Old exam scripts at a university are due for automatic deletion tonight under the retention schedule. This afternoon the university is served with a lawsuit from two students over how their exams were graded. What should be done FIRST?",
+  "opts": [
+   [
+    "暂停删除与诉讼相关的答卷",
+    "Suspend deletion of the scripts related to the lawsuit",
+    "今晚删除后就无法恢复，所以要立即停下。法律保全优先于保留期，停止之后才有时间确认完整的范围。",
+    "Once deleted tonight, the scripts are gone, so the job must be stopped at once. A legal hold overrides the retention schedule, and the full scope can be confirmed afterward."
+   ],
+   [
+    "把全校答卷的保留期延长五年",
+    "Extend the retention period for all scripts by five years",
+    "一宗诉讼不需要改变全校的保留规则。保留所有答卷会增加成本和隐私风险。",
+    "One lawsuit does not call for a new rule across the university. Keeping every script would add cost and privacy risk."
+   ],
+   [
+    "按原计划删除，保留删除记录",
+    "Delete as planned and keep a record of the deletion",
+    "保留期届满时，这是正常做法。诉讼已经开始，继续删除可能构成毁灭证据。",
+    "This is normal practice when a retention period ends. With a lawsuit under way, it could amount to destroying evidence."
+   ],
+   [
+    "请评分教师写下当时的评分理由",
+    "Ask the graders to write down their reasons for the marks",
+    "书面说明有助于准备答辩，但可以明天再做。答卷今晚就会消失，不能排在后面。",
+    "Written explanations help the defense and can wait until tomorrow. The scripts will be gone tonight and cannot wait."
+   ]
+  ],
+  "refs": [
+   "PRIVACY",
+   "FORENSICS"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 5,
+  "l": 3,
+  "zh": "物流公司停用云服务，服务商以销毁加密密钥的方式清除数据，并发出证明。哪项发现最能削弱这份证明的可信程度？",
+  "en": "A logistics company ends a cloud service. The provider erases the data by destroying the encryption key and issues a certificate. Which finding would MOST weaken the assurance given by the certificate?",
+  "opts": [
+   [
+    "最初半年的备份没有加密",
+    "Backups from the first six months were not encrypted",
+    "销毁密钥只能使加密过的数据无法读取。早期备份是明文，密钥销毁后照样看得到，这部分数据根本没有清除。",
+    "Destroying the key makes only encrypted data unreadable. The early backups are in plain text, so they can still be read and were never erased."
+   ],
+   [
+    "数据分散存放在三个机房",
+    "The data was spread across three data centers",
+    "只要各处的数据都用同一套已销毁的密钥加密，存放地点多少并不影响结果。",
+    "If the data at every site was encrypted under the destroyed keys, the number of locations makes no difference."
+   ],
+   [
+    "旧硬盘会继续给其他客户使用",
+    "The old disks will be reused for other customers",
+    "加密擦除的好处正是介质可以再用。密钥全部销毁后，新客户只会读到无法解开的内容。",
+    "Reuse of media is an advantage of cryptographic erase. Once every key is gone, a new customer could reach only unreadable content."
+   ],
+   [
+    "密钥由自动程序负责销毁",
+    "The key was destroyed by an automated process",
+    "自动程序执行一致，并能留下记录，通常比人工操作更可靠。",
+    "An automated process works consistently and leaves a record, which usually makes it more dependable than manual work."
+   ]
+  ],
+  "refs": [
+   "SANITIZE",
+   "CLOUD"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 6,
+  "l": 2,
+  "zh": "连锁超市的库存报表显示，有些分店的存货是负数。数据经过收银、仓储和汇总三个系统才到报表。哪项资料最能帮助审计师找出错误在哪一步产生？",
+  "en": "A supermarket chain's stock report shows negative quantities for some stores. Data passes through the checkout, warehouse and consolidation systems before reaching the report. Which record would BEST help an auditor find the step where the error arises?",
+  "opts": [
+   [
+    "记录来源和加工过程的数据血缘",
+    "Data lineage showing sources and processing steps",
+    "数据血缘列出数据经过的每个系统和转换规则。审计师可以逐步往回核对，找到数字变成负数的环节，再在那里改正。",
+    "Lineage lists each system and transformation the data goes through. The auditor can check back step by step to where the figure turned negative and have it corrected there."
+   ],
+   [
+    "列明各类数据级别的分类清单",
+    "A classification list showing the level of each data type",
+    "分类清单说明数据应受多严格的保护，不说明数据经过哪些加工。",
+    "A classification list shows how strictly data must be protected. It says nothing about how the data was processed."
+   ],
+   [
+    "说明字段含义和格式的数据字典",
+    "A data dictionary giving field meanings and formats",
+    "数据字典能确认各系统对“存货”的定义是否相同，但看不出数据按什么次序流动。",
+    "A dictionary can show whether each system defines stock the same way. It does not show the path the data follows."
+   ],
+   [
+    "记录谁看过报表的访问日志",
+    "Access logs showing who viewed the report",
+    "访问日志用来调查越权查看。查看报表不会改变存货数字，找不到出错的环节。",
+    "Access logs help investigate improper viewing. Viewing a report does not change stock figures, so they would not reveal the faulty step."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 6,
+  "l": 3,
+  "zh": "保险公司的 AI 核保模型经常错误评估乡村客户。调查发现，训练数据几乎全部来自城市。哪种做法最能持久地解决问题？",
+  "en": "An insurer's AI underwriting model often misjudges rural customers. An investigation finds that nearly all the training data came from cities. Which action would provide the MOST lasting solution?",
+  "opts": [
+   [
+    "补充有代表性的乡村数据，重新训练",
+    "Add representative rural data and retrain the model",
+    "错误来自训练数据的缺口，要在源头补上。重新训练并验证后，模型对每个新客户的判断才会改善。",
+    "The errors come from a gap in the training data, so the fix belongs there. After retraining and validation, the model's judgment improves for every new customer."
+   ],
+   [
+    "由核保员逐份调整乡村客户的评分",
+    "Have underwriters adjust each rural customer's score",
+    "人工调整可以作为过渡措施，减少眼前的伤害。模型没有改变，下个月仍会产生同样的错误。",
+    "Manual adjustment is a sensible stopgap that limits harm for now. The model stays the same and will repeat the errors next month."
+   ],
+   [
+    "在评分报告中注明乡村结果不够准确",
+    "Note in score reports that rural results are less accurate",
+    "注明局限能提醒使用者小心，但客户仍会得到错误的评估。",
+    "Stating the limitation warns users to be careful. Customers would still receive wrong assessments."
+   ],
+   [
+    "增加服务器，用原有数据训练更大的模型",
+    "Add servers and train a larger model on the same data",
+    "更大的模型也学不到数据里没有的情况，还可能把城市的规律用得更牢。",
+    "A larger model cannot learn what the data does not contain and may apply city patterns even more firmly."
+   ]
+  ],
+  "refs": [
+   "AI_GOV",
+   "COBIT"
+  ]
+ }
+]

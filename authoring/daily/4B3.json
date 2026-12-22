@@ -1,0 +1,439 @@
+[
+ {
+  "o": "a",
+  "d": 1,
+  "l": 1,
+  "zh": "博物馆每周六晚做完全备份，其余每晚 22:00 做增量备份。星期五上午服务器损坏。要恢复到最近一次备份，需要几份备份？",
+  "en": "A museum runs a full backup every Saturday night and an incremental backup at 22:00 on each of the other nights. The server fails on Friday morning. How many backup sets are needed to restore to the latest backup?",
+  "opts": [
+   [
+    "6 份",
+    "6 sets",
+    "星期六的完全备份，加上星期日至星期四的 5 份增量，共 6 份，要依次恢复。增量只记录上一次备份之后的变化，中间一份也不能少。",
+    "The restore needs Saturday's full backup plus 5 incrementals from Sunday to Thursday, applied in order. Each incremental holds only the changes since the previous backup, so none can be skipped."
+   ],
+   [
+    "2 份",
+    "2 sets",
+    "两份是差异备份的做法，即完全备份加最近一份差异。增量备份不能只取最后一份。",
+    "Two sets would be right for differential backups, meaning the full backup and the latest differential. With incrementals, the last one alone is not enough."
+   ],
+   [
+    "5 份",
+    "5 sets",
+    "这里只数了 5 份增量，漏掉了作为起点的星期六完全备份。",
+    "This counts the 5 incrementals but leaves out Saturday's full backup, which is the starting point."
+   ],
+   [
+    "7 份",
+    "7 sets",
+    "这里多算了星期五晚上的增量。故障在上午发生，那一份还没有做。",
+    "This adds Friday night's incremental. The failure came in the morning, before that backup was made."
+   ]
+  ],
+  "refs": [
+   "NIST_CP"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 1,
+  "l": 3,
+  "zh": "电视台平日每晚只有 2 小时可做备份，并要求 5 小时内恢复数据。完全备份要 9 小时。差异备份每晚最多 1.5 小时，恢复要 4 小时。增量备份每晚 20 分钟，恢复最多要 7 小时。应选哪个方案？",
+  "en": "A TV station has a 2-hour backup window on weeknights and must restore data within 5 hours. A full backup takes 9 hours. A differential takes up to 1.5 hours a night and 4 hours to restore. An incremental takes 20 minutes a night and up to 7 hours to restore. Which scheme should it choose?",
+  "opts": [
+   [
+    "周末完全备份，平日做差异备份",
+    "Full backup on weekends and differentials on weeknights",
+    "差异备份每晚 1.5 小时，在 2 小时窗口之内，恢复 4 小时也符合 5 小时的要求。增量备份写得更快，恢复却会超时。",
+    "A differential takes 1.5 hours a night, within the 2-hour window, and the 4-hour restore meets the 5-hour limit. Incrementals write faster, but the restore would run over."
+   ],
+   [
+    "周末完全备份，平日做增量备份",
+    "Full backup on weekends and incrementals on weeknights",
+    "增量备份每晚最省时间，但恢复最多要 7 小时。恢复时限较宽时才适合。",
+    "Incrementals take the least time each night, but the restore may take 7 hours. They would suit a more generous restore limit."
+   ],
+   [
+    "每晚都做完全备份，不做其他备份",
+    "Full backup every night, with no other type of backup",
+    "恢复时只用一份，最简单。但每晚要 9 小时，远超 2 小时的窗口。",
+    "Restoring needs only one set, which is simplest. Each night would take 9 hours, however, far beyond the 2-hour window."
+   ],
+   [
+    "每月完全备份，其余每晚做增量备份",
+    "Full backup once a month and incrementals on all other nights",
+    "备份量最少，但恢复时要接上更多份增量，用时会比每周一次更长。",
+    "This copies the least data, but a restore would chain even more incrementals and take longer than with a weekly full backup."
+   ]
+  ],
+  "refs": [
+   "NIST_CP"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 2,
+  "l": 2,
+  "zh": "大学选课系统每天 02:00 和 14:00 各备份一次，恢复点目标是 8 小时。今天 11:30 数据库损坏，只能用备份恢复。结果如何？",
+  "en": "A university backs up its course registration system at 02:00 and 14:00 each day. The recovery point objective is 8 hours. The database is damaged at 11:30 today and can be restored only from backup. What is the result?",
+  "opts": [
+   [
+    "丢失约 9.5 小时数据，没有达标",
+    "About 9.5 hours of data are lost, so the target is missed",
+    "最近一份备份是 02:00，到 11:30 相隔 9.5 小时，超过 8 小时。两次备份相隔 12 小时，本来就守不住这个目标。",
+    "The latest backup is from 02:00, which is 9.5 hours before 11:30 and more than the 8 hours allowed. With 12 hours between backups, this schedule could never guarantee the target."
+   ],
+   [
+    "丢失约 2.5 小时数据，已经达标",
+    "About 2.5 hours of data are lost, so the target is met",
+    "2.5 小时是 11:30 到下一次备份的时间。那份备份还没有做，不能用来恢复。",
+    "The 2.5 hours run from 11:30 to the next backup. That backup had not been made, so it cannot be used."
+   ],
+   [
+    "丢失约 12 小时数据，没有达标",
+    "About 12 hours of data are lost, so the target is missed",
+    "12 小时是两次备份的间隔，也是最坏情况。今天的损失从 02:00 算到 11:30。",
+    "Twelve hours is the gap between backups and the worst case. Today's loss runs from 02:00 to 11:30."
+   ],
+   [
+    "丢失约 8 小时数据，刚好达标",
+    "About 8 hours of data are lost, so the target is just met",
+    "8 小时是业务部门可以接受的上限。实际损失由最近一份备份的时间决定。",
+    "Eight hours is the most the business will accept. The actual loss depends on when the latest backup was made."
+   ]
+  ],
+  "refs": [
+   "NIST_CP"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 2,
+  "l": 3,
+  "zh": "印染厂配方系统的 RTO 是 6 小时。恢复时要先用 1.5 小时准备服务器，再用 5 小时读回数据，最后用 0.5 小时启动和检查应用。IT 说，读回数据只要 5 小时，已经达标。审计师应怎样判断？",
+  "en": "A dye works has an RTO of 6 hours for its recipe system. Recovery takes 1.5 hours to prepare servers, then 5 hours to read the data back and 0.5 hours to start and check the application. IT says that the target is met because the data takes only 5 hours. What should the auditor conclude?",
+  "opts": [
+   [
+    "合计需要 7 小时，没有达标",
+    "Recovery takes 7 hours in all, so the target is missed",
+    "1.5 + 5 + 0.5 = 7 小时。RTO 算到系统可用为止，读回数据只是其中一段。要改用更快的恢复方式，把这一段压到 4 小时或更短。",
+    "1.5 + 5 + 0.5 = 7 hours. The RTO runs until the system is usable, and reading data is only one part of that. A faster restore method would have to cut that part to 4 hours or less."
+   ],
+   [
+    "读回数据用 5 小时，已经达标",
+    "Reading the data takes 5 hours, so the target is met",
+    "5 小时只是读回数据的时间。业务部门要等服务器备妥、应用启动之后才能工作。",
+    "Five hours covers only the data. The business cannot work until the servers are ready and the application is running."
+   ],
+   [
+    "合计需要 6.5 小时，没有达标",
+    "Recovery takes 6.5 hours in all, so the target is missed",
+    "这里漏了启动和检查应用的 0.5 小时。没有检查，就不能确认系统可用。",
+    "This leaves out the 0.5 hours needed to start and check the application. Without that check, nobody can say that the system is usable."
+   ],
+   [
+    "合计需要 5.5 小时，已经达标",
+    "Recovery takes 5.5 hours in all, so the target is met",
+    "这里漏了准备服务器的 1.5 小时。没有服务器，数据就没有地方可以恢复。",
+    "This leaves out the 1.5 hours needed to prepare servers. Without them, there is nowhere to restore the data."
+   ]
+  ],
+  "refs": [
+   "NIST_CP",
+   "ISO22301"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 3,
+  "l": 2,
+  "zh": "手机游戏的新版本有错误，3 小时内把大量玩家的余额写错。数据库一直同步复制到另一机房。要找回正确余额，应依靠什么？",
+  "en": "A faulty release of a mobile game writes wrong balances for many players over 3 hours. The database is replicated synchronously to another site. What should be relied on to recover the correct balances?",
+  "opts": [
+   [
+    "发布前的备份加上交易日志",
+    "A backup from before the release plus transaction logs",
+    "错误余额已同步到另一机房，只有发布前的历史副本仍然正确。再按交易日志补回其后的真实交易，就能得出正确余额。",
+    "The wrong balances have already reached the other site, so only a historical copy from before the release is right. Genuine transactions since then can be reapplied from the logs."
+   ],
+   [
+    "另一机房的同步数据库副本",
+    "The synchronized copy of the database at the other site",
+    "同步副本适合在主机房损毁时接手。它与主库完全一致，错误的余额也一样。",
+    "The replica is meant to take over if the primary site is lost. It is identical to the primary, wrong balances included."
+   ],
+   [
+    "磁盘阵列中没有损坏的硬盘",
+    "The disks in the RAID array that are not damaged",
+    "磁盘阵列应付硬盘损坏。数据由程序写错时，每块硬盘存的都是错误结果。",
+    "RAID deals with disk failure. When software writes wrong data, every disk holds the wrong result."
+   ],
+   [
+    "集群中运行正常的备用服务器",
+    "The standby server in the cluster that still works",
+    "备用服务器能接手运算工作，但读到的是同一份已经写错的数据。",
+    "A standby server can take over processing, but it reads the same data that has already been corrupted."
+   ]
+  ],
+  "refs": [
+   "NIST_CP"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 3,
+  "l": 1,
+  "zh": "会计师事务所的文件服务器要做到坏一块硬盘时，员工仍能继续工作。哪种配置最直接满足这个要求？",
+  "en": "An accounting firm wants staff to keep working when one disk in its file server fails. Which setup MOST directly meets this need?",
+  "opts": [
+   [
+    "RAID 1 镜像",
+    "RAID 1 mirroring",
+    "RAID 1 在两块硬盘上写入相同内容，坏一块时另一块继续提供数据，工作不会停。异地备份能找回数据，但要先停下来恢复。",
+    "RAID 1 writes the same content to two disks, so the other keeps serving data when one fails. Offsite backup can bring data back, but work would stop during the restore."
+   ],
+   [
+    "RAID 0 分散写入",
+    "RAID 0 striping",
+    "RAID 0 把数据分散到几块硬盘来提高速度，没有保护。坏一块，全部数据都读不出。",
+    "RAID 0 spreads data over several disks for speed and gives no protection. If one disk fails, none of the data can be read."
+   ],
+   [
+    "每晚异地备份",
+    "Nightly offsite backup",
+    "异地备份应付火灾和误删。硬盘坏了要先更换再恢复，当天的改动也会丢失。",
+    "Offsite backup deals with fire and accidental deletion. After a disk failure, the disk must be replaced and restored first, and the day's changes are lost."
+   ],
+   [
+    "同一硬盘上的快照",
+    "Snapshots on the same disk",
+    "快照便于误改后快速退回。硬盘坏了，存在同一硬盘上的快照也会消失。",
+    "Snapshots make it easy to undo unwanted changes. If the disk fails, snapshots stored on it are gone too."
+   ]
+  ],
+  "refs": [
+   "NIST_CP"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 2,
+  "zh": "物业公司的存储设备每小时自动做快照，快照存在同一台设备，保留 30 天。管理层因此打算停掉每晚送往外地的备份。最大的风险是什么？",
+  "en": "A property management company has a storage device that takes hourly snapshots and keeps them on the same device for 30 days. Management therefore plans to stop the nightly backup sent to another city. What is the GREATEST risk?",
+  "opts": [
+   [
+    "设备损毁时，数据和快照一起丢失",
+    "Loss of the device would destroy both data and snapshots",
+    "快照与数据同在一台设备，火灾或整机故障会同时毁掉两者。外地备份是唯一独立的副本，停掉后就没有东西可以恢复。",
+    "Snapshots and data share one device, so a fire or total failure takes both. The copy in the other city is the only independent one, and without it there would be nothing to restore from."
+   ],
+   [
+    "每小时做一次快照，间隔仍然太长",
+    "Hourly snapshots are still too far apart for the business",
+    "每小时一次已比每晚备份更密。是否足够要看恢复点目标，但不及失去唯一的外地副本严重。",
+    "Hourly copies are already more frequent than a nightly backup. The recovery point objective decides whether that is enough, but losing the only offsite copy is far worse."
+   ],
+   [
+    "快照保留 30 天，会占用太多空间",
+    "Thirty days of snapshots would take up too much space",
+    "空间影响成本和性能，可以扩容或缩短保留期，不会令公司失去全部数据。",
+    "Space affects cost and performance and can be solved with more storage or a shorter period. It would not cost the company all its data."
+   ],
+   [
+    "员工误改文件后，无法退回旧版本",
+    "Staff could not return to an earlier version after a mistake",
+    "误改后退回旧版本正是快照的长处，停掉外地备份后仍然可以做到。",
+    "Going back to an earlier version is exactly what snapshots do well, and that would still work without the offsite backup."
+   ]
+  ],
+  "refs": [
+   "NIST_CP"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 2,
+  "zh": "水果进口商有三份备份，分别在本地、另一城市和云端，全部在线，并由同一个备份管理员账户管理。要防止攻击者盗用该账户后删光备份，哪项改进最有效？",
+  "en": "A fruit importer keeps three backups, one on site, one in another city and one in the cloud. All are online and managed through the same backup administrator account. Which improvement BEST stops an attacker who steals that account from deleting every backup?",
+  "opts": [
+   [
+    "把云端一份设为锁定期内不可删除",
+    "Make the cloud copy impossible to delete during a set lock period",
+    "设定锁定期后，连管理员账户也删不掉这一份，账户失守仍有东西可以恢复。加强密码只降低被盗的机会。",
+    "During the lock period even the administrator account cannot remove this copy, so something is left to restore after a compromise. A stronger password only lowers the chance of theft."
+   ],
+   [
+    "把云端一份移到距离更远的地区",
+    "Move the cloud copy to a region that is farther away",
+    "距离更远能避开同一场天灾。攻击者用账户在线删除时，远近没有分别。",
+    "Distance protects against a shared natural disaster. It makes no difference to an attacker who deletes copies online."
+   ],
+   [
+    "在第三个城市再增加一份在线备份",
+    "Add one more online copy in a third city",
+    "多一份能应付更多场地故障，但仍由同一账户管理，会一起被删。",
+    "Another copy covers more site failures, but the same account would manage it and it could be deleted with the rest."
+   ],
+   [
+    "为该账户换上更长的密码并每月更换",
+    "Give the account a longer password and change it every month",
+    "这样可以减少被猜中的机会。密码一旦被骗走，攻击者仍能马上删除全部备份。",
+    "This makes guessing harder. Once the password has been stolen, the attacker can still delete everything at once."
+   ]
+  ],
+  "refs": [
+   "NIST_CP",
+   "NIST_CSF"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 2,
+  "zh": "制药厂的临床试验系统明年停用，试验记录依法要保存 15 年并随时可查。哪种安排最合适？",
+  "en": "A drug manufacturer will retire its clinical trial system next year. By law, trial records must be kept for 15 years and be searchable at any time. Which arrangement is MOST suitable?",
+  "opts": [
+   [
+    "转成通用格式，建立索引并定期试读",
+    "Convert records to an open format, index them and test them regularly",
+    "这是归档的做法。通用格式不依赖旧系统，索引让记录查得到，定期试读能及早发现介质或格式问题。",
+    "This is proper archiving. An open format does not depend on the old system, an index makes records easy to find and regular test reads reveal media or format problems early."
+   ],
+   [
+    "把停用前最后一份系统备份保存 15 年",
+    "Keep the last system backup made before retirement for 15 years",
+    "备份要放回原系统才能读取。旧系统停用多年后很可能无法恢复，也不能直接检索。",
+    "A backup has to be loaded into the original system. Years after retirement that may be impossible, and a backup cannot be searched directly."
+   ],
+   [
+    "保留旧服务器，需要查阅时再开机",
+    "Keep the old server and switch it on when records are needed",
+    "短期过渡可以这样做。15 年间硬件会老化，旧系统也没有更新和支持，很难保证仍能开机。",
+    "This may do for a short transition. Over 15 years the hardware ages and the software loses support, so nobody can be sure that it will still start."
+   ],
+   [
+    "把记录打印成册，存入公司档案室",
+    "Print and bind the records and store them in the archive room",
+    "纸本能长期保存，但大量记录难以随时检索，还会失去数据之间的关联。",
+    "Paper lasts a long time, but large volumes are hard to search on demand, and links between data items are lost."
+   ]
+  ],
+  "refs": [
+   "NIST_CP"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 2,
+  "zh": "动物救助机构把含有捐款人资料的每月备份磁带永久保存，理由是磁带便宜。这些资料平时用不到，当地法律规定，个人信息只能在达成用途所需的期间内保存。最恰当的处理是什么？",
+  "en": "An animal rescue charity keeps monthly backup tapes containing donor data forever because tapes are cheap. The data is no longer used, and local law allows personal data to be kept only as long as its purpose requires. What is the MOST appropriate action?",
+  "opts": [
+   [
+    "按用途定出期限，安全销毁逾期磁带",
+    "Set a retention period by purpose and securely destroy older tapes",
+    "保留期限由法律和业务用途决定，磁带便宜不能成为理由。加密能减少泄露，但超期保存本身已经违规，还会令更多人受影响。",
+    "Legal and business needs set the retention period, and cheap tape is no justification. Encryption would limit a leak, but keeping data too long is itself a violation and puts more people at risk."
+   ],
+   [
+    "把旧磁带全部加密后，继续长期保存",
+    "Encrypt all of the old tapes and go on keeping them",
+    "加密是保护备份的基本做法，仍在保留期内的磁带应当加密。它不能让已经逾期的资料变成可以保存。",
+    "Encryption is basic protection for tapes still within their retention period. It does not make it lawful to keep data past that point."
+   ],
+   [
+    "把旧磁带改列为归档，并补建索引",
+    "Reclassify the old tapes as an archive and add an index",
+    "归档适合法规或业务要求长期留存的记录。这些捐款人资料已没有用途，改个名称不能延长期限。",
+    "An archive is for records that law or business requires for the long term. This donor data has no remaining purpose, and a new label does not extend the period."
+   ],
+   [
+    "把旧磁带移交给异地供应商代为保管",
+    "Hand the old tapes to an offsite provider for safekeeping",
+    "异地保管可以防火灾，但机构仍对资料负责，保存时间也没有缩短。",
+    "Offsite storage protects against fire. The charity remains responsible for the data, and it would still be kept too long."
+   ]
+  ],
+  "refs": [
+   "PRIVACY",
+   "NIST_CP"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 6,
+  "l": 1,
+  "zh": "审计师要确认连锁酒店的预订数据在需要时能用备份找回。哪项证据最有说服力？",
+  "en": "An auditor wants to confirm that a hotel chain could get its booking data back from backup when needed. Which evidence is MOST persuasive?",
+  "opts": [
+   [
+    "经业务部门核对的近期恢复测试记录",
+    "A recent restore test whose data the business checked",
+    "恢复测试真的把数据读回来，业务部门又核对了内容，直接证明备份可用。作业日志只说明当时写入完成。",
+    "A restore test actually reads the data back, and the business confirmed the content, so it proves directly that the backup is usable. Job logs show only that writing finished."
+   ],
+   [
+    "全年备份作业全部成功的系统日志",
+    "System logs showing a full year of successful backup jobs",
+    "日志能证明作业按时运行。写入成功的备份仍可能读不出来，或缺少解密密钥。",
+    "Logs prove that jobs ran on time. A backup that was written successfully may still be unreadable or lack its decryption key."
+   ],
+   [
+    "由管理层批准的备份与保留政策",
+    "A backup and retention policy approved by management",
+    "政策说明应该怎样做，看不出有没有做到，更看不出数据能否恢复。",
+    "A policy says what should be done. It does not show whether it was done, let alone whether data can be restored."
+   ],
+   [
+    "备份软件供应商取得的产品认证",
+    "A product certification held by the backup software vendor",
+    "认证针对产品功能，不能说明这家酒店的配置、介质和密钥没有问题。",
+    "Certification covers what the product can do. It says nothing about this chain's configuration, media or keys."
+   ]
+  ],
+  "refs": [
+   "ITAF1205",
+   "NIST_CP"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 6,
+  "l": 3,
+  "zh": "物流公司近一年的恢复测试全部通过。审计师另有四项发现：测试文件由备份管理员挑选，测试记录没有写用时，两次失败的作业隔天才补做，半年前上线的路线数据库不在备份作业中。哪项最严重？",
+  "en": "All restore tests at a logistics company passed over the past year. The auditor also finds that the backup administrator picks the test files, test records omit the time taken, two failed jobs were rerun a day late and a route database launched six months ago is in no backup job. Which finding is MOST serious?",
+  "opts": [
+   [
+    "路线数据库不在备份作业中",
+    "The route database is in no backup job",
+    "路线数据库完全没有备份，一旦损坏就无法找回，配送会直接受影响。其他三项削弱了测试的说服力，或延误了一天，但数据仍有副本。",
+    "The route database has no backup at all, so damage would be permanent and would hit deliveries directly. The other findings weaken the tests or caused a day's delay, but copies of that data exist."
+   ],
+   [
+    "测试文件由备份管理员挑选",
+    "The backup administrator picks the test files",
+    "自己挑选可能避开有问题的备份，令测试证据变弱，应改为随机抽取。但这些系统至少有备份。",
+    "Picking the files allows problem backups to be avoided and weakens the evidence, so selection should be random. These systems do at least have backups."
+   ],
+   [
+    "测试记录没有写明恢复用时",
+    "Test records omit the time taken to restore",
+    "缺少用时就不能判断恢复是否够快，应当补上，但不影响数据能否找回。",
+    "Without times, nobody can tell whether a restore is fast enough, so they should be added. The data can still be recovered."
+   ],
+   [
+    "失败的作业隔天才补做",
+    "Failed backup jobs were rerun a day late",
+    "延迟一天会扩大可能丢失的数据，影响限于两次作业，而且已经补做。",
+    "A day's delay increases possible data loss, but it concerned two jobs and both were rerun."
+   ]
+  ],
+  "refs": [
+   "ITAF1205",
+   "NIST_CP"
+  ]
+ }
+]

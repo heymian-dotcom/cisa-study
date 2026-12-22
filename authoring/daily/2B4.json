@@ -1,0 +1,443 @@
+[
+ {
+  "o": "a",
+  "d": 1,
+  "l": 1,
+  "zh": "游戏工作室为新版本安排了四项工作。哪一项属于质量保证？",
+  "en": "A game studio schedules four tasks for a new release. Which one is quality assurance?",
+  "opts": [
+   [
+    "抽查各小组有没有按标准做设计评审",
+    "Checking whether sampled teams did the design reviews the standard requires",
+    "这项工作看做事的过程有没有照标准执行，重在预防缺陷。其余三项都是在成品中寻找缺陷，属于质量控制。",
+    "This looks at whether the process follows the standard, with the aim of preventing defects. The other three search the product itself for defects and are quality control."
+   ],
+   [
+    "运行新版本两小时，记录闪退的次数",
+    "Running the new version for two hours and counting crashes",
+    "这是检查成品是否稳定，发现的是已经存在的缺陷，属于质量控制。",
+    "This checks the stability of the product and finds defects that already exist, which is quality control."
+   ],
+   [
+    "核对存档功能的结果是否符合需求",
+    "Comparing results of the save function with the requirements",
+    "把产品结果与需求比较是测试工作，属于质量控制。",
+    "Comparing what the product does with its requirements is testing, which is quality control."
+   ],
+   [
+    "邀请玩家试玩，收集关卡中的错误",
+    "Inviting players to a trial and collecting errors in the levels",
+    "试玩可以找出内部人员没有发现的产品缺陷，仍属于质量控制。",
+    "A player trial can reveal product defects that insiders missed. It is still quality control."
+   ]
+  ],
+  "refs": [
+   "SDLC",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 1,
+  "l": 2,
+  "zh": "机场的 IT 部门没有质量保证人员，请内部审计师为每次发布执行代码审查。同一名审计师明年要审计发布管理。内部审计最适当的做法是什么？",
+  "en": "An airport's IT department has no quality assurance staff and asks an internal auditor to review the code for every release. The same auditor is due to audit release management next year. What is the MOST appropriate response from internal audit?",
+  "opts": [
+   [
+    "建议 IT 设立审查岗位，审计只评价其成效",
+    "Advise IT to create a review post and only evaluate how well it works",
+    "代码审查是管理层的质量工作。由 IT 承担，审计师保持客观，明年才能如实评价它有没有作用。",
+    "Code review is part of management's quality work. When IT performs it, the auditor stays objective and can judge fairly next year whether it works."
+   ],
+   [
+    "先执行审查，明年审计时说明曾经参与",
+    "Perform the reviews and disclose the involvement in next year's audit",
+    "披露能让读者知道客观性受损，但审计师仍在评价自己的工作。应当在事前避免。",
+    "Disclosure tells readers that objectivity is impaired, yet the auditor would still be judging personal work. It is better avoided beforehand."
+   ],
+   [
+    "先执行审查，但不在发布记录上签名",
+    "Perform the reviews but leave the release records unsigned",
+    "不签名改变不了实际参与的事实，还会使责任变得不清楚。",
+    "Leaving out a signature does not change who did the work, and it blurs responsibility as well."
+   ],
+   [
+    "建议 IT 取消审查，改为增加上线后监控",
+    "Advise IT to drop the reviews and add monitoring after release",
+    "监控能较早发现上线后的故障，但代码审查可以在上线前找出缺陷，取消会增加失败成本。",
+    "Monitoring catches failures sooner after release. Code review finds defects before release, and dropping it would raise failure costs."
+   ]
+  ],
+  "refs": [
+   "ITAF1002",
+   "ITAF1003"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 2,
+  "l": 2,
+  "zh": "支付公司的质量保证主管向交付总监汇报，而总监的奖金取决于发布次数。过去半年，三项严重发现被改为轻微。哪项措施最能解决根本问题？",
+  "en": "At a payments company, the head of quality assurance reports to the delivery director, whose bonus depends on the number of releases. Three serious findings were downgraded to minor in six months. Which measure would BEST solve the underlying problem?",
+  "opts": [
+   [
+    "改由交付部门以外的高级管理层管辖",
+    "Move the reporting line to senior management outside delivery",
+    "发现被淡化，是因为上级的奖金与发布次数挂钩。改变汇报关系，质量保证才能如实提出问题。",
+    "Findings were played down because the superior is paid for releases. A different reporting line lets quality assurance raise problems candidly."
+   ],
+   [
+    "为质量保证组增加两名资深检查人员",
+    "Add two senior reviewers to the quality assurance team",
+    "人手增加能查出更多问题，但报告仍要经过同一位总监，结果可能照样被改。",
+    "More reviewers may find more problems. Their reports would still pass through the same director and could be changed again."
+   ],
+   [
+    "采购能自动扫描缺陷的代码分析工具",
+    "Buy a code analysis tool that scans for defects automatically",
+    "工具可以提高检查的一致性。被改动的是评级，不是没有发现缺陷。",
+    "A tool makes checking more consistent. The defects were found here, and it was the ratings that were changed."
+   ],
+   [
+    "要求质量保证主管重新学习评级标准",
+    "Have the head of quality assurance retrain on the rating criteria",
+    "培训针对评级能力不足。三项发现原来评为严重，说明主管懂得标准，是后来被改低的。",
+    "Training addresses weak rating skills. The findings were first rated serious, which shows that the criteria were understood before someone lowered the ratings."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 2,
+  "l": 3,
+  "zh": "一家小型慈善机构只有两名开发人员，请不起专职质量人员。目前各人自行检查并发布自己写的程序。哪项安排最切实可行，又能降低风险？",
+  "en": "A small charity has only two developers and cannot afford dedicated quality staff. Each currently checks and releases programs that the same person wrote. Which arrangement is the MOST practical way to reduce the risk?",
+  "opts": [
+   [
+    "两人互相审查程序，再由业务主管验收",
+    "Have the two review each other's code and a business manager accept it",
+    "写程序的人不再单独批准自己的工作，又不用增加人手。业务主管验收，还能从使用者的角度多一重把关。",
+    "No one approves personal work alone any longer, and no hiring is needed. Acceptance by a business manager adds a check from the user's side."
+   ],
+   [
+    "各人继续自查，但要填写更详细的清单",
+    "Let each keep checking alone but complete a more detailed checklist",
+    "清单可以减少遗漏，适合作为补充。作者自己看不出的误解，再检查一次也未必发现。",
+    "A checklist reduces oversights and is a useful addition. An author who misunderstood something is unlikely to notice it on a second look."
+   ],
+   [
+    "由慈善机构的审计师批准每一次发布",
+    "Have the charity's auditor approve every release",
+    "审计师批准发布就承担了管理职责，以后不能客观地审计这个流程。",
+    "Approving releases is a management duty. The auditor could no longer audit the process objectively."
+   ],
+   [
+    "停止全部发布，直到聘请到质量主管",
+    "Stop all releases until a quality manager can be hired",
+    "机构负担不起专职人员，停止发布会连安全补丁也无法上线，风险反而上升。",
+    "The charity cannot afford the post. A freeze would also hold back security fixes, which increases risk."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "SDLC"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 3,
+  "l": 1,
+  "zh": "航空公司的订票网站向转机旅客多收了行李费。下列四项应对中，哪一项是纠正措施？",
+  "en": "An airline's booking site overcharged connecting passengers for baggage. Four responses followed. Which one is a corrective action?",
+  "opts": [
+   [
+    "在需求和测试标准中补上转机收费",
+    "Adding connecting-trip charges to the requirements and testing standards",
+    "标准没有涵盖转机，错误才会写进程序，又通过了测试。补上这个缺口，以后的版本不会再因同样的原因出错，所以属于纠正措施。",
+    "The standards left out connecting trips, so the error was built in and then passed testing. Closing that gap keeps the same cause from affecting later releases, which makes it corrective action."
+   ],
+   [
+    "当晚在费率表中改正转机行李的收费",
+    "Fixing the connecting baggage charge in the fare table that night",
+    "这是把眼前的错误修好，属于改正缺陷。标准不变，下次仍可能出错。",
+    "This repairs the immediate error and is correction. With the standards unchanged, the same kind of error could return."
+   ],
+   [
+    "向多付费用的旅客逐一退回差额",
+    "Refunding the difference to each passenger who overpaid",
+    "退款弥补旅客的损失，处理的是错误的后果，没有触及原因。",
+    "Refunds make passengers whole. They deal with the consequences of the error and not its cause."
+   ],
+   [
+    "在网站上公布收费错误并向旅客致歉",
+    "Posting a notice on the site that explains the error and apologizes",
+    "公告有助于维持信任，属于沟通工作，不能防止收费再次算错。",
+    "A notice helps to keep trust and is a matter of communication. It does nothing to prevent another wrong charge."
+   ]
+  ],
+  "refs": [
+   "ITSM",
+   "CMMI"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 3,
+  "l": 2,
+  "zh": "电信公司的账单曾出现四舍五入错误。团队认为原因是疏忽，于是增设了一份检查清单。其后半年，同样的错误又出现两次，每次都在当天修好。这最能说明什么？",
+  "en": "A telecom company's bills contained a rounding error. The team blamed carelessness and introduced a checklist. The same error came back twice in the next six months and was fixed the same day each time. What does this BEST indicate?",
+  "opts": [
+   [
+    "纠正措施没有消除真正的原因",
+    "The corrective action did not remove the real cause",
+    "措施有没有效，要看问题会不会再发生。错误重复出现，说明疏忽可能只是表面原因，要重新分析，例如计算规则本身是否一致。",
+    "Corrective action works only if the problem stays away. The recurrence suggests that carelessness was a surface cause, so the analysis must be redone, for example by checking whether the calculation rules agree."
+   ],
+   [
+    "团队改正缺陷的速度还不够快",
+    "The team is still too slow at correcting defects",
+    "每次都在当天修好，改正的速度没有问题。修得再快，也不能防止再次发生。",
+    "Each error was repaired on the day it appeared, so speed is not the issue. Faster repair would not prevent recurrence."
+   ],
+   [
+    "检查清单执行太久，应当取消",
+    "The checklist has run too long and should be dropped",
+    "清单没有解决这个错误，不代表对其他疏忽没有作用。应先找出真正的原因，再决定去留。",
+    "Failing to stop this error does not make the checklist useless against other slips. Whether to keep it depends on finding the real cause."
+   ],
+   [
+    "四舍五入的误差属于正常现象",
+    "Rounding differences are a normal occurrence",
+    "账单多收或少收会影响客户，规则正确时应当得出一致的结果，不能当作正常现象接受。",
+    "Billing errors affect customers. With correct rules, results should be consistent, so this is not something to accept as normal."
+   ]
+  ],
+  "refs": [
+   "ITSM",
+   "CMMI"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 2,
+  "zh": "供水公司统计账务系统一年的质量成本。预防由 8 万元增至 20 万元，评估由 15 万元增至 18 万元，内部失败由 25 万元降至 15 万元，外部失败由 60 万元降至 24 万元。总成本净减少多少？",
+  "en": "A water company compares a year of quality costs for its billing system. Prevention rose from $80,000 to $200,000 and appraisal from $150,000 to $180,000. Internal failure fell from $250,000 to $150,000 and external failure from $600,000 to $240,000. What is the net reduction in total cost?",
+  "opts": [
+   [
+    "31 万元",
+    "$310,000",
+    "原来合计 8 + 15 + 25 + 60 = 108 万元，现在合计 20 + 18 + 15 + 24 = 77 万元，净减少 31 万元。多花在预防和评估上的 15 万元，换来失败成本减少 46 万元。",
+    "The total was 80 + 150 + 250 + 600 = 1,080 thousand and is now 200 + 180 + 150 + 240 = 770 thousand, a fall of $310,000. An extra $150,000 on prevention and appraisal cut failure costs by $460,000."
+   ],
+   [
+    "46 万元",
+    "$460,000",
+    "这是两类失败成本减少的总和，没有扣除预防和评估多花的 15 万元。",
+    "This is the combined fall in the two failure costs. It leaves out the extra $150,000 spent on prevention and appraisal."
+   ],
+   [
+    "36 万元",
+    "$360,000",
+    "这只是外部失败减少的数额，适合说明客户受到的影响，不是全部成本的净变化。",
+    "This is the fall in external failure alone. It speaks to the effect on customers but is not the net change in total cost."
+   ],
+   [
+    "24 万元",
+    "$240,000",
+    "这是外部失败的减少额扣除预防的增加额，漏掉了评估和内部失败的变化。",
+    "This subtracts the rise in prevention from the fall in external failure and leaves out appraisal and internal failure."
+   ]
+  ],
+  "refs": [
+   "CMMI",
+   "SDLC"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 3,
+  "zh": "酒店集团分析订房系统上线后的缺陷，发现近半数源于误解业务需求，程序和测试都按错误的理解完成。今年可多投入 30 万元，用在哪里最有效？",
+  "en": "A hotel group studies defects found after releases of its booking system. Nearly half came from misunderstood business requirements, and code and tests both followed the wrong understanding. An extra $300,000 is available this year. Where would it do the MOST good?",
+  "opts": [
+   [
+    "编写程序之前，与业务部门共同评审需求",
+    "Joint reviews of requirements with the business before coding",
+    "缺陷从需求阶段就已产生。在写程序前发现误解，只要改几行文字，同时避免按错误理解编写的程序和测试。",
+    "The defects begin in the requirements. A misunderstanding caught before coding takes a few lines of text to fix and avoids code and tests built on the wrong idea."
+   ],
+   [
+    "上线之前，增加一轮完整的自动回归测试",
+    "One more full round of automated regression tests before release",
+    "回归测试能发现改动破坏了原有功能。测试案例若沿用同样的误解，错误仍会通过。",
+    "Regression tests find changes that break existing functions. If the cases share the same misunderstanding, the errors will still pass."
+   ],
+   [
+    "上线之后，扩充全天候的技术支援团队",
+    "A larger round-the-clock support team after release",
+    "支援团队可以缩短故障影响，但处理的是代价最高的外部失败，缺陷数量不会减少。",
+    "A support team shortens the effect of failures. It works on external failure, the most expensive stage, and leaves the number of defects unchanged."
+   ],
+   [
+    "编写程序期间，换用运算更快的开发设备",
+    "Faster development machines while coding",
+    "更快的设备能节省等待时间，开发人员仍会更快地写出不符合需要的功能。",
+    "Faster machines cut waiting time. Developers would simply build the wrong functions sooner."
+   ]
+  ],
+  "refs": [
+   "SDLC",
+   "CMMI"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 5,
+  "l": 1,
+  "zh": "一家快递公司制定了全公司统一的开发流程，各项目按规模裁剪后使用，并保留裁剪记录。公司还没有用统计数据控制流程。按 CMMI，这最符合哪一级？",
+  "en": "A courier company has one development process for the whole organization. Projects tailor it to their size and record how they did so. Statistics are not yet used to control the process. Which CMMI level does this BEST match?",
+  "opts": [
+   [
+    "已定义级",
+    "Defined",
+    "全公司有统一流程，并由各项目裁剪使用，正是已定义级的特征。还没有用统计数据控制，所以未到量化管理级。",
+    "One common process tailored by projects is the mark of the Defined level. Statistical control is absent, so the company has not reached Quantitatively Managed."
+   ],
+   [
+    "已管理级",
+    "Managed",
+    "已管理级的项目也有计划和跟踪，但各项目做法不同。这家公司已有统一流程，超过了这一级。",
+    "At the Managed level, projects are planned and tracked but work in different ways. This company has a common process and is past that stage."
+   ],
+   [
+    "量化管理级",
+    "Quantitatively Managed",
+    "量化管理级要用统计数据控制流程并预测结果，公司还没有做到。",
+    "This level requires statistics to control the process and predict results, which the company does not yet do."
+   ],
+   [
+    "优化级",
+    "Optimizing",
+    "优化级根据数据持续改进并预防缺陷，要先具备量化管理的基础。",
+    "This level uses data for continuous improvement and defect prevention and builds on quantitative management."
+   ]
+  ],
+  "refs": [
+   "CMMI"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 5,
+  "l": 2,
+  "zh": "零售集团的 IT 总监打算在两年内把全部三十个 IT 流程提升到成熟度最高级，理由是领先同业。审计师最应建议什么？",
+  "en": "The CIO of a retail group intends to raise all thirty IT processes to the highest maturity level within two years in order to lead the industry. What is the BEST recommendation?",
+  "opts": [
+   [
+    "按业务需要和风险，分别设定目标级别",
+    "Set a target level for each process by business need and risk",
+    "级别越高，投入越大。支付和安全等关键流程值得做得更成熟，影响小的流程达到够用的水平就可以。",
+    "Higher levels cost more. Critical processes such as payments and security may deserve them, while minor ones need only be good enough."
+   ],
+   [
+    "先让全部流程达到第三级，再一起提升",
+    "Bring every process to level three first and then raise them together",
+    "逐级提升符合成熟度的次序，但仍假设所有流程同样重要，资源会花在回报很低的地方。",
+    "Moving up one level at a time respects the order of the model. It still treats all processes as equally important and spends money where the return is low."
+   ],
+   [
+    "只提升目前评分最低的几个流程",
+    "Raise only the processes with the lowest current scores",
+    "评分低的流程若对业务影响很小，提升它也没有多少价值。要看差距，也要看重要程度。",
+    "A low-scoring process with little business effect gains little from improvement. The gap matters together with importance."
+   ],
+   [
+    "参照同业的平均级别，统一设定目标",
+    "Use the industry average as the target for every process",
+    "同业水平可以作参考，但不能反映本集团的风险和策略，平均值也不适合每个流程。",
+    "Industry levels are a useful reference. They do not reflect this group's risks or strategy, and an average will not suit every process."
+   ]
+  ],
+  "refs": [
+   "CMMI",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 6,
+  "l": 2,
+  "zh": "网上书店的流水线要求测试覆盖率达到 80% 才能发布。审计师发现，一名开发人员曾自行把门槛改为 50%，发布后再改回来。哪项控制最能防止这种情况？",
+  "en": "An online bookstore's pipeline blocks releases with test coverage below 80%. The auditor finds that a developer changed the threshold to 50%, released a program and then changed it back. Which control would BEST prevent this?",
+  "opts": [
+   [
+    "修改门槛须经开发人员以外的人批准",
+    "Changes to the threshold need approval from someone outside development",
+    "关卡能被受它约束的人放宽，就等于没有约束。由另一方批准并留下记录，才能防止擅自修改。",
+    "A gate that can be loosened by the people it governs is no gate. Approval by another party, with a record, stops unauthorized changes."
+   ],
+   [
+    "把测试覆盖率的门槛提高到 90%",
+    "The coverage threshold is raised to 90%",
+    "更高的门槛有助于提高测试质量，但只要开发人员仍能修改，设成多少都没有用。",
+    "A higher threshold may improve testing. As long as developers can edit it, the number makes no difference."
+   ],
+   [
+    "开发人员每年签署质量政策的承诺书",
+    "Developers sign a commitment to the quality policy each year",
+    "承诺书能提高认识，属于指导性措施，不能在赶工时阻止修改。",
+    "A commitment raises awareness and gives direction. It does not block a change when a deadline is close."
+   ],
+   [
+    "发布后由客服部统计顾客投诉的数量",
+    "Customer service counts complaints after each release",
+    "投诉数量能反映发布后的问题，但到那时未经充分测试的程序已经上线。",
+    "Complaints show problems after release, when the poorly tested program is already in use."
+   ]
+  ],
+  "refs": [
+   "SDLC"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 6,
+  "l": 3,
+  "zh": "养老基金用 AI 工具编写退休金计算程序，测试也由同一工具生成。全部自动关卡都已通过。上线之前，哪项额外措施最重要？",
+  "en": "A pension fund uses an AI tool to write its benefit calculation program, and the same tool generated the tests. Every automated gate has been passed. Which additional step is MOST important before release?",
+  "opts": [
+   [
+    "由熟悉退休金规则的人对照需求核对计算",
+    "Have someone who knows the pension rules check calculations against requirements",
+    "代码和测试出自同一工具，可能带着同一个误解，测试通过也看不出来。关键计算要由懂业务的人独立核对。",
+    "Code and tests from one tool may share one misunderstanding, and passing tests would not reveal it. Someone with business knowledge has to check key calculations independently."
+   ],
+   [
+    "让同一工具再生成一倍的测试并重新运行",
+    "Have the same tool generate twice as many tests and run them again",
+    "测试增多能覆盖更多情况，但仍来自同一种理解，误解会原样重复。",
+    "More tests cover more situations. They would come from the same understanding and repeat the same misreading."
+   ],
+   [
+    "在流水线中加入第二个安全漏洞扫描工具",
+    "Add a second security vulnerability scanner to the pipeline",
+    "第二个扫描工具有助于发现安全弱点，但判断不了退休金算得对不对。",
+    "A second scanner may find more security weaknesses. It cannot tell whether benefits are calculated correctly."
+   ],
+   [
+    "把测试覆盖率的要求提高到百分之百",
+    "Raise the required test coverage to one hundred percent",
+    "覆盖率说明有多少代码被执行过，不说明预期结果是否正确。",
+    "Coverage shows how much of the code was run. It does not show whether the expected results were right."
+   ]
+  ],
+  "refs": [
+   "AI_GOV",
+   "SDLC"
+  ]
+ }
+]

@@ -1,0 +1,267 @@
+[
+ {
+  "f": "T",
+  "o": "a",
+  "d": 1,
+  "l": 2,
+  "zh": "酒庄规定，折扣超过 20% 的订单须经经理批准。系统在发货当晚才汇总这类订单，请经理补批。审计师抽查 40 张，全部有批准记录。应怎样评价这项控制？",
+  "en": "A winery requires a manager to approve orders with discounts above 20%. The system lists such orders for approval only on the evening after they have shipped. An auditor samples 40, and all have approval records. How should this control be evaluated?",
+  "opts": [
+   [
+    "设计有缺陷，批准应在发货前完成",
+    "The design is deficient; approval should come before shipment",
+    "这项风险是不当折扣令酒庄受损。货物已经发出，经理不同意也追不回来。先看设计能否应对风险，再看执行，40 张齐全也弥补不了次序上的漏洞。",
+    "The risk is loss from improper discounts. Once goods have shipped, a refusal changes nothing. Design is judged before operation, and 40 complete records cannot make up for approval at the wrong time."
+   ],
+   [
+    "运行有效，因为样本全部有批准记录",
+    "It operates effectively because every sample has an approval",
+    "样本说明经理确实每次都批，执行没有问题。执行得再完整，也只是照着一个拦不住损失的设计去做。",
+    "The sample shows that the manager approves every time, so execution is sound. It is still faithful execution of a design that cannot stop the loss."
+   ],
+   [
+    "证据不足，应把样本增加到 100 张",
+    "The evidence is insufficient; the sample should grow to 100",
+    "对执行情况仍有疑问时，才需要加大样本。这里的问题出在批准的时间，再抽 60 张也只会看到同样的安排。",
+    "A larger sample helps when execution is in doubt. The issue here is the timing of approval, and 60 more orders would show the same arrangement."
+   ],
+   [
+    "限额偏低，应提高到 30% 减少工作量",
+    "The limit is too low; raising it to 30% would cut the workload",
+    "限额定在多少由管理层按风险决定。没有迹象显示工作量过大，提高限额还会让更多折扣不经批准。",
+    "Management sets the limit according to risk. Nothing suggests an excessive workload, and a higher limit would let more discounts go without approval."
+   ]
+  ],
+  "refs": [
+   "COSO_IC",
+   "SDLC"
+  ]
+ },
+ {
+  "f": "A",
+  "o": "c",
+  "d": 3,
+  "l": 3,
+  "zh": "银行每天把水费收款文件传给水务局。某日同一份文件传送了两次，两次的记录数、金额总数和户号散列总数都与批次单相符，用户因此重复入账。哪项控制最能防止这种情况？",
+  "en": "A bank sends a water authority a file of bill payments every day. One day the same file was sent twice. Each time the record count, amount total and hash total of account numbers matched the batch header, so customers were credited twice. Which control would BEST prevent this?",
+  "opts": [
+   [
+    "给批次编上序号，系统拒收已处理的序号",
+    "Numbering batches and rejecting any number already processed",
+    "批次总数只能证明这一批内部完整，第二次传送的内容完全相同，自然也会相符。系统记住已处理的序号，才认得出重复的批次。",
+    "Batch totals prove only that a batch is complete in itself, and an identical second file will match too. Remembering processed numbers lets the system recognize the repeat."
+   ],
+   [
+    "在批次单中加入收款日期的散列总数",
+    "Adding a hash total of payment dates to the batch header",
+    "多加一个总数，能发现日期录错。重复传送的文件日期也相同，这个总数仍会相符。",
+    "Another total would catch wrong dates. The repeated file has the same dates, so this total would match as well."
+   ],
+   [
+    "在入账前后各核对一次记录数和金额",
+    "Comparing counts and amounts before and after posting",
+    "逐段核对能发现处理途中的丢失或改错。重复的文件每一步都处理得完整，核对不会出现差异。",
+    "Checks between steps detect loss or alteration during processing. The repeated file is processed completely at every step, so no difference appears."
+   ],
+   [
+    "要求银行为每个户号加上校验位",
+    "Requiring the bank to add a check digit to each account number",
+    "校验位能发现户号录错或数字颠倒。这里的户号全部正确，问题是整批处理了两次。",
+    "A check digit detects mistyped or transposed account numbers. Every number here is right, and the fault is that the whole batch was processed twice."
+   ]
+  ],
+  "refs": [
+   "COSO_IC",
+   "SDLC"
+  ]
+ },
+ {
+  "f": "A",
+  "o": "d",
+  "d": 6,
+  "l": 2,
+  "zh": "律师事务所接新案前，要查有没有利益冲突。新客户的名称须与十万条旧记录比较，而是否真有冲突取决于案情。哪种安排最合适？",
+  "en": "Before accepting a new case, a law firm must check for conflicts of interest. The client's name has to be compared with 100,000 past records, while whether a conflict really exists depends on the facts of the case. Which arrangement is MOST suitable?",
+  "opts": [
+   [
+    "系统列出相似的名称，由律师判断并写明理由",
+    "The system lists similar names, and a lawyer decides and records the reason",
+    "比较十万条记录又多又重复，适合由系统执行。是否构成冲突要看案情，须由有权的律师判断，并留下理由作为证据。",
+    "Comparing 100,000 records is high-volume, repetitive work for a system. Whether a conflict exists depends on facts, so an authorized lawyer should decide and leave the reason as evidence."
+   ],
+   [
+    "系统列出相似的名称，并自动拒接这些案件",
+    "The system lists similar names and rejects those cases automatically",
+    "规则明确时，自动拒绝既快又一致。名称相似不等于有冲突，照此执行会推掉许多可以接的案件。",
+    "Automatic rejection is fast and consistent when the rule is clear-cut. A similar name is not a conflict, so many acceptable cases would be turned away."
+   ],
+   [
+    "律师逐条查找旧记录，再由系统登记结论",
+    "A lawyer searches the past records, and the system logs the conclusion",
+    "判断由律师作出是对的，但人手翻查十万条记录既慢又容易遗漏，登记得再整齐也补不回来。",
+    "A lawyer making the judgment is right, but searching 100,000 records by hand is slow and prone to omissions, which neat logging cannot make up for."
+   ],
+   [
+    "律师凭对客户的了解决定，系统每季度抽查",
+    "A lawyer decides from knowledge of clients, and the system samples quarterly",
+    "个人记忆覆盖不了全部旧案。每季度抽查属于事后发现，那时可能已经替有冲突的客户工作了几个月。",
+    "Personal memory cannot cover every past case. A quarterly sample detects problems afterward, when the firm may already have worked for months on a conflicting case."
+   ]
+  ],
+  "refs": [
+   "COSO_IC"
+  ]
+ },
+ {
+  "f": "B",
+  "o": "b",
+  "d": 2,
+  "l": 2,
+  "zh": "渡轮公司的网上售票页面限制每单最多 10 张票，测试时超量会弹出提示。审计师却在数据库中发现几张 500 票的订单，都来自网站。最可能的原因是什么？",
+  "en": "A ferry company's online ticket page limits each order to 10 tickets, and tests show a warning above that number. Yet an auditor finds several website orders for 500 tickets in the database. What is the MOST likely cause?",
+  "opts": [
+   [
+    "校验只在浏览器执行，服务器没有再查",
+    "The check runs only in the browser, not again on the server",
+    "页面上的校验可以被绕过，直接向服务器发送请求就能提交任何数量。服务器端必须重做同样的校验，页面提示只方便顾客。",
+    "Checks on a page can be bypassed by sending a request straight to the server. The server must repeat the check, while the on-screen warning only helps customers."
+   ],
+   [
+    "页面缺少合理性检查，看不出异常的数量",
+    "The page has no reasonableness check for unusual quantities",
+    "已有 10 张的上限，500 张早已超出，不必靠合理性检查来判断。问题是这个上限没有在接收数据的地方执行。",
+    "With a limit of 10 already in place, 500 is clearly over, so no reasonableness check is needed. The problem is that the limit is not enforced where data is received."
+   ],
+   [
+    "顾客多次点击提交，同一订单重复录入",
+    "Customers clicked submit repeatedly and entered the order again",
+    "重复提交会产生多张 10 张以内的订单，不会出现一张 500 票的订单。这种情况要靠重复检查处理。",
+    "Repeated submission would create several orders of 10 or fewer, not one order for 500. A duplicate check addresses that situation."
+   ],
+   [
+    "数据库的数量字段容量太大，应改为两位",
+    "The quantity field in the database is too large and needs two digits",
+    "缩短字段只能挡住三位数，11 至 99 张仍会通过。业务上限应由服务器端的校验执行。",
+    "A shorter field blocks only three-digit numbers, so 11 to 99 would still pass. The business limit belongs in a server-side check."
+   ]
+  ],
+  "refs": [
+   "OWASP",
+   "SDLC"
+  ]
+ },
+ {
+  "f": "B",
+  "o": "c",
+  "d": 4,
+  "l": 2,
+  "zh": "出版社的版税系统把作者账号不符的付款转入挂起文件。审计师发现文件中有 640 笔，最早的已有八个月，没有人负责。最应建议什么？",
+  "en": "A publisher's royalty system moves payments with unmatched author accounts to a suspense file. An auditor finds 640 items there, the oldest eight months old, and nobody responsible for them. What is the MOST important recommendation?",
+  "opts": [
+   [
+    "指定负责人限期清理，并定期上报积压时间",
+    "Assign an owner to clear items by set deadlines and report their age",
+    "挂起出错的付款做得对，但挂起之后要有人查明、更正并重新提交。指定负责人和期限，并让管理层看到积压时间，才能避免再次堆积。",
+    "Suspending faulty payments is right, but someone must investigate, correct and resubmit them. An owner, deadlines and visible aging keep the backlog from building again."
+   ],
+   [
+    "取消账号校验，让付款按原定日期发出",
+    "Remove the account check so that payments go out on schedule",
+    "这样会消除积压，却把版税付到错误的账号。校验正在发挥作用，缺少的是后续处理。",
+    "That would end the backlog by paying royalties to the wrong accounts. The check is doing its job, and what is missing is the follow-up."
+   ],
+   [
+    "每月底清空文件，把旧记录转存备查",
+    "Empty the file each month end and archive the old items",
+    "转存能让文件看来整洁，作者仍收不到应得的款项，欠款也更难被发现。",
+    "Archiving makes the file look tidy, but authors still do not receive what they are owed, and the debt becomes harder to notice."
+   ],
+   [
+    "把不符的付款退回财务部，整批重新计算",
+    "Return unmatched payments to finance and recalculate the whole batch",
+    "出错的是个别作者账号，其他付款正确。整批重算会延误所有作者，也没有解决谁来更正账号的问题。",
+    "Only certain author accounts are wrong, and the rest are correct. Recalculating the batch delays everyone and still leaves open who corrects the accounts."
+   ]
+  ],
+  "refs": [
+   "COSO_IC",
+   "COBIT"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "c",
+  "d": 5,
+  "l": 2,
+  "zh": "物业管理公司每月用电子邮件寄出租金账单。上月金额全部正确，但邮寄名单错开一行，42 名租户收到了别人的账单。哪项控制最能防止这种情况？",
+  "en": "A property management company emails rent statements each month. Last month every amount was correct, but the mailing list slipped by one row and 42 tenants received someone else's statement. Which control would BEST prevent this?",
+  "opts": [
+   [
+    "发送前由系统核对账单与收件人的编号",
+    "Having the system match statement and recipient IDs before sending",
+    "计算没有错，错在把结果交给了谁，属于输出控制。发送前逐份核对编号，不符就停止，才能防止账单落到别人手中。",
+    "The calculation was right, and the error lay in who received the result, which is an output control matter. Matching IDs before each send and stopping on a mismatch keeps statements from the wrong people."
+   ],
+   [
+    "计算账单后核对各步骤的份数和总额",
+    "Comparing counts and totals after each step of the calculation",
+    "这类核对能发现处理途中漏单或算错。上月的份数和金额都正确，核对结果会完全相符。",
+    "Such comparisons reveal statements lost or miscalculated in processing. Last month's counts and amounts were right, so everything would have matched."
+   ],
+   [
+    "对电子邮件和附件采用加密方式传送",
+    "Encrypting the emails and attachments during transmission",
+    "加密防止传送途中被截取。收件人若选错，账单仍会安全地送到错的人手中。",
+    "Encryption protects against interception on the way. If the recipient is wrong, the statement is still delivered securely to the wrong person."
+   ],
+   [
+    "寄出后抽查若干租户，确认是否收到",
+    "Contacting a sample of tenants afterward to confirm receipt",
+    "事后抽查能较早发现出错，但账单已经泄露，无法收回，只能减少后续影响。",
+    "A check afterward reveals the error sooner, but the statements have already been disclosed and cannot be recalled. It only limits later harm."
+   ]
+  ],
+  "refs": [
+   "COSO_IC",
+   "PRIVACY"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "d",
+  "d": 6,
+  "l": 3,
+  "zh": "造船厂的系统自动比较采购订单、收货记录和发票，价格差异在 25% 以内便付款。审计师发现，几家供应商的发票长期比订单高 20% 至 24%，全部自动付清。最需要改进什么？",
+  "en": "A shipbuilder's system automatically compares purchase orders, receiving records and invoices and pays when the price difference is within 25%. An auditor finds that several suppliers' invoices have long run 20% to 24% above the orders, and all were paid automatically. What MOST needs to be improved?",
+  "opts": [
+   [
+    "按风险收紧允许差异，超出的交人审批",
+    "Tighten the tolerance based on risk and send excesses for approval",
+    "系统照设定运行，漏洞在设定本身。差异定得太宽，供应商抬价也算相符。收紧后，自动匹配仍处理多数发票，异常的才由人判断。",
+    "The system works as set, and the weakness is the setting. With so wide a tolerance, inflated prices count as a match. A tighter one still lets the system handle most invoices and sends the unusual ones to people."
+   ],
+   [
+    "停用自动匹配，由会计人员逐张核对发票",
+    "Stop automatic matching and have accountants check each invoice",
+    "人工核对大量发票，速度慢也容易疏忽。自动比较适合这类重复工作，只需改好它的判断标准。",
+    "Checking many invoices by hand is slow and prone to lapses. Automated comparison suits this repetitive work, and only its criteria need fixing."
+   ],
+   [
+    "要求仓库在收货当天录入数量，避免延误",
+    "Require the warehouse to enter quantities on the day of receipt",
+    "及时录入收货能减少数量不符和付款延误。这里的差异出在价格，与收货时间没有关系。",
+    "Prompt entry reduces quantity mismatches and late payment. The difference here is in price and has nothing to do with when goods were received."
+   ],
+   [
+    "限制能修改付款程序代码的人员和时间",
+    "Restrict who can change the payment program and when",
+    "这是自动控制可靠的前提，应当具备。但眼前的付款都符合既定标准，没有迹象显示程序被改过。",
+    "This is a precondition for relying on an automated control. These payments, however, all met the set criteria, and nothing suggests that the program was altered."
+   ]
+  ],
+  "refs": [
+   "COSO_IC",
+   "COBIT"
+  ]
+ }
+]

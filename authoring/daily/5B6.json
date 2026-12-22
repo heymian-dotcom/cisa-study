@@ -1,0 +1,110 @@
+[
+{"o":"a","d":1,"l":2,
+"zh":"工程公司怀疑一名经理收受回扣。经理的笔记本仍开着并已登录，硬盘全盘加密，本人拒绝交出密码。取证人员拍下屏幕后，接着应做什么？",
+"en":"An engineering firm suspects a manager of taking kickbacks. The manager's laptop is still on and logged in, its disk is fully encrypted and the manager refuses to give the password. After photographing the screen, what should the forensic examiner do next?",
+"opts":[
+["在开机状态下取得内存的内容","Capture the contents of memory while the laptop is on","解锁硬盘的密钥就在内存里，断电即失。没有密码时先取得内存，是保住整个硬盘内容的关键一步。","The key that unlocks the disk is in memory and is lost when power is cut. Without the password, capturing memory first is the key to keeping access to everything on the disk."],
+["正常关机，再拆下硬盘制作镜像","Shut the laptop down normally and image the removed disk","硬盘没有加密时，这样至少能取得文件。这里关机后密钥消失，得到的只是打不开的密文。","With an unencrypted disk this would at least yield the files. Here the key disappears at shutdown, leaving an image no one can read."],
+["直接拔掉电源以保持硬盘的现状","Pull the power at once to keep the disk in its present state","拔电源能避免关机过程改动硬盘，但内存和其中的密钥会一起失去。","Pulling the power avoids changes made during shutdown, but memory and the key in it are lost."],
+["把桌面上看得到的文件存入 U 盘","Save the files visible on the desktop to a USB drive","在电脑上复制文件会改动时间记录，也会漏掉已删除的内容和内存数据。","Copying files on the laptop changes timestamps and misses deleted content and data in memory."]
+],"refs":["FORENSICS"]},
+{"o":"a","d":1,"l":3,
+"zh":"彩票公司的服务器上，一个来历不明的程序正在快速覆盖硬盘中的开奖记录，无法终止。记录没有备份，取得内存约需十分钟。最合适的做法是什么？",
+"en":"On a lottery company's server, an unknown program is rapidly overwriting draw records on the disk and cannot be stopped. The records have no backup, and capturing memory would take about ten minutes. What is the MOST appropriate action?",
+"opts":[
+["立即切断服务器的电源","Cut the power to the server at once","通常先取内存再断电，但证据正在被毁，十分钟后记录可能所剩无几。此时保住硬盘比保住内存重要，并要记录这样做的理由。","Memory normally comes before cutting power. Here the evidence is being destroyed, and little may be left after ten minutes, so saving the disk matters more. The reason should be documented."],
+["先用十分钟取得完整内存","Spend ten minutes capturing full memory first","情况稳定时这是正确的次序。这里等待的代价是失去没有备份的记录。","This is the right order when the situation is stable. Here the wait would cost records that have no backup."],
+["按正常步骤关闭系统","Shut down the system in the normal way","正常关机要花时间，期间程序继续覆盖，关机过程本身也会写入数据。","A normal shutdown takes time while the program keeps overwriting, and the process itself writes data to the disk."],
+["断开网络并继续观察","Disconnect the network and keep observing","断网能阻止数据外传或远程控制，但程序已在本机运行，覆盖不会停止。","Disconnecting stops data from leaving and cuts off remote control. The program already runs locally, so the overwriting would go on."]
+],"refs":["FORENSICS","NIST_IR"]},
+{"o":"b","d":2,"l":1,
+"zh":"连锁餐厅怀疑店长删除了部分现金销售记录。取证人员坚持制作硬盘的取证镜像，不用文件管理器复制。主要理由是什么？",
+"en":"A restaurant chain suspects that a store manager deleted some cash sales records. The forensic examiner insists on a forensic image of the disk and will not copy the files with a file manager. What is the main reason?",
+"opts":[
+["镜像会保留已删除的内容和空闲空间","An image keeps deleted content and unused space","删除通常只把空间标为可用，内容仍在硬盘上。逐位复制能保留这些部分，普通复制只取得看得见的文件。","Deleting usually just marks space as available, and the content stays on the disk. A bit-for-bit copy keeps it, while an ordinary copy takes only visible files."],
+["镜像比普通复制占用更少的存储空间","An image takes up less storage than an ordinary copy","镜像复制整个硬盘，通常比只复制文件占用更多空间。","An image copies the whole disk and usually takes more space than copying files alone."],
+["镜像做好以后就不必再核对哈希值","An image needs no hash comparison once it is made","镜像同样要与原盘比较哈希值，才能证明两者内容一致。","An image still has to be compared with the original by hash to prove that the content is identical."],
+["镜像能够自动指出是谁删除了记录","An image automatically identifies who deleted the records","镜像只保存内容。谁删除了记录，要靠分析日志和其他证据才能判断。","An image only preserves content. Finding out who deleted the records takes analysis of logs and other evidence."]
+],"refs":["FORENSICS"]},
+{"o":"b","d":2,"l":3,
+"zh":"分析员没有制作工作副本，直接在主镜像上运行工具。事后主镜像的哈希值与当初记录的不同。原盘一直封存，哈希值没有变化。最合适的做法是什么？",
+"en":"An analyst skipped the working copy and ran tools directly on the master image. Its hash no longer matches the value first recorded. The original disk has stayed sealed, and its hash is unchanged. What is the MOST appropriate action?",
+"opts":[
+["用原盘重新制作镜像，并记录整个经过","Make a new image from the original disk and document what happened","原盘没有改动，仍是可靠的来源。重新制作并如实记录错误，证据的完整性可以说明清楚，分析也能在工作副本上重做。","The original is unchanged and still a reliable source. A new image and an honest record keep integrity explainable, and the analysis can be redone on a working copy."],
+["沿用该镜像，在报告中说明两者有差异","Keep using the image and mention the difference in the report","披露差异是应该的，但用已改动的镜像得出结论，对方很容易提出质疑。","Disclosure is right, but conclusions drawn from an altered image are easy to challenge, and a clean source is available."],
+["更新记录，以镜像现在的哈希值为准","Update the record so that the image's present hash becomes the reference","这会掩盖改动，令记录失去意义，日后还可能被视为篡改证据。","This would hide the change, make the record meaningless and might later be seen as tampering."],
+["放弃这块硬盘，改从其他途径寻找证据","Abandon this disk and look for evidence elsewhere","原盘完好，仍可再次制作镜像，放弃它会白白失去重要证据。","The original is intact and can be imaged again. Abandoning it would throw away important evidence for no reason."]
+],"refs":["FORENSICS","ITAF1205"]},
+{"o":"c","d":3,"l":2,
+"zh":"医学院怀疑研究数据造假，周一取走电脑，放在没有上锁的办公室，也没有交接记录。周三制作镜像并计算哈希值，至今核对相符。调查组称这证明内容与取走时完全相同。应怎样评价？",
+"en":"A medical school suspects falsified research data. A computer was collected on Monday and left in an unlocked office with no handover record. On Wednesday it was imaged and hashed, and the hashes still match. The investigators say this proves the content is exactly as it was when collected. How should this claim be assessed?",
+"opts":[
+["哈希值只能证明周三以后没有改动","The hashes prove only that nothing changed after Wednesday","哈希值从计算那一刻起才有证明力。周一至周三谁接触过电脑没有记录，这段空白要靠监管链说明，哈希值补不上。","A hash speaks only from the moment it is calculated. No record shows who touched the computer from Monday to Wednesday, and that gap belongs to the chain of custody, which a hash cannot fill."],
+["哈希值相符，已足以证明这个说法","Matching hashes are enough to support the claim","哈希值相符说明镜像与周三时的原盘一致，不能追溯到周一。","Matching hashes show that the image equals the disk as it was on Wednesday. They do not reach back to Monday."],
+["镜像应在当天制作，迟了便没有价值","An image not made the same day has no evidential value","及早制作能缩短空白，但较迟的镜像仍可使用，关键是期间有没有妥善保管和记录。","Imaging early shortens the gap, but a later image can still be used. What matters is whether custody was sound and recorded in between."],
+["保管人补写书面保证，说法便成立","The claim stands once the custodian signs a statement","事后补写的说明有一定参考作用，但不能代替当时的交接记录，也无法排除他人接触。","A later statement has some value, but it does not replace a record made at the time and cannot rule out access by others."]
+],"refs":["FORENSICS","ITAF1205"]},
+{"o":"c","d":3,"l":1,
+"zh":"检测机构的分所要把一块证据硬盘交快递送往总部实验室。哪项安排最能说明途中由谁经手、包裹有没有打开过？",
+"en":"A branch of a testing agency must send an evidence disk to the head office laboratory by courier. Which arrangement BEST shows who handled the package on the way and whether it was opened?",
+"opts":[
+["加上编号封条，经手人逐一签收","Use a numbered seal and have each handler sign for it","签收记录说明每段时间由谁保管，编号封条让人看出有没有打开过，两者合起来就是运送途中的监管链。","Signatures show who held the package at each stage, and a numbered seal shows whether it was opened. Together they form the chain of custody in transit."],
+["寄出前先把硬盘内容全部加密","Encrypt the entire disk before it is sent","加密能防止内容外泄，但会改动原始证据，也不能说明由谁经手。","Encryption protects confidentiality, but it alters the original evidence and does not show who handled it."],
+["为这件包裹购买足额的运输保险","Buy full transport insurance for the package","保险可以补偿硬盘本身的价值，不能证明证据在途中没有被人动过。","Insurance covers the value of the disk. It does not show that the evidence was left untouched on the way."],
+["寄出后用邮件通知总部实验室","Notify the head office laboratory by email after dispatch","通知便于对方准备接收，但只记录寄出一端，途中的情况仍不清楚。","Notice helps the laboratory prepare, but it records only the sending end and leaves the transit unexplained."]
+],"refs":["FORENSICS"]},
+{"o":"a","d":4,"l":2,
+"zh":"流媒体公司的云端容器一出现异常就自动删除并重建，几秒内恢复服务。两次疑似入侵后，都找不到任何线索。怎样改进最合适？",
+"en":"At a streaming company, cloud containers that behave abnormally are deleted and rebuilt automatically, and service is back within seconds. After two suspected breaches, no clues could be found. Which improvement is MOST appropriate?",
+"opts":[
+["删除容器前自动保存快照和日志","Save a snapshot and logs automatically before each deletion","这样既保留快速恢复，又留下当时的状态供调查。容器存在时间很短，保全证据必须事先设成自动进行。","Fast recovery is kept, and the state at that moment is preserved for investigation. Containers are short-lived, so preservation has to be automated in advance."],
+["停用自动重建，等人工逐个检查","Turn off automatic rebuilding and wait for manual checks","这能保留现场，但每次异常都会令服务中断，攻击者也可能继续使用该容器。","This keeps the scene intact, but every fault would interrupt service, and an attacker could go on using the container."],
+["出事后向云服务商索取物理硬盘","Ask the cloud provider for the physical disk after a breach","云端硬盘由许多客户共用，服务商通常不会交出，删除的容器也未必留在上面。","Cloud disks are shared by many customers, and providers do not normally hand them over. A deleted container may not be on them anyway."],
+["把容器自动重建的间隔延长一小时","Delay each automatic rebuild by one hour","延迟增加中断时间，一小时后仍会删除，若没有人及时取证，结果一样。","The delay lengthens the interruption, and the container is still deleted after an hour. If no one acts in time, the result is the same."]
+],"refs":["CLOUD","FORENSICS"]},
+{"o":"a","d":4,"l":3,
+"zh":"急救调度服务器被入侵后停止服务，改由人工接听，救护车已有延误。准备重装要十五分钟，足够保存内存和主要日志，完整镜像则要五小时。没有备用机器。管理层和法务都在场，应怎样决定？",
+"en":"An emergency dispatch server has stopped working after a breach. Calls are handled by hand, and ambulances are already running late. Preparing the reinstallation takes 15 minutes, enough to save memory and the main logs. A full image would take five hours, and there is no spare machine. Management and legal counsel are present. What should they decide?",
+"opts":[
+["趁准备重装时保存内存和日志，随即重建","Save memory and logs while preparing, then rebuild at once","人身安全优先，不能等五小时。保存内存和日志不会增加延误，又能留下最重要的线索，取舍和理由要记录下来。","Human safety comes first, so five hours is too long. Saving memory and logs adds no delay and keeps the most important clues. The trade-off and its reasons should be recorded."],
+["先用五小时完成完整镜像，随后才开始重建","Complete the full five-hour image first and rebuild afterward","完整镜像的证据最充分，在一般业务中值得争取，但这里会令病人多等五小时。","A full image gives the strongest evidence and is worth seeking in ordinary business. Here it would keep patients waiting five more hours."],
+["不保存任何资料，准备完成便立即重建","Save nothing and rebuild as soon as preparation is finished","恢复时间与保存关键证据的做法相同，却白白失去查明入侵途径的机会，日后可能再次发生。","This restores service no sooner, yet it gives up the chance to learn how the breach happened, and it may happen again."],
+["维持人工接听，等执法机关到场再处理","Keep handling calls by hand until law enforcement arrives","报警可以同时进行。为等待执法机关而延长人工调度，会继续危及病人。","Law enforcement can be contacted in parallel. Extending manual dispatch to wait for them would keep endangering patients."]
+],"refs":["FORENSICS","NIST_IR"]},
+{"o":"d","d":5,"l":2,
+"zh":"旅行社三名员工共用一个订票账户。日志显示，该账户在 18:40 从二号柜台的电脑取消了一批订单。哪项证据最能确定当时是谁操作？",
+"en":"Three employees of a travel agency share one booking account. The log shows that at 18:40 the account canceled a batch of bookings from the computer at counter 2. Which evidence would BEST establish who did it?",
+"opts":[
+["当时拍到二号柜台的监控录像","Camera footage of counter 2 at that time","日志只能说明账户做了什么，共用账户更无法区分使用者。录像把时间、地点和本人连起来，是独立的直接证据。","The log shows only what the account did, and a shared account cannot tell its users apart. Footage independently ties time and place to a person."],
+["该账户过去一年的全部操作日志","The account's full activity log for the past year","更长的日志有助于看出习惯，但所有记录仍然属于同一个共用账户。","A longer log may show habits, but every entry still belongs to the same shared account."],
+["三名员工各自的书面说明","Written statements from each of the three employees","说明可以提供线索，但涉事者有理由否认，可靠性低于独立的记录。","Statements may offer leads, but the person responsible has reason to deny it, so they are weaker than an independent record."],
+["证明日志未经改动的哈希值","Hash values showing that the log is unaltered","哈希值能支持日志内容可信，却不会告诉我们谁坐在电脑前。","Hash values support the integrity of the log but do not tell us who was sitting at the computer."]
+],"refs":["FORENSICS","ITAF1205"]},
+{"o":"d","d":5,"l":3,
+"zh":"化工公司的云盘日志用 UTC 记录，显示一名员工的账户在 11:20 下载了 400 份配方。门禁用当地时间（UTC+8）记录，该员工 18:05 离开后没有再进入。最合理的结论是什么？",
+"en":"A chemical company's cloud storage log, kept in UTC, shows that an employee's account downloaded 400 formulas at 11:20. The door system uses local time (UTC+8) and shows that the employee left at 18:05 and did not return. What is the MOST reasonable conclusion?",
+"opts":[
+["下载在离开后 75 分钟，须查登录来源","The download came 75 minutes after the exit, so trace the login","11:20 UTC 即当地 19:20。人已不在楼内，但云盘可以从外面登录，可能是本人在家操作，也可能是账户被盗，要靠来源地址和认证记录判断。","11:20 UTC is 19:20 local time. The employee had left the building, but cloud storage can be reached from outside. It could be the employee at home or a stolen account, which source addresses and authentication records can show."],
+["下载在上班期间，可认定是本人操作","The download came during working hours, so the employee did it","这是把 UTC 当成当地时间。即使人在楼内，账户记录也不足以认定本人。","This reads UTC as local time. Even with the employee in the building, an account record alone would not prove who acted."],
+["下载在离开后 75 分钟，可以排除本人","The download came 75 minutes after the exit, which clears the employee","时间换算对了，但云盘不必在办公室使用，离开大楼不能排除本人。","The conversion is right, but cloud storage does not require being in the office, so leaving the building clears no one."],
+["两套记录的时区不同，不能互相比较","The two records use different time zones and cannot be compared","时区差异已知就可以换算，建立时间线前本来就要统一时钟和时区。","A known difference can be converted. Aligning clocks and time zones is a normal step in building a timeline."]
+],"refs":["FORENSICS","ITAF1205"]},
+{"o":"e","d":6,"l":1,
+"zh":"审计师抽查采购付款时，发现一名主管的电脑可能存有伪造的报价单，已停止操作并按规定报告。接下来应由谁收集电脑中的证据？",
+"en":"While sampling purchase payments, an auditor sees signs that a supervisor's computer holds forged quotations. The auditor stops and reports it as required. Who should collect the evidence on the computer next?",
+"opts":[
+["由法务协调的合格取证人员","Qualified forensic examiners coordinated by legal counsel","收集电子证据需要专门的方法和工具，做错一步就难以补救。法务参与能确保做法合法，结果日后可以使用。","Collecting electronic evidence takes special methods and tools, and a mistake is hard to undo. Legal counsel helps ensure that the work is lawful and the result usable later."],
+["最先发现线索的那名审计师","The auditor who first noticed the signs","审计师了解线索，可以协助说明，但通常没有取证资格，自行搜查可能毁掉证据。","The auditor knows the leads and can explain them, but usually has no forensic qualification and could destroy evidence by searching."],
+["负责维护该电脑的技术人员","The technician who maintains the computer","技术人员熟悉设备，但日常的操作习惯可能改动文件时间和已删除的内容。","The technician knows the device, but everyday handling could change timestamps and deleted content."],
+["该主管所属部门的业务经理","The business manager of the supervisor's department","部门经理缺乏取证能力，还可能与事件有关，由其收集会影响独立性。","The manager lacks forensic skills and may be connected with the matter, which would undermine independence."]
+],"refs":["ITAF1207","ITAF1206"]},
+{"o":"e","d":6,"l":2,
+"zh":"基金会的审计师在例行测试中看到记录，显示信息技术总监可能把捐款人资料卖给他人。内部规定要求，这类违规先向信息技术总监报告。审计师应怎样做？",
+"en":"During routine testing, an auditor at a foundation sees records suggesting that the IT director may be selling donor data. Internal rules say that such violations are first reported to the IT director. What should the auditor do?",
+"opts":[
+["绕过该总监，向审计委员会和法务报告","Bypass the director and report to the audit committee and legal counsel","被怀疑的人不应接收报告，否则可能销毁证据或影响调查。向有独立监督职责的一方报告，再由法务安排取证。","A suspect should not receive the report, since evidence could be destroyed or the inquiry influenced. Report to those with independent oversight, and let legal counsel arrange the forensic work."],
+["遵照现行规定，先向该总监书面报告","Follow the current rule and report to the director in writing","一般情况应遵守报告路线，但这条路线没有考虑总监本人涉事，照做等于通知对方。","Reporting lines should normally be followed, but this one did not foresee the director being involved. Following it would tip off the suspect."],
+["先约谈该总监，听完解释再决定","Interview the director first and decide after hearing the explanation","对一般例外可以先向负责人了解情况。涉及疑似犯罪时，直接质问会惊动对方。","Asking the person responsible works for ordinary exceptions. With a suspected crime, a direct confrontation alerts the suspect."],
+["先复制该总监的硬盘，取得确凿证据","Copy the director's disk first to obtain firm proof","审计师自行复制可能改动证据，也可能超出授权，应由合格的取证人员进行。","Copying the disk alone could alter evidence and exceed the auditor's authority. Qualified examiners should do it."]
+],"refs":["ITAF1207","ITAF1002"]}
+]

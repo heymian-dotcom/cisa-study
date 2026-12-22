@@ -1,0 +1,292 @@
+[
+ {
+  "o": "a",
+  "d": 1,
+  "l": 2,
+  "zh": "一家猎头公司把求职网站和候选人数据库装在隔离区的同一台服务器上。哪项改动最能保护候选人资料？",
+  "en": "A recruitment firm runs its job site and its candidate database on a single server in the DMZ. Which change would BEST protect the candidates' information?",
+  "opts": [
+   [
+    "把数据库移到内部网络，只接受网站的查询",
+    "Move the database to the internal network and accept only the site's queries",
+    "网站要接受外来连接，被攻破的机会较高。数据库分开放进内部网络后，攻击者拿下网站仍要再过一道防火墙。若两者一起移进去，外来流量就会直达内部网络。",
+    "The site accepts outside connections, so it is the likelier point of entry. With the database inside, an attacker who takes the site still faces another firewall. Moving both would bring outside traffic straight into the internal network."
+   ],
+   [
+    "把整台服务器移到内部网络，不再用隔离区",
+    "Move the whole server to the internal network and stop using the DMZ",
+    "网站仍要让互联网用户访问，这样做会把外来流量引进内部网络。网站一旦失守，其他内部系统也会暴露。",
+    "The site must still serve internet users, so this brings outside traffic into the internal network and exposes other systems if the site is breached."
+   ],
+   [
+    "在服务器前加装 IDS，监视外来的可疑流量",
+    "Install an IDS in front of the server to watch for suspicious traffic",
+    "IDS 有助于及早发现攻击，但只会报警。网站被攻破时，同一台机器上的数据库照样会被读走。",
+    "An IDS helps to spot attacks early, but it only raises alerts. If the site is breached, the database on the same machine can still be read."
+   ],
+   [
+    "为求职网站启用加密连接，防止传输时被窃听",
+    "Encrypt connections to the job site to prevent interception in transit",
+    "加密连接保护用户与网站之间的线路，对付的是窃听。它不能阻止攻击者从失守的服务器上读取数据库。",
+    "Encrypted connections protect the line between users and the site against interception. They do not stop an attacker on the breached server from reading the database."
+   ]
+  ],
+  "refs": [
+   "ISO27001"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 1,
+  "zh": "哪一类防火墙会先终止外部发来的连接，再代表请求方另建一条连接到内部主机，使双方不直接相通？",
+  "en": "Which type of firewall ends each connection from outside and opens a separate one to the internal host, so that the two sides never communicate directly?",
+  "opts": [
+   [
+    "应用代理防火墙",
+    "Application proxy firewall",
+    "应用代理站在双方中间，分别与两边通信，因此能隐藏内部主机，也能细查应用内容。状态检测会跟踪连接，但放行后双方仍是直接相连。",
+    "An application proxy stands between the parties and talks to each one separately, which hides internal hosts and allows close inspection of content. Stateful inspection tracks connections, but the parties still connect directly once traffic is allowed."
+   ],
+   [
+    "状态检测防火墙",
+    "Stateful inspection firewall",
+    "它记住已建立的连接，只放行属于这些连接的回应，适合一般网络边界，但不会代替双方另建连接。",
+    "It remembers established connections and allows only replies that belong to them. That suits a general network boundary, but it does not open connections on behalf of either side."
+   ],
+   [
+    "包过滤防火墙",
+    "Packet-filtering firewall",
+    "它逐个检查数据包的地址和端口，速度快，适合粗筛，既不记住连接，也不介入通信。",
+    "It checks the address and port of each packet and is useful for fast, coarse screening. It neither remembers connections nor takes part in the communication."
+   ],
+   [
+    "主机型防火墙",
+    "Host-based firewall",
+    "它装在单台电脑上，控制这台电脑收发的流量，保护的是自身，不会在内外之间充当中间人。",
+    "It runs on a single computer and controls the traffic to and from that machine. It protects itself and does not act as a go-between for others."
+   ]
+  ],
+  "refs": [
+   "ISO27001"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 3,
+  "l": 2,
+  "zh": "信息部报告新装的 IPS 会当场拦截攻击。审计师发现设备接在交换机的镜像端口上，只收到流量的副本。这说明什么？",
+  "en": "IT reports that a newly installed IPS will block attacks as they happen. The auditor finds it connected to a switch's mirror port, where it receives only copies of traffic. What does this indicate?",
+  "opts": [
+   [
+    "它能发出告警，但所处位置拦不住流量",
+    "It can raise alerts but is not positioned to block traffic",
+    "要拦截，设备必须串在流量必经的线路上。只收到副本时，原来的数据包早已送达目的地，设备实际上只起到 IDS 的作用。误拦业务的风险也要串在线路上才会出现。",
+    "To block traffic, the device must sit in the path that packets travel. When it gets only copies, the originals have already gone on to their destination, so it works as an IDS. The risk of blocking business traffic also arises only when a device is in line."
+   ],
+   [
+    "它能拦截攻击，但误判时会中断正常业务",
+    "It can block attacks but will interrupt business when it misjudges",
+    "这是 IPS 串在线路上时的主要风险。按现在的接法，它碰不到真正的流量，不会造成中断。",
+    "This is the main risk of an IPS placed in line. Connected as it is now, the device never touches the live traffic and cannot interrupt it."
+   ],
+   [
+    "它能拦截已知攻击，但认不出新的攻击",
+    "It can block known attacks but will not recognize new ones",
+    "能否认出新攻击，取决于按特征还是按异常判断，与接在哪里无关。这里的问题是它根本不能拦截。",
+    "Whether new attacks are recognized depends on signature or anomaly detection, not on where the device is connected. The issue here is that it cannot block at all."
+   ],
+   [
+    "它能发出告警，但读不到数据包的内容",
+    "It can raise alerts but cannot read the contents of packets",
+    "镜像端口送来的是完整副本，内容照样可以检查。读不到内容通常是因为流量经过加密。",
+    "A mirror port delivers complete copies, so the contents can be inspected. Contents are usually unreadable because the traffic is encrypted."
+   ]
+  ],
+  "refs": [
+   "NIST_CSF",
+   "ISO27001"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 2,
+  "zh": "一家保险公司采用零信任架构。一名员工早上通过核实，打开了理赔系统。中午，这台电脑上的安全软件被关闭。系统最应怎样处理？",
+  "en": "An insurer uses a zero trust architecture. An employee passed verification in the morning and opened the claims system. At noon the security software on that computer is switched off. How should the architecture BEST respond?",
+  "opts": [
+   [
+    "重新评估这台设备，并限制或切断会话",
+    "Reassess the device and restrict or end the session",
+    "零信任把设备状况当作授权依据，状况变差就要重新作出决定，不能沿用早上的结果。再做一次多因素认证只能证明人没有换，证明不了设备仍然可靠。",
+    "Device condition is part of the basis for access, so a change for the worse calls for a new decision. Another round of multifactor authentication would show that the person is the same, not that the device is still sound."
+   ],
+   [
+    "要求这名员工再次通过多因素认证",
+    "Require the employee to repeat multifactor authentication",
+    "身份可疑时，这个做法有用。这里变差的是设备，同一个人再验证一次，电脑仍然没有防护。",
+    "This is useful when identity is in doubt. Here the device has changed, and the computer stays unprotected after the same person verifies again."
+   ],
+   [
+    "维持会话，直到员工登出后再作核实",
+    "Keep the session open and verify again after sign-out",
+    "这是一次登录、长期信任的旧做法。电脑可能在余下时间中毒，恶意程序会借这个会话进入理赔系统。",
+    "This is the older habit of trusting a user after one sign-in. The computer could be infected meanwhile, and malware could use the open session to reach the claims system."
+   ],
+   [
+    "记录这个事件，留待每月复核访问日志",
+    "Log the event for the monthly review of access records",
+    "日志应当保留，供日后调查使用，但等到月度复核才处理，风险已经存在了许多天。",
+    "The event should be logged for later investigation, but waiting for a monthly review leaves the exposure in place for days or weeks."
+   ]
+  ],
+  "refs": [
+   "ZERO_TRUST"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 3,
+  "zh": "一家药房连锁收购了同业公司。系统合并前的六个月里，对方店员只需使用总部的订货系统，而对方网络的安全状况还没有查清。哪种接入安排最适当？",
+  "en": "A pharmacy chain has bought a competitor. For the six months before systems are merged, the acquired staff need only the chain's ordering system, and the security of their network has not been assessed. Which access arrangement is MOST appropriate?",
+  "opts": [
+   [
+    "每次会话核实店员和设备，只开放订货系统",
+    "Verify user and device at each session and open only the ordering system",
+    "店员能完成工作，对方网络里的问题也难以扩散过来，因为总部只露出一个系统。带多因素认证的 VPN 能确认是谁登录，但登录后往往能到达大片内网。",
+    "Staff can do their work, and problems in the acquired network have little room to spread because only one system is exposed. A VPN with multifactor authentication confirms who signs in but often opens much of the internal network."
+   ],
+   [
+    "用 IPsec 隧道把两家公司的网络连接起来",
+    "Join the two company networks through an IPsec tunnel",
+    "这种做法适合连接两个都受信任的办公地点。对方网络尚未评估，直接连通会把其中的风险一并带进来。",
+    "This suits two offices that are both trusted. The other network has not been assessed, so joining the two would bring in whatever problems it has."
+   ],
+   [
+    "为每名店员开通带多因素认证的 VPN 账户",
+    "Give each employee a VPN account with multifactor authentication",
+    "它能降低账户被盗的风险，但店员的电脑若已中毒，仍可经 VPN 接触订货系统以外的内部系统。",
+    "This lowers the risk of stolen accounts. If an employee's computer is already infected, though, the VPN still gives it a way to internal systems beyond ordering."
+   ],
+   [
+    "暂时不准接入，等对方网络完成评估再开放",
+    "Refuse access until the other network has been fully assessed",
+    "这样风险最低，却令店铺在评估期间无法订货。已有办法把风险控制在可接受的范围，就不必停下业务。",
+    "This carries the least risk but leaves the shops unable to order during the assessment. There is a way to keep the risk acceptable without stopping the business."
+   ]
+  ],
+  "refs": [
+   "ZERO_TRUST"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 2,
+  "zh": "哪项做法最能确保新上线的服务器不带有多余服务和默认密码？",
+  "en": "Which of the following BEST ensures that newly deployed servers do not carry unnecessary services or default passwords?",
+  "opts": [
+   [
+    "按批准的加固基线统一部署",
+    "Building them from an approved hardened baseline",
+    "基线预先关闭多余服务并改掉默认密码，每台服务器一上线就符合要求。漏洞扫描也能找出这些问题，但要等服务器运行一段时间后才发现。",
+    "The baseline already has extra services turned off and default passwords changed, so each server meets the requirement from the start. A vulnerability scan can find the same weaknesses, but only after the server has been running for a while."
+   ],
+   [
+    "上线后每季度扫描一次漏洞",
+    "Scanning them for vulnerabilities every quarter after launch",
+    "扫描适合检查基线有没有持续执行。单靠扫描，服务器在首次扫描前可能带着弱点运行几个月。",
+    "Scanning is a good way to check that the baseline is still being followed. Used alone, it could leave a server running with weaknesses for months before the first scan."
+   ],
+   [
+    "上线前安装终端检测代理程序",
+    "Installing endpoint detection agents before launch",
+    "终端检测能发现可疑行为，不会替管理员关闭服务或更改密码，弱点仍然存在。",
+    "Endpoint detection finds suspicious behavior. It does not turn off services or change passwords, so the weaknesses remain."
+   ],
+   [
+    "在边界防火墙关闭多余的端口",
+    "Closing unneeded ports at the perimeter firewall",
+    "这能减少来自互联网的接触，但内部网络上的攻击者仍可利用服务器自身的服务和密码。",
+    "This reduces exposure to the internet, but an attacker on the internal network could still use the services and passwords on the server itself."
+   ]
+  ],
+  "refs": [
+   "ISO27001"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 3,
+  "zh": "一家眼科诊所的激光设备内置旧版操作系统，已经没有补丁。厂商禁止在上面安装或改动软件，设备又要从病历服务器读取文件。哪项控制最能降低它感染恶意程序的风险？",
+  "en": "A laser device at an eye clinic runs an old operating system that no longer receives patches. The manufacturer forbids installing or changing software on it, and it must read files from the patient records server. Which control would BEST reduce its risk of malware infection?",
+  "opts": [
+   [
+    "放进单独网段，只保留必要的连接",
+    "Place it in its own segment with only the connections it needs",
+    "设备本身不能改动，就要在外围减少恶意程序接触它的途径。允许清单对功能固定的设备通常很合适，但要在设备上安装或改设置，这里行不通。",
+    "Since the device itself cannot be changed, the paths by which malware could reach it must be reduced from outside. An allowlist usually suits a fixed-purpose machine, but it needs software or settings on the device, which is ruled out here."
+   ],
+   [
+    "启用只准运行批准程序的允许清单",
+    "Turn on an allowlist that runs only approved programs",
+    "设备功能固定，允许清单原本是好选择。厂商不准改动软件，所以无法实施。",
+    "An allowlist would normally be a good choice for a device with a fixed function. The manufacturer does not permit software changes, so it cannot be put in place."
+   ],
+   [
+    "安装可以远程隔离设备的 EDR 代理",
+    "Install an EDR agent that can isolate the device remotely",
+    "EDR 适合可以安装代理的电脑。这里违反厂商限制，旧系统也未必能运行代理。",
+    "EDR suits computers that can take an agent. Here it would break the manufacturer's restriction, and the old system might not run the agent anyway."
+   ],
+   [
+    "每月扫描设备，登记尚未修补的漏洞",
+    "Scan the device monthly and record its unpatched weaknesses",
+    "扫描能说明弱点有哪些，但系统已没有补丁可装，登记之后风险并没有减少。",
+    "Scanning shows which weaknesses exist. No patches are available for the system, so recording them does not make the risk any smaller."
+   ]
+  ],
+  "refs": [
+   "ISO27001",
+   "NIST_CSF"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 6,
+  "l": 3,
+  "zh": "审计师要评价现行的防火墙规则。管理员交来一份四个月前导出的配置文件，并说此后没有重大变更。审计师最应怎样做？",
+  "en": "An auditor needs to evaluate the firewall rules now in force. The administrator hands over a configuration file exported four months ago and says there have been no major changes since. What is the BEST course of action?",
+  "opts": [
+   [
+    "在旁观察管理员从设备重新导出配置",
+    "Watch the administrator export the configuration again from the device",
+    "要评价现行规则，就要取得设备现在的配置，并亲眼看到它从哪里来。变更单只记录走过流程的改动，私下加入的规则不会出现在里面。",
+    "Evaluating current rules calls for the current configuration, obtained in a way that shows where it came from. Change tickets record only changes that went through the process, so a rule added informally would not appear."
+   ],
+   [
+    "按这四个月的变更单推算现行规则",
+    "Work out the current rules from the change tickets since then",
+    "变更单适合用来核对每条规则有没有获批。若用它推算配置，就会漏掉没有开单的改动。",
+    "Tickets are useful for checking whether each rule was approved. Using them to reconstruct the configuration would miss any change made without a ticket."
+   ],
+   [
+    "请管理员书面确认规则没有改动",
+    "Ask the administrator to confirm in writing that nothing has changed",
+    "书面确认仍是管理员自己的说法，可靠性低于设备直接产生的配置。“没有重大变更”也说明可能有小改动。",
+    "A written confirmation is still the administrator's own statement and is weaker than output from the device. The phrase “no major changes” also leaves room for smaller ones."
+   ],
+   [
+    "把这份文件与批准的网络图逐项核对",
+    "Compare the file item by item with the approved network diagram",
+    "核对能找出设计与配置的差异，但两份资料都不能证明设备今天的状况。",
+    "This comparison can reveal gaps between design and configuration, but neither document shows the state of the device today."
+   ]
+  ],
+  "refs": [
+   "ITAF1205"
+  ]
+ }
+]

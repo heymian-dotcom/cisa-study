@@ -1,0 +1,303 @@
+[
+ {
+  "f": "T",
+  "o": "a",
+  "d": 1,
+  "l": 2,
+  "zh": "酒店集团把会员系统外包。合同规定，资料泄露造成的损失全部由服务商赔偿，管理层因此停止了对服务商的安全监督。审计师应怎样评价这个做法？",
+  "en": "A hotel group has outsourced its membership system. The contract makes the vendor pay for all losses from a data leak, so management has ended its security monitoring of the vendor. How should the auditor assess this?",
+  "opts": [
+   [
+    "不恰当，赔偿只分担损失，管理层仍要监督",
+    "Inappropriate, because compensation shares losses and management must still monitor",
+    "工作交了出去，对会员和监管机构的责任仍在集团。赔偿在泄露之后才有作用，收不回外泄的资料和会员的信任，也取决于服务商付不付得起。监督才能及早发现控制转差。",
+    "The work was handed over, but the group still answers to members and regulators. Compensation comes only after a leak, cannot recover exposed data or lost trust, and depends on the vendor's ability to pay. Monitoring is what reveals weakening controls in time."
+   ],
+   [
+    "恰当，风险已经随合同全部转给了服务商",
+    "Appropriate, because the contract moved all of the risk to the vendor",
+    "合同可以转移一部分财务损失，这一点没有错。声誉、监管处罚和对会员的责任不会随合同转走。",
+    "A contract can indeed pass on part of the financial loss. Reputation, regulatory penalties and duties to members do not move with it."
+   ],
+   [
+    "不恰当，监督工作应该改由内部审计部执行",
+    "Inappropriate, because internal audit should carry out the monitoring instead",
+    "日常监督供应商是管理层的职责。内部审计评价监督是否有效，自己执行会损害独立性。",
+    "Day-to-day vendor monitoring belongs to management. Internal audit assesses whether it works and would impair its independence by doing it."
+   ],
+   [
+    "恰当，只要服务商每年书面保证系统安全",
+    "Appropriate, provided the vendor confirms security in writing each year",
+    "书面保证可以作为监督的一项资料。它是服务商自己的说法，不能代替独立报告或直接检查。",
+    "Written confirmation can be one input to monitoring. It is the vendor's own word and does not replace an independent report or direct checks."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "CLOUD"
+  ]
+ },
+ {
+  "f": "A",
+  "o": "a",
+  "d": 2,
+  "l": 2,
+  "zh": "物业公司规定，所有供应商签约前都要接受风险评级。采购部提供了 60 家供应商的名单。审计师要确认名单没有遗漏，哪项程序最有效？",
+  "en": "A property manager requires every vendor to be risk-rated before signing. Procurement provides a list of 60 vendors. Which procedure is MOST effective for an auditor who wants to confirm that none are missing?",
+  "opts": [
+   [
+    "用财务系统的付款记录与名单核对",
+    "Compare payment records in the finance system with the list",
+    "收过款却不在名单上的，就是没有经过评级的供应商。付款记录由财务部保存，独立于采购部。从名单出发的检查，看不到名单以外的供应商。",
+    "Anyone paid but not listed has escaped the rating. Payment records are kept by finance, independently of procurement. Tests that start from the list cannot reach vendors outside it."
+   ],
+   [
+    "从名单抽取 20 家，检查评级记录",
+    "Take 20 vendors from the list and check their ratings",
+    "这可以测试名单上的供应商有没有按规定评级，是下一步的工作。它不能说明名单是否完整。",
+    "This tests whether listed vendors were rated as required and is a sensible next step. It says nothing about whether the list is complete."
+   ],
+   [
+    "请采购主管书面确认名单已经完整",
+    "Obtain the procurement manager's written confirmation of completeness",
+    "书面确认说明由谁负责。编制名单的人可能不知道业务部门自行找了供应商，证明力有限。",
+    "Written confirmation shows who takes responsibility. The person who made the list may not know of vendors that business units engaged on their own."
+   ],
+   [
+    "逐家检查名单上的供应商是否有合同",
+    "Check that each vendor on the list has a contract",
+    "这可以找出没有合同便开始服务的供应商。检查对象仍然只限于名单之内。",
+    "This finds listed vendors that work without a contract. It still covers only those already on the list."
+   ]
+  ],
+  "refs": [
+   "ITAF1205",
+   "COBIT"
+  ]
+ },
+ {
+  "f": "A",
+  "o": "d",
+  "d": 6,
+  "l": 2,
+  "zh": "安全机构公布，一个常用的开源组件有严重漏洞。广播公司用了 140 套外购软件，不知道哪些含有这个组件。事前取得哪项资料，最能加快查找？",
+  "en": "A security agency announces a serious flaw in a widely used open-source component. A broadcaster runs 140 purchased software products and does not know which contain it. Which information, obtained beforehand, would speed up the search MOST?",
+  "opts": [
+   [
+    "每套软件的组件和版本清单",
+    "A list of components and versions in each product",
+    "软件物料清单列出每套软件由哪些组件构成。漏洞公布后，搜索组件名称和版本就能找出受影响的产品，不必逐家询问供应商。",
+    "A software bill of materials shows what each product is built from. When a flaw is announced, searching for the component name and version finds the affected products without asking every vendor."
+   ],
+   [
+    "每家供应商的 SOC 2 报告",
+    "The latest SOC 2 report from each of the vendors",
+    "SOC 2 报告评价供应商的控制，有助于了解其漏洞管理是否可靠。它不列出产品用了哪些组件。",
+    "A SOC 2 report assesses a vendor's controls, including how it manages flaws. It does not list the components inside a product."
+   ],
+   [
+    "每套软件的许可证数量记录",
+    "A record of the license count for each product",
+    "许可证记录用来控制费用和防止超量使用。它显示公司装了什么产品，看不到产品内部的构成。",
+    "License records control cost and prevent overuse. They show which products are installed but nothing about what is inside them."
+   ],
+   [
+    "每份合同中的服务响应时限",
+    "The support response time set in each contract",
+    "响应时限约束供应商多快处理问题，在确定哪些产品受影响之后才有用。",
+    "Response times govern how fast a vendor must act on a problem. They become useful after the affected products have been identified."
+   ]
+  ],
+  "refs": [
+   "NIST_CSF",
+   "ISO27001"
+  ]
+ },
+ {
+  "f": "B",
+  "o": "b",
+  "d": 3,
+  "l": 3,
+  "zh": "出版社担心版权管理软件的开发商倒闭，早已签订源代码托管协议。审计师发现，开发商最近一次交存源代码是在三年前，其后软件已大改五次。最大的风险是什么？",
+  "en": "Worried that the maker of its rights management software might fail, a publisher signed a source code escrow agreement long ago. An auditor finds that the maker last deposited code three years ago and has since issued five major releases. What is the GREATEST risk?",
+  "opts": [
+   [
+    "开发商倒闭后，出版社无法维护现行版本",
+    "The publisher could not maintain the current version if the maker fails",
+    "托管的目的，是让客户在开发商倒闭后仍能维护正在使用的软件。交存的是旧版本，协议虽然有效，真正需要时却用不上。合同应规定每次大改后交存，并测试能否编译。",
+    "Escrow exists so that the customer can keep maintaining the software in use after the maker fails. With an old version on deposit, the agreement is valid but of little help when needed. Deposits should follow each major release and be tested by compiling the code."
+   ],
+   [
+    "托管机构可能把旧版源代码卖给竞争对手",
+    "The escrow agent might sell the old source code to a competitor",
+    "托管机构受保密条款约束，选择时应调查其信誉。这种可能较小，损害也主要由开发商承担。",
+    "The agent is bound by confidentiality, and its reputation should be checked at selection. The event is unlikely and would mainly hurt the maker."
+   ],
+   [
+    "新版本的改动可能没有经过充分的测试",
+    "Changes in the new releases might not have been fully tested",
+    "这是发布质量的问题，应由验收测试处理。有没有交存源代码，不影响新版本的测试。",
+    "This concerns release quality and is dealt with by acceptance testing. Whether code was deposited has no effect on how new versions were tested."
+   ],
+   [
+    "开发商可能以协议过期为由提高软件收费",
+    "The maker might raise its fees by claiming the agreement has lapsed",
+    "费用调整受软件许可合同约束。没有按时交存属于开发商违约，不会成为加价的理由。",
+    "Fee changes are governed by the license contract. Missing deposits put the maker in default and give it no ground for higher prices."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "f": "B",
+  "o": "c",
+  "d": 4,
+  "l": 1,
+  "zh": "一家太阳能监控服务商想在网站上公开一份独立审计师的报告，让潜在客户初步了解其安全控制，但不透露测试细节。哪种报告最合适？",
+  "en": "A solar monitoring provider wants to publish an independent auditor's report on its website so that prospective customers can get a first impression of its security controls without seeing test details. Which report is MOST suitable?",
+  "opts": [
+   [
+    "SOC 3 报告",
+    "SOC 3 report",
+    "SOC 3 与 SOC 2 主题相同，只提供概要，可以向公众公开。SOC 2 第二类报告的证据更充分，但载有控制和测试细节，一般只提供给有需要而且同意保密的客户。",
+    "SOC 3 covers the same subjects as SOC 2 in summary form and may be made public. A SOC 2 Type 2 report is stronger evidence, but it contains control and test details and normally goes only to customers with a need and a duty of confidentiality."
+   ],
+   [
+    "SOC 2 第二类报告",
+    "SOC 2 Type 2 report",
+    "客户要依赖服务商的控制作出审计结论时，应索取这种报告。它列明测试方法、结果和例外，不适合放上公开网站。",
+    "Customers should request this report when they need to rely on the provider's controls. It lists tests, results and exceptions and is not meant for a public website."
+   ],
+   [
+    "SOC 2 第一类报告",
+    "SOC 2 Type 1 report",
+    "它说明控制在某一天的设计是否合适，常用于刚建立控制的服务商。报告同样描述控制细节，不供公开发布。",
+    "It states whether controls were suitably designed on one date and is common among providers with new controls. It also describes controls in detail and is not for public release."
+   ],
+   [
+    "SOC 1 第二类报告",
+    "SOC 1 Type 2 report",
+    "它针对影响客户财务报告的控制，例如薪资计算，读者是客户和其审计师。它不回答安全方面的问题。",
+    "It covers controls that affect customers' financial reporting, such as payroll, and is written for customers and their auditors. It does not address the question of security."
+   ]
+  ],
+  "refs": [
+   "SOC_REPORTS"
+  ]
+ },
+ {
+  "f": "B",
+  "o": "a",
+  "d": 1,
+  "l": 2,
+  "zh": "广播公司自行维护办公系统，每年花 500 万元。服务商报价每年 390 万元，公司每年还要花 60 万元管理合同和监督服务，并一次支付 120 万元迁移费。外包三年合计可以节省多少？",
+  "en": "A broadcaster spends $5,000,000 a year running its office systems. A vendor quotes $3,900,000 a year. The company would also spend $600,000 a year on contract management and oversight and pay $1,200,000 once for the move. How much would outsourcing save over three years?",
+  "opts": [
+   [
+    "30 万元",
+    "$300,000",
+    "自行维护三年是 1,500 万元。外包三年是（390 + 60）× 3 + 120 = 1,470 万元，只省 30 万元。工作交出去后，管理层仍要负责监督，这笔费用不能漏掉。",
+    "Three years in house cost $15,000,000. Outsourcing costs ($3,900,000 + $600,000) × 3 + $1,200,000 = $14,700,000, which saves $300,000. Management still has to oversee outsourced work, so that cost belongs in the comparison."
+   ],
+   [
+    "330 万元",
+    "$3,300,000",
+    "这只比较了报价和现有费用，即（500 − 390）× 3，漏掉了监督费用和迁移费用。",
+    "This compares only the quote with present cost, or ($5,000,000 − $3,900,000) × 3. It leaves out both oversight and the move."
+   ],
+   [
+    "210 万元",
+    "$2,100,000",
+    "这扣除了 120 万元迁移费，却没有计算每年 60 万元的监督费用，三年共 180 万元。",
+    "This deducts the $1,200,000 move but omits oversight of $600,000 a year, which comes to $1,800,000 over three years."
+   ],
+   [
+    "150 万元",
+    "$1,500,000",
+    "这计算了三年的监督费用，却漏掉了一次性的 120 万元迁移费。",
+    "This counts three years of oversight but omits the one-time $1,200,000 for the move."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "c",
+  "d": 5,
+  "l": 3,
+  "zh": "在线教育公司取得教学平台的 SOC 2 第二类报告，期间合适，也没有例外。报告注明，平台所用的机房由另一家公司运营，不在范围之内。审计师最应建议什么？",
+  "en": "An e-learning company obtains the SOC 2 Type 2 report of its teaching platform. The period is suitable and there are no exceptions. The report notes that the data center is run by another company and is excluded from the scope. What should the auditor recommend?",
+  "opts": [
+   [
+    "另外取得机房公司的鉴证报告，并加以评估",
+    "Obtain the data center company's own assurance report and assess it",
+    "报告对平台本身有效，缺的是机房的门禁、供电等控制。取得机房公司的报告可以补上这一段。平台方会监督机房，但现有报告没有测试机房的控制，不能当作已经覆盖。",
+    "The report stands for the platform itself. What is missing is the data center's controls, such as physical access and power, and that company's report fills the gap. The platform may oversee its data center, but this report did not test the controls there."
+   ],
+   [
+    "依赖现有报告，因为平台方会监督机房公司",
+    "Rely on this report, since the platform oversees the data center company",
+    "平台方监督分包商是应有的控制，报告也可能提到。它只能说明平台方做过监督，没有提供机房控制的测试结果。",
+    "Overseeing a subcontractor is a proper control, and the report may mention it. That shows the platform kept watch and gives no test results for the data center."
+   ],
+   [
+    "不使用现有报告，直到平台方把机房纳入范围",
+    "Set this report aside until the platform brings the data center into scope",
+    "把分包商排除在外是常见而且容许的做法。整份弃用会失去对平台控制的有用证据，等待也没有必要。",
+    "Leaving a subcontractor out is common and permitted. Discarding the whole report wastes useful evidence on the platform, and there is no need to wait."
+   ],
+   [
+    "派审计师进驻机房，自行测试那里的全部控制",
+    "Send auditors to the data center to test all of its controls",
+    "直接检查的证据最强。机房公司与教育公司没有合同，很少允许这样做，已有独立报告时也不符合成本效益。",
+    "Direct inspection gives the strongest evidence. The data center company has no contract with the e-learning company and would seldom allow it, and the cost is hard to justify when an independent report exists."
+   ]
+  ],
+  "refs": [
+   "SOC_REPORTS",
+   "ITAF1206"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "d",
+  "d": 2,
+  "l": 2,
+  "zh": "酒庄灌装线的维护商年费很低，工程师共用一个远程账户，全天随时可以登录控制系统。哪项改进最能降低这家供应商带来的风险？",
+  "en": "The firm that maintains a winery's bottling line charges a small annual fee. Its engineers share one remote account and can log in to the control system at any hour. Which improvement would BEST reduce the risk from this vendor?",
+  "opts": [
+   [
+    "按需开通，使用个人账户、多因素认证和日志",
+    "Open access on request, with personal accounts, multifactor login and logging",
+    "风险来自随时可用而又无法追查的高权限访问，与年费高低无关。按需开通减少暴露时间，个人账户和日志使操作可以追查。定期换密码仍留下共用和随时登录的问题。",
+    "The risk comes from powerful access that is always open and cannot be traced, however small the fee. Opening it on request limits exposure, and personal accounts with logs make actions traceable. A new password leaves sharing and round-the-clock access in place."
+   ],
+   [
+    "每季度更换一次共用远程账户的登录密码",
+    "Change the password of the shared remote account every quarter",
+    "定期更换可以阻止知道旧密码的离职工程师。共用账户仍分不清是谁操作，登录也随时开放。",
+    "Regular changes shut out former engineers who know the old password. Actions still cannot be tied to a person, and access stays open at all hours."
+   ],
+   [
+    "在合同中提高因维护失误造成损失的赔偿金额",
+    "Raise the contract's compensation for losses caused by maintenance errors",
+    "赔偿条款可以分担事后的财务损失。它不会减少未经授权登录的机会，停产也已经发生。",
+    "Compensation shares the financial loss afterward. It does not make unauthorized access less likely, and production would already have stopped."
+   ],
+   [
+    "要求维护商每年提交经审计的财务报表",
+    "Require the firm to submit audited financial statements each year",
+    "财务报表有助于判断维护商会不会倒闭。这里的主要风险在远程访问，财务稳健的公司也可能密码外泄。",
+    "Financial statements help to judge whether the firm may fail. The main risk here is remote access, and a sound company can still leak a password."
+   ]
+  ],
+  "refs": [
+   "ISO27001",
+   "NIST_CSF"
+  ]
+ }
+]
