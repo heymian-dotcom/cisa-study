@@ -58,20 +58,25 @@ export class Browser {
     const body = data === undefined ? undefined : Buffer.isBuffer(data) ? data : JSON.stringify(data);
     return this.raw(method, path, body, { 'x-cisa-proof': await this.proof(method, path, body), ...(type && { 'content-type': type }) });
   }
-  async begin(purpose) { return (await this.raw('POST', '/v1/auth/begin', JSON.stringify({ key: this.jwk, purpose }))).body.nonce; }
+  async begin(purpose, more = {}) { return (await this.raw('POST', '/v1/auth/begin', JSON.stringify({ key: this.jwk, purpose, ...more }))).body.nonce; }
   chal(purpose, nonce, host = this.host) { return challenge(purpose, host, this.thumb, nonce); }
-  async setup(key, { code = CODE, password = GOOD } = {}) {
-    const nonce = await this.begin('setup');
-    return this.raw('POST', '/v1/auth/setup', JSON.stringify({ nonce, code, password, credential: key.create(this.chal('setup', nonce)), device: 'iPhone' }));
+  async setup(key, { code = CODE, password = GOOD, begin = code } = {}) {
+    const first = await this.raw('POST', '/v1/auth/begin', JSON.stringify({ key: this.jwk, purpose: 'setup', code: begin }));
+    if (first.status !== 200) return first;
+    const { nonce } = first.body;
+    return this.raw('POST', '/v1/auth/setup', JSON.stringify({ nonce, key: this.jwk, code, password, credential: key.create(this.chal('setup', nonce)), device: 'iPhone' }));
   }
-  async login(key, password = GOOD, options) {
+  async loginBody(key, password = GOOD, options) {
     const nonce = await this.begin('login');
-    return this.raw('POST', '/v1/auth/login', JSON.stringify({ nonce, password, credential: key.get(this.chal('login', nonce), options), device: 'Windows' }));
+    return JSON.stringify({ nonce, key: this.jwk, password, credential: key.get(this.chal('login', nonce), options), device: 'Windows' });
   }
+  async login(key, password, options) { return this.raw('POST', '/v1/auth/login', await this.loginBody(key, password, options)); }
   async stepup(key, password = GOOD) {
     const nonce = await this.begin('stepup');
-    return this.call('POST', '/v1/auth/stepup', { nonce, password, credential: key.get(this.chal('stepup', nonce)) });
+    return this.call('POST', '/v1/auth/stepup', { nonce, key: this.jwk, password, credential: key.get(this.chal('stepup', nonce)) });
   }
+  /** A long job, followed to its end. */
+  async job(path, data, id = 'job-' + b64(randomBytes(9))) { const r = await this.call('POST', path, { id, ...data }); return { ...r, id, end: r.body.at?.(-1) }; }
 }
 
 /** Answers like OpenAI does. `script` maps a schema name (or "text") to a function of the request. */
@@ -90,6 +95,8 @@ export async function fakeOpenAI(script = {}) {
       const body = JSON.parse(raw), name = body.text?.format?.name || 'text';
       seen.push({ url: req.url, auth, body });
       const answer = await (script[name] || (() => 'Hello.'))(body, seen);
+      if (answer?.hang) { res.writeHead(200, { 'content-type': 'text/event-stream' }); res.write('data: ' + JSON.stringify({ type: 'response.output_text.delta', delta: 'half an answer' }) + '\n\n'); return setTimeout(() => res.end(), answer.hang); }
+      if (answer?.events) { res.writeHead(200, { 'content-type': 'text/event-stream' }); for (const e of answer.events) res.write('data: ' + JSON.stringify(e) + '\n\n'); return res.end(); }
       if (answer?.status) { res.writeHead(answer.status, { 'content-type': 'application/json' }); return res.end(JSON.stringify({ error: answer.error })); }
       const text = typeof answer === 'string' ? answer : JSON.stringify(answer.data ?? answer);
       res.writeHead(200, { 'content-type': 'text/event-stream' });
@@ -102,8 +109,10 @@ export async function fakeOpenAI(script = {}) {
   const wss = new WebSocketServer({ server });
   wss.on('connection', (ws, req) => {
     seen.push({ url: req.url, auth: req.headers.authorization, ws: true });
+    seen.sockets ||= new Set(); seen.sockets.add(ws); ws.on('close', () => seen.sockets.delete(ws));
     ws.on('message', raw => {
       const e = JSON.parse(raw); seen.push({ event: e });
+      if (script.event?.(e, ws)) return;
       if (e.type !== 'response.create') return;
       const given = e.response.input?.[0]?.content?.[0]?.text, text = given ? JSON.parse(given).text : '你好，我哋開始。';
       const said = script.voice ? script.voice(text, seen) : text, sound = Buffer.alloc(24000);

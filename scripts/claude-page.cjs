@@ -7,7 +7,7 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'dist-claude');
 fs.rmSync(out,{recursive:true,force:true});
 let html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 html=html.replace(/(<(?:script|link)\b[^>]*?\b(?:src|href)="\.\/[^"?]+)(?:\?v=[a-f0-9]+)?"(?: integrity="[^"]*")?/g,'$1"')
-  .replace(/<link rel="manifest"[^>]*>\n/,'').replace(/<link rel="apple-touch-icon"[^>]*>\n/,'').replace(/<link rel="icon"[^>]*>\n/,'')
+  .replace(/<meta http-equiv="Content-Security-Policy"[^>]*>\n/,'').replace(/<link rel="manifest"[^>]*>\n/,'').replace(/<link rel="apple-touch-icon"[^>]*>\n/,'').replace(/<link rel="icon"[^>]*>\n/,'')
   .replace(/<title>[^<]*<\/title>/,m=>m+'\n<meta name="claude:search" content="CISA 考试备考工具，中英对照。包含 60 节精讲、每组 7 题的练习、五套 150 题限时模拟卷、错题间隔复习、学习路线和计划。Bilingual CISA exam study app with lessons, a question bank, timed mock exams, spaced review and a study plan.">');
 const files=['index.html'];
 for(const m of html.matchAll(/<(?:script|link)\b[^>]*\b(?:src|href)="\.\/([^"?]+)"/g))files.push(m[1]);

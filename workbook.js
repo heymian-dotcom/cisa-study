@@ -200,7 +200,7 @@ window.StudyWorkbook=(()=>{
           ${ids.length?`<button class="btn" id="transfer">换个情境练 ${ids.length} 题</button>`:''}
           ${weak.length?`<button class="btn" id="redo-wrong">重做 ${weak.length} 题</button>`:''}
         </div>
-        ${weak.length>1?StudyTutor.debrief(C,weak.map(x=>({q:x.q,chosen:x.chosen,n:x.i+1,unsure:!x.certain})),s.title):''}
+        ${weak.length>1?StudyTutor.debrief(C,weak.map(x=>({q:x.q,chosen:x.chosen,n:x.i+1,unsure:!x.certain})),s.title,total):''}
         <div class="row result-links">
           <button class="btn sm ghost" id="back-setup">自选练习</button>
           ${part?`<a class="btn sm ghost" href="${Objectives.href(part)}">检查考纲进度</a>`:''}

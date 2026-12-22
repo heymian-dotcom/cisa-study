@@ -89,6 +89,9 @@ window.StudyLanguage = (() => {
     new MutationObserver(changes => {
       if (script==='cn') return;
       for (const change of changes) {
+        // Text marked as fixed stays as it is, also when it arrives later.
+        const at = change.target.nodeType === 1 ? change.target : change.target.parentElement;
+        if (at?.closest('[data-script]')) continue;
         if (change.type === 'characterData') translate(change.target);
         else if (change.type === 'attributes') convert(change.target.getAttributeNode(change.attributeName));
         else change.addedNodes.forEach(translate);

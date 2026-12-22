@@ -3,6 +3,9 @@
 //
 // Each browser makes a signing key that cannot be exported. It lives in
 // IndexedDB and signs every request, so there is no token that could be copied.
+//
+// A phone cuts every connection when its screen locks. Long work therefore runs
+// on the service under a name chosen here, and is picked up again by that name.
 window.StudyAI=(()=>{
   'use strict';
   // Address of the owner's service. It is not a secret: the lock is on the service.
@@ -27,7 +30,8 @@ window.StudyAI=(()=>{
   const base=()=>(local&&!host().endsWith('run.app')?'http://':'https://')+host();
 
   const messages={
-    signin:'登录已到期，请重新登录。',login:'登录失败。请检查密码，并使用已登记的 passkey。',locked:'密码错太多次，15 分钟后再试。',
+    signin:'登录已到期，请重新登录。',openai_cap:'已到你在 OpenAI 设定的用量上限，请到 OpenAI 网站调高。',voice_busy:'已有两个对话在进行，请先结束一个。',storage:'这台装置存不下，可以先听，或删除旧的声音课。',passkey_have:'这台装置或同一个钥匙圈已经登记过，不用再登记。',
+    login:'登录失败。请检查密码，并使用已登记的 passkey。',locked:'密码错太多次，15 分钟后再试。',
     slow_down:'太频密了，等一分钟再试。',expired:'等得太久，请再按一次。',code:'设定码不对、已用过或已过期。请在 Cloud Shell 重新取得。',passkey:'未能登记 passkey，请再试一次。',
     confirm:'请先再次确认身份。',last_passkey:'这是最后一个 passkey，不能删除。',too_many:'最多登记 8 个 passkey。',
     password_short:'密码至少要 12 个字符。',password_long:'密码太长。',password_simple:'密码太简单，请多用几种字符。',password_common:'密码太常见，请换一个。',
@@ -37,7 +41,7 @@ window.StudyAI=(()=>{
     openai_refused:'模型没有回答这个要求，请换个说法。',openai_cut:'回答没有写完，请再试一次。',too_long:'内容太长，请缩短再试。',openai_too_long:'内容太长，请缩短再试。',
     no_questions:'这次写的题都没有通过复核，请再试一次。',misread:'这一段读得不准，请再试一次。',too_big:'文件太大。',audio_type:'这个录音格式不支持。',image_type:'只支持照片或截图。',
     vault_full:'记录已满，请删除一些旧记录。',voice_long:'对话已满 30 分钟，自动结束。',voice_idle:'一段时间没有声音，已自动结束。',clock:'这台装置的时间不准，请校准后再试。',
-    offline:'连不上后台。请检查网络。',mic_denied:'请在浏览器设定允许使用麦克风。',mic_none:'找不到可用的麦克风。',cancelled:'已取消。',unsupported:'这个浏览器不支持 passkey。',stopped:'已停止。',bad_origin:'后台不接受这个网址。',server:'后台出错，请再试一次。',
+    offline:'连不上后台。请检查网络。',mic_denied:'请在浏览器设定允许使用麦克风。',mic_none:'找不到可用的麦克风。',cancelled:'没有完成 passkey，请再按一次。电脑第一次登录，请选「手机」并用手机扫描二维码。',unsupported:'这个浏览器不支持 passkey。',stopped:'已停止。',bad_origin:'后台不接受这个网址。',server:'后台出错，请再试一次。',
   };
   const say=e=>messages[e?.code]||messages.server;
   const fault=(code,extra)=>Object.assign(Error(code),{code},extra);
@@ -47,12 +51,19 @@ window.StudyAI=(()=>{
   const db=()=>opening||=new Promise((ok,no)=>{
     const r=indexedDB.open('cisa-ai',1);
     r.onupgradeneeded=()=>{r.result.createObjectStore('keys');r.result.createObjectStore('audio');};
-    r.onsuccess=()=>ok(r.result);r.onerror=()=>{opening=null;no(r.error);};
+    // Safari drops the connection of an app that was in the background.
+    r.onsuccess=()=>{r.result.onclose=()=>{opening=null;};r.result.onversionchange=()=>{r.result.close();opening=null;};ok(r.result);};
+    r.onerror=()=>{opening=null;no(r.error);};
   });
-  const store=async(name,mode,work)=>{
-    const t=(await db()).transaction(name,mode),r=work(t.objectStore(name));
-    return new Promise((ok,no)=>{t.oncomplete=()=>ok(r?.result);t.onabort=t.onerror=()=>no(t.error);});
-  };
+  async function store(name,mode,work,again=true){
+    try{
+      const t=(await db()).transaction(name,mode),r=work(t.objectStore(name));
+      return await new Promise((ok,no)=>{t.oncomplete=()=>ok(r?.result);t.onabort=()=>no(t.error||r?.error||Error('storage'));});
+    }catch(e){
+      if(again&&e?.name!=='QuotaExceededError'){opening=null;return store(name,mode,work,false);}
+      throw fault('storage');
+    }
+  }
   const box=name=>({
     get:k=>store(name,'readonly',s=>s.get(k)),set:(k,v)=>store(name,'readwrite',s=>s.put(v,k)),
     del:k=>store(name,'readwrite',s=>s.delete(k)),keys:()=>store(name,'readonly',s=>s.getAllKeys()),clear:()=>store(name,'readwrite',s=>s.clear()),
@@ -77,53 +88,94 @@ window.StudyAI=(()=>{
     const text=[method,path,host(),ts,nonce,hex(await hash(body||''))].join('\n');
     return ['v1',d.thumb,ts,nonce,b64(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},d.pair.privateKey,enc.encode(text)))].join('.');
   }
-  async function send(method,path,{data,blob,type,signal,open=false}={},again=true){
+  const pause=ms=>new Promise(ok=>setTimeout(ok,ms));
+  const visible=()=>document.hidden?new Promise(ok=>{const f=()=>{if(!document.hidden){document.removeEventListener('visibilitychange',f);ok();}};document.addEventListener('visibilitychange',f);}):Promise.resolve();
+  async function send(method,path,{data,blob,type,signal,open=false,wait=60000}={},again=true){
     if(!host())throw fault('signin');
     const body=blob?new Uint8Array(await blob.arrayBuffer()):data===undefined?undefined:enc.encode(JSON.stringify(data));
+    const line=new AbortController(),cut=()=>line.abort(),late=setTimeout(cut,wait);
+    if(signal?.aborted)throw fault('stopped');
+    signal?.addEventListener('abort',cut);
     let r;
     try{
-      r=await fetch(base()+path,{method,body,signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',
+      r=await fetch(base()+path,{method,body,signal:line.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',
         headers:{...(body&&{'content-type':type||'application/json'}),...(!open&&{'x-cisa-proof':await proof(method,path,body)})}});
-    }catch(e){throw fault(signal?.aborted?'stopped':'offline');}
+    }catch(e){throw e.code?e:fault(signal?.aborted?'stopped':'offline');}
+    finally{clearTimeout(late);}
+    r.cut=cut;
     if(r.ok)return r;
-    const info=await r.json().catch(()=>({})),code=info.error||'server';
-    if(code==='clock'&&again&&info.now){shift=info.now-Date.now();return send(method,path,{data,blob,type,signal,open},false);}
+    const info=await r.json().catch(()=>({})),code=info.error||(r.status>=500?'offline':'server');
+    if(code==='clock'&&again&&info.now){shift=info.now-Date.now();return send(method,path,{data,blob,type,signal,open,wait},false);}
     if(code==='signin')leave();
     throw fault(code,info);
   }
   const call=async(method,path,data,more)=>{const r=await send(method,path,{data,...more});return r.status===204?null:r.json();};
-  /** Reads a streamed answer. `on` sees each event, the last one is returned. */
-  async function stream(path,data,on=()=>{},signal){
-    const r=await send('POST',path,{data,signal}),reader=r.body.getReader(),decoder=new TextDecoder();
-    let rest='',last=null;
+  /** Reads events. The service sends one at least every ten seconds, so half a minute of silence means a dead line. */
+  async function follow(r,on,signal){
+    const reader=r.body.getReader(),decoder=new TextDecoder();
+    let rest='';
     try{
       for(;;){
-        const {done,value}=await reader.read();
-        if(done)break;
+        let timer;
+        const {done,value}=await Promise.race([reader.read(),new Promise((_,no)=>{timer=setTimeout(()=>no(Error('silent')),30000);})]).finally(()=>clearTimeout(timer));
+        if(done)throw Error('ended');
         rest+=decoder.decode(value,{stream:true});
         for(let i;(i=rest.indexOf('\n\n'))>=0;){
           const e=JSON.parse(rest.slice(0,i).replace(/^data: /,''));
           rest=rest.slice(i+2);
           if(e.type==='error')throw fault(e.error,e);
-          if(e.type==='done')last=e;else on(e);
+          if(e.type==='done')return e;
+          if(e.type!=='wait')on(e);
         }
       }
-    }catch(e){throw signal?.aborted?fault('stopped'):e.code&&messages[e.code]?e:fault('offline');}
-    if(!last)throw fault('offline');
-    return last;
+    }catch(e){r.cut?.();throw signal?.aborted?fault('stopped'):e.code&&messages[e.code]?e:fault('offline');}
   }
-  const speech=async(text,lang,voice,signal)=>(await send('POST','/v1/listen',{data:{text,lang,voice},signal})).arrayBuffer();
-  const hear=async(blob,lang)=>(await (await send('POST','/v1/transcribe?lang='+lang,{blob,type:blob.type.split(';')[0]})).json()).text;
+  const name9=()=>[...crypto.getRandomValues(new Uint8Array(9))].map(x=>'abcdefghijklmnopqrstuvwxyz234567'[x%32]).join('')+Date.now().toString(36);
+  /** Long work. It goes on when the line breaks. Returns the last event with the job's name. */
+  async function job(path,data,on=()=>{},signal){
+    const id=data.id||name9(),off=stayAwake();
+    let from=0,sent=false,tries=0;
+    try{
+      for(;;){
+        try{
+          const r=sent?await send('GET','/v1/job/'+id+'?from='+from,{signal}):await send('POST',path,{data:{...data,id},signal});
+          sent=true;
+          return {...await follow(r,e=>{from=e.n;tries=0;on(e);},signal),id};
+        }catch(e){
+          if(signal?.aborted){call('DELETE','/v1/job/'+id).catch(()=>{});throw fault('stopped');}
+          if(e.code==='job_gone'){
+            const kept=await call('GET','/v1/vault/'+id).catch(()=>null);
+            if(kept)return {type:'done',id,data:kept.data.result||kept.data};
+            throw fault('offline');
+          }
+          if(e.code!=='offline'||++tries>8)throw e;
+          on({type:'again'});
+          await visible();await pause(Math.min(8000,600*tries));
+        }
+      }
+    }finally{off();}
+  }
+  const speech=async(text,lang,voice,signal)=>(await send('POST','/v1/listen',{data:{text,lang,voice},signal,wait:180000})).arrayBuffer();
+  const hear=async(blob,lang,signal)=>(await (await send('POST','/v1/transcribe?lang='+lang,{blob,type:blob.type.split(';')[0],signal,wait:120000})).json()).text;
+  // Keeps the screen on while something runs. The first request must follow a tap at once.
+  let lock=null,holders=0;
+  const grab=()=>{if(holders&&!lock&&!document.hidden)navigator.wakeLock?.request('screen').then(l=>{if(!holders)return l.release();lock=l;l.onrelease=()=>{lock=null;};},()=>{});};
+  document.addEventListener('visibilitychange',grab);
+  function stayAwake(){
+    holders++;grab();
+    let mine=true;
+    return ()=>{if(!mine)return;mine=false;if(!--holders){lock?.release().catch(()=>{});lock=null;}};
+  }
 
   // ---------- Signing in ----------
   // The passkey signs this server's name and this browser's key. A look-alike
   // server cannot use the result anywhere else.
-  async function begin(purpose){
-    const d=await device(),r=await (await send('POST','/v1/auth/begin',{data:{key:d.key,purpose},open:true})).json();
+  async function begin(purpose,code){
+    const d=await device(),r=await (await send('POST','/v1/auth/begin',{data:{key:d.key,purpose,code},open:true})).json();
     shift=r.now-Date.now();
-    return {nonce:r.nonce,owner:r.owner,at:Date.now(),challenge:await hash(['cisa-ai/1',purpose,host(),d.thumb,r.nonce].join('|'))};
+    return {key:d.key,nonce:r.nonce,owner:r.owner,at:Date.now(),challenge:await hash(['cisa-ai/1',purpose,host(),d.thumb,r.nonce].join('|'))};
   }
-  const passkeyFault=e=>fault(e?.name==='NotSupportedError'||e?.name==='SecurityError'?'unsupported':e?.name==='InvalidStateError'?'passkey':'cancelled');
+  const passkeyFault=e=>fault(e?.name==='NotSupportedError'||e?.name==='SecurityError'?'unsupported':e?.name==='InvalidStateError'?'passkey_have':'cancelled');
   async function use(b){
     let c;
     try{c=await navigator.credentials.get({publicKey:{challenge:b.challenge,rpId:RP,userVerification:'required',timeout:120000}});}
@@ -151,15 +203,15 @@ window.StudyAI=(()=>{
   async function login(b,password){
     if(Date.now()-b.at>240000)throw fault('expired');
     const credential=await use(b);
-    enter(await (await send('POST','/v1/auth/login',{data:{nonce:b.nonce,password,credential,device:name()},open:true})).json());
+    enter(await (await send('POST','/v1/auth/login',{data:{nonce:b.nonce,key:b.key,password,credential,device:name()},open:true})).json());
   }
   async function setup(b,code,password){
     if(Date.now()-b.at>240000)throw fault('expired');
     const credential=await make(b);
-    enter(await (await send('POST','/v1/auth/setup',{data:{nonce:b.nonce,code,password,credential,device:name()},open:true})).json());
+    enter(await (await send('POST','/v1/auth/setup',{data:{nonce:b.nonce,key:b.key,code,password,credential,device:name()},open:true})).json());
   }
-  const stepup=async(b,password)=>{const credential=await use(b);await call('POST','/v1/auth/stepup',{nonce:b.nonce,password,credential});};
-  const addPasskey=async(b,known)=>{const credential=await make(b,known);await call('POST','/v1/auth/add',{nonce:b.nonce,credential,name:name()});};
+  const stepup=async(b,password)=>{const credential=await use(b);await call('POST','/v1/auth/stepup',{nonce:b.nonce,key:b.key,password,credential});};
+  const addPasskey=async(b,known)=>{const credential=await make(b,known);await call('POST','/v1/auth/add',{nonce:b.nonce,key:b.key,credential,name:name()});};
   async function logout(all=false){
     try{await call('POST','/v1/auth/logout',{all});}finally{
       mine=null;await keys.clear().catch(()=>{});leave();
@@ -172,6 +224,6 @@ window.StudyAI=(()=>{
   }
   const on=()=>possible&&!!host()&&saved.until>Date.now();
   return {possible,on,known:()=>possible&&(!!saved.known||on()),host,fixed:!!SERVICE,setHost(h){h=cleanHost(h);if(!goodHost(h))return false;keep({host:h});return true;},
-    begin,login,setup,stepup,addPasskey,logout,call,stream,speech,hear,proof,socket:()=>base().replace(/^http/,'ws')+'/v1/voice',
+    begin,login,setup,stepup,addPasskey,logout,call,job,speech,hear,stayAwake,visible,pause,id:name9,proof,socket:()=>base().replace(/^http/,'ws')+'/v1/voice',
     audio,say,fault,onChange(f){listeners.add(f);return ()=>listeners.delete(f);},until:()=>saved.until||0};
 })();

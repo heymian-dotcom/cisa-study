@@ -16,13 +16,22 @@ const tagged=before.replace(/(<(?:script|link)\b[^>]*?\b(?:src|href)="\.\/)([^"?
     const sum=digest(read(name));
     return prefix+name+'?v='+sum.toString('hex').slice(0,16)+'" integrity="sha256-'+sum.toString('base64')+'"';
   });
+// Only the scripts in this repository may run, and the page may talk only to
+// GitHub (sync) and to the owner's AI service. Text from a model, a backup or a
+// synced record can then never become code.
+const inline=[...tagged.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>"'sha256-"+digest(m[1]).toString('base64')+"'");
+const service=/const SERVICE='([a-z0-9.-]*)'/.exec(read('ai.js').toString('utf8'))[1]||'*.run.app';
+const policy=["default-src 'self'","script-src 'self' "+inline.join(' '),"style-src 'self' 'unsafe-inline'","img-src 'self' data: blob:","media-src 'self' blob:",
+  "connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://"+service+" wss://"+service,"object-src 'none'","base-uri 'none'","form-action 'none'"].join('; ');
+const guarded=tagged.replace(/<meta http-equiv="Content-Security-Policy" content="[^"]*" \/>/,'<meta http-equiv="Content-Security-Policy" content="'+policy+'" />');
+if(guarded===tagged&&!tagged.includes(policy))throw Error('Missing content policy tag');
 // Include inline HTML, layout and storage code in the version reported to an
 // open page. The stamp itself is normalized to avoid a circular digest.
 const stamp=/<meta name="cisa-build" content="[^"]+" \/>/;
-if(!stamp.test(tagged))throw Error('Missing HTML build stamp');
+if(!stamp.test(guarded))throw Error('Missing HTML build stamp');
 const mark=id=>'<meta name="cisa-build" content="'+id+'" />';
-const build=digest(tagged.replace(stamp,mark('development'))).toString('hex').slice(0,16);
-const html=tagged.replace(stamp,mark(build));
+const build=digest(guarded.replace(stamp,mark('development'))).toString('hex').slice(0,16);
+const html=guarded.replace(stamp,mark(build));
 if(html!==before){
   if(check)throw Error('Stale asset URLs or integrity. Run node scripts/release.cjs');
   fs.writeFileSync(path.join(root,'index.html'),html);

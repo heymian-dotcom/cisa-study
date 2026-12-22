@@ -12,6 +12,7 @@ async function serve(){
     const data=fs.readFileSync(path.join(root,file));
     res.writeHead(200,{'Content-Type':types[path.extname(file)]+'; charset=utf-8','Cache-Control':'no-cache'});
     if(file==='sw.js'&&state.revision)res.end(data.toString('utf8').replace(/const REVISION = '[^']+';/,"const REVISION = '"+state.revision+"';"));
+    else if(file==='index.html'&&state.edit)res.end(state.edit(data.toString('utf8')));
     else if(file===state.corrupt)res.end('/* wrong revision */');
     else res.end(data);
   });

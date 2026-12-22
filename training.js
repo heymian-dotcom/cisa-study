@@ -785,7 +785,7 @@ window.installTraining = function(C) {
           ${weak.length ? `<button class="btn ${after?'':'primary'}" id="mr-drill">同考点换题练</button><button class="btn" id="mr-redo">重做待巩固题</button>` : ''}
           <a class="btn" href="#/practice?mode=mock&paper=${next}">选择下一场</a>
         </div>
-        ${StudyTutor.debrief(C,weak.map(x=>({q:x.q,chosen:x.chosen,n:x.i+1,unsure:x.doubt})),Exam.modeName[r.mode]+' '+r.date)}
+        ${StudyTutor.debrief(C,weak.map(x=>({q:x.q,chosen:x.chosen,n:x.i+1,unsure:x.doubt,sec:x.sec})),Exam.modeName[r.mode]+' '+r.date,items.length)}
         ${StudyCoach.method()}
       </section>
       <section class="card">

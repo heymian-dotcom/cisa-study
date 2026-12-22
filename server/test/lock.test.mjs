@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createHash } from 'node:crypto';
+import net from 'node:net';
 import WebSocket from 'ws';
 import { Browser, CODE, GOOD, ORIGIN, Passkey, start } from './kit.mjs';
 
@@ -58,26 +59,30 @@ test('wrong passwords lock only after a valid passkey, so strangers cannot lock 
 test('a sign-in cannot be replayed or passed on by a look-alike server', async () => {
   const s = await ready();
   try {
-    const pc = await s.open(), nonce = await pc.begin('login'), credential = s.key.get(pc.chal('login', nonce));
-    const body = JSON.stringify({ nonce, password: GOOD, credential, device: 'x' });
+    const pc = await s.open(), body = await pc.loginBody(s.key);
     assert.equal((await pc.raw('POST', '/v1/auth/login', body)).status, 200);
     assert.equal((await pc.raw('POST', '/v1/auth/login', body)).body.error, 'expired');
     // The learner signs for the server they believe they talk to.
     const thief = await s.open(), stolen = await thief.begin('login');
     const passed = s.key.get(thief.chal('login', stolen, 'cisa-ai-evil.example'));
-    assert.equal((await thief.raw('POST', '/v1/auth/login', JSON.stringify({ nonce: stolen, password: GOOD, credential: passed }))).body.error, 'login');
+    assert.equal((await thief.raw('POST', '/v1/auth/login', JSON.stringify({ nonce: stolen, key: thief.jwk, password: GOOD, credential: passed }))).body.error, 'login');
     // A challenge made for one browser does not open another.
     const n2 = await thief.begin('login');
-    assert.equal((await thief.raw('POST', '/v1/auth/login', JSON.stringify({ nonce: n2, password: GOOD, credential: s.key.get(pc.chal('login', n2)) }))).body.error, 'login');
+    assert.equal((await thief.raw('POST', '/v1/auth/login', JSON.stringify({ nonce: n2, key: thief.jwk, password: GOOD, credential: s.key.get(pc.chal('login', n2)) }))).body.error, 'login');
+    // A ticket belongs to the key it was made for, and to its purpose.
+    const n3 = await pc.begin('login');
+    assert.equal((await thief.raw('POST', '/v1/auth/login', JSON.stringify({ nonce: n3, key: thief.jwk, password: GOOD, credential: s.key.get(thief.chal('login', n3)) }))).body.error, 'expired');
+    assert.equal((await pc.raw('POST', '/v1/auth/setup', JSON.stringify({ nonce: n3, key: pc.jwk, code: CODE, password: GOOD, credential: {} }))).body.error, 'expired');
   } finally { s.close(); }
 });
 
 test('every AI route refuses a request that is unsigned, altered, repeated, stale or from another site', async () => {
   const s = await ready();
   try {
-    const { phone } = s, stranger = await s.open(), body = JSON.stringify({ kind: 'ask', lang: 'yue', messages: [{ role: 'user', text: 'hi' }] });
-    const routes = [['GET', '/v1/me'], ['POST', '/v1/tutor'], ['POST', '/v1/make'], ['POST', '/v1/transcribe'], ['POST', '/v1/listen'], ['POST', '/v1/check'], ['GET', '/v1/vault'], ['PUT', '/v1/vault/a'],
+    const { phone } = s, stranger = await s.open(), body = JSON.stringify({ id: 'job-12345678', kind: 'ask', lang: 'yue', messages: [{ role: 'user', text: 'hi' }] });
+    const routes = [['GET', '/v1/me'], ['POST', '/v1/tutor'], ['POST', '/v1/make'], ['POST', '/v1/transcribe'], ['POST', '/v1/listen'], ['POST', '/v1/check'], ['GET', '/v1/vault'], ['PUT', '/v1/vault/a'], ['GET', '/v1/job/job-12345678'],
       ['DELETE', '/v1/vault/a'], ['POST', '/v1/auth/add'], ['POST', '/v1/auth/drop'], ['POST', '/v1/auth/password'], ['POST', '/v1/auth/logout'], ['POST', '/v1/auth/stepup']];
+    s.app.auth.strangers.n = 1000;
     for (const [m, p] of routes) {
       assert.equal((await stranger.raw(m, p, m === 'GET' ? undefined : body)).body.error, 'signin', 'unsigned ' + p);
       assert.equal((await stranger.call(m, p, m === 'GET' ? undefined : {})).body.error, 'signin', 'unknown browser ' + p);
@@ -108,7 +113,7 @@ test('only the study site may call, and answers carry no secret', async () => {
     for (const secret of ['sk-secret', 'hash', 'salt', s.key.pair.publicKey.export({ format: 'jwk' }).x]) assert.ok(!all.includes(secret), secret);
     const saved = JSON.stringify([await s.store.get('owner', 'main'), await s.store.list('sessions')]);
     assert.ok(!saved.includes(GOOD));
-    assert.equal((await fetch(s.base + '/healthz')).status, 200);
+    assert.equal((await (await fetch(s.base + '/v1/up')).json()).owner, true);
   } finally { s.close(); }
 });
 
@@ -121,7 +126,7 @@ test('changing the lock asks for both again, and ends other sessions', async () 
     assert.equal((await phone.stepup(key, 'not the password 123')).body.error, 'login');
     assert.equal((await phone.stepup(key)).status, 200);
     const nonce = await phone.begin('add');
-    assert.equal((await phone.call('POST', '/v1/auth/add', { nonce, name: 'Windows Hello', credential: second.create(phone.chal('add', nonce)) })).status, 204);
+    assert.equal((await phone.call('POST', '/v1/auth/add', { nonce, key: phone.jwk, name: 'Windows Hello', credential: second.create(phone.chal('add', nonce)) })).status, 204);
     assert.equal((await phone.call('GET', '/v1/me')).body.passkeys.length, 2);
     assert.equal((await phone.call('POST', '/v1/auth/password', { password: 'a new good password 7' })).status, 204);
     assert.equal((await phone.call('GET', '/v1/me')).status, 200, 'this device stays');
@@ -174,5 +179,120 @@ test('a voice call needs the same proof', async () => {
     assert.equal(got[0].type, 'ready');
     assert.ok(got.some(x => x.type === 'tutor') && got.some(x => x.sound));
     assert.ok((await s.phone.call('GET', '/v1/me')).body.spend.today > 0);
+  } finally { s.close(); }
+});
+
+// ---------- Attacks found in review. Each one worked before it was fixed. ----------
+test('a wrong or used code is refused before the phone makes a passkey that would replace the good one', async () => {
+  const s = await ready();
+  try {
+    const b = await s.open();
+    for (const code of [CODE, 'WRONGWRONGWRONGWRONGWRON', undefined]) {
+      const r = await b.raw('POST', '/v1/auth/begin', JSON.stringify({ key: b.jwk, purpose: 'setup', code }));
+      assert.deepEqual(r.body, { error: 'code' });
+    }
+  } finally { s.close(); }
+});
+test('guesses sent all at once are still counted', async () => {
+  const s = await ready();
+  try {
+    s.app.auth.tries.n = s.app.auth.begins.n = 1000;
+    const bodies = [], b = await s.open();
+    for (let i = 0; i < 20; i++) bodies.push(await b.loginBody(s.key, i < 19 ? 'wrong password ' + i : GOOD));
+    const got = (await Promise.all(bodies.map(x => b.raw('POST', '/v1/auth/login', x)))).map(r => r.body.error || 'in');
+    assert.equal(got.filter(x => x === 'login').length, 6);
+    assert.equal(got.filter(x => x === 'locked').length, 14);
+  } finally { s.close(); }
+});
+test('one signed request works once, even when copies arrive together', async () => {
+  const s = await ready();
+  try {
+    const body = JSON.stringify({ type: 'chat', title: 'x', data: 1 }), proof = await s.phone.proof('PUT', '/v1/vault/abc', body);
+    const got = await Promise.all(Array.from({ length: 12 }, () => s.phone.raw('PUT', '/v1/vault/abc', body, { 'x-cisa-proof': proof })));
+    assert.equal(got.filter(r => r.status === 204).length, 1);
+  } finally { s.close(); }
+});
+test('a request held open does not survive a change of the lock', async () => {
+  const s = await ready();
+  try {
+    const pc = await s.open();
+    await pc.login(s.key); await pc.stepup(s.key);
+    const body = JSON.stringify({ password: 'password of the thief 1' }), proof = await pc.proof('POST', '/v1/auth/password', body), { hostname, port } = new URL(s.base);
+    const answer = new Promise(ok => {
+      const c = net.connect(port, hostname); let got = '';
+      c.on('data', d => { got += d; }); c.on('close', () => ok(got));
+      c.write(`POST /v1/auth/password HTTP/1.1\r\nHost: ${new URL(s.base).host}\r\nOrigin: ${ORIGIN}\r\nX-Cisa-Proof: ${proof}\r\nContent-Length: ${body.length}\r\nConnection: close\r\n\r\n${body.slice(0, 5)}`);
+      setTimeout(() => c.write(body.slice(5)), 700);
+    });
+    await new Promise(r => setTimeout(r, 200));
+    await s.phone.stepup(s.key);
+    assert.equal((await s.phone.call('POST', '/v1/auth/password', { password: 'chosen by the owner 2' })).status, 204);
+    assert.match(await answer, /401[\s\S]*signin/);
+    assert.equal((await s.phone.call('GET', '/v1/me')).status, 200, 'the owner stays in');
+  } finally { s.close(); }
+});
+test('deleting a passkey signs out the device that used it', async () => {
+  const s = await ready();
+  try {
+    const { phone, key } = s, second = new Passkey(), pc = await s.open();
+    await phone.stepup(key);
+    const nonce = await phone.begin('add');
+    await phone.call('POST', '/v1/auth/add', { nonce, key: phone.jwk, name: 'PC', credential: second.create(phone.chal('add', nonce)) });
+    assert.equal((await pc.login(second)).status, 200);
+    assert.equal((await phone.call('POST', '/v1/auth/drop', { id: second.id.toString('base64url') })).status, 204);
+    assert.equal((await pc.call('GET', '/v1/me')).body.error, 'signin');
+    assert.equal((await phone.call('GET', '/v1/me')).status, 200);
+  } finally { s.close(); }
+});
+test('strangers cannot use up the owner\'s chances, and bad proofs stop costing database reads', async () => {
+  const s = await ready();
+  try {
+    const from = (b, ip, path, body) => b.raw('POST', path, body, { 'x-forwarded-for': ip });
+    const b = await s.open(), begin = JSON.stringify({ key: b.jwk, purpose: 'login' });
+    for (let i = 0; i < 200; i++) await from(b, '203.0.113.' + (i % 20), '/v1/auth/begin', begin);
+    const one = []; for (let i = 0; i < 40; i++) one.push((await from(b, '2001:db8:1:2::' + i.toString(16), '/v1/auth/begin', begin)).status);
+    assert.equal(one.filter(x => x === 429).length, 10, 'one IPv6 home counts as one address');
+    assert.equal((await from(b, '198.51.100.7', '/v1/auth/begin', begin)).status, 200, 'the owner is not affected');
+    let reads = 0; const get = s.store.get.bind(s.store); s.store.get = (...a) => { reads++; return get(...a); };
+    for (let i = 0; i < 100; i++) await b.raw('POST', '/v1/make', '{}', { 'x-cisa-proof': await b.proof('POST', '/v1/make', '{}'), 'x-forwarded-for': '203.0.113.99' });
+    assert.ok(reads <= 60, reads + ' reads');
+  } finally { s.close(); }
+});
+const dial = (s, origin = ORIGIN) => new Promise((ok, no) => { const ws = new WebSocket(s.base.replace('http', 'ws') + '/v1/voice', { origin }); ws.on('open', () => ok(ws)); ws.on('error', no); });
+const first = async (b, x = {}) => { const start = JSON.stringify({ mode: 'free', lang: 'yue', voice: 'marin', ...x }); return JSON.stringify({ start, proof: await b.proof('WS', '/v1/voice', start) }); };
+const soon = async f => { for (let i = 0; i < 60; i++) { if (f()) return true; await new Promise(r => setTimeout(r, 25)); } return false; };
+test('calls dropped while they connect give their place back and never reach OpenAI', async () => {
+  const s = await ready(), get = s.store.get.bind(s.store);
+  try {
+    s.store.get = async (...a) => { await new Promise(r => setTimeout(r, 40)); return get(...a); };
+    for (let i = 0; i < 3; i++) { const ws = await dial(s); ws.send(await first(s.phone)); setTimeout(() => ws.terminate(), 20); await new Promise(r => ws.on('close', r)); }
+    await new Promise(r => setTimeout(r, 400));
+    assert.equal(s.openai.seen.filter(x => x.ws).length, 0);
+    const ws = await dial(s), got = []; ws.on('message', (d, bin) => bin || got.push(JSON.parse(d)));
+    ws.send(await first(s.phone));
+    assert.ok(await soon(() => got.some(x => x.type === 'ready')));
+    ws.terminate();
+  } finally { s.close(); }
+});
+test('ten calls opened together become two', async () => {
+  const s = await ready();
+  try {
+    const all = await Promise.all([1, 2, 3].map(() => dial(s))), got = [];
+    all.forEach(ws => ws.on('message', (d, bin) => bin || got.push(JSON.parse(d))));
+    await assert.rejects(dial(s), 'a fourth unsigned socket from one address');
+    await Promise.all(all.map(async ws => ws.send(await first(s.phone))));
+    assert.ok(await soon(() => got.some(x => x.error === 'voice_busy')));
+    assert.equal(got.filter(x => x.type === 'ready').length, 2);
+  } finally { s.close(); }
+});
+test('signing out ends a running call', { timeout: 20_000 }, async () => {
+  const s = await ready();
+  try {
+    const ws = await dial(s), got = []; ws.on('message', (d, bin) => bin || got.push(JSON.parse(d)));
+    ws.send(await first(s.phone)); await soon(() => got.some(x => x.type === 'ready'));
+    await s.phone.call('POST', '/v1/auth/logout', { all: true });
+    await new Promise(r => ws.on('close', r));
+    assert.equal(got.at(-1).error, 'signin');
+    assert.ok(await soon(() => !s.openai.seen.sockets.size), 'and the line to OpenAI');
   } finally { s.close(); }
 });

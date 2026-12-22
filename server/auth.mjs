@@ -10,7 +10,11 @@
 // be exported and signs every request with it, so there is no token to steal.
 // The passkey signs a challenge that contains that key and the name of this
 // server, so a look-alike server cannot pass a sign-in on to the real one.
-import { createHash, randomBytes, scrypt, timingSafeEqual, webcrypto } from 'node:crypto';
+//
+// What this cannot stop: every page under the same address (here all projects
+// of one GitHub account) shares the browser's storage and could use the session
+// while it lasts.
+import { createHash, createHmac, randomBytes, scrypt, timingSafeEqual, webcrypto } from 'node:crypto';
 import { promisify } from 'node:util';
 import { verifyAuthenticationResponse, verifyRegistrationResponse } from '@simplewebauthn/server';
 import { Fail } from './fail.mjs';
@@ -55,30 +59,42 @@ async function passwordMatches(password, saved) {
   return same(Buffer.from(hash, 'base64url'), Buffer.from(saved.hash, 'base64url'));
 }
 
+/** One name per home connection: a household has a whole IPv6 /64 to itself. */
+export function address(ip) {
+  const v4 = /(?:^|:)(\d+\.\d+\.\d+\.\d+)$/.exec(ip)?.[1];
+  if (v4 || !ip.includes(':')) return v4 || ip;
+  const [head, tail] = ip.split('%')[0].split('::'), a = head ? head.split(':') : [], b = tail ? tail.split(':') : [];
+  const all = tail === undefined ? a : [...a, ...Array(Math.max(0, 8 - a.length - b.length)).fill('0'), ...b];
+  return all.slice(0, 4).map(x => x.replace(/^0+(?=.)/, '').toLowerCase()).join(':');
+}
+
 /** At most `n` events per `ms` for each name. */
 export class Limit {
   constructor(n, ms, now) { Object.assign(this, { n, ms, now, seen: new Map() }); }
-  hit(name) {
-    const t = this.now(), list = (this.seen.get(name) || []).filter(x => t - x < this.ms);
-    if (list.length >= this.n) throw new Fail(429, 'slow_down');
-    list.push(t);
-    this.seen.set(name, list);
-    if (this.seen.size > 5000) this.seen.delete(this.seen.keys().next().value);
+  #recent(name) { const t = this.now(); return (this.seen.get(name) || []).filter(x => t - x < this.ms); }
+  check(name) { if (this.#recent(name).length >= this.n) throw new Fail(429, 'slow_down'); }
+  add(name) {
+    const list = [...this.#recent(name), this.now()];
+    this.seen.delete(name);
+    this.seen.set(name, list.slice(-this.n));
+    if (this.seen.size > 20_000) this.seen.delete(this.seen.keys().next().value);
   }
+  hit(name) { this.check(name); this.add(name); }
 }
 
 export class Auth {
-  #pending = new Map();
   #used = new Map();
   #wrong = [];
   #busy = Promise.resolve();
 
-  constructor({ store, origin, setupHash = '', setupUntil = 0, now = Date.now }) {
-    Object.assign(this, { store, origin, rpID: new URL(origin).hostname, setupHash, setupUntil, now });
-    this.begins = new Limit(20, MINUTE, now);
-    this.allBegins = new Limit(120, MINUTE, now);
+  /** `secret` signs the sign-in tickets. It only has to stay the same for a few minutes. */
+  constructor({ store, origin, setupHash = '', setupUntil = 0, secret = randomBytes(32), now = Date.now }) {
+    Object.assign(this, { store, origin, rpID: new URL(origin).hostname, setupHash, setupUntil, secret, now });
+    // Every limit is per address. A shared one would let a stranger use it up.
+    this.begins = new Limit(30, MINUTE, now);
     this.tries = new Limit(10, MINUTE, now);
-    this.setups = new Limit(10, 10 * MINUTE, now);
+    this.setups = new Limit(20, 10 * MINUTE, now);
+    this.strangers = new Limit(60, MINUTE, now);
   }
   owner() { return this.store.get('owner', 'main'); }
 
@@ -89,20 +105,35 @@ export class Auth {
     return next;
   }
 
-  async begin({ key, purpose }, host, ip) {
-    this.begins.hit(ip);
-    this.allBegins.hit('all');
+  // A ticket carries its own proof, so a stranger cannot fill any memory with them.
+  #seal(purpose, thumb, t, salt) { return createHmac('sha256', this.secret).update(['ticket', purpose, thumb, t, salt].join('|')).digest('base64url'); }
+  async begin({ key, purpose, code }, host, ip) {
     if (!PURPOSES.includes(purpose)) throw new Fail(400, 'bad_request');
-    const thumb = thumbprint(key), nonce = b64(randomBytes(24)), t = this.now();
-    for (const [n, p] of this.#pending) if (p.until < t || this.#pending.size > 400) this.#pending.delete(n);
-    this.#pending.set(nonce, { thumb, purpose, key: { kty: 'EC', crv: 'P-256', x: key.x, y: key.y }, until: t + PENDING });
-    return { nonce, now: t, owner: !!(await this.owner()) };
+    const thumb = thumbprint(key), t = this.now(), salt = b64(randomBytes(12));
+    this.begins.hit(address(ip));
+    const owner = await this.owner();
+    // Checked before the phone makes a passkey: a new one would replace a working one.
+    if (purpose === 'setup') { this.setups.hit(address(ip)); this.#code(code, owner); }
+    return { nonce: [t, salt, this.#seal(purpose, thumb, t, salt)].join('~'), now: t, owner: !!owner };
   }
-  #take(nonce, purpose, thumb) {
-    const p = typeof nonce === 'string' && this.#pending.get(nonce);
-    this.#pending.delete(nonce);
-    if (!p || p.until < this.now() || p.purpose !== purpose || (thumb && p.thumb !== thumb)) throw new Fail(400, 'expired');
-    return p;
+  #take({ nonce, key }, purpose, thumb) {
+    const [t, salt, seal, ...rest] = String(nonce).split('~'), mine = thumbprint(key), now = this.now();
+    if (rest.length || !/^\d{13}$/.test(t) || !/^[\w-]{16}$/.test(salt) || !/^[\w-]{43}$/.test(seal) || (thumb && thumb !== mine) ||
+      !same(Buffer.from(seal), Buffer.from(this.#seal(purpose, mine, t, salt))) || now - t > PENDING || !this.#once(nonce, +t + PENDING)) throw new Fail(400, 'expired');
+    return { thumb: mine, purpose, key: { kty: 'EC', crv: 'P-256', x: key.x, y: key.y } };
+  }
+  /** True the first time only. */
+  #once(name, until) {
+    const t = this.now();
+    if (this.#used.size > 2000) for (const [n, u] of this.#used) if (u < t) this.#used.delete(n);
+    if (this.#used.has(name)) return false;
+    this.#used.set(name, until);
+    return true;
+  }
+  #code(code, owner) {
+    const given = sha(text(code, 200).replace(/[\s-]/g, '').toUpperCase());
+    if (!/^[0-9a-f]{64}$/.test(this.setupHash) || !same(given, Buffer.from(this.setupHash, 'hex')) || this.now() > this.setupUntil || owner?.setup === this.setupHash)
+      throw new Fail(403, 'code');
   }
 
   async #newPasskey(p, nonce, host, credential, name) {
@@ -140,13 +171,14 @@ export class Auth {
     const key = await this.#checkPasskey(p, nonce, host, credential, owner);
     if (!key) throw new Fail(401, 'login');
     const t = this.now();
-    this.#wrong = this.#wrong.filter(x => t - x < LOCK);
-    if (this.#wrong.length >= MAX_WRONG) throw new Fail(429, 'locked');
-    if (!(await this.#queue(() => passwordMatches(password, owner.password)))) {
-      this.#wrong.push(t);
-      throw new Fail(401, 'login');
-    }
-    this.#wrong = [];
+    // Counting and checking happen in one turn of the queue, so guesses sent together do not slip past.
+    await this.#queue(async () => {
+      const now = this.now();
+      this.#wrong = this.#wrong.filter(x => now - x < LOCK);
+      if (this.#wrong.length >= MAX_WRONG) throw new Fail(429, 'locked');
+      if (!(await passwordMatches(password, owner.password))) { this.#wrong.push(now); throw new Fail(401, 'login'); }
+      this.#wrong = [];
+    });
     return this.store.tx(async tx => {
       const now = await tx.get('owner', 'main'), saved = now?.passkeys.find(k => k.id === key.id);
       if (!saved || now.epoch !== owner.epoch) throw new Fail(401, 'login');
@@ -156,18 +188,16 @@ export class Auth {
       return now;
     });
   }
-  async #start(p, owner, device) {
+  async #start(p, owner, device, passkey) {
     const t = this.now();
-    await this.store.set('sessions', p.thumb, { key: p.key, name: text(device, 60) || '未命名裝置', at: t, until: t + SESSION, epoch: owner.epoch });
+    await this.store.set('sessions', p.thumb, { key: p.key, name: text(device, 60) || '未命名裝置', at: t, until: t + SESSION, epoch: owner.epoch, passkey });
     return { thumb: p.thumb, until: t + SESSION };
   }
 
   async setup(body, host, ip) {
-    this.setups.hit(ip);
-    const p = this.#take(body.nonce, 'setup');
-    const code = sha(text(body.code, 200).replace(/[\s-]/g, '').toUpperCase());
-    if (!/^[0-9a-f]{64}$/.test(this.setupHash) || !same(code, Buffer.from(this.setupHash, 'hex')) || this.now() > this.setupUntil)
-      throw new Fail(403, 'code');
+    this.setups.hit(address(ip));
+    const p = this.#take(body, 'setup');
+    this.#code(body.code, await this.owner());
     const problem = passwordProblem(body.password);
     if (problem) throw new Fail(422, 'password_' + problem);
     const passkey = await this.#newPasskey(p, body.nonce, host, body.credential, body.device);
@@ -180,41 +210,45 @@ export class Auth {
       tx.set('owner', 'main', next);
       return next;
     });
-    return this.#start(p, owner, body.device);
+    return this.#start(p, owner, body.device, passkey.id);
   }
   async login(body, host, ip) {
-    this.tries.hit(ip);
-    const p = this.#take(body.nonce, 'login');
-    return this.#start(p, await this.#both(p, body, host), body.device);
+    this.tries.hit(address(ip));
+    const p = this.#take(body, 'login');
+    return this.#start(p, await this.#both(p, body, host), body.device, body.credential.id);
   }
 
-  /** Checks who is asking. The signature is checked by `sealed` once the body is known. */
-  async session(proof, { method, path, host }) {
-    const [v, thumb, ts, nonce, sig, ...rest] = String(proof || '').split('.');
-    if (v !== 'v1' || rest.length || !/^[\w-]{43}$/.test(thumb) || !/^\d{13}$/.test(ts) || !/^[\w-]{16,64}$/.test(nonce) || !/^[\w-]{86}$/.test(sig))
-      throw new Fail(401, 'signin');
+  /** Whether a session is still good. Used again while a long call is open. */
+  async valid(thumb) {
     const s = await this.store.get('sessions', thumb), owner = s && (await this.owner());
-    const t = this.now();
-    if (!s || !owner || s.epoch !== owner.epoch || s.until < t) throw new Fail(401, 'signin');
+    return s && owner && s.epoch === owner.epoch && s.until >= this.now() ? { ...s, owner } : null;
+  }
+  /** Checks who is asking. The signature is checked by `sealed` once the body is known. */
+  async session(proof, { method, path, host }, ip) {
+    const from = address(ip), refuse = () => { this.strangers.add(from); throw new Fail(401, 'signin'); };
+    // Someone who keeps sending bad proofs no longer costs a database read.
+    this.strangers.check(from);
+    const [v, thumb, ts, nonce, sig, ...rest] = String(proof || '').split('.');
+    if (v !== 'v1' || rest.length || !/^[\w-]{43}$/.test(thumb) || !/^\d{13}$/.test(ts) || !/^[\w-]{16,64}$/.test(nonce) || !/^[\w-]{86}$/.test(sig)) refuse();
+    const found = await this.valid(thumb), t = this.now();
+    if (!found) refuse();
     if (Math.abs(t - ts) > SKEW) throw new Fail(401, 'clock', { now: t });
-    for (const [n, until] of this.#used) { if (until > t) break; this.#used.delete(n); }
-    const once = thumb + nonce;
-    if (this.#used.has(once)) throw new Fail(401, 'signin');
-    return {
-      thumb, ...s, owner,
-      sealed: async body => {
-        const key = await webcrypto.subtle.importKey('jwk', { ...s.key, ext: true }, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
-        const said = Buffer.from(proofText(method, path, host, ts, nonce, sha(body).toString('hex')));
-        if (this.#used.has(once) || !(await webcrypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, Buffer.from(sig, 'base64url'), said)))
-          throw new Fail(401, 'signin');
-        this.#used.set(once, this.now() + 2 * SKEW);
-      },
+    const session = { thumb, ...found };
+    session.sealed = async body => {
+      const key = await webcrypto.subtle.importKey('jwk', { ...found.key, ext: true }, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+      const said = Buffer.from(proofText(method, path, host, ts, nonce, sha(body).toString('hex')));
+      if (!(await webcrypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, Buffer.from(sig, 'base64url'), said))) refuse();
+      // The body may have taken a while. The lock can have changed meanwhile.
+      const still = await this.valid(thumb);
+      if (!still || !this.#once(thumb + nonce, this.now() + 2 * SKEW)) refuse();
+      Object.assign(session, still);
     };
+    return session;
   }
 
   // Changing the lock asks for the passkey and the password again.
   async stepup(session, body, host) {
-    const p = this.#take(body.nonce, 'stepup', session.thumb);
+    const p = this.#take(body, 'stepup', session.thumb);
     await this.#both(p, body, host);
     await this.store.tx(async tx => {
       const s = await tx.get('sessions', session.thumb);
@@ -223,9 +257,10 @@ export class Auth {
     return { sudo: this.now() + SUDO };
   }
   #sudo(session) { if (!(session.sudo > this.now())) throw new Fail(403, 'confirm'); }
-  #change(edit) {
+  #change(session, edit) {
     return this.store.tx(async tx => {
       const owner = await tx.get('owner', 'main');
+      if (owner?.epoch !== session.epoch) throw new Fail(401, 'signin');
       const result = edit(owner);
       tx.set('owner', 'main', owner);
       return result;
@@ -233,19 +268,21 @@ export class Auth {
   }
   async addPasskey(session, body, host) {
     this.#sudo(session);
-    const p = this.#take(body.nonce, 'add', session.thumb);
+    const p = this.#take(body, 'add', session.thumb);
     const key = await this.#newPasskey(p, body.nonce, host, body.credential, body.name);
-    await this.#change(owner => {
+    await this.#change(session, owner => {
       if (owner.passkeys.length >= 8) throw new Fail(409, 'too_many');
       owner.passkeys = [...owner.passkeys.filter(k => k.id !== key.id), key];
     });
   }
   async dropPasskey(session, { id }) {
     this.#sudo(session);
-    await this.#change(owner => {
+    await this.#change(session, owner => {
       if (owner.passkeys.length < 2) throw new Fail(409, 'last_passkey');
       owner.passkeys = owner.passkeys.filter(k => k.id !== id);
     });
+    // A lost device is signed out together with its passkey.
+    for (const s of await this.store.list('sessions', ['passkey'])) if (s.passkey === id && s.id !== session.thumb) await this.store.del('sessions', s.id);
   }
   async setPassword(session, { password }) {
     this.#sudo(session);
@@ -256,7 +293,7 @@ export class Auth {
   }
   /** Ends every session. The one that asked may stay. */
   async #newEpoch(session, edit = () => {}, stay = true) {
-    const epoch = await this.#change(owner => { edit(owner); return (owner.epoch = b64(randomBytes(9))); });
+    const epoch = await this.#change(session, owner => { edit(owner); return (owner.epoch = b64(randomBytes(9))); });
     for (const { id } of await this.store.list('sessions', ['until'])) if (!stay || id !== session.thumb) await this.store.del('sessions', id);
     if (stay) {
       const { sealed, owner, thumb, sudo, ...doc } = session;
