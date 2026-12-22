@@ -21,6 +21,8 @@
 | `authoring/check.cjs`、`check-ref.cjs` | 内容校验 |
 | `scripts/build-content.cjs` | 生成 `content/`，并给新题写入永久编号 |
 | `scripts/release.cjs` | 更新 `index.html` 的完整性标记和 `sw.js` 的离线清单 |
+| `scripts/readme-table.cjs` | 按题库实际数量更新 `README.md` 的内容表 |
+| `scripts/claude-page.cjs` | 生成 claude.ai 版本，输出到 `dist-claude/` |
 | `scripts/similar.py` | 列出相似的题目，供编辑参考 |
 | `exam.js`、`adaptive.js`、`calendar.js`、`path.js`、`progress.js`、`objectives.js` | 不依赖页面的规则，可在 Node 测试 |
 | `library.js`、`terms.js`、`guide.js`、`topical.js`、`methods.js` | 资料库、译名、对照与计算、新技术专题、例题 |
@@ -47,4 +49,13 @@ for t in app screens offline sync account; do node tests/$t.cjs & done; wait
 - ISACA 会定期更新职业实践分析。每次发布前查看考试内容大纲的生效日期和比例。
 - 考试费用、有效期、重考规定和 2027 年起的持续教育政策，写在 `authoring/ref/path-info.json`，附来源链接和核对日期。
 - 编写期间 `www.isaca.org` 在开发环境无法直接打开，官方资料通过搜索结果核对。下次修改时应对照原页。
-@@NOTES@@
+
+## 5　内容复核记录
+
+- 全部 1,711 题做过两轮盲解：评审只看题干和打乱的选项，看不到答案。第一轮覆盖日常练习首批和整卷共 1,231 题，第二轮改用另一个模型，覆盖全部题目。两轮的选择都与标准答案一致。第一轮的选项位置有规律可循，第二轮改为真随机，所以应以第二轮为准。
+- 第一轮盲解连同作者自查约有 290 条意见，第二轮约 25 条，已逐条处理或写明不采纳的理由。主要是条件不够明确、中英文说法不一致，以及日常练习透露整卷答案。
+- 盲解能发现有歧义的题和错误的答案键，但评审都是 AI 模型，不能代替持证人士审阅，也不能证明难度与真题相当。学员若能举出理由支持另一个选项，应当重新检查该题。
+- 盲解材料用 `KINDS=daily,extra,exam node authoring/review.cjs make 9` 生成，用 `score` 比对。让多位评审同时工作时，每人要用自己的临时目录。第二轮曾因两位评审共用脚本而漏做 315 题，后来补做。
+- 正确选项恰好最长的比例，中文 16%，英文 32%（随机为 25%）。新增题目时留意不要升高。
+- 中文写 元，英文用 $ 加相同数字。撇号在构建时统一。
+- 批量替换中文用词前先看上下文。曾误把「发现时」和「符合约定」拆开替换，已修正。
