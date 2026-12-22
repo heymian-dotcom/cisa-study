@@ -1,0 +1,1510 @@
+{
+ "ISACA_ETHICS": {
+  "badge": "ISACA Ethics",
+  "titleZh": "ISACA 职业道德准则",
+  "titleEn": "ISACA Code of Professional Ethics",
+  "summaryZh": "ISACA 会员和持证人都要遵守的行为准则，共有七项责任，这里按主题分成两组。遇到利益关系、保密要求或不愿公开的重大事实时，用它判断自己应当怎样做。它约束个人，审计部门有什么权限则要看审计章程。",
+  "summaryEn": "The conduct rules for every ISACA member and certification holder, made up of seven duties, grouped here by theme. Turn to them when a personal interest, a confidentiality promise or an awkward fact makes the right course unclear. They bind the individual. What the audit function may do is a matter for the audit charter.",
+  "sections": [
+   {
+    "headingZh": "做工作时的四项责任",
+    "headingEn": "Four duties about the work itself",
+    "items": [
+     {
+      "zh": "支持组织建立信息系统治理和控制方面的准则与程序，并推动大家遵守。审计师自己也要照做，例如不为赶进度借用同事的账户取数。",
+      "en": "Support sound standards and procedures for governing and controlling information systems, and encourage others to follow them. That includes the auditor, who does not borrow a colleague's account to pull data faster."
+     },
+     {
+      "zh": "客观、勤勉、谨慎地工作，遵守专业准则。结论来自证据，交情和奖金都不能影响它。",
+      "en": "Work objectively, diligently and carefully, in line with professional standards. Conclusions come from evidence, whatever the friendships or bonuses involved."
+     },
+     {
+      "zh": "依法为利益相关方服务，保持良好操守，不做有损行业声誉的事。",
+      "en": "Serve stakeholders lawfully, behave with integrity and do nothing that discredits the profession."
+     },
+     {
+      "zh": "保持专业能力，只接有合理把握完成的工作。团队从未审计过控制工厂机器的系统，就要先培训或请专家。",
+      "en": "Stay competent and accept only work you can reasonably expect to complete. A team that has never audited systems that run factory machines needs training or an expert first."
+     }
+    ]
+   },
+   {
+    "headingZh": "对待信息和使用者的三项责任",
+    "headingEn": "Three duties about information and people",
+    "items": [
+     {
+      "zh": "为工作中得到的信息保密，法律要求披露时除外。信息只给有权知道的人，也不能用来谋私利。例如，审计师得知一家上市公司的系统严重失控，不能抢在消息公布前卖出它的股票。",
+      "en": "Keep information learned on the job confidential unless the law requires disclosure. Share it only with people entitled to it and never use it for personal gain. An auditor who learns that a listed company's systems are badly out of control may not sell its shares before the news is out."
+     },
+     {
+      "zh": "把审计结果告诉适当的人，并披露已知的重大事实。某个事实不说出来就会让报告误导读者，就必须说。",
+      "en": "Report results to the appropriate people and disclose the significant facts you know. If leaving a fact out would make the report misleading, it has to go in."
+     },
+     {
+      "zh": "帮助利益相关方了解信息系统的治理、控制和风险，例如向业务主管解释，几个人共用一个账户，出了问题就查不出是谁做的。",
+      "en": "Help stakeholders understand the governance, control and risk of information systems, for example by explaining to a business manager that when several people share an account, nobody can trace who made a change."
+     }
+    ]
+   },
+   {
+    "headingZh": "遇到难题时先做什么",
+    "headingEn": "First steps in hard cases",
+    "items": [
+     {
+      "zh": "与被审计对象有亲属、投资或旧职责的关系，先向审计管理层披露，由审计管理层决定是否换人。",
+      "en": "If a relative, an investment or a former job ties you to the area under audit, disclose it to audit management, who will decide whether to reassign the work."
+     },
+     {
+      "zh": "法院或执法机构索取资料，先交法务和审计管理层确认要求是否有效、涉及哪些资料，再依法提供。",
+      "en": "When a court or law enforcement agency asks for records, bring in legal counsel and audit management to confirm that the demand is valid and what it covers. Then comply as the law requires."
+     },
+     {
+      "zh": "想用 AI 工具处理审计资料，先确认工具已获组织批准，再只输入必需的内容。",
+      "en": "Before giving audit material to an AI tool, confirm that the organization has approved the tool, then enter only what is needed."
+     },
+     {
+      "zh": "违反准则的会员或持证人可能被 ISACA 调查，最终还可能受到纪律处分。",
+      "en": "ISACA may investigate a member or certification holder who breaks the code, and disciplinary action can follow."
+     }
+    ]
+   }
+  ],
+  "noteZh": "考题喜欢让保密和披露看起来互相冲突。先看对方有没有权知道，再看法律有没有要求。常见误选有两种，一是自行向媒体或同行公开，二是以保密为由拒绝法院的有效命令。较好的答案会经过审计管理层和法务处理。",
+  "noteEn": "Questions like to set confidentiality against disclosure. Ask first whether the person is entitled to know, then whether the law requires it. Two tempting wrong answers are going public on your own and refusing a valid court order because the material is confidential. Better answers go through audit management and legal counsel.",
+  "links": [
+   {
+    "label": "ISACA · Code of Professional Ethics",
+    "url": "https://www.isaca.org/code-of-professional-ethics"
+   }
+  ]
+ },
+ "ITAF1001": {
+  "badge": "ITAF 1001",
+  "titleZh": "审计章程",
+  "titleEn": "Audit Charter",
+  "summaryZh": "审计章程是审计职能的授权文件，说明审计部门为什么存在、负责什么、可以查阅什么、向谁交代。审计师被拒绝查阅资料，或与管理层对职责有争议时，先看章程。",
+  "summaryEn": "The charter is the document that authorizes the audit function. It explains why the function exists, what it is responsible for, what it may examine and to whom it answers. Look here first when access is refused or when auditors and management disagree about who does what.",
+  "sections": [
+   {
+    "headingZh": "章程要写清什么",
+    "headingEn": "What the charter covers",
+    "items": [
+     {
+      "zh": "目的：审计职能为组织提供什么，例如对 IT 控制的独立保证和改进建议。",
+      "en": "Purpose: What the function provides, such as independent assurance and advice on IT controls."
+     },
+     {
+      "zh": "职责：审计师负责取证和评价。运行控制、修复缺陷和接受风险由管理层负责。",
+      "en": "Responsibility: Auditors gather evidence and evaluate. Management runs the controls, fixes weaknesses and accepts risk."
+     },
+     {
+      "zh": "权限：审计师可以查阅哪些人员、系统、数据和场所。没有写明，数据库主管就可能以保密为由拒绝提供日志。",
+      "en": "Authority: The people, systems, data and sites auditors may reach. Without this, a database manager could cite confidentiality and withhold the logs."
+     },
+     {
+      "zh": "问责：审计负责人向谁报告、怎样接受评价，以及遵守哪些专业准则。",
+      "en": "Accountability: Whom the head of audit reports to, how the function is evaluated and which professional standards it follows."
+     }
+    ]
+   },
+   {
+    "headingZh": "怎样生效并保持有效",
+    "headingEn": "Putting it into effect and keeping it current",
+    "items": [
+     {
+      "zh": "由负责治理的一方批准，通常是董事会或审计委员会。只有首席信息官（CIO）签字，等于让被审计方决定审计的权限。",
+      "en": "Approval comes from those charged with governance, usually the board or audit committee. A charter signed only by the chief information officer (CIO) lets the audited party set the limits of the audit."
+     },
+     {
+      "zh": "批准后向高级管理层说明，让各部门知道审计师有权查阅。",
+      "en": "Once approved, explain it to senior management so that departments know auditors have a right of access."
+     },
+     {
+      "zh": "定期复核。组织收购公司、改用云服务或扩大审计职责时，也要检查授权是否仍然够用。修改后重新取得批准。",
+      "en": "Review it periodically, and also after an acquisition, a move to the cloud or a wider audit remit. Changes need fresh approval."
+     },
+     {
+      "zh": "章程只对本组织有效。要查阅供应商保管的日志，还要在供应商合同中写明审计权。",
+      "en": "The charter binds only the organization itself. Reaching logs held by a vendor also takes a right-to-audit clause in the vendor contract."
+     }
+    ]
+   },
+   {
+    "headingZh": "与其他文件的分工",
+    "headingEn": "How it differs from other documents",
+    "items": [
+     {
+      "zh": "章程适用于整个审计职能，长期有效。业务约定书只管一次审计，写明目标、范围、时间和交付物。",
+      "en": "The charter covers the whole function and stays in force. An engagement letter covers one audit, with its objectives, scope, timing and deliverables."
+     },
+     {
+      "zh": "外部审计师没有本组织章程的授权，通常靠业务约定书确定权限和责任。",
+      "en": "External auditors are not authorized by the organization's internal charter, so the engagement letter usually defines their access and responsibilities."
+     },
+     {
+      "zh": "今年查哪些系统写在审计计划，怎样测试写在审计方案，谁在何时完成写在项目计划。这些内容都不必放进章程。",
+      "en": "The audit plan says which systems to audit this year, the audit program says how to test them and the project plan says who does it when. None of that belongs in the charter."
+     }
+    ]
+   }
+  ],
+  "noteZh": "问审计师查阅系统的权力来自哪里，答案通常是经董事会或审计委员会批准的章程。常见误选有首席信息官的同意、年度审计计划和业务约定书。章程没有给出所需权限时，应请批准机构修改章程，审计师不能自行扩大解释。",
+  "noteEn": "Asked where an auditor's right of access comes from, choose the charter approved by the board or audit committee. Tempting wrong answers are the CIO's consent, the annual audit plan and an engagement letter. If the charter does not grant the access needed, ask the approving body to amend it instead of stretching its meaning.",
+  "links": [
+   {
+    "label": "ISACA · ITAF, 5th Edition",
+    "url": "https://www.isaca.org/store2/product/WITAF-C"
+   },
+   {
+    "label": "ISACA Journal · ITAF standards list (4th Edition)",
+    "url": "https://www.isaca.org/resources/isaca-journal/issues/2020/volume-6/standards-guidelines-tools-and-techniques"
+   }
+  ]
+ },
+ "ITAF1002": {
+  "badge": "ITAF 1002",
+  "titleZh": "组织独立性",
+  "titleEn": "Organizational Independence",
+  "summaryZh": "审计职能要放在不受被审计方控制的位置。检查审计部门向谁报告、谁决定预算和任免，或考虑能否承接一项额外工作时，使用这份准则。",
+  "summaryEn": "The audit function has to sit where the people it audits cannot control it. Use this standard to check reporting lines and who decides budgets and appointments, and to decide whether audit can take on an extra task.",
+  "sections": [
+   {
+    "headingZh": "独立的组织安排",
+    "headingEn": "Arrangements that protect independence",
+    "items": [
+     {
+      "zh": "职能上向审计委员会或董事会报告，由它批准章程、审计计划、预算和审计负责人的任免。",
+      "en": "Functionally, audit reports to the audit committee or board, which approves the charter, the audit plan, the budget and the appointment or removal of the head of audit."
+     },
+     {
+      "zh": "行政上可以向首席执行官报告，处理差旅、办公室等日常事务。这条线不能用来改动审计范围或结论。",
+      "en": "Administratively, audit may report to the chief executive for everyday matters such as travel and office space. That line must not be used to change scope or conclusions."
+     },
+     {
+      "zh": "审计负责人能够直接联系审计委员会，不必先经被审计的高管同意。",
+      "en": "The head of audit can go straight to the audit committee without clearing it with the executives being audited."
+     },
+     {
+      "zh": "结构合理时，压力仍可能出现。首席信息官（CIO）若暗示报告会影响明年的预算，审计负责人应向审计委员会反映。",
+      "en": "Pressure can arise even with a sound structure. If the chief information officer (CIO) hints that a report will affect next year's budget, the head of audit should tell the audit committee."
+     }
+    ]
+   },
+   {
+    "headingZh": "额外工作能不能接",
+    "headingEn": "Taking on work outside the audit",
+    "items": [
+     {
+      "zh": "替管理层做决定会损害独立性，例如批准防火墙规则、选定供应商或接受风险。",
+      "en": "Making decisions for management impairs independence. Examples are approving firewall rules, choosing a vendor and accepting risk."
+     },
+     {
+      "zh": "负责设计、实施或维护内部控制，也会损害独立性，因为审计职能日后要评价自己做过的工作。",
+      "en": "Taking responsibility for designing, implementing or maintaining controls impairs it as well, because audit would later evaluate its own work."
+     },
+     {
+      "zh": "一般的建议可以提供，例如解释控制要求或指出设计缺口。管理层必须自己决定并承担结果。",
+      "en": "Routine advice is fine, such as explaining a control requirement or pointing out a design gap, as long as management makes the decision and owns the result."
+     },
+     {
+      "zh": "承接咨询工作前，书面说明双方角色，并评估日后还能不能审计这个领域。",
+      "en": "Before accepting advisory work, put each side's role in writing and consider whether audit could still audit the area later."
+     }
+    ]
+   },
+   {
+    "headingZh": "独立性受损时",
+    "headingEn": "When independence is impaired",
+    "items": [
+     {
+      "zh": "事实上受损要处理，外界看来受损也要处理。读者有理由怀疑审计受人左右，报告就会失去可信度。",
+      "en": "Deal with impairment in appearance as well as in fact. A report loses its value once readers have reason to think someone steered the audit."
+     },
+     {
+      "zh": "及早向适当的人披露原因和影响，通常是审计委员会。",
+      "en": "Disclose the cause and effect early to the appropriate party, usually the audit committee."
+     },
+     {
+      "zh": "能避开就避开，例如请外部机构审计。避不开时加强复核，并在报告中说明。",
+      "en": "Remove the conflict where possible, for example by having an outside firm do the audit. Where that is not possible, strengthen the review and disclose the impairment in the report."
+     }
+    ]
+   }
+  ],
+  "noteZh": "看到审计组向首席信息官汇报，应选改变报告关系，或向审计委员会披露。常见误选是换一位更有经验的审计师，个人能力补不了组织位置上的缺陷。另一个误选是审计师不得参加任何项目会议。出席和建议没有问题，批准和投票才有问题。",
+  "noteEn": "When the audit team reports to the CIO, look for an answer that changes the reporting line or discloses the problem to the audit committee. Assigning a more experienced auditor is a common wrong choice, since personal skill cannot repair a structural flaw. So is keeping auditors out of every project meeting. Attending and advising are acceptable. Approving and voting are not.",
+  "links": [
+   {
+    "label": "ISACA · An ITAF Approach to IT Audit Advisory Services",
+    "url": "https://www.isaca.org/resources/white-papers/an-itaf-approach-to-it-audit-advisory-services"
+   },
+   {
+    "label": "ISACA · ITAF, 5th Edition",
+    "url": "https://www.isaca.org/store2/product/WITAF-C"
+   }
+  ]
+ },
+ "ITAF1003": {
+  "badge": "ITAF 1003",
+  "titleZh": "审计师客观性",
+  "titleEn": "Auditor Objectivity",
+  "summaryZh": "审计师作判断时，不能受利益、关系、偏见或旧职责影响。派工之前、工作中出现新关系时，以及形成结论时，都要检查这一点。",
+  "summaryEn": "An auditor's judgment must not be swayed by interests, relationships, bias or past duties. Check this when assigning staff, when a new relationship comes to light and when conclusions are being formed.",
+  "sections": [
+   {
+    "headingZh": "常见的威胁",
+    "headingEn": "Common threats",
+    "items": [
+     {
+      "zh": "检查自己的工作：审计师去年设置了单点登录（用一个账户进入多个系统），今年又去审计它。",
+      "en": "Reviewing your own work: Last year the auditor set up single sign-on, which lets users reach several systems with one account. This year the same person is assigned to audit it."
+     },
+     {
+      "zh": "经济利益：审计师持有供应商的股份，或奖金取决于被审计项目能否按时上线。",
+      "en": "Financial interest: The auditor owns shares in the vendor or has a bonus that depends on the audited project going live on time."
+     },
+     {
+      "zh": "个人关系：配偶、好友或旧上司负责被审计的系统。",
+      "en": "Personal relationships: A spouse, close friend or former boss is in charge of the system under audit."
+     },
+     {
+      "zh": "过于熟悉：连续多年审计同一个团队，容易接受“一向都是这样做”的解释。",
+      "en": "Familiarity: After years of auditing the same team, it is easy to accept “we have always done it this way.”"
+     },
+     {
+      "zh": "先入为主：上次发现很多问题，就认定这次也一样差。",
+      "en": "Preconceptions: The last audit found many problems, so the auditor assumes this one will too."
+     }
+    ]
+   },
+   {
+    "headingZh": "怎样保护判断",
+    "headingEn": "Protecting judgment",
+    "items": [
+     {
+      "zh": "派工前请组员申报利益和关系，项目中情况有变再申报一次。",
+      "en": "Have team members declare interests and relationships before assignment, and again if anything changes during the audit."
+     },
+     {
+      "zh": "由审计管理层决定换人、调整分工或加强复核。当事人自己认为没有影响，并不足够。",
+      "en": "Audit management decides whether to reassign, split the work differently or add review. The auditor's own belief that there is no effect is not enough."
+     },
+     {
+      "zh": "定期轮换长期负责同一领域的人员。",
+      "en": "Rotate staff who have covered the same area for a long time."
+     },
+     {
+      "zh": "由没有编制底稿的人复核，确认结论能从证据得出。",
+      "en": "Have someone who did not prepare the working papers confirm that the conclusions follow from the evidence."
+     },
+     {
+      "zh": "影响无法消除时，向有关方面披露，并在报告中说明。",
+      "en": "If a threat cannot be removed, disclose it to the relevant parties and state it in the report."
+     }
+    ]
+   },
+   {
+    "headingZh": "参与系统开发时的界线",
+    "headingEn": "Where the line falls in system development",
+    "items": [
+     {
+      "zh": "审计师可以指出缺少日志、解释职责分离的要求，或评价测试计划是否足够。",
+      "en": "An auditor may point out missing logs, explain why duties need to be separated or assess whether the test plan is adequate."
+     },
+     {
+      "zh": "审计师不应替项目组选定方案、编写正式使用的程序或签字批准上线。",
+      "en": "An auditor should not choose the solution for the project team, write code for live use or sign off on go-live."
+     },
+     {
+      "zh": "审计师设计过对账程序，日后就应由别人审计这部分。",
+      "en": "If an auditor designed the reconciliation routine, someone else should audit that part later."
+     }
+    ]
+   }
+  ],
+  "noteZh": "先看问题出在哪里。审计部门受制于被审计方，属于组织独立性。某位审计师有利益、关系或旧职责，属于个人客观性。发现个人威胁后，第一步通常是向审计管理层披露。常见误选是凭专业判断继续工作，或没有告诉任何人就自行退出。",
+  "noteEn": "Locate the problem first. If the department is under the control of the people it audits, the issue is organizational independence. If one auditor has an interest, a relationship or past duties, the issue is personal objectivity. The first step with a personal threat is usually to disclose it to audit management. Common wrong answers are carrying on with professional judgment and quietly stepping aside without telling anyone.",
+  "links": [
+   {
+    "label": "ISACA · An ITAF Approach to IT Audit Advisory Services",
+    "url": "https://www.isaca.org/resources/white-papers/an-itaf-approach-to-it-audit-advisory-services"
+   },
+   {
+    "label": "ISACA · ITAF, 5th Edition",
+    "url": "https://www.isaca.org/store2/product/WITAF-C"
+   }
+  ]
+ },
+ "ITAF1004": {
+  "badge": "ITAF 1004",
+  "titleZh": "合理预期",
+  "titleEn": "Reasonable Expectation",
+  "summaryZh": "接受或开始一项审计前，先判断能不能按准则完成，并得出有依据的结论。范围太窄、资料拿不到或管理层不配合时，用这份准则决定下一步。",
+  "summaryEn": "Before accepting or starting an audit, judge whether it can be done to professional standards and lead to a supportable conclusion. This standard guides the next step when scope is too narrow, information is out of reach or management will not cooperate.",
+  "sections": [
+   {
+    "headingZh": "开工前确认四件事",
+    "headingEn": "Four things to confirm before starting",
+    "items": [
+     {
+      "zh": "时间、人手和技能与审计目标相称，工作可以按专业准则完成。",
+      "en": "Time, staff and skills match the objective, so the work can be done to professional standards."
+     },
+     {
+      "zh": "范围足以回答目标。目标是评价客户数据的保护，范围却只有公司网站，没有包括存放数据的云数据库，就得不出结论。",
+      "en": "Scope is wide enough to meet the objective. If the aim is to evaluate how customer data is protected but the scope covers only the public website and leaves out the cloud database that holds the data, no conclusion is possible."
+     },
+     {
+      "zh": "评价标准合适，证据也拿得到。日志只保留 30 天，就要提早请对方保留。",
+      "en": "The criteria are suitable and the evidence can be obtained. If logs are kept for only 30 days, ask early for them to be preserved."
+     },
+     {
+      "zh": "管理层明白自己的责任，会及时提供完整、相关的资料，并安排人员配合。",
+      "en": "Management understands its responsibilities, including supplying complete and relevant information on time and making staff available."
+     }
+    ]
+   },
+   {
+    "headingZh": "工作中遇到限制",
+    "headingEn": "When limits appear along the way",
+    "items": [
+     {
+      "zh": "先问清原因，再找替代证据。云服务商不让客户进入机房，可以改看独立审计师出具的报告。",
+      "en": "Find out why, then look for other evidence. If a cloud provider does not let customers into its data center, an independent auditor's report may serve instead."
+     },
+     {
+      "zh": "替代证据不够，就与审计管理层和被审计方商量延期、扩大范围或修改目标。",
+      "en": "If that is not enough, discuss with audit management and the audited unit whether to extend the timetable, widen the scope or change the objective."
+     },
+     {
+      "zh": "限制仍然影响结论，要在报告中写明什么没有查，以及影响有多大。",
+      "en": "If the limitation still affects the conclusion, the report says what was not examined and how much it matters."
+     },
+     {
+      "zh": "限制重大而且影响广泛，审计师可能无法表示意见。开工前已经知道会这样，就应考虑不承接。",
+      "en": "A limitation that is both material and pervasive may lead to a disclaimer of opinion. If that is already clear before the work starts, consider declining it."
+     }
+    ]
+   }
+  ],
+  "noteZh": "题目写着“一周内交报告”“不能查看生产系统”等条件时，通常在考能否承接，或怎样处理范围限制。先沟通并调整，沟通不成再考虑拒绝。常见误选是照原计划开工，最后加一句免责说明。“合理”也不等于保证查出所有问题。",
+  "noteEn": "Conditions such as “report due in one week” or “no access to the production system” usually signal a question about accepting the work or handling a scope limitation. Talk and adjust first, and decline only if that fails. Starting as planned and adding a disclaimer at the end is a common wrong choice. “Reasonable” does not mean a guarantee that every problem will be found.",
+  "links": [
+   {
+    "label": "ISACA · ITAF, 5th Edition",
+    "url": "https://www.isaca.org/store2/product/WITAF-C"
+   },
+   {
+    "label": "ISACA Support · ITAF FAQs",
+    "url": "https://support.isaca.org/s/article/ITAF-FAQs"
+   }
+  ]
+ },
+ "ITAF1005": {
+  "badge": "ITAF 1005",
+  "titleZh": "应有的职业谨慎",
+  "titleEn": "Due Professional Care",
+  "summaryZh": "说明审计师做事要细心到什么程度。衡量方法是设想一位合格、谨慎的审计师，在同样情况下会怎样做。从规划到报告都适用。",
+  "summaryEn": "This standard sets how careful an auditor has to be. The test is what a competent, prudent auditor would do in the same situation, and it applies from planning through reporting.",
+  "sections": [
+   {
+    "headingZh": "在工作中怎样体现",
+    "headingEn": "What it looks like in practice",
+    "items": [
+     {
+      "zh": "按风险决定测试多深。付款接口出错会造成大额损失，就多测。会议室预订系统可以少测。",
+      "en": "Let risk set the depth of testing. A payment interface that could cause large losses gets more. A meeting room booking system gets less."
+     },
+     {
+      "zh": "保持职业怀疑，解释要有证据支持。管理员说日志每天有人看，就查看复核记录和处理过的告警。",
+      "en": "Keep professional skepticism and ask for evidence behind explanations. If an administrator says logs are reviewed daily, look at the review records and the alerts that were followed up."
+     },
+     {
+      "zh": "记下重要判断的理由，例如为什么选这几台服务器，或为什么没有采用某份指南。",
+      "en": "Record the reasons for important judgments, such as why certain servers were chosen or why a guideline was not followed."
+     },
+     {
+      "zh": "保护审计资料。项目结束后交回查阅权限，并按规定删除多余的副本。",
+      "en": "Protect audit data. When the audit ends, give up the access and delete extra copies as the rules require."
+     }
+    ]
+   },
+   {
+    "headingZh": "它的限度",
+    "headingEn": "Its limits",
+    "items": [
+     {
+      "zh": "审计提供合理保证，仍可能漏掉错误或舞弊，尤其是多人串通或伪造文件的情况。",
+      "en": "An audit gives reasonable assurance. It can still miss errors or fraud, especially when people collude or forge documents."
+     },
+     {
+      "zh": "投入多少工作要看风险、重要性和成本，不必检查每笔交易。",
+      "en": "The amount of work depends on risk, materiality and cost. There is no duty to check every transaction."
+     },
+     {
+      "zh": "事后发现遗漏，不能单凭结果断定审计师疏忽。要看当时有没有合理规划，有没有追查已出现的异常。",
+      "en": "A problem discovered later does not by itself prove negligence. What counts is whether the work was sensibly planned and whether visible warning signs were pursued."
+     }
+    ]
+   },
+   {
+    "headingZh": "使用工具和 AI 时",
+    "headingEn": "When using tools and AI",
+    "items": [
+     {
+      "zh": "先弄清工具能查什么、会漏什么。漏洞扫描没有报告问题，可能只因为扫描工具没有权限登录服务器。",
+      "en": "Know what a tool covers and what it misses. A clean vulnerability scan may only mean that the scanner could not log in to the server."
+     },
+     {
+      "zh": "先用已知答案的小样本测试脚本，再用于全部数据。",
+      "en": "Try a script on a small sample with known answers before running it on all the data."
+     },
+     {
+      "zh": "核对 AI 写出的摘要、引用和结论。输出有错，责任仍在使用它的审计师。",
+      "en": "Check summaries, citations and conclusions written by AI. The auditor who uses the output is responsible for its errors."
+     }
+    ]
+   }
+  ],
+  "noteZh": "题目说审计后才揭发一宗舞弊，不要马上判定审计师违反准则。关键在于当时有没有警示迹象，以及有没有追查。常见误选是要求审计师保证发现所有舞弊。对方给出合理解释时，正确做法是取得证据印证，既不照单全收，也不认定对方说谎。",
+  "noteEn": "If a fraud surfaces after an audit, do not assume the auditor broke the standard. Look for warning signs that were present and whether they were pursued. A promise to detect all fraud is a common wrong answer. When someone offers a plausible explanation, get evidence for it. Neither accept it at once nor treat the person as dishonest.",
+  "links": [
+   {
+    "label": "ISACA · ITAF, 5th Edition",
+    "url": "https://www.isaca.org/store2/product/WITAF-C"
+   },
+   {
+    "label": "ISACA · Code of Professional Ethics",
+    "url": "https://www.isaca.org/code-of-professional-ethics"
+   }
+  ]
+ },
+ "ITAF1006": {
+  "badge": "ITAF 1006",
+  "titleZh": "专业胜任能力",
+  "titleEn": "Proficiency",
+  "summaryZh": "审计团队合起来，要具备完成工作所需的知识、技能和经验，并持续更新。编制审计计划、派工和遇到新技术时使用。",
+  "summaryEn": "Between them, the members of an audit team need the knowledge, skills and experience the work calls for, and they need to keep these current. Use this standard when building the audit plan, assigning staff or meeting a new technology.",
+  "sections": [
+   {
+    "headingZh": "判断能力够不够",
+    "headingEn": "Judging whether the team is able",
+    "items": [
+     {
+      "zh": "看整个团队。审计云平台时，一人懂云配置，一人懂供应商合同，可以互补。",
+      "en": "Look at the team as a whole. On a cloud audit, one member who knows cloud settings and another who knows vendor contracts can complement each other."
+     },
+     {
+      "zh": "先列出这次审计需要的技能，再与组员的经验逐项比较，找出缺口。",
+      "en": "List the skills the audit needs and compare them one by one with the team's experience to find the gaps."
+     },
+     {
+      "zh": "除了技术，还要了解业务。不熟悉保险理赔的流程，就看不出系统里哪个参数会影响赔款。",
+      "en": "Business knowledge counts as well as technical skill. Someone unfamiliar with insurance claims will not see which system setting changes a payout."
+     },
+     {
+      "zh": "新手可以参与，但任务要与经验相配，并由有经验的人督导。",
+      "en": "Newcomers can take part if their tasks match their experience and an experienced auditor supervises them."
+     }
+    ]
+   },
+   {
+    "headingZh": "补足缺口",
+    "headingEn": "Closing a gap",
+    "items": [
+     {
+      "zh": "时间允许，先培训，或安排有经验的同事一起工作。",
+      "en": "If time allows, train people first or pair them with an experienced colleague."
+     },
+     {
+      "zh": "时间不够，请合格的专家参与，事前评估其能力和独立性，事后复核成果。",
+      "en": "If time is short, bring in a qualified expert. Assess competence and independence beforehand and review the work afterward."
+     },
+     {
+      "zh": "两样都做不到，就缩小范围、改期或不承接，并告诉审计委员会哪项风险暂时没有覆盖。",
+      "en": "If neither is possible, narrow the scope, reschedule or decline the work, and tell the audit committee which risk is left uncovered."
+     },
+     {
+      "zh": "同一类技能反复不足，要列入招聘和长期培训计划。",
+      "en": "A skill that keeps falling short belongs in the hiring and long-term training plans."
+     }
+    ]
+   },
+   {
+    "headingZh": "保持能力",
+    "headingEn": "Staying current",
+    "items": [
+     {
+      "zh": "CISA 持证人每年至少完成 20 学时持续专业教育（CPE），每三年合计至少 120 学时。ISACA 的新 CPE 政策从 2027 年 1 月 1 日起生效，届时以官网公布的要求为准。",
+      "en": "CISA holders complete at least 20 hours of continuing professional education (CPE) each year and at least 120 hours over three years. A new ISACA CPE policy takes effect on January 1, 2027, so check the official page for the requirements then in force."
+     },
+     {
+      "zh": "学习内容要配合审计计划。明年要审计用机器学习（让程序从历史数据中找出规律）审批贷款的系统，今年就要学会检查训练数据和准确率。",
+      "en": "Match learning to the audit plan. If next year includes a loan approval system that uses machine learning, where a program finds patterns in past data, learn this year how to check training data and accuracy."
+     },
+     {
+      "zh": "上课记录只证明学过。底稿质量和督导意见更能说明能否胜任。",
+      "en": "A course certificate shows attendance. The quality of working papers and the supervisor's comments say more about competence."
+     }
+    ]
+   }
+  ],
+  "noteZh": "团队缺少某项技术知识时，答案通常是先培训或聘请专家。照常开工、只听供应商讲解，或把项目从计划中删去，都是常见误选。专家可以补足技能，审计结论仍由审计师负责。",
+  "noteEn": "When a team lacks technical knowledge, the answer is usually to train first or engage an expert. Starting anyway, relying on the vendor's own explanation and dropping the audit from the plan are common wrong answers. An expert supplies the skill, and the auditor remains responsible for the conclusion.",
+  "links": [
+   {
+    "label": "ISACA · Maintain CISA Certification",
+    "url": "https://www.isaca.org/credentialing/cisa/maintain-cisa-certification"
+   },
+   {
+    "label": "ISACA · ITAF, 5th Edition",
+    "url": "https://www.isaca.org/store2/product/WITAF-C"
+   }
+  ]
+ },
+ "ITAF1007": {
+  "badge": "ITAF 1007",
+  "titleZh": "认定",
+  "titleEn": "Assertions",
+  "summaryZh": "认定是管理层对审计对象作出的说明，可以明确写出，也可以隐含在提交的资料里。审计师先判断这些说明能不能查证，再设计测试来证实或推翻。",
+  "summaryEn": "An assertion is a claim management makes about the subject of the audit. It may be written down or implied by the information handed over. The auditor first decides whether the claim can be verified, then designs tests that would confirm or disprove it.",
+  "sections": [
+   {
+    "headingZh": "听懂管理层说了什么",
+    "headingEn": "Recognizing the claim",
+    "items": [
+     {
+      "zh": "明示的认定有文字。例如，独立审计师检查服务商的控制后会出具 SOC 报告，服务商在报告中声明自己的控制设计适当，并在报告期内有效运行。",
+      "en": "Some assertions are explicit. One example is the SOC report, issued after an independent auditor examines a service provider's controls. In it, the provider states that those controls were suitably designed and operated effectively during the period."
+     },
+     {
+      "zh": "隐含的认定没有说出来。IT 部门交来“全年离职员工名单”，就等于说名单完整、准确。",
+      "en": "Others are implied. By handing over a “list of all leavers this year,” the IT department claims that the list is complete and accurate."
+     },
+     {
+      "zh": "关于控制，常见的认定有三项：控制存在，设计适当，在整个期间有效运行。",
+      "en": "For controls, three claims are common: the control exists, it is well designed and it operated effectively throughout the period."
+     },
+     {
+      "zh": "关于数据和交易，常见的认定有四项：真实发生，完整，准确，记在正确的期间。",
+      "en": "For data and transactions, four are common: they really occurred, they are complete, they are accurate and they are recorded in the right period."
+     }
+    ]
+   },
+   {
+    "headingZh": "检查认定能不能审计",
+    "headingEn": "Checking that it can be audited",
+    "items": [
+     {
+      "zh": "可以查证。“备份每晚完成，并能在四小时内恢复”可以测试。“我们的安全水平一流”无法测试，要请管理层说得具体。",
+      "en": "It can be verified. “Backups finish every night and can be restored within four hours” can be tested. “Our security is world class” cannot, so ask management to be specific."
+     },
+     {
+      "zh": "足够支持结论。只说备份完成，没有提能否恢复，就不能支持“业务可以及时恢复”的结论。",
+      "en": "It is sufficient. A claim that backups finish, with nothing about restoring them, does not support a conclusion that the business can recover in time."
+     },
+     {
+      "zh": "与目标相关。审计目标是访问权限，机房温度达标的说明就用不上。",
+      "en": "It is relevant. When the objective concerns access rights, a statement about data center temperature is no help."
+     },
+     {
+      "zh": "认定不合适，先请管理层修改。仍不合适，就考虑调整目标或范围，并说明影响。",
+      "en": "If an assertion is unsuitable, ask management to revise it. If it still falls short, consider changing the objective or scope and explain the effect."
+     }
+    ]
+   },
+   {
+    "headingZh": "由认定推出测试",
+    "headingEn": "From assertion to test",
+    "items": [
+     {
+      "zh": "查完整，从源头追到清单。从人事系统抽取离职员工，看停用名单里有没有。",
+      "en": "For completeness, trace from the source to the list. Pick leavers from the HR system and see whether they appear on the list of disabled accounts."
+     },
+     {
+      "zh": "查真实发生，从清单追回源头。从付款记录抽取几笔，核对合同和收货单。",
+      "en": "For occurrence, go from the list back to the source. Pick payments from the ledger and match them to contracts and delivery records."
+     },
+     {
+      "zh": "查准确，重新计算，或逐项核对原始记录。",
+      "en": "For accuracy, recalculate or compare each item with the original record."
+     },
+     {
+      "zh": "查整个期间有效，从全年各月抽样。只看今天的系统设置，说明不了三月的情况。",
+      "en": "For operation throughout the period, sample from every month. Today's system setting says nothing about March."
+     }
+    ]
+   }
+  ],
+  "noteZh": "题目常给出一项认定，再问哪个测试合适，关键在追查方向。从清单抽取项目核对单据，查不出清单漏了什么。认定由管理层作出，结论由审计师作出。管理层的书面声明可以作为佐证，不能代替测试。",
+  "noteEn": "Questions often give an assertion and ask which test fits, and direction is what matters. Picking items from a list and checking their documents will never show what the list leaves out. Management makes the assertion, and the auditor reaches the conclusion. A written statement from management can support the evidence but does not replace testing.",
+  "links": [
+   {
+    "label": "ISACA Journal · ITAF standards list (4th Edition)",
+    "url": "https://www.isaca.org/resources/isaca-journal/issues/2020/volume-6/standards-guidelines-tools-and-techniques"
+   },
+   {
+    "label": "ISACA · ITAF, 5th Edition",
+    "url": "https://www.isaca.org/store2/product/WITAF-C"
+   }
+  ]
+ },
+ "ITAF1008": {
+  "badge": "ITAF 1008",
+  "titleZh": "评价标准",
+  "titleEn": "Criteria",
+  "summaryZh": "评价标准是衡量现状的尺子，例如法规、合同、公司政策或公认框架。规划审计和撰写审计发现时都要用。没有合适的标准，就说不清一个情况算不算问题。",
+  "summaryEn": "Criteria are the yardstick for judging what you find, such as laws, contracts, company policy or a recognized framework. You need them when planning an audit and when writing findings. Without suitable criteria, nobody can say whether a situation is a problem.",
+  "sections": [
+   {
+    "headingZh": "合适的标准有什么特点",
+    "headingEn": "What makes criteria suitable",
+    "items": [
+     {
+      "zh": "客观：不同的审计师使用它，会得出大致相同的判断。",
+      "en": "Objective: different auditors using them would reach much the same judgment."
+     },
+     {
+      "zh": "相关而完整：针对本次审计目标，并包括会改变结论的重要因素。",
+      "en": "Relevant and complete: they fit the audit objective and include every factor that could change the conclusion."
+     },
+     {
+      "zh": "可衡量：假设公司规定高危漏洞在 14 天内修补，审计师可以逐个核对。规定只写“及时修补”，就要先与管理层确认多少天算及时。",
+      "en": "Measurable: if company policy says high-risk vulnerabilities are patched within 14 days, each one can be checked. If it says only “promptly,” agree with management first on how many days that means."
+     },
+     {
+      "zh": "看得懂、拿得到：被审计方和报告读者都能查阅，也明白它的意思。",
+      "en": "Understandable and available: the audited unit and the report's readers can find them and know what they mean."
+     }
+    ]
+   },
+   {
+    "headingZh": "怎样选定",
+    "headingEn": "Choosing them",
+    "items": [
+     {
+      "zh": "规划时就选定，并与管理层沟通。等到现场工作结束才提出，对方会认为尺子是为了找问题临时造的。",
+      "en": "Choose them during planning and discuss them with management. Raised only after fieldwork, they look as if they were invented to produce findings."
+     },
+     {
+      "zh": "先找必须遵守的法规和合同，再看公司政策，然后参考公认框架，例如 ISACA 的 IT 治理与管理框架 COBIT。",
+      "en": "Start with laws and contracts that must be followed, then company policy, then recognized frameworks such as COBIT, ISACA's framework for governing and managing IT."
+     },
+     {
+      "zh": "几项要求不一致时，按适用而且较严的一项评价。合同要求日志保留一年，公司政策只写 90 天，就按一年评价，并指出政策的缺口。",
+      "en": "When requirements differ, use the strictest one that applies. If a contract requires logs to be kept for a year and policy says 90 days, measure against the year and report the gap in the policy."
+     },
+     {
+      "zh": "法规是否适用由法律顾问解释。审计师检查组织有没有取得意见并落实。",
+      "en": "Whether a law applies is for legal counsel to interpret. The auditor checks that the organization obtained the advice and acted on it."
+     }
+    ]
+   },
+   {
+    "headingZh": "用在审计发现里",
+    "headingEn": "Using them in a finding",
+    "items": [
+     {
+      "zh": "写明标准的名称和版本，让读者可以查到。",
+      "en": "Name the source and version so readers can look it up."
+     },
+     {
+      "zh": "把标准与现状并列。政策要求离职当天停用账户，实际平均用了 6 天，差距一看就明白。",
+      "en": "Set the criteria beside the condition. Policy calls for accounts to be disabled on the day of departure, and the actual average was 6 days. The gap is plain."
+     },
+     {
+      "zh": "政策本身太弱时，照做也挡不住风险。除了说明有没有遵守，还要报告政策不足。",
+      "en": "A weak policy can be followed perfectly and still leave the risk in place. Report the weakness of the policy as well as whether it was followed."
+     }
+    ]
+   }
+  ],
+  "noteZh": "审计发现五要素中的“标准”就是这里的评价标准，回答“应该怎样”。题目问发现缺少什么时，先看有没有这一项。常见误选是用审计师的个人经验或另一家公司的做法来衡量。还要分清两个“标准”：ITAF 的准则（Standards）约束审计师，评价标准（Criteria）衡量被审计对象。",
+  "noteEn": "The criteria element of an audit finding is the same idea and answers what should be. When a question asks what a finding lacks, check for it first. Measuring against the auditor's own experience or another company's practice is a common wrong choice. Keep two words apart: ITAF standards govern the auditor, while criteria measure the subject of the audit.",
+  "links": [
+   {
+    "label": "ISACA Journal · ITAF standards list (4th Edition)",
+    "url": "https://www.isaca.org/resources/isaca-journal/issues/2020/volume-6/standards-guidelines-tools-and-techniques"
+   },
+   {
+    "label": "ISACA · ITAF, 5th Edition",
+    "url": "https://www.isaca.org/store2/product/WITAF-C"
+   }
+  ]
+ },
+ "ITAF1201": {
+  "badge": "ITAF 1201",
+  "titleZh": "规划中的风险评估",
+  "titleEn": "Risk Assessment in Planning",
+  "summaryZh": "审计师用风险评估来决定查什么、先查什么和查多深。它用在两处，一是审计部门的整体计划，二是每一次审计的规划。",
+  "summaryEn": "Auditors use risk assessment to decide what to audit, what comes first and how deep to go. It applies in two places: the overall plan of the audit function and the planning of each individual audit.",
+  "sections": [
+   {
+    "headingZh": "用在整体计划",
+    "headingEn": "In the overall plan",
+    "items": [
+     {
+      "zh": "列出所有可审计的对象，用同一套方法评估。既看数字，例如交易额和停机次数，也看判断，例如系统变化和监管关注。",
+      "en": "List everything that could be audited and assess it with one method. Use figures such as transaction value and number of outages, along with judgments about system change and regulatory interest."
+     },
+     {
+      "zh": "把人手放在风险最高的地方。网上支付系统排在会议室预订系统前面，即使后者很多年没有审计。",
+      "en": "Put people where risk is highest. An online payment system comes before a room booking system, even one that has not been audited for years."
+     },
+     {
+      "zh": "评分要有依据，前后一致，让审计委员会明白为什么选中这些项目。",
+      "en": "Keep scores consistent and explain them, so the audit committee can see why these audits were chosen."
+     },
+     {
+      "zh": "至少每年重新评估，业务或技术有重大变化时提早进行。",
+      "en": "Reassess at least once a year, and sooner after a major change in the business or its technology."
+     }
+    ]
+   },
+   {
+    "headingZh": "用在一次审计",
+    "headingEn": "In a single audit",
+    "items": [
+     {
+      "zh": "先找出这个领域特有的风险，再选择要测试的控制。审计电子病历系统，要先想到医生看错病历或系统停用会有什么后果。",
+      "en": "Identify the risks particular to the area, then choose which controls to test. For an electronic medical records system, begin with what happens if a doctor sees the wrong record or the system goes down."
+     },
+     {
+      "zh": "分清两种风险。业务可能受损，是审计对象的风险。审计师可能得出错误结论，是审计风险。",
+      "en": "Keep two risks apart. Harm to the business is the risk in the subject matter. The chance that the auditor reaches a wrong conclusion is audit risk."
+     },
+     {
+      "zh": "业务本身风险高（固有风险），控制又不可靠（控制风险），就要降低检查风险，也就是问题存在却没有查出来的可能。办法是增加测试或取得更可靠的证据。",
+      "en": "When the business is risky by nature (inherent risk) and its controls are weak (control risk), lower detection risk, the chance that your tests miss a problem that exists. Test more or get more reliable evidence."
+     },
+     {
+      "zh": "记录每项风险对应哪些控制和测试，也写明哪些低风险部分没有查。",
+      "en": "Record which controls and tests address each risk, and which low-risk parts were left out."
+     }
+    ]
+   },
+   {
+    "headingZh": "参考管理层的风险资料",
+    "headingEn": "Using management's risk information",
+    "items": [
+     {
+      "zh": "管理层的风险登记册可以作起点。审计师还要核实它是否完整，评分有没有依据。",
+      "en": "Management's risk register is a useful starting point. The auditor still checks whether it is complete and whether the scores are supported."
+     },
+     {
+      "zh": "留意登记册没有列出的对象，例如业务部门自行购买的云服务和正在试用的 AI 工具。",
+      "en": "Look for what the register leaves out, such as cloud services bought directly by business units or AI tools on trial."
+     },
+     {
+      "zh": "固有风险评分不扣除控制的效果。扣除之后仍留下的，才是剩余风险。",
+      "en": "Inherent risk is scored without credit for controls. What remains after controls have done their work is residual risk."
+     }
+    ]
+   }
+  ],
+  "noteZh": "问风险导向规划的主要好处，答案是把有限资源用在最需要的地方。常见误选是能找出所有风险，或能减少审计工作。了解业务与评估风险同时出现时，先了解业务。编号按 ITAF 第 4 版目录。更早的教材把 1201 用作项目规划，复习时以名称为准。",
+  "noteEn": "The main benefit of risk-based planning is that limited resources go where they are needed most. Finding every risk and cutting audit work are common wrong answers. If understanding the business and assessing risk both appear, understanding the business comes first. Numbers here follow the ITAF 4th edition list. Older books used 1201 for engagement planning, so go by the title.",
+  "links": [
+   {
+    "label": "ISACA Journal · Developing the IT Audit Plan Using COBIT 2019",
+    "url": "https://www.isaca.org/resources/isaca-journal/issues/2019/volume-3/developing-the-it-audit-plan-using-cobit-2019"
+   },
+   {
+    "label": "ISACA Journal · ITAF standards list (4th Edition)",
+    "url": "https://www.isaca.org/resources/isaca-journal/issues/2020/volume-6/standards-guidelines-tools-and-techniques"
+   }
+  ]
+ },
+ "ITAF1202": {
+  "badge": "ITAF 1202",
+  "titleZh": "审计排期",
+  "titleEn": "Audit Scheduling",
+  "summaryZh": "把风险评估的结果变成有时间表的审计计划，并随情况调整。审计负责人用它与审计委员会讨论先做什么、缺少什么资源。",
+  "summaryEn": "This standard turns the results of risk assessment into a dated plan and keeps the plan current. The head of audit uses it to discuss priorities and resource gaps with the audit committee.",
+  "sections": [
+   {
+    "headingZh": "短期与长期",
+    "headingEn": "Short term and long term",
+    "items": [
+     {
+      "zh": "短期排期列出未来一年要做的审计，包括时间、人手和大致范围。",
+      "en": "The short-term schedule lists the audits for the coming year with timing, staff and broad scope."
+     },
+     {
+      "zh": "长期排期配合组织的战略。公司打算三年内把核心系统迁到云端，就要预留迁移前的控制审阅和上线后的审计。",
+      "en": "The long-term schedule follows the organization's strategy. If core systems will move to the cloud within three years, leave room for a control review before the move and an audit after go-live."
+     },
+     {
+      "zh": "以风险定先后。法律规定必须做的审计照常列入，再配合业务高峰和人员技能安排日期。",
+      "en": "Let risk set the order. Audits required by law go in regardless. Then fit the dates around busy periods and staff skills."
+     },
+     {
+      "zh": "留出一些时间应付突发事项，例如安全事件或监管机构的要求。",
+      "en": "Keep some time free for the unexpected, such as a security incident or a regulator's request."
+     }
+    ]
+   },
+   {
+    "headingZh": "批准与沟通",
+    "headingEn": "Approval and communication",
+    "items": [
+     {
+      "zh": "审计负责人先与高级管理层讨论，再把排期交审计委员会批准。",
+      "en": "The head of audit discusses the schedule with senior management and then takes it to the audit committee for approval."
+     },
+     {
+      "zh": "提早告诉审计团队，让组员准备所需技能，并申请系统的查阅权限。",
+      "en": "Tell the audit team early so that members can build the skills they need and request system access."
+     },
+     {
+      "zh": "写明现有人手做不了哪些高风险审计。增加资源还是接受缺口，由审计委员会决定。",
+      "en": "State which high-risk audits cannot be done with current staff. The audit committee decides whether to add resources or accept the gap."
+     }
+    ]
+   },
+   {
+    "headingZh": "需要改变时",
+    "headingEn": "When the plan has to change",
+    "items": [
+     {
+      "zh": "发生收购、勒索软件攻击或法规变化，先重新评估风险，再决定要不要改排期。",
+      "en": "After an acquisition, a ransomware attack or a change in the law, reassess risk before deciding whether to change the schedule."
+     },
+     {
+      "zh": "加入新项目后，被挤出的审计要重新安排日期，不能悄悄取消。",
+      "en": "When a new audit goes in, give the one it displaces a new date. It should not vanish from the plan."
+     },
+     {
+      "zh": "重大调整交审计委员会批准，并记录原因。",
+      "en": "Take major changes to the audit committee for approval and record the reasons."
+     }
+    ]
+   }
+  ],
+  "noteZh": "题目常给出年中出现的新风险。正确次序是重新评估风险、提出调整、取得批准。坚持原计划，或马上停下所有审计，都是常见误选。高管要求提前审计一个低风险系统，也要用风险来衡量，职位高低不能决定次序。",
+  "noteEn": "A typical question brings in a new risk halfway through the year. The right order is to reassess, propose a change and get approval. Sticking to the original plan and stopping every audit at once are common wrong answers. If an executive asks for an early audit of a low-risk system, weigh the request by risk. Seniority does not set the order.",
+  "links": [
+   {
+    "label": "ISACA Journal · ITAF standards list (4th Edition)",
+    "url": "https://www.isaca.org/resources/isaca-journal/issues/2020/volume-6/standards-guidelines-tools-and-techniques"
+   },
+   {
+    "label": "ISACA · ITAF, 5th Edition",
+    "url": "https://www.isaca.org/store2/product/WITAF-C"
+   }
+  ]
+ },
+ "ITAF1203": {
+  "badge": "ITAF 1203",
+  "titleZh": "审计项目规划",
+  "titleEn": "Engagement Planning",
+  "summaryZh": "一次审计开始前，要定好目标、范围、方法、时间和人手。年度排期决定查哪个领域，这份准则管这一次怎样查。",
+  "summaryEn": "Before an audit starts, its objectives, scope, methods, timing and staffing need to be settled. The annual schedule decides which area to audit. This standard deals with how to carry out the audit in hand.",
+  "sections": [
+   {
+    "headingZh": "规划的次序",
+    "headingEn": "The order of planning",
+    "items": [
+     {
+      "zh": "先了解业务。审计网上订票系统，要先弄清订单怎样产生、款项怎样收取、停机一小时有什么损失。",
+      "en": "Understand the business first. For an online ticketing system, learn how orders arise, how money is collected and what an hour of downtime costs."
+     },
+     {
+      "zh": "再评估风险，找出最重要的控制。订票系统的重点可能是付款接口和促销期间的处理能力。",
+      "en": "Then assess risk and find the controls that matter most. For ticketing, these may be the payment interface and capacity during promotions."
+     },
+     {
+      "zh": "然后确定目标、范围和评价标准。",
+      "en": "Next, set the objectives, scope and criteria."
+     },
+     {
+      "zh": "最后设计审计方案，安排人员和时间。",
+      "en": "Finally, design the audit program and arrange people and dates."
+     }
+    ]
+   },
+   {
+    "headingZh": "计划里要写什么",
+    "headingEn": "What the plan contains",
+    "items": [
+     {
+      "zh": "目标写要得出什么结论，范围写查哪些系统、地点和期间。",
+      "en": "The objective states what the audit will conclude. The scope states which systems, sites and period it covers."
+     },
+     {
+      "zh": "测试怎样做、何时做、做多少。例如，用观察还是重新执行（审计师自己把控制做一遍），在年中还是年底测试，抽 25 个还是 60 个样本。",
+      "en": "Decide which tests to use, when to run them and how much to do: observation or reperformance (doing the control again yourself), midyear or year-end, 25 items or 60."
+     },
+     {
+      "zh": "写明人员、工时、预算和是否需要专家。",
+      "en": "List staff, hours, budget and any need for experts."
+     },
+     {
+      "zh": "列出所需资料、查阅权限、联系人和提交日期。",
+      "en": "List the information and access required, the contacts and the due dates."
+     },
+     {
+      "zh": "要做数据分析，提早确认需要哪些字段、怎样取数、怎样保密。",
+      "en": "If data analytics will be used, settle early which fields are needed, how to extract them and how to protect them."
+     }
+    ]
+   },
+   {
+    "headingZh": "开始前和中途变更",
+    "headingEn": "Before the start and midway changes",
+    "items": [
+     {
+      "zh": "审计方案要在现场工作前由审计管理层批准。",
+      "en": "Audit management approves the audit program before fieldwork."
+     },
+     {
+      "zh": "开启动会议，与被审计方确认目标、范围、时间和各自责任。",
+      "en": "Hold an opening meeting to confirm objectives, scope, dates and responsibilities with the audited unit."
+     },
+     {
+      "zh": "发现新的高风险事项，可以修改计划。先取得审计管理层批准，并记录原因。",
+      "en": "The plan can change when a new high risk appears. Get approval from audit management and record why."
+     }
+    ]
+   }
+  ],
+  "noteZh": "问规划一次审计首先做什么，优先选了解业务和流程。先挑样本、先写测试步骤或先分配人手都太早。另一个考点是目标决定测试。照搬去年的审计方案，可能漏掉今年新增的云服务或系统接口。",
+  "noteEn": "Asked what comes first in planning an audit, prefer understanding the business and its processes. Picking samples, writing test steps and assigning staff come later. Another point tested is that objectives drive the tests. Reusing last year's program unchanged may miss a cloud service or interface added this year.",
+  "links": [
+   {
+    "label": "ISACA Journal · ITAF standards list (4th Edition)",
+    "url": "https://www.isaca.org/resources/isaca-journal/issues/2020/volume-6/standards-guidelines-tools-and-techniques"
+   },
+   {
+    "label": "ISACA · ITAF, 5th Edition",
+    "url": "https://www.isaca.org/store2/product/WITAF-C"
+   }
+  ]
+ },
+ "ITAF1204": {
+  "badge": "ITAF 1204",
+  "titleZh": "执行与督导",
+  "titleEn": "Performance and Supervision",
+  "summaryZh": "管现场工作的质量，包括按计划测试、督导组员、编制工作底稿，以及用证据支持结论。",
+  "summaryEn": "This standard covers the quality of fieldwork: testing according to plan, supervising the team, keeping working papers and supporting conclusions with evidence.",
+  "sections": [
+   {
+    "headingZh": "执行测试",
+    "headingEn": "Carrying out the work",
+    "items": [
+     {
+      "zh": "按批准的计划测试已找出的风险，并在约定时间内完成。偏离计划要先获批准，再写明原因。",
+      "en": "Test the identified risks according to the approved plan and within the agreed time. Get approval before departing from it, and record the reason."
+     },
+     {
+      "zh": "只派组员能够胜任，或在督导下可以完成的任务。",
+      "en": "Assign only tasks that people can do on their own or complete under supervision."
+     },
+     {
+      "zh": "对例外追查根本原因。三张变更单没有批准，可能是系统允许跳过审批，也可能是规定没有涵盖紧急变更，两者的改法不同。",
+      "en": "Trace exceptions to their root cause. Three unapproved change tickets may mean the system lets people skip approval or the rules leave out emergency changes. The remedies differ."
+     },
+     {
+      "zh": "判断缺陷是否重要，既看单项，也看合起来的影响。共用管理员账户、没有日志、没有复核，三项加起来就无法查出是谁做的。",
+      "en": "Judge whether weaknesses matter one by one and together. A shared administrator account, no logs and no review add up to a system where nobody can tell who did what."
+     }
+    ]
+   },
+   {
+    "headingZh": "督导",
+    "headingEn": "Supervision",
+    "items": [
+     {
+      "zh": "从派工开始，到报告签发为止。事前说明要求，工作中查看进展，发报告前复核底稿。",
+      "en": "It runs from assigning the work to issuing the report. Explain expectations at the start, check progress along the way and review working papers before the report goes out."
+     },
+     {
+      "zh": "新手、高风险测试和团队不熟悉的技术，要安排更密切的督导。",
+      "en": "Newcomers, high-risk tests and unfamiliar technology call for closer supervision."
+     },
+     {
+      "zh": "编制底稿的人不能担任同一份底稿的复核人。",
+      "en": "Nobody reviews working papers that they prepared."
+     },
+     {
+      "zh": "保留复核意见、处理结果和日期。报告发出后才补签，不能证明督导发挥过作用。",
+      "en": "Keep review comments, how they were resolved and the dates. A signature added after the report was issued does not show that supervision worked."
+     }
+    ]
+   },
+   {
+    "headingZh": "工作底稿",
+    "headingEn": "Working papers",
+    "items": [
+     {
+      "zh": "写明测试目的、资料来源、步骤、样本、例外和结论，以及编制人、复核人和日期。",
+      "en": "Record the purpose of the test, data sources, steps, sample, exceptions and conclusion, with the preparer, reviewer and dates."
+     },
+     {
+      "zh": "没有参与的有经验审计师能够看懂，并得出相同结论，底稿才够清楚。",
+      "en": "They are clear enough when an experienced auditor who was not involved can follow them and reach the same conclusion."
+     },
+     {
+      "zh": "报告中的每项发现，都能在底稿中找到依据。",
+      "en": "Every finding in the report can be traced to support in the working papers."
+     },
+     {
+      "zh": "没有取得足够证据的部分，要写明限制。写成“没有发现问题”会误导读者。",
+      "en": "Where evidence was insufficient, state the limitation. Writing “no issues noted” would mislead the reader."
+     }
+    ]
+   }
+  ],
+  "noteZh": "问怎样保证一次审计的结论可靠，优先选报告发出前的督导和底稿复核。外部质量评估检查整个审计职能，赶不上纠正这一次的错误。编号按 ITAF 第 4 版目录，更早的教材把 1204 用作重要性（Materiality），不要混淆。",
+  "noteEn": "Asked how to make the conclusions of one audit reliable, prefer supervision and review of working papers before the report is issued. An external quality assessment looks at the whole audit function and comes too late to correct this audit. Numbers follow the ITAF 4th edition list. Older books used 1204 for materiality.",
+  "links": [
+   {
+    "label": "ISACA Journal · ITAF standards list (4th Edition)",
+    "url": "https://www.isaca.org/resources/isaca-journal/issues/2020/volume-6/standards-guidelines-tools-and-techniques"
+   },
+   {
+    "label": "ISACA · ITAF, 5th Edition",
+    "url": "https://www.isaca.org/store2/product/WITAF-C"
+   }
+  ]
+ },
+ "ITAF1205": {
+  "badge": "ITAF 1205",
+  "titleZh": "证据",
+  "titleEn": "Evidence",
+  "summaryZh": "审计结论要有充分、适当的证据。选择测试方法、比较两份证据，或判断能不能下结论时，都用这份准则。",
+  "summaryEn": "Audit conclusions need evidence that is sufficient and appropriate. Use this standard to choose a test, to compare two pieces of evidence or to decide whether a conclusion can be drawn yet.",
+  "sections": [
+   {
+    "headingZh": "判断证据好不好",
+    "headingEn": "Judging evidence",
+    "items": [
+     {
+      "zh": "充分看数量，适当看是否相关和可靠。质量差的证据，再多也补不回来。",
+      "en": "Sufficiency is about quantity. Appropriateness is about relevance and reliability. More of a poor kind of evidence does not make it good."
+     },
+     {
+      "zh": "先看是否相关。测试环境的设置，证明不了生产环境安全。",
+      "en": "Check relevance first. Settings in a test environment prove nothing about the security of the live system."
+     },
+     {
+      "zh": "再看来源。银行直接寄给审计师的回函，比财务部转来的复印件可靠。",
+      "en": "Then look at the source. A confirmation sent by the bank straight to the auditor is more reliable than a copy passed on by the finance department."
+     },
+     {
+      "zh": "审计师亲自查看、重算或重做，比听别人说明可靠。",
+      "en": "What the auditor inspects, recalculates or reperforms is more reliable than what the auditor is told."
+     },
+     {
+      "zh": "风险越高、控制越弱，需要的证据就越多、越可靠。",
+      "en": "The higher the risk and the weaker the controls, the more evidence is needed and the more reliable it has to be."
+     }
+    ]
+   },
+   {
+    "headingZh": "使用系统产生的资料",
+    "headingEn": "Using information from systems",
+    "items": [
+     {
+      "zh": "先查完整。把笔数、日期范围和筛选条件与源系统核对，然后才抽样。",
+      "en": "Check completeness first. Compare record counts, dates and filters with the source system before drawing a sample."
+     },
+     {
+      "zh": "再查准确。抽几项追到原始记录。",
+      "en": "Then check accuracy by tracing a few items to the original records."
+     },
+     {
+      "zh": "最好用只读权限自己导出。由别人导出时，在旁观看，并记下时间和查询条件。",
+      "en": "Extract the data yourself with read-only access if you can. If someone else runs the export, watch it and note the time and the query used."
+     },
+     {
+      "zh": "为重要文件计算哈希值。这是一串由文件内容算出的字符，内容一改，结果就不同，因此可以证明文件有没有变过。",
+      "en": "Calculate a hash value for important files. This string of characters is computed from the content and changes when the content changes, so it shows whether a file has been altered."
+     },
+     {
+      "zh": "提早请对方保留会很快消失的资料，例如只存 30 天的日志和用完即删的云端临时环境。",
+      "en": "Ask early for short-lived data to be preserved, such as logs kept for 30 days or temporary cloud environments deleted after use."
+     }
+    ]
+   },
+   {
+    "headingZh": "证据有问题时",
+    "headingEn": "When evidence falls short",
+    "items": [
+     {
+      "zh": "两份证据互相矛盾，要追加程序，查明原因。不能只留下对结论有利的一份。",
+      "en": "If two pieces of evidence conflict, do more work to find out why. Keeping only the one that suits the conclusion is not an option."
+     },
+     {
+      "zh": "证据不足又没有替代办法，就说明限制和对结论的影响。",
+      "en": "If evidence is insufficient and there is no alternative, explain the limitation and its effect on the conclusion."
+     },
+     {
+      "zh": "AI 写的摘要可能遗漏或编造内容，图片和录音也可能是伪造的。重要内容要回到来源核对。",
+      "en": "AI summaries can leave things out or invent them, and images and recordings can be faked. Verify anything important at its source."
+     },
+     {
+      "zh": "按规定期限保存证据，限制查阅，到期后安全销毁。",
+      "en": "Keep evidence for the required period, restrict access to it and destroy it securely when the period ends."
+     }
+    ]
+   }
+  ],
+  "noteZh": "比较证据时按次序看三点：是否相关，来源是否独立，审计师是否直接取得。常见误选是主管访谈、管理层声明和已签批的政策。政策只说明公司有规定，现行设置和操作记录才说明有没有执行。取得系统报告后，下一步常常是核实完整和准确，还不是抽样。",
+  "noteEn": "Compare evidence on three points in order: relevance, independence of the source and whether the auditor obtained it directly. Interviews with managers, management statements and signed policies are common wrong choices. A policy shows that a rule exists. Current settings and records show whether it was followed. After receiving a system report, the next step is often to check that it is complete and accurate, before any sampling.",
+  "links": [
+   {
+    "label": "ISACA Journal · ITAF standards list (4th Edition)",
+    "url": "https://www.isaca.org/resources/isaca-journal/issues/2020/volume-6/standards-guidelines-tools-and-techniques"
+   },
+   {
+    "label": "ISACA · ITAF, 5th Edition",
+    "url": "https://www.isaca.org/store2/product/WITAF-C"
+   }
+  ]
+ },
+ "ITAF1206": {
+  "badge": "ITAF 1206",
+  "titleZh": "利用其他专家的工作",
+  "titleEn": "Using the Work of Other Experts",
+  "summaryZh": "审计团队借助外部专家或其他审计师的成果时使用。例如，聘请公司做渗透测试（获授权模仿攻击者寻找漏洞），或依赖云服务商的 SOC 报告（独立审计师检查服务商控制后出具的报告）。",
+  "summaryEn": "Use this standard when the audit relies on work done by outside experts or other auditors. Examples are hiring a firm for a penetration test, in which testers are authorized to act like attackers and look for weaknesses, and relying on a cloud provider's SOC report, which an independent auditor issues after examining the provider's controls.",
+  "sections": [
+   {
+    "headingZh": "决定使用之前",
+    "headingEn": "Before relying on others",
+    "items": [
+     {
+      "zh": "先判断有没有需要。常见理由是团队缺少关键技能，或审计师无法亲自进入供应商的机房。",
+      "en": "Decide whether it is needed. Typical reasons are a missing key skill or no access to a vendor's data center."
+     },
+     {
+      "zh": "评估对方的资格、相关经验、资源和质量控制。",
+      "en": "Assess the expert's qualifications, relevant experience, resources and quality control."
+     },
+     {
+      "zh": "检查独立性。由设置防火墙的公司来测试同一套防火墙，结果难以令人信服。",
+      "en": "Check independence. Results are hard to trust when the firm that set up the firewall is also the one testing it."
+     },
+     {
+      "zh": "在合同中写明范围、方法、期限、保密要求，以及审计师查阅对方工作记录的权利。",
+      "en": "Put the scope, methods, deadline, confidentiality terms and the auditor's right to see the expert's records in the contract."
+     }
+    ]
+   },
+   {
+    "headingZh": "使用成果时",
+    "headingEn": "When using the results",
+    "items": [
+     {
+      "zh": "复核假设、数据来源、方法和结论。看不懂，就请专家解释到能够判断为止。",
+      "en": "Review the assumptions, data, methods and conclusions. If something is unclear, have the expert explain until you can judge it."
+     },
+     {
+      "zh": "判断成果能否回答这次的审计目标，不足就追加测试。",
+      "en": "Decide whether the results answer this audit's objective, and do more testing if they fall short."
+     },
+     {
+      "zh": "在底稿中记录依赖了多少，以及为什么可以依赖。",
+      "en": "Record in the working papers how far you relied on the work and why."
+     },
+     {
+      "zh": "仍然拿不到足够证据，就在报告中说明范围限制。",
+      "en": "If evidence is still insufficient, disclose a scope limitation in the report."
+     }
+    ]
+   },
+   {
+    "headingZh": "依赖服务商报告时",
+    "headingEn": "Relying on a service provider's report",
+    "items": [
+     {
+      "zh": "看范围，确认包括公司使用的服务、模块和地区。",
+      "en": "Check that the scope includes the services, modules and regions your company uses."
+     },
+     {
+      "zh": "看类型和期间。Type 1 只说明某一天的设计，Type 2 还测试一段期间的运行。报告期与审计期之间有空档，就要补做程序。",
+      "en": "Check the type and period. Type 1 covers design on one date. Type 2 also tests operation over a period. A gap between the report period and the audit period needs extra work."
+     },
+     {
+      "zh": "看审计师意见、测试中的例外，以及被排除在外的分包商。",
+      "en": "Read the opinion, the exceptions found in testing and any subcontractors left out."
+     },
+     {
+      "zh": "检查本公司有没有做好报告列明由客户负责的控制，例如停用离职员工的账户。",
+      "en": "Check that your own company performs the controls the report leaves to customers, such as disabling leavers' accounts."
+     }
+    ]
+   }
+  ],
+  "noteZh": "题目给出一份意见良好的报告，先找范围、类型和期间上的缺口。常见误选是直接依赖，或反过来要求全部重做。专家能力再强，与被审计方有利益关系时，也要先处理独立性。使用专家后，审计结论仍由审计师负责。",
+  "noteEn": "When a question offers a report with a clean opinion, look for gaps in scope, type and period. Relying on it at once and redoing all the work are both common wrong answers. However skilled the expert, a financial tie to the audited unit has to be dealt with first. The auditor remains responsible for the audit conclusion.",
+  "links": [
+   {
+    "label": "ISACA · ITAF, 5th Edition",
+    "url": "https://www.isaca.org/store2/product/WITAF-C"
+   },
+   {
+    "label": "ISACA Journal · ITAF standards list (4th Edition)",
+    "url": "https://www.isaca.org/resources/isaca-journal/issues/2020/volume-6/standards-guidelines-tools-and-techniques"
+   }
+  ]
+ },
+ "ITAF1207": {
+  "badge": "ITAF 1207",
+  "titleZh": "违规与非法行为",
+  "titleEn": "Irregularities and Illegal Acts",
+  "summaryZh": "审计师在规划和测试时，要考虑舞弊、违规和违法的可能，并知道发现迹象后怎样处理。违规包括违反公司规定，以及故意错报或隐瞒资料。防止和发现这些行为的主要责任属于管理层。",
+  "summaryEn": "Auditors consider the possibility of fraud, irregularities and illegal acts when planning and testing, and need to know what to do when signs appear. Irregularities include breaches of company rules and deliberate misstatement or concealment. Preventing and detecting such acts is primarily management's responsibility.",
+  "sections": [
+   {
+    "headingZh": "规划和测试时",
+    "headingEn": "During planning and testing",
+    "items": [
+     {
+      "zh": "找出有机会舞弊的地方。一个人既能新增供应商又能批准付款，就可以把钱付给虚假的公司。",
+      "en": "Look for places where fraud is possible. A person who can both add a vendor and approve payments could pay a fake company."
+     },
+     {
+      "zh": "询问管理层有没有已知的舞弊、怀疑或举报，以及怎样防范。",
+      "en": "Ask management about known fraud, suspicions and reports from staff, and about the safeguards in place."
+     },
+     {
+      "zh": "针对风险设计测试，例如比较供应商与员工的银行账号，或查看深夜修改收款账号的记录。",
+      "en": "Design tests for the risk, such as comparing vendor and employee bank accounts or reviewing payee changes made late at night."
+     },
+     {
+      "zh": "保持职业怀疑。管理层有权力，也可能绕过控制。",
+      "en": "Keep professional skepticism. Managers have the power to override controls and may use it."
+     }
+    ]
+   },
+   {
+    "headingZh": "发现迹象之后",
+    "headingEn": "After finding signs",
+    "items": [
+     {
+      "zh": "先核实迹象，想清楚有没有正常的解释，同时避免惊动可能涉事的人。",
+      "en": "Verify the signs and consider whether there is an innocent explanation, without alerting the people who may be involved."
+     },
+     {
+      "zh": "保全证据，记下来源、时间和经手人。不要在原来的电脑上反复查看，以免改变文件和时间记录。",
+      "en": "Preserve the evidence and record its source, time and handlers. Avoid repeated searches on the original computer, which can alter files and timestamps."
+     },
+     {
+      "zh": "及时告诉审计管理层，再向适当层级报告。牵涉高级管理层，就向审计委员会报告。",
+      "en": "Tell audit management promptly, then report to the appropriate level. If senior management is implicated, that is the audit committee."
+     },
+     {
+      "zh": "先征询法务意见，再决定要不要通知监管机构或警方，以及可以披露什么。",
+      "en": "Consult legal counsel before deciding whether to notify a regulator or the police and what may be disclosed."
+     },
+     {
+      "zh": "重新考虑对审计的影响，例如扩大测试，或不再依赖管理层先前的说明。",
+      "en": "Reconsider the audit itself. More testing may be needed, and earlier explanations from management may no longer be reliable."
+     }
+    ]
+   },
+   {
+    "headingZh": "审计师的角色",
+    "headingEn": "The auditor's role",
+    "items": [
+     {
+      "zh": "提供合理保证。串通和伪造文件的舞弊，按准则执行的审计也可能查不出来。",
+      "en": "Provide reasonable assurance. An audit done to professional standards can still miss fraud that involves collusion or forgery."
+     },
+     {
+      "zh": "报告事实和迹象。有没有犯罪，由法院等有权机构认定。",
+      "en": "Report facts and signs. Whether a crime took place is for the courts or another competent authority."
+     },
+     {
+      "zh": "正式调查交给有授权和专业能力的人，例如合规、法务或取证人员。",
+      "en": "Leave a formal investigation to people with the authority and skills, such as compliance, legal or forensic staff."
+     }
+    ]
+   }
+  ],
+  "noteZh": "题目多问首先做什么。通常先核实迹象、保全证据，再向适当层级报告。常见误选是直接质问当事人、马上报警，或通知可能涉事的部门主管。报告对象要独立于涉事的人，并有权处理。",
+  "noteEn": "Most questions ask what to do FIRST. The usual answer is to verify the signs and preserve evidence, then report to the appropriate level. Confronting the suspect, calling the police at once and telling a manager who may be involved are common wrong answers. Report to someone who is independent of those involved and has the authority to act.",
+  "links": [
+   {
+    "label": "ISACA · Accounting for Cyber Fraud Risks During Audit Planning",
+    "url": "https://www.isaca.org/resources/news-and-trends/isaca-now-blog/2021/accounting-for-cyber-fraud-risks-during-audit-planning"
+   },
+   {
+    "label": "ISACA Journal · ITAF standards list (4th Edition)",
+    "url": "https://www.isaca.org/resources/isaca-journal/issues/2020/volume-6/standards-guidelines-tools-and-techniques"
+   }
+  ]
+ },
+ "ITAF1401": {
+  "badge": "ITAF 1401",
+  "titleZh": "报告",
+  "titleEn": "Reporting",
+  "summaryZh": "审计完成后，要把结果写成报告，交给需要的人。撰写草稿、处理管理层的异议和说明范围限制时，使用这份准则。",
+  "summaryEn": "When an audit is complete, its results go into a report for the people who need them. Use this standard when drafting, when management disagrees and when a scope limitation has to be explained.",
+  "sections": [
+   {
+    "headingZh": "报告要交代什么",
+    "headingEn": "What the report covers",
+    "items": [
+     {
+      "zh": "基本资料：被审计单位、收件人、发送限制、审计目标、范围和涵盖期间。",
+      "en": "The basics: the audited unit, recipients, limits on circulation, objectives, scope and period covered."
+     },
+     {
+      "zh": "做过的工作、采用的评价标准，以及遵循的专业准则。",
+      "en": "The work done, the criteria used and the professional standards followed."
+     },
+     {
+      "zh": "发现、结论、建议和管理层回复。",
+      "en": "Findings, conclusions, recommendations and management's responses."
+     },
+     {
+      "zh": "范围限制，包括什么没有查、为什么没有查、对结论有什么影响。",
+      "en": "Scope limitations: what was not examined, why, and how that affects the conclusion."
+     }
+    ]
+   },
+   {
+    "headingZh": "写得准确、有用",
+    "headingEn": "Making it accurate and useful",
+    "items": [
+     {
+      "zh": "每项发现写明标准、现状、原因、影响和建议。建议要消除原因。",
+      "en": "Give the criteria, condition, cause, effect and recommendation for each finding. The recommendation should remove the cause."
+     },
+     {
+      "zh": "先写最重大的风险，并说明业务后果。董事会看到“订单系统可能停摆两天”，会比看到“恢复脚本没有测试”更容易作出决定。",
+      "en": "Lead with the greatest risk and put it in business terms. “The order system could be down for two days” helps a board decide more than “the recovery script was not tested.”"
+     },
+     {
+      "zh": "发出前与流程负责人核实事实。对方拿出新证据，就重新评估。只是看法不同，就把双方意见都写进报告。",
+      "en": "Confirm the facts with process owners before issuing. If they produce new evidence, reassess. If they simply disagree, report both views."
+     },
+     {
+      "zh": "证据支持到哪里，结论就写到哪里。没有查过的系统，不能写成没有问题。",
+      "en": "Go only as far as the evidence does. A system that was not examined cannot be reported as free of problems."
+     }
+    ]
+   },
+   {
+    "headingZh": "时机与保密",
+    "headingEn": "Timing and confidentiality",
+    "items": [
+     {
+      "zh": "重大问题正在造成损害时，核实后立即通知负责的管理层，不等正式报告。",
+      "en": "If a significant problem is causing harm now, verify it and tell the responsible management at once, ahead of the formal report."
+     },
+     {
+      "zh": "报告只发给有权知道的人。漏洞细节可以另外交给负责修复的团队。",
+      "en": "Send the report only to people entitled to it. Details of vulnerabilities can go separately to the team that will fix them."
+     },
+     {
+      "zh": "发出后才发现重大错误，要更正，并通知所有收过原报告的人。",
+      "en": "If a significant error is found after issue, correct it and notify everyone who received the original."
+     }
+    ]
+   }
+  ],
+  "noteZh": "遇到意见类型的题目，先问证据够不够。证据充分，证明问题重大而广泛，用否定意见。证据不足，可能的影响重大而广泛，就无法表示意见。另一个常见误选是管理层在报告前已经改正，便删去发现。应保留发现，并注明已整改。",
+  "noteEn": "For questions on types of opinion, ask first whether the evidence is sufficient. Sufficient evidence of a material and pervasive problem leads to an adverse opinion. Insufficient evidence whose possible effect is material and pervasive leads to a disclaimer. Another common wrong choice is to drop a finding because management fixed it before the report. Keep it and note the correction.",
+  "links": [
+   {
+    "label": "ISACA Journal · The Components of the IT Audit Report",
+    "url": "https://www.isaca.org/resources/isaca-journal/issues/2020/volume-1/is-audit-basics-the-components-of-the-it-audit-report"
+   },
+   {
+    "label": "ISACA · ITAF, 5th Edition",
+    "url": "https://www.isaca.org/store2/product/WITAF-C"
+   }
+  ]
+ },
+ "ITAF1402": {
+  "badge": "ITAF 1402",
+  "titleZh": "跟进活动",
+  "titleEn": "Follow-up Activities",
+  "summaryZh": "报告发出后，审计师要查明管理层有没有及时采取适当行动，并把进展告诉董事会或审计委员会。",
+  "summaryEn": "After the report is issued, the auditor finds out whether management has taken appropriate and timely action and keeps the board or audit committee informed of progress.",
+  "sections": [
+   {
+    "headingZh": "安排跟进",
+    "headingEn": "Organizing follow-up",
+    "items": [
+     {
+      "zh": "报告中写好整改措施、负责人和日期，日后才有依据可查。",
+      "en": "Record the action, owner and due date in the report so there is something to check against."
+     },
+     {
+      "zh": "按风险决定先后。高风险事项到期就查，低风险事项可以留到下次审计。",
+      "en": "Let risk set the order. Check high-risk items when they fall due and leave low-risk ones for the next audit."
+     },
+     {
+      "zh": "用一张跟踪表记录每项发现的风险、负责人、原定日期、新日期和状态。",
+      "en": "Keep a tracking list with the risk, owner, original date, revised date and status of each finding."
+     },
+     {
+      "zh": "定期向审计委员会报告未完成的事项，说明风险和逾期时间。",
+      "en": "Report open items to the audit committee regularly, with their risk and how long they are overdue."
+     }
+    ]
+   },
+   {
+    "headingZh": "确认问题真的解决",
+    "headingEn": "Confirming that the problem is solved",
+    "items": [
+     {
+      "zh": "看整改之后的证据。例如，抽查整改日之后离职的员工，看账户有没有当天停用。",
+      "en": "Look at evidence from after the fix. For example, sample employees who left after the correction date and see whether their accounts were disabled the same day."
+     },
+     {
+      "zh": "检查原因有没有消除。只停用上次查出的 5 个账户，流程没有改，下个月还会有新的遗漏。",
+      "en": "Check that the cause is gone. Disabling the 5 accounts found last time without changing the process means new ones will be missed next month."
+     },
+     {
+      "zh": "管理层可能采用不同于建议的办法。风险同样得到控制，就可以接受。",
+      "en": "Management may choose a different remedy from the one recommended. That is acceptable if it controls the risk equally well."
+     },
+     {
+      "zh": "证据足够才能关闭事项。管理层回复“已完成”，只是开始核实的信号。",
+      "en": "Close an item only on adequate evidence. A reply saying “done” is the signal to start checking."
+     }
+    ]
+   },
+   {
+    "headingZh": "逾期和接受风险",
+    "headingEn": "Delays and accepted risk",
+    "items": [
+     {
+      "zh": "逾期时先问原因，评估延误带来的风险，再按风险高低上报。",
+      "en": "When an action is overdue, ask why, assess the risk of the delay and escalate according to that risk."
+     },
+     {
+      "zh": "管理层可以决定不整改并接受风险，但决定要由有相应权限的人作出，并写明理由。",
+      "en": "Management may decide to accept a risk instead of fixing it. The decision has to come from someone with the authority to make it, with reasons on record."
+     },
+     {
+      "zh": "接受的风险超出组织的风险偏好（愿意承担的风险水平），先与高级管理层讨论。仍未解决，就报告审计委员会或董事会。",
+      "en": "If the accepted risk exceeds the organization's risk appetite, meaning the level it is willing to bear, discuss it with senior management first. If that does not settle it, go to the audit committee or board."
+     },
+     {
+      "zh": "整改由管理层实施。审计师动手修复，以后就要评价自己的工作。",
+      "en": "Management carries out the fix. An auditor who does it would later be evaluating their own work."
+     }
+    ]
+   }
+  ],
+  "noteZh": "问整改完成的最好证据，选审计师对整改后样本的测试结果。更新后的政策、截图和回复邮件都较弱。管理层拒绝整改时，先与高级管理层讨论，再逐级上报。常见误选是审计师代为接受风险、自行下令修复，或直接通知监管机构。",
+  "noteEn": "The best evidence that a problem is fixed is the auditor's own test of items from after the correction. A revised policy, a screenshot and a reply by email are weaker. If management refuses to act, discuss it with senior management and then escalate. Common wrong answers have the auditor accept the risk, order the fix or go straight to the regulator.",
+  "links": [
+   {
+    "label": "ISACA · Follow-Up Audits and Follow-Up Process",
+    "url": "https://www.isaca.org/resources/news-and-trends/isaca-now-blog/2025/follow-up-audits-and-follow-up-process-the-auditors-impact-litmus-tool"
+   },
+   {
+    "label": "ISACA · ITAF, 5th Edition",
+    "url": "https://www.isaca.org/store2/product/WITAF-C"
+   }
+  ]
+ }
+}

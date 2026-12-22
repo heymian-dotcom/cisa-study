@@ -1,0 +1,931 @@
+[
+ {
+  "t": [
+   "4A1",
+   "4A11"
+  ],
+  "name": [
+   "审批功能失灵还是绕过了应用",
+   "Approval step not working or application bypassed"
+  ],
+  "cases": [
+   [
+    [
+     "采购系统规定 10 万元以上的订单要经理批准。审计师在测试环境提交一张 12 万元的订单，系统没有要求批准就让它通过了。测试环境的设置与生产环境相同。",
+     "A purchasing system requires a manager's approval for orders above 100,000 yuan. In the test environment, which has the same settings as production, the auditor submits an order for 120,000 yuan and it goes through with no approval request."
+    ],
+    [
+     "问题出在应用控制。查看批准额度的参数，找出何时被改、由谁批准，再查询设错期间有多少大额订单没有经过批准。",
+     "The application control is at fault. Check the approval limit setting, find out when it changed and who authorized the change, and query how many large orders went through unapproved while it was wrong."
+    ]
+   ],
+   [
+    [
+     "同一系统的批准功能测试正常。数据库里却有一张 12 万元的订单，没有批准记录，应用日志也找不到是谁录入的。",
+     "The approval function in the same system tests correctly. Yet the database holds an order for 120,000 yuan with no approval on record, and the application log does not show who entered it."
+    ],
+    [
+     "很可能有人直接写入了数据表。查看数据库操作日志和拥有写入权限的账户，收回没有业务需要的直接写入权限。再测一次批准功能帮助不大。",
+     "Someone probably wrote to the table directly. Review the database activity log and the accounts with write access, and remove direct write access that has no business need. Testing the approval function again will add little."
+    ]
+   ]
+  ],
+  "rule": "从应用里操作就能重现的问题，查应用的设置。数据变了而应用里没有痕迹，查数据库和操作系统的直接访问。",
+  "ruleEn": "If the problem can be repeated through the application, look at the application's settings. If data changed and the application shows no trace, look at direct access to the database and operating system.",
+  "groups": [
+   "4A1.2",
+   "4A11.5"
+  ]
+ },
+ {
+  "t": [
+   "4A2",
+   "4A8"
+  ],
+  "name": [
+   "资产漏登记还是补丁漏装",
+   "Asset not recorded or patch not installed"
+  ],
+  "cases": [
+   [
+    [
+     "漏洞扫描发现一台打印服务器缺少两年的补丁。资产清单上没有这台机器，也没有部门承认由自己负责。",
+     "A vulnerability scan finds a print server that is two years behind on patches. It is not on the asset inventory, and no department claims it."
+    ],
+    [
+     "先补资产管理的缺口。查明用途，指定负责人并登记，再打补丁或停用。还要用网络扫描结果与清单核对，看有没有别的漏记设备。",
+     "Close the gap in asset management first. Find out what the server does, assign an owner and record it, then patch it or retire it. Compare the network scan with the inventory to see what else is missing."
+    ]
+   ],
+   [
+    [
+     "扫描发现一台收款服务器缺少上个月的重要补丁。清单上有负责人，也列入了补丁计划，只是部署失败后没有人重做。",
+     "The scan finds a payment server without last month's critical patch. The inventory names an owner and the server was in the patch plan, but the deployment failed and nobody tried again."
+    ],
+    [
+     "问题在补丁流程。按风险尽快测试和部署，再查为什么失败的部署没有触发跟进。这台服务器的资产记录没有问题。",
+     "The patch process is at fault. Test and deploy the patch promptly according to risk, then find out why a failed deployment triggered no follow-up. The asset record for this server is in order."
+    ]
+   ]
+  ],
+  "rule": "先用设备名称去查清单。清单上没有，查登记环节。清单上有，查补丁的部署和跟进。",
+  "ruleEn": "Look the device up in the inventory first. If it is not there, examine how assets are recorded. If it is there, examine how patches are deployed and followed up.",
+  "groups": [
+   "4A2.1",
+   "4A8.5"
+  ]
+ },
+ {
+  "t": [
+   "4A3",
+   "4A4"
+  ],
+  "name": [
+   "作业中断还是数据不齐",
+   "Job interrupted or data incomplete"
+  ],
+  "cases": [
+   [
+    [
+     "夜间扣款作业要处理 8,000 户，做到第 3,000 户时服务器停机。早上操作员准备从头再运行一次。",
+     "A nightly job is to debit 8,000 accounts. The server goes down after account 3,000. In the morning the operator is about to run the job again from the beginning."
+    ],
+    [
+     "先查程序有没有可靠的断点。有断点，就从第 3,001 户接着做。没有断点，就先把数据恢复到作业开始前，再从头运行。直接重跑会让前 3,000 户扣两次款。做完后核对笔数和金额。",
+     "First check whether the program kept a reliable checkpoint. If it did, continue from account 3,001. If not, restore the data to its state before the job and run it from the start. A plain rerun would debit the first 3,000 accounts twice. Afterward, reconcile the count and the amount."
+    ]
+   ],
+   [
+    [
+     "调度软件显示扣款作业成功。来源文件有 8,000 户，银行回传的结果只有 7,960 户。",
+     "The scheduler reports that the debit job succeeded. The source file had 8,000 accounts, but the bank's results cover only 7,960."
+    ],
+    [
+     "作业没有中断，不要重跑。逐笔比较来源与结果，找出差的 40 户，查明是被拒绝还是传漏，更正后只补送这 40 户。",
+     "The job was not interrupted, so do not rerun it. Compare source and results record by record to find the missing 40, learn whether they were rejected or never sent, correct them and resubmit only those 40."
+    ]
+   ]
+  ],
+  "rule": "作业没跑完，重点是怎样接着做而不重复入账。作业跑完但笔数不对，重点是对账和处理差额。",
+  "ruleEn": "When a job did not finish, the question is how to continue without posting twice. When it finished but the counts differ, reconcile and deal with the difference.",
+  "groups": [
+   "4A3.2",
+   "4A3.3",
+   "4A4.3"
+  ]
+ },
+ {
+  "t": [
+   "4A5",
+   "5A5"
+  ],
+  "name": [
+   "先评估工具还是先停止外传",
+   "Assess the tool first or stop the transfer first"
+  ],
+  "cases": [
+   [
+    [
+     "IT 部门从费用报销中发现，培训部用一个未经批准的网上工具制作海报。里面只有公开的课程资料。",
+     "Expense claims show IT that the training department uses an unapproved online tool to make posters. It holds nothing but public course information."
+    ],
+    [
+     "先了解需要，评估工具的安全条款和费用，再决定批准、换成已有工具或停用。没有敏感数据外流，不必当作紧急事件。",
+     "Learn what the department needs, review the tool's security terms and cost, and then approve it, replace it with an existing tool or stop its use. No sensitive data has left, so this is not an emergency."
+    ]
+   ],
+   [
+    [
+     "同一个工具里，客服部上传了 3,000 名会员的电话和地址，用来自动生成通知信。",
+     "In the same tool, customer service has uploaded the phone numbers and addresses of 3,000 members to generate letters automatically."
+    ],
+    [
+     "先停止上传并收紧访问，按事件响应流程上报，再查明数据被谁看过、服务商会不会保留。随后用数据防泄漏（DLP）规则拦截同类上传，并提供获批的工具。",
+     "Stop the uploads and restrict access, report it through incident response, and then find out who has seen the data and whether the provider keeps it. After that, use data loss prevention (DLP) rules to block similar uploads and offer an approved tool."
+    ]
+   ]
+  ],
+  "rule": "先看工具里放了什么数据。没有敏感数据，从评估开始。敏感数据已经离开受控范围，从遏制开始。",
+  "ruleEn": "Look at what data is in the tool. With nothing sensitive, begin with an assessment. Once sensitive data has left controlled systems, begin with containment.",
+  "groups": [
+   "4A5.5",
+   "4A5.6",
+   "5A5.4"
+  ]
+ },
+ {
+  "t": [
+   "4A6",
+   "4A10"
+  ],
+  "name": [
+   "达标数字可疑还是确实未达标",
+   "Doubtful result or confirmed miss"
+  ],
+  "cases": [
+   [
+    [
+     "协议约定全天服务，可用性 99.5%。供应商报告本月 99.8%，门店却记录了三次收银中断，共五个小时。",
+     "The agreement promises 99.5% availability around the clock. The supplier reports 99.8% for the month, but the stores logged three checkout outages totaling five hours."
+    ],
+    [
+     "先不要接受达标的结论。核对从哪里测量、除外时段有没有批准，再用原始监控记录按约定方法重算。五小时若全部计入，30 天的可用性只有约 99.3%。",
+     "Do not accept the result yet. Check where availability is measured and whether excluded periods were approved, then recalculate from raw monitoring data by the agreed method. If all five hours count, availability over 30 days is only about 99.3%."
+    ]
+   ],
+   [
+    [
+     "供应商报告本月可用性 98.9%，低于约定的 99.5%，并附上完整的停机记录。双方对数字没有争议。",
+     "The supplier reports 98.9% against the promised 99.5% and attaches full outage records. Neither side disputes the figure."
+    ],
+    [
+     "数字已经清楚，重点转到处理未达标。要求原因分析和限期改进，按合同申请服务抵扣，并评估业务受到的影响。连续未达标时，还要考虑替代方案。",
+     "The figure is settled, so deal with the miss. Require a cause analysis and dated improvements, claim the service credit under the contract and assess the effect on the business. If misses continue, consider alternatives."
+    ]
+   ]
+  ],
+  "rule": "报告与用户的经历对不上，先查数字怎样得出。数字没有争议，就追原因、改进和合同责任。",
+  "ruleEn": "If the report does not match what users experienced, find out how the figure was produced. If the figure is agreed, pursue the cause, the improvement and the contract terms.",
+  "groups": [
+   "4A6.1",
+   "4A10.5",
+   "4A10.6"
+  ]
+ },
+ {
+  "t": [
+   "4A7",
+   "4A8"
+  ],
+  "name": [
+   "先恢复服务还是彻底修复",
+   "Restore service or fix the cause"
+  ],
+  "cases": [
+   [
+    [
+     "医院的预约系统上午突然停止，病人在柜台前排队。上周也停过一次，重启后恢复。工程师想先花两小时分析原因。",
+     "A hospital's appointment system stops in the morning and patients line up at the counter. It also stopped last week and came back after a restart. The engineer wants to spend two hours finding the cause first."
+    ],
+    [
+     "先恢复服务，例如重启或切换到备用系统，并登记事件。重启前保存日志和出错信息，留给恢复后的分析使用。",
+     "Restore service first, by restarting or switching to a standby, and log the incident. Save the logs and error messages before restarting so that the analysis can follow."
+    ]
+   ],
+   [
+    [
+     "预约系统现在运行正常，但这是本月第四次靠重启恢复。四张事件工单都已关闭。",
+     "The appointment system is running normally now, but this was the fourth restart this month. All four incident tickets are closed."
+    ],
+    [
+     "建立问题记录，指定人员查明根本原因。找到原因后提出变更，经测试和批准才修改程序。确认故障不再出现，才关闭问题。",
+     "Open a problem record and assign someone to find the root cause. Then raise a change request and alter the program only after testing and approval. Close the problem once the failure is shown to be gone."
+    ]
+   ]
+  ],
+  "rule": "服务还停着，先恢复。服务已恢复却反复出错，就查根本原因，并通过变更流程修复。",
+  "ruleEn": "While service is down, restore it. When service is back but the failure keeps returning, find the root cause and fix it through change management.",
+  "groups": [
+   "4A7.1",
+   "4A7.5",
+   "4A8.1"
+  ]
+ },
+ {
+  "t": [
+   "4A9",
+   "5B4"
+  ],
+  "name": [
+   "日志没有收到还是告警没有人看",
+   "Log not received or alert not reviewed"
+  ],
+  "cases": [
+   [
+    [
+     "调查一宗凌晨的数据删除时，中央日志平台上找不到那台服务器的任何记录。平台也从未提示少了一个来源。",
+     "During an investigation of data deleted overnight, the central log platform has no records at all from the server involved. The platform never warned that a source was missing."
+    ],
+    [
+     "修补收集环节。恢复日志代理程序，用资产清单核对所有应接入的系统，并在来源停止发送时报警。缺失时段发生过什么，要从这台服务器的本机日志和其他系统的记录中寻找。",
+     "Fix collection. Restore the logging agent, compare connected sources with the asset inventory and raise an alert whenever a source goes silent. For the missing period, look for evidence in the server's own local logs and in other systems."
+    ]
+   ],
+   [
+    [
+     "另一宗删除事件中，平台完整记录了操作，也在凌晨两点发出高风险告警。安全人员到第三天才打开。",
+     "In another deletion, the platform recorded every action and raised a high-risk alert at 2:00 a.m. Security staff opened it two days later."
+    ],
+    [
+     "修补审阅环节。为高风险告警定下负责人和处理时限，安排夜间值班，并调校规则减少误报。再增加日志来源没有帮助。",
+     "Fix review. Give high-risk alerts an owner and a response time, arrange night cover and tune the rules to cut false alarms. Adding more log sources will not help."
+    ]
+   ]
+  ],
+  "rule": "挑一件确实发生过的事去查记录。没有记录，修补收集。有记录却没有行动，修补责任人、时限和告警规则。",
+  "ruleEn": "Take something known to have happened and look for its record. With no record, fix collection. With a record but no action, fix ownership, response times and alert rules.",
+  "groups": [
+   "4A9.2",
+   "4A9.5",
+   "5B4.6",
+   "5B4.3"
+  ]
+ },
+ {
+  "t": [
+   "4A11",
+   "4B3"
+  ],
+  "name": [
+   "撤销没做完的交易还是找回已提交的错误",
+   "Undo an unfinished transaction or recover from a committed error"
+  ],
+  "cases": [
+   [
+    [
+     "转账程序从付款账户扣了 500 元，还没有加到收款账户，服务器就断电了。",
+     "A transfer program deducts 500 yuan from the paying account. Power fails before the money is added to the receiving account."
+    ],
+    [
+     "这笔交易没有提交。数据库重新启动时，会根据事务日志自动回滚，扣款随之撤销。重启后核对两个账户，再重新转账。",
+     "The transaction was never committed. When the database restarts, it uses the transaction log to roll back automatically, which undoes the deduction. Check both accounts and make the transfer again."
+    ]
+   ],
+   [
+    [
+     "管理员运行了一条写错的更新语句，把 3,000 个客户的信用额度改成零，并且已经提交。两小时后才有人发现。",
+     "An administrator runs a faulty update that sets the credit limit of 3,000 customers to zero, and commits it. Two hours pass before anyone notices."
+    ],
+    [
+     "已提交的修改通常不能再用回滚撤销。先暂停受影响的业务，用备份和事务日志在另一处恢复出错前的数据，取出正确的额度，经数据所有者批准后更正，并保留这两小时内的正常变动。",
+     "A committed change usually cannot be rolled back. Pause the affected business, use the backup and transaction logs to rebuild the data in a separate place as it stood before the error, extract the correct limits and apply them with the data owner's approval. Keep the legitimate changes made in those two hours."
+    ]
+   ]
+  ],
+  "rule": "没有提交的，由数据库回滚。已经提交的错误，要靠备份和事务日志找回出错前的数据。",
+  "ruleEn": "The database rolls back what was never committed. An error that was committed calls for a backup and transaction logs to recover the earlier data.",
+  "groups": [
+   "4A11.3",
+   "4B3.3"
+  ]
+ },
+ {
+  "t": [
+   "4B1",
+   "4B3",
+   "4B5"
+  ],
+  "name": [
+   "恢复太慢还是丢失太多",
+   "Recovery too slow or too much data lost"
+  ],
+  "cases": [
+   [
+    [
+     "订单系统的 RTO 是 4 小时，RPO 是 1 小时。演练中用了 11 小时才恢复，数据只丢失 20 分钟。",
+     "An order system has an RTO of 4 hours and an RPO of 1 hour. In a test, recovery takes 11 hours and only 20 minutes of data are lost."
+    ],
+    [
+     "恢复时间没有达标。考虑预先装好设备的站点、更快的还原方式，或自动建立服务器的脚本。数据丢失已在目标之内，不必再缩短复制的间隔。",
+     "Recovery time missed the target. Consider a site with equipment already installed, a faster way to restore or scripts that build servers automatically. Data loss is within its target, so there is no need to copy data more often."
+    ]
+   ],
+   [
+    [
+     "另一系统的目标相同。演练中 3 小时就恢复了，但只能找回前一晚的数据，丢失了 14 小时的订单。",
+     "Another system has the same targets. In a test it is back in 3 hours, but only with the previous night's data, so 14 hours of orders are gone."
+    ],
+    [
+     "数据丢失超标。改为至少每小时备份一次交易日志，或持续复制数据。换成更贵的备用站点，不会减少丢失的数据。",
+     "Data loss missed the target. Back up transaction logs at least hourly or replicate data continuously. A more expensive recovery site would not reduce the data lost."
+    ]
+   ]
+  ],
+  "rule": "RTO 从中断往后量，靠站点、设备和还原速度改善。RPO 从中断往前量，靠备份或复制的频率改善。",
+  "ruleEn": "Measure the RTO forward from the disruption and improve it through the site, equipment and restore speed. Measure the RPO backward and improve it through how often data is backed up or replicated.",
+  "groups": [
+   "4B1.2",
+   "4B3.2",
+   "4B5.1"
+  ]
+ },
+ {
+  "t": [
+   "4B1",
+   "4B4"
+  ],
+  "name": [
+   "先做影响分析还是先选策略",
+   "Impact analysis first or strategy first"
+  ],
+  "cases": [
+   [
+    [
+     "董事会刚批准业务连续性政策并拨出预算。IT 部门建议马上租用备用机房。还没有人问过业务部门最多能停多久。",
+     "The board has just approved a continuity policy and a budget. IT proposes renting a recovery site at once. Nobody has yet asked the business how long it can stop."
+    ],
+    [
+     "先做业务影响分析。由业务负责人说明停顿的损失，定出优先次序和可以停多久，再选策略。现在就租机房，规格可能过高，也可能不够。",
+     "Do the business impact analysis first. Business owners explain what a stoppage would cost, and priorities and time limits follow from that. A site rented now may be more than is needed or not enough."
+    ]
+   ],
+   [
+    [
+     "业务影响分析已获高级管理层批准，关键业务的 RTO 和 RPO 都已列明。项目组准备让各部门开始写操作步骤。",
+     "Senior management has approved the business impact analysis, and the RTO and RPO of each critical process are set. The team is about to have departments write their procedures."
+    ],
+    [
+     "先选择恢复策略并取得批准，例如手工处理、备用场地或云灾备。策略定了，各部门才知道步骤要围绕什么来写。",
+     "Choose the recovery strategy and have it approved first, such as manual processing, an alternate site or cloud recovery. Departments can write useful procedures only once they know which strategy applies."
+    ]
+   ]
+  ],
+  "rule": "先看工作已经做到哪一步，再选下一步。次序是取得支持、分析风险和业务影响、选策略、写计划、培训和演练、持续更新。",
+  "ruleEn": "See how far the work has gone and choose the next step. The order is management support, risk and impact analysis, strategy, written plans, training and exercises, and ongoing updates.",
+  "groups": [
+   "4B1.4",
+   "4B4.2"
+  ]
+ },
+ {
+  "t": [
+   "4B4",
+   "4B5"
+  ],
+  "name": [
+   "办公楼不能用还是机房不能用",
+   "Office closed or data center down"
+  ],
+  "cases": [
+   [
+    [
+     "煤气泄漏，办公楼要封闭三天。服务器在别处的机房，运行正常。60 名客服人员无法进入办公室。",
+     "A gas leak closes the office building for three days. The servers are in a data center elsewhere and running normally. Sixty customer service staff cannot get in."
+    ],
+    [
+     "确认人员安全后，启动业务连续性计划，安排居家办公或备用办公室，先保证关键岗位。系统没有受影响，不必切换到备用站点。",
+     "Once everyone is known to be safe, activate the business continuity plan. Arrange home working or an alternate office, with critical roles first. The systems are unaffected, so there is no reason to move them to the recovery site."
+    ]
+   ],
+   [
+    [
+     "机房水浸，全部服务器停机。办公室照常开放，员工能上班，却打不开任何系统。",
+     "The data center floods and every server is down. The office is open and staff can come in, but no system works."
+    ],
+    [
+     "启动灾难恢复计划，由 IT 部门在备用站点恢复系统。业务部门同时按连续性计划用手工方式维持关键业务，系统恢复后补录。",
+     "Activate the disaster recovery plan, and have IT restore systems at the recovery site. Meanwhile, departments follow the continuity plan, keep critical work going by hand and enter the records once systems return."
+    ]
+   ]
+  ],
+  "rule": "人员或办公场地出问题，靠业务连续性计划维持业务。IT 系统停了，还要启动灾难恢复计划。两种情况都由预先指定的负责人宣布启动。",
+  "ruleEn": "When people or premises are affected, the continuity plan keeps the business going. When IT systems are down, the disaster recovery plan is needed as well. In both cases a designated leader makes the declaration.",
+  "groups": [
+   "4B4.1",
+   "4B4.3",
+   "4B5.2"
+  ]
+ },
+ {
+  "t": [
+   "4B2",
+   "4B3",
+   "4B5"
+  ],
+  "name": [
+   "切换到备用系统还是用备份恢复",
+   "Fail over or restore from backup"
+  ],
+  "cases": [
+   [
+    [
+     "会员系统有两台实时同步的数据库服务器。其中一台的主板烧坏，数据没有问题。",
+     "A membership system has two database servers kept in step in real time. The motherboard in one burns out. The data is fine."
+    ],
+    [
+     "切换到另一台继续服务，再修理坏掉的一台。数据完整，不需要动用备份。修好后先重新同步，再恢复互为备用。",
+     "Fail over to the other server and repair the broken one. The data is intact, so no backup is needed. After the repair, synchronize the server before relying on it as a standby again."
+    ]
+   ],
+   [
+    [
+     "同一套系统被勒索软件加密。加密后的内容几秒内就同步到了另一台。",
+     "Ransomware encrypts the same system. Within seconds the encrypted content is copied to the other server."
+    ],
+    [
+     "两台的数据都坏了，切换没有用。先隔离，查明入侵时间，再选入侵之前的离线或不可更改副本，在干净环境中恢复。",
+     "The data on both is damaged, so failover does not help. Isolate the systems, find out when the intrusion began, choose an offline or immutable copy from before that time and restore it in a clean environment."
+    ]
+   ]
+  ],
+  "rule": "坏的是设备，就切换。坏的是数据，就要找一份没有跟着同步的历史副本。",
+  "ruleEn": "If equipment failed, fail over. If the data itself is bad, find a historical copy that was not synchronized with it.",
+  "groups": [
+   "4B2.1",
+   "4B3.3",
+   "4B3.4",
+   "4B5.4"
+  ]
+ },
+ {
+  "t": [
+   "5A1",
+   "5A3"
+  ],
+  "name": [
+   "批准访问权限还是批准安全例外",
+   "Approve access or approve an exception"
+  ],
+  "cases": [
+   [
+    [
+     "数据分析员申请查看全部客户的消费记录，用来做促销分析。申请同时送到了安全部门和 IT 部门。",
+     "A data analyst asks to see every customer's purchase history for a promotion study. The request goes to both the security team and IT."
+    ],
+    [
+     "由客户数据的所有者判断有没有业务需要并批准，通常是有关的业务主管。批准后由管理员设置，只开放分析所需的字段和期间。",
+     "The owner of the customer data, usually a business manager, decides whether the need is real and approves. An administrator then sets up access to only the fields and period the study requires."
+    ]
+   ],
+   [
+    [
+     "仓库的旧系统装不了多因素认证，达不到公司的安全标准。仓储主管希望继续使用一年。",
+     "An old warehouse system cannot support multifactor authentication and so falls short of the company's security standard. The warehouse manager wants to keep it for another year."
+    ],
+    [
+     "按例外程序处理。先评估风险，配上限制网络访问等补偿控制，再由承担风险的业务负责人在授权范围内书面接受，并写明到期日。安全部门提供意见并跟踪。",
+     "Use the exception process. Assess the risk, add compensating controls such as restricted network access, and have the business owner who bears the risk accept it in writing, within that person's authority and with an expiry date. Security advises and tracks it."
+    ]
+   ]
+  ],
+  "rule": "有人要看数据，由数据所有者批准。系统达不到标准，走例外程序，由承担风险的业务负责人接受。IT 负责设置，不代替业务作决定。",
+  "ruleEn": "When someone wants data, the data owner approves. When a system cannot meet a standard, use the exception process and have the business owner accept the risk. IT carries out the decision and does not make it for the business.",
+  "groups": [
+   "5A1.3",
+   "5A1.4",
+   "5A3.5"
+  ]
+ },
+ {
+  "t": [
+   "5A2",
+   "5A8"
+  ],
+  "name": [
+   "到现场查看还是审阅独立报告",
+   "Inspect on site or review an independent report"
+  ],
+  "cases": [
+   [
+    [
+     "公司自己的机房在办公楼三层。机房主管出示门禁政策和上个月的巡查表，说明一切正常。",
+     "The company's own server room is on the third floor of its office. The room supervisor produces the access policy and last month's inspection sheet and says everything is in order."
+    ],
+    [
+     "到现场走一遍，看门有没有常开、访客有没有人陪同、灭火设备有没有过期。再拿门禁记录与人员名单核对。能亲自观察的，不要只依赖文件。",
+     "Walk through the room. See whether doors are propped open, visitors are escorted and fire equipment is in date, and compare the door log with the staff list. Do not rely on documents alone for what can be observed directly."
+    ]
+   ],
+   [
+    [
+     "人事系统使用公有云服务。服务商不允许客户进入数据中心，只提供一份 SOC 2 Type 2 报告。",
+     "The HR system runs on a public cloud service. The provider does not admit customers to its data centers and supplies a SOC 2 Type 2 report instead."
+    ],
+    [
+     "这类报告由独立审计师出具，说明控制在一段时间内有没有有效运行。审阅它的范围、期间、例外和客户应做的补充控制，确认所用的服务和地区包括在内，再测试公司自己负责的那部分。不能进场检查，本身不算缺陷。",
+     "Such a report comes from an independent auditor and shows whether controls worked over a period. Review its scope, period, exceptions and the controls it expects customers to perform. Confirm that the services and regions in use are covered, then test the company's own part. Being refused entry is not a finding in itself."
+    ]
+   ]
+  ],
+  "rule": "能直接接触的，现场取得证据。接触不到的，使用独立审计师的报告，并确认它覆盖自己使用的服务和期间。",
+  "ruleEn": "Where you have access, gather evidence on site. Where you do not, use an independent auditor's report and confirm that it covers the services and period you rely on.",
+  "groups": [
+   "5A2.6",
+   "5A8.5"
+  ]
+ },
+ {
+  "t": [
+   "4A4",
+   "5A3"
+  ],
+  "name": [
+   "冒用他人身份还是越权查看",
+   "Stolen identity or missing permission check"
+  ],
+  "cases": [
+   [
+    [
+     "有人用从别处泄露的密码，登录了一家代理商在报价系统的账户，看到了这家代理商的折扣价。",
+     "Someone uses a password leaked elsewhere to log in to a dealer's account on a quotation system and sees that dealer's discounts."
+    ],
+    [
+     "弱点在认证，系统把冒充者当成了代理商。立即重设密码并结束已有的登录，通知代理商，再启用多因素认证或通行密钥，并拦截已经泄露的密码。",
+     "The weakness is authentication, because the system took an impostor for the dealer. Reset the password, end active sessions and tell the dealer. Then introduce multifactor authentication or passkeys and block passwords known to have leaked."
+    ]
+   ],
+   [
+    [
+     "一家代理商的程序用自己的账户连接报价系统的接口（API），把请求里的编号换成另一家代理商，系统照样返回了对方的折扣价。",
+     "A dealer's program connects to the quotation system's interface (API) with the dealer's own account and puts another dealer's number in the request. The system returns the other dealer's discounts."
+    ],
+    [
+     "弱点在授权。程序要在每次请求时检查这条记录属不属于登录者。修复前可先停用这个接口，再查日志，看有没有人成批读取。加强登录验证挡不住这种情况。",
+     "The weakness is authorization. On every request the program must check that the record belongs to the account making it. Turn the interface off until it is fixed, and search the logs for bulk reading. Stronger login checks would not stop this."
+    ]
+   ]
+  ],
+  "rule": "使用账户的不是本人，改进认证。确实是本人却取得不该看的内容，改进授权检查。",
+  "ruleEn": "If someone else is using the account, improve authentication. If the user is genuine but gets data that should be off limits, improve authorization.",
+  "groups": [
+   "4A4.4",
+   "5A3.1",
+   "5A3.2"
+  ]
+ },
+ {
+  "t": [
+   "5A4",
+   "5B2"
+  ],
+  "name": [
+   "收紧网络规则还是修改程序",
+   "Tighten the network rule or fix the program"
+  ],
+  "cases": [
+   [
+    [
+     "日志显示，互联网上的陌生地址直接连到了会员数据库。防火墙有一条规则允许任何来源连接这台服务器。",
+     "Logs show unknown internet addresses connecting straight to the membership database. A firewall rule allows any source to reach that server."
+    ],
+    [
+     "收紧规则，只准网站服务器连接，并把数据库放在内部网络。查明这条规则由谁批准、为什么保留，再检查数据有没有被读取。",
+     "Restrict the rule so that only the web server can connect, and keep the database on the internal network. Find out who approved the rule and why it remained, and check whether data was read."
+    ]
+   ],
+   [
+    [
+     "数据库只接受网站服务器的连接。有人在会员查询框输入一段数据库命令，网页便列出了全部会员的资料。",
+     "The database accepts connections only from the web server. Someone types a database command into the member search box, and the page lists every member's details."
+    ],
+    [
+     "修改程序，用参数化查询把输入只当作数据处理。Web 应用防火墙（WAF）可以先拦截一部分攻击，程序的缺陷仍要修复。攻击走的是正常通道，收紧网络规则没有作用。",
+     "Change the program to use parameterized queries, which treat input only as data. A web application firewall (WAF) can block some attacks in the meantime, but the flaw still has to be fixed. The attack came through a legitimate path, so tighter network rules would not help."
+    ]
+   ]
+  ],
+  "rule": "看攻击从哪里进来。连接本身就不该存在，改网络规则。连接正常而内容有害，改程序，并用 WAF 辅助。",
+  "ruleEn": "See how the attack got in. If the connection should not exist, change the network rule. If the connection is proper and the content is harmful, fix the program and use a WAF as support.",
+  "groups": [
+   "5A4.1",
+   "5A4.2",
+   "5B2.4"
+  ]
+ },
+ {
+  "t": [
+   "4A8",
+   "5A9"
+  ],
+  "name": [
+   "可以打补丁还是只能隔离",
+   "Patch it or isolate it"
+  ],
+  "cases": [
+   [
+    [
+     "厂商发布了收银系统的安全补丁，漏洞已经有人利用。测试环境已验证补丁不影响收款。",
+     "The vendor releases a security patch for a checkout system, and attackers are already using the flaw. Testing shows that the patch does not disrupt payments."
+    ],
+    [
+     "按紧急程度尽快部署。先装几家门店，确认正常后推到其余门店，再用漏洞扫描核实已经装上。",
+     "Deploy it promptly, given the urgency. Start with a few stores, roll it out to the rest once those run normally, and confirm installation with a vulnerability scan."
+    ]
+   ],
+   [
+    [
+     "仓库的门禁控制器有同样严重的漏洞。厂商已经停产，不会再有补丁，更换设备要等到下一个财政年度。",
+     "A door controller in the warehouse has an equally serious flaw. The product is discontinued, no patch will ever come and a replacement must wait until the next fiscal year."
+    ],
+    [
+     "把控制器放进独立网段，只准连接管理服务器，并加强监控。由业务负责人书面接受剩余风险，定下更换日期。",
+     "Put the controller in its own network segment, let it reach only the management server and monitor it closely. Have the business owner accept the residual risk in writing and set a replacement date."
+    ]
+   ]
+  ],
+  "rule": "有补丁并通过测试，就分批部署并核实。不会再有补丁，就隔离、监控、批准例外，并限期更换。",
+  "ruleEn": "If a tested patch exists, deploy it in stages and verify. If none will ever come, isolate, monitor, approve an exception and set a date to replace the device.",
+  "groups": [
+   "4A8.6",
+   "5A9.5"
+  ]
+ },
+ {
+  "t": [
+   "5A5",
+   "5A6"
+  ],
+  "name": [
+   "电脑丢失还是有权限的人外发",
+   "Lost laptop or authorized user sending data out"
+  ],
+  "cases": [
+   [
+    [
+     "理赔员把公司笔记本遗留在出租车上。电脑已经关机，硬盘里有客户资料。",
+     "A claims handler leaves a company laptop in a taxi. It is switched off, and customer data is on the drive."
+    ],
+    [
+     "起作用的是全磁盘加密。没有密钥，捡到电脑的人读不出硬盘内容。确认加密确实已经启用，停用这台电脑和账户的远程登录，并按规定报告。",
+     "Full disk encryption is what protects the data here. Without the key, whoever finds the laptop cannot read the drive. Confirm that encryption really was on, disable remote access for the laptop and the account, and report the loss."
+    ]
+   ],
+   [
+    [
+     "理赔员正常登录公司笔记本，把客户资料寄到私人邮箱，想回家处理。",
+     "A claims handler logs in to a company laptop as usual and sends customer data to a personal mailbox to work on at home."
+    ],
+    [
+     "起作用的是 DLP。它检查数据要去哪里，可以提醒或阻止外发。登录后文件已自动解密，磁盘加密帮不上忙。还要提供获批的在家办公方式。",
+     "DLP is what helps here. It checks where data is going and can warn the user or block the message. Files are decrypted automatically after login, so disk encryption does nothing. Staff also need an approved way to work from home."
+    ]
+   ]
+  ],
+  "rule": "防没有权限的人读取存放的数据，用加密。防有权限的人把数据送到不该去的地方，用 DLP。",
+  "ruleEn": "Use encryption against people without access reading stored data. Use DLP against people with access sending data where it should not go.",
+  "groups": [
+   "5A5.2",
+   "5A6.4"
+  ]
+ },
+ {
+  "t": [
+   "5A6",
+   "5A7"
+  ],
+  "name": [
+   "防止别人读到还是证明由谁发出",
+   "Keep it private or prove who sent it"
+  ],
+  "cases": [
+   [
+    [
+     "医院要把一批化验结果通过互联网传给保险公司，担心中途被人读到。",
+     "A hospital sends a batch of test results to an insurer over the internet and is worried that someone could read them on the way."
+    ],
+    [
+     "用保险公司的公钥加密，只有保险公司的私钥能解开。文件较大时，先用随机产生的对称密钥加密文件，再用这把公钥加密对称密钥。",
+     "Encrypt with the insurer's public key, so that only the insurer's private key can open it. For a large file, encrypt the file with a random symmetric key and then encrypt that key with the public key."
+    ]
+   ],
+   [
+    [
+     "保险公司收到一份电子诊断证明，要确认它真是医院发出，而且没有改动。内容不需要保密。",
+     "The insurer receives an electronic medical certificate and must confirm that it really came from the hospital and is unaltered. The content is not confidential."
+    ],
+    [
+     "由医院用自己的私钥签名，保险公司用医院证书里的公钥验证。验证通过，说明内容没有改动，而且用的是医院的私钥。还要确认证书有效且没有被撤销，私钥由医院妥善控制。",
+     "The hospital signs with its private key, and the insurer verifies with the public key in the hospital's certificate. Success shows that the content is unaltered and that the hospital's private key was used. Also confirm that the certificate is valid and not revoked, and that the hospital keeps control of the private key."
+    ]
+   ]
+  ],
+  "rule": "要保密，用接收方的公钥加密。要证明来源，用发送方的私钥签名。两样都要，就既签名也加密。",
+  "ruleEn": "For privacy, encrypt with the receiver's public key. For proof of origin, sign with the sender's private key. If both are needed, sign and encrypt.",
+  "groups": [
+   "5A6.3",
+   "5A7.6"
+  ]
+ },
+ {
+  "t": [
+   "5A3",
+   "5A8"
+  ],
+  "name": [
+   "客户自己的设置还是服务商的漏洞",
+   "Customer's settings or provider's flaw"
+  ],
+  "cases": [
+   [
+    [
+     "公司使用云端的客户管理系统（SaaS）。一名销售离职两个月后，仍用原来的账户登录并下载了客户名单。",
+     "A company uses a cloud customer management system, delivered as SaaS. Two months after leaving, a salesperson logs in with the old account and downloads the customer list."
+    ],
+    [
+     "账户由公司负责。立即停用账户，查明下载了什么，再核对其余离职人员。长远做法是让账户与人事记录联动，离职当天自动停用。",
+     "Accounts are the company's responsibility. Disable the account at once, find out what was downloaded and check everyone else who has left. For the longer term, link accounts to HR records so that they are disabled on the last day."
+    ]
+   ],
+   [
+    [
+     "同一系统的程序有漏洞，外人不用登录就能读到多家客户的资料。服务商当天发出通知。",
+     "A flaw in the same system lets outsiders read several customers' data without logging in. The provider sends a notice the same day."
+    ],
+    [
+     "修补程序由服务商负责。公司要确认自己的数据有没有受影响，判断要不要通知监管机构和有关人士，并按合同要求服务商说明原因和修复情况。公司对客户资料的最终责任没有转移。",
+     "The provider must fix the program. The company establishes whether its own data was affected, decides whether regulators and the people concerned must be told, and uses the contract to obtain an account of the cause and the fix. Accountability for the customer data stays with the company."
+    ]
+   ]
+  ],
+  "rule": "在 SaaS 中，账户、权限和数据由客户管理，程序和平台由服务商管理。无论哪一边出错，客户都要评估对自己的影响。",
+  "ruleEn": "With SaaS, the customer manages accounts, permissions and data, and the provider manages the program and platform. Whichever side fails, the customer must assess the effect on itself.",
+  "groups": [
+   "5A3.5",
+   "5A8.1"
+  ]
+ },
+ {
+  "t": [
+   "5B1",
+   "5B2"
+  ],
+  "name": [
+   "员工认不出骗局还是流程有缺口",
+   "Staff miss the scam or the process has a gap"
+  ],
+  "cases": [
+   [
+    [
+     "几名门店员工收到冒充快递公司的短信，点了链接并输入工作密码。门店员工从未学过怎样识别和报告可疑短信。",
+     "Several store employees get a text message posing as a courier, tap the link and enter their work passwords. Store staff were never taught how to spot or report suspicious messages."
+    ],
+    [
+     "先重设密码并检查登录记录。再为门店补上培训和简便的报告渠道，用难度相近的演练看报告率有没有上升。同时启用多因素认证，减少密码被骗后的损失。",
+     "Reset the passwords and check the login records first. Then give stores training and an easy way to report, and use exercises of similar difficulty to see whether reporting improves. Turn on multifactor authentication as well, to limit the damage when a password is given away."
+    ]
+   ],
+   [
+    [
+     "会计刚完成培训，也觉得“供应商”的改账邮件可疑。主管催得急，系统又允许一人改账并付款，款项就付了出去。",
+     "An accountant fresh from training suspects an email from a supposed supplier asking to change its bank account. The supervisor is pressing, the system lets one person change the account and pay, and the money goes out."
+    ],
+    [
+     "先联络银行，争取拦截或追回款项。缺口在流程，以后修改收款账户要由第二人批准，并拨打原来登记的电话核实。再上一次课作用有限。",
+     "Contact the bank first to try to stop or recover the payment. The gap is in the process. From now on, a second person approves account changes, and staff call the number already on file to verify. Another course would do little."
+    ]
+   ]
+  ],
+  "rule": "员工不知道该怎样做，补培训和报告渠道。员工知道，流程却让一个人就能完成高风险操作，改流程和系统权限。",
+  "ruleEn": "If staff do not know what to do, provide training and a way to report. If they know but the process lets one person complete a high-risk action, change the process and the system permissions.",
+  "groups": [
+   "5B1.6",
+   "5B2.1"
+  ]
+ },
+ {
+  "t": [
+   "5B3"
+  ],
+  "name": [
+   "全面查漏洞还是验证能否攻入",
+   "Find known weaknesses or prove what an attacker could do"
+  ],
+  "cases": [
+   [
+    [
+     "一款常用软件公布了严重漏洞，补丁已经发布。公司有 900 台服务器，想在两天内知道哪些受影响。",
+     "A serious flaw in widely used software is announced, along with a patch. The company has 900 servers and wants to know within two days which are affected."
+    ],
+    [
+     "用登录扫描检查全部服务器，核实结果后按风险修补，再扫描一次确认。逐台做渗透测试太慢，也不是为了找齐漏装的补丁。",
+     "Run an authenticated vulnerability scan on every server, verify the results, patch by risk and scan again to confirm. Penetration testing each server would take too long, and it is not meant to find every missing patch."
+    ]
+   ],
+   [
+    [
+     "新的网上银行下月上线。管理层想知道，外部攻击者能不能把几个小漏洞连起来，拿到客户资料。",
+     "A new online bank goes live next month. Management wants to know whether an outside attacker could combine several small weaknesses to reach customer data."
+    ],
+    [
+     "安排渗透测试。先取得书面授权，约定范围、时间、联络人和停止条件，再由有经验的人员模拟攻击。扫描只列出可能的弱点，不能说明能否一路攻进去。",
+     "Arrange a penetration test. Obtain written authorization and agree on scope, timing, contacts and stopping conditions, then have experienced testers simulate an attack. A scan lists possible weaknesses but does not show whether they lead all the way in."
+    ]
+   ]
+  ],
+  "rule": "要在大量设备上找已知弱点，用漏洞扫描。要知道弱点能造成什么后果，用经过书面授权的渗透测试。",
+  "ruleEn": "To find known weaknesses across many devices, use a vulnerability scan. To learn what an attacker could achieve with them, use a penetration test authorized in writing.",
+  "groups": [
+   "5B3.1",
+   "5B3.5"
+  ]
+ },
+ {
+  "t": [
+   "4A7",
+   "5B5"
+  ],
+  "name": [
+   "一般故障还是安全事件",
+   "Ordinary failure or security incident"
+  ],
+  "cases": [
+   [
+    [
+     "文件服务器打不开。监控显示磁盘已满，近期没有异常登录，也没有陌生程序运行。",
+     "A file server cannot be reached. Monitoring shows a full disk, no unusual logins and no unknown programs."
+    ],
+    [
+     "按 IT 事件处理。清理或扩充空间，尽快恢复服务，再查为什么磁盘预警没有人跟进。",
+     "Handle it as an IT incident. Free up or add space, restore service quickly and then find out why nobody acted on the disk warnings."
+    ]
+   ],
+   [
+    [
+     "文件服务器打不开。大量文件换了陌生的扩展名，桌面上多了一份勒索说明。",
+     "A file server cannot be reached. Many files have a strange new extension, and a ransom note has appeared on the desktop."
+    ],
+    [
+     "转入安全事件响应。立即断开服务器的网络，保护备份，保留内存和日志，并通知事件经理。查清范围和入侵途径之前，不要重启或重装，否则会丢失线索，恢复后也可能再次被入侵。",
+     "Move to security incident response. Disconnect the server from the network, protect the backups, preserve memory and logs, and notify the incident manager. Do not restart or reinstall until the scope and the way in are known. Doing so would destroy clues, and the restored server could be breached again."
+    ]
+   ]
+  ],
+  "rule": "没有攻击迹象，以尽快恢复服务为先。出现勒索、入侵或数据外流的迹象，先隔离和保留证据，再安排恢复。",
+  "ruleEn": "With no sign of attack, restoring service quickly comes first. With signs of ransomware, intrusion or data leaving, isolate and preserve evidence before arranging recovery.",
+  "groups": [
+   "4A7.1",
+   "4A7.2",
+   "5B5.1"
+  ]
+ },
+ {
+  "t": [
+   "5B5",
+   "5B6"
+  ],
+  "name": [
+   "先止住扩散还是先保全证据",
+   "Stop the spread or preserve the evidence first"
+  ],
+  "cases": [
+   [
+    [
+     "勒索软件正从一台电脑向财务部的共享文件夹扩散，几分钟内又有两台电脑出现同样现象。",
+     "Ransomware is spreading from one computer to the finance shared folders. Within minutes, two more computers show the same signs."
+    ],
+    [
+     "先断开这些电脑的网络，阻止扩散。能断网就让电脑保持开机，因为内存里可能有线索。随手记下每个动作和时间，情况受控后再采集证据。",
+     "Disconnect these computers from the network to stop the spread. If that can be done, leave them switched on, since memory may hold clues. Note each action and its time, and collect evidence once the situation is under control."
+    ]
+   ],
+   [
+    [
+     "一名采购员被举报收受回扣，有关文件可能在公司电脑里。电脑已经关机，没有正在扩大的损害。",
+     "A buyer is accused of taking kickbacks, and relevant files may be on a company computer. The computer is switched off, and no damage is spreading."
+    ],
+    [
+     "先保全证据，电脑保持关机。取得授权和法务意见后，由合格人员经写保护设备制作取证镜像，核对哈希值，记录监管链，再分析工作副本。不要让主管或 IT 人员先开机翻看文件。",
+     "Preserve the evidence first and leave the computer off. With authorization and legal advice, a qualified examiner images the drive through a write blocker, checks the hash values, records the chain of custody and analyzes a working copy. Do not let a supervisor or IT staff switch it on and look through the files beforehand."
+    ]
+   ]
+  ],
+  "rule": "损害正在扩大，先遏制，并尽量选不破坏证据的方法。损害没有扩大，先按取证程序保全，再作分析。",
+  "ruleEn": "If damage is spreading, contain it, using a method that spares the evidence where possible. If it is not, preserve the evidence by forensic procedure before analyzing anything.",
+  "groups": [
+   "5B5.2",
+   "5B5.3",
+   "5B6.2",
+   "5B6.4"
+  ]
+ }
+]

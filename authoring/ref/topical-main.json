@@ -1,0 +1,477 @@
+[
+ {
+  "slug": "ai-audit",
+  "label": [
+   "审计 AI 系统",
+   "Auditing AI systems"
+  ],
+  "intro": [
+   "机器学习模型从历史数据中找出规律，再用这些规律判断新个案。例如，用过去的贷款记录训练模型，预测新客户会不会还款。判断规则没有直接写在程序里，所以除了检查程序和权限，还要检查数据、测试、上线后的表现，以及谁对结果负责。",
+   "A machine learning model finds patterns in past data and applies them to new cases. Trained on old loan records, for example, it predicts whether a new customer will repay. Nobody wrote its rules directly into a program. An audit therefore covers data, testing, performance after launch and accountability, as well as code and access rights."
+  ],
+  "points": [
+   [
+    "先查用途和责任。每个模型都应登记它影响什么决定、由谁批准、出错时谁可以停用。用于贷款、招聘或医疗的模型，控制要比推荐商品的模型严格。",
+    "Start with purpose and accountability. A register should show what each model decides, who approved it and who can switch it off when it goes wrong. Models used for lending, hiring or medicine need tighter controls than one that recommends products."
+   ],
+   [
+    "训练数据要查来源、使用授权、质量和代表性。若过去只记录获批客户的还款情况，模型便没有见过被拒绝的那一类人，对他们的判断可能不准。",
+    "Check where training data came from, whether its use was authorized, its quality and how representative it is. If past records cover only approved customers, the model has never seen those who were turned down and may misjudge them."
+   ],
+   [
+    "看准确率时要问它掩盖了什么。1,000 笔付款中有 10 笔舞弊，模型把全部判为正常，准确率仍有 99%，却一笔舞弊也没找到。测试所用的数据也不能参与过训练。",
+    "Ask what an accuracy figure hides. If 10 of 1,000 payments are fraudulent and the model calls all of them normal, it is 99% accurate and has found no fraud at all. Test data must also have been kept out of training."
+   ],
+   [
+    "上线后要继续监控。顾客习惯或市场改变后，模型会逐渐不准，这叫漂移。应事先定出重新测试的条件，重新训练的模型也要经过测试和批准才能上线。",
+    "Monitoring continues after launch. As customers or markets change, a model gradually loses accuracy, which is called drift. Set the triggers for retesting in advance, and test and approve a retrained model before it goes live."
+   ],
+   [
+    "NIST AI 风险管理框架和 ISO/IEC 42001 可以帮助确定审计标准。ISO/IEC 42001 认证说明机构的 AI 管理体系符合要求，不能证明某个模型准确或公平。",
+    "The NIST AI Risk Management Framework and ISO/IEC 42001 help in setting audit criteria. ISO/IEC 42001 certification says that an organization’s AI management system meets the requirements. It does not show that a particular model is accurate or fair."
+   ]
+  ],
+  "anchors": [
+   "1B4",
+   "2A2",
+   "2A5",
+   "3A3"
+  ],
+  "cases": [
+   [
+    [
+     "银行的贷款模型整体准确率是 92%，达到批准标准。审计师发现，刚来本地工作的客户被拒比例明显偏高。接下来最应做什么？",
+     "A bank’s loan model is 92% accurate overall and meets the approved standard. The auditor notices that customers who recently moved to the city are turned down far more often. What should the auditor do NEXT?"
+    ],
+    [
+     "按客户组别比较错误率，并检查训练数据是否缺少这类客户。",
+     "Compare error rates by customer group and check whether the training data lacks such customers."
+    ],
+    [
+     "建议模型团队给这类客户加分，使各组的获批比例接近。",
+     "Advise the model team to add points for these customers so that approval rates come closer."
+    ],
+    [
+     "整体数字可能掩盖某一组的错误。先弄清差异是来自真实的还款风险，还是数据不足，才能建议怎样改。直接加分是在原因不明时改变结果，也由审计师代替管理层作了决定。",
+     "An overall figure can hide errors in one group. The auditor must first learn whether the gap reflects real repayment risk or thin data. Adding points changes results before the cause is known and puts the auditor in management’s place."
+    ]
+   ],
+   [
+    [
+     "零售商的需求预测模型上线时平均误差为 6%，14 个月后升到 15%。团队说代码从未改动，所以不必重新验证。审计师应怎样回应？",
+     "A retailer’s demand model had an average error of 6% at launch and 15% after 14 months. The team says no code has changed, so there is no need to validate it again. How should the auditor respond?"
+    ],
+    [
+     "比较近期数据与训练数据，并检查漂移监控和重新验证的条件。",
+     "Compare recent data with the training data and review drift monitoring and the triggers for revalidation."
+    ],
+    [
+     "核对生产代码与已批准的版本，一致便接受模型仍然有效。",
+     "Compare production code with the approved version and, if they match, accept that the model is still valid."
+    ],
+    [
+     "模型的判断来自数据。代码不变，顾客的购买习惯变了，预测一样会出错。核对代码只能证明没有未经批准的程序改动，解释不了误差为什么扩大。",
+     "A model’s judgment comes from data. The code can stay the same while shopping habits change, and predictions will still go wrong. Matching the code only rules out unauthorized program changes. It does not explain the growing error."
+    ]
+   ],
+   [
+    [
+     "保险公司规定，AI 拒赔的个案都要由人复核。记录显示复核率 100%，复核员每天处理 400 宗，一年来没有推翻过一宗。审计师应怎样评价这项控制？",
+     "An insurer requires a person to review every claim that its AI rejects. Records show 100% reviewed, about 400 a day per reviewer, and not one rejection reversed in a year. How should the auditor evaluate this control?"
+    ],
+    [
+     "重新复核一批个案，并了解复核员有多少时间、资料和权限。",
+     "Review a sample of cases again and find out what time, information and authority reviewers have."
+    ],
+    [
+     "复核率已达到规定，再抽查签名和日期后便可认定控制有效。",
+     "Since the review rate meets the rule, check signatures and dates on a sample and conclude that it works."
+    ],
+    [
+     "签名只证明有人点过“同意”。一天 400 宗，按 8 小时计，每宗约 72 秒，又从未推翻，很可能没有真正复核。重新复核一批个案，才能看出有没有错误被放过。",
+     "A signature shows only that someone clicked “approve.” At 400 cases in an eight-hour day, each gets about 72 seconds, and none was ever reversed, so real review is doubtful. Reviewing a sample again shows whether errors slipped through."
+    ]
+   ]
+  ]
+ },
+ {
+  "slug": "genai-use",
+  "label": [
+   "员工使用生成式 AI",
+   "Staff use of generative AI"
+  ],
+  "intro": [
+   "生成式 AI 从大量文字和图像中学习，再按用户的要求写出新内容。它写得很流畅，也可能编出不存在的事实，这叫幻觉。员工打开浏览器就能使用，所以很多公司先有人用，后来才定规矩。",
+   "Generative AI learns from huge amounts of text and images and writes new content on request. It writes smoothly but can also invent facts, which is called hallucination. Anyone with a browser can use it, so in many companies people started before there were any rules."
+  ],
+  "points": [
+   [
+    "先弄清谁在用什么。上网日志、费用报销和访谈可以找出未经批准的工具。已批准的软件也可能在更新后多出 AI 功能，同样要评估。",
+    "Find out first who is using what. Web logs, expense claims and interviews reveal unapproved tools. Approved software may also gain AI features in an update, and those need assessment too."
+   ],
+   [
+    "规定要写明可用的工具、不能输入的数据、输出由谁核对，以及出错时向谁报告。香港私隐专员公署在 2025 年 3 月发布了雇员使用生成式 AI 的指引清单，可以用来核对公司规定有没有缺漏。",
+    "Rules should name permitted tools, data that must not be entered, who checks output and where to report problems. In March 2025 Hong Kong’s privacy commissioner published a checklist for guidelines on employees’ use of generative AI, which helps show what a company’s own rules leave out."
+   ],
+   [
+    "公开工具可能保存输入内容，或用来训练模型。企业版通常有较好的保护，仍要核对合同、设置、保存期限和数据存放地点。",
+    "Public tools may keep what is typed in or use it for training. Enterprise versions usually offer better protection, but the contract, settings, retention period and storage location still need checking."
+   ],
+   [
+    "使用者对输出负责。数字、法规引用和程序代码都要回到原始来源核对，不能因为写得通顺就采用。",
+    "The person who uses the output is responsible for it. Figures, legal citations and program code must be checked against original sources, however well they read."
+   ],
+   [
+    "AI 助手接上公司邮箱和文件后，通常沿用提问者的权限查找资料。共享文件夹若一向开得太宽，过去很少有人翻到的工资表，现在一句话就能问出来。它若能发邮件或付款，重要操作要由人确认。",
+    "An AI assistant connected to company mail and files usually searches with the access rights of the person asking. If shared folders have long been open too widely, a payroll file that few people ever came across can now be found with one question. If the assistant can send email or make payments, a person should confirm important actions."
+   ]
+  ],
+  "anchors": [
+   "2A3",
+   "2A7",
+   "4A5",
+   "5A5"
+  ],
+  "cases": [
+   [
+    [
+     "客服主管发现，员工用个人账户把客户投诉贴进公开的 AI 聊天工具，请它草拟回复。公司首先应做什么？",
+     "A customer service supervisor finds that staff have been pasting customer complaints into a public AI chat tool through personal accounts to draft replies. What should the company do FIRST?"
+    ],
+    [
+     "停止继续输入，查清涉及哪些数据，并按事件流程上报。",
+     "Stop further entry, establish which data was involved and report it through the incident process."
+    ],
+    [
+     "封锁全部 AI 网站，并要求员工立即删除自己的聊天记录。",
+     "Block all AI websites and tell staff to delete their chat histories at once."
+    ],
+    [
+     "先止住外传，再弄清影响，才能决定要不要通知客户或监管机构。立即删除记录，会失去判断贴了什么的依据。全面封锁还可能使员工改用手机，更难发现。",
+     "Stop the leak and learn its extent before deciding whether customers or regulators must be told. Deleting histories at once destroys the record of what was pasted. A total ban may also push staff to their phones, where use is harder to see."
+    ]
+   ],
+   [
+    [
+     "公司试用连接邮箱和共享盘的 AI 助手。一名实习生询问薪酬安排，助手列出了经理的工资表。全面推出前最应先处理什么？",
+     "A company is piloting an AI assistant connected to email and shared drives. An intern asks about pay arrangements, and the assistant displays the managers’ payroll file. What should be fixed FIRST, before full rollout?"
+    ],
+    [
+     "清理共享盘的权限，再用不同岗位的账户重新测试。",
+     "Correct access rights on the shared drives, then test again with accounts from different roles."
+    ],
+    [
+     "在助手的指令中写明，不得回答任何有关薪酬的问题。",
+     "Add an instruction telling the assistant not to answer any question about pay."
+    ],
+    [
+     "问题在于实习生本来就能打开这个文件，助手只是让它更容易被找到。写给助手的指令可以被换个问法绕过，也管不到合同和病历等其他文件。",
+     "The intern already had access to the file, and the assistant merely made it easy to find. A written instruction can be bypassed by rephrasing the question, and it does nothing for other files such as contracts or medical records."
+    ]
+   ],
+   [
+    [
+     "审计师用公司批准的 AI 工具归纳 60 份供应商合同，结果说其中 52 份有泄露通知条款。怎样处理才能把它用作审计证据？",
+     "An auditor uses an approved AI tool to summarize 60 vendor contracts. It reports that 52 contain a breach notification clause. What makes this usable as audit evidence?"
+    ],
+    [
+     "从有条款和没有条款的两组中抽样核对原文，并记录工具版本和提问内容。",
+     "Check samples from both groups against the contracts, and record the tool version and the prompt."
+    ],
+    [
+     "用同一问题再问两次，三次结果一致，便把统计结果放进工作底稿。",
+     "Ask the same question twice more and, if all three answers agree, put the count in the working papers."
+    ],
+    [
+     "合同原文才是证据的来源。两组都要核对，因为工具可能误认条款，也可能漏看。同一工具重复回答，可能每次都犯同样的错，结果一致不等于正确。",
+     "The contracts themselves are the source of the evidence. Both groups need checking because the tool may see a clause that is not there or miss one that is. The same tool can repeat the same mistake, so agreement does not mean accuracy."
+    ]
+   ]
+  ]
+ },
+ {
+  "slug": "cloud-containers",
+  "label": [
+   "云与容器",
+   "Cloud and containers"
+  ],
+  "intro": [
+   "云服务让公司按用量租用计算资源。容器（Container）把一个应用和它需要的文件打包，几秒就能启动，用完便删除。编排平台（例如 Kubernetes）决定容器在哪里运行、何时增减。资源来去很快，审计重点便从单台机器转到账户、配置文件和自动规则。",
+   "Cloud services let a company rent computing resources by use. A container packages an application with the files it needs, starts in seconds and is deleted when done. An orchestration platform such as Kubernetes decides where containers run and when to add or remove them. Because resources come and go so quickly, the audit shifts from individual machines to accounts, configuration files and automated rules."
+  ],
+  "points": [
+   [
+    "先看服务模式和责任划分。租用虚拟机时，操作系统的补丁由客户安装。使用现成的在线软件时，由服务商负责。数据、账户和权限在哪种模式下都由客户管理。",
+    "Look first at the service model and the division of responsibility. A customer that rents virtual machines patches the operating system. With ready-made online software, the provider does. Data, accounts and permissions are the customer’s job under every model."
+   ],
+   [
+    "云管理账户可以一次删掉服务器、网络和备份。这类账户要用多因素认证，日常工作不用最高权限，程序尽量使用短期凭证，不把长期密钥写进代码。",
+    "A cloud administrator account can delete servers, networks and backups in one go. Protect it with multi-factor authentication and do not use top-level rights for daily work. Programs should use short-lived credentials where possible, with no long-term keys written into code."
+   ],
+   [
+    "容器由镜像（Image）建立，镜像好比模具。应只用批准的来源，部署前扫描，并避免以最高权限运行。发现漏洞时要更新镜像再重新部署，否则新建的容器仍是旧版本。",
+    "Containers are created from an image, which works like a mold. Use only approved sources, scan before deployment and avoid running with top-level privileges. When a vulnerability appears, update the image and redeploy. Otherwise the next container starts with the old version again."
+   ],
+   [
+    "同一主机上的容器共用操作系统内核，隔离比虚拟机弱。处理敏感数据的应用，不要与来源不明的程序放在同一台主机。",
+    "Containers on one host share the operating system kernel, so they are less isolated than virtual machines. Do not place an application that handles sensitive data on the same host as programs of uncertain origin."
+   ],
+   [
+    "容器可能只运行几分钟，现场抽样常常抽不到。证据要从部署记录、镜像库和平台日志取得，所以这些日志必须在运行时就送到别处保存。",
+    "A container may live for only minutes, so on-site sampling often misses it. Evidence comes from deployment records, the image registry and platform logs, which must be sent elsewhere while the container is still running."
+   ]
+  ],
+  "anchors": [
+   "4A1",
+   "5A8",
+   "2B2"
+  ],
+  "cases": [
+   [
+    [
+     "审计师要检查第二季度运行过的容器有没有经过漏洞扫描，但那些容器都已删除。最合适的做法是什么？",
+     "An auditor wants to know whether containers that ran in the second quarter had been scanned for vulnerabilities, but all of them have been deleted. What is the MOST suitable approach?"
+    ],
+    [
+     "从部署记录抽样，再追查当时镜像的扫描和批准记录。",
+     "Sample the deployment records and trace the images used then to their scan and approval records."
+    ],
+    [
+     "检查现在运行的容器，再用结果推断第二季度的情况。",
+     "Inspect containers running now and use the results to infer what happened in the second quarter."
+    ],
+    [
+     "部署记录和镜像库会留下当时用了哪个版本。今天的容器来自新的镜像，规则也可能改过，不能代表另一段时间的控制。",
+     "Deployment records and the image registry preserve which version was used. Today’s containers come from newer images, and the rules may have changed, so they cannot stand in for controls in another period."
+    ]
+   ],
+   [
+    [
+     "扫描发现 30 个运行中的容器都有同一个高危漏洞。工程师逐个登录并装好补丁，报告问题已解决。审计师最应建议什么？",
+     "A scan finds the same high-severity vulnerability in 30 running containers. An engineer logs in to each one, installs the patch and reports the issue closed. What is the BEST recommendation?"
+    ],
+    [
+     "修正镜像，重新构建和部署，并停止使用旧镜像。",
+     "Fix the image, rebuild and redeploy from it, and stop using the old one."
+    ],
+    [
+     "为每个容器保留补丁记录，并由主管逐一签字确认。",
+     "Keep a patch record for each container and have a supervisor sign off on every one."
+    ],
+    [
+     "容器被替换时会从镜像重建，手工装的补丁随之消失。补丁记录再完整，也改变不了下一批容器仍带有漏洞。",
+     "A replacement container is built from the image again, and the manual patch is gone. Complete patch records would not change the fact that the next batch still carries the vulnerability."
+    ]
+   ],
+   [
+    [
+     "公司存在云端的客户文件被公开访问。云服务商的 SOC 2 Type 2 报告涵盖这项服务，也没有例外。审计师首先应检查什么？",
+     "A company’s customer files in cloud storage were open to the public. The provider’s SOC 2 Type 2 report covers the service and shows no exceptions. What should the auditor examine FIRST?"
+    ],
+    [
+     "本公司怎样设定、批准和监测这个存储空间的访问权限。",
+     "How the company itself set, approved and monitored access to this storage space."
+    ],
+    [
+     "服务商为何没有发现问题，并要求它补充测试和修订报告。",
+     "Why the provider did not detect the problem, requesting more tests and a revised report."
+    ],
+    [
+     "存储空间是否公开由客户设定。服务商报告通常会列出客户自己要做的控制，本公司没有做好，对方的控制再有效也挡不住。",
+     "The customer decides whether storage is public. A provider’s report normally lists the controls customers must perform themselves. If the company failed to perform them, the provider’s controls could not have prevented this."
+    ]
+   ]
+  ]
+ },
+ {
+  "slug": "software-supply-chain",
+  "label": [
+   "软件供应链与 DevSecOps",
+   "Software supply chain and DevSecOps"
+  ],
+  "intro": [
+   "一个应用除了公司自己写的代码，还包含开源组件、开发工具和供应商的软件。攻击者只要在其中一环放进恶意代码，它就可能随正常更新进入许多公司。DevSecOps 把安全检查放进自动构建和发布软件的流水线，让每次改动都经过同样的检查。",
+   "Besides code the company wrote itself, an application contains open-source components, development tools and vendor software. An attacker who plants malicious code in any one of them may reach many companies through ordinary updates. DevSecOps puts security checks into the automated pipeline that builds and releases software, so that every change passes the same checks."
+  ],
+  "points": [
+   [
+    "先知道用了什么。软件物料清单（SBOM）列出每个组件和版本，也包括组件本身依赖的组件。它应在每次构建时自动生成，人工填写的清单很快会过期。",
+    "Know what is in use. A software bill of materials (SBOM) lists every component and version, including components that other components depend on. Generate it automatically with each build, because a list kept by hand soon goes out of date."
+   ],
+   [
+    "控制组件从哪里来。攻击者会发布名称相似的假组件，或盗用维护者的账户发布恶意版本。较好的做法是使用内部组件库，固定版本，新版本检查后才放行。",
+    "Control where components come from. Attackers publish fakes with similar names or take over a maintainer’s account to release a malicious version. It is safer to use an internal repository, pin versions and release new ones only after checks."
+   ],
+   [
+    "流水线能直接改动生产系统。谁能修改它的设置、读取其中的密钥，都要像管理员权限一样严格限制和记录。",
+    "The pipeline can change production directly. The rights to alter its settings or read the keys it holds must be restricted and logged as strictly as administrator access."
+   ],
+   [
+    "发布时附上签名和来源证明，写明由哪份源代码、哪个平台构建。部署前自动核对，便可拦下绕过流水线做出来的程序。",
+    "Attach a signature and a provenance record to each release, stating which source code and which platform produced it. An automatic check before deployment then blocks programs built outside the pipeline."
+   ],
+   [
+    "关卡发现高危问题就停止发布。确需放行时，由不参与该项开发、又有权接受风险的人批准，并写明补救期限。例外越来越多，说明关卡逐渐失去作用。",
+    "A gate stops the release when it finds a high-severity problem. If the release must go ahead, someone who did not develop it and has authority to accept the risk approves the exception with a deadline for the fix. A growing number of exceptions shows that the gate is losing its effect."
+   ]
+  ],
+  "anchors": [
+   "3A3",
+   "3B2",
+   "4A8",
+   "5B2"
+  ],
+  "cases": [
+   [
+    [
+     "一个常用开源组件被发现有严重漏洞，已有人在利用。公司有 200 个应用，要尽快知道哪些受影响。最有效的做法是什么？",
+     "A widely used open-source component has a severe vulnerability that is already being exploited. The company has 200 applications and must quickly learn which are affected. What is the MOST effective step?"
+    ],
+    [
+     "查询各应用现行版本的软件物料清单，再按暴露程度安排修复。",
+     "Search the SBOM for each application’s current version, then schedule fixes by exposure."
+    ],
+    [
+     "请渗透测试团队逐一攻击对外的应用，找出可以被攻破的部分。",
+     "Have the penetration testers attack each internet-facing application to find those that can be breached."
+    ],
+    [
+     "物料清单可以很快查出 200 个应用中哪些含有该版本。渗透测试需要较长时间，没攻破也不能证明组件不存在，内部应用还会漏掉。它适合在修复后验证重要系统。",
+     "An SBOM search quickly shows which of the 200 applications contain that version. Penetration testing takes much longer, a failed attack does not prove the component is absent, and internal applications are left out. It is useful for verifying important systems after the fix."
+    ]
+   ],
+   [
+    [
+     "供应商推送软件更新，数字签名验证通过。运维主管打算当天装到全部 900 台服务器。审计师认为最应补充哪项控制？",
+     "A vendor releases an update, and its digital signature is valid. The operations manager plans to install it on all 900 servers the same day. Which additional control is MOST necessary?"
+    ],
+    [
+     "先装少量服务器，观察异常行为和对外连接，再分批扩大。",
+     "Install it on a few servers, watch for unusual behavior and outbound connections, then expand in stages."
+    ],
+    [
+     "先向供应商确认签名证书仍然有效，再一次装到全部服务器。",
+     "Confirm with the vendor that the signing certificate is still valid, then install on all servers at once."
+    ],
+    [
+     "签名说明更新来自供应商，签名后没有被改过。供应商自己的构建系统若已被入侵，恶意代码也会带着有效签名。分批安装能把损失限制在少量机器。",
+     "A signature shows that the update came from the vendor and was not altered after signing. If the vendor’s own build system was compromised, malicious code carries a valid signature too. Installing in stages limits the damage to a few machines."
+    ]
+   ],
+   [
+    [
+     "流水线规定每次发布都要由第二人批准。上季度 240 次发布全部有批准记录，但审计师发现三名开发人员可以修改流水线设置。应怎样处理？",
+     "A pipeline requires a second person to approve each release. All 240 releases last quarter show approval, but the auditor finds that three developers can change the pipeline’s settings. What should the auditor do?"
+    ],
+    [
+     "查看设置变更日志，确认批准规则有没有被关闭过，并报告权限问题。",
+     "Review the log of settings changes to see whether the approval rule was ever turned off, and report the access issue."
+    ],
+    [
+     "从 240 次发布中抽取 25 次核对批准人，全部相符便认定控制有效。",
+     "Test the approver for 25 of the 240 releases and conclude that the control works if all of them match."
+    ],
+    [
+     "能修改设置的人可以关掉规则、发布，再重新打开。只核对批准记录，看不出规则曾被停用，也看不出批准人名单曾被改动。要先确认规则在整个期间一直有效。",
+     "Anyone who can change the settings can turn the rule off, release and turn it on again. Approval records alone do not show whether the rule was disabled or the list of approvers was altered. The auditor first needs to know that the rule was in force throughout the period."
+    ]
+   ]
+  ]
+ },
+ {
+  "slug": "zero-trust-ransomware",
+  "label": [
+   "零信任与勒索软件韧性",
+   "Zero trust and ransomware resilience"
+  ],
+  "intro": [
+   "勒索软件攻击常从一个被盗账户或一台没打补丁的设备开始。攻击者在内部网络扩散，偷走数据，删除备份，最后加密系统索要赎金。零信任减少扩散的机会。可靠的备份和恢复安排，则决定公司能不能靠自己重新营业。",
+   "A ransomware attack often starts with one stolen account or one unpatched device. The attacker spreads through the internal network, steals data, deletes backups and finally encrypts systems for ransom. Zero trust reduces the chance to spread. Sound backup and recovery arrangements decide whether the company can reopen on its own."
+  ],
+  "points": [
+   [
+    "零信任（Zero Trust）每次都按身份、设备状况和所要的资源决定能否访问，不会因为人在公司内网就放行。它是一套设计原则，买一个产品不等于做到。",
+    "Zero trust decides each request by identity, device condition and the resource wanted. Being on the office network earns no trust. It is a set of design principles, and buying one product does not achieve it."
+   ],
+   [
+    "缩小每个账户能到达的范围。多因素认证防止盗用账户，最小权限和网络分段限制扩散，管理员日常办公和管理系统使用不同账户。",
+    "Limit how far each account can reach. Multi-factor authentication makes stolen accounts harder to use, while least privilege and network segmentation restrict movement. Administrators use separate accounts for office work and for managing systems."
+   ],
+   [
+    "备份要有一份离线或不可更改，并由独立的账户管理。实时复制会把加密后的文件也同步过去，不能代替备份。",
+    "Keep one backup copy offline or unalterable and manage it with separate accounts. Real-time replication also copies the encrypted files, so it does not replace backup."
+   ],
+   [
+    "恢复时先隔离，查明攻击者何时进入，再选那之前的备份。系统在干净环境中重建，打好补丁并更换密码，然后分批接回网络。网络和登录服务通常要最先恢复。",
+    "In recovery, isolate first, find out when the attacker got in and choose a backup from before then. Rebuild systems in a clean environment, patch them, change passwords and reconnect in stages. Networks and login services usually come first."
+   ],
+   [
+    "事先定好谁能断网、谁对外通报、是否付款由谁决定。付款不保证拿回数据，还可能牵涉制裁规定，所以要由高级管理层会同法务决定。计划和联络名单也要离线保存一份。",
+    "Settle in advance who may disconnect the network, who notifies outside parties and who decides on payment. Paying does not guarantee the return of data and may raise sanctions issues, so senior management decides together with legal counsel. Keep an offline copy of the plan and contact list."
+   ]
+  ],
+  "anchors": [
+   "4B3",
+   "4B5",
+   "5A3",
+   "5A4",
+   "5B5"
+  ],
+  "cases": [
+   [
+    [
+     "公司每天备份，作业报告全部成功。生产系统和备份系统使用同一个管理员账户。为防范勒索软件，审计师最应建议什么？",
+     "A company backs up daily, and every job reports success. The same administrator account manages both production and backup. What is the BEST recommendation for protection against ransomware?"
+    ],
+    [
+     "用独立账户管理备份，并保留一份不可更改的副本。",
+     "Manage backups with a separate account and keep one copy that cannot be altered."
+    ],
+    [
+     "把备份增加到每小时一次，并同步到第二个机房。",
+     "Increase backups to every hour and synchronize them to a second data center."
+    ],
+    [
+     "攻击者取得这个账户，便能把两边的数据一起删除。增加次数可以减少丢失的数据，第二个机房能防火灾，但两处仍由同一账户控制。",
+     "An attacker who obtains this account can delete both. More frequent backups reduce data loss and a second data center guards against fire, but the same account still controls both places."
+    ]
+   ],
+   [
+    [
+     "工厂的服务器在凌晨 3 点被勒索软件加密，昨晚的备份完好。生产经理要求立即恢复，赶在 7 点开工。团队首先应做什么？",
+     "Ransomware encrypts a factory’s servers at 3 a.m. Last night’s backup is intact. The production manager wants it restored immediately, before work starts at 7. What should the team do FIRST?"
+    ],
+    [
+     "隔离受影响的系统，查明入侵时间，再选择干净的备份。",
+     "Isolate affected systems, find out when the intrusion began and then choose a clean backup."
+    ],
+    [
+     "用昨晚的备份覆盖受感染的服务器，开工后再调查原因。",
+     "Overwrite the infected servers with last night’s backup and investigate the cause after work starts."
+    ],
+    [
+     "攻击者可能几周前已进入，昨晚的备份也可能藏有后门。没有隔离就恢复，服务器会再次被加密，调查所需的痕迹也被覆盖。恢复期间，工厂可以先按连续性计划用人工方式维持。",
+     "The attacker may have been inside for weeks, and last night’s backup may contain a back door. Restoring without isolation invites a second encryption and overwrites traces needed for the investigation. In the meantime, the factory can use the manual procedures in its continuity plan."
+    ]
+   ],
+   [
+    [
+     "公司部署了一套零信任产品，向董事会报告“已实现零信任”。审计师用哪种证据判断实际效果最好？",
+     "A company has deployed a zero trust product and told the board that zero trust is “in place.” Which evidence BEST shows the actual effect?"
+    ],
+    [
+     "用普通账户和不合规的设备尝试访问重要系统，看是否被拒绝。",
+     "Attempts to reach important systems with ordinary accounts and noncompliant devices, to see whether they are refused."
+    ],
+    [
+     "核对产品已装到全部电脑，再取得供应商签字的架构说明。",
+     "Confirmation that the product is on every computer, plus an architecture statement signed by the vendor."
+    ],
+    [
+     "访问测试直接证明规则有没有生效。安装率只说明软件已装好，规则可能仍允许所有人访问，旧系统也可能完全不经过它。测试前要取得批准，并约定范围。",
+     "Access tests show directly whether the rules work. Installation rates show only that the software is there. Its rules may still let everyone in, and older systems may bypass it entirely. Agree on scope and obtain approval before testing."
+    ]
+   ]
+  ]
+ }
+]

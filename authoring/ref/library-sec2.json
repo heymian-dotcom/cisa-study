@@ -3,8 +3,8 @@
   "badge": "PCI DSS",
   "titleZh": "支付卡行业数据安全标准",
   "titleEn": "Payment Card Industry Data Security Standard",
-  "summaryZh": "银行卡行业制定的安全要求，适用于保存、处理或传输卡数据的商户和服务商，也适用于能影响卡数据安全的系统。约束力来自商户与收单银行等签订的合同。审计师先用它划定范围，再逐项测试。截至 2026 年 12 月，现行版本是 v4.0.1。",
-  "summaryEn": "Security requirements written by the payment card industry. They apply to merchants and service providers that store, process or transmit card data, and to systems that can affect its security. They bind through contracts, such as the one between a merchant and its acquiring bank. An auditor uses them to set scope first and then to test each requirement. The current version as of December 2026 is v4.0.1.",
+  "summaryZh": "银行卡行业制定的安全要求，适用于保存、处理或传输卡数据的商户和服务商，也适用于能影响卡数据安全的系统。约束力来自合同，例如商户与收单银行（替商户收取卡款的银行）签订的协议。审计师先用它划定范围，再逐项测试。截至 2026 年 12 月，现行版本是 v4.0.1。",
+  "summaryEn": "Security requirements written by the payment card industry. They apply to merchants and service providers that store, process or transmit card data, and to systems that can affect its security. They bind through contracts, such as the one between a merchant and its acquiring bank, which collects card payments for the merchant. An auditor uses them to set scope first and then to test each requirement. The current version as of December 2026 is v4.0.1.",
   "sections": [
    {
     "headingZh": "先划清范围",
@@ -19,8 +19,8 @@
       "en": "Confirm the scope at least every 12 months and again after a significant change. Do it by mapping where card data flows, from the card terminal to billing files, backups and test databases."
      },
      {
-      "zh": "网络分段没有列为必做要求，却能缩小范围。要靠测试证明分段有效，例如从办公网络尝试连接卡数据环境，应当连不上。",
-      "en": "Network segmentation is optional, but it shrinks the scope. Testing has to show that it works. An attempt to reach the CDE from the office network, for example, should fail."
+      "zh": "网络分段没有列为必做要求，却能缩小范围。靠分段缩小范围的，至少每年测试一次，例如从办公网络尝试连接卡数据环境，应当连不上。",
+      "en": "Network segmentation is optional, but it shrinks the scope. If it is used for that, test it at least once a year. An attempt to reach the CDE from the office network, for example, should fail."
      },
      {
       "zh": "代币化（Tokenization）用没有意义的代号代替卡号。会员系统只保存代号，接触真实卡号的系统便会减少。",
@@ -37,8 +37,8 @@
       "en": "Ask first whether the data is needed at all. Without a business need, do not keep it. If there is one, set a retention period, delete on time, and search shared folders and logs for stray card numbers."
      },
      {
-      "zh": "敏感认证数据包括磁条或芯片中的完整数据、卡背的安全码和 PIN。交易授权完成后，商户不得保存这些数据，加密后保存也不行。",
-      "en": "Sensitive authentication data means full magnetic stripe or chip data, the security code printed on the card, and the PIN. A merchant may not keep any of it after authorization, even encrypted."
+      "zh": "敏感认证数据包括磁条或芯片中的完整数据、卡背的安全码和 PIN。授权完成后，也就是发卡银行已回复批准或拒绝之后，商户不得保存这些数据，加密后保存也不行。",
+      "en": "Sensitive authentication data means full magnetic stripe or chip data, the security code printed on the card, and the PIN. Once the card issuer has approved or declined the payment, a merchant may not keep any of it, even encrypted."
      },
      {
       "zh": "保存完整卡号时，要用强加密、截断或代币化等方法，使人无法直接读出。屏幕和报表默认遮盖卡号，只让有业务需要的人看到全部数字。",
@@ -55,8 +55,8 @@
     "headingEn": "Controls that must keep running",
     "items": [
      {
-      "zh": "人员进入卡数据环境要使用多因素认证，管理员和一般用户都包括在内。",
-      "en": "People who enter the CDE use multi-factor authentication. That covers ordinary users as well as administrators."
+      "zh": "人员经网络进入卡数据环境要使用多因素认证，一般用户和管理员都包括在内。",
+      "en": "People who connect to the CDE over a network use multi-factor authentication. That covers ordinary users as well as administrators."
      },
      {
       "zh": "漏洞扫描至少每三个月做一次，对外系统由认可扫描商（ASV）扫描。渗透测试至少每年一次，重大变更后要补做。",
@@ -176,8 +176,8 @@
       "en": "Filing the report is not oversight. Someone needs to record a conclusion, follow up on exceptions and tell the business owner who uses the service."
      },
      {
-      "zh": "SOC 2 使用的信任服务准则正在修订。美国注册会计师协会（AICPA）在 2026 年 10 月公布征求意见稿，意见期到 2027 年 1 月 15 日，获批后才会取代现行的 2017 年准则。",
-      "en": "The trust services criteria behind SOC 2 are being revised. The American Institute of CPAs (AICPA) published an exposure draft in October 2026 with comments due January 15, 2027. The 2017 criteria stay in use unless and until it is approved."
+      "zh": "SOC 2 使用的信任服务准则正在修订。美国注册会计师协会（AICPA）在 2026 年 10 月公布征求意见稿，意见期到 2027 年 1 月 15 日。若获批准，新准则用于 2027 年 12 月 31 日或之后开始的检查，在此之前仍以 2017 年准则为主。",
+      "en": "The trust services criteria behind SOC 2 are being revised. The American Institute of CPAs (AICPA) published an exposure draft in October 2026 with comments due January 15, 2027. If approved, the new criteria apply to examinations that begin on or after December 31, 2027. Until then, reports mainly use the 2017 criteria."
      }
     ]
    }
@@ -230,7 +230,7 @@
     "items": [
      {
       "zh": "传统硬盘用磁性记录数据，可以覆盖，也可以用强度足够的设备消磁。消磁后的硬盘通常不能再用。",
-      "en": "A traditional hard drive stores data magnetically. It can be overwritten or degaussed with a strong enough machine, after which the drive usually no longer works."
+      "en": "A traditional hard drive stores data magnetically. It can be overwritten, or degaussed with a strong enough machine. A degaussed drive usually no longer works."
      },
      {
       "zh": "固态硬盘和闪存会把数据写到用户看不见的备用区域，普通覆盖可能有遗漏。它们不靠磁性记录，消磁无效。",
@@ -329,7 +329,7 @@
      },
      {
       "zh": "风险评估找出什么会使这些重要业务中断，例如停电、供应商倒闭或勒索软件。它与影响分析互相补充，两者都要做。",
-      "en": "Risk assessment looks for what could interrupt these activities, such as a power cut, a failed supplier or ransomware. It complements the impact analysis, and both are needed."
+      "en": "Risk assessment looks for what could interrupt these activities, such as a power outage, a failed supplier or ransomware. It complements the impact analysis, and both are needed."
      },
      {
       "zh": "选择方案时，要考虑人员、信息和数据、场地、设备、系统、运输、资金和供应商。只为 IT 系统准备备用机房，仓库没有人手时仍然发不了货。",
@@ -516,7 +516,7 @@
       "en": "Govern, Identify and Protect are everyday preparation: setting policy, taking stock of assets and putting safeguards in place. They support incident response but reach well beyond it."
      },
      {
-      "zh": "检测、响应和恢复是出事时的工作：发现并确认事件，控制和清除威胁，再恢复系统。",
+      "zh": "检测、响应和恢复是出事时的工作：发现并确认事件，控制和根除威胁，再恢复系统。",
       "en": "Detect, Respond and Recover are the work of an incident itself: finding and confirming it, containing and removing the threat, and restoring systems."
      },
      {
@@ -524,8 +524,8 @@
       "en": "Lessons from all of this work go into improvement, which then informs every function. There is no need to wait for the incident to end. If logs turn out to be missing halfway through, start collecting them at once."
      },
      {
-      "zh": "旧版的四个阶段是准备，检测与分析，遏制、清除与恢复，以及事后活动。很多教材和考题仍用这种说法，做的事情大致相同。",
-      "en": "The earlier revision used four phases: preparation; detection and analysis; containment, eradication and recovery; and post-incident activity. Many textbooks and exam questions still use these terms for much the same work."
+      "zh": "旧版分为四个阶段：准备，检测与分析，遏制、根除与恢复，事后活动。很多教材仍用这种说法，内容相通。",
+      "en": "The earlier revision used four phases: preparation; detection and analysis; containment, eradication and recovery; and post-incident activity. Many textbooks still use these terms, and the substance is much the same."
      }
     ]
    },
@@ -552,11 +552,11 @@
     "headingEn": "Order of work during an incident",
     "items": [
      {
-      "zh": "先核实告警是不是真的事件，再评估范围和影响，定出优先级。扫描工具误报时就断网，会白白中断业务。",
+      "zh": "先核实告警是不是真的事件，再评估范围和影响，定出优先级。监控工具误报时就断网，会白白中断业务。",
       "en": "Confirm first that an alert is a real incident, then assess its scope and impact and set a priority. Disconnecting the network over a false alarm interrupts the business for nothing."
      },
      {
-      "zh": "遏制是防止损失扩大，例如隔离一台受感染的电脑。清除是去掉恶意程序，关闭攻击者使用的账户，并修补漏洞。先遏制，再清除。",
+      "zh": "遏制是防止损失扩大，例如隔离一台受感染的电脑。根除是去掉恶意程序，关闭攻击者使用的账户，并修补漏洞。先遏制，再根除。",
       "en": "Containment stops the damage from spreading, for example by isolating an infected computer. Eradication removes the malware, closes accounts the attacker used and fixes the weakness. Containment comes first."
      },
      {
@@ -617,16 +617,16 @@
       "en": "Obtain authorization, define the scope and have legal counsel confirm limits set by privacy and local law. An employee’s personal phone must not be searched on your own initiative."
      },
      {
-      "zh": "列出证据在哪里：电脑、手机、服务器、内存、邮件、门禁记录和云平台日志。日志可能几天后自动删除，要尽早通知有关部门暂停清理。",
-      "en": "List where evidence may be: computers, phones, servers, memory, email, door access records and cloud logs. Logs may be deleted automatically within days, so ask for the cleanup to be suspended early."
+      "zh": "列出证据在哪里：电脑、手机、服务器、内存、邮件、门禁记录和云平台日志。日志可能几天后自动删除，要请法务尽早发出诉讼保全（Legal hold）通知，暂停清理。",
+      "en": "List where evidence may be: computers, phones, servers, memory, email, door access records and cloud logs. Logs may be deleted automatically within days, so have legal counsel issue a legal hold early to suspend the cleanup."
      },
      {
       "zh": "按易失程度排次序。内存中的程序和网络连接一断电就消失，要先取。硬盘内容较稳定，可以稍后。备份和归档最稳定。",
       "en": "Work in order of volatility. Programs and network connections held in memory vanish when power is cut, so capture them first. Disk contents are more stable and can wait a little. Backups and archives are the most stable."
      },
      {
-      "zh": "要不要关机按情况决定。关机会失去内存，继续运行又可能让恶意程序加密更多文件。先断开网络常是较稳妥的折中，由受过训练的人决定并记下理由。",
-      "en": "Whether to power off depends on the case. Shutting down loses memory, while leaving the machine on may let malware encrypt more files. Disconnecting the network first is often a sensible middle course. A trained person decides and records why."
+      "zh": "要不要关机按情况决定。关机会失去内存，继续运行又可能让恶意程序加密更多文件。先断开网络常是较稳妥的折中，由受过训练的人决定并记下理由。已经关机的电脑不要再开，因为开机会改动许多文件。",
+      "en": "Whether to power off depends on the case. Shutting down loses memory, while leaving the machine on may let malware encrypt more files. Disconnecting the network first is often a sensible middle course. A trained person decides and records why. A computer that is already off should stay off, because starting it alters many files."
      }
     ]
    },
@@ -635,11 +635,11 @@
     "headingEn": "Make a copy that can be checked",
     "items": [
      {
-      "zh": "使用逐位镜像（Bit-stream image），把磁盘的每一处都复制下来，包括已删除的内容和未用空间。普通的文件复制拿不到这些内容。",
-      "en": "Make a bit-stream image, which copies every part of the disk, including deleted content and unused space. Ordinary file copying misses these."
+      "zh": "制作取证镜像（Forensic image），逐位复制整个磁盘，包括已删除的内容和空闲空间。普通的文件复制拿不到这些内容。",
+      "en": "Make a forensic image, a bit-by-bit copy of the whole disk that includes deleted content and free space. Ordinary file copying misses these."
      },
      {
-      "zh": "复制时使用写保护器（Write blocker），它只允许读取，防止电脑在连接时改动原盘。",
+      "zh": "复制时使用写保护设备（Write blocker），它只允许读取，防止电脑在连接时改动原盘。",
       "en": "Use a write blocker while copying. It allows reading only, so the computer cannot alter the original disk when it is connected."
      },
      {
@@ -647,8 +647,8 @@
       "en": "Calculate a hash, a string worked out from the content, for both the original and the image. If they match, the copy is identical. Calculating it again later reveals any change."
      },
      {
-      "zh": "分析只在副本上做，原件封存。直接打开原文件会改变最后访问时间等记录。",
-      "en": "Analyze only the copy and seal the original. Opening the original file can change details such as the time it was last accessed."
+      "zh": "分析只在工作副本上做，原件和主镜像封存。直接打开原文件会改变最后访问时间等记录。",
+      "en": "Analyze only a working copy, and seal the original and the master image. Opening the original file can change details such as the time it was last accessed."
      },
      {
       "zh": "云端通常拿不到实体硬盘。可以保存虚拟机快照和平台日志，并记录导出的时间、账户和方法。合同应写明服务商怎样协助保全。",
@@ -657,11 +657,11 @@
     ]
    },
    {
-    "headingZh": "保管链不能中断",
+    "headingZh": "监管链不能中断",
     "headingEn": "Keep the chain of custody unbroken",
     "items": [
      {
-      "zh": "保管链（Chain of custody）逐次写明谁在何时何地接收、移交或打开证据，以及原因和封条编号。",
+      "zh": "监管链（Chain of custody）逐次写明谁在何时何地接收、移交或打开证据，以及原因和封条编号。",
       "en": "The chain of custody records every time evidence is received, handed over or opened: who, when, where, why and the seal number."
      },
      {
@@ -693,8 +693,8 @@
     ]
    }
   ],
-  "noteZh": "题目问证据能否被接受，先看保管链和完整性。问首先做什么，通常选保全证据。常见误选是立即关机，用普通复制代替镜像，或在原盘上直接分析。审计师发现疑似舞弊而没有取证能力时，应保护现场，请合资格的专家处理。",
-  "noteEn": "If a question asks whether evidence will be accepted, look at the chain of custody and integrity. If it asks what to do first, the answer is usually to preserve the evidence. Common wrong answers are powering off at once, copying files instead of imaging, and analyzing the original disk. An auditor who suspects fraud but lacks forensic skills protects the scene and calls in a qualified expert.",
+  "noteZh": "题目问证据能否被接受，先看监管链和完整性。已经获准调查时，问首先做什么，通常选保全证据。常见误选是立即关机，用普通复制代替镜像，或在原盘上直接分析。审计师发现疑似舞弊而没有取证能力时，应保护现场，请合资格的专家处理。",
+  "noteEn": "If a question asks whether evidence will be accepted, look at the chain of custody and integrity. If the investigation is already authorized and the question asks what to do first, the answer is usually to preserve the evidence. Common wrong answers are powering off at once, copying files instead of imaging, and analyzing the original disk. An auditor who suspects fraud but lacks forensic skills protects the scene and calls in a qualified expert.",
   "links": [
    {
     "label": "ISO · ISO/IEC 27037:2012",

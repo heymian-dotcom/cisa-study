@@ -1,0 +1,445 @@
+[
+ {
+  "o": "a",
+  "d": 1,
+  "l": 2,
+  "zh": "一家保险公司的董事会批准，每年最多承受 3,000 万元的网络事故损失。财务总监估算，损失超过 2,000 万元，公司就会跌破监管要求的最低资本。审计师最应关注什么？",
+  "en": "An insurer's board has approved a willingness to bear up to $30 million a year in cyber losses. The CFO estimates that losses above $20 million would push the company below its regulatory minimum capital. What should concern the auditor MOST?",
+  "opts": [
+   [
+    "风险偏好已超出公司的承受能力",
+    "Risk appetite exceeds what the company can withstand",
+    "3,000 万元是愿意承担的数额，2,000 万元是撑得住的上限。偏好必须定在上限以内，否则公司会按批准的计划走到资本不足。",
+    "The $30 million is what the board is willing to bear, and $20 million is the most the company can survive. Appetite has to sit inside that limit, or the company could fail while acting within its own policy."
+   ],
+   [
+    "风险偏好没有细分到每个系统",
+    "Risk appetite is not broken down by individual system",
+    "细分到具体目标或系统属于风险容忍度的工作，可以随后补上。总额已经超过上限，问题更严重。",
+    "Breaking limits down by objective or system is a matter of tolerance and can follow later. A total that exceeds the survival limit is far more serious."
+   ],
+   [
+    "风险偏好没有由风险经理批准",
+    "Risk appetite was not approved by the risk manager",
+    "批准风险偏好是董事会的职责。风险经理提供方法和分析，不需要也不应代为批准。",
+    "Approving risk appetite is the board's job. The risk manager supplies methods and analysis and is not the one to approve it."
+   ],
+   [
+    "风险偏好用金额而非等级表示",
+    "Risk appetite is stated in money rather than in ratings",
+    "用金额或等级表示都可以。这里用了金额，反而能直接看出它与资本上限相冲突。",
+    "Money and ratings are both acceptable. Here the use of money is helpful, because it shows the conflict with the capital limit directly."
+   ]
+  ],
+  "refs": [
+   "RISK_FRAMEWORKS",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 1,
+  "l": 2,
+  "zh": "电信公司规定，逾期未做的权限复核不得超过 5%。近三个月分别是 7%、9% 和 12%，报告每月照发，却没有人处理。审计师最应建议什么？",
+  "en": "A telecom company allows no more than 5% of access reviews to be overdue. The last three months show 7%, 9% and 12%. Reports went out each month and nobody acted. What should the auditor recommend?",
+  "opts": [
+   [
+    "超限时由风险所有者限期处理并上报",
+    "Require the risk owner to act and escalate when the limit is crossed",
+    "指标已经发出警讯，缺的是超限后的行动。指明由谁处理、何时完成、何时上报，指标才会起到控制作用。",
+    "The indicator is already giving a warning. What is missing is a response. Naming who acts, by when and to whom it is escalated turns the indicator into a control."
+   ],
+   [
+    "把上限放宽到 12%，使指标符合现况",
+    "Raise the limit to 12% so that it reflects current conditions",
+    "容忍度应由目标和风险决定。为了让数字好看而放宽上限，等于没有经过评估就接受更高的风险。",
+    "Tolerance follows from objectives and risk. Moving the limit to match poor results accepts more risk without any assessment."
+   ],
+   [
+    "把报告由每月一次改为每周一次",
+    "Issue the report weekly instead of monthly",
+    "提高频率有助于更早看见变化。现在的问题是看见了也没有人行动，多发几份报告改变不了。",
+    "More frequent reports help people see changes sooner. Here the changes were seen and ignored, so extra reports would not help."
+   ],
+   [
+    "由内部审计补做全部积压的复核",
+    "Have internal audit complete the backlog of reviews",
+    "权限复核属于管理层的控制。审计师代做会损害客观性，下个月仍会出现新的积压。",
+    "Access reviews are a management control. Performing them would impair the auditor's objectivity, and a new backlog would form next month."
+   ]
+  ],
+  "refs": [
+   "RISK_FRAMEWORKS",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 2,
+  "l": 2,
+  "zh": "航运公司的企业风险委员会收到一份 IT 报告，列出 380 个技术漏洞及其严重程度。财务和法律风险则按可能的损失列示，委员会无法比较。最有效的改进是什么？",
+  "en": "The enterprise risk committee of a shipping line receives an IT report listing 380 technical vulnerabilities by severity. Finance and legal risks are listed by likely loss, so the committee cannot compare them. What is the MOST effective improvement?",
+  "opts": [
+   [
+    "用同一尺度说明漏洞可能造成的业务后果",
+    "State the business consequences of the vulnerabilities on the common scale",
+    "漏洞只是弱点，委员会要比较的是它造成的影响，例如停航几天、损失多少。换成共同尺度后，IT 风险才能与其他风险一起排序。",
+    "A vulnerability is only a weakness. The committee needs its effect, such as days of halted sailings and money lost, on the scale used for other risks before it can rank them together."
+   ],
+   [
+    "只保留最高严重程度的漏洞，缩短报告",
+    "Shorten the report to vulnerabilities of the highest severity",
+    "篇幅短了，读者仍然看不到业务后果。技术上严重的漏洞若在闲置设备上，影响可能很小。",
+    "A shorter list still hides the business effect. A technically severe flaw on an idle device may matter very little."
+   ],
+   [
+    "为委员会成员安排漏洞评分方法的培训",
+    "Train committee members in how vulnerabilities are scored",
+    "培训能帮助成员看懂技术评分，但评分衡量技术严重程度，与财务和法律风险仍不可比。",
+    "Training would help members read technical scores, but those scores measure technical severity and still cannot be compared with finance and legal risk."
+   ],
+   [
+    "把 IT 风险交由 IT 部门另行开会处理",
+    "Move IT risk to a separate meeting run by the IT department",
+    "IT 部门应管理日常漏洞，但另行处理会使 IT 风险脱离全公司的比较和排序，正好违背企业风险管理的目的。",
+    "IT should handle vulnerabilities day to day. Taking IT risk out of the shared forum removes it from company-wide ranking, which defeats the purpose of ERM."
+   ]
+  ],
+  "refs": [
+   "RISK_FRAMEWORKS",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 1,
+  "zh": "市立图书馆的风险情景写道：前员工仍知道共享的管理密码，可能登录后删除借阅记录，令借还服务停顿。哪一项是漏洞？",
+  "en": "A city library records this risk scenario: a former employee still knows a shared administrator password and could log in, delete loan records and bring lending to a halt. Which element is the vulnerability?",
+  "opts": [
+   [
+    "离职后没有更换的共享密码",
+    "A shared password left unchanged after a departure",
+    "漏洞是可以被利用的弱点。密码没有更换，前员工才有机会登录，图书馆也可以自己动手把它补上。",
+    "A vulnerability is a weakness that can be exploited. The unchanged password gives the former employee a way in, and the library is able to fix it."
+   ],
+   [
+    "可能蓄意破坏的前任员工",
+    "A former employee who may cause deliberate damage",
+    "前员工是可能造成损害的来源，属于威胁。图书馆无法决定这个人想做什么，只能减少可乘之机。",
+    "The former employee is a possible source of harm, which makes this the threat. The library cannot control intent, only opportunity."
+   ],
+   [
+    "借书和还书服务全面停顿",
+    "A complete halt to borrowing and returning books",
+    "服务停顿是事件发生后的结果，属于影响，用来估计损失有多大。",
+    "The halt is what follows once the event occurs. It is the impact and is used to estimate how much would be lost."
+   ],
+   [
+    "存放借阅记录的数据库",
+    "The database that holds the loan records",
+    "数据库是需要保护的资产，识别风险时先列出它，但它本身不是弱点。",
+    "The database is the asset to be protected. It is listed early when risks are identified, but it is not itself a weakness."
+   ]
+  ],
+  "refs": [
+   "RISK_FRAMEWORKS",
+   "NIST_CSF"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 3,
+  "l": 2,
+  "zh": "冷链公司一座仓库平均存有价值 500 万元的药品。温控系统每次失灵，约有 40% 的药品报废，估计每四年发生一次。年度预期损失是多少？",
+  "en": "A cold-chain company keeps medicines worth $5 million on average in one warehouse. Each failure of the temperature control system ruins about 40% of them, and a failure is expected once every four years. What is the annual loss expectancy?",
+  "opts": [
+   [
+    "50 万元",
+    "$500,000",
+    "单次预期损失是 500 万元 × 40% = 200 万元。每四年一次，年发生率是 0.25，所以年度预期损失是 200 万元 × 0.25 = 50 万元。",
+    "Single loss expectancy is $5 million × 40% = $2 million. Once in four years is an annual rate of 0.25, so the annual loss expectancy is $2 million × 0.25 = $500,000."
+   ],
+   [
+    "200 万元",
+    "$2,000,000",
+    "这是一次失灵的预期损失，还没有乘以年发生率 0.25，适合用来估计单次事件的规模。",
+    "This is the loss from a single failure, before multiplying by the annual rate of 0.25. It describes the size of one event."
+   ],
+   [
+    "125 万元",
+    "$1,250,000",
+    "这是 500 万元直接乘以 0.25 的结果，漏掉了每次只有 40% 的药品报废。",
+    "This multiplies $5 million by 0.25 and overlooks the fact that only 40% of the stock is lost each time."
+   ],
+   [
+    "800 万元",
+    "$8,000,000",
+    "这是把“四年一次”当成“一年四次”，用 200 万元乘以 4，方向颠倒了。",
+    "This reads once in four years as four times a year and multiplies $2 million by 4, which reverses the frequency."
+   ]
+  ],
+  "refs": [
+   "RISK_FRAMEWORKS"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 3,
+  "l": 3,
+  "zh": "儿童医院只按年度预期损失给风险排序。输液剂量软件出错的预期赔偿金额很小，排在最后一位，因此没有安排处理。这种做法最大的缺陷是什么？",
+  "en": "A children's hospital ranks risks only by annual loss expectancy. A fault in infusion dosing software carries a small expected payout, so it came last and no treatment was planned. What is the GREATEST flaw in this approach?",
+  "opts": [
+   [
+    "病人受伤的后果没有在排序中得到反映",
+    "Harm to patients is not reflected in the ranking",
+    "赔偿金额小，不代表伤害小。人身安全很难折算成金额，应当单独评价并优先处理，不能只凭预期损失决定先后。",
+    "A small payout does not mean small harm. Human safety is hard to express in money and has to be judged separately and given priority, whatever the expected loss."
+   ],
+   [
+    "计算结果没有转换成高、中、低三个等级",
+    "The figures were not converted to high, medium and low ratings",
+    "等级便于沟通，但只是换一种写法。根据同样的金额换算，这项风险仍会得到最低等级。",
+    "Ratings make results easier to communicate, but converting the same money figures would still give this risk the lowest rating."
+   ],
+   [
+    "各项风险的处理费用没有列入排序",
+    "The cost of treating each risk was left out of the ranking",
+    "处理费用在选择应对措施时才用得上。排序阶段先要看风险本身有多严重。",
+    "Treatment cost matters when choosing a response. Ranking comes earlier and should show how serious each risk is."
+   ],
+   [
+    "年发生率没有请外部专家重新估计",
+    "The annual rates were not re-estimated by an outside expert",
+    "更准确的发生率能改善计算，但伤害仍然没有计入，排序的根本问题不会消失。",
+    "Better frequency estimates would improve the arithmetic, but the harm would still be missing, so the basic problem would remain."
+   ]
+  ],
+  "refs": [
+   "RISK_FRAMEWORKS",
+   "ITAF1201"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 1,
+  "zh": "一家银行评估后认为，在某国开展网上开户，身份冒用的风险无法降到可以接受的水平，于是董事会取消了这项业务。这属于哪种风险应对？",
+  "en": "A bank concludes that identity fraud in online account opening in one country cannot be brought down to an acceptable level, so the board cancels the service. Which risk response is this?",
+  "opts": [
+   [
+    "规避",
+    "Avoidance",
+    "银行不再从事产生风险的活动，这项风险随之消失。降低则是继续经营，同时加强控制来减少可能性或影响。",
+    "The bank stops the activity that creates the risk, so the risk goes away. Mitigation would mean staying in the business and adding controls to reduce likelihood or impact."
+   ],
+   [
+    "降低",
+    "Mitigation",
+    "降低是增加控制后继续开展业务，例如加强身份核验。银行判断这样仍不足够，所以没有采用。",
+    "Mitigation keeps the service running with added controls, such as stronger identity checks. The bank judged that this would not be enough."
+   ],
+   [
+    "转移",
+    "Transfer",
+    "转移是让别人分担损失，例如购买保险。这里没有任何一方承接损失。",
+    "Transfer has another party share the loss, for example through insurance. No one takes on any loss here."
+   ],
+   [
+    "接受",
+    "Acceptance",
+    "接受是了解风险后决定保留它，并作记录。取消业务说明银行不愿意保留这项风险。",
+    "Acceptance means keeping a known risk and recording the decision. Cancelling the service shows that the bank was unwilling to keep it."
+   ]
+  ],
+  "refs": [
+   "RISK_FRAMEWORKS"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 2,
+  "zh": "酒店集团担心客人资料外泄，购买了网络保险。总经理认为，这项风险从此已经解决。哪种看法最能说明这份保险的作用？",
+  "en": "A hotel group worried about leaks of guest data buys cyber insurance. The general manager believes that the risk is now settled. Which statement BEST describes what the insurance does?",
+  "opts": [
+   [
+    "减轻财务损失，集团仍要对客人负责",
+    "It eases the financial loss, while the group still answers to its guests",
+    "保险在事后赔偿部分费用，属于分担损失。客人和监管机构仍会要求集团交代，信誉受损也无法由保险公司代为承受。",
+    "Insurance pays part of the cost afterward, which is a way of sharing loss. Guests and regulators will still hold the group to account, and an insurer cannot absorb damage to its reputation."
+   ],
+   [
+    "降低外泄的可能性，影响保持不变",
+    "It makes a leak less likely, while the impact stays the same",
+    "保单本身阻止不了攻击。要降低可能性，应增加访问控制和补丁等措施。",
+    "A policy does not stop an attack. Lowering the likelihood takes measures such as access control and patching."
+   ],
+   [
+    "把对客人的责任转由保险公司承担",
+    "It moves responsibility toward guests to the insurer",
+    "保险合同约定的是赔偿金额。集团对客人的法律和合同责任不会因此转走。",
+    "The policy governs payment. It does not remove the legal and contractual duties the group owes its guests."
+   ],
+   [
+    "使这项风险可以从登记册中删除",
+    "It allows the risk to be removed from the risk register",
+    "风险仍然存在，只是财务影响减少。登记册应更新应对措施和剩余评分，并继续监控。",
+    "The risk still exists with a smaller financial effect. The register should show the response and the remaining score, and monitoring should continue."
+   ]
+  ],
+  "refs": [
+   "RISK_FRAMEWORKS",
+   "PRIVACY"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 5,
+  "l": 2,
+  "zh": "航空公司的风险登记册把机组排班系统远程访问的剩余风险评为低，依据是多因素认证。审计师发现，该认证要到下个季度才启用。最恰当的结论是什么？",
+  "en": "An airline's risk register rates residual risk for remote access to crew scheduling as low because of multifactor authentication. The auditor learns that the authentication will not go live until next quarter. What is the BEST conclusion?",
+  "opts": [
+   [
+    "目前的剩余风险被低估，应按现有控制评分",
+    "Residual risk is understated and should be scored on controls now in place",
+    "剩余风险是现有控制发挥作用后留下的风险。计划中的认证还没有降低任何风险，只能记作日后的目标。",
+    "Residual risk is what remains after controls that are actually working. A planned control has reduced nothing yet and can only be recorded as a future target."
+   ],
+   [
+    "固有风险被低估，应加入认证后重新评分",
+    "Inherent risk is understated and should be rescored to include authentication",
+    "固有风险不考虑任何控制，认证是否启用都不会改变它。",
+    "Inherent risk ignores controls altogether, so whether authentication is live does not change it."
+   ],
+   [
+    "评分可以保留，因为已有明确的启用日期",
+    "The rating can stand because a firm launch date has been set",
+    "日期能说明计划，但启用之前攻击者面对的仍是旧的登录方式，风险没有下降。",
+    "A date shows there is a plan. Until launch, attackers still face the old login, so the risk has not fallen."
+   ],
+   [
+    "评分可以保留，因为认证适合这项风险",
+    "The rating can stand because the control suits the risk",
+    "选对控制只说明设计合理。控制尚未运行，不能据此降低评分。",
+    "Choosing the right control shows sound design. A control that is not yet operating cannot justify a lower score."
+   ]
+  ],
+  "refs": [
+   "RISK_FRAMEWORKS",
+   "ITAF1201"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 5,
+  "l": 3,
+  "zh": "化工厂一项停产风险的年度预期损失是 30 万元，公司只接受 15 万元以下的风险。下列四个方案中，哪个最合适？",
+  "en": "A chemical plant faces a shutdown risk with an annual loss expectancy (ALE) of $300,000. The company accepts only risks below $150,000. Which of these four proposals is MOST suitable?",
+  "opts": [
+   [
+    "每年花 10 万元，把预期损失降到 12 万元",
+    "Spend $100,000 a year to cut the ALE to $120,000",
+    "预期损失减少 18 万元，扣除 10 万元费用还省 8 万元，剩余的 12 万元也在接受范围以内，两个条件同时满足。",
+    "The ALE falls by $180,000, which leaves a saving of $80,000 after the cost. The remaining $120,000 is within the accepted level, so both conditions are met."
+   ],
+   [
+    "每年花 45 万元，把预期损失降到 2 万元",
+    "Spend $450,000 a year to cut the ALE to $20,000",
+    "剩余风险最低，但每年花 45 万元只减少 28 万元损失，控制比风险还贵。",
+    "This leaves the least risk, but it costs $450,000 a year to prevent $280,000 of loss, so the control costs more than it saves."
+   ],
+   [
+    "每年花 5 万元，把预期损失降到 20 万元",
+    "Spend $50,000 a year to cut the ALE to $200,000",
+    "费用划算，每年净省 5 万元，但剩余的 20 万元仍高于公司接受的 15 万元。",
+    "It pays for itself with a net saving of $50,000, but the remaining $200,000 is still above the accepted $150,000."
+   ],
+   [
+    "不增加费用，由厂长签字接受 30 万元",
+    "Spend nothing and have the plant manager accept the $300,000",
+    "接受适用于已在偏好以内的风险。30 万元是上限的两倍，厂长签字也不能使它合格。",
+    "Acceptance suits risks already within appetite. At twice the limit, this one does not become acceptable through the plant manager's signature."
+   ]
+  ],
+  "refs": [
+   "RISK_FRAMEWORKS",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 6,
+  "l": 1,
+  "zh": "市政府的网上许可系统在旺季可能中断。IT 部门建议增设备用系统，也有人认为短时中断可以承受。应由谁决定是否接受这项风险？",
+  "en": "A city government's online permit system may go down in peak season. IT suggests adding a standby system, while others think a short outage is tolerable. Who should decide whether to accept this risk?",
+  "opts": [
+   [
+    "负责许可业务的部门主管",
+    "The head of the permit department",
+    "中断影响的是许可业务的目标。该主管对结果负责，也有权动用资源，所以是风险所有者。IT 只提供方案和成本。",
+    "An outage harms the objectives of the permit service. That manager answers for the outcome and can commit resources, which makes this person the risk owner. IT supplies options and costs."
+   ],
+   [
+    "负责维护系统的 IT 总监",
+    "The IT director who maintains the system",
+    "IT 总监负责实施和维护控制，能说明技术上的可能性，但不能代替业务部门决定可以停多久。",
+    "The IT director implements and maintains controls and can explain what is technically possible, but does not decide how long the business can be down."
+   ],
+   [
+    "负责评分方法的风险经理",
+    "The risk manager who runs the scoring method",
+    "风险经理提供方法、提出质疑并汇总结果。由其接受风险，就混淆了支持与负责。",
+    "The risk manager supplies the method, challenges scores and consolidates results. Accepting the risk would confuse support with ownership."
+   ],
+   [
+    "负责检查系统的审计主管",
+    "The audit manager who reviews the system",
+    "审计主管评价决定的过程是否恰当。若代为接受风险，以后就不能客观地评价它。",
+    "The audit manager evaluates whether the decision process is sound. Accepting the risk would remove the objectivity needed to evaluate it later."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "RISK_FRAMEWORKS"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 6,
+  "l": 3,
+  "zh": "一家电力公司没有风险管理部门。总经理请内部审计牵头推行 IT 风险管理，并决定每项风险怎样处理。内部审计最适当的做法是什么？",
+  "en": "An electric utility has no risk management function. The chief executive asks internal audit to lead the rollout of IT risk management and to decide how each risk is handled. What is the MOST appropriate response from internal audit?",
+  "opts": [
+   [
+    "协助举办风险研讨，由管理层评分并作决定",
+    "Help run risk workshops while management scores the risks and decides",
+    "审计师可以讲解方法、主持讨论，帮助公司起步。评分和应对由管理层决定，审计师日后才能独立评价。",
+    "Auditors can explain methods and lead discussion to help the company get started. Leaving scores and responses to management protects their ability to evaluate the results later."
+   ],
+   [
+    "代为选定应对措施，再提交董事会批准",
+    "Select the responses and submit them to the board for approval",
+    "董事会批准不能改变由谁作出选择。审计师替管理层定了应对，日后就是在审计自己的决定。",
+    "Board approval does not change who made the choice. The auditors would have decided for management and would later be auditing their own decisions."
+   ],
+   [
+    "负责维护风险登记册，由另一名审计师复核",
+    "Own the risk register and have another auditor review it",
+    "内部复核能减少错误，但整个审计部门仍承担了管理职责，独立性一样受损。",
+    "Peer review reduces errors, but the audit function as a whole would still hold a management responsibility, and its independence would suffer just the same."
+   ],
+   [
+    "谢绝参与，直到公司设立专门的风险部门",
+    "Decline to take part until the company sets up a risk department",
+    "完全不参与保住了独立性，却放弃了审计师可以提供的咨询价值，公司也继续缺乏风险管理。",
+    "Staying out protects independence but gives up advice that auditors are allowed to offer, and the company would go on without risk management."
+   ]
+  ],
+  "refs": [
+   "ITAF1002",
+   "ITAF1003",
+   "COBIT"
+  ]
+ }
+]

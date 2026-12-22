@@ -1,0 +1,550 @@
+{
+ "ISO27001": {
+  "badge": "ISO/IEC 27001",
+  "titleZh": "信息安全管理体系",
+  "titleEn": "Information security management system",
+  "summaryZh": "ISO/IEC 27001 规定怎样建立、运行和改进信息安全管理体系（ISMS），现行的是 2022 年版。机构可以请独立机构审核并取得认证。审计师既用它检查本机构的安全管理，也用它解读供应商的证书。",
+  "summaryEn": "ISO/IEC 27001 sets requirements for building, running and improving an information security management system (ISMS). The 2022 edition is current, and an organization can be independently certified against it. Auditors use it to examine security management at home and to interpret vendors’ certificates.",
+  "sections": [
+   {
+    "headingZh": "正文要求做什么",
+    "headingEn": "What the main text requires",
+    "items": [
+     {
+      "zh": "确定范围。写明包括哪些业务、地点和系统，以及与范围以外的部门和供应商怎样衔接。",
+      "en": "Define the scope: which business, sites and systems are covered, and how they connect to departments and vendors outside it."
+     },
+     {
+      "zh": "由最高管理层批准安全政策，提供资源并指定职责。",
+      "en": "Have top management approve the security policy, provide resources and assign responsibilities."
+     },
+     {
+      "zh": "按固定的方法评估风险，决定怎样处理，再由风险负责人批准处理计划和剩余风险。",
+      "en": "Assess risk with a consistent method, decide on treatment, and have risk owners approve the treatment plan and the residual risk."
+     },
+     {
+      "zh": "编写适用性声明（SoA），列出采用哪些控制、理由、有没有落实，以及不采用附录 A 某项控制的原因。",
+      "en": "Write a Statement of Applicability (SoA) listing the chosen controls, the reasons, whether each is in place, and why any Annex A control was left out."
+     },
+     {
+      "zh": "定期做内部审核和管理评审，发现不符合就查明原因并纠正。",
+      "en": "Hold regular internal audits and management reviews, and when something does not conform, find the cause and correct it."
+     }
+    ]
+   },
+   {
+    "headingZh": "附录 A 的 93 项控制",
+    "headingEn": "The 93 controls in Annex A",
+    "items": [
+     {
+      "zh": "组织控制 37 项，例如安全政策、资产清单、供应商管理和云服务的使用。",
+      "en": "Organizational, 37 controls, such as policies, asset inventory, supplier management and use of cloud services."
+     },
+     {
+      "zh": "人员控制 8 项，例如入职审查、保密协议、培训和远程办公。",
+      "en": "People, 8 controls, such as pre-employment screening, confidentiality agreements, training and remote working."
+     },
+     {
+      "zh": "物理控制 14 项，例如门禁、机房环境、设备维护和安全处置。",
+      "en": "Physical, 14 controls, such as entry controls, protection of equipment rooms, maintenance and secure disposal."
+     },
+     {
+      "zh": "技术控制 34 项，例如访问限制、备份、日志、配置管理和数据防泄漏。",
+      "en": "Technological, 34 controls, such as access restriction, backup, logging, configuration management and data leakage prevention."
+     },
+     {
+      "zh": "附录 A 用来核对有没有遗漏。不适用的可以不选，但要说明理由，也可以加入表外的控制。具体做法见 ISO/IEC 27002，它是指南，不能凭它认证。",
+      "en": "Annex A is a checklist against omissions. A control that does not apply can be left out with a reason, and controls from elsewhere can be added. ISO/IEC 27002 explains how to implement them. It is guidance and cannot be certified against."
+     }
+    ]
+   },
+   {
+    "headingZh": "怎样读供应商的证书",
+    "headingEn": "Reading a vendor’s certificate",
+    "items": [
+     {
+      "zh": "先看范围。薪资服务由新加坡机房提供，证书只写总部办公室，就不能用它支持这项服务。",
+      "en": "Start with the scope. If payroll runs from a Singapore data center and the certificate names only the head office, it does not support reliance on that service."
+     },
+     {
+      "zh": "再看版本和有效期。2013 年版的过渡期已在 2025 年 10 月底结束，仍出示旧版证书就要追问。",
+      "en": "Check the edition and expiry date. The transition from the 2013 edition ended in late October 2025, so an old certificate calls for questions."
+     },
+     {
+      "zh": "索取适用性声明，看与你有关的控制有没有被排除。证书上只有结论，声明才列出控制。",
+      "en": "Ask for the SoA and see whether controls that matter to you were excluded. The certificate gives only the conclusion, while the SoA lists the controls."
+     },
+     {
+      "zh": "需要知道控制在一段期间内有没有运行、测试发现了哪些例外，就要另看 SOC 2 Type 2 报告。",
+      "en": "To learn whether controls operated over a period and what exceptions testing found, look for a SOC 2 Type 2 report as well."
+     }
+    ]
+   }
+  ],
+  "noteZh": "问选择控制的依据，选风险评估的结果。直接采用全部 93 项听起来周全，却没有考虑风险和成本。问供应商已有证书时先做什么，选核对范围。常见误选是把 27001 和 27002 对调，或认为取得认证就不会发生安全事件。",
+  "noteEn": "Controls are chosen from the results of the risk assessment. Adopting all 93 sounds thorough but ignores risk and cost. When a vendor holds a certificate, checking its scope comes first. Common mistakes are swapping 27001 and 27002 and believing that a certified organization will not have incidents.",
+  "links": [
+   {
+    "label": "ISO · ISO/IEC 27001",
+    "url": "https://www.iso.org/standard/27001"
+   }
+  ]
+ },
+ "NIST_CSF": {
+  "badge": "NIST CSF 2.0",
+  "titleZh": "网络安全框架",
+  "titleEn": "Cybersecurity Framework",
+  "summaryZh": "美国 NIST 的网络安全框架用六项功能概括安全工作，帮助机构比较现状与目标，并用管理层听得懂的话说明差距。2.0 版在 2024 年 2 月发布，新增治理功能，适用于各种规模和行业。",
+  "summaryEn": "The NIST Cybersecurity Framework sums up security work in six functions. It helps an organization compare where it is with where it wants to be and explain the gap in terms management understands. Version 2.0, released in February 2024, added the Govern function and suits organizations of any size or sector.",
+  "sections": [
+   {
+    "headingZh": "六项功能，以网店为例",
+    "headingEn": "Six functions in an online store",
+    "items": [
+     {
+      "zh": "治理（Govern）：董事会定下可接受的网络风险，明确谁负责，并把供应商风险纳入管理。",
+      "en": "Govern: the board sets the acceptable level of cyber risk, makes clear who is responsible and brings vendor risk under management."
+     },
+     {
+      "zh": "识别（Identify）：列出订单系统、客户数据和供应商，再评估漏洞和威胁。",
+      "en": "Identify: list the order system, customer data and vendors, then assess vulnerabilities and threats."
+     },
+     {
+      "zh": "保护（Protect）：设置多因素认证、权限、加密、培训和备份，减少出事的机会和影响。",
+      "en": "Protect: use multifactor authentication, access rights, encryption, training and backups to make incidents less likely and less harmful."
+     },
+     {
+      "zh": "检测（Detect）：监控登录和流量，凌晨出现大量下载时发出告警。",
+      "en": "Detect: monitor logins and traffic, and raise an alert when a mass download starts in the middle of the night."
+     },
+     {
+      "zh": "响应（Respond）：分析告警，隔离受影响的电脑，通知有关人员和监管机构。",
+      "en": "Respond: analyze the alert, isolate affected computers and notify the people and regulators concerned."
+     },
+     {
+      "zh": "恢复（Recover）：用备份还原系统，核对数据后恢复营业，并向客户说明进展。",
+      "en": "Recover: restore systems from backup, verify the data, reopen for business and keep customers informed."
+     }
+    ]
+   },
+   {
+    "headingZh": "用概况和层级找差距",
+    "headingEn": "Finding gaps with profiles and tiers",
+    "items": [
+     {
+      "zh": "当前概况写明现在做到哪些结果，目标概况写明将来要做到哪些。两者相减就是差距。",
+      "en": "A current profile states which outcomes are achieved today, and a target profile states which are wanted. The difference is the gap."
+     },
+     {
+      "zh": "差距按风险、成本和依赖关系排序，变成有负责人和期限的行动计划。",
+      "en": "Rank the gaps by risk, cost and dependency and turn them into an action plan with owners and dates."
+     },
+     {
+      "zh": "四个层级是部分实施、了解风险、可重复和自适应。它们描述风险管理做得多严谨。目标层级由管理层按需要选择，不必都做到第四级。",
+      "en": "The four tiers are Partial, Risk Informed, Repeatable and Adaptive. They describe how rigorous risk management is. Management picks the tier it needs, and not everyone needs tier 4."
+     }
+    ]
+   },
+   {
+    "headingZh": "与其他标准配合",
+    "headingEn": "Working with other standards",
+    "items": [
+     {
+      "zh": "框架只说明要达到的结果，不规定具体产品和设置。需要详细控制时，可参考 NIST SP 800-53 或 ISO/IEC 27002。",
+      "en": "The framework describes outcomes and does not prescribe products or settings. For detailed controls, turn to NIST SP 800-53 or ISO/IEC 27002."
+     },
+     {
+      "zh": "NIST 不为它提供认证。供应商说“符合 CSF”，多半是自我评估，要问由谁评估、依据是什么。",
+      "en": "NIST offers no certification for it. A vendor’s claim to “comply with the CSF” is usually a self-assessment, so ask who did it and on what evidence."
+     },
+     {
+      "zh": "审计师可以按六项功能安排审计范围，再抽取关键结果，追到实际控制和运行证据。",
+      "en": "Auditors can use the six functions to lay out audit coverage, then pick key outcomes and trace them to actual controls and evidence of operation."
+     }
+    ]
+   }
+  ],
+  "noteZh": "先看情境中的动作属于哪项功能。做备份是保护，发现异常是检测，隔离电脑是响应，用备份还原是恢复。盘点资产属于识别。常见误选是把 CSF 当作可以认证的标准，或把层级越高当作一定越好。",
+  "noteEn": "Match the action in the question to a function. Making backups is Protect, spotting an anomaly is Detect, isolating a computer is Respond and restoring from backup is Recover. Taking inventory is Identify. Common mistakes are treating the CSF as a certifiable standard and assuming a higher tier is always better.",
+  "links": [
+   {
+    "label": "NIST · Cybersecurity Framework",
+    "url": "https://www.nist.gov/cyberframework"
+   }
+  ]
+ },
+ "ZERO_TRUST": {
+  "badge": "NIST SP 800-207",
+  "titleZh": "零信任架构",
+  "titleEn": "Zero trust architecture",
+  "summaryZh": "传统做法把公司内网当作安全区，进来以后很少再检查。零信任不因位置给予信任，每次访问都要按身份、设备和风险来决定。审计师用它判断远程办公和云环境下的访问控制是否足够。",
+  "summaryEn": "The traditional approach treats the company network as a safe zone and checks little once someone is inside. Zero trust gives no trust for location and decides each access by identity, device and risk. Auditors use it to judge access control for remote work and cloud environments.",
+  "sections": [
+   {
+    "headingZh": "要改变的想法",
+    "headingEn": "What changes",
+    "items": [
+     {
+      "zh": "在内网不等于可信。攻击者偷到一个账户或控制一台电脑，就已经身在内网。",
+      "en": "Being on the internal network is not proof of anything. An attacker with one stolen account or one infected computer is already inside."
+     },
+     {
+      "zh": "按资源授权，每次会话单独决定。理赔员可以打开理赔系统，不会因此看到同一网络上的薪资服务器。",
+      "en": "Access is granted per resource and per session. A claims clerk can open the claims system without being able to reach the payroll server on the same network."
+     },
+     {
+      "zh": "只给完成工作所需的最小权限，情况改变时可以收回。",
+      "en": "Grant only the least privilege the work needs, and withdraw it when conditions change."
+     },
+     {
+      "zh": "假设已经有人入侵，所以要分段、加密内部流量，并持续收集日志。",
+      "en": "Assume someone has already broken in. That is why networks are segmented, internal traffic is encrypted and logs are collected continuously."
+     }
+    ]
+   },
+   {
+    "headingZh": "一次访问怎样决定",
+    "headingEn": "How one access is decided",
+    "items": [
+     {
+      "zh": "理赔员在家打开理赔系统，请求先到策略执行点（PEP）。它像门口的闸机，得到指示前不放行。",
+      "en": "A claims clerk opens the claims system from home. The request first reaches the policy enforcement point (PEP), which works like a turnstile and stays closed until told to open."
+     },
+     {
+      "zh": "策略引擎（PE）查看身份、认证方式、设备补丁、地点和资料敏感度，决定准许、限制还是拒绝。",
+      "en": "The policy engine (PE) looks at identity, authentication method, device patches, location and data sensitivity, then allows, limits or denies the request."
+     },
+     {
+      "zh": "策略管理器（PA）把决定传给执行点，建立或切断连接。",
+      "en": "The policy administrator (PA) passes the decision to the enforcement point, which opens or cuts the connection."
+     },
+     {
+      "zh": "电脑缺少重要补丁，系统可以只准查看，不准下载。使用途中风险升高，可以要求重新认证或中断会话。",
+      "en": "If the laptop is missing an important patch, the system can allow viewing but block downloads. If risk rises during the session, it can ask for authentication again or end the session."
+     }
+    ]
+   },
+   {
+    "headingZh": "落实与审计",
+    "headingEn": "Putting it in place and auditing it",
+    "items": [
+     {
+      "zh": "先盘点用户、设备、应用和数据，再从最重要的系统分步推行。资产不清楚，策略就没有依据。",
+      "en": "List users, devices, applications and data first, then proceed in stages from the most important systems. Without a reliable inventory, policies have nothing to rest on."
+     },
+     {
+      "zh": "美国网络安全和基础设施安全局的成熟度模型分五个方面：身份、设备、网络、应用与工作负载、数据。可用来检查有没有只做了其中一项。",
+      "en": "The maturity model from the US Cybersecurity and Infrastructure Security Agency has five pillars: identity, devices, networks, applications and workloads, and data. It helps show whether only one has been addressed."
+     },
+     {
+      "zh": "从内网用普通账户尝试连接无权使用的系统，比只看架构图更有说服力。",
+      "en": "Trying to reach unauthorized systems from the internal network with an ordinary account is stronger evidence than reading the architecture diagram."
+     },
+     {
+      "zh": "检查绕过策略的例外，例如旧系统、服务账户和供应商通道，看有没有负责人和到期日。",
+      "en": "Review what bypasses the policy, such as legacy systems, service accounts and vendor connections, and whether each has an owner and an end date."
+     },
+     {
+      "zh": "策略引擎本身要严加保护。它被改动或停机，会影响全部访问。",
+      "en": "Protect the policy engine itself. Tampering with it or losing it affects every access."
+     }
+    ]
+   }
+  ],
+  "noteZh": "问零信任的核心，选不凭网络位置给予信任，并对每次访问作验证和授权。常见误选是“拒绝所有访问”或“换一套更强的防火墙”。VPN 加密了线路，登录后往往能到达大片内网，两者解决的问题不同。零信任是一套设计原则，买一件产品不能算完成。",
+  "noteEn": "The core of zero trust is giving no trust for network location and verifying and authorizing each access. Tempting wrong answers are denying all access and installing a stronger firewall. A VPN encrypts the line but often opens a large part of the network after login, so it solves a different problem. Zero trust is a set of design principles, and buying one product does not complete it.",
+  "links": [
+   {
+    "label": "NIST · SP 800-207",
+    "url": "https://csrc.nist.gov/pubs/sp/800/207/final"
+   }
+  ]
+ },
+ "CLOUD": {
+  "badge": "NIST SP 800-145 · CSA CCM",
+  "titleZh": "云计算定义与责任共担",
+  "titleEn": "Cloud computing and shared responsibility",
+  "summaryZh": "NIST SP 800-145 说明什么才算云计算，以及服务和部署有哪些类型。责任共担模型说明每项安全工作由客户还是服务商负责。审计师先用它们划清界线，再决定哪些控制自己测试，哪些要靠服务商的独立报告。",
+  "summaryEn": "NIST SP 800-145 defines cloud computing and its service and deployment types. The shared responsibility model says whether the customer or the provider handles each security task. Auditors use both to draw the line, then decide which controls to test themselves and which to cover with the provider’s independent reports.",
+  "sections": [
+   {
+    "headingZh": "云计算的五个特征",
+    "headingEn": "Five characteristics of cloud computing",
+    "items": [
+     {
+      "zh": "按需自助：客户在网页上几分钟就能开通服务器，不必等服务商处理。因此也容易出现没有登记的资源。",
+      "en": "On-demand self-service: a customer can start a server from a web page in minutes without waiting for the provider. That also makes unregistered resources easy to create."
+     },
+     {
+      "zh": "网络访问：电脑、手机等设备都能通过网络使用，所以身份验证很重要。",
+      "en": "Broad network access: computers, phones and other devices connect over the network, so authentication matters a great deal."
+     },
+     {
+      "zh": "资源池：许多客户共用同一批设备，彼此靠逻辑隔离分开。",
+      "en": "Resource pooling: many customers share the same equipment and are kept apart by logical separation."
+     },
+     {
+      "zh": "快速伸缩：促销时增加资源，过后减少。没有设上限，费用可能失控。",
+      "en": "Rapid elasticity: capacity grows for a sale and shrinks afterward. Without a cap, costs can run away."
+     },
+     {
+      "zh": "按量计费：用量会被记录。账单也可以用来核对资源清单有没有遗漏。",
+      "en": "Measured service: usage is recorded. The bill can also be used to check the resource inventory for omissions."
+     }
+    ]
+   },
+   {
+    "headingZh": "三种服务模式各由谁负责",
+    "headingEn": "Who does what in the three service models",
+    "items": [
+     {
+      "zh": "IaaS（基础设施即服务）提供虚拟服务器、存储和网络。操作系统补丁、应用和防火墙规则由客户管理。",
+      "en": "IaaS (infrastructure as a service) provides virtual servers, storage and networks. The customer handles operating system patches, applications and firewall rules."
+     },
+     {
+      "zh": "PaaS（平台即服务）提供可直接运行程序的平台。服务商管理操作系统，客户管理自己的程序和数据。",
+      "en": "PaaS (platform as a service) provides a platform ready to run programs. The provider manages the operating system, and the customer manages its own programs and data."
+     },
+     {
+      "zh": "SaaS（软件即服务）提供现成软件。客户仍要管理账户、权限、数据和可以自选的安全设置。",
+      "en": "SaaS (software as a service) provides finished software. The customer still manages accounts, permissions, data and the security settings it can choose."
+     },
+     {
+      "zh": "不论哪种模式，数据和谁能访问都由客户负责。员工离职后账户没有停用，是客户的缺陷。",
+      "en": "In every model the customer is responsible for its data and for who can access it. A leaver’s account that was not disabled is the customer’s failure."
+     }
+    ]
+   },
+   {
+    "headingZh": "部署方式",
+    "headingEn": "Deployment types",
+    "items": [
+     {
+      "zh": "公有云向公众开放，私有云只供一个机构使用。私有云也可以由外部公司托管，关键在于是否专用，不在于放在哪里。",
+      "en": "A public cloud is open to the public, and a private cloud serves one organization. A private cloud can still be hosted by an outside company. What matters is exclusive use, not location."
+     },
+     {
+      "zh": "社区云由要求相近的机构共用，例如几家医院。混合云把两种或以上连接起来，要特别检查连接处的权限和数据流向。",
+      "en": "A community cloud is shared by organizations with similar needs, such as several hospitals. A hybrid cloud connects two or more types, so check permissions and data flows at the connection."
+     }
+    ]
+   },
+   {
+    "headingZh": "取得保证",
+    "headingEn": "Obtaining assurance",
+    "items": [
+     {
+      "zh": "先要一份责任划分表，确认客户负责的每一项都有负责人。没有人认领的工作，通常也没有人做。",
+      "en": "Get a responsibility matrix first and confirm that each customer task has an owner. Work that nobody claims usually goes undone."
+     },
+     {
+      "zh": "再看独立报告，例如 SOC 2 和 ISO/IEC 27001 证书。核对服务、地区和期间，并落实报告要求客户做的控制。",
+      "en": "Then read independent reports such as SOC 2 and ISO/IEC 27001 certificates. Check services, regions and period, and carry out the controls the report expects from customers."
+     },
+     {
+      "zh": "云安全联盟（CSA）的云控制矩阵（CCM）按领域列出云安全控制，可用作检查清单。它的 STAR 登记第 1 级是服务商自我评估，第 2 级由第三方审核。",
+      "en": "The Cloud Security Alliance (CSA) publishes the Cloud Controls Matrix (CCM), which lists cloud security controls by domain and can serve as a checklist. In its STAR registry, level 1 is a provider’s self-assessment and level 2 involves a third-party audit."
+     },
+     {
+      "zh": "合同要写明数据存放地区、事件通知、分包商、数据返还和删除证明。上云以后再谈，筹码会少很多。",
+      "en": "The contract should state data locations, incident notification, subcontractors, return of data and proof of deletion. Bargaining power drops sharply after the move."
+     }
+    ]
+   }
+  ],
+  "noteZh": "看到补丁、权限和公开存储的责任题，先判断服务模式，再判断由谁负责。IaaS 的操作系统补丁由客户处理，SaaS 的由服务商处理。常见误选是认为上云后安全全部由服务商承担。工作可以外包，对数据的最终责任不能外包。",
+  "noteEn": "For questions about patches, permissions or exposed storage, identify the service model first and then who is responsible. Operating system patches are the customer’s job in IaaS and the provider’s in SaaS. A common mistake is thinking the provider takes over all security. Work can be outsourced, but accountability for the data cannot.",
+  "links": [
+   {
+    "label": "NIST · SP 800-145",
+    "url": "https://csrc.nist.gov/pubs/sp/800/145/final"
+   },
+   {
+    "label": "CSA · Cloud Controls Matrix",
+    "url": "https://cloudsecurityalliance.org/research/cloud-controls-matrix"
+   }
+  ]
+ },
+ "CRYPTO": {
+  "badge": "NIST FIPS · SP 800-57",
+  "titleZh": "密码技术与密钥管理",
+  "titleEn": "Cryptography and key management",
+  "summaryZh": "密码技术用来保密、发现改动和证明来源。NIST 的 FIPS 标准规定可用的算法，SP 800-57 说明怎样管理密钥。审计师不必会推导公式，但要判断工具有没有选对、密钥由谁掌握、旧算法有没有停用。",
+  "summaryEn": "Cryptography keeps information secret, reveals changes and proves origin. NIST’s FIPS standards specify approved algorithms, and SP 800-57 explains how to manage keys. Auditors need not derive formulas. They do need to judge whether the right tool was chosen, who holds the keys and whether old algorithms have been retired.",
+  "sections": [
+   {
+    "headingZh": "按目的选工具",
+    "headingEn": "Choosing a tool by purpose",
+    "items": [
+     {
+      "zh": "只想让指定的人看到，用加密。大量数据用对称加密（如 AES），再用接收方的公钥保护这把对称密钥。",
+      "en": "To let only certain people read something, encrypt it. Use symmetric encryption such as AES for large amounts of data and protect that symmetric key with the recipient’s public key."
+     },
+     {
+      "zh": "想发现内容有没有改动，用哈希，例如 SHA-256。若担心有人连哈希值一起换掉，就用双方共有的密钥计算（称为 HMAC），或加上数字签名。",
+      "en": "To detect changes, use a hash such as SHA-256. If someone might replace the hash along with the content, compute it with a key both sides share, which is called an HMAC, or add a digital signature."
+     },
+     {
+      "zh": "想证明由谁发出，用数字签名。发送方用自己的私钥签名，别人用发送方的公钥验证。内容仍然看得见。",
+      "en": "To prove who sent something, use a digital signature. The sender signs with a private key, and others verify with the sender’s public key. The content stays readable."
+     },
+     {
+      "zh": "保存用户密码，用加盐并且计算较慢的专用哈希算法。用可以解密的方式保存，密钥一旦泄露，全部密码都会暴露。",
+      "en": "To store user passwords, use a salted hash made to be slow. If passwords are stored in a form that can be decrypted, one leaked key exposes them all."
+     }
+    ]
+   },
+   {
+    "headingZh": "密钥怎样管",
+    "headingEn": "Managing keys",
+    "items": [
+     {
+      "zh": "用可靠的随机数产生密钥，最好在硬件安全模块（HSM）内产生和使用，不以明文离开设备。",
+      "en": "Generate keys from reliable random numbers, ideally inside a hardware security module (HSM) where they are also used and never leave in plaintext."
+     },
+     {
+      "zh": "密钥与加密数据分开存放。备份磁带和密钥放在同一个箱子里，加密就没有意义。",
+      "en": "Keep keys apart from the data they protect. Encryption is pointless when the backup tape and its key travel in the same box."
+     },
+     {
+      "zh": "分开职责。管理密钥的人不应同时能读取数据，主密钥可由两人各持一部分。",
+      "en": "Separate duties. Whoever manages keys should not also be able to read the data, and a master key can be split between two people."
+     },
+     {
+      "zh": "定期轮换，怀疑泄露时立即更换。旧密钥保护过的数据，也要评估是否已经外泄。",
+      "en": "Rotate keys on schedule and replace them at once if exposure is suspected. Also assess whether data protected by the old key has leaked."
+     },
+     {
+      "zh": "备份解密用的密钥并测试能否恢复。签名私钥则不应由公司留副本，否则签署人可以否认。",
+      "en": "Back up decryption keys and test that they can be recovered. The organization should not keep copies of private signing keys, because the signer could then deny having signed."
+     }
+    ]
+   },
+   {
+    "headingZh": "停用旧算法，准备后量子",
+    "headingEn": "Retiring old algorithms and preparing for quantum",
+    "items": [
+     {
+      "zh": "DES、RC4、MD5、SHA-1 以及 TLS 1.0 和 1.1 不应再用来保护重要数据。TLS 1.2 和 1.3 仍可使用，但要配置得当。",
+      "en": "DES, RC4, MD5, SHA-1 and TLS 1.0 and 1.1 should no longer protect important data. TLS 1.2 and 1.3 remain acceptable when configured properly."
+     },
+     {
+      "zh": "将来的量子计算机可能破解 RSA 和椭圆曲线。攻击者可以先保存密文，日后再解密，所以要保密多年的数据应优先处理。",
+      "en": "Future quantum computers may break RSA and elliptic curves. Attackers can store encrypted data now and decrypt it later, so data that must stay secret for years comes first."
+     },
+     {
+      "zh": "NIST 在 2024 年 8 月发布三份后量子标准。FIPS 203（ML-KEM）用来建立共享密钥，FIPS 204（ML-DSA）和 FIPS 205（SLH-DSA）用来做数字签名。",
+      "en": "NIST published three post-quantum standards in August 2024. FIPS 203 (ML-KEM) establishes shared keys, and FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA) provide digital signatures."
+     },
+     {
+      "zh": "审计先看有没有加密清单：哪里用了什么算法，由谁负责，能否更换而不必重写程序。没有清单，就排不出更换次序。",
+      "en": "Look first for an inventory of cryptography: which algorithm is used where, who owns it and whether it can be replaced without rewriting the program. Without one, replacements cannot be prioritized."
+     }
+    ]
+   }
+  ],
+  "noteZh": "先问要保密还是要证明来源。保密用接收方的公钥，签名用发送方的私钥。加密方案的最大弱点通常在密钥管理，算法名称较新不代表整体安全。常见误选是用哈希来保密，或用磁盘加密阻止已登录的管理员查看数据。",
+  "noteEn": "First ask whether the goal is secrecy or proof of origin. Secrecy uses the recipient’s public key, and signing uses the sender’s private key. The greatest weakness is usually key management, and a newer algorithm name does not make the whole scheme secure. Common mistakes are using a hash for secrecy and expecting disk encryption to stop an administrator who is already logged in.",
+  "links": [
+   {
+    "label": "NIST · SP 800-57 Part 1",
+    "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+   },
+   {
+    "label": "NIST · Post-Quantum Cryptography",
+    "url": "https://csrc.nist.gov/projects/post-quantum-cryptography"
+   }
+  ]
+ },
+ "OWASP": {
+  "badge": "OWASP Top 10",
+  "titleZh": "Web 应用的主要风险",
+  "titleEn": "Leading web application risks",
+  "summaryZh": "OWASP 是研究软件安全的非营利组织，它的 Top 10 列出 Web 应用最严重的十类风险。2025 年版是现行版本。审计师用它向开发团队提问，并检查开发、测试和监控有没有覆盖这些风险。",
+  "summaryEn": "OWASP is a nonprofit that works on software security. Its Top 10 lists the most serious categories of web application risk, and the 2025 edition is current. Auditors use it to question development teams and to check that development, testing and monitoring cover these risks.",
+  "sections": [
+   {
+    "headingZh": "2025 年版第 1 至 5 类",
+    "headingEn": "Categories 1 to 5 in the 2025 edition",
+    "items": [
+     {
+      "zh": "A01 访问控制失效。登录后把网址中的订单号改一位，就看到别人的订单。服务器每次都要检查这个人能不能看这条记录。",
+      "en": "A01 Broken Access Control. A logged-in user changes one digit of an order number in the address and sees someone else’s order. The server must check on every request whether this person may see this record."
+     },
+     {
+      "zh": "A02 安全配置错误。默认密码没有更改，存储空间设为公开，错误页面显示系统细节。要用批准的基线并定期比对。",
+      "en": "A02 Security Misconfiguration. Default passwords remain, storage is public, or error pages reveal system details. Use an approved baseline and compare against it regularly."
+     },
+     {
+      "zh": "A03 软件供应链失效。程序引入的外部组件有漏洞或被植入恶意代码。要有组件清单，只从可信来源取得，并及时更新。",
+      "en": "A03 Software Supply Chain Failures. An outside component has a vulnerability or has been planted with malicious code. Keep a component list, use trusted sources and update promptly."
+     },
+     {
+      "zh": "A04 加密机制失效。密码用明文保存，或仍使用过时算法。先确认哪些数据需要保护，再查算法和密钥。",
+      "en": "A04 Cryptographic Failures. Passwords are stored in plaintext or outdated algorithms are still used. Establish which data needs protection, then check algorithms and keys."
+     },
+     {
+      "zh": "A05 注入。用户在搜索框输入数据库指令，系统照样执行。要用参数化查询，把输入只当作数据，并在服务器端校验。",
+      "en": "A05 Injection. A user types database commands into a search box and the system runs them. Use parameterized queries, which treat input only as data, and validate on the server."
+     }
+    ]
+   },
+   {
+    "headingZh": "2025 年版第 6 至 10 类",
+    "headingEn": "Categories 6 to 10 in the 2025 edition",
+    "items": [
+     {
+      "zh": "A06 不安全的设计。优惠券可以无限次使用，因为设计时没有人想到滥用。写得再好的代码也补不了，要在设计阶段分析威胁。",
+      "en": "A06 Insecure Design. A coupon can be used without limit because nobody considered abuse during design. Good code cannot make up for that, so analyze threats at the design stage."
+     },
+     {
+      "zh": "A07 身份认证失效。系统允许无限次尝试密码，或会话长期不过期。要用多因素认证并限制尝试次数。",
+      "en": "A07 Authentication Failures. The system allows endless password attempts, or sessions never expire. Use multifactor authentication and limit attempts."
+     },
+     {
+      "zh": "A08 软件或数据完整性失效。系统自动安装更新，却没有验证签名。安装前要核对来源和完整性。",
+      "en": "A08 Software or Data Integrity Failures. The system installs updates automatically without verifying the signature. Check origin and integrity before installing."
+     },
+     {
+      "zh": "A09 安全日志与告警失效。攻击持续数周，日志里有记录，却没有告警，也没有人看。要测试告警能否及时送到负责人手上。",
+      "en": "A09 Security Logging and Alerting Failures. An attack runs for weeks and appears in the logs, but no alert fires and nobody looks. Test whether alerts reach the responsible person in time."
+     },
+     {
+      "zh": "A10 异常情况处理不当，是 2025 年新增的类别。付款服务没有回应，程序却当作付款成功。出错时应停在安全的状态。",
+      "en": "A10 Mishandling of Exceptional Conditions, new in 2025. The payment service does not respond, and the program treats the payment as successful. When something fails, the program should stop in a safe state."
+     }
+    ]
+   },
+   {
+    "headingZh": "怎样使用这份清单",
+    "headingEn": "Using the list",
+    "items": [
+     {
+      "zh": "Top 10 用来提高认识和安排培训。需要逐条验证时，用 OWASP 的应用安全验证标准（ASVS），它把要求写得可以测试。",
+      "en": "The Top 10 raises awareness and guides training. For item-by-item verification, use OWASP’s Application Security Verification Standard (ASVS), which states requirements in testable form."
+     },
+     {
+      "zh": "API 和使用大语言模型的应用另有专门清单。大语言模型清单的首项是提示注入，也就是用文字诱使模型违反原来的指示。",
+      "en": "Separate lists cover APIs and applications built on large language models. The list for language models starts with prompt injection, in which text tricks a model into ignoring its instructions."
+     },
+     {
+      "zh": "一种工具查不出全部问题。静态测试读代码，成分分析查组件，动态测试查运行中的程序。越权查看和设计缺陷还要靠人工测试。",
+      "en": "No single tool finds everything. Static testing reads code, composition analysis checks components and dynamic testing examines the running program. Unauthorized viewing and design flaws also need manual testing."
+     },
+     {
+      "zh": "审计师先看应用清单和风险分级，再抽查扫描结果有没有处理、例外由谁批准、同类漏洞有没有重复出现。",
+      "en": "Auditors start with the application inventory and risk ranking, then sample whether scan results were handled, who approved exceptions and whether the same kind of flaw keeps returning."
+     }
+    ]
+   }
+  ],
+  "noteZh": "登录成功却能看到别人的资料，是访问控制问题，多因素认证解决不了。输入框夹带数据库指令，最根本的做法是修改程序，使用参数化查询。Web 应用防火墙（WAF）适合在修好之前暂时阻挡。常见误选是把 Top 10 当成完整的测试标准，或认为扫描没有发现就等于安全。",
+  "noteEn": "A user who logs in properly but sees other people’s data has exposed an access control problem, which multifactor authentication cannot fix. For database commands in an input box, the real remedy is changing the program to use parameterized queries. A web application firewall (WAF) helps as a stopgap until then. Common mistakes are treating the Top 10 as a complete testing standard and taking a clean scan as proof of security.",
+  "links": [
+   {
+    "label": "OWASP · Top 10:2025",
+    "url": "https://owasp.org/Top10/2025/"
+   }
+  ]
+ }
+}

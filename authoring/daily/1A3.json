@@ -1,0 +1,441 @@
+[
+ {
+  "o": "b",
+  "d": 1,
+  "l": 1,
+  "zh": "审计师评估一家游戏公司的风险，列出四个因素。哪一个因素提高的是固有风险？",
+  "en": "An auditor assessing risk at a game studio lists four factors. Which one raises inherent risk?",
+  "opts": [
+   "ITAF1201"
+  ],
+  "refs": [
+   [
+    "新推出的真钱交易功能连接互联网",
+    "A new real-money trading feature faces the internet",
+    "涉及真钱并面向互联网，是业务本身的特点，没有考虑控制时已经危险，属于固有风险。漏做复核和没人处理告警，都是控制没有发挥作用。",
+    "Handling real money over the internet is a feature of the business itself, dangerous before any control is considered. Skipped reviews and ignored alerts are failures of controls instead."
+   ],
+   [
+    "程序变更的上线复核时常漏做",
+    "Reviews of program changes are often skipped",
+    "复核是一项控制，漏做令错误可能过关，提高的是控制风险。",
+    "A review is a control. Skipping it lets errors slip through, which raises control risk."
+   ],
+   [
+    "审计组计划抽取的样本量偏小",
+    "The audit team plans to test a small sample",
+    "样本太小，审计程序可能查不出已有的错误，提高的是检查风险。",
+    "With a small sample, audit procedures may miss errors that exist, which raises detection risk."
+   ],
+   [
+    "异常交易告警长期没有人处理",
+    "Alerts on unusual trades go unanswered for weeks",
+    "告警没人处理，等于检测性控制失效，提高的是控制风险。",
+    "Unanswered alerts mean that a detective control is not working, which raises control risk."
+   ]
+  ]
+ },
+ {
+  "o": "b",
+  "d": 1,
+  "l": 3,
+  "zh": "医院一套老旧的药房系统在补上各项控制后，剩余风险仍高于董事会定下的上限。IT 总监已签字接受。审计师最应怎样做？",
+  "en": "After all added controls, the residual risk of a hospital's aging pharmacy system is still above the limit set by the board. The IT director has signed an acceptance. What should the auditor do?",
+  "opts": [
+   "ITAF1201",
+   "RISK_FRAMEWORKS"
+  ],
+  "refs": [
+   [
+    "向高级管理层和审计委员会报告",
+    "Report it to senior management and the audit committee",
+    "接受风险是管理层的责任，但超出董事会上限的风险，不是 IT 总监可以自行接受的。审计师要让有权决定的层级知道。",
+    "Accepting risk is up to management, but an IT director cannot accept risk above a limit set by the board. The auditor must bring it to those with the authority to decide."
+   ],
+   [
+    "尊重签字决定，结束这项工作",
+    "Respect the signed decision and close the matter",
+    "签字人有相应权限时可以这样做。这里风险已经超出董事会定下的上限。",
+    "This would be fine if the person signing had the authority. Here the risk exceeds the limit set by the board."
+   ],
+   [
+    "要求 IT 部门停用药房系统",
+    "Order the IT department to shut down the system",
+    "停用是管理决定，还可能影响病人用药。审计师可以提出建议，不能下令。",
+    "A shutdown is a management decision and could disrupt patients' medication. The auditor may recommend but not order it."
+   ],
+   [
+    "把剩余风险的评级调低到上限以内",
+    "Lower the residual risk rating to within the limit",
+    "评级要反映实际情况。为了符合上限而调低，会令董事会看不到真实风险。",
+    "Ratings must reflect the facts. Lowering one to fit the limit would hide the real risk from the board."
+   ]
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 2,
+  "zh": "审计物流公司的仓库系统时，可接受的审计风险是 6%，固有风险是 75%。测试后，控制风险由 40% 上调到 80%。检查风险最多应是多少，测试量怎样调整？",
+  "en": "In an audit of a logistics company's warehouse system, acceptable audit risk is 6% and inherent risk is 75%. After testing, control risk is raised from 40% to 80%. What is the maximum detection risk now, and how should testing change?",
+  "opts": [
+   "ITAF1201"
+  ],
+  "refs": [
+   [
+    "10%，增加测试",
+    "10%, with more testing",
+    "6% ÷（75% × 80%）= 10%。控制比预期薄弱，检查风险要由原来的 20% 降到 10%，所以要多做测试。",
+    "6% ÷ (75% × 80%) = 10%. Controls are weaker than expected, so detection risk must fall from 20% to 10%, which takes more testing."
+   ],
+   [
+    "20%，维持测试",
+    "20%, with the same testing",
+    "20% 是控制风险为 40% 时的结果。控制风险已经上调，沿用旧数会令审计风险超标。",
+    "This was the figure when control risk was 40%. Keeping it after the increase would push audit risk above the acceptable level."
+   ],
+   [
+    "40%，减少测试",
+    "40%, with less testing",
+    "控制风险加倍时，检查风险要减半。把它也加倍，方向正好相反。",
+    "When control risk doubles, detection risk must be halved. Doubling it as well goes in the wrong direction."
+   ],
+   [
+    "3.6%，增加测试",
+    "3.6%, with more testing",
+    "3.6% 是把 6%、75% 和 80% 相乘的结果。求检查风险时，应以审计风险除以另外两项的乘积。",
+    "This comes from multiplying 6%, 75% and 80%. To find detection risk, divide audit risk by the product of the other two."
+   ]
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 2,
+  "zh": "审计自来水公司的计费系统时，审计师认为检查风险过高。哪项措施能直接降低它？",
+  "en": "During an audit of a water utility's billing system, the auditor considers detection risk too high. Which measure would directly reduce it?",
+  "opts": [
+   "ITAF1201",
+   "ITAF1204"
+  ],
+  "refs": [
+   [
+    "重新计算更多用户的账单",
+    "Recalculate bills for more customers",
+    "检查风险取决于审计程序。扩大重新计算的数量，更容易查出已有的错误。加强审批改善的是公司自己的控制。",
+    "Detection risk depends on audit procedures. Recalculating more bills makes it more likely that existing errors are found. Tighter approval improves the company's own controls instead."
+   ],
+   [
+    "建议公司收紧费率变更审批",
+    "Recommend tighter approval of rate changes",
+    "建议被采纳后可以降低控制风险，但不会令这次审计更容易查出已有的错误。",
+    "If adopted, this lowers control risk, but it does not help this audit find errors that already exist."
+   ],
+   [
+    "下调计费系统的固有风险评级",
+    "Lower the system's inherent risk rating",
+    "固有风险来自业务本身，审计师只能评估。改评级没有改变漏查错误的可能。",
+    "Inherent risk comes from the business and can only be assessed. A new rating does not change the chance of missing an error."
+   ],
+   [
+    "提高这次审计可接受的审计风险",
+    "Accept a higher level of audit risk",
+    "这是放宽要求，等于容许更多漏查，没有真正降低检查风险。",
+    "This relaxes the target and tolerates more missed errors. It does not reduce detection risk."
+   ]
+  ]
+ },
+ {
+  "o": "c",
+  "d": 3,
+  "l": 1,
+  "zh": "审计师首次审计一家博物馆的网上捐款平台，正在规划工作。首先应做什么？",
+  "en": "An auditor is planning a first audit of a museum's online donation platform. What should be done FIRST?",
+  "opts": [
+   "ITAF1203"
+  ],
+  "refs": [
+   [
+    "了解捐款业务的目标和流程",
+    "Learn the objectives and process of the donation business",
+    "先明白捐款怎样收取、对博物馆有多重要，才能判断风险在哪里。范围、控制和样本都建立在这个理解上。",
+    "Knowing how donations are collected and why they matter to the museum shows where the risks lie. Scope, key controls and samples all build on that understanding."
+   ],
+   [
+    "选出要测试的关键控制",
+    "Select the key controls to be tested",
+    "这一步在评估风险之后。没有弄清业务和风险，就分不出哪些控制才是关键。",
+    "This comes after risk assessment. Without knowing the business and its risks, nobody can tell which controls are key."
+   ],
+   [
+    "确定审计范围和样本数量",
+    "Set the audit scope and the sample size",
+    "范围要根据风险来定，样本数量还要再后一步。太早确定容易查错重点。",
+    "Scope follows from risk, and sample size comes later still. Deciding early may put effort in the wrong place."
+   ],
+   [
+    "检查平台服务器的安全设置",
+    "Check the security settings of the platform's servers",
+    "这是现场测试的工作。一开始就看技术设置，可能漏掉退款或资金入账方面的风险。",
+    "This is a fieldwork test. Starting with technical settings could miss risks in refunds or in how money is recorded."
+   ]
+  ]
+ },
+ {
+  "o": "c",
+  "d": 3,
+  "l": 2,
+  "zh": "银行的手机应用今年新增了实时跨境汇款。为节省时间，审计组打算沿用去年的审计方案，不作改动。最大的风险是什么？",
+  "en": "A bank added real-time cross-border transfers to its mobile app this year. To save time, the audit team plans to reuse last year's audit program without changes. What is the GREATEST risk?",
+  "opts": [
+   "ITAF1203"
+  ],
+  "refs": [
+   [
+    "测试没有针对新业务的风险",
+    "Tests may not address the risks of the new service",
+    "审计程序应从现时的业务和风险推出。旧方案写成时还没有实时跨境汇款，新的风险可能完全没有测试。",
+    "Procedures should follow from current business and risk. The old program predates cross-border transfers, so new risks may go entirely untested."
+   ],
+   [
+    "审计组难以在预算内完成工作",
+    "The team may not finish within the budget",
+    "沿用旧方案通常更省时间。超支也不及漏掉重要风险严重。",
+    "Reusing the program normally saves time, and an overrun would matter less than missing an important risk."
+   ],
+   [
+    "审计结果不便与去年作比较",
+    "Results may be hard to compare with last year's",
+    "方案不变反而便于比较。可比性有用，但不是这次审计的主要目的。",
+    "An unchanged program makes comparison easier. Comparability is useful but is not the main purpose of the audit."
+   ],
+   [
+    "被审计部门可能预先知道步骤",
+    "The auditee may already know the test steps",
+    "对方熟悉步骤会削弱测试的突然性，但多数控制测试不靠保密，影响较小。",
+    "Familiarity takes away surprise, but most control tests do not depend on secrecy, so the effect is smaller."
+   ]
+  ]
+ },
+ {
+  "o": "a",
+  "d": 4,
+  "l": 2,
+  "zh": "大学的审计对象评分如下（可能性 × 影响）：成绩系统 3 × 5，科研数据云平台 4 × 4，七年没有审计的停车系统 5 × 1，总务长要求审计的食堂系统 4 × 2。应先审计哪一个？",
+  "en": "A university scores its auditable areas as likelihood × impact: grading system 3 × 5, research data cloud platform 4 × 4, parking system 5 × 1 (not audited for seven years), and cafeteria system 4 × 2 (audit requested by the head of campus services). Which should be audited first?",
+  "opts": [
+   "ITAF1201",
+   "ITAF1202"
+  ],
+  "refs": [
+   [
+    "科研数据云平台",
+    "The research data cloud platform",
+    "得分是 16，四项中最高。成绩系统影响最大，但得分是 15，略低一些。间隔时间和主管的要求不能代替风险排序。",
+    "Its score of 16 is the highest. The grading system has the greatest impact but scores 15. A long gap or a manager's request does not replace ranking by risk."
+   ],
+   [
+    "成绩系统",
+    "The grading system",
+    "它的影响评分最高，但排序要同时看可能性，得分 15 低于云平台的 16。",
+    "It has the highest impact score, but ranking also considers likelihood, and its 15 falls below the cloud platform's 16."
+   ],
+   [
+    "停车系统",
+    "The parking system",
+    "七年没有审计可以作为评分因素，但影响只有 1 分，得分 5 是最低的。",
+    "Seven years without an audit may be a scoring factor, but with an impact of 1 its score of 5 is the lowest."
+   ],
+   [
+    "食堂系统",
+    "The cafeteria system",
+    "主管的要求可以参考，但得分只有 8，不应排在高风险项目前面。",
+    "A manager's request is a useful input, but a score of 8 should not move it ahead of higher-risk areas."
+   ]
+  ]
+ },
+ {
+  "o": "a",
+  "d": 4,
+  "l": 2,
+  "zh": "房地产公司的审计组只用 IT 部门的资产清单编制年度计划。市场部自行订购了一项存放客户资料的云服务，不在清单上。这会造成什么后果？",
+  "en": "A real estate company's audit team builds its annual plan solely from the IT department's asset list. The marketing department bought a cloud service that stores customer data, and it is not on the list. What is the main consequence?",
+  "opts": [
+   "ITAF1201",
+   "ITAF1202"
+  ],
+  "refs": [
+   [
+    "该服务不会得到风险评估",
+    "The service will never be assessed for risk",
+    "只有列入审计对象清单的项目才会评分和排序。漏掉的服务存有客户资料，风险可能很高，却根本没有机会进入计划。",
+    "Only items in the audit universe are scored and ranked. The missing service holds customer data and may carry high risk, yet it has no chance of entering the plan."
+   ],
+   [
+    "该服务会被评为低风险",
+    "The service will be rated as low risk",
+    "要先列入清单才会有评级。这里连评级也没有，比评低了更难发现。",
+    "An item must be on the list to receive any rating. Having none at all is harder to notice than having one that is too low."
+   ],
+   [
+    "其他项目的评分会偏高",
+    "Scores for the other areas will be too high",
+    "每个项目按自己的可能性和影响评分，漏掉一项不会改变其他项目的得分。",
+    "Each area is scored on its own likelihood and impact, so one omission does not change the other scores."
+   ],
+   [
+    "清单上的资产会重复审计",
+    "Assets on the list will be audited twice",
+    "重复审计来自对象划分重叠。这里的问题是遗漏，两者正好相反。",
+    "Duplicate audits come from overlapping areas. The problem here is an omission, which is the opposite."
+   ]
+  ]
+ },
+ {
+  "o": "a",
+  "d": 5,
+  "l": 1,
+  "zh": "同行遭到勒索软件攻击后，航空公司的审计负责人想在年中加入一次备份恢复审计，并推迟另一项已批准的审计。应由谁批准这项变动？",
+  "en": "After a competitor suffers a ransomware attack, an airline's head of audit wants to add a backup recovery audit midyear and postpone another approved audit. Who should approve this change?",
+  "opts": [
+   "ITAF1202"
+  ],
+  "refs": [
+   [
+    "审计委员会",
+    "The audit committee",
+    "年度计划由审计委员会批准，重大调整也应由它批准。首席信息官可以提供意见，但不能决定审计查什么。",
+    "The audit committee approved the annual plan, so it should also approve significant changes. The chief information officer may comment but should not decide what gets audited."
+   ],
+   [
+    "首席信息官",
+    "The chief information officer",
+    "备份由其管辖，属于被审计的一方。由其批准会让被审计方影响审计安排。",
+    "Backups fall under this officer, who is therefore the audited party. Such approval would let the auditee influence the audit schedule."
+   ],
+   [
+    "首席风险官",
+    "The chief risk officer",
+    "风险部门的评估是有用的参考，但它不负责批准内部审计计划。",
+    "The risk function's assessment is a useful input, but approving the internal audit plan is not its role."
+   ],
+   [
+    "审计负责人",
+    "The head of audit",
+    "负责人重新评估风险并提出方案，但重大变动不应由提出人自行决定。",
+    "The head of audit reassesses risk and proposes the change, but should not decide a significant change alone."
+   ]
+  ]
+ },
+ {
+  "o": "a",
+  "d": 5,
+  "l": 3,
+  "zh": "保险集团的六名 IS 审计师有两人离职，年内补不上，年度计划无法全部完成。审计负责人最应怎样做？",
+  "en": "Two of an insurance group's six IS auditors have left and cannot be replaced this year, so the annual plan cannot be completed. What should the head of audit do?",
+  "opts": [
+   "ITAF1202",
+   "ITAF1201"
+  ],
+  "refs": [
+   [
+    "向审计委员会说明哪些高风险项目做不了",
+    "Tell the audit committee which high-risk audits cannot be done",
+    "缺口会令一些风险没有人检查，是否增加资源或接受缺口，应由审计委员会知情后决定。照样完成件数，会掩盖真正的缺口。",
+    "The gap leaves some risks unexamined. The committee needs to know this to decide whether to add resources or accept it. Keeping the number of audits up would hide the real gap."
+   ],
+   [
+    "先完成工时较少的项目，以保持完成率",
+    "Complete the shorter audits first to keep the completion rate up",
+    "完成率好看，但省时的项目未必风险高，资源没有用在最重要的地方。",
+    "The rate would look good, but short audits are not necessarily high risk, so resources would miss what matters most."
+   ],
+   [
+    "把每个项目的测试都平均减少三分之一",
+    "Cut the testing in every audit by one third",
+    "平均削减不分轻重，高风险项目可能因此没有足够证据支持结论。",
+    "An equal cut ignores differences in risk, and high-risk audits might lack enough evidence for their conclusions."
+   ],
+   [
+    "从 IT 部门借调人员审计其负责的系统",
+    "Borrow IT staff to audit the systems they run",
+    "借调可以补充技能，但让人审计自己负责的系统，客观性没有保障。",
+    "Borrowed staff can add skills, but having people audit systems they run removes any assurance of objectivity."
+   ]
+  ]
+ },
+ {
+  "o": "d",
+  "d": 6,
+  "l": 3,
+  "zh": "审计师在一家网上商店发现三项缺陷：一人可以独自改价，改价报告没有人复核，销售异常告警已关闭。每项单独看都评为低。应怎样评价？",
+  "en": "An auditor finds three weaknesses at an online store: one person can change prices alone, nobody reviews the price change report, and alerts on unusual sales are switched off. Each is rated low on its own. How should they be evaluated?",
+  "opts": [
+   "ITAF1204",
+   "ITAF1401"
+  ],
+  "refs": [
+   [
+    "合并评价，因为三者会一起令错误改价无人发现",
+    "Evaluate them together, because a wrong price could go unnoticed",
+    "三项缺陷针对同一项风险。改价没有第二人把关，事后两道检测也没有运作，合起来就可能是重要问题。",
+    "All three relate to the same risk. No second person checks a price change, and neither detective control works afterward, so together they may be material."
+   ],
+   [
+    "维持低评级，因为每项单独影响都有限",
+    "Keep the low ratings, because each has a limited effect",
+    "缺陷互不相关时可以分开评。这里三项互相影响，分开看会低估风险。",
+    "Separate ratings suit unrelated weaknesses. These three reinforce each other, so viewing them apart understates the risk."
+   ],
+   [
+    "只报告改价权限，因为它是三项的根源",
+    "Report only the pricing access, because it is the root of all three",
+    "改价权限重要，但没有复核和关闭告警有各自的原因，也要分别整改。",
+    "Pricing access matters, but the missing review and disabled alerts have causes of their own and need their own fixes."
+   ],
+   [
+    "暂不评级，等到出现实际损失后再判断",
+    "Leave them unrated until an actual loss occurs",
+    "重要性看可能造成的影响。等损失发生才评价，就失去了预防的机会。",
+    "Materiality considers potential effect. Waiting for a loss throws away the chance to prevent it."
+   ]
+  ]
+ },
+ {
+  "o": "d",
+  "d": 6,
+  "l": 2,
+  "zh": "因捐款人十分关注资金去向，审计师把一家慈善机构的重要性水平由 50 万元降到 20 万元。这对审计工作有什么影响？",
+  "en": "Because donors care greatly about how funds are used, an auditor lowers the materiality level for a charity from CNY 500,000 to CNY 200,000. How does this affect the audit?",
+  "opts": [
+   "ITAF1201",
+   "ITAF1204"
+  ],
+  "refs": [
+   [
+    "要做更多测试，以找出较小的错误",
+    "More testing is needed to find smaller errors",
+    "水平降低，表示 20 万元的错误已经足以影响使用者的决定。要有把握查出较小的错误，就要取得更多证据。",
+    "A lower level means that an error of CNY 200,000 is already enough to affect users' decisions. Finding smaller errors with confidence takes more evidence."
+   ],
+   [
+    "可以减少测试，因为门槛已经降低",
+    "Less testing is needed because the threshold is lower",
+    "门槛降低会令更多错误变得重要，要求更严，工作不会减少。",
+    "A lower threshold makes more errors count as material. The requirement is stricter, so the work does not shrink."
+   ],
+   [
+    "测试量不变，只改变报告中的用词",
+    "Testing stays the same and only the wording changes",
+    "重要性在规划时就影响程序的性质和数量，不只在写报告时使用。",
+    "Materiality shapes the nature and amount of testing from the planning stage, not only the wording of the report."
+   ],
+   [
+    "测试量不变，因为业务风险没有变",
+    "Testing stays the same because business risk has not changed",
+    "业务风险可能没有变，但使用者能接受的错误变小，所需证据仍会增加。",
+    "Business risk may be the same, but users now tolerate smaller errors, so more evidence is still required."
+   ]
+  ]
+ }
+]

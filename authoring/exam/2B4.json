@@ -1,0 +1,268 @@
+[
+ {
+  "f": "T",
+  "o": "a",
+  "d": 1,
+  "l": 2,
+  "zh": "渡轮公司的 IT 经理称质量保证运作良好，并出示每个售票系统版本的测试报告和缺陷清单。审计师应怎样看待这些证据？",
+  "en": "The IT manager of a ferry company says quality assurance is working well and presents test reports and defect lists for every ticketing release. How should the auditor interpret this evidence?",
+  "opts": [
+   [
+    "证明产品经过检查，未说明过程是否合规",
+    "It shows products were checked, not that the process was followed",
+    "测试报告和缺陷清单针对每个版本，属于质量控制。要判断质量保证，还要看有没有人检查各项目是否照标准做评审和测试。",
+    "Test reports and defect lists concern each release, which is quality control. Judging quality assurance also requires evidence that someone checks whether projects follow the standards for reviews and testing."
+   ],
+   [
+    "证明缺陷在上线前找到，质量保证有效",
+    "It shows defects were found before release, so assurance is effective",
+    "上线前找到缺陷是质量控制的成果。它不能说明标准得到遵守，也看不出同类缺陷是否越来越少。",
+    "Finding defects before release is the result of quality control. It does not show that standards are followed or that similar defects are becoming rarer."
+   ],
+   [
+    "证明质量工作失效，因为每版仍有缺陷",
+    "It shows quality work is failing because every release still has defects",
+    "测试本来就是为了找出缺陷，清单上有记录很正常。缺陷数量长期上升，才值得怀疑过程有问题。",
+    "Testing exists to find defects, so entries on the list are normal. A rising trend over time would be a reason to question the process."
+   ],
+   [
+    "证明检查结果可靠，审计可以直接采用",
+    "It shows the checks are reliable, so audit can adopt them directly",
+    "审计师可以利用这些结果，但要先评价测试的范围和执行质量，报告本身不能证明自己可靠。",
+    "An auditor may use such results, but only after evaluating the scope and quality of the testing. The reports cannot vouch for their own reliability."
+   ]
+  ],
+  "refs": [
+   "SDLC",
+   "ITAF1205"
+  ]
+ },
+ {
+  "f": "A",
+  "o": "c",
+  "d": 4,
+  "l": 2,
+  "zh": "广播公司统计了一年的软件质量成本：培训和设计评审 8 万元，测试 45 万元，上线前返工 95 万元，上线后故障 12 万元。数据最支持哪项改进？",
+  "en": "A broadcaster's software quality costs for one year were $80,000 for training and design reviews, $450,000 for testing, $950,000 for rework before release and $120,000 for failures after release. Which improvement do the figures BEST support?",
+  "opts": [
+   [
+    "加强需求和设计阶段的评审",
+    "Strengthen reviews of requirements and design",
+    "上线后故障很少，说明测试已经拦下多数缺陷，钱主要花在返工上。把错误消灭在需求和设计阶段，才能减少返工，测试做得再多也只是继续找出缺陷。",
+    "Few failures after release suggest that testing already catches most defects, and the money goes into rework. Preventing errors in requirements and design reduces that rework, while more testing would only keep finding defects."
+   ],
+   [
+    "增加上线前系统测试的轮次",
+    "Add more rounds of system testing before release",
+    "上线后故障成本很高时，这样做有帮助。现在缺陷大多已在上线前找到，再加测试不会减少返工。",
+    "This would help if failures after release were costly. Most defects are already found before release, so extra testing would not reduce rework."
+   ],
+   [
+    "扩充上线后的技术支持团队",
+    "Expand the technical support team after release",
+    "支持团队处理的是上线后故障，这一类只有 12 万元，是四类中较小的一笔。",
+    "A support team deals with failures after release, and that category is only $120,000, one of the smaller amounts."
+   ],
+   [
+    "削减培训开支来抵消返工费",
+    "Cut training to offset the cost of rework",
+    "培训属于预防投入，本来就只有很小一部分。再削减，进入开发的错误会更多，返工费还会上升。",
+    "Training is a prevention cost and is already small. Cutting it would let more errors into development and push rework costs higher."
+   ]
+  ],
+  "refs": [
+   "SDLC",
+   "COBIT"
+  ]
+ },
+ {
+  "f": "A",
+  "o": "d",
+  "d": 6,
+  "l": 3,
+  "zh": "外卖平台规定，所有版本都必须经流水线的质量关卡才能上线。审计师想确认没有版本绕过流水线，哪项程序最有效？",
+  "en": "A food delivery platform requires every release to pass the quality gates in its pipeline. An auditor wants to confirm that no release bypassed the pipeline. Which procedure is MOST effective?",
+  "opts": [
+   [
+    "以生产环境的部署记录逐一核对流水线记录",
+    "Match each deployment recorded in production to a pipeline run",
+    "从生产环境出发，才会看到没有经过流水线的版本。凡是在生产中出现却找不到流水线记录的，就是绕过关卡的上线。",
+    "Starting from production reveals releases that never went through the pipeline. Any deployment without a matching pipeline run bypassed the gates."
+   ],
+   [
+    "抽查流水线记录，看各项关卡是否都已通过",
+    "Sample pipeline runs and check that every gate was passed",
+    "这能说明进入流水线的版本受到检查。绕过流水线的版本不在这份记录里，抽多少都找不到。",
+    "This shows that releases inside the pipeline were checked. Releases that bypassed it are absent from these records, however large the sample."
+   ],
+   [
+    "查看流水线设置，确认各项关卡处于启用状态",
+    "Inspect the pipeline settings to confirm the gates are switched on",
+    "设置只能说明关卡现在有没有启用，不能说明过去的上线是否都走了这条路。",
+    "Settings show whether the gates are active now. They do not show whether past releases actually took this route."
+   ],
+   [
+    "取得发布经理关于全部版本合规的书面确认",
+    "Obtain the release manager's written confirmation for all releases",
+    "书面确认属于管理层声明，可以补充其他证据，但可靠性低于审计师亲自核对系统记录。",
+    "A written confirmation is a management representation. It can supplement other evidence but is weaker than the auditor's own comparison of system records."
+   ]
+  ],
+  "refs": [
+   "SDLC",
+   "ITAF1205"
+  ]
+ },
+ {
+  "f": "B",
+  "o": "a",
+  "d": 2,
+  "l": 2,
+  "zh": "制药实验室的质量保证人员集体离职，首席信息官请内部审计代做一年的项目质量审查。审计主管最应提出什么顾虑？",
+  "en": "All quality assurance staff at a pharmaceutical laboratory have resigned, and the CIO asks internal audit to perform the project quality reviews for a year. What should be the audit manager's PRIMARY concern?",
+  "opts": [
+   [
+    "审计人员日后难以客观评价这部分工作",
+    "Auditors could not later evaluate this work objectively",
+    "质量审查是管理层的职责。审计人员代做之后，再去审计质量保证，就等于评价自己的工作，这一点比人手或专业问题更根本。",
+    "Quality reviews are a management duty. If auditors perform them and later audit quality assurance, they would be judging their own work, which matters more than staffing or skills."
+   ],
+   [
+    "审计人员对实验室项目的了解可能不足",
+    "Auditors may know too little about laboratory projects",
+    "能力不足可以靠培训或外聘专家弥补。即使审计人员很懂实验室项目，角色冲突仍然存在。",
+    "A skills gap can be closed by training or outside experts. The conflict of roles would remain even if the auditors knew laboratory projects well."
+   ],
+   [
+    "年度审计计划的其他项目可能要延后",
+    "Other engagements in the annual audit plan may be delayed",
+    "占用工时要向审计委员会说明，但这是资源安排问题，调整计划便可处理。",
+    "The use of audit hours should be explained to the audit committee, but this is a resource issue that can be handled by adjusting the plan."
+   ],
+   [
+    "质量审查记录可能分散在两个部门保管",
+    "Quality review records may be split between two departments",
+    "记录分散会带来不便，约定保管办法即可解决，不影响审计结论的可信程度。",
+    "Split records are inconvenient, but an agreed filing arrangement solves that. They do not affect the credibility of audit conclusions."
+   ]
+  ],
+  "refs": [
+   "ITAF1002",
+   "ITAF1003"
+  ]
+ },
+ {
+  "f": "B",
+  "o": "c",
+  "d": 5,
+  "l": 2,
+  "zh": "出版社去年发布了全公司统一的开发流程手册。审计师抽查 8 个项目，每个都有计划和进度跟踪，但只有 1 个按手册执行。现有证据支持哪个成熟度级别？",
+  "en": "A publisher issued a company-wide development process manual last year. An auditor samples eight projects. All have plans and progress tracking, but only one follows the manual. Which maturity level does the evidence support?",
+  "opts": [
+   [
+    "已管理级",
+    "Managed",
+    "各项目都有计划和跟踪，做法却不统一，符合已管理级。手册已经发布，但成熟度看实际执行，还达不到已定义级。",
+    "Each project is planned and tracked, but in its own way, which matches the Managed level. The manual exists, but maturity is judged by practice, so Defined has not been reached."
+   ],
+   [
+    "已定义级",
+    "Defined",
+    "这一级要求各项目实际采用统一流程，再按需要裁剪。8 个项目中只有 1 个照手册执行，证据不足。",
+    "This level requires projects to use the common process and tailor it as needed. Only one of eight follows the manual, so the evidence falls short."
+   ],
+   [
+    "初始级",
+    "Initial",
+    "初始级的工作靠个人努力，没有稳定的计划和跟踪。这里每个项目都有计划，已经高于这一级。",
+    "At the Initial level, work depends on individual effort without reliable planning or tracking. Every project here has a plan, so the publisher is above that level."
+   ],
+   [
+    "量化管理级",
+    "Quantitatively Managed",
+    "这一级用统计数据控制流程和预测结果。普通的进度跟踪不等于统计控制，而且统一流程还没有落实。",
+    "This level uses statistics to control the process and predict results. Ordinary progress tracking is not statistical control, and the common process is not yet in use."
+   ]
+  ],
+  "refs": [
+   "CMMI",
+   "COBIT"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "b",
+  "d": 3,
+  "l": 3,
+  "zh": "地铁公司的票价程序曾多次算错换乘优惠。团队查明原因后，修改了测试标准并培训人员。哪项证据最能说明纠正措施有效？",
+  "en": "A metro operator's fare program repeatedly miscalculated transfer discounts. The team found the cause, revised the test standard and trained staff. Which evidence BEST shows that the corrective action worked?",
+  "opts": [
+   [
+    "此后各版本没有再出现同类计算错误",
+    "Later releases have shown no more errors of the same type",
+    "纠正措施的目的是防止同类错误再次发生，所以要看后来的结果。标准已修改、人员已受训，只说明措施做过。",
+    "Corrective action is meant to stop the same error from recurring, so later results are what count. A revised standard and completed training show only that the action was taken."
+   ],
+   [
+    "新的测试标准已获批准并向全员发布",
+    "The new test standard was approved and issued to all staff",
+    "批准和发布说明措施已经落实到文件，但看不出团队有没有照做，也看不出错误是否减少。",
+    "Approval and issue show that the measure exists on paper. They do not show whether teams apply it or whether errors have fallen."
+   ],
+   [
+    "原有的错误已改正并通过重新测试",
+    "The original errors were fixed and passed retesting",
+    "重测通过说明这几个错误已经改正，属于改正缺陷，不能说明以后不会再犯。",
+    "Passing the retest shows that these particular errors were corrected. That is correction, and it says nothing about recurrence."
+   ],
+   [
+    "全体开发人员都已完成培训并通过考核",
+    "All developers completed the training and passed the test",
+    "考核说明人员学过相关内容。学过之后，实际工作中的错误有没有减少，仍要用产品结果来证明。",
+    "Passing the test shows that people learned the material. Whether errors have fallen in real work must still be shown by product results."
+   ]
+  ],
+  "refs": [
+   "SDLC",
+   "COBIT"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "b",
+  "d": 1,
+  "l": 1,
+  "zh": "水务局招标购买抄表收费系统，一家投标人用 ISO 9001 证书证明产品可靠。这份证书最能支持哪项结论？",
+  "en": "A water authority is buying a metering and billing system. One bidder offers an ISO 9001 certificate as proof that its product is reliable. Which conclusion does the certificate BEST support?",
+  "opts": [
+   [
+    "投标人在认证范围内有合规的质量管理体系",
+    "The bidder has a conforming quality system within the certified scope",
+    "认证评价的是管理体系是否符合要求，并且只限于证书列明的范围。系统能否正确收费，仍要靠针对这个产品的测试。",
+    "Certification assesses whether the management system meets requirements, and only within the stated scope. Whether the system bills correctly must still be shown by tests of this product."
+   ],
+   [
+    "该系统的收费计算已由认证机构测试通过",
+    "The certification body has tested the system's billing calculations",
+    "认证机构审核的是体系，不会逐项测试某个软件的计算。这类保证要从产品测试或用户验收中取得。",
+    "The certification body audits the management system and does not test the calculations of a given product. That assurance comes from product or acceptance testing."
+   ],
+   [
+    "该系统上线后出现严重缺陷的机会极低",
+    "The system is very unlikely to have serious defects after launch",
+    "良好的体系有助于减少缺陷，但证书没有评价这个系统的缺陷水平，不能据此作出预测。",
+    "A sound quality system helps to reduce defects, but the certificate did not assess the defect level of this system and cannot support that forecast."
+   ],
+   [
+    "投标人已按公认标准保护客户的信息安全",
+    "The bidder protects customer information to a recognized standard",
+    "信息安全管理体系对应的是 ISO 27001。质量认证不能代替对客户数据保护的评价。",
+    "Information security management is covered by ISO 27001. A quality certificate does not replace an assessment of how customer data is protected."
+   ]
+  ],
+  "refs": [
+   "ITAF1205",
+   "SDLC"
+  ]
+ }
+]

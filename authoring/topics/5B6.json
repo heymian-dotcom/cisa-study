@@ -1,0 +1,185 @@
+{
+ "id": "5B6",
+ "objectives": [
+  {
+   "en": "Preserve evidence in order of volatility",
+   "zh": "按易失次序保全证据",
+   "tip": "最容易消失的先收集。电脑开着，先取内存再断电。电脑关着，就保持关机。",
+   "tipEn": "Collect what disappears soonest first. If a computer is on, capture memory before cutting power. If it is off, leave it off."
+  },
+  {
+   "en": "Copy and verify electronic evidence correctly",
+   "zh": "正确复制并验证电子证据",
+   "tip": "接上写保护设备，制作逐位镜像，再比较原盘与镜像的哈希值。分析只在工作副本上进行。",
+   "tipEn": "Attach a write blocker, make a bit-for-bit image and compare the hash of the original with that of the image. Analyze only a working copy."
+  },
+  {
+   "en": "Evaluate whether the chain of custody is complete",
+   "zh": "评价监管链是否完整",
+   "tip": "每次交接都要写明时间、交出人、接收人和原因。任何一段说不清，证据就可能受到质疑。",
+   "tipEn": "Every handover records the time, who gave it, who received it and why. Any stretch that cannot be explained exposes the evidence to challenge."
+  },
+  {
+   "en": "Evaluate forensic analysis and reporting",
+   "zh": "评价取证分析与报告",
+   "tip": "结论要能由另一名专家用同样的方法重复得出。报告把事实、推断和局限分开写。",
+   "tipEn": "Another expert using the same method should reach the same result. The report keeps facts, inferences and limitations separate."
+  },
+  {
+   "en": "Know when the auditor should hand over an investigation",
+   "zh": "判断审计师何时移交调查",
+   "tip": "审计中发现疑似违法行为，先停止可能改动证据的操作，再按规定报告，由法务和合格的取证人员接手。",
+   "tipEn": "If an audit turns up a suspected illegal act, stop anything that could alter evidence, report it as required and let legal counsel and qualified examiners take over."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "先取内存还是先断电",
+   "en": "Capture memory or cut the power",
+   "caseZh": "受感染的电脑仍开着，加密密钥和可疑程序都在内存里，应先断开网络，再取内存。若程序正在大量清除文件，立即断电以保住硬盘，可能更合适。",
+   "caseEn": "An infected computer is still running, with the encryption key and suspicious program in memory. Take it off the network and then capture memory. If a program is wiping files, cutting the power at once to save the disk may be the better choice.",
+   "refs": [
+    "FORENSICS",
+    "NIST_IR"
+   ]
+  },
+  {
+   "zh": "取证镜像还是普通复制",
+   "en": "Forensic image or ordinary copy",
+   "caseZh": "调查需要找回已删除的图纸。普通复制只能得到看得见的文件，还可能改动时间记录。逐位镜像连已删除的内容和空闲空间一并保留。",
+   "caseEn": "An investigation needs to recover deleted drawings. An ordinary copy takes only visible files and may alter their timestamps. A bit-for-bit image also keeps deleted content and unused space.",
+   "refs": [
+    "FORENSICS"
+   ]
+  },
+  {
+   "zh": "哈希值还是监管链",
+   "en": "Hash value or chain of custody",
+   "caseZh": "镜像与原盘的哈希值相同，说明内容一致。它说明不了电脑被取走后的头两天由谁保管，这要靠监管链记录。两者缺一，证据都可能受到质疑。",
+   "caseEn": "Matching hashes show that the image and the original have the same content. They do not show who held the computer for the first two days after it was collected. The chain of custody does. If either is missing, the evidence is open to challenge.",
+   "refs": [
+    "FORENSICS",
+    "ITAF1205"
+   ]
+  },
+  {
+   "zh": "恢复业务还是保全证据",
+   "en": "Restore service or preserve evidence",
+   "caseZh": "被入侵的订单服务器停机，业务部门要求马上重装。较好的做法是先做镜像，再用另一台设备重建服务。来不及时，由管理层听取法务意见后决定取舍。",
+   "caseEn": "A breached order server is down and the business wants it rebuilt at once. The better course is to image it first and rebuild the service on another machine. If time does not allow, management decides on the trade-off with legal advice.",
+   "refs": [
+    "NIST_IR",
+    "FORENSICS"
+   ]
+  },
+  {
+   "zh": "账户操作还是本人操作",
+   "en": "Done by the account or by the person",
+   "caseZh": "日志显示某员工的账户在 22:14 复制了 312 个文件，门禁记录却显示本人 19:00 已离开。日志只能证明账户做过什么，谁在使用还要用其他证据确认。",
+   "caseEn": "A log shows that an employee’s account copied 312 files at 22:14, but door records show that the employee left at 19:00. The log proves what the account did. Other evidence must show who was using it.",
+   "refs": [
+    "FORENSICS",
+    "ITAF1205"
+   ]
+  },
+  {
+   "zh": "审计师继续查还是移交",
+   "en": "Keep auditing or hand over",
+   "caseZh": "审计师核对付款时，发现一台电脑里可能有伪造的发票。不应自行打开文件逐一查看，应停止操作、记下所见并按规定报告，由法务和取证人员接手。",
+   "caseEn": "While testing payments, an auditor finds that a computer may hold forged invoices. The auditor should not open the files one by one. The right course is to stop, note what was seen and report it as required, so that legal counsel and forensic examiners can take over.",
+   "refs": [
+    "ITAF1207",
+    "ITAF1206"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "NIST SP 800-86（取证与事件响应）· ISO/IEC 27037（电子证据的识别、收集与保全）· ITAF 1207（违规与非法行为）",
+  "content": "### 为什么不能随手打开电脑\n一家电子公司怀疑一名设计师在离职前拿走了产品图纸。IT 同事好意打开那台电脑，翻看了一个下午。结果许多文件的时间记录被改动，系统写入的新数据还盖掉了部分已删除的文件。证据因此受损，对方也可以质疑内容被人改过。\n\n原因在于删除的方式。删除文件时，系统通常只把那块空间标为“可以使用”，内容要等新数据写入才会消失。固态硬盘还可能自动清理这些空间。所以发现问题后，要尽快停止使用设备。\n\n**数字取证**（Digital Forensics）用可以重复、可以说明的方法处理电子证据。NIST SP 800-86 分为四步，依次是收集、检验、分析和报告。\n\n### 先保全，按易失次序收集\n**易失性**（Volatility）指数据多快会消失。越快消失的越先收集。\n\n| 次序 | 数据 | 什么时候消失 |\n|---|---|---|\n| 1 | 内存，包括运行中的程序、网络连接和加密密钥 | 断电即失 |\n| 2 | 临时文件 | 重启或继续使用时被清除 |\n| 3 | 硬盘文件，包括已删除的内容 | 被新数据覆盖时 |\n| 4 | 其他服务器上的日志和备份 | 保存期届满时 |\n\n设计师的电脑若还开着，先拍下屏幕，再由合格人员取得内存，然后断电。硬盘若全盘加密，解锁密钥就在内存里，直接关机后，没有密码就可能再也打不开。电脑若已关机，就保持关机，因为开机过程会改动许多文件。手机要隔绝信号，以防有人远程擦除。每一步都要记录时间和操作人。\n\n### 镜像、哈希与监管链\n普通复制只抄下看得见的文件。**取证镜像**（Forensic Image）逐位复制整个硬盘，连已删除的内容和空闲空间都包括在内。做法如下。\n\n1. 接上**写保护设备**（Write Blocker）。它只允许读取，防止电脑向原盘写入任何内容。\n2. 制作镜像，分别计算原盘和镜像的**哈希值**。哈希值是按内容算出的一串字符，两者相同，说明内容一致。\n3. 从镜像再复制一份工作副本，原盘和主镜像封存。\n4. 只在工作副本上分析。出错时可以重新复制。\n\n哈希值只能证明计算之后没有改动。证据在计算之前由谁保管，要看**监管链**（Chain of Custody），也就是每次交接的记录。\n\n| 时间 | 交出 | 接收 | 原因 |\n|---|---|---|---|\n| 3 月 5 日 09:20 | 设计部主管 | 取证人员 | 取走电脑，封条 017 |\n| 3 月 5 日 18:00 | 取证人员 | 无人签收 | 送往保管库 |\n| 3 月 6 日 08:00 | 保管库 | 分析员 | 制作镜像 |\n\n第二行没有接收人。从 18:00 到次日 08:00，有 14 小时无法说明电脑在哪里、谁碰过。即使镜像的哈希值完全相符，这段空白仍会削弱证据。\n\n### 分析与报告\n分析员把 U 盘接入记录、文件复制记录、邮件和门禁记录排成**时间线**，并先校正各系统的时钟和时区。还会查看已删除的文件、文件的属性信息，以及文件末尾没有用满的**闲置空间**（Slack Space），那里可能留有旧文件的残余。\n\n事实和推断要分开。日志写着“账户 design08 在 22:14 接入 U 盘，复制了 312 个文件”，这是事实。“设计师本人拿走了图纸”是推断，还要靠门禁、摄像和多因素认证记录支持。\n\n报告应写明委托范围、所用方法和工具版本、发现和局限，让另一名专家能重复得出同样的结果。报告只陈述发现，不判断是否有罪。AI 工具可以帮忙筛选大量文件，结论仍要由人核对原件。\n\n### 云端、调查准备与审计师的角色\n云服务客户通常拿不到物理硬盘，要靠虚拟机**快照**和平台日志。快照保存某一时刻的状态。容器可能几分钟内就被删除，所以要事先设定自动保存。合同应写明云服务商怎样配合取证。\n\n**法律保全**（Legal Hold）是在预计会有诉讼或调查时，暂停删除有关资料。自动清理邮件和日志的设置也要一并停止，由法务发出通知。\n\n**取证准备**（Forensic Readiness）是平时就确定保存哪些日志、由谁取证、找哪家外部专家，并告知员工公司设备可能受到检查。\n\n审计师这样检查。\n\n1. 看有没有取证程序、合格人员和工具，法务何时参与。\n2. 抽查一宗已完成的调查，核对监管链、哈希值、封条和存放地点。\n3. 确认分析使用工作副本，原始证据没有改动。\n4. 检查法律保全发出后，自动删除是否真的停止。\n5. 查看云服务和供应商合同中的取证配合条款。\n\n> 审计中发现疑似违法行为，审计师不要自行深入搜查。停止可能改动证据的操作，记录所见，按规定报告。证据能否被法庭接受，各地规则不同，要尽早请法务参与。",
+  "contentEn": "### Why you should not just open the computer\nAn electronics company suspects that a designer took product drawings before leaving. A well-meaning IT colleague turns on the computer and looks through it for an afternoon. Many files now carry changed timestamps, and new data written by the system has covered some of the deleted files. The evidence is damaged, and the other side can argue that someone altered the content.\n\nThe reason lies in how deletion works. When a file is deleted, the system usually just marks the space as available, and the content remains until new data is written over it. A solid-state drive may also clear such space on its own. Once a problem is suspected, stop using the device as soon as possible.\n\n**Digital forensics** handles electronic evidence with methods that can be repeated and explained. NIST SP 800-86 describes four steps, which are collection, examination, analysis and reporting.\n\n### Preserve first, in order of volatility\n**Volatility** means how quickly data disappears. What disappears soonest is collected first.\n\n| Order | Data | When it disappears |\n|---|---|---|\n| 1 | Memory, including running programs, network connections and encryption keys | As soon as power is cut |\n| 2 | Temporary files | Cleared by a restart or continued use |\n| 3 | Files on disk, including deleted content | When new data overwrites them |\n| 4 | Logs on other servers, and backups | When the retention period ends |\n\nIf the designer's computer is still on, photograph the screen, have a qualified person capture memory and then cut the power. If the disk is fully encrypted, the key that unlocks it is in memory, and once the computer is shut down the disk may never open again without the password. If the computer is already off, leave it off, because starting up changes many files. A phone should be shielded from any signal so that no one can wipe it remotely. Record the time and the person for every step.\n\n### Images, hashes and the chain of custody\nAn ordinary copy takes only the files you can see. A **forensic image** copies the whole disk bit by bit, including deleted content and unused space. It is made as follows.\n\n1. Attach a **write blocker**. It allows reading only and stops the computer from writing anything to the original disk.\n2. Make the image and calculate a **hash value** for both the original and the image. A hash is a string of characters computed from the content. If the two match, the content is identical.\n3. Make a working copy from the image, and seal the original disk and the master image.\n4. Analyze only the working copy. If something goes wrong, make another.\n\nA hash proves only that nothing changed after it was calculated. Who held the evidence before then is shown by the **chain of custody**, the record of every handover.\n\n| Time | Given by | Received by | Reason |\n|---|---|---|---|\n| March 5, 09:20 | Head of design | Forensic examiner | Computer collected, seal 017 |\n| March 5, 18:00 | Forensic examiner | No signature | Sent to the evidence store |\n| March 6, 08:00 | Evidence store | Analyst | To make the image |\n\nThe second row has no recipient. From 18:00 to 08:00 the next day, 14 hours, no one can say where the computer was or who touched it. Even if the hashes match perfectly, this gap weakens the evidence.\n\n### Analysis and reporting\nThe analyst arranges USB connection records, file copy records, email and door records into a **timeline**, after correcting for differences in clocks and time zones. Deleted files and file properties are examined as well, and so is **slack space**, the unused storage at the end of a file, which may hold remnants of older files.\n\nKeep facts and inferences apart. “Account design08 connected a USB drive at 22:14 and copied 312 files” is a fact shown by the log. “The designer took the drawings” is an inference, and it needs support from door, camera and multi-factor authentication records.\n\nThe report states the scope of the assignment, the methods and tool versions, the findings and the limitations, so that another expert could repeat the work and reach the same result. It presents findings and does not decide guilt. AI tools can help sort through large numbers of files, but a person must check conclusions against the originals.\n\n### Cloud, readiness and the auditor's role\nCloud customers usually cannot get the physical disk. They rely on virtual machine **snapshots**, which save the state at one moment, and on platform logs. A container may be deleted within minutes, so automatic saving has to be set up in advance. The contract should state how the cloud provider will cooperate with forensic work.\n\nA **legal hold** suspends the deletion of relevant material when litigation or an investigation is expected. Automatic cleanup of email and logs has to stop as well. Legal counsel issues the notice.\n\n**Forensic readiness** means deciding in normal times which logs to keep, who will collect evidence and which outside experts to call, and telling staff that company devices may be examined.\n\nThe auditor checks the following.\n\n1. See whether there are forensic procedures, qualified people and tools, and when legal counsel becomes involved.\n2. Sample a completed investigation and check the chain of custody, hashes, seals and place of storage.\n3. Confirm that analysis used a working copy and that the original evidence was not changed.\n4. Check that automatic deletion really stopped after a legal hold was issued.\n5. Read the terms on forensic cooperation in cloud and supplier contracts.\n\n> If an audit turns up a suspected illegal act, the auditor should not search further alone. Stop anything that could alter evidence, record what was seen and report it as required. Rules on what a court will accept differ from place to place, so involve legal counsel early.",
+  "keyPoints": [
+   {
+    "zh": "先保全再调查。随手打开电脑就会改动时间记录，并可能覆盖已删除的文件。",
+    "en": "Preserve before investigating. Just opening a computer changes timestamps and may overwrite deleted files."
+   },
+   {
+    "zh": "内存最先消失，硬盘其次，其他服务器上的日志和备份较稳定。",
+    "en": "Memory disappears first, then disk. Logs on other servers and backups last longer."
+   },
+   {
+    "zh": "镜像是逐位复制，普通复制会漏掉已删除的内容。",
+    "en": "An image is a bit-for-bit copy. An ordinary copy misses deleted content."
+   },
+   {
+    "zh": "哈希值证明内容没变，监管链说明由谁保管。",
+    "en": "A hash proves that content is unchanged. The chain of custody shows who held it."
+   },
+   {
+    "zh": "日志证明账户做过什么，是不是本人还要用其他证据支持。",
+    "en": "Logs prove what an account did. Whether the owner did it needs other evidence."
+   },
+   {
+    "zh": "审计师发现疑似违法行为，应保全现状、按规定报告并移交专家。",
+    "en": "An auditor who finds a suspected illegal act keeps things as they are, reports as required and hands over to specialists."
+   }
+  ],
+  "examTips": [
+   "问证据在法庭上最重要的条件，常考监管链完整。工具先进或发现得早都不能代替它。",
+   "电脑仍在运行时，选先取得内存等易失数据。选项写“立即正常关机”或“重启”，都会破坏线索。",
+   "问怎样证明镜像与原盘一致，选比较哈希值。写保护设备的作用是防止原盘被改动。",
+   "审计师在审计中发现疑似犯罪，首选停止操作并按规定报告。直接质问当事人会惊动对方，也可能毁掉证据。"
+  ],
+  "examTipsEn": [
+   "When asked what matters most for evidence in court, the usual answer is an unbroken chain of custody. Advanced tools or early discovery do not replace it.",
+   "If a computer is still running, choose capturing memory and other volatile data first. Options such as shutting down normally or restarting destroy clues.",
+   "To prove that an image matches the original, compare hashes. A write blocker serves to keep the original from being changed.",
+   "If an auditor finds a suspected crime during an audit, first stop and report as required. Confronting the suspect gives a warning and may lead to destroyed evidence."
+  ],
+  "mnemonic": "送检一份血样，封条和化验值说明样本没被动过，签收单说明经过谁的手。电子证据里，前者是哈希值，后者是监管链。",
+  "mnemonicEn": "With a blood sample, the seal and the test value show that it was not tampered with, and the signed slips show whose hands it passed through. For electronic evidence, the first is the hash and the second is the chain of custody."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Order of volatility",
+   "frontZh": "易失次序",
+   "backZh": "按数据消失的快慢决定收集次序。先内存，再临时文件和硬盘，最后是远程日志和备份。",
+   "backEn": "Collecting data according to how quickly it disappears: memory first, then temporary files and disk, and finally remote logs and backups."
+  },
+  {
+   "frontEn": "Forensic image",
+   "frontZh": "取证镜像",
+   "backZh": "对存储设备的逐位复制，包括已删除的内容和空闲空间。",
+   "backEn": "A bit-for-bit copy of a storage device, including deleted content and unused space."
+  },
+  {
+   "frontEn": "Write blocker",
+   "frontZh": "写保护设备",
+   "backZh": "连接原盘时使用，只允许读取，防止任何内容写入原始证据。",
+   "backEn": "A device used when connecting the original disk. It allows reading only and prevents anything from being written to the evidence."
+  },
+  {
+   "frontEn": "Chain of custody",
+   "frontZh": "监管链",
+   "backZh": "证据从取得到使用期间，每次交接和存放的记录，说明何时、由谁、为什么经手。",
+   "backEn": "A record of every handover and storage of evidence, from collection to use, showing when, by whom and why it was handled."
+  },
+  {
+   "frontEn": "Legal hold",
+   "frontZh": "法律保全",
+   "backZh": "预计有诉讼或调查时，由法务通知暂停删除有关资料，包括停止自动清理。",
+   "backEn": "A notice from legal counsel, when litigation or an investigation is expected, to stop deleting relevant material, including automatic cleanup."
+  },
+  {
+   "frontEn": "Forensic readiness",
+   "frontZh": "取证准备",
+   "backZh": "平时就安排好日志保存、负责人员、外部专家和通知员工，使证据在需要时可以取得。",
+   "backEn": "Arranging log retention, responsible people, outside experts and staff notices in advance so that evidence is available when needed."
+  },
+  {
+   "frontEn": "Slack space",
+   "frontZh": "闲置空间",
+   "backZh": "文件没有用满的存储空间，里面可能留有以前文件的残余内容。逐位镜像会保留它，普通复制不会。",
+   "backEn": "Storage left unused at the end of a file, which may hold remnants of earlier files. A bit-for-bit image keeps it, and an ordinary copy does not."
+  }
+ ]
+}

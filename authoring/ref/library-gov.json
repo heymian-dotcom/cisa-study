@@ -1,0 +1,855 @@
+{
+ "COBIT": {
+  "badge": "COBIT",
+  "titleZh": "企业 IT 治理框架",
+  "titleEn": "Governance of enterprise IT",
+  "summaryZh": "COBIT 是 ISACA 的信息与技术治理框架。它说明董事会和管理层各管什么，并列出 IT 工作应达到的目标。审计师常用它作审计标准，找出 IT 治理和管理缺了哪一块。",
+  "summaryEn": "COBIT is ISACA’s framework for governing information and technology. It separates the board’s role from management’s and lists the objectives IT work should achieve. Auditors often use it as criteria for finding what is missing in the way IT is governed and managed.",
+  "sections": [
+   {
+    "headingZh": "治理与管理分开",
+    "headingEn": "Governance is separate from management",
+    "items": [
+     {
+      "zh": "治理由董事会负责，要做三件事：评估各种方案，指出方向，监督结果。英文合称 EDM（Evaluate, Direct and Monitor）。",
+      "en": "Governance belongs to the board. It evaluates the options, directs the organization and monitors the results, which COBIT shortens to EDM."
+     },
+     {
+      "zh": "管理由高级管理层和 IT 主管负责，按董事会定下的方向规划、建设、运行和检查。",
+      "en": "Management belongs to executives and IT leaders, who plan, build, run and check the work within the direction the board has set."
+     },
+     {
+      "zh": "例子：董事会批准核心系统上云的战略和风险限度。首席信息官（CIO）选择平台、安排迁移，再向董事会报告进展。",
+      "en": "Example: the board approves a strategy and risk limits for moving core systems to the cloud. The CIO picks the platform, runs the migration and reports progress to the board."
+     }
+    ]
+   },
+   {
+    "headingZh": "五个领域",
+    "headingEn": "The five domains",
+    "items": [
+     {
+      "zh": "EDM（评估、指导和监督）是唯一的治理领域，关注价值、风险和资源。",
+      "en": "EDM (Evaluate, Direct and Monitor) is the only governance domain. It deals with value, risk and resources."
+     },
+     {
+      "zh": "APO（规划与组织）包括战略、架构、预算、人员、供应商、风险和安全管理。",
+      "en": "APO (Align, Plan and Organize) covers strategy, architecture, budget, people, vendors, risk and security management."
+     },
+     {
+      "zh": "BAI（建设与实施）包括项目、需求、变更、资产和配置。",
+      "en": "BAI (Build, Acquire and Implement) covers projects, requirements, changes, assets and configuration."
+     },
+     {
+      "zh": "DSS（交付与支持）包括日常运行、事件、问题、连续性和安全服务。",
+      "en": "DSS (Deliver, Service and Support) covers daily operations, incidents, problems, continuity and security services."
+     },
+     {
+      "zh": "MEA（监控与评价）检查绩效、内部控制和合规情况，也包括保证工作。",
+      "en": "MEA (Monitor, Evaluate and Assess) covers performance, internal control, compliance and assurance work."
+     }
+    ]
+   },
+   {
+    "headingZh": "怎样用到一家机构",
+    "headingEn": "Fitting it to an organization",
+    "items": [
+     {
+      "zh": "目标要一级级往下推。先问股东、客户和监管机构需要什么，再定企业目标、IT 目标，最后选出相关的治理和管理目标。",
+      "en": "Goals cascade. Start with what owners, customers and regulators need, set enterprise goals, derive IT goals and then pick the governance and management objectives that support them."
+     },
+     {
+      "zh": "一个目标要靠七类组件才能实现：流程、组织结构、政策、信息、文化、人员技能，以及系统和服务。变更流程写得再完整，审批人看不懂风险，目标仍会落空。",
+      "en": "Each objective depends on seven kinds of components: processes, organizational structures, policies, information, culture, skills, and services and systems. A well-written change process still fails if approvers do not understand the risk."
+     },
+     {
+      "zh": "设计因素帮助决定先做哪些目标，例如企业战略、规模、风险状况、合规要求和外包程度。十几人的公司不必把每个目标都做到银行的水平。",
+      "en": "Design factors such as strategy, size, risk profile, compliance needs and reliance on outsourcing decide what comes first. A company of a dozen people does not need every objective at a bank’s level."
+     },
+     {
+      "zh": "流程能力分 0 到 5 级。目标级别由管理层按业务需要和风险来定，审计师看实际级别与目标差多少。",
+      "en": "Process capability is rated from 0 to 5. Management sets the target level from business need and risk, and the auditor looks at the gap between target and actual."
+     }
+    ]
+   },
+   {
+    "headingZh": "2026 年的新版本",
+    "headingEn": "The 2026 release",
+    "items": [
+     {
+      "zh": "ISACA 在 2026 年 11 月 19 日发布 COBIT 7，仍有五个领域和 40 个目标。按 ISACA 的说明，COBIT 2019 可用到 2027 年 12 月 31 日。",
+      "en": "ISACA released COBIT 7 on November 19, 2026. It keeps five domains and 40 objectives. According to ISACA, COBIT 2019 remains available until December 31, 2027."
+     },
+     {
+      "zh": "新版增加两个设计因素，一个看组织的健康状况，一个看信息和数据管理战略。风险部分也加入了 AI 情景。",
+      "en": "The new version adds two design factors, one for organizational health and one for information and data management strategy. Its risk content now includes AI scenarios."
+     },
+     {
+      "zh": "评估工具有三种：给董事会看的、总体的和详细的。机构可按需要选择查得多深。",
+      "en": "Assessment tools come at three levels: board, high-level and detailed. An organization can choose how deep to look."
+     },
+     {
+      "zh": "课文中的编号（例如 DSS04、BAI06）按 COBIT 2019。学习时记住编号所指的主题就够了。",
+      "en": "Codes in the lessons, such as DSS04 or BAI06, follow COBIT 2019. Knowing the subject behind a code is enough for study."
+     }
+    ]
+   }
+  ],
+  "noteZh": "最常考的是治理与管理的分界，以及谁承担最终责任。批准方向、确定风险偏好、监督结果，选董事会。分配资源、执行和日常检查，选管理层。常见误选是把 COBIT 当作技术配置手册。它说明应达到什么目标，具体设置要看技术标准和基线。",
+  "noteEn": "The line between governance and management, and who is accountable, comes up most. Approving direction, setting risk appetite and overseeing results belong to the board. Allocating resources, carrying out the work and daily checks belong to management. A common mistake is treating COBIT as a technical configuration manual. It says what to achieve, while settings come from technical standards and baselines.",
+  "links": [
+   {
+    "label": "ISACA · COBIT",
+    "url": "https://www.isaca.org/resources/cobit"
+   },
+   {
+    "label": "ISACA · COBIT 7 (2026-11)",
+    "url": "https://www.isaca.org/about-us/newsroom/press-releases/2026/isaca-launches-updated-cobit-7-with-enhanced-assessment-model-and-modern-digital-platform"
+   }
+  ]
+ },
+ "COSO_IC": {
+  "badge": "COSO IC",
+  "titleZh": "内部控制整合框架",
+  "titleEn": "Internal Control–Integrated Framework",
+  "summaryZh": "COSO 的这份框架说明有效的内部控制由哪些部分组成，现行版本是 2013 年版。IT 审计师用它把技术问题连回控制目标，例如解释系统权限失控为什么会影响财务报告。",
+  "summaryEn": "This COSO framework, last revised in 2013, describes what effective internal control is made of. IS auditors use it to tie technical problems back to control objectives, for example to explain why uncontrolled system access can affect financial reporting.",
+  "sections": [
+   {
+    "headingZh": "三类目标与五个要素",
+    "headingEn": "Three objectives and five components",
+    "items": [
+     {
+      "zh": "内部控制服务于三类目标：运营、报告和合规。同一项 IT 控制可以支持几类目标，例如备份既保证营业，也保住了法定记录。",
+      "en": "Internal control serves three objectives: operations, reporting and compliance. One IT control can support several. Backups keep the business running and also preserve records the law requires."
+     },
+     {
+      "zh": "控制环境是高层的态度、责任分工和用人方式。财务总监借用同事账户批准付款，员工就会认为制度可以绕过。",
+      "en": "Control environment is the tone at the top, the assignment of responsibility and the way people are hired and managed. When a finance director approves payments with a colleague’s account, staff learn that rules can be bypassed."
+     },
+     {
+      "zh": "风险评估先明确目标，再找出妨碍目标的事，包括舞弊和重大变化，例如更换核心系统。",
+      "en": "Risk assessment starts from objectives and finds what could get in their way, including fraud and major changes such as replacing a core system."
+     },
+     {
+      "zh": "控制活动是降低风险的具体做法，例如审批、核对、职责分离和系统自动校验。IT 一般控制也属于这一类。",
+      "en": "Control activities are the specific actions that reduce risk, such as approvals, reconciliations, segregation of duties and automated checks. IT general controls belong here."
+     },
+     {
+      "zh": "信息与沟通确保需要的人及时拿到可靠的信息，也包括举报渠道。",
+      "en": "Information and communication gets reliable information to the people who need it in time, and includes channels for reporting concerns."
+     },
+     {
+      "zh": "监督活动检查前四项有没有持续有效，并把缺陷报告给能处理的人。",
+      "en": "Monitoring checks whether the other four keep working and reports deficiencies to people who can act on them."
+     }
+    ]
+   },
+   {
+    "headingZh": "怎样判断控制有效",
+    "headingEn": "Deciding whether control is effective",
+    "items": [
+     {
+      "zh": "五个要素下面共有 17 项原则。相关的原则都要已经建立并持续运行，五个要素还要互相配合。",
+      "en": "Seventeen principles sit under the five components. The relevant ones must be in place and operating, and the five components must work together."
+     },
+     {
+      "zh": "这与审计测试的两步对应：先看设计有没有落实，再看整段期间有没有照做。",
+      "en": "This matches the two steps of audit testing: check that the design has been put in place, then check that it was followed throughout the period."
+     },
+     {
+      "zh": "一个要素有重大缺陷，其他要素再强也不能抵销。审批很多，但高层可以随意绕过，就不能说内部控制有效。",
+      "en": "A major deficiency in one component cannot be offset by strength in another. If executives can override controls at will, plenty of approvals will not make internal control effective."
+     }
+    ]
+   },
+   {
+    "headingZh": "用在 IT 和生成式 AI",
+    "headingEn": "Applying it to IT and generative AI",
+    "items": [
+     {
+      "zh": "把技术发现写成一条线。开发人员能改生产环境的利率，利息可能算错，收入数字就不可靠。这样业务主管才明白后果。",
+      "en": "Write a technical finding as a chain. Developers can change interest rates in production, interest may be miscalculated, and reported income becomes unreliable. Business managers can then see what is at stake."
+     },
+     {
+      "zh": "COSO 在 2026 年 2 月发布生成式 AI 的内部控制指南，仍使用原来的五个要素。",
+      "en": "In February 2026 COSO published guidance on internal control over generative AI. It keeps the same five components."
+     },
+     {
+      "zh": "指南建议的步骤是建立治理、盘点用途、评估风险、设计控制、实施控制和持续监控。没有用途清单，后面几步就没有依据。",
+      "en": "The guidance suggests setting up governance, listing the uses, assessing risk, designing controls, implementing them and monitoring. Without the list of uses, the later steps have nothing to work from."
+     }
+    ]
+   }
+  ],
+  "noteZh": "情境写高层绕过审批、分工不清或缺少举报渠道，答案指向控制环境。写具体的审批、核对和校验，是控制活动。常见误选是看到控制活动很多就判断内部控制有效。COSO 讲整个机构的内部控制，COBIT 讲信息与技术的治理和管理，两者可以一起使用。",
+  "noteEn": "Executives bypassing approvals, unclear responsibilities or no way to report concerns point to the control environment. Specific approvals, reconciliations and checks are control activities. A common mistake is concluding that internal control is effective because there are many control activities. COSO covers internal control across the whole organization, COBIT covers governance and management of information and technology, and the two can be used together.",
+  "links": [
+   {
+    "label": "COSO · Generative AI and internal control",
+    "url": "https://www.coso.org/generative-ai"
+   }
+  ]
+ },
+ "RISK_FRAMEWORKS": {
+  "badge": "ISO 31000 · COSO ERM",
+  "titleZh": "风险管理框架",
+  "titleEn": "Risk management frameworks",
+  "summaryZh": "两套框架都从目标出发管理不确定性。ISO 31000 给出通用的原则和流程，COSO ERM 强调在制定战略和管理绩效时考虑风险。审计师用它们评价机构怎样识别、评估和处理包括 IT 在内的风险。",
+  "summaryEn": "Both frameworks manage uncertainty starting from objectives. ISO 31000 gives general principles and a process. COSO ERM stresses considering risk when setting strategy and managing performance. Auditors use them to evaluate how an organization identifies, assesses and treats risk, IT risk included.",
+  "sections": [
+   {
+    "headingZh": "ISO 31000 的流程",
+    "headingEn": "The ISO 31000 process",
+    "items": [
+     {
+      "zh": "先定范围、背景和准则。准则说明怎样评分，以及多高的风险要上报。",
+      "en": "Set the scope, context and criteria first. The criteria say how risk is scored and how high it must be before it is escalated."
+     },
+     {
+      "zh": "再做风险评估，依次是识别、分析和评价。识别会发生什么，分析可能性和影响，评价要不要处理。",
+      "en": "Then assess risk in three steps. Identify what could happen, analyze likelihood and impact, and evaluate whether it needs treatment."
+     },
+     {
+      "zh": "然后选择应对措施并落实，再判断剩下的风险能不能接受。",
+      "en": "Next, choose and carry out a treatment and decide whether the remaining risk is acceptable."
+     },
+     {
+      "zh": "沟通、监督和记录贯穿全程，并非最后才补。",
+      "en": "Communication, monitoring and record keeping run through the whole process. They are not saved for the end."
+     },
+     {
+      "zh": "ISO 31000 是指南，不用来认证。现行版本是 2018 年版，第三版在 2026 年底仍在起草。",
+      "en": "ISO 31000 is guidance and is not used for certification. The 2018 edition is current. A third edition was still being drafted in late 2026."
+     }
+    ]
+   },
+   {
+    "headingZh": "COSO ERM 的重点",
+    "headingEn": "What COSO ERM adds",
+    "items": [
+     {
+      "zh": "现行框架在 2017 年发布，分为治理与文化、战略与目标设定、绩效、审阅与修订，以及信息、沟通与报告五部分。",
+      "en": "The current framework dates from 2017. Its five parts are governance and culture, strategy and objective setting, performance, review and revision, and information, communication and reporting."
+     },
+     {
+      "zh": "选战略时就要看风险。网店把全部系统放在一家云平台，成本较低，停机和涨价的风险也集中在一处。",
+      "en": "Risk is considered when strategy is chosen. An online store that puts everything on one cloud platform pays less but concentrates the risk of outages and price increases."
+     },
+     {
+      "zh": "风险管理也包括把握机会。为了更快开店，管理层可以在风险偏好以内多承担一些风险。",
+      "en": "Managing risk includes taking opportunities. Management may accept more risk to open stores faster, as long as it stays within risk appetite."
+     },
+     {
+      "zh": "ERM 帮助决定愿意承担多大风险，内部控制帮助把日常工作按要求做到。两份 COSO 框架互相补充。",
+      "en": "ERM helps decide how much risk to take. Internal control helps make sure daily work is done as intended. The two COSO frameworks complement each other."
+     }
+    ]
+   },
+   {
+    "headingZh": "审计师怎样用",
+    "headingEn": "How auditors use them",
+    "items": [
+     {
+      "zh": "先查风险偏好有没有经董事会批准，各部门的评分尺度是否一致。尺度不同，汇总后的排名就没有意义。",
+      "en": "Check first that the board approved the risk appetite and that departments score on the same scale. With different scales, the combined ranking means little."
+     },
+     {
+      "zh": "从风险登记册抽样，追到负责人、措施和落实证据。再从事故、项目和供应商清单反查，看有没有漏登。",
+      "en": "Sample from the risk register and trace to owners, treatments and evidence that they were done. Then work back from incidents, projects and vendors to find risks that were never recorded."
+     },
+     {
+      "zh": "核对接受风险的人有没有授权，理由和到期日有没有写明。没有处理也没有批准的风险，不能算已接受。",
+      "en": "Confirm that whoever accepted a risk had the authority, and that the reason and expiry date are recorded. A risk that nobody treated or approved has not been accepted."
+     },
+     {
+      "zh": "用业务后果说明 IT 风险。“三台服务器没装补丁”可以写成“收银可能停半天，约少收 30 万元”。",
+      "en": "State IT risk as a business consequence. “Three servers are missing patches” becomes “checkout could be down for half a day, costing about $300,000 in sales.”"
+     }
+    ]
+   }
+  ],
+  "noteZh": "次序题按目标、识别、分析、评价、应对来选，选控制排在评估之后。常见误选是混淆分析和评价。分析说明风险有多大，评价把结果与准则比较，决定要不要处理。看到保险或外包，要记住损失可以分担，责任仍在机构。",
+  "noteEn": "For sequence questions, follow objectives, identification, analysis, evaluation and treatment. Controls are chosen after the assessment. Candidates often confuse analysis with evaluation. Analysis says how large the risk is, and evaluation compares it with the criteria to decide whether to treat it. With insurance or outsourcing, losses can be shared but accountability stays with the organization.",
+  "links": [
+   {
+    "label": "ISO/TC 262 · Risk management",
+    "url": "https://www.iso.org/committee/629121.html"
+   },
+   {
+    "label": "ISO · ISO 31000, third edition (draft)",
+    "url": "https://www.iso.org/standard/88574.html"
+   }
+  ]
+ },
+ "PRIVACY": {
+  "badge": "GDPR · OECD",
+  "titleZh": "个人数据保护原则",
+  "titleEn": "Privacy principles and the GDPR",
+  "summaryZh": "经合组织（OECD）的隐私原则是许多国家和地区立法的参考。欧盟《通用数据保护条例》（GDPR）把类似的原则变成有罚则的法律。审计师先弄清适用哪些法律，再用这些原则检查数据怎样收集、使用、保存和删除。",
+  "summaryEn": "The OECD privacy principles have shaped the laws of many jurisdictions. The EU General Data Protection Regulation (GDPR) turns similar principles into law with penalties. Auditors first establish which laws apply, then use the principles to examine how data is collected, used, kept and deleted.",
+  "sections": [
+   {
+    "headingZh": "OECD 与 GDPR 的原则",
+    "headingEn": "OECD and GDPR principles",
+    "items": [
+     {
+      "zh": "OECD 列出八项原则：收集限制、数据质量、目的明确、使用限制、安全保障、公开透明、个人参与和责任。它们是建议，本身没有罚则。GDPR 的主要原则见下面四项。",
+      "en": "The OECD lists eight principles: collection limitation, data quality, purpose specification, use limitation, security safeguards, openness, individual participation and accountability. They are recommendations and carry no penalties. The four items below give the main GDPR principles."
+     },
+     {
+      "zh": "合法、公平、透明。处理前要有法律依据，并告诉本人怎样使用数据。同意只是依据的一种。",
+      "en": "Lawfulness, fairness and transparency. There must be a legal basis before processing, and people must be told how their data is used. Consent is only one possible basis."
+     },
+     {
+      "zh": "目的限制和数据最小化。只为已说明的用途收集，只收需要的部分。送货要地址，不需要婚姻状况。",
+      "en": "Purpose limitation and data minimization. Collect for stated purposes and only what they need. A delivery needs an address, not marital status."
+     },
+     {
+      "zh": "准确和限期保存。错误要能更正，用途完成后要删除或匿名化，法律要求保留的除外。",
+      "en": "Accuracy and storage limitation. Errors can be corrected, and data is deleted or anonymized once its purpose is served, unless the law requires it to be kept."
+     },
+     {
+      "zh": "安全和问责。除了保护数据，机构还要拿得出证据，证明自己做到了以上各项。",
+      "en": "Security and accountability. Besides protecting data, the organization must be able to produce evidence that it follows all of the above."
+     }
+    ]
+   },
+   {
+    "headingZh": "要记住的期限和责任",
+    "headingEn": "Deadlines and responsibilities",
+    "items": [
+     {
+      "zh": "控制者决定用途和方式，承担主要责任。处理者按指示办事，发现泄露要尽快通知控制者。",
+      "en": "The controller decides why and how data is processed and carries the main responsibility. The processor acts on instructions and must tell the controller promptly about a breach."
+     },
+     {
+      "zh": "控制者一般要在知悉泄露后 72 小时内通知监管机构，除非不大可能危及个人。对个人风险高时，还要通知本人。",
+      "en": "The controller generally has 72 hours after becoming aware of a breach to notify the regulator, unless the breach is unlikely to put people at risk. If the risk to people is high, they must be told as well."
+     },
+     {
+      "zh": "本人提出查阅等请求，一般要在一个月内答复，复杂的可再延长两个月。",
+      "en": "Requests from individuals, such as access requests, are generally answered within one month. Complex ones can take two months more."
+     },
+     {
+      "zh": "高风险的处理要在开始之前完成数据保护影响评估（DPIA），例如大规模使用健康数据。",
+      "en": "High-risk processing, such as large-scale use of health data, needs a data protection impact assessment (DPIA) before it starts."
+     },
+     {
+      "zh": "严重违规的罚款上限是 2,000 万欧元或上一财年全球营业额的 4%，取较高者。",
+      "en": "For the most serious violations, fines can reach €20 million or 4% of worldwide annual turnover for the previous financial year, whichever is higher."
+     },
+     {
+      "zh": "欧盟委员会在 2025 年 11 月提议放宽泄露通知，包括把期限改为 96 小时。提议到 2026 年 12 月中仍未通过，所以现在按 72 小时。",
+      "en": "In November 2025 the European Commission proposed easing breach notification, including a 96-hour deadline. It had not been adopted by mid-December 2026, so 72 hours still applies."
+     }
+    ]
+   },
+   {
+    "headingZh": "香港和内地",
+    "headingEn": "Hong Kong and mainland China",
+    "items": [
+     {
+      "zh": "香港《个人资料（私隐）条例》有六项保障资料原则，涵盖收集、准确与保留、使用、安全、公开，以及查阅和更正。把数据用于新用途，一般要先取得本人同意。",
+      "en": "Hong Kong’s Personal Data (Privacy) Ordinance has six data protection principles covering collection, accuracy and retention, use, security, openness, and access and correction. A new use generally needs the individual’s consent first."
+     },
+     {
+      "zh": "内地《个人信息保护法》对敏感个人信息和向境外提供另有要求，并要求个人信息处理者定期做合规审计。",
+      "en": "Mainland China’s Personal Information Protection Law sets extra requirements for sensitive information and transfers abroad, and requires organizations handling personal information to run regular compliance audits."
+     },
+     {
+      "zh": "一家公司可能同时受几部法律约束。适用范围和条文含义请教法律顾问，审计师检查机构有没有做过这项判断。",
+      "en": "One company can fall under several laws. Legal counsel decides which apply and what they mean. The auditor checks that the organization has actually made that determination."
+     }
+    ]
+   },
+   {
+    "headingZh": "审计师可以这样测",
+    "headingEn": "Tests an auditor can run",
+    "items": [
+     {
+      "zh": "抽一项数据追到底。以会员手机号为例，从收集页面和隐私声明，追到使用部门、收到数据的供应商和删除记录。",
+      "en": "Trace one data item from end to end. For a member’s phone number, go from the sign-up page and privacy notice to the departments using it, the vendors receiving it and the record of its deletion."
+     },
+     {
+      "zh": "抽查上线项目，比较影响评估完成日与上线日。",
+      "en": "Sample new systems and compare the date the impact assessment was finished with the go-live date."
+     },
+     {
+      "zh": "从请求登记册计算答复天数，再抽查答复有没有覆盖全部系统。",
+      "en": "Work out response times from the request log, then sample replies to see whether they covered every system."
+     }
+    ]
+   }
+  ],
+  "noteZh": "数据没有外泄，但用途超出告知范围，也是隐私违规。加密解决不了用途问题。假名化的数据仍可还原，所以仍是个人数据。供应商泄露数据时，常见误选是认为责任已随合同转走。新系统的第一步通常是影响评估，之后才选控制。",
+  "noteEn": "Using data beyond the stated purpose is a privacy violation even if nothing leaks, and encryption does not fix it. Pseudonymized data can be re-identified, so it is still personal data. When a vendor leaks data, a common mistake is to think the contract moved the responsibility away. For a new system, the impact assessment usually comes first and controls are chosen afterward.",
+  "links": [
+   {
+    "label": "EUR-Lex · GDPR",
+    "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+   },
+   {
+    "label": "European Parliament · Digital Omnibus",
+    "url": "https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1866785"
+   }
+  ]
+ },
+ "EA": {
+  "badge": "TOGAF · Zachman",
+  "titleZh": "企业架构框架",
+  "titleEn": "Enterprise architecture frameworks",
+  "summaryZh": "企业架构描述业务、数据、应用和技术怎样配合，以及将来要变成什么样。TOGAF 提供一套开发架构的步骤，Zachman 提供一张检查有没有遗漏的分类表。审计师用它们判断 IT 投资有没有跟着业务方向走。",
+  "summaryEn": "Enterprise architecture describes how business, data, applications and technology fit together and what they should become. TOGAF offers steps for developing an architecture. Zachman offers a classification table for spotting what is missing. Auditors use them to judge whether IT investment follows the direction of the business.",
+  "sections": [
+   {
+    "headingZh": "TOGAF 的开发步骤（ADM）",
+    "headingEn": "TOGAF’s development method (ADM)",
+    "items": [
+     {
+      "zh": "准备与愿景：定出架构原则和范围，说明要支持哪些业务目标，并取得高层支持。",
+      "en": "Preparation and vision: set architecture principles and scope, state which business goals are supported and win executive backing."
+     },
+     {
+      "zh": "业务、信息系统和技术架构：依次描述现状和目标，再找出差距。信息系统这一步包括数据和应用。",
+      "en": "Business, information systems and technology architecture: describe the current and target states in that order and find the gaps. The information systems step covers data and applications."
+     },
+     {
+      "zh": "方案与迁移规划：把差距整理成项目，按价值、依赖关系和风险排出次序。",
+      "en": "Solutions and migration planning: group the gaps into projects and sequence them by value, dependency and risk."
+     },
+     {
+      "zh": "实施治理与变更管理：检查项目有没有照架构做，业务或技术改变时更新架构。",
+      "en": "Implementation governance and change management: check that projects follow the architecture and update it when the business or technology changes."
+     },
+     {
+      "zh": "需求管理贯穿各个阶段。步骤可以反复，也可以裁剪，所以小机构不必照搬全部文件。",
+      "en": "Requirements management runs through every phase. Steps can be repeated or tailored, so a small organization need not produce every document."
+     }
+    ]
+   },
+   {
+    "headingZh": "Zachman 的分类表",
+    "headingEn": "The Zachman table",
+    "items": [
+     {
+      "zh": "横向是六个问题：什么、怎样、哪里、谁、何时、为什么。纵向是不同角色的视角，由高管一直到技术人员。",
+      "en": "The columns are six questions: what, how, where, who, when and why. The rows are viewpoints, from executives down to technicians."
+     },
+     {
+      "zh": "以诊所预约系统为例。同样问“什么”，院长看到病人和预约，数据库人员看到表和字段。两种描述应当对得上。",
+      "en": "Take a clinic’s booking system. Asked “what,” the clinic director sees patients and appointments, while the database specialist sees tables and fields. The two descriptions should match."
+     },
+     {
+      "zh": "空白的格子提醒哪里没有想清楚。例如没有人写明“何时”，就可能漏了夜间批量处理的时间安排。它不规定先做哪一步。",
+      "en": "An empty cell shows what has not been thought through. If nobody filled in “when,” the schedule for overnight processing may have been missed. The table does not say what to do first."
+     }
+    ]
+   },
+   {
+    "headingZh": "审计师怎样检查",
+    "headingEn": "What the auditor checks",
+    "items": [
+     {
+      "zh": "目标架构能不能逐项追到业务战略，业务部门有没有参与。",
+      "en": "Whether the target architecture traces to business strategy, and whether business departments took part."
+     },
+     {
+      "zh": "从采购和网络记录中找系统，看架构图有没有收录。图上没有的系统，往往也没有人维护。",
+      "en": "Whether systems found in purchasing and network records appear on the architecture diagrams. Those that do not are often maintained by nobody."
+     },
+     {
+      "zh": "抽查项目的架构审查日期。审查排在签约之后，只能补记录，改变不了决定。",
+      "en": "When architecture reviews took place for sampled projects. A review held after the contract is signed documents a decision it can no longer change."
+     },
+     {
+      "zh": "获批的偏离有没有理由、期限和负责人，到期后有没有处理。",
+      "en": "Whether approved deviations have a reason, an end date and an owner, and whether they were dealt with when they expired."
+     }
+    ]
+   }
+  ],
+  "noteZh": "题目描述分类、视角和完整性，选 Zachman。描述开发步骤和迁移规划，选 TOGAF。问企业架构的主要目的，选让 IT 支持业务目标。画出完整的技术图和统一品牌都是手段，常被用作干扰项。",
+  "noteEn": "Classification, viewpoints and completeness point to Zachman. Development steps and migration planning point to TOGAF. The primary purpose of enterprise architecture is to make IT support business goals. Complete technical diagrams and standard brands are means to that end and often appear as distractors.",
+  "links": [
+   {
+    "label": "The Open Group · TOGAF ADM",
+    "url": "https://pubs.opengroup.org/togaf-standard/adm/"
+   }
+  ]
+ },
+ "ITSM": {
+  "badge": "ITIL · ISO/IEC 20000-1",
+  "titleZh": "IT 服务管理",
+  "titleEn": "IT service management",
+  "summaryZh": "IT 服务管理把 IT 工作看作交给用户的服务，关心服务好不好用、出错后多快恢复、改动会不会带来新的故障。ITIL 提供实践指南，ISO/IEC 20000-1 规定管理体系的要求。审计师用它们检查事件、问题、变更和服务水平等日常流程。",
+  "summaryEn": "IT service management treats IT work as services for users. It asks whether they work well, how fast they recover and whether changes cause new failures. ITIL gives practical guidance, and ISO/IEC 20000-1 sets requirements for the management system. Auditors use both when examining incidents, problems, changes and service levels.",
+  "sections": [
+   {
+    "headingZh": "两份资料的用途不同",
+    "headingEn": "Two sources with different uses",
+    "items": [
+     {
+      "zh": "ITIL 是实践指南，机构按需要选用。它的证书发给通过考试的个人，用来证明学过这套方法。",
+      "en": "ITIL is practical guidance that organizations adopt as needed. Its certificates go to individuals who pass an exam and show that they have learned the method."
+     },
+     {
+      "zh": "ISO/IEC 20000-1 规定服务管理体系必须做到什么，机构可以请独立机构审核并取得认证。现行的是 2018 年版。",
+      "en": "ISO/IEC 20000-1 states what a service management system must do, and an organization can be audited and certified against it. The 2018 edition is current."
+     },
+     {
+      "zh": "供应商说“我们通过了 ITIL 认证”时，要问清楚是员工个人的证书，还是公司服务管理体系的认证，以及认证范围包括哪些服务。",
+      "en": "When a vendor says it is “ITIL certified,” ask whether that means certificates held by employees or certification of the company’s service management system, and which services it covers."
+     }
+    ]
+   },
+   {
+    "headingZh": "审计最常遇到的流程",
+    "headingEn": "Processes auditors meet most often",
+    "items": [
+     {
+      "zh": "事件管理先恢复服务。看优先级有没有按影响和紧急程度来定，关闭前有没有用户确认。",
+      "en": "Incident management restores service first. Check that priority follows impact and urgency and that users confirmed before tickets were closed."
+     },
+     {
+      "zh": "问题管理查明并消除原因。看重复发生的事件有没有转为问题，并由专人跟进。",
+      "en": "Problem management finds and removes causes. Check that recurring incidents became problem records with an owner."
+     },
+     {
+      "zh": "变更管理（ITIL 4 称为变更支持）评估并批准改动。看生产环境的实际改动能不能追到批准，紧急变更有没有事后审阅。",
+      "en": "Change management, called change enablement in ITIL 4, assesses and authorizes changes. Check that actual changes in production trace to approvals and that emergency changes were reviewed afterward."
+     },
+     {
+      "zh": "服务配置管理记录有哪些组件、它们怎样相连。看记录与实际设置是否一致。",
+      "en": "Service configuration management records the components and how they connect. Check that the records match the actual settings."
+     },
+     {
+      "zh": "服务水平管理商定并测量服务目标。看测量方法是否反映用户真正得到的服务。",
+      "en": "Service level management agrees on targets and measures them. Check that the measurements reflect the service users really get."
+     },
+     {
+      "zh": "ITIL 4 把发布和部署分开。发布管理决定新功能什么时候给用户使用，部署管理把新版本放进环境。看上线的是不是测试过的版本。",
+      "en": "ITIL 4 separates release from deployment. Release management decides when users get new features, and deployment management moves new versions into an environment. Check that the version that went live is the one that was tested."
+     }
+    ]
+   },
+   {
+    "headingZh": "ITIL 4 与 ITIL（第 5 版）",
+    "headingEn": "ITIL 4 and ITIL (Version 5)",
+    "items": [
+     {
+      "zh": "ITIL（Version 5）在 2026 年初推出，在 ITIL 4 的基础上发展，两版会并行一段时间。",
+      "en": "ITIL (Version 5) arrived in early 2026. It builds on ITIL 4, and the two will run side by side for a period."
+     },
+     {
+      "zh": "七条指导原则沿用原来的名称，例如关注价值、从现状出发、保持简单实用。34 项管理实践也保留下来，上面这些流程的审计思路不变。",
+      "en": "The seven guiding principles keep their names, such as focus on value, start where you are, and keep it simple and practical. The 34 management practices also remain, so the audit approach above still holds."
+     },
+     {
+      "zh": "新版把数字产品和服务放在同一个生命周期里，共有八项活动：探索、设计、采购、构建、过渡、运行、交付和支持。",
+      "en": "The new version places digital products and services in one lifecycle with eight activities: discover, design, acquire, build, transition, operate, deliver and support."
+     },
+     {
+      "zh": "新版也更重视使用 AI 时的治理。审计师看到自动处理工单的工具，要查它能做哪些动作，错误由谁发现。",
+      "en": "It also gives more weight to governing the use of AI. When a tool handles tickets automatically, ask which actions it can take and who would notice its mistakes."
+     }
+    ]
+   }
+  ],
+  "noteZh": "先判断情境处在哪一步。服务正在中断，选事件管理。同一故障反复出现，选问题管理。修复要改动程序，就走变更管理。常见误选是把缩短恢复时间当作解决了根本原因。考试按概念出题，不必记版本之间的细节。",
+  "noteEn": "First decide which stage the situation is in. A live outage calls for incident management. The same failure coming back calls for problem management. A fix that alters a program goes through change management. A common mistake is treating faster recovery as proof that the root cause is gone. Questions test the concepts, so version details need not be memorized.",
+  "links": [
+   {
+    "label": "PeopleCert · ITIL (Version 5)",
+    "url": "https://www.peoplecert.org/news-and-announcements/itil-version-5-explained"
+   },
+   {
+    "label": "ISO · ISO/IEC 20000-1:2018",
+    "url": "https://www.iso.org/standard/70636.html"
+   }
+  ]
+ },
+ "CMMI": {
+  "badge": "CMMI",
+  "titleZh": "流程能力与成熟度",
+  "titleEn": "Process capability and maturity",
+  "summaryZh": "能力成熟度模型集成（CMMI）说明一个机构的工作流程有多稳定，以及怎样逐步改进。审计师用它比较实际做法与目标，也用它判断供应商宣称的成熟度能说明什么。",
+  "summaryEn": "Capability Maturity Model Integration (CMMI) describes how stable an organization’s processes are and how to improve them step by step. Auditors use it to compare actual practice with a target and to judge what a vendor’s claimed maturity really shows.",
+  "sections": [
+   {
+    "headingZh": "五个成熟度级别怎样分辨",
+    "headingEn": "Telling the five maturity levels apart",
+    "items": [
+     {
+      "zh": "第 1 级，初始级。项目成败靠个别能干的人。换一个人，结果就不同。",
+      "en": "Level 1, Initial. Success depends on a few capable people. With someone else in charge, the result changes."
+     },
+     {
+      "zh": "第 2 级，已管理级。每个项目都有计划、预算和跟踪，但甲项目与乙项目的做法不同。",
+      "en": "Level 2, Managed. Every project has a plan, a budget and tracking, but project A does not work the way project B does."
+     },
+     {
+      "zh": "第 3 级，已定义级。全公司有一套标准流程，项目可按规定裁剪，并留下理由。",
+      "en": "Level 3, Defined. The company has one standard process, which projects may tailor within set rules and with reasons recorded."
+     },
+     {
+      "zh": "第 4 级，量化管理级。用统计数据控制流程，例如能预测下一版的缺陷数会落在什么范围。",
+      "en": "Level 4, Quantitatively Managed. Statistics control the process, so the team can predict, for example, the range of defects in the next release."
+     },
+     {
+      "zh": "第 5 级，优化级。根据数据找出改进机会，试行后确认有效，再推广到全公司。",
+      "en": "Level 5, Optimizing. Data points to improvements, which are tried out, confirmed and then rolled out across the company."
+     }
+    ]
+   },
+   {
+    "headingZh": "两种评级不要混用",
+    "headingEn": "Two ratings that should not be mixed",
+    "items": [
+     {
+      "zh": "CMMI 把工作分成许多实践领域，例如需求管理、评审和估算。成熟度级别评价一个组织单位在一组实践领域上的整体表现。",
+      "en": "CMMI divides work into practice areas, such as managing requirements, reviewing work and estimating. A maturity level rates an organizational unit across a set of them."
+     },
+     {
+      "zh": "能力级别只评价一个实践领域，最高是第 3 级。例如需求管理做得好，评审却很弱，两者会得到不同级别。",
+      "en": "A capability level rates one practice area and goes no higher than 3. A team that manages requirements well but reviews work poorly gets a different level for each."
+     },
+     {
+      "zh": "COBIT 的流程能力分 0 到 5 级，尺度与 CMMI 不完全相同。报告要写明使用哪一套模型，否则“第 3 级”会被误解。",
+      "en": "COBIT rates process capability from 0 to 5 on a scale that is not identical to CMMI’s. A report should name the model it uses, or “level 3” will be misread."
+     },
+     {
+      "zh": "CMMI 现在由 ISACA 旗下的 CMMI Institute 维护。2023 年发布的 3.0 版除了开发和服务，也涵盖供应商、安全、数据和人员等领域。",
+      "en": "CMMI is now maintained by the CMMI Institute, part of ISACA. Version 3.0, released in 2023, covers areas such as suppliers, security, data and people in addition to development and services."
+     }
+    ]
+   },
+   {
+    "headingZh": "审计师怎样看待评级",
+    "headingEn": "How an auditor reads a rating",
+    "items": [
+     {
+      "zh": "先看评估范围。总部开发中心达到第 3 级，不能说明外包团队也达到。",
+      "en": "Look at the scope first. A level 3 rating for the head office development center says nothing about an outsourced team."
+     },
+     {
+      "zh": "再看执行证据。抽取几个项目，核对评审记录、缺陷数据和裁剪理由。只有流程手册还不够。",
+      "en": "Then look for evidence of use. Sample projects and check review records, defect data and reasons for tailoring. A process manual is not enough."
+     },
+     {
+      "zh": "目标级别由管理层按业务需要和风险来定。级别越高，成本也越高，不必一律追求第 5 级。",
+      "en": "Management sets the target level from business need and risk. Higher levels cost more, and level 5 is not the right goal for everyone."
+     }
+    ]
+   }
+  ],
+  "noteZh": "“各项目都有计划，但做法不同”是第 2 级。“全公司统一，可以裁剪”是第 3 级。常见误选是看到书面流程就选第 3 级，没有留意它只在一个项目里使用。较高的成熟度表示流程更可预测，不能证明某个系统没有缺陷。",
+  "noteEn": "“Every project has a plan, but they work differently” is level 2. “One company-wide process that can be tailored” is level 3. A common mistake is choosing level 3 because a process is written down, without noticing that only one project uses it. Higher maturity means a more predictable process and does not prove that a given system is free of defects.",
+  "links": [
+   {
+    "label": "CMMI Institute · Levels",
+    "url": "https://cmmiinstitute.com/learning/appraisals/levels"
+   }
+  ]
+ },
+ "SDLC": {
+  "badge": "SDLC",
+  "titleZh": "系统开发生命周期与测试",
+  "titleEn": "Development life cycle and testing",
+  "summaryZh": "系统开发生命周期（SDLC）把一个想法变成可用系统的过程分成阶段，每个阶段都要有成果、检查和批准。审计师用它判断控制应在什么时候加入，以及上线前要看到哪些证据。",
+  "summaryEn": "The system development life cycle (SDLC) divides the path from an idea to a working system into phases, each with deliverables, checks and approvals. Auditors use it to judge when controls should be added and what evidence should exist before go-live.",
+  "sections": [
+   {
+    "headingZh": "每个阶段先问什么",
+    "headingEn": "What to ask at each phase",
+    "items": [
+     {
+      "zh": "立项：为什么要做，费用和收益由谁估算，谁批准。只有供应商提供的数字，要特别留意。",
+      "en": "Start: why do this, who estimated costs and benefits, and who approved it? Be careful when the only figures come from the vendor."
+     },
+     {
+      "zh": "需求：业务用户有没有确认，安全、隐私和控制要求有没有写进去。漏掉的需求越晚补，费用越高。",
+      "en": "Requirements: did business users confirm them, and do they include security, privacy and controls? The later a missing requirement is added, the more it costs."
+     },
+     {
+      "zh": "设计与开发：每条需求有没有对应的设计，代码有没有由另一人复核。",
+      "en": "Design and build: does each requirement map to a design, and did a second person review the code?"
+     },
+     {
+      "zh": "测试与上线：结果由谁签字，未解决的缺陷由谁接受，失败时怎样退回。",
+      "en": "Testing and go-live: who signed off on results, who accepted the open defects, and how can the release be rolled back?"
+     },
+     {
+      "zh": "实施后审阅：几个月后比较实际收益与立项时的承诺，把教训用到下一个项目。",
+      "en": "Post-implementation review: some months later, compare actual benefits with what was promised and carry the lessons into the next project."
+     }
+    ]
+   },
+   {
+    "headingZh": "按问题选测试",
+    "headingEn": "Choosing a test by the question",
+    "items": [
+     {
+      "zh": "想知道一小段程序算得对不对，做单元测试。想知道几个模块连起来会不会丢数据，做集成测试。",
+      "en": "Does one small piece of code calculate correctly? Use unit testing. Do connected modules pass data without loss? Use integration testing."
+     },
+     {
+      "zh": "想知道整个系统是否符合规格，做系统测试。想知道能不能满足业务，做用户验收测试（UAT），由业务用户执行并签字。",
+      "en": "Does the whole system meet its specification? Use system testing. Does it serve the business? Use user acceptance testing (UAT), run and signed off by business users."
+     },
+     {
+      "zh": "想知道缺陷有没有真的修好，做确认测试。想知道其他功能有没有被改坏，做回归测试。",
+      "en": "Is the defect really fixed? Use confirmation testing. Did the fix break anything else? Use regression testing."
+     },
+     {
+      "zh": "想知道高峰时会不会变慢，做负载测试。想知道超过上限会怎样失效，做压力测试。",
+      "en": "Will it slow down at peak times? Use load testing. How does it fail beyond its limits? Use stress testing."
+     }
+    ]
+   },
+   {
+    "headingZh": "把安全放进开发过程",
+    "headingEn": "Building security into development",
+    "items": [
+     {
+      "zh": "美国 NIST SP 800-218（安全软件开发框架，SSDF）把做法分为四组：准备组织、保护软件、开发安全的软件、应对漏洞。",
+      "en": "NIST SP 800-218, the Secure Software Development Framework (SSDF), sorts practices into four groups: prepare the organization, protect the software, produce well-secured software and respond to vulnerabilities."
+     },
+     {
+      "zh": "准备组织包括定出安全要求、培训和工具。保护软件包括限制谁能改代码，并让用户能够验证收到的程序没有被篡改。",
+      "en": "Preparing covers security requirements, training and tools. Protecting covers limits on who can change code and ways for users to verify that a program has not been tampered with."
+     },
+     {
+      "zh": "后两组包括威胁分析、代码复核、扫描和测试，以及发布后接收漏洞报告、修复并查明原因。",
+      "en": "The last two cover threat analysis, code review, scanning and testing, and then receiving vulnerability reports after release, fixing them and finding their causes."
+     }
+    ]
+   },
+   {
+    "headingZh": "方法不同，证据的形式也不同",
+    "headingEn": "Different methods leave different evidence",
+    "items": [
+     {
+      "zh": "瀑布式项目多用签字文件证明批准。敏捷项目可看待办列表、验收条件、代码复核记录和业务方的确认。",
+      "en": "Waterfall projects show approval through signed documents. Agile projects show it through the backlog, acceptance criteria, code review records and business confirmation."
+     },
+     {
+      "zh": "DevOps 流水线会自动测试和部署。要查谁能修改流水线，未通过测试的版本能不能强行放行。",
+      "en": "A DevOps pipeline tests and deploys automatically. Check who can change the pipeline and whether a version that failed its tests can be forced through."
+     },
+     {
+      "zh": "购买现成软件时没有源代码可看，重点转到需求、供应商评估、参数设置、接口和验收测试。",
+      "en": "With purchased software there is no source code to inspect, so attention moves to requirements, vendor evaluation, settings, interfaces and acceptance testing."
+     }
+    ]
+   }
+  ],
+  "noteZh": "问什么时候加入控制最有效，选需求或设计阶段。问谁决定能否上线，选业务负责人或项目指导委员会。常见误选是让开发团队签署用户验收测试，或在修好缺陷后只重测那一项。审计师可以对控制提意见，不能替项目作设计决定。",
+  "noteEn": "Controls are most effective when added at the requirements or design stage. The business owner or steering committee decides on go-live. Common mistakes are letting the development team sign off on user acceptance testing and retesting only the defect that was fixed. An auditor may advise on controls but does not make design decisions for the project.",
+  "links": [
+   {
+    "label": "NIST · SP 800-218 (SSDF)",
+    "url": "https://csrc.nist.gov/pubs/sp/800/218/final"
+   }
+  ]
+ },
+ "AI_GOV": {
+  "badge": "NIST AI RMF · ISO/IEC 42001",
+  "titleZh": "人工智能治理",
+  "titleEn": "AI governance",
+  "summaryZh": "AI 治理要回答谁批准一项用途，风险由谁评估，结果出错时谁能停用。常用的参考有美国 NIST 的 AI 风险管理框架、ISO/IEC 42001 和欧盟《人工智能法》。审计师据此检查机构对 AI 有没有清单、负责人和持续监控。",
+  "summaryEn": "AI governance settles who approves a use, who assesses its risk and who can switch it off when it goes wrong. Common references are the NIST AI Risk Management Framework, ISO/IEC 42001 and the EU AI Act. Auditors use them to check that an organization has an inventory, owners and ongoing monitoring for its AI.",
+  "sections": [
+   {
+    "headingZh": "NIST AI 风险管理框架的四项功能",
+    "headingEn": "Four functions of the NIST AI RMF",
+    "items": [
+     {
+      "zh": "治理（Govern）：定出政策、角色和可接受的风险，让其他三项有人负责。",
+      "en": "Govern: set policy, roles and acceptable risk, so that someone is responsible for the other three functions."
+     },
+     {
+      "zh": "映射（Map）：弄清用途、使用者、受影响的人和数据来源。用来筛选简历的模型，影响的是求职者，风险与推荐音乐的模型完全不同。",
+      "en": "Map: understand the purpose, the users, the people affected and the source of the data. A model that screens résumés affects job applicants and carries very different risk from one that recommends music."
+     },
+     {
+      "zh": "测量（Measure）：测试准确率、偏差、安全和稳定程度，并记录测试方法。",
+      "en": "Measure: test accuracy, bias, security and reliability, and record how the tests were done."
+     },
+     {
+      "zh": "管理（Manage）：按风险排序处理，决定上线、限制用途或停用，并持续监控。",
+      "en": "Manage: treat risks in order of priority, decide whether to launch, limit or retire the system, and keep monitoring it."
+     },
+     {
+      "zh": "这份框架自愿采用，没有认证。NIST 另有一份针对生成式 AI 的补充说明（NIST AI 600-1）。",
+      "en": "The framework is voluntary and has no certification. NIST also publishes a companion profile for generative AI (NIST AI 600-1)."
+     }
+    ]
+   },
+   {
+    "headingZh": "标准与法律",
+    "headingEn": "The standard and the law",
+    "items": [
+     {
+      "zh": "ISO/IEC 42001 规定 AI 管理体系的要求，适用于开发、提供或使用 AI 的机构，可以认证。证书说明管理体系符合要求，不能保证某个模型的答案正确。",
+      "en": "ISO/IEC 42001 sets requirements for an AI management system in organizations that develop, provide or use AI, and it can be certified. A certificate shows that the management system conforms. It does not guarantee that a particular model gives right answers."
+     },
+     {
+      "zh": "欧盟《人工智能法》按风险规定义务。少数用途被禁止，高风险用途要满足严格要求，聊天机器人等要让人知道对方是 AI，其余多数用途没有专门义务。",
+      "en": "The EU AI Act sets duties by risk. A few uses are banned, high-risk uses face strict requirements, chatbots and similar systems must disclose that they are AI, and most other uses carry no specific duties."
+     },
+     {
+      "zh": "2026 年 7 月生效的修订推迟了高风险系统的主要义务。单独使用的高风险系统由 2027 年 12 月 2 日起适用，嵌入产品的由 2028 年 8 月 2 日起适用。",
+      "en": "An amendment in force since July 2026 postponed the main duties for high-risk systems. They apply from December 2, 2027 to stand-alone systems and from August 2, 2028 to those built into products."
+     },
+     {
+      "zh": "COSO 在 2026 年 2 月发布的指南，说明怎样用内部控制五要素管理生成式 AI，适合与财务报告有关的用途。",
+      "en": "COSO guidance from February 2026 shows how the five internal control components apply to generative AI, which helps with uses related to financial reporting."
+     }
+    ]
+   },
+   {
+    "headingZh": "审计师从哪里开始",
+    "headingEn": "Where the auditor starts",
+    "items": [
+     {
+      "zh": "取得 AI 用途清单，再用采购记录、网络日志和部门访谈核对，找出没有登记的工具。",
+      "en": "Obtain the inventory of AI uses and compare it with purchasing records, network logs and interviews to find tools nobody registered."
+     },
+     {
+      "zh": "按影响选样。涉及贷款、招聘、医疗或付款的用途优先。",
+      "en": "Sample by impact. Uses involving lending, hiring, medical care or payments come first."
+     },
+     {
+      "zh": "查看训练数据的来源、授权和代表性，并确认测试数据没有参与训练。",
+      "en": "Check the source, authorization and representativeness of training data, and confirm that test data was not used in training."
+     },
+     {
+      "zh": "查看上线后有没有监控准确率。环境改变会使模型逐渐失准，这叫模型漂移。",
+      "en": "Check that accuracy is monitored after launch. Changing conditions can make a model gradually less accurate, which is called model drift."
+     },
+     {
+      "zh": "重大决定要有人复核，而且复核的人有时间、有资料，也有权推翻结果。",
+      "en": "Significant decisions need human review by someone with the time, the information and the authority to overrule the result."
+     },
+     {
+      "zh": "对能自行操作系统的 AI 智能体，检查它用什么账户、有哪些权限、哪些动作必须先经人批准。",
+      "en": "For AI agents that act in systems on their own, check which account they use, what permissions they hold and which actions need human approval first."
+     }
+    ]
+   }
+  ],
+  "noteZh": "最终责任在使用 AI 的机构和业务负责人，不在算法，也不在供应商。问第一步时，先建立清单和评估风险，再选工具或写详细控制。常见误选是用模型准确率高来证明治理有效，没有考虑偏差、数据来源和上线后的变化。",
+  "noteEn": "Accountability rests with the organization using the AI and its business owner, not with the algorithm or the vendor. When asked for the first step, build the inventory and assess risk before choosing tools or writing detailed controls. A common mistake is using high model accuracy as proof of good governance while ignoring bias, data sources and changes after launch.",
+  "links": [
+   {
+    "label": "NIST · AI Risk Management Framework",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+   },
+   {
+    "label": "European Parliament · Digital Omnibus on AI",
+    "url": "https://www.europarl.europa.eu/legislative-train/package-digital-package/file-digital-omnibus-on-ai"
+   }
+  ]
+ }
+}
