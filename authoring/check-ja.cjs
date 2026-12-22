@@ -29,7 +29,7 @@ for(const id of only.length?only:topics){
   japanese(id+' title',x.title);const L=JSON.parse(fs.readFileSync(path.join(dir,'topics',id+'.json')));
   const text=JSON.stringify(L)+['daily','extra','exam'].map(k=>fs.readFileSync(path.join(dir,k,id+'.json'),'utf8')).join('');
   const have=new Set(x.terms.map(t=>t.en));for(const o of work[id].own)if(!have.has(o.en))E(id,'worklist term missing: '+o.en);
-  if(x.terms.length>work[id].own.length+6)E(id,'more than six extra terms');
+  if(x.terms.length>work[id].own.length+16)E(id,'too many extra terms');
   x.terms.forEach((t,i)=>{const w=id+'#'+(i+1)+' '+t.en;term(w,t);
     if(![t.zh,...t.also||[]].some(z=>text.includes(z)))E(w,'Chinese wording not used in this topic: '+t.zh);
     const k=(t.en||'').toLowerCase();if(seen.has(k))E(w,'also in '+seen.get(k));seen.set(k,id);});}

@@ -56,13 +56,14 @@
     const first=E.forms.map(f=>reports.filter(r=>r.mode===f).at(-1));
     // Preparing to sit a part again needs papers taken since the last sitting.
     const route=C.state.plan?.routes?.[0],since=!route?.done&&route?.retake?.date||'';
-    const eligible=first.filter(r=>E.reached(p,r)&&(!since||r.date>since)).length;
-    const unseen=E.forms.filter((f,i)=>!first[i]&&!C.QUESTIONS.some(q=>q.form===f&&
+    const met=E.forms.filter((f,i)=>E.reached(p,first[i])&&(!since||first[i].date>since));
+    const easy=met.filter(f=>!E.hard.includes(f)).length,eligible=Math.min(E.goal,Math.min(E.goal-1,easy)+met.length-easy);
+    const unseen=E.route.filter(f=>!first[E.forms.indexOf(f)]&&!C.QUESTIONS.some(q=>q.form===f&&
       (C.state.exposed[q.id]||C.state.qStats[q.id]?.attempts||C.state.qStats[q.id]?.lastAt)));
     return {first,eligible,unseen,reports};
   }
-  // Schedule up to two independent qualifying attempts. A first unsuccessful
-  // attempt may open room for the third paper. Each reservation also needs
+  // Schedule the independent qualifying attempts that are still missing. An
+  // unsuccessful attempt may open room for another paper. Each reservation also needs
   // a later study day for debriefing before the target.
   function reserve(C,m,tracks,dates,blocked,days){
     const requests=[],slots=[],post={},used=new Set(),past=[],missing=[];
@@ -70,10 +71,10 @@
     for(const x of tracks){
       const {part,end,unseen,eligible,reports}=x;
       for(const r of reports)if(P.validDay(r.date))past.push({d:r.date,part,id:r.id,mode:r.mode,end});
-      const need=Math.max(0,2-eligible);
+      const need=Math.max(0,E.goal-eligible);
       if(unseen.length<need)missing.push({part,why:'stock',n:need-unseen.length});
       const count=Math.min(need,unseen.length);
-      for(let j=0;j<count;j++)requests.push({part,end,mode:unseen[j],target:add(end,count===2&&!j?-33:-14)});
+      for(let j=0;j<count;j++)requests.push({part,end,mode:unseen[j],target:add(end,[-14,-33,-40][count-1]+(count===3?13:19)*j)});
     }
     past.sort((x,y)=>y.d.localeCompare(x.d));
     for(const r of past){

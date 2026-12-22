@@ -7,7 +7,7 @@ const ids=list.length?list:all;
 const REFS=new Set(('ITAF1001 ITAF1002 ITAF1003 ITAF1004 ITAF1005 ITAF1006 ITAF1007 ITAF1008 ITAF1201 ITAF1202 ITAF1203 ITAF1204 ITAF1205 ITAF1206 ITAF1207 ITAF1401 ITAF1402 '+
  'ISACA_ETHICS COBIT COSO_IC RISK_FRAMEWORKS ISO27001 ISO22301 NIST_CSF NIST_IR NIST_CP ITSM PRIVACY SDLC CMMI EA PCI_DSS SOC_REPORTS OWASP CLOUD ZERO_TRUST CRYPTO SANITIZE AI_GOV FORENSICS').split(' '));
 const plan=JSON.parse(fs.readFileSync(path.join(dir,'plan.json')));
-let errors=0,warnings=0,count={topics:0,daily:0,extra:0,exam:0};
+let errors=0,warnings=0,count={topics:0,daily:0,extra:0,plus:0,exam:0};
 const E=(w,m)=>{errors++;console.log('ERROR',w,m);},W=(w,m)=>{warnings++;console.log('warn ',w,m);};
 const han=s=>(s.match(/[\u4e00-\u9fff]/g)||[]).length;
 const str=x=>typeof x==='string'&&x.trim().length>0;
@@ -29,7 +29,7 @@ function topic(id){
   T[id]=t;count.topics++;
   if(t.id!==id)E(id,'wrong id');
   if(!(t.objectives?.length>=3&&t.objectives.length<=5))E(id,'objectives 3-5');
-  if(!(t.decisions?.length>=5&&t.decisions.length<=6))E(id,'decisions 5-6');
+  if(!(t.decisions?.length>=5&&t.decisions.length<=8))E(id,'decisions 5-8');
   t.objectives?.forEach((o,i)=>{for(const k of ['zh','tip'])text(id+' obj'+i+k,o[k],1);for(const k of ['en','tipEn'])text(id+' obj'+i+k,o[k]);});
   t.decisions?.forEach((o,i)=>{for(const k of ['zh','caseZh'])text(id+' dec'+i+k,o[k],1);for(const k of ['en','caseEn'])text(id+' dec'+i+k,o[k]);
     for(const r of o.refs||[])if(!REFS.has(r))E(id+' dec'+i,'unknown ref '+r);});
@@ -39,12 +39,21 @@ function topic(id){
   if((l.contentEn||'').length<2600)E(id,'English lesson too short '+(l.contentEn||'').length);
   if(blocks(l.content||'')!==blocks(l.contentEn||''))E(id,'structure differs zh '+blocks(l.content||'')+' en '+blocks(l.contentEn||'')+' (headings/table rows/list items/callouts)');
   if(/```|<[a-z]+|\]\(/.test(l.content+l.contentEn))E(id,'unsupported markup');
+  // Supplement: standard knowledge that the main lesson leaves out.
+  if(l.more||l.moreEn){
+    text(id+' more',l.more,1);text(id+' moreEn',l.moreEn);
+    const m=han(l.more||'');if(m<250||m>1700)E(id,'supplement length '+m+' han');
+    if(!/^### /.test(l.more||'')||!/^### /.test(l.moreEn||''))E(id,'supplement must start with a ### heading');
+    if(blocks(l.more||'')!==blocks(l.moreEn||''))E(id,'supplement structure differs zh '+blocks(l.more||'')+' en '+blocks(l.moreEn||''));
+    const a=l.more.split('\n'),b=l.moreEn.split('\n');if(a.length!==b.length)E(id,'supplement line count zh '+a.length+' en '+b.length);
+    if(/```|<[a-z]+|\]\(/.test(l.more+l.moreEn))E(id,'unsupported markup');
+  }else if(args.includes('--full')||args.includes('--plus'))E(id,'supplement missing');
   if(!(l.keyPoints?.length>=5&&l.keyPoints.length<=6))E(id,'keyPoints 5-6');
   l.keyPoints?.forEach((k,i)=>{text(id+' kp'+i,k.zh,1);text(id+' kpEn'+i,k.en);});
   if(l.examTips?.length!==4||l.examTipsEn?.length!==4)E(id,'examTips must be 4');
   l.examTips?.forEach((k,i)=>text(id+' tip'+i,k,1));l.examTipsEn?.forEach((k,i)=>text(id+' tipEn'+i,k));
   text(id+' mnemonic',l.mnemonic,1);text(id+' mnemonicEn',l.mnemonicEn);if(!str(l.standardsRef))E(id,'standardsRef');
-  if(!(t.flashcards?.length>=6&&t.flashcards.length<=7))E(id,'flashcards 6-7');
+  if(!(t.flashcards?.length>=6&&t.flashcards.length<=12))E(id,'flashcards 6-12');
   t.flashcards?.forEach((c,i)=>{text(id+' card'+i,c.frontZh,1);text(id+' card'+i,c.backZh,1);text(id+' cardEn'+i,c.frontEn);text(id+' cardEn'+i,c.backEn);});
 }
 const words=s=>s.trim().split(/\s+/).length;
@@ -61,10 +70,10 @@ function questions(id,kind){
     if(!/^[a-e]$/.test(q.o)||q.o.charCodeAt(0)-97>=t.objectives.length)E(w,'objective '+q.o);
     if(!(q.d>=1&&q.d<=t.decisions.length))E(w,'decision '+q.d);
     if(![1,2,3].includes(q.l))E(w,'difficulty');
-    if(kind==='exam'?!/^[TABC]$/.test(q.f):q.f)E(w,'form');
+    if(kind==='exam'?!/^[TABCDE]$/.test(q.f):q.f)E(w,'form');
     byD[q.d]=(byD[q.d]||0)+1;byO[q.o]=(byO[q.o]||0)+1;if(q.f)forms[q.f]=(forms[q.f]||0)+1;
     text(w+' zh',q.zh,1);text(w+' en',q.en);
-    const sh=han(q.zh||'');if(sh<18||sh>110)W(w,'stem length '+sh);
+    const sh=han(q.zh||'');if(sh<(kind==='plus'||kind==='exam'?12:18)||sh>110)W(w,'stem length '+sh);
     if(!Array.isArray(q.opts)||q.opts.length!==4||q.opts.some(o=>!Array.isArray(o)||o.length!==4))return E(w,'options must be 4 x [zh,en,whyZh,whyEn]');
     q.opts.forEach((o,k)=>{text(w+' o'+k,o[0],1);text(w+' oEn'+k,o[1]);text(w+' why'+k,o[2],1);text(w+' whyEn'+k,o[3]);
       if(o[2].length<(k?16:30))E(w,'rationale '+k+' too short ('+o[2].length+')');
@@ -80,18 +89,23 @@ function questions(id,kind){
     const key=(q.zh||'').replace(/[^\u4e00-\u9fff]/g,'').slice(0,16);if(stems.has(key))E(w,'same opening as '+stems.get(key));stems.set(key,w);
   });
   const n=list.length;
+  if(kind==='plus'){
+    if(n<12)E('plus/'+id,'needs at least 12, has '+n);
+    if(list.filter(q=>q.l===3).length<n/2)E('plus/'+id,'at least half must be difficulty 3');
+    for(let d=7;d<=t.decisions.length;d++)if((byD[d]||0)<3)E('plus/'+id,'new decision '+d+' needs at least 3');
+  }
   if(n>=8&&kind!=='extra'&&(longest[0]/n>.4||longest[1]/n>.4))E(kind+'/'+id,'correct option is longest too often zh '+longest[0]+' en '+longest[1]+' of '+n+' (limit 40%)');
   if(kind==='extra'){
     if(n!==8)E('extra/'+id,'needs 8, has '+n);
     if(longest[0]>3||longest[1]>3)E('extra/'+id,'correct option is longest too often zh '+longest[0]+' en '+longest[1]+' of 8 (limit 3)');
-    for(let d=1;d<=t.decisions.length;d++)if(!byD[d])E('extra/'+id,'decision '+d+' needs at least 1');
+    for(let d=1;d<=Math.min(6,t.decisions.length);d++)if(!byD[d])E('extra/'+id,'decision '+d+' needs at least 1');
     for(let o=0;o<t.objectives.length;o++){const c=String.fromCharCode(97+o);if(!byO[c])E('extra/'+id,'objective '+c+' needs at least 1');}
   }else if(kind==='daily'){
     if(n<need.daily)E('daily/'+id,'needs '+need.daily+', has '+n);
-    for(let d=1;d<=t.decisions.length;d++)if(!(byD[d]>=2))E('daily/'+id,'decision '+d+' needs at least 2');
+    for(let d=1;d<=Math.min(6,t.decisions.length);d++)if(!(byD[d]>=2))E('daily/'+id,'decision '+d+' needs at least 2');
     for(let o=0;o<t.objectives.length;o++){const c=String.fromCharCode(97+o);if(!(byO[c]>=2))E('daily/'+id,'objective '+c+' needs at least 2');}
-  }else for(const f of 'TABC')if((forms[f]||0)!==need[f])E('exam/'+id,'form '+f+' needs '+need[f]+', has '+(forms[f]||0));
+  }else if(kind==='exam')for(const f of 'TABCDE')if((forms[f]||0)!==need[f])E('exam/'+id,'form '+f+' needs '+need[f]+', has '+(forms[f]||0));
 }
-for(const id of ids){topic(id);if(T[id])for(const k of ['daily','extra','exam'])questions(id,k);}
+for(const id of ids){topic(id);if(T[id])for(const k of ['daily','extra','plus','exam'])questions(id,k);}
 console.log(JSON.stringify(count),errors+' errors, '+warnings+' warnings');
 process.exitCode=errors?1:0;

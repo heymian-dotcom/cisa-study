@@ -204,6 +204,65 @@
  },
  "exam": [
   {
+   "id": "docs",
+   "title": [
+    "官方文件",
+    "Official documents"
+   ],
+   "items": [
+    [
+     "考生指南（简体中文版），共 20 页，写明报名、约考、考场规则、计分和重考。报名前至少读一遍。",
+     "Exam Candidate Guide in Simplified Chinese, about 20 pages. It covers registration, scheduling, exam-day rules, scoring and retakes. Read it at least once before you register.",
+     "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide_chi.pdf"
+    ],
+    [
+     "考生指南（英文版）。各语言版本说法不同时，先以英文版为准，再向 ISACA 查询。",
+     "Exam Candidate Guide in English. Where the translations differ, start from the English version and ask ISACA.",
+     "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf"
+    ],
+    [
+     "考生指南（日文版），方便与日本同事一起查阅。",
+     "Exam Candidate Guide in Japanese, useful when you read it with Japanese colleagues.",
+     "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide_jpn.pdf"
+    ],
+    [
+     "考试内容大纲，列出五个领域、60 个考点和 43 项任务。本站的编排以它为准。",
+     "Exam Content Outline, with the five domains, 60 topics and 43 supporting tasks. This site follows its structure.",
+     "https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline"
+    ],
+    [
+     "CISA 官方术语表（简体中文）。选简体中文应考的，考前对照一遍，因为试题用的是官方译法。",
+     "Official CISA terminology list in Simplified Chinese. If you take the exam in Chinese, go through it beforehand, because the questions use the official translations.",
+     "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/cisa/terminology/chinese-simplified-2022.pdf"
+    ],
+    [
+     "CISA 官方术语表（日文），可以与公司的日文资料对照。",
+     "Official CISA terminology list in Japanese, to compare with your company’s Japanese documents.",
+     "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/cisa/terminology/japanese-2022.pdf"
+    ],
+    [
+     "约考步骤图解，逐页说明怎样在 PSI 网站选语言、地点和时间。",
+     "Scheduling Guide, with screenshots of how to choose the language, place and time on the PSI site.",
+     "https://www.isaca.org/credentialing/-/media/ea7489956ae347b8992ff00f2eabb111.ashx"
+    ],
+    [
+     "远程考试指南，列出电脑要求和登记步骤。打算在家考试的一定要看。",
+     "Remote Proctoring Guide, with computer requirements and check-in steps. Essential if you plan to take the exam at home.",
+     "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/general/remote-proctoring-guide.pdf"
+    ],
+    [
+     "官方免费小测验。做完学习路线后，用它感受真实题目的写法。",
+     "ISACA’s free practice quiz. Use it after the learning route to get a feel for how real questions are written.",
+     "https://www.isaca.org/credentialing/cisa/cisa-practice-quiz"
+    ],
+    [
+     "官方题库（收费），有 1,070 题和三套限时整卷。预算许可的话，考前一个月买来校准最稳妥，因为只有它出自 ISACA。",
+     "The official question database (paid) has 1,070 questions and three timed exams. If your budget allows, buy it in the last month to calibrate yourself, since it is the only one written by ISACA.",
+     "https://www.isaca.org/store/items/cisa_qae_c"
+    ]
+   ]
+  },
+  {
    "id": "apply",
    "title": [
     "报名和费用",
@@ -231,8 +290,8 @@
      "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf"
     ],
     [
-     "六个月不够用，可以付 75 美元再延长六个月。英文版指南写明一次考试最多延长一次，付款前请在官网核对。",
-     "If six months is not enough, you can buy a six-month extension for US$75. The English guide allows one extension per exam. Check the official site before paying.",
+     "六个月不够用，可以付 75 美元再延长六个月，一次考试最多延长一次。延期选项在到期日前后各 30 天出现在账户页面。已经约了考试的，要先在考前至少 48 小时取消，才能延期。",
+     "If six months is not enough, you can pay US$75 for one six-month extension per exam. The option appears in your account from 30 days before to 30 days after the expiry date. If an exam is booked, cancel it at least 48 hours ahead before you extend.",
      "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf"
     ],
     [
@@ -270,8 +329,8 @@
      "https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline"
     ],
     [
-     "考试语言包括简体中文和英文，约考时选择。本站在 2026 年的官方资料中没有查到繁体中文，习惯繁体的考生要预先适应简体题目。",
-     "Simplified Chinese and English are among the exam languages, and you choose when you schedule. We found no Traditional Chinese option in ISACA's 2026 material, so readers of Traditional Chinese should get used to Simplified text beforehand.",
+     "考试有七种语言，包括简体中文、英文、日文、法文、德文、韩文和西班牙文，约考时选择。官方名单没有繁体中文，习惯繁体的考生要预先适应简体题目。",
+     "The exam is offered in seven languages: English, Simplified Chinese, Japanese, French, German, Korean and Spanish. You choose when you schedule. Traditional Chinese is not on the official list, so readers of Traditional Chinese should practice with Simplified text beforehand.",
      "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf"
     ],
     [
@@ -282,6 +341,11 @@
     [
      "成绩按 200 至 800 分报告，450 分及格。这是由答对题数换算出来的分数，450 分并不等于答对某个固定的百分比。本站的正确率不能换算成官方分数。",
      "Scores run from 200 to 800, and 450 is a pass. The score is converted from the number of correct answers, so 450 does not stand for a fixed percentage correct. Results on this site cannot be converted into an official score.",
+     "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf"
+    ],
+    [
+     "试卷夹有不计分的试用题，考试时不会标明，所以每道题都要认真做。及格只看全卷答对多少题，不要求每个领域都及格。",
+     "The exam includes pretest items that do not count toward your score. They are not marked, so treat every question as if it counts. Passing depends on the total number of correct answers. There is no separate pass mark for each domain.",
      "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf"
     ]
    ]
@@ -309,13 +373,13 @@
      "https://www.isaca.org/credentialing/cisa"
     ],
     [
-     "香港和内地的考生要先确认能否远程考试。ISACA 在 2020 年推出远程考试时说明中国尚未开放，本站没有查到更新的官方说明，也没有查到关于香港的说明。付款前请向 ISACA 查询，或者选择考点。",
-     "If you are in Hong Kong or mainland China, confirm first that remote testing is available. When ISACA launched remote testing in 2020, it said the option was not yet offered in China. We found no newer official statement and none about Hong Kong. Ask ISACA before you pay, or plan on a test center.",
-     "https://www.isaca.org/about-us/newsroom/press-releases/2020/isaca-to-introduce-live-remote-proctoring-for-all-certifications-to-ensure-uninterrupted-access"
+     "香港和内地的考生要先确认能否远程考试。ISACA 在 2020 年说明中国尚未开放，远程考试指南至今仍把“中国可以远程考试吗”列为常见问题，但答案不在公开文件中。付款前请向 ISACA 查询，或者选择考点。远程监考员只能用英语或西班牙语沟通。",
+     "Candidates in Hong Kong and Mainland China should first confirm whether remote proctoring is available. In 2020 ISACA said it was not yet offered in China. The remote guide still lists “Are remote proctoring exams available in China?” as a common question, but the answer is not in the public documents. Ask ISACA before you pay, or choose a test center. Remote proctors communicate only in English or Spanish.",
+     "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/general/remote-proctoring-guide.pdf"
     ],
     [
-     "约考时就检查证件。证件要由政府签发，是有效的原件，并在同一份证件上显示姓名、签名和照片。电子证件不接受。如果身份证上没有签名，先向 PSI 查询，或者准备已签名的护照。",
-     "Check your ID when you schedule. It must be a current, original, government-issued document that shows your name, signature and photograph together. Digital IDs are not accepted. If your identity card has no signature, ask PSI in advance or have a signed passport ready.",
+     "约考时就检查证件。证件要由政府签发，是有效的原件，并在同一份证件上显示姓名、签名和照片，电子证件不接受。香港身份证没有签名。指南写明，不要求签名的国家或地区，监考员可以接受没有签名的证件，条件是账户登记的证件姓名与证件完全一致，照片也相符。带护照最稳妥。",
+     "Check your ID when you schedule. It must be a valid, original government-issued document that shows your name, signature and photo on the same document. Digital IDs are not accepted. The Hong Kong identity card has no signature. The guide says that proctors can accept an ID without a signature from places that do not require one, provided the ID name in your account matches it exactly and you match the photo. A passport is the safest choice.",
      "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf"
     ],
     [
@@ -343,8 +407,8 @@
      "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf"
     ],
     [
-     "到考点应考的，指南建议至少提早 30 分钟到达。缺席会失去考试费，要重新报名付款。ISACA 其他考试的指南规定，迟到超过 15 分钟也会失去考试费，所以交通时间要留足。",
-     "For a test center, the guide recommends arriving at least 30 minutes early. If you miss the appointment, you lose the fee and must register again. Guides for other ISACA exams also forfeit the fee when a candidate is more than 15 minutes late, so allow plenty of travel time.",
+     "到考点应考的，至少提早 30 分钟到达。迟到超过 15 分钟会失去考试资格和考试费，要重新报名付款。",
+     "At a test center, plan to arrive at least 30 minutes early. If you are more than 15 minutes late, you lose both the appointment and the fee and must register again.",
      "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf"
     ],
     [
@@ -358,8 +422,18 @@
      "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf"
     ],
     [
-     "经监考人员同意，可以休息两次，每次最多 10 分钟，休息时计时不会停止。未经同意离开座位，考试可能被终止。",
-     "With the proctor's permission you may take two breaks of up to 10 minutes each. The clock keeps running. Leaving without permission may end your exam.",
+     "食物和饮料也不能带，包括水，考点和远程考试都一样。默读时不要出声或动嘴唇，否则可能被当作违规。",
+     "Food and drink are not allowed either, including water, both at a test center and online. Do not read aloud or move your lips, which may be treated as a violation.",
+     "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf"
+    ],
+    [
+     "经监考人员同意，可以休息，每次不超过 10 分钟，计时不会停止。指南正文写可以休息一次，另一处表格写两次，请按一次来准备。未经同意离开座位，考试可能被终止。",
+     "With the proctor’s permission you may take a break of no more than ten minutes, and the clock keeps running. The guide allows one break in its text and mentions two in a table, so plan for one. Leaving without permission may end your exam.",
+     "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf"
+    ],
+    [
+     "因生病、交通意外或直系亲属去世而缺考的，要在预约时间后 72 小时内联络 PSI，并交证明文件。获批准就可以改期，不必重新付费。",
+     "If illness, a traffic accident or a death in the immediate family keeps you away, contact PSI within 72 hours of the appointment and send documents. If PSI approves, you can reschedule without paying again.",
      "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf"
     ],
     [
@@ -377,13 +451,18 @@
    ],
    "items": [
     [
-     "交卷后屏幕会显示初步结果，不可拍照或截屏。正式成绩在 10 个工作日内放到 MyISACA 账户。是否及格只看总分，各领域的结果只供参考，可以用来找出弱项。",
-     "A preliminary result appears on screen when you finish. Do not photograph or capture it. The official score is posted to your MyISACA account within 10 working days. Only the total score decides whether you pass. Domain results are for information and can help you find weak areas.",
+     "交卷后屏幕会显示初步结果，不可拍照或截屏。正式成绩在 10 个工作日内以电邮发出，也可以在 MyISACA 账户查看。各领域的结果只供参考，可以用来找出弱项。",
+     "A preliminary result appears on screen when you finish. Do not photograph or capture it. The official score is emailed and posted to your MyISACA account within ten working days. Domain results are for information only and help you find weak areas.",
      "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf"
     ],
     [
      "没有通过的，第一次重考要在考试后等 30 天，第二次和第三次重考要在前一次考试后等 90 天。连续 12 个月内最多考四次，每次都要付全额考试费。",
      "If you do not pass, wait 30 days after the exam for the first retake, and 90 days after the previous attempt for the second and third. You may test at most four times in any 12-month period and pay the full fee each time.",
+     "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf"
+    ],
+    [
+     "没有通过而怀疑计分有误的，可以在成绩公布后 30 天内书面申请重新计分，费用 75 美元。",
+     "If you did not pass and doubt the scoring, you can request a rescore in writing within 30 days of the results for US$75.",
      "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf"
     ],
     [

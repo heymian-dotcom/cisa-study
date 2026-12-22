@@ -86,7 +86,7 @@ window.StudyPlanView=(()=>{
       '已标记通过。可以自由练习。':'目标日期已过，请更新考期或从今天重新排期。');
     if(a.tight)warnings.push(`到 ${a.tight.d} 前的题量不足。至少还要练 ${a.tight.need} 道不同的题，按当前安排约能再做 ${a.tight.cap} 题。优先补齐没练过的要点。`);
     if(a.shortfall)warnings.push(`因考期或学习日限制，${a.shortfall} 场整卷和复盘未能配对。可考虑增加学习日。`);
-    if(stock.length)warnings.push('剩余全新试卷不足以再验证两套达标。重做旧卷可以练节奏。');
+    if(stock.length)warnings.push('剩余全新试卷不足以再验证三套达标。重做旧卷可以练节奏。');
     if(a.route.held)warnings.push('整卷会等学完全部模块并练好节奏才做，今天照常学习。');
     warnings.push(...StudyPathView.warnings(C,a.route));
     if(plan.goal&&pace.planned>plan.minutes)warnings.push(`按目前练习速度，${pace.goal} 题约需 ${pace.planned} 分钟，超过每天 ${plan.minutes} 分钟的安排。`);
@@ -103,7 +103,7 @@ window.StudyPlanView=(()=>{
         <p>每组 7 题，优先练没见过的要点、到期题与错过的判断。当天订正后，隔天再用同一判断的未见题检查。常规间隔按表现延长或缩短。</p>
         <p>每日题量按${pace.observed?'最近 '+pace.sample+' 道计时题的答题速度（约每题 '+pace.pace+' 秒）':'正式考试的平均节奏（每题 96 秒）'}加每题约 35 秒看解析估算。整卷要另外留出 240 分钟。</p>
         <p>每个考点至少练 3 道不同的题，每个学习要点至少 1 道。显示的最少题量未计重复巩固、查看教材和额外换题。练完基础仍要检查能否应用。</p>
-        <p>自测目标为两套不同的新卷首次达到本站目标。整卷在考前约六周内安排，尽量相隔至少五天。已见卷不会当作新卷，考期当天不排练习。</p>
+        <p>自测目标为三套不同的新卷首次达到本站目标，其中至少一套是 D 或 E 卷。整卷在考前约六周内安排，尽量相隔至少五天。已见卷不会当作新卷，考期当天不排练习。</p>
       </details>
     </section>`;
   }
@@ -213,7 +213,7 @@ window.StudyPlanView=(()=>{
         <div class="row">${link(pending?'#/practice?mode=transfer&part='+k:StudySeven.practiceLink(k),pending?'隔日换题 '+Math.min(7,pending)+' 题':'练 7 题')}</div>
       </section>`;
     });
-    return `<section class="card report-papers"><div class="line-title"><h2>模拟卷</h2><b>${e.eligible} / 2 套达标</b></div>
+    return `<section class="card report-papers"><div class="line-title"><h2>模拟卷</h2><b>${e.eligible} / ${Exam.goal} 套达标</b></div>
         <div class="trial-row">${Exam.forms.map((f,i)=>{
           const first=e.first[i];
           return link(first?report(first.id):B.mock(0,f),f+' 卷 · '+(first?pct(first.correct,first.total):e.unseen.includes(f)?'全新':'已见'),
@@ -222,7 +222,7 @@ window.StudyPlanView=(()=>{
       <div class="course-grid report-grid">${rows.join('')}</div>
       <details class="card proof-info"><summary>怎样判断自己是否掌握？</summary>
       <p>新题首答看第一次见题的表现。间隔重做看至少隔一天、到期再答同一题的表现。隔日换题只计近 28 天，在不同日子完成同一判断的新题。三者都不把标记没把握的题算作答对。</p>
-      <p>全卷只看每套的第一次。卷面答对率照计猜中，本站另以首次全新、全部作答、扣除猜对后总分至少 80% 且各领域至少 70% 作为自测目标。两套达标仍要检查盲点。ISACA 使用换算分，本站分数不能推算通过率。</p>
+      <p>全卷只看每套的第一次。卷面答对率照计猜中，本站另以首次全新、全部作答、扣除猜对后总分至少 80% 且各领域至少 70% 作为自测目标。三套达标仍要检查盲点。ISACA 使用换算分，本站分数不能推算通过率。</p>
       <p>「—」代表样本不足。</p></details>`;
   }
   return {draw,measurements};

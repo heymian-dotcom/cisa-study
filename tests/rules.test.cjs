@@ -13,7 +13,7 @@ test('Every paper follows the official domain weights and its own time limit',()
     for(const q of Exam.quotas(EXAM,+size))got[q.part-1]+=q.n;
     assert.deepEqual(got,row);
   }
-  for(const mode of ['A','B','C']){
+  for(const mode of ['A','B','C','D','E']){
     const p=Exam.paper(C,0,mode),n=[0,0,0,0,0];
     assert.equal(p.size,150);assert.equal(p.totalSec,240*60);
     p.qids.forEach(id=>{assert.equal(Q_MAP[id].form,mode);n[Q_MAP[id].part-1]++;});
@@ -143,11 +143,12 @@ test('The estimate grows shorter with more time and warns about a close date',()
   assert.equal(f().late.length,1);
 });
 
-test('The plan books two new papers, each with a later day for review',()=>{
+test('The plan books three new papers, each with a later day for review',()=>{
   const C=learner(),a=K.build(C,Seven.analyze(C));
-  assert.equal(a.slots.length,2);
+  assert.equal(a.slots.length,3);
+  assert.deepEqual(a.slots.map(s=>s.mode),['A','B','D']);
   assert.ok(a.slots.every(s=>s.next>s.d&&s.next<a.end));
-  assert.ok(K.span(a.slots[0].d,a.slots[1].d)>=5);
+  for(const i of [1,2])assert.ok(K.span(a.slots[i-1].d,a.slots[i].d)>=5);
 });
 
 test('Backups from another app or an unknown shape are refused',()=>{

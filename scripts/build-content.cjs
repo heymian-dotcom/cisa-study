@@ -21,7 +21,7 @@ function stamp(kind,tid){
   if(!has(f)){if(!allowMissing)throw Error('missing '+f);return [];}
   const list=load(f),used={};
   const n=q=>+/(\d+)$/.exec(q.id)[1];
-  const code=q=>kind==='extra'?'R':q.f||'';
+  const code=q=>kind==='extra'?'R':kind==='plus'?'P':q.f||'';
   for(const q of list)if(q.id){const k=code(q);used[k]=Math.max(used[k]||0,n(q));}
   let changed=false;
   for(const q of list)if(!q.id){
@@ -48,9 +48,11 @@ const parts=S.domains.map(d=>({part:d.id,weight:d.weight,titleEn:d.en,titleZh:d.
   sections:S.modules.filter(m=>+m.id[0]===d.id).map(m=>({id:m.id,weight:m.weight,titleEn:m.en,titleZh:m.zh,
     topics:m.topics.map(([id,en,zh])=>{
       const t=load('topics/'+id+'.json');
-      lessons[id]=t.lesson;
+      // The supplement follows the main lesson as further sections.
+      const {more,moreEn,...lesson}=t.lesson;
+      lessons[id]=more?{...lesson,content:lesson.content+'\n\n'+more,contentEn:lesson.contentEn+'\n\n'+moreEn}:lesson;
       t.flashcards.forEach((c,i)=>cards.push({id:id+'-F'+String(i+1).padStart(2,'0'),topicId:id,...c}));
-      (banks[d.id]||=[]).push(...stamp('daily',id).map(q=>question(id,q)),...stamp('extra',id).map(q=>question(id,q)),...stamp('exam',id).map(q=>question(id,q)));
+      (banks[d.id]||=[]).push(...stamp('daily',id).map(q=>question(id,q)),...stamp('extra',id).map(q=>question(id,q)),...stamp('plus',id).map(q=>question(id,q)),...stamp('exam',id).map(q=>question(id,q)));
       return {id,titleEn:en,titleZh:zh,objectives:t.objectives,decisions:t.decisions};
     })}))}));
 write('lessons.js','The outline, lessons, learning points, decision points and flashcards.',
@@ -94,5 +96,5 @@ write('path.js','Primers, module introductions and the exam guide.','window.__CI
   primers:Object.assign({},...merge('primer-')),modules:P.modules,exam:P.exam})+';');
 const all=Object.values(banks).flat();
 console.log(JSON.stringify({topics:Object.keys(lessons).length,cards:cards.length,questions:all.length,
-  daily:all.filter(q=>!q.form).length,forms:Object.fromEntries(['T','A','B','C'].map(f=>[f,all.filter(q=>q.form===f).length])),
+  daily:all.filter(q=>!q.form).length,forms:Object.fromEntries(['T','A','B','C','D','E'].map(f=>[f,all.filter(q=>q.form===f).length])),
   keys:[0,1,2,3].map(i=>all.filter(q=>q.answer===i).length)}));

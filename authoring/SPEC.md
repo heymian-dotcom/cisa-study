@@ -24,16 +24,25 @@ curly or single quotes, or escape. No trailing commas. No comments.
 
 { "id":"1B2",
   "objectives":[ {"en":"official-style short task phrase","zh":"短语","tip":"一两句可直接用来判断的规则","tipEn":"same rule in English"} ],   3 to 5 items, in learning order. Letters a, b, c... are assigned by position.
-  "decisions":[ {"zh":"判断点名称","en":"Name","caseZh":"一个对照情境，2-3 句","caseEn":"same","refs":["ITAF1205"]} ],   5 to 6 items. Each is ONE distinction the exam makes candidates decide. Numbers 1, 2, 3... by position.
+  "decisions":[ {"zh":"判断点名称","en":"Name","caseZh":"一个对照情境，2-3 句","caseEn":"same","refs":["ITAF1205"]} ],   5 to 8 items (7 and 8 only for knowledge added later). Each is ONE distinction the exam makes candidates decide. Numbers 1, 2, 3... by position.
   "lesson":{ "standardsRef":"ITAF 1205 · ...", "content":"markdown", "contentEn":"markdown",
      "keyPoints":[{"zh","en"}] 5-6, "examTips":[..] 4, "examTipsEn":[..] 4, "mnemonic":"", "mnemonicEn":"" },
-  "flashcards":[ {"frontEn","frontZh","backZh","backEn"} ] 6 to 7 }
+  "flashcards":[ {"frontEn","frontZh","backZh","backEn"} ] 6 to 12 }
 
 Lesson body: 850-1400 Chinese characters (Han characters only; the validator counts them) and the English counterpart with the same headings, tables and list structure.
 Markdown allowed: `###` headings (3-5), **bold**, `-` and `1.` lists, `>` callout, and tables. No links, no images, no HTML,
 no code fences. Use at least one table or worked example per lesson. Explain the mechanism first, then the risk, then what an IS auditor
 checks and in what order. The lesson must teach everything its questions will need.
 The mnemonic is a plain memory aid built from a concrete contrast, not a slogan or an acronym invented for its own sake.
+
+## Supplement
+
+`lesson.more` and `lesson.moreEn` hold standard knowledge that the main lesson leaves out. The build adds them after the main text as further
+sections. Same markdown rules, same line-by-line alignment, 300 to 1500 Han characters, starting with a `###` heading. Do not repeat the main lesson.
+Group related points under two to four headings. Prefer a compact table (name, what it does, what it does not do or what the auditor checks) for lists of
+mechanisms, and prose with one example for ideas that need explaining. The last section is always `### 官方中文译法` / `### Official Chinese terms`,
+a three-column table (English, this site, official Chinese) for the terms of the topic that differ, with a short warning in the cell where the official
+word could mislead. Leave the section out if nothing differs.
 
 ## Questions
 

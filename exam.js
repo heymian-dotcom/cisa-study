@@ -26,8 +26,11 @@
       .map(({id,part,n})=>({id,part,n}));
   }
 
-  const forms = ['A','B','C'];
-  const modeName = { A: '模拟卷 A', B: '模拟卷 B', C: '模拟卷 C', T: '考点诊断', quick: '50 题练习', sprint:'限时短测' };
+  const forms = ['A','B','C','D','E'];
+  // Ready to sit the exam: three new papers at the target, at least one of
+  // them from the harder pair. The route takes the papers in this order.
+  const goal = 3, hard = ['D','E'], route = ['A','B','D','C','E'];
+  const modeName = { A: '模拟卷 A', B: '模拟卷 B', C: '模拟卷 C', D: '模拟卷 D', E: '模拟卷 E', T: '考点诊断', quick: '50 题练习', sprint:'限时短测' };
   const isPractice = mode => mode === 'quick' || mode === 'sprint';
   function paperSize(part,mode) {
     if (mode === 'T') return part.topicIds.length;
@@ -304,7 +307,7 @@
     return rows.filter(r=>!r.detail || retained++ < limit || first.get(r.part+r.mode)===r.id);
   }
 
-  const api = { PACE, inPart, quotas, forms, modeName, paperSize, isPractice, paper, shuffled, display, isOrder, remaining, summarize,
+  const api = { PACE, inPart, quotas, forms, goal, hard, route, modeName, paperSize, isPractice, paper, shuffled, display, isOrder, remaining, summarize,
     foundationTarget, transferTarget, priorities, assignments, lessonSet, drill, targets, reached, history,
     paceRows, languageLabel, languageTrials };
   if (typeof module !== 'undefined') module.exports = api;

@@ -22,7 +22,7 @@
     '5A4':['N5'],'5A6':['N7'],'5A7':['N7'],'5A8':['N5'],'5A9':['N5'],'5B2':['N5','N8'],'5B4':['N5'],'5B6':['N7'],
   };
   const SET=7,EACH=2;
-  const cost={primer:6,read:14,sprint:60,review:n=>n*EACH,items:n=>n*EACH};
+  const cost={primer:6,read:20,sprint:60,review:n=>n*EACH,items:n=>n*EACH};
   // Coaching thresholds. None of them predicts an official score.
   const rule={first:7,firstPct:70,set:5,cap:14,recent:10,known:8,pass:80,sprint:18,strong:20};
 
@@ -144,9 +144,9 @@
     const joined=probe&&(good>=2||sprints.length>=4);
     const papers=K.evidence(C,p);
     // After a failed sitting only papers taken since then count. Someone with
-    // a single unused form left cannot be asked for two.
-    const target=Math.max(1,Math.min(2,papers.eligible+papers.unseen.length));
-    let ready=papers.eligible>=(since?target:2),spare=null;
+    // one or two unused forms left cannot be asked for three.
+    const target=Math.max(1,Math.min(E.goal,papers.eligible+papers.unseen.length));
+    let ready=papers.eligible>=(since?target:E.goal),spare=null;
     if(!ready&&!papers.unseen.length&&papers.reports.length){
       const recent=papers.reports.slice().sort((a,b)=>b.date.localeCompare(a.date)||
         String(b.id).localeCompare(String(a.id),'en',{numeric:true}))[0];
@@ -158,7 +158,7 @@
       ready=!sections.length&&strong>=2;
     }
     const step=!primed&&!list.some(m=>m.topics.some(t=>t.read))?0:!learned?1:!joined?2:!ready?3:4;
-    return {...info,p,mods:list,history,learned,probe,sprints,good,joined,papers,target:since?target:2,ready,spare,stage:step};
+    return {...info,p,mods:list,history,learned,probe,sprints,good,joined,papers,target:since?target:E.goal,ready,spare,stage:step};
   }
 
   function schedule(C,today){
@@ -314,7 +314,7 @@
       // With every form opened but none finished, one is taken again.
       const x=rested&&live.find(x=>x.stage===3&&(x.papers.unseen.length?x.left===null:!x.papers.reports.length)&&
         since(lastTest(full))>=5);
-      return x?{type:'paper',part:x.k,mode:x.papers.unseen[0]||E.forms[0]}:null;
+      return x?{type:'paper',part:x.k,mode:x.papers.unseen[0]||E.route[0]}:null;
     }
     // Read a paper's report on the next day of study, once. The report page
     // leaves a mark in memory only, so no progress is written.

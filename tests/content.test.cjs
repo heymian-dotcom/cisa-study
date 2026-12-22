@@ -48,7 +48,7 @@ test('Every question has a permanent id, four distinct options and eight explana
 
 test('Papers are complete and sealed from practice',()=>{
   const n=f=>QUESTIONS.filter(q=>q.form===f).length;
-  assert.deepEqual(['T','A','B','C'].map(n),[60,150,150,150]);
+  assert.deepEqual(['T','A','B','C','D','E'].map(n),[60,150,150,150,150,150]);
   for(const t of TOPICS)assert.ok(t.questionIds.length>=12&&t.testIds.length>=7,t.id);
   assert.ok(EXAM.questionIds.every(id=>!Q_MAP[id].form));
 });

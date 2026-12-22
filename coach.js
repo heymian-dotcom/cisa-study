@@ -23,7 +23,7 @@ window.StudyCoach = (() => {
       <p>适用于 2024 年 8 月 1 日起生效的考纲。模拟卷按官方领域比例出题：领域 1 至 5 各 27、27、18、39、39 题，每题平均 96 秒。同一领域内 A、B 两个模块的分配由本站拟定。诊断每个考点 1 题，用来找盲点。短练优先选没见过的题。</p>
       <p>题目由本站独立编写。ISACA 把原始分换算至 200 至 800 分，450 分为合格。本站没有官方换算表，因此只报告答对比例，不推算真题重合率或通过概率。</p>
       <p>先试遍每个学习要点，每个考点做至少 ${Exam.foundationTarget} 道不同的题。答错、未答或没把握后，先复习，再用 ${Exam.transferTarget} 道没见过的同考点题检验能否独立答对。</p>
-      <p>本站建议的全卷目标为两套不同的试卷首次限时作答各达 80%，每个领域各达 70%，并答完所有题。猜对计入实际正确率，但不计入上述目标。做过的题和放弃前看过的题不算新题，重考不会覆盖首次表现。</p>
+      <p>本站建议的全卷目标为三套不同的试卷首次限时作答各达 80%，其中至少一套是较难的 D 或 E 卷，每个领域各达 70%，并答完所有题。猜对计入实际正确率，但不计入上述目标。做过的题和放弃前看过的题不算新题，重考不会覆盖首次表现。</p>
       <p>计时中的试卷只在本机恢复，关闭页面不会暂停计时。建议考前用准备参加考试的语言做完整模拟。</p>
       <div class="row">${sources.map(([url,name]) => `<a class="btn sm" href="${url}" target="_blank" rel="noopener noreferrer">${name} ↗</a>`).join('')}</div>
     </details>`;
@@ -126,7 +126,7 @@ window.StudyCoach = (() => {
     const open=weak.filter(r=>r.open).length,part=focus(C);
     el.innerHTML=`
       <section class="card evidence">
-        <div class="row between"><h2>自测记录</h2><span class="badge pri">首次全卷达标 ${met} 套 · 目标 2 套</span></div>
+        <div class="row between"><h2>自测记录</h2><span class="badge pri">首次全卷达标 ${met} 套 · 目标 ${Exam.goal} 套</span></div>
         <div class="signals overview">
           <div>练满 ${Exam.foundationTarget} 题的考点<b>${done} / ${ranks.length}</b><small>${open} 个待复习 · ${weak.length-open} 个待验证</small></div>
           <div>新题首次有把握答对<b>${pct(firstOK,firstStats.length)}</b><small>${firstOK} / ${firstStats.length} 题</small></div>

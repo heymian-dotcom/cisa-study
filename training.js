@@ -162,7 +162,7 @@ window.installTraining = function(C) {
     el.innerHTML = `
       <div class="fade-in stack training-page">
         <div class="board-title">
-          <div><span class="eyebrow">${practice?'每组 7 题 · 作答后看解析':'交卷后查看解析 · 三套独立整卷'}</span>
+          <div><span class="eyebrow">${practice?'每组 7 题 · 作答后看解析':'交卷后查看解析 · 五套独立整卷'}</span>
             <h1>${practice?'刷题':'限时模考'}</h1></div>
           ${practice?StudyBoard.selector(setup.part):''}
         </div>
@@ -417,7 +417,9 @@ window.installTraining = function(C) {
       quick:'按领域比例从练习题组卷，练习时间分配。',
       A:'独立新题。建议学完全部模块后再考。',
       B:'题目与 A 卷分开，建议复盘补弱后再考。',
-      C:'第三套独立卷，留给考前最后一次完整自测。'
+      C:'第三套独立卷，隔两周后再考，看成绩稳不稳定。',
+      D:'选项更接近，难度较高。A 至 C 达标后再考。',
+      E:'选项更接近，难度较高。留给考前两周的最后一次自测。'
     };
     return `<section class="card paper-select">
         <div class="line-title">
