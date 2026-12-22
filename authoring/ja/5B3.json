@@ -11,5 +11,11 @@
   {"zh":"CVSS","en":"Common Vulnerability Scoring System (CVSS)","ja":"CVSS（共通脆弱性評価システム）","also":["通用漏洞评分系统"]},
   {"zh":"漏洞的严重程度","also":["技术严重程度"],"en":"Severity","ja":"深刻度","kana":"しんこくど","alt":["重大度"],"note":"IPA 把 CVSS 分为「緊急・重要・警告・注意」等级别。"},
   {"zh":"黑盒","en":"Black-box testing","ja":"ブラックボックステスト"},
-  {"zh":"组件分析","en":"Software composition analysis (SCA)","ja":"ソフトウェア構成分析（SCA）","kana":"ソフトウェアこうせいぶんせき","alt":["ソフトウェアコンポジション解析"]}
+  {"zh":"组件分析","en":"Software composition analysis (SCA)","ja":"ソフトウェア構成分析（SCA）","kana":"ソフトウェアこうせいぶんせき","alt":["ソフトウェアコンポジション解析"]},
+  {"zh":"漏洞管理","en":"Vulnerability management","ja":"脆弱性管理","kana":"ぜいじゃくせいかんり","note":"「脆弱」读「ぜいじゃく」，不读「きじゃく」。"},
+  {"zh":"CVE","en":"Common Vulnerabilities and Exposures (CVE)","ja":"CVE（共通脆弱性識別子）"},
+  {"zh":"扫描端口","en":"Port scanning","ja":"ポートスキャン","also":["端口扫描"]},
+  {"zh":"嗅探器","en":"Packet sniffer","ja":"パケットスニファー","alt":["スニッファー"]},
+  {"zh":"漏洞赏金","en":"Bug bounty program","ja":"脆弱性報奨金制度","kana":"ぜいじゃくせいほうしょうきんせいど","alt":["バグバウンティ","バグ報奨金制度"]},
+  {"zh":"紫队","en":"Purple team","ja":"パープルチーム","note":"防守方叫「ブルーチーム」。"}
  ]}

@@ -9,5 +9,11 @@
   {"zh":"松耦合","en":"Loose coupling","ja":"疎結合","kana":"そけつごう"},
   {"zh":"当前架构","en":"Current architecture","ja":"現行アーキテクチャ","kana":"げんこうアーキテクチャ","alt":["ベースラインアーキテクチャ","As-Isモデル"]},
   {"zh":"路线图","en":"Roadmap","ja":"ロードマップ"},
-  {"zh":"集成","en":"System integration","ja":"システム連携","kana":"システムれんけい","alt":["システム統合"],"note":"系统之间交换数据叫「連携」，合并成一套叫「統合」。"}
+  {"zh":"集成","en":"System integration","ja":"システム連携","kana":"システムれんけい","alt":["システム統合"],"note":"系统之间交换数据叫「連携」，合并成一套叫「統合」。"},
+  {"zh":"应用组合","en":"Application portfolio","ja":"アプリケーションポートフォリオ","note":"逐一盘点系统说「システムの棚卸」（たなおろし）。"},
+  {"zh":"停止条件","local":true,"en":"Stop criteria","ja":"撤退基準","kana":"てったいきじゅん","note":"日企谈新业务和试点时常用。"},
+  {"zh":"技术标准","en":"Technology standards","ja":"技術標準","kana":"ぎじゅつひょうじゅん"},
+  {"zh":"区块链","en":"Blockchain","ja":"ブロックチェーン"},
+  {"zh":"边缘计算","en":"Edge computing","ja":"エッジコンピューティング"},
+  {"zh":"商业智能","en":"Business intelligence (BI)","ja":"BI（ビジネスインテリジェンス）","note":"公司里多说「BIツール」。"}
  ]}

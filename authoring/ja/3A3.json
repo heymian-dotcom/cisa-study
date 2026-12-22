@@ -12,5 +12,13 @@
   {"zh":"敏捷","en":"Agile development","ja":"アジャイル開発","kana":"アジャイルかいはつ"},
   {"zh":"需求","en":"Requirement","ja":"要件","kana":"ようけん","alt":["要求事項"],"note":"「需要」（じゅよう）指市场需求。确定系统需求的阶段叫「要件定義」。"},
   {"zh":"代码复核","en":"Code review","ja":"コードレビュー","alt":["ソースコードレビュー"]},
-  {"zh":"开源组件","en":"Open-source software (OSS)","ja":"OSS（オープンソースソフトウェア）","alt":["オープンソース"],"note":"公司资料里多直接写「OSS」。"}
+  {"zh":"开源组件","en":"Open-source software (OSS)","ja":"OSS（オープンソースソフトウェア）","alt":["オープンソース"],"note":"公司资料里多直接写「OSS」。"},
+  {"zh":"威胁建模","en":"Threat modeling","ja":"脅威モデリング","kana":"きょういモデリング","alt":["脅威分析"]},
+  {"zh":"面向对象开发","en":"Object-oriented development","ja":"オブジェクト指向開発","kana":"オブジェクトしこうかいはつ"},
+  {"zh":"多态性","en":"Polymorphism","ja":"ポリモーフィズム","alt":["多態性"]},
+  {"zh":"面向服务的体系结构","en":"Service-oriented architecture (SOA)","ja":"サービス指向アーキテクチャ","kana":"サービスしこうアーキテクチャ","alt":["サービス指向型アーキテクチャ"],"note":"比起中文的“面向”，日语用「指向」，如「オブジェクト指向」。"},
+  {"zh":"实体关系图","en":"Entity relationship diagram (ERD)","ja":"ER図","kana":"ERず"},
+  {"zh":"设计冻结","en":"Design freeze","ja":"仕様凍結","kana":"しようとうけつ","note":"软件项目多说冻结「仕様」，意思是规格从此定下。"},
+  {"zh":"燃尽图","en":"Burn-down chart","ja":"バーンダウンチャート"},
+  {"zh":"需求定义","en":"Requirements definition","ja":"要件定義","kana":"ようけんていぎ","note":"「要求」是用户提出的希望，「要件」是整理后定下来的条件。"}
  ]}

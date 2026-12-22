@@ -11,5 +11,10 @@
   {"zh":"精确数据匹配","en":"Exact data matching","ja":"完全データ一致（EDM）","kana":"かんぜんデータいっち","alt":["Exact Data Match"],"also":["精确匹配"],"note":"各厂商译法不同，写文件时最好附上 EDM。"},
   {"zh":"文件指纹","en":"Document fingerprinting","ja":"ドキュメントフィンガープリント"},
   {"zh":"DLP 的误报与漏报","en":"False positive and false negative in DLP","ja":"誤検知・検知漏れ","kana":"ごけんち・けんちもれ","alt":["過検知","見逃し"],"also":["误报","漏报"],"note":"「過検知」也指误报，「見逃し」指漏报。"},
-  {"zh":"监控员工通信","en":"Employee monitoring","ja":"従業員のモニタリング","kana":"じゅうぎょういんのモニタリング","alt":["従業者のモニタリング"],"also":["监控员工"],"note":"个人信息保护法用「従業者」，范围较广，包括董事和派遣员工。"}
+  {"zh":"监控员工通信","en":"Employee monitoring","ja":"従業員のモニタリング","kana":"じゅうぎょういんのモニタリング","alt":["従業者のモニタリング"],"also":["监控员工"],"note":"个人信息保护法用「従業者」，范围较广，包括董事和派遣员工。"},
+  {"zh":"提出离职","en":"Notice of resignation","ja":"退職の申し出","kana":"たいしょくのもうしで","note":"仍在职的人写「退職予定者」，离开之后写「退職者」。"},
+  {"zh":"数字水印","en":"Digital watermark","ja":"電子透かし","kana":"でんしすかし","alt":["透かし"]},
+  {"zh":"光学字符识别","en":"Optical character recognition (OCR)","ja":"OCR（光学文字認識）","also":["OCR"]},
+  {"zh":"移动介质控制","en":"Removable media control","ja":"外部記憶媒体の利用制限","kana":"がいぶきおくばいたいのりようせいげん","alt":["USBメモリの利用制限"]},
+  {"zh":"静态数据","en":"Data at rest (stored data)","ja":"保存データ","kana":"ほぞんデータ","alt":["保存状態のデータ","未稼働データ"]}
  ]}

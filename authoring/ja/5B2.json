@@ -15,5 +15,13 @@
   {"zh":"鱼叉式钓鱼","en":"Spear phishing","ja":"標的型攻撃メール","kana":"ひょうてきがたこうげきメール","alt":["スピアフィッシング"]},
   {"zh":"木马","en":"Trojan horse","ja":"トロイの木馬","kana":"トロイのもくば"},
   {"zh":"横向移动","en":"Lateral movement","ja":"ラテラルムーブメント","alt":["横展開","侵入拡大"],"note":"日常工作里的「横展開」指把好做法或整改推广到其他部门。"},
-  {"zh":"供应链攻击","en":"Supply chain attack","ja":"サプライチェーン攻撃","kana":"サプライチェーンこうげき","note":"在日本也常指先攻入子公司或外包商，再进入总公司。"}
+  {"zh":"供应链攻击","en":"Supply chain attack","ja":"サプライチェーン攻撃","kana":"サプライチェーンこうげき","note":"在日本也常指先攻入子公司或外包商，再进入总公司。"},
+  {"zh":"高级持续性威胁","en":"Advanced persistent threat (APT)","ja":"APT攻撃","kana":"APTこうげき","alt":["持続的標的型攻撃","高度サイバー攻撃"],"note":"公司里常笼统说「標的型攻撃」，范围比 APT 宽。"},
+  {"zh":"指挥与控制","en":"Command and control (C2)","ja":"C&Cサーバー","alt":["C2サーバー"],"note":"日文多直接指发出命令的服务器。"},
+  {"zh":"内部威胁","en":"Insider threat","ja":"内部不正","kana":"ないぶふせい","alt":["内部脅威"],"note":"IPA 发布有「組織における内部不正防止ガイドライン」。"},
+  {"zh":"窃听","en":"Eavesdropping","ja":"盗聴","kana":"とうちょう"},
+  {"zh":"冒充","en":"Masquerading","ja":"なりすまし","note":"冒用他人账户、邮件或身份都可用这个词。"},
+  {"zh":"键盘记录器","en":"Keylogger","ja":"キーロガー"},
+  {"zh":"水坑攻击","en":"Watering hole attack","ja":"水飲み場型攻撃","kana":"みずのみばがたこうげき","alt":["水飲み場攻撃"]},
+  {"zh":"色拉米技术","en":"Salami technique","ja":"サラミ法","kana":"サラミほう","alt":["サラミ技術","サラミ・テクニック"]}
  ]}

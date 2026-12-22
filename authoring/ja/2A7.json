@@ -12,5 +12,12 @@
   {"zh":"保留期","en":"Retention period","ja":"保存期間","kana":"ほぞんきかん","alt":["保管期間"],"note":"日文的「保留」（ほりゅう）是暂缓决定的意思，不能用来写保存期限。"},
   {"zh":"销毁证明","en":"Certificate of destruction","ja":"廃棄証明書","kana":"はいきしょうめいしょ","alt":["データ消去証明書"]},
   {"zh":"数据清单","en":"Data inventory","ja":"情報資産管理台帳","kana":"じょうほうしさんかんりだいちょう","alt":["情報資産台帳"]},
-  {"zh":"高度机密","en":"Restricted information","ja":"極秘","kana":"ごくひ","note":"日企的密级常分「極秘・秘・社外秘」，「社外秘」大致相当于这里的“内部”。"}
+  {"zh":"高度机密","en":"Restricted information","ja":"極秘","kana":"ごくひ","note":"日企的密级常分「極秘・秘・社外秘」，「社外秘」大致相当于这里的“内部”。"},
+  {"zh":"数据生命周期","en":"Data life cycle","ja":"データライフサイクル"},
+  {"zh":"敏感性","en":"Sensitivity","ja":"機密性","kana":"きみつせい","alt":["機微性"],"note":"日本政府的信息分级按「機密性・完全性・可用性」三项分别评定。"},
+  {"zh":"关键性","en":"Criticality","ja":"重要度","kana":"じゅうようど"},
+  {"zh":"刷卡取件","en":"Pull printing","ja":"留め置き印刷","kana":"とめおきいんさつ","alt":["認証印刷"]},
+  {"zh":"解除保密","en":"Declassification","ja":"機密解除","kana":"きみつかいじょ"},
+  {"zh":"首席数据官","en":"Chief data officer (CDO)","ja":"最高データ責任者（CDO）","kana":"さいこうデータせきにんしゃ","note":"日企的 CDO 也常指「最高デジタル責任者」，要看全称。"},
+  {"zh":"主数据管理","en":"Master data management","ja":"マスターデータ管理（MDM）","kana":"マスターデータかんり","alt":["マスタ管理"],"note":"在公司里登记或修改主数据，常说「マスタ登録」「マスタメンテ」。"}
  ]}

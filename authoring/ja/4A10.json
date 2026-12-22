@@ -11,5 +11,11 @@
   {"zh":"计划维护","also":["计划内维护"],"en":"Planned maintenance","ja":"計画メンテナンス","kana":"けいかくメンテナンス","alt":["計画停止"],"note":"SLA 的稼働率条款常写「計画停止を除く」，指因维护而停机的时间不计入。"},
   {"zh":"停机时间","en":"Downtime","ja":"停止時間","kana":"ていしじかん","alt":["ダウンタイム"]},
   {"zh":"未达标","en":"Missed service level","ja":"SLA未達","kana":"SLAみたつ","alt":["SLA違反"]},
-  {"zh":"标准条款","en":"Standard terms and conditions","ja":"約款","kana":"やっかん","alt":["利用規約"],"note":"云服务在网上公布的条款多叫「利用規約」（りようきやく）。"}
+  {"zh":"标准条款","en":"Standard terms and conditions","ja":"約款","kana":"やっかん","alt":["利用規約"],"note":"云服务在网上公布的条款多叫「利用規約」（りようきやく）。"},
+  {"zh":"服务负责人","en":"Service owner","ja":"サービスオーナー"},
+  {"zh":"服务评审会","en":"Service review meeting","ja":"サービスレビュー会議","kana":"サービスレビューかいぎ","alt":["定例会"],"note":"与外包商每月开的例会多叫「月次定例会」，报告服务水平的实绩。"},
+  {"zh":"服务改进计划","en":"Service improvement plan","ja":"サービス改善計画","kana":"サービスかいぜんけいかく"},
+  {"zh":"服务级别需求","en":"Service level requirements","ja":"サービスレベル要件","kana":"サービスレベルようけん"},
+  {"zh":"支持时段","en":"Support hours","ja":"サポート時間帯","kana":"サポートじかんたい","alt":["対応時間"],"note":"「対応時間」有两个意思，可指支持时段，也可指处理一件事花的时间。"},
+  {"zh":"异常终止","en":"Abnormal termination","ja":"異常終了","kana":"いじょうしゅうりょう","alt":["アベンド"],"note":"「アベンド」来自 abend，大型机的运维人员常说「ジョブがアベンドした」。"}
  ]}

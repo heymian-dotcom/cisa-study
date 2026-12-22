@@ -12,5 +12,11 @@
   {"zh":"单点故障","en":"Single point of failure (SPOF)","ja":"単一障害点（SPOF）","kana":"たんいつしょうがいてん"},
   {"zh":"主备集群","en":"Active-passive cluster","ja":"アクティブ/スタンバイ構成","kana":"アクティブ/スタンバイこうせい","alt":["Act/Sby構成"],"note":"工作的一台叫「現用系」，待命的一台叫「待機系」。"},
   {"zh":"关键业务服务","en":"Critical business service","ja":"重要な業務","kana":"じゅうようなぎょうむ","alt":["重要業務"]},
-  {"zh":"备用路由","en":"Alternative routing","ja":"迂回経路","kana":"うかいけいろ","alt":["代替経路"]}
+  {"zh":"备用路由","en":"Alternative routing","ja":"迂回経路","kana":"うかいけいろ","alt":["代替経路"]},
+  {"zh":"脑裂","en":"Split-brain","ja":"スプリットブレイン"},
+  {"zh":"仲裁","en":"Quorum","ja":"クォーラム","local":true},
+  {"zh":"网络冗余","en":"Network redundancy","ja":"ネットワークの冗長化","kana":"ネットワークのじょうちょうか","alt":["回線の冗長化"]},
+  {"zh":"心跳线","en":"Heartbeat link","ja":"ハートビート回線","kana":"ハートビートかいせん","note":"口头常只说「ハートビート」。"},
+  {"zh":"动态路由","en":"Dynamic routing","ja":"ダイナミックルーティング","alt":["動的ルーティング"]},
+  {"zh":"退出计划","en":"Exit plan","ja":"出口戦略","kana":"でぐちせんりゃく","alt":["エグジットプラン"],"note":"金融机构谈云服务和外包时的说法，指停用供应商时的安排。","local":true}
  ]}

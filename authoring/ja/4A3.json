@@ -12,5 +12,10 @@
   {"zh":"前一作业","en":"Predecessor job","ja":"先行ジョブ","kana":"せんこうジョブ","note":"后一作业叫「後続ジョブ」（こうぞくジョブ）。"},
   {"zh":"重跑","en":"Rerun","ja":"再実行","kana":"さいじっこう","alt":["リラン"],"note":"现场常把从头重跑叫「リラン」，从中断处继续叫「リスタート」。"},
   {"zh":"无人值守运行","en":"Lights-out operation","ja":"無人運用","kana":"むじんうんよう","alt":["無人運転"]},
-  {"zh":"操作手册","en":"Operations manual","ja":"運用手順書","kana":"うんようてじゅんしょ","alt":["運用マニュアル"],"local":true}
+  {"zh":"操作手册","en":"Operations manual","ja":"運用手順書","kana":"うんようてじゅんしょ","alt":["運用マニュアル"],"local":true},
+  {"zh":"操作员","en":"Computer operator","ja":"オペレーター","alt":["運用担当者"],"note":"只负责盯屏幕和按手册操作的人，也叫「監視オペレーター」。"},
+  {"zh":"异常终止","en":"Abnormal end (abend)","ja":"異常終了","kana":"いじょうしゅうりょう","alt":["アベンド"],"note":"现场说「ジョブが落ちた」「ジョブがアベンドした」。"},
+  {"zh":"自动化决策","en":"Automated decision-making","ja":"自動化された意思決定","kana":"じどうかされたいしけってい","alt":["自動意思決定"]},
+  {"zh":"可解释性","en":"Explainability","ja":"説明可能性","kana":"せつめいかのうせい"},
+  {"zh":"事件触发","en":"Event-driven","ja":"イベント駆動","kana":"イベントくどう","alt":["イベントドリブン"]}
  ]}

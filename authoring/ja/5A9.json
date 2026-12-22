@@ -15,5 +15,11 @@
   {"zh":"无线网络","en":"Wireless network","ja":"無線LAN","kana":"むせんLAN","alt":["Wi-Fi"]},
   {"zh":"遗失","en":"Lost device","ja":"紛失","kana":"ふんしつ","alt":["紛失・盗難"],"note":"公司里写「紛失」「紛失届」。向警察报失交的是「遺失届」。"},
   {"zh":"默认密码","en":"Default password","ja":"初期パスワード","kana":"しょきパスワード","alt":["デフォルトパスワード"]},
-  {"zh":"访客网络","en":"Guest network","ja":"ゲスト用Wi-Fi","kana":"ゲストようWi-Fi","alt":["来訪者用Wi-Fi","ゲストネットワーク"],"also":["访客无线网络"]}
+  {"zh":"访客网络","en":"Guest network","ja":"ゲスト用Wi-Fi","kana":"ゲストようWi-Fi","alt":["来訪者用Wi-Fi","ゲストネットワーク"],"also":["访客无线网络"]},
+  {"zh":"现场勘测","en":"Wireless site survey","ja":"電波調査","kana":"でんぱちょうさ","alt":["サイトサーベイ"]},
+  {"zh":"无线入侵防御系统","en":"Wireless intrusion prevention system (WIPS)","ja":"無線侵入防止システム（WIPS）","kana":"むせんしんにゅうぼうしシステム","also":["WIPS"]},
+  {"zh":"手机热点","en":"Tethering","ja":"テザリング"},
+  {"zh":"运营技术","en":"Operational technology (OT)","ja":"OT（制御・運用技術）","note":"公司里更常说「制御系」，与办公用的「情報系」相对。"},
+  {"zh":"工业控制系统","en":"Industrial control system (ICS)","ja":"産業用制御システム（ICS）","kana":"さんぎょうようせいぎょシステム"},
+  {"zh":"网络名称","local":true,"en":"Service set identifier (SSID)","ja":"SSID","note":"常写在会议室墙上的「SSIDとパスワード」就是它。"}
  ]}

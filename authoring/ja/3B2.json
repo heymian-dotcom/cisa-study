@@ -11,5 +11,12 @@
   {"zh":"版本控制","en":"Version control","ja":"バージョン管理","kana":"バージョンかんり","alt":["版管理"]},
   {"zh":"代码库","en":"Code repository","ja":"リポジトリ","alt":["ソースコードリポジトリ"]},
   {"zh":"测试环境","en":"Test environment","ja":"テスト環境","kana":"テストかんきょう","alt":["検証環境"]},
-  {"zh":"参数","en":"Parameter setting","ja":"パラメータ設定","kana":"パラメータせってい","alt":["設定値"]}
+  {"zh":"参数","en":"Parameter setting","ja":"パラメータ設定","kana":"パラメータせってい","alt":["設定値"]},
+  {"zh":"目标代码","en":"Object code","ja":"オブジェクトコード","alt":["オブジェクト・コード"]},
+  {"zh":"编译器","en":"Compiler","ja":"コンパイラ"},
+  {"zh":"程序库","en":"Program library","ja":"プログラムライブラリ","alt":["本番ライブラリ"],"note":"「本番ライブラリ」只指生产库。"},
+  {"zh":"签出和签入","en":"Check-out and check-in","ja":"チェックアウト・チェックイン"},
+  {"zh":"滚动更新","en":"Rolling deployment","ja":"ローリングアップデート"},
+  {"zh":"重大发布","en":"Major release","ja":"メジャーリリース","alt":["メジャーバージョンアップ"]},
+  {"zh":"紧急发布","en":"Emergency release","ja":"緊急リリース","kana":"きんきゅうリリース"}
  ]}

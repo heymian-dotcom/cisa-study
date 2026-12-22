@@ -13,5 +13,11 @@
   {"zh":"建议","en":"Audit recommendation","ja":"改善提案","kana":"かいぜんていあん","alt":["改善提言","改善勧告"],"note":"不要写「建議」，那是审议会等向政府提意见的说法。"},
   {"zh":"审计报告","en":"Audit report","ja":"監査報告書","kana":"かんさほうこくしょ"},
   {"zh":"无保留意见","en":"Unqualified opinion","ja":"無限定適正意見","kana":"むげんていてきせいいけん"},
-  {"zh":"否定意见","en":"Adverse opinion","ja":"不適正意見","kana":"ふてきせいいけん"}
+  {"zh":"否定意见","en":"Adverse opinion","ja":"不適正意見","kana":"ふてきせいいけん"},
+  {"zh":"替代整改措施","en":"Alternative corrective action","ja":"代替的な是正措置","kana":"だいたいてきなぜせいそち","alt":["代替策"]},
+  {"zh":"重大缺陷","en":"Material weakness","ja":"開示すべき重要な不備","kana":"かいじすべきじゅうようなふび","alt":["重要な欠陥"],"note":"J-SOX 用语。2011 年以前和讲美国 SOX 时写「重要な欠陥」。"},
+  {"zh":"重要缺陷","en":"Significant deficiency","ja":"重大な不備","kana":"じゅうだいなふび","alt":["重要な不備"],"note":"美国 SOX 的级别。J-SOX 没有这一级，只分「不備」和「開示すべき重要な不備」。"},
+  {"zh":"后续事项","en":"Subsequent events","ja":"後発事象","kana":"こうはつじしょう"},
+  {"zh":"中期报告","en":"Interim report","ja":"中間報告","kana":"ちゅうかんほうこく"},
+  {"zh":"积极倾听","en":"Active listening","ja":"傾聴","kana":"けいちょう","alt":["アクティブリスニング"]}
  ]}

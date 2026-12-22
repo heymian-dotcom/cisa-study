@@ -12,5 +12,13 @@
   {"zh":"测试数据","en":"Test data","ja":"テストデータ","alt":["テストデータ法"],"note":"作为审计技术时叫「テストデータ法」。"},
   {"zh":"重复付款","en":"Duplicate payment","ja":"二重払い","kana":"にじゅうばらい","alt":["二重支払","重複支払"]},
   {"zh":"只读权限","en":"Read-only access","ja":"参照権限","kana":"さんしょうけんげん","alt":["閲覧権限"],"note":"系统权限里的「参照」是只能查看，不是作为参考。"},
-  {"zh":"生成式 AI","en":"Generative AI","ja":"生成AI","kana":"せいせいAI"}
+  {"zh":"生成式 AI","en":"Generative AI","ja":"生成AI","kana":"せいせいAI"},
+  {"zh":"快照","local":true,"en":"Snapshot technique","ja":"スナップショット法","kana":"スナップショットほう","note":"备份和虚拟机的「スナップショット」是另一回事。"},
+  {"zh":"审计钩","en":"Audit hook","ja":"監査フック","kana":"かんさフック"},
+  {"zh":"跟踪与标记","en":"Tracing and tagging","ja":"トレーシング法","kana":"トレーシングほう","note":"系统监查技术者考试的用语。"},
+  {"zh":"本福特定律","en":"Benford’s law","ja":"ベンフォードの法則","kana":"ベンフォードのほうそく"},
+  {"zh":"离群值","en":"Outlier","ja":"外れ値","kana":"はずれち"},
+  {"zh":"账龄分析","en":"Aging analysis","ja":"年齢調べ","kana":"ねんれいしらべ","alt":["エイジング分析"],"note":"指应收款等的逾期天数。逾期未收的款叫「滞留債権」（たいりゅうさいけん）。"},
+  {"zh":"有监督学习","en":"Supervised learning","ja":"教師あり学習","kana":"きょうしありがくしゅう"},
+  {"zh":"无监督学习","en":"Unsupervised learning","ja":"教師なし学習","kana":"きょうしなしがくしゅう"}
  ]}

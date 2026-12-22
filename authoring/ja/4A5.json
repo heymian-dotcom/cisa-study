@@ -11,5 +11,11 @@
   {"zh":"宏","en":"Macro","ja":"マクロ"},
   {"zh":"公式","en":"Spreadsheet formula","ja":"数式","kana":"すうしき","alt":["計算式"],"note":"日文「公式」多指“正式、官方”，单元格里的公式要说「数式」或「計算式」。"},
   {"zh":"坏账准备","en":"Allowance for doubtful accounts","ja":"貸倒引当金","kana":"かしだおれひきあてきん"},
-  {"zh":"费用报销","en":"Expense claim","ja":"経費精算","kana":"けいひせいさん","note":"「精算」是算清费用，同音的「清算」指了结债务或公司清算。"}
+  {"zh":"费用报销","en":"Expense claim","ja":"経費精算","kana":"けいひせいさん","note":"「精算」是算清费用，同音的「清算」指了结债务或公司清算。"},
+  {"zh":"核对单元格","en":"Check cell","ja":"検算セル","kana":"けんざんセル","alt":["チェックセル"]},
+  {"zh":"自助报表","en":"Self-service reporting","ja":"セルフサービスBI","note":"「BI」读作「ビーアイ」，指商业智能。业务部门自己取数做报表多用这个说法。"},
+  {"zh":"EUC 政策","en":"EUC policy","ja":"EUC管理規程","kana":"EUCかんりきてい","alt":["EUC管理ルール"]},
+  {"zh":"只读版本","en":"Read-only version","ja":"読み取り専用版","kana":"よみとりせんようばん","alt":["閲覧専用版"]},
+  {"zh":"经认证的数据源","en":"Certified data source","ja":"認定データソース","kana":"にんていデータソース","alt":["公認データソース"]},
+  {"zh":"标准配置","en":"Standard build","ja":"標準構成","kana":"ひょうじゅんこうせい"}
  ]}

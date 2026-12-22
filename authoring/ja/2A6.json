@@ -13,5 +13,13 @@
   {"zh":"跨境传输","en":"Cross-border transfer","ja":"越境移転","kana":"えっきょういてん","alt":["外国にある第三者への提供"]},
   {"zh":"敏感个人数据","also":["指纹等敏感数据"],"en":"Sensitive personal data","ja":"要配慮個人情報","kana":"ようはいりょこじんじょうほう","alt":["機微情報"],"note":"法律用语，包括病历、犯罪经历等。用于识别的人脸和指纹数据另属「個人識別符号」。"},
   {"zh":"隐私声明","en":"Privacy notice","ja":"プライバシーポリシー","alt":["個人情報保護方針"]},
-  {"zh":"权利请求","en":"Data subject rights request","ja":"開示等の請求","kana":"かいじとうのせいきゅう","note":"这里的「開示」指让本人查看自己的数据，不是对外披露。"}
+  {"zh":"权利请求","en":"Data subject rights request","ja":"開示等の請求","kana":"かいじとうのせいきゅう","note":"这里的「開示」指让本人查看自己的数据，不是对外披露。"},
+  {"zh":"个人识别信息","also":["PII"],"en":"Personally identifiable information (PII)","ja":"PII（個人識別可能情報）","alt":["個人情報"],"note":"JIS 的隐私标准用 PII 一词。ISACA 的日文直接写「個人情報」。"},
+  {"zh":"数据最小化","en":"Data minimization","ja":"データ最小化","kana":"データさいしょうか"},
+  {"zh":"令牌化","en":"Tokenization","ja":"トークナイゼーション","alt":["トークン化"]},
+  {"zh":"选择加入","en":"Opt-in","ja":"オプトイン"},
+  {"zh":"选择退出","en":"Opt-out","ja":"オプトアウト","note":"日本法律里多指向第三方提供数据的一种程序，本人可以要求停止提供。"},
+  {"zh":"隐私政策","en":"Internal privacy policy","ja":"個人情報保護規程","kana":"こじんじょうほうほごきてい","note":"指公司内部规程。对外公布的「プライバシーポリシー」相当于隐私声明。"},
+  {"zh":"数据处理协议","en":"Data processing agreement","ja":"データ処理契約（DPA）","kana":"データしょりけいやく","alt":["個人情報の取扱いに関する覚書"],"note":"「覚書」读「おぼえがき」，日企常用它补充主合同。"},
+  {"zh":"共同控制者","en":"Joint controllers","ja":"共同管理者","kana":"きょうどうかんりしゃ","note":"GDPR 译文用语。日本法律的「共同利用」是另一种制度。"}
  ]}

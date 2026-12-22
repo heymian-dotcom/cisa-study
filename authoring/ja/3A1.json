@@ -13,5 +13,13 @@
   {"zh":"项目发起人","also":["发起人"],"en":"Project sponsor","ja":"プロジェクトオーナー","alt":["プロジェクトスポンサー"],"note":"日文的「発起人」（ほっきにん）指设立公司的发起人，不用于项目。"},
   {"zh":"时差","en":"Slack","ja":"フロート","alt":["余裕時間"],"note":"日文的「時差」（じさ）指时区之差或错开时间，不指工期余量。"},
   {"zh":"验收","en":"Acceptance of deliverables","ja":"検収","kana":"けんしゅう","alt":["受入"],"note":"「検収」指确认交付物合格并接收，通常是付款的依据。用户测试叫「受入テスト」。"},
-  {"zh":"进度报告","en":"Progress report","ja":"進捗報告","kana":"しんちょくほうこく"}
+  {"zh":"进度报告","en":"Progress report","ja":"進捗報告","kana":"しんちょくほうこく"},
+  {"zh":"计划评审技术","en":"Program evaluation and review technique (PERT)","ja":"PERT図","kana":"PERTず","alt":["アローダイアグラム"],"note":"PERT 读作「パート」。公司里多指画出来的那张网络图。"},
+  {"zh":"关键路径法","en":"Critical path method (CPM)","ja":"クリティカルパス法","kana":"クリティカルパスほう"},
+  {"zh":"甘特图","en":"Gantt chart","ja":"ガントチャート","alt":["線表"],"note":"开发现场也把进度表叫「線表」，读作せんぴょう。"},
+  {"zh":"时间盒","en":"Timebox","ja":"タイムボックス"},
+  {"zh":"赶工","en":"Crashing","ja":"クラッシング"},
+  {"zh":"快速跟进","en":"Fast-tracking","ja":"ファストトラッキング"},
+  {"zh":"问题日志","en":"Project issue log","ja":"課題管理表","kana":"かだいかんりひょう","note":"项目中已经发生、待解决的事项，日语叫「課題」。IT 运维的「問題管理」是另一回事。"},
+  {"zh":"工作包","en":"Work package","ja":"ワークパッケージ"}
  ]}

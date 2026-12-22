@@ -90,6 +90,26 @@
     "CLOUD",
     "PRIVACY"
    ]
+  },
+  {
+   "zh": "上云之前先做哪一步",
+   "en": "Which step comes first before the cloud",
+   "caseZh": "出口贸易公司的 IT 部门已看中一家服务商，准备签约。财务总监问客户资料能否存到国外，没有人答得上来。应先停下来，确认业务目标，盘点并分类数据，查明法律要求，再评估风险。选服务商和谈条款都排在后面。",
+   "caseEn": "The IT department of an export company has picked a cloud provider and is about to sign. The finance director asks whether customer data may be stored abroad, and nobody can answer. The company should stop and confirm the business objective, inventory and classify the data, find out the legal requirements and then assess the risk. Choosing a provider and negotiating terms come later.",
+   "refs": [
+    "CLOUD",
+    "PRIVACY"
+   ]
+  },
+  {
+   "zh": "物理设备看得见，还是要在虚拟层监控",
+   "en": "Visible to physical devices, or monitored at the virtual layer",
+   "caseZh": "分支机构上网的流量经过机房防火墙，现有入侵检测设备就能看到。订单系统和库存系统迁到同一主机后，两者的通信只经过虚拟交换机，机房设备看不到，要在虚拟层部署监控。两台互为后备的服务器也不应落在同一主机。",
+   "caseEn": "Internet traffic from branch offices passes the firewall in the server room, so the existing intrusion detection device sees it. Once the order and inventory systems move onto one host, they communicate only through the virtual switch, out of sight of that device, and monitoring is needed at the virtual layer. Two servers that back each other up should not end up on the same host either.",
+   "refs": [
+    "CLOUD",
+    "ISO27001"
+   ]
   }
  ],
  "lesson": {
@@ -135,7 +155,9 @@
    "An ISO certificate shows that a management system was certified. It does not list test results for each control, so it cannot replace the tests and exceptions in a Type 2 report."
   ],
   "mnemonic": "IaaS 像租空房，家具和门锁自己管。PaaS 像租带家具的房子，只带自己的东西。SaaS 像住酒店，但房卡交给谁仍由客人决定。",
-  "mnemonicEn": "IaaS is like renting an empty apartment, where the furniture and locks are yours to manage. PaaS is a furnished apartment, where you bring only your belongings. SaaS is a hotel, but the guest still decides who gets a key card."
+  "mnemonicEn": "IaaS is like renting an empty apartment, where the furniture and locks are yours to manage. PaaS is a furnished apartment, where you bring only your belongings. SaaS is a hotel, but the guest still decides who gets a key card.",
+  "more": "### 虚拟环境里看不见的地方\n一家报社把 30 台服务器整合到 3 台物理主机上。机房的入侵检测设备忽然安静下来，管理员以为更安全了。真正的原因是，同一主机上的虚拟机由**虚拟交换机**（Virtual switch）相连，它是主机内部用软件做成的交换机。虚拟机之间的流量没有离开主机，外面的防火墙和入侵检测设备都看不到。攻击者攻破其中一台后，可以悄悄转向相邻的虚拟机。\n\n| 审计师检查什么 | 为什么 |\n|---|---|\n| **虚拟层监控** | 要在主机内部部署虚拟防火墙，或把内部流量复制一份送去检查 |\n| **哪些系统同处一台主机** | 对外网站与核心数据库的敏感度不同，没有额外隔离就不应放在一起 |\n| **互为后备的服务器放在哪里** | 若在同一台主机上，主机一停，正本和后备同时停。应分放不同主机，并用集群在别处自动重启 |\n| **热迁移**（Live migration） | 运行中的虚拟机移到另一台主机时，内存内容会经过网络，应走专用或加密的线路 |\n| **模板与多余功能** | 只用经批准并加固的模板，关闭不需要的虚拟设备和主机与虚拟机之间的共享功能 |\n\n### 上云之前先做什么\n主课从合同讲起，合同之前还有几步。考题问最先做什么时，按这个次序判断：\n\n1. **业务目标**：由业务管理层说明为什么要上云，期望得到什么。\n2. **数据盘点与分类**：查清哪些数据和系统会搬过去，有多敏感。\n3. **法律与监管要求**：数据能否离境，要保存多久，监管机构要不要事先知道。\n4. **风险评估**：把可能的损失与风险偏好比较，决定做不做、哪些不做。\n5. **选择服务和部署模式**：IaaS、PaaS 还是 SaaS，公有还是私有。\n6. **尽职调查与签约**：核查服务商的安全、财务和分包商，再谈条款。供应商管理的细节见 2B2。\n7. **迁移与验证**：分批迁移，核对数据完整，并测试退出方案。\n\n个人数据存放在别国时，最先考虑适用的法律。数据所在国的法院或政府，可能依当地法律要求服务商交出数据，服务商总部所在国也可能提出同样要求。这叫**司法管辖**（Jurisdiction），合同条款改变不了。客户自己掌管的密钥能减少服务商交出可读内容的机会，但不能免除法律责任。\n\n### 云端调查与密钥保管\n自己的机房出事，可以扣下硬盘。在云端，客户拿不到硬件，硬盘上还有其他租户的数据，服务商不会整块交出。虚拟机一关闭，内存和临时磁盘里的证据就消失。日志有哪些种类、保留多久，又取决于购买的服务等级。所以准备要做在事前：合同写明服务商如何配合调查、多久内提供哪些记录，客户则预先开启日志，把副本送到独立的账户，并演练怎样保存快照。\n\n云账户里权限最高的**根账户**（Root account）平时应封存，只在紧急时使用。应用程序要取用其他服务时，由运行环境发给**短期凭据**，到期自动失效，好过把长期密钥写进代码。非存不可的密码，放进**密钥保管库**（Secrets vault），由它控制谁能取用并留下记录。\n\n| 加密密钥由谁掌管 | 服务商能否读到数据 | 要付出什么 |\n|---|---|---|\n| **服务商代管** | 技术上可以 | 最省事 |\n| **客户管理，存在服务商的密钥服务里** | 客户可停用密钥、查看使用记录，但运算仍由服务商执行 | 要管好权限和轮换 |\n| **客户自持，上传前已加密** | 不能 | 密钥丢了无人能救，部分云端功能不能用 |\n\n### 虚拟桌面与集中依赖\n**虚拟桌面**（Virtual desktop）让程序和数据留在数据中心，员工的设备只显示画面。这类几乎不存数据的设备叫**瘦客户端**（Thin client）。远程员工或呼叫中心丢失设备，数据也不会跟着丢。代价是依赖集中了：网络中断，或分派桌面的连接服务停止，所有人同时停工。主镜像有漏洞，每个桌面都有。还要限制复制粘贴和本地打印，否则数据仍会流出。\n\n**集中风险**（Concentration risk）是指生产系统、备份和登录服务全在同一家服务商。在另一地区保存副本，应付得了一个地区停运，应付不了服务商倒闭或中止整个合同。关键业务要在这家服务商以外保存可用的数据副本，并备有替代方案。\n\n### 官方中文译法\n| 英文 | 本站 | 官方中文 |\n|---|---|---|\n| Thin client architecture | 瘦客户端 | 瘦（thin）客户端架构 |\n| Third-party reviews | 独立审计报告 | 第三方审查 |\n| Baseline | 基线 | 基准指标（与 Benchmark 同字，要看英文） |",
+  "moreEn": "### What cannot be seen in a virtual environment\nA newspaper consolidates 30 servers onto 3 physical hosts. The intrusion detection device in the server room suddenly goes quiet, and the administrator takes this as a sign of better security. The real reason is that virtual machines on one host are connected by a **virtual switch**, a switch made of software inside the host. Traffic between them never leaves the host, so firewalls and intrusion detection devices outside cannot see it. An attacker who breaks into one machine can move quietly to its neighbors.\n\n| What the auditor checks | Why |\n|---|---|\n| **Monitoring at the virtual layer** | A virtual firewall is needed inside the host, or a copy of internal traffic must be sent out for inspection |\n| **Which systems share a host** | A public website and a core database differ in sensitivity and should not sit together without added isolation |\n| **Where redundant servers are placed** | If both are on one host, primary and standby stop together. Put them on different hosts and use clustering to restart them elsewhere automatically |\n| **Live migration** | When a running virtual machine moves to another host, its memory contents cross the network, so use a dedicated or encrypted line |\n| **Templates and unneeded functions** | Use only approved, hardened templates, and turn off unneeded virtual devices and sharing between host and virtual machine |\n\n### What to do before moving to the cloud\nThe main lesson begins with the contract, but several steps come before it. When a question asks what to do first, use this order:\n\n1. **Business objective**: business management states why it wants the cloud and what it expects to gain.\n2. **Data inventory and classification**: find out which data and systems would move and how sensitive they are.\n3. **Legal and regulatory requirements**: whether data may leave the country, how long it must be kept and whether the regulator must be told beforehand.\n4. **Risk assessment**: compare the possible loss with risk appetite, then decide whether to go ahead and what to leave out.\n5. **Choice of service and deployment model**: IaaS, PaaS or SaaS, and public or private.\n6. **Due diligence and contract**: examine the provider's security, finances and subcontractors, then negotiate terms. Topic 2B2 covers vendor management in detail.\n7. **Migration and verification**: move in batches, check that data is complete and test the exit plan.\n\nWhen personal data will be stored in another country, consider first which laws apply. A court or government in the country where the data sits may order the provider to hand it over under local law, and the country of the provider's head office may do the same. This is **jurisdiction**, and contract terms cannot change it. Keys held by the customer reduce the chance that the provider can hand over readable content, but they do not remove legal duties.\n\n### Investigations and keys in the cloud\nAfter an incident in its own server room, a company can seize the disks. In the cloud the customer cannot reach the hardware, and because other tenants' data is on the same disks, the provider will not hand them over whole. Once a virtual machine is shut down, evidence in memory and on temporary disks is gone. Which logs exist and how long they are kept depends on the service level purchased. Preparation must therefore come first. The contract states how the provider supports an investigation and how soon it supplies which records. The customer turns on logging in advance, sends copies to a separate account and practices preserving snapshots.\n\nThe **root account**, which has the highest rights in a cloud account, should be locked away and used only in emergencies. When an application needs another service, the environment it runs in should issue **short-lived credentials** that expire on their own, which is better than writing permanent keys into code. Passwords that must be stored belong in a **secrets vault**, which controls who can retrieve them and keeps a record.\n\n| Who controls the encryption key | Can the provider read the data | What it costs |\n|---|---|---|\n| **Managed by the provider** | Technically yes | Least effort |\n| **Managed by the customer in the provider's key service** | The customer can disable the key and see its use, but the provider still runs the operations | Rights and rotation must be managed well |\n| **Held by the customer, with data encrypted before upload** | No | Nobody can help if the key is lost, and some cloud functions will not work |\n\n### Virtual desktops and concentrated dependence\nA **virtual desktop** keeps programs and data in the data center, and the employee's device only displays the picture. A device of this kind, which stores almost nothing, is called a **thin client**. If a remote worker or a call center loses a device, no data goes with it. The price is concentrated dependence. If the network fails or the service that assigns desktops stops, everyone stops working at once, and a flaw in the master image is present in every desktop. Copy and paste and local printing also need limits, or data will still get out.\n\n**Concentration risk** here means that production systems, backups and sign-in services all sit with a single provider. A copy in another region copes with a regional outage. It does not cope with a provider that fails or ends the whole contract. For critical business, keep a usable copy of the data outside that provider and have an alternative ready.\n\n### Official Chinese terms\n| English | This site’s Chinese | Official Chinese |\n|---|---|---|\n| Thin client architecture | “Thin client” | “Thin client architecture” |\n| Third-party reviews | “Independent audit report” | “Third-party examination” |\n| Baseline | “Base line” | “Reference indicator.” Benchmark has the same translation, so check the English |"
  },
  "flashcards": [
   {
@@ -179,6 +201,36 @@
    "frontZh": "用户实体补充控制（CUEC）",
    "backZh": "服务商报告假定由客户执行的控制。客户没有执行，就不能完全依赖报告的结论。",
    "backEn": "Controls that a provider's report assumes the customer performs. If the customer does not perform them, the report's conclusions cannot be fully relied on."
+  },
+  {
+   "frontEn": "Virtual switch",
+   "frontZh": "虚拟交换机",
+   "backZh": "主机内部连接各虚拟机的软件交换机。经它往来的流量不离开主机，外部防火墙和 IDS 看不到。",
+   "backEn": "A software switch that connects virtual machines inside a host. Traffic through it never leaves the host, so outside firewalls and IDS cannot see it."
+  },
+  {
+   "frontEn": "Live migration",
+   "frontZh": "热迁移",
+   "backZh": "不停机把虚拟机移到另一台主机。内存内容会经过网络，应走专用或加密的线路。",
+   "backEn": "Moving a running virtual machine to another host. Its memory contents cross the network, so use a dedicated or encrypted line."
+  },
+  {
+   "frontEn": "Jurisdiction over cloud data",
+   "frontZh": "云端数据的司法管辖",
+   "backZh": "数据所在国或服务商所在国的法院和政府，可依当地法律要求交出数据，合同改变不了。",
+   "backEn": "Courts and governments where the data or the provider is located may demand the data under local law. A contract cannot change this."
+  },
+  {
+   "frontEn": "Customer-held key",
+   "frontZh": "客户自持密钥",
+   "backZh": "客户上传前先加密，密钥留在自己手上，服务商读不到数据。密钥丢失就无法恢复。",
+   "backEn": "The customer encrypts before upload and keeps the key, so the provider cannot read the data. If the key is lost, the data cannot be recovered."
+  },
+  {
+   "frontEn": "Virtual desktop",
+   "frontZh": "虚拟桌面",
+   "backZh": "程序和数据留在数据中心，员工设备只显示画面。设备丢失不会带走数据，但所有人都依赖网络和主镜像。",
+   "backEn": "Programs and data stay in the data center and the device shows only the picture. Losing a device loses no data, but everyone depends on the network and the master image."
   }
  ]
 }

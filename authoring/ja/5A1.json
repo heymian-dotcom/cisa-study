@@ -11,5 +11,13 @@
   {"zh":"首席信息安全官","also":["CISO"],"en":"Chief information security officer (CISO)","ja":"最高情報セキュリティ責任者（CISO）","kana":"さいこうじょうほうセキュリティせきにんしゃ","note":"口头多直接说 CISO，读「シーソー」。"},
   {"zh":"信息安全控制","also":["选定安全控制"],"en":"Information security control","ja":"管理策","kana":"かんりさく","alt":["セキュリティ対策"],"note":"JIS Q 27001 写「管理策」，平时说「セキュリティ対策」，内控文件写「統制」。"},
   {"zh":"认证机构","en":"Certification body","ja":"認証機関","kana":"にんしょうきかん","alt":["審査機関"],"note":"认证机构上门检查叫「審査」，不叫「監査」。"},
-  {"zh":"管理评审","en":"Management review","ja":"マネジメントレビュー"}
+  {"zh":"管理评审","en":"Management review","ja":"マネジメントレビュー"},
+  {"zh":"机密性","en":"Confidentiality","ja":"機密性","kana":"きみつせい","note":"「機密性・完全性・可用性」合称「情報セキュリティの三要素」。"},
+  {"zh":"完整性","en":"Integrity","ja":"完全性","kana":"かんぜんせい","note":"检查有没有遗漏的 completeness，日文是「網羅性」。","local":true},
+  {"zh":"真实性","en":"Authenticity","ja":"真正性","kana":"しんせいせい","note":"JIS Q 27000 系列的用词。","local":true},
+  {"zh":"安全管理员","en":"Security administrator","ja":"セキュリティ管理者","kana":"セキュリティかんりしゃ"},
+  {"zh":"安全指导委员会","en":"Security steering committee","ja":"情報セキュリティ委員会","kana":"じょうほうセキュリティいいんかい"},
+  {"zh":"流程所有者","en":"Process owner","ja":"プロセスオーナー","alt":["業務プロセスの責任者"]},
+  {"zh":"通用准则","en":"Common Criteria","ja":"コモンクライテリア（CC）","note":"IPA 运营的「ITセキュリティ評価及び認証制度（JISEC）」采用这套标准。"},
+  {"zh":"加密模块","en":"Cryptographic module","ja":"暗号モジュール","kana":"あんごうモジュール"}
  ]}

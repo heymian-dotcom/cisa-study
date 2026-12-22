@@ -11,5 +11,13 @@
   {"zh":"交叉培训","en":"Cross-training","ja":"多能工化","kana":"たのうこうか","alt":["クロストレーニング"],"note":"「多能工」原是工厂用语，指能做多种工作的人，现在事务部门也用。"},
   {"zh":"费用分摊","also":["分摊成本"],"en":"Cost allocation","ja":"費用の配賦","kana":"ひようのはいふ","alt":["コスト配賦"],"note":"「配賦」与「配布」同音不同字，打字时容易选错。"},
   {"zh":"预算与实际支出","en":"Budget-to-actual comparison","ja":"予実管理","kana":"よじつかんり","alt":["予算実績管理"],"note":"「予実」是「予算」和「実績」的略称，两者之差叫「予実差異」。"},
-  {"zh":"保密协议","en":"Non-disclosure agreement (NDA)","ja":"秘密保持契約（NDA）","kana":"ひみつほじけいやく","alt":["機密保持契約"]}
+  {"zh":"保密协议","en":"Non-disclosure agreement (NDA)","ja":"秘密保持契約（NDA）","kana":"ひみつほじけいやく","alt":["機密保持契約"]},
+  {"zh":"接班计划","en":"Succession planning","ja":"後継者計画","kana":"こうけいしゃけいかく","alt":["サクセッションプラン","後継者育成"]},
+  {"zh":"推荐人核实","en":"Reference check","ja":"リファレンスチェック","alt":["経歴調査"],"note":"ISACA 的日文写「バックグラウンド調査、経歴調査」，与背景调查不分开。"},
+  {"zh":"忠诚保险","en":"Fidelity insurance (bonding)","ja":"身元信用保険","kana":"みもとしんようほけん","note":"日企入职时常要亲友作「身元保証人」，那是个人担保，不是保险。"},
+  {"zh":"行为准则","en":"Code of conduct","ja":"行動規範","kana":"こうどうきはん","alt":["行動基準"]},
+  {"zh":"竞业限制","en":"Noncompete agreement","ja":"競業避止義務","kana":"きょうぎょうひしぎむ","note":"「避止」读「ひし」。相关条款多写在「就業規則」或「誓約書」里。"},
+  {"zh":"离职面谈","en":"Exit interview","ja":"退職面談","kana":"たいしょくめんだん","alt":["退職者面談"]},
+  {"zh":"工时记录","en":"Time reporting","ja":"工数管理","kana":"こうすうかんり","alt":["作業時間の記録"],"note":"项目用时说「工数」。「勤怠」指出勤，两者用途不同。"},
+  {"zh":"组织变革管理","en":"Organizational change management","ja":"チェンジマネジメント","alt":["組織変革管理"],"note":"「変更管理」指系统变更的管理，不能用在这里。"}
  ]}

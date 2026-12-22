@@ -9,5 +9,9 @@
   {"zh":"被审计单位","en":"Auditee","ja":"被監査部門","kana":"ひかんさぶもん","alt":["監査対象部門"]},
   {"zh":"内部评估","en":"Internal quality assessment","ja":"内部評価","kana":"ないぶひょうか"},
   {"zh":"底稿复核","en":"Working paper review","ja":"監査調書のレビュー","kana":"かんさちょうしょのレビュー","alt":["調書の査閲"]},
-  {"zh":"持续专业教育","en":"Continuing professional education (CPE)","ja":"CPE（継続専門教育）","alt":["継続的専門教育"]}
+  {"zh":"持续专业教育","en":"Continuing professional education (CPE)","ja":"CPE（継続専門教育）","alt":["継続的専門教育"]},
+  {"zh":"联合外包","en":"Co-sourcing","ja":"コソーシング","alt":["共同実施"],"note":"把审计工作整体交给外部，说「アウトソーシング」或「外部委託」。"},
+  {"zh":"技能矩阵","en":"Skills matrix","ja":"スキルマップ","alt":["力量管理表","スキルマトリックス"],"note":"制造业的 ISO 9001 文件常写「力量管理表」。"},
+  {"zh":"总结经验教训","en":"Lessons-learned exercise","ja":"振り返り","kana":"ふりかえり","alt":["事後レビュー"],"note":"ISACA 的日文资料写「事後レビュー」。"},
+  {"zh":"年度培训计划","en":"Annual training plan","ja":"年間教育計画","kana":"ねんかんきょういくけいかく","alt":["年間研修計画"]}
  ]}

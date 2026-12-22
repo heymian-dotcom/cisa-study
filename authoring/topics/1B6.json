@@ -89,6 +89,16 @@
     "ITAF1204",
     "ITAF1005"
    ]
+  },
+  {
+   "zh": "长期要用还是偶尔才用的技能",
+   "en": "A skill needed all the time or now and then",
+   "caseZh": "审计计划今后每年都有四个云平台项目，应培训现有人员或招聘。港口的工业控制系统每三年才审计一次，更适合联合外包，由外部专家与内部团队一起做，并在合同里约定传授知识。",
+   "caseEn": "The audit plan has four cloud platform engagements every year from now on, so training or hiring makes sense. The industrial control system at the port is audited only once every three years. Co-sourcing suits it better. Outside experts work with the internal team, and the contract requires them to pass on what they know.",
+   "refs": [
+    "ITAF1006",
+    "ITAF1206"
+   ]
   }
  ],
  "lesson": {
@@ -134,7 +144,9 @@
    "When the team lacks expertise, starting work as usual is wrong. Hiring an expert fills the gap but does not transfer responsibility for the audit."
   ],
   "mnemonic": "报告 3 月 10 日发出，复核 3 月 18 日才签，这份签名保护不了任何人。先看日期，再看签名。",
-  "mnemonicEn": "The report left on March 10 and the reviewer signed on March 18, so the signature protected no one. Look at the date before the signature."
+  "mnemonicEn": "The report left on March 10 and the reviewer signed on March 18, so the signature protected no one. Look at the date before the signature.",
+  "more": "### 审计部门里的三种质量工作\n\n名称相近，看的东西不同。\n\n| 工作 | 看什么 | 什么时候做 | 例子 |\n|---|---|---|---|\n| **质量控制**（Quality control） | 这一份成果对不对 | 项目进行中、报告发出前 | 经理复核底稿，发现样本漏了一个月 |\n| **质量保证**（Quality assurance） | 整套方法是否合适，有没有照做 | 定期，跨多个项目 | 抽查全年的项目，对照准则和手册 |\n| **持续改进**（Continuous improvement） | 下一次怎样做得更好 | 得到检查结果以后 | 修改模板，再看问题有没有减少 |\n\n一个项目复核得再仔细，也只能说明这个项目。要知道整个审计过程是否符合准则，靠跨项目的质量保证评估。由外部独立人员执行或验证时，这种评估最有说服力。\n\n### 怎样评价一个审计过程\n\nCISA 考试要求考生会评价审计过程本身，做法与审计其他流程相同。\n\n1. **定标准**。使用专业准则、审计章程、审计手册和部门目标。\n2. **选项目**。从已完成的审计中取样，涵盖不同的风险、规模和负责人。\n3. **查证据**。逐项看规划、测试、督导、报告和跟进有没有达到标准。\n4. **听意见，看指标**。访谈审计委员会、管理层和被审计单位，再看高风险覆盖率等指标。\n5. **做基准比较**（Benchmarking）。与同类机构比较人手、周期和方法。差距只是线索，要再查原因。\n6. **定行动计划**。每项改进有负责人和日期，下一轮再检查效果。\n\n国际内部审计师协会的准则要求，内部评估的结果至少每年向董事会和高级管理层报告一次。外部评估完成后就要报告。董事会听到的应包括不符合准则的地方和改进计划，不能只有总评。验证自评的人必须来自机构以外，而且没有参与过这次自评。\n\n### 审计技能从哪里来\n\n**技能矩阵**（Skills matrix）是一张表，一边列出审计计划需要的技能，另一边列出每位审计师的水平。空白处就是缺口。只有一个人会的技能也是风险，要安排替补和**接班计划**（Succession planning）。填补缺口有几种来源：\n\n| 来源 | 适合 | 留意 |\n|---|---|---|\n| 培训现有人员 | 长期要用，而且有时间准备 | 要排进年度培训计划并留出预算 |\n| 招聘 | 每年都要用的核心技能 | 固定成本高，用不满就浪费 |\n| 从业务或 IT 部门轮岗 | 需要熟悉业务的人 | 不能审计自己不久前负责的工作 |\n| **联合外包**（Co-sourcing），外部专家与内部团队一起做 | 专门、少用或急需的技能 | 合同要写明怎样把知识教给内部团队，结论仍由审计部门负责 |\n\n三年才用一次的专门技能，最合适联合外包。专门招聘一个人，大部分时间用不上。现在就培训，三年后所学已经过时。若把审计工作整体交给外部，叫外包（Outsourcing），机构仍要指定内部负责人监督质量。审计工具的购买、许可和培训费用，也要列入审计预算。\n\nCISA 持证人有两项学时要求，都要达到：每年至少 20 学时，三年合计至少 120 学时。每年只做 20 学时，三年才 60，并不够。从 2027 年 1 月 1 日起，120 学时中至少 90 学时要与考试大纲的内容有关，其余最多 30 学时可以是领导力等其他专业发展。\n\n### 审计结束后总结经验\n\n**总结经验教训**（Lessons-learned exercise）在项目刚结束、大家还记得细节时进行。审计团队和经理参加，也可以请被审计单位提供意见。会上记录哪些做法有效、哪里耽误了、原因是什么、由谁改变什么。它的主要好处是让以后的审计做得更好，不用来追究个人，也不用来修改已经发出的报告。\n\n例如取数权限晚到两周，就把申请权限加进规划清单。发现某个系统的风险比预想高，就调整下一年的审计计划。只写会议纪要而没有改动清单、模板或计划，等于没有做。\n\n### 官方中文译法\n\n| 英文 | 本站 | 官方中文 |\n|---|---|---|\n| Benchmark | 基准比较 | 基准指标。基线（Baseline）也用这个译名，要看英文 |\n| Assurance | 保证 | 鉴证。质量保证（Quality assurance）的译名则与本站相同 |",
+  "moreEn": "### Three kinds of quality work inside the audit function\n\nThe names are similar, but each looks at something different.\n\n| Work | What it looks at | When | Example |\n|---|---|---|---|\n| **Quality control** | Whether this piece of work is right | During the engagement and before the report goes out | The manager reviews working papers and finds that the sample left out a month |\n| **Quality assurance** | Whether the whole method is suitable and followed | Periodically, across engagements | A sample of the year’s engagements is compared with the standards and the manual |\n| **Continuous improvement** | How to do better next time | After results are known | The template is changed and later checks show whether the problem has become rarer |\n\nHowever careful the review of one engagement, it speaks only for that engagement. To learn whether the audit process as a whole meets the standards, look to a quality assurance assessment across engagements. It is most convincing when independent outsiders perform or validate it.\n\n### How to evaluate an audit process\n\nThe CISA exam expects candidates to evaluate the audit process itself. The approach is the same as for auditing any other process.\n\n1. **Set the criteria.** Use professional standards, the audit charter, the audit manual and the goals of the function.\n2. **Select engagements.** Sample completed audits with different risks, sizes and people in charge.\n3. **Examine evidence.** See whether planning, testing, supervision, reporting and follow-up met the criteria.\n4. **Gather views and measures.** Interview the audit committee, management and audited units, and look at measures such as coverage of high-risk areas.\n5. **Benchmark.** Compare staffing, cycle time and methods with similar organizations. A difference is only a clue, and its reason has to be found.\n6. **Agree on an action plan.** Give each improvement an owner and a date, and check the effect in the next round.\n\nUnder the standards of The Institute of Internal Auditors, the results of internal assessments go to the board and senior management at least once a year. Results of an external assessment are reported when it is complete. The board should hear about nonconformance and the improvement plan, and an overall score is not enough. Whoever validates a self-assessment must come from outside the organization and must have had no part in performing it.\n\n### Where audit skills come from\n\nA **skills matrix** is a table that sets the skills required by the audit plan against the level of each auditor. Blanks are gaps. A skill held by only one person is a risk as well and calls for a backup and **succession planning**. Gaps can be filled from several sources:\n\n| Source | When it fits | Watch for |\n|---|---|---|\n| Training current staff | The skill is needed for years and there is time to prepare | It needs a place in the annual training plan and a budget |\n| Hiring | A core skill used every year | Fixed cost is high and wasted if the skill is not fully used |\n| Rotation from the business or IT | People who know the operations are needed | They cannot audit work they were responsible for recently |\n| **Co-sourcing**, in which outside experts work with the internal team | Specialist, rarely used or urgent skills | The contract should say how knowledge passes to the internal team, and the audit function still owns the conclusion |\n\nFor a specialist skill needed once every three years, co-sourcing is usually the most suitable. A new employee would be idle in that field most of the time, and training given now would be outdated by then. Handing over the whole audit function is outsourcing, and the organization still has to name someone inside to oversee its quality. The cost of buying, licensing and learning audit tools belongs in the audit budget as well.\n\nCISA holders have two requirements for continuing education and must meet both. They need at least 20 hours each year and at least 120 hours over three years. Doing only 20 a year gives 60, which is not enough. From January 1, 2027, at least 90 of the 120 hours must relate to the exam content outline. Up to 30 may be other professional development, such as leadership.\n\n### Learning lessons after an audit\n\nA **lessons-learned exercise** takes place soon after an engagement ends, while people still remember the details. The audit team and its manager attend, and the audited unit may be asked for its views. The meeting records what worked, what caused delay, why it happened and who will change what. Its main benefit is that later audits are done better. It does not assign blame or rewrite a report that has been issued.\n\nIf access to data came two weeks late, for example, add the access request to the planning checklist. If a system proved riskier than expected, adjust next year’s audit plan. Minutes that lead to no change in a checklist, template or plan are of little use.\n\n### Official Chinese terms\n\n| English | Chinese on this site, literally | Official Chinese, literally |\n|---|---|---|\n| Benchmark | “Comparison with a reference” | “Reference indicator.” Baseline has the same translation, so check the English |\n| Assurance | “Guarantee” | “Attesting.” Quality assurance, however, has the same name as on this site |"
  },
  "flashcards": [
   {
@@ -172,6 +184,30 @@
    "frontZh": "技能缺口分析",
    "backZh": "比较审计计划所需技能与团队现有技能，决定要培训、招聘还是聘请专家。",
    "backEn": "Comparing the skills the audit plan needs with those the team has, to decide on training, hiring or outside experts."
+  },
+  {
+   "frontEn": "Co-sourcing",
+   "frontZh": "联合外包",
+   "backZh": "外部专家与内部审计团队一起执行项目，适合少用或专门的技能。结论仍由审计部门负责。",
+   "backEn": "Outside experts carry out engagements together with the internal audit team. It suits rare or specialist skills, and the audit function still owns the conclusion."
+  },
+  {
+   "frontEn": "Skills matrix",
+   "frontZh": "技能矩阵",
+   "backZh": "把所需技能与每位审计师的水平列在一张表上，显示缺口和只有一个人会的技能。",
+   "backEn": "A table of required skills against each auditor’s level. It shows gaps and skills held by only one person."
+  },
+  {
+   "frontEn": "Lessons-learned exercise",
+   "frontZh": "总结经验教训",
+   "backZh": "项目结束后不久，团队找出有效做法和问题，并据此修改清单、模板或计划。",
+   "backEn": "Soon after an engagement, the team identifies what worked and what did not and changes checklists, templates or plans accordingly."
+  },
+  {
+   "frontEn": "CISA continuing education requirement",
+   "frontZh": "CISA 持续教育要求",
+   "backZh": "每年至少 20 学时，三年合计至少 120 学时。从 2027 年起，其中至少 90 学时要与考试大纲有关。",
+   "backEn": "At least 20 hours each year and 120 over three years. From 2027, at least 90 of them must relate to the exam content outline."
   }
  ]
 }

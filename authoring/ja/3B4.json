@@ -9,5 +9,11 @@
   {"zh":"移交","en":"Handover to operations","ja":"運用引継ぎ","kana":"うんようひきつぎ","alt":["運用移管"],"note":"一般的工作交接叫「引継ぎ」，也写「引き継ぎ」。"},
   {"zh":"运维","en":"Operations and maintenance","ja":"運用保守","kana":"うんようほしゅ","alt":["運用・保守"]},
   {"zh":"差距","en":"Variance between plan and actual","ja":"予実差異","kana":"よじつさい","alt":["計画と実績の差異"],"note":"「予実」是「予算と実績」的简称，读「よじつ」。"},
-  {"zh":"回顾","en":"Retrospective","ja":"振り返り","kana":"ふりかえり","alt":["レトロスペクティブ"]}
+  {"zh":"回顾","en":"Retrospective","ja":"振り返り","kana":"ふりかえり","alt":["レトロスペクティブ"]},
+  {"zh":"稳定期","en":"Stabilization period","ja":"ハイパーケア期間","kana":"ハイパーケアきかん","alt":["安定化期間"]},
+  {"zh":"保修期","en":"Warranty","ja":"保証期間","kana":"ほしょうきかん","alt":["契約不適合責任期間"],"note":"开发合同里的「瑕疵担保責任」自 2020 年民法修订后改称「契約不適合責任」。"},
+  {"zh":"退出标准","en":"Exit criteria","ja":"終了基準","kana":"しゅうりょうきじゅん","alt":["完了基準"]},
+  {"zh":"项目群","en":"Program (group of related projects)","ja":"プログラム","note":"与“程序”同一个词，看上下文。管理项目群叫「プログラムマネジメント」。"},
+  {"zh":"开发过程","en":"Development process","ja":"開発プロセス","kana":"かいはつプロセス"},
+  {"zh":"变更申请","en":"Change request","ja":"変更依頼","kana":"へんこういらい","alt":["変更要求","改修依頼"],"note":"ISACA 日文写「プログラム変更依頼」。"}
  ]}

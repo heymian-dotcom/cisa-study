@@ -12,5 +12,12 @@
   {"zh":"原件","en":"Original evidence","ja":"原本","kana":"げんぽん","alt":["オリジナル"],"note":"日文「原本」指原件，没有中文“本来”的意思。复印件叫「写し」。","also":["原盘"]},
   {"zh":"时间线","en":"Evidence timeline","ja":"タイムライン","alt":["時系列"],"note":"调查报告里多写「時系列」，读「じけいれつ」。"},
   {"zh":"篡改","en":"Evidence tampering","ja":"改ざん","kana":"かいざん"},
-  {"zh":"疑似违法行为","en":"Suspected illegal act","ja":"違法行為の疑い","kana":"いほうこういのうたがい","alt":["不正の疑い"]}
+  {"zh":"疑似违法行为","en":"Suspected illegal act","ja":"違法行為の疑い","kana":"いほうこういのうたがい","alt":["不正の疑い"]},
+  {"zh":"可采性","en":"Admissibility of evidence","ja":"証拠能力","kana":"しょうこのうりょく","note":"能否作为证据是「証拠能力」，说服力大小是「証明力」。"},
+  {"zh":"电子证据开示","en":"E-discovery","ja":"eディスカバリー","alt":["電子情報開示","電子証拠開示"],"note":"日企多因美国诉讼而接触这个词。"},
+  {"zh":"间接证据","en":"Circumstantial evidence","ja":"状況証拠","kana":"じょうきょうしょうこ","alt":["間接証拠"]},
+  {"zh":"佐证","en":"Corroborating evidence","ja":"裏付け証拠","kana":"うらづけしょうこ","alt":["補強証拠"],"note":"审计中常说「裏付けを取る」，即查证核实。"},
+  {"zh":"传闻证据","en":"Hearsay evidence","ja":"伝聞証拠","kana":"でんぶんしょうこ"},
+  {"zh":"内存转储","en":"Memory dump","ja":"メモリダンプ"},
+  {"zh":"反取证","en":"Anti-forensics","ja":"アンチフォレンジック","alt":["証拠隠滅"],"note":"「証拠隠滅」泛指毁灭证据，不限于电子数据。"}
  ]}

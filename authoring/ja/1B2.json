@@ -11,5 +11,11 @@
   {"zh":"样本量","en":"Sample size","ja":"サンプル件数","kana":"サンプルけんすう","alt":["サンプル数","サンプルサイズ"],"note":"J-SOX 实施基准举例，日常反复发生的交易至少抽 25 件。"},
   {"zh":"统计抽样","en":"Statistical sampling","ja":"統計的サンプリング","kana":"とうけいてきサンプリング"},
   {"zh":"非统计抽样","also":["判断抽样"],"en":"Nonstatistical sampling","ja":"非統計的サンプリング","kana":"ひとうけいてきサンプリング","note":"抽查统称「試査」（しさ），全部检查叫「精査」（せいさ）。"},
-  {"zh":"置信水平","en":"Confidence level","ja":"信頼度","kana":"しんらいど","alt":["信頼水準"]}
+  {"zh":"置信水平","en":"Confidence level","ja":"信頼度","kana":"しんらいど","alt":["信頼水準"]},
+  {"zh":"置信系数","en":"Confidence coefficient","ja":"信頼係数","kana":"しんらいけいすう"},
+  {"zh":"精确度","en":"Precision","ja":"精度","kana":"せいど"},
+  {"zh":"系统抽样","also":["间隔抽样"],"en":"Systematic sampling","ja":"系統的抽出法","kana":"けいとうてきちゅうしゅつほう","alt":["系統サンプリング","間隔サンプリング"],"note":"与 IT 系统无关，日文写「系統」，不写「システム」。"},
+  {"zh":"随机选样","en":"Random selection","ja":"無作為抽出","kana":"むさくいちゅうしゅつ","alt":["ランダムサンプリング"]},
+  {"zh":"货币单元抽样","en":"Monetary unit sampling","ja":"金額単位サンプリング","kana":"きんがくたんいサンプリング","alt":["金額単位抽出法","金額ユニット・サンプリング"]},
+  {"zh":"标准差","en":"Standard deviation","ja":"標準偏差","kana":"ひょうじゅんへんさ"}
  ]}

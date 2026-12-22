@@ -89,6 +89,25 @@
     "CLOUD",
     "EA"
    ]
+  },
+  {
+   "zh": "先评估试点还是直接推广",
+   "en": "Assess and pilot or roll out at once",
+   "caseZh": "物流公司的总经理看到同行用无人机送货，要求下季度全线启用。稳妥的做法是先写明要解决什么问题，评估安全、法规和员工技能，再选一条路线试三个月，并事先定好出现几次失误就停止。直接推广，等于拿全部客户做试验。",
+   "caseEn": "The head of a logistics company sees competitors delivering by drone and wants every route to use them next quarter. A sounder way is to state the problem to be solved, assess safety, regulation and staff skills and then try one route for three months, with a preset number of failures at which the trial stops. Rolling out at once turns all customers into test subjects.",
+   "refs": [
+    "EA",
+    "COBIT"
+   ]
+  },
+  {
+   "zh": "投资、保留、迁移还是退役",
+   "en": "Invest, retain, migrate or retire",
+   "caseZh": "连锁药房审阅旧系统。处方系统每天都要用，但平台下一年停止支持，应迁移。旧积分系统几乎没有人用，修改又很贵，应退役。两套系统都运行稳定，只看故障次数，会误以为什么都不用做。",
+   "caseEn": "A pharmacy chain reviews its older systems. The prescription system is used every day, but support for its platform ends next year, so it should migrate. The old loyalty system has hardly any users and is expensive to change, so it should retire. Both run without faults. Anyone who looks only at the number of failures would think that nothing needs to be done.",
+   "refs": [
+    "EA"
+   ]
   }
  ],
  "lesson": {
@@ -134,7 +153,9 @@
    "When you see lowest purchase cost, think of integration, maintenance, exit and security costs, and compare the total."
   ],
   "mnemonic": "Zachman 像一张检查表，告诉你漏画了什么。TOGAF 像一份施工步骤，告诉你下一步做什么。",
-  "mnemonicEn": "Zachman is like a checklist that shows what has not been drawn. TOGAF is like a set of building steps that tells you what to do next."
+  "mnemonicEn": "Zachman is like a checklist that shows what has not been drawn. TOGAF is like a set of building steps that tells you what to do next.",
+  "more": "### 采用新兴技术之前怎样把关\n\n**新兴技术**（Emerging technology）变化快，成功经验少。管理层急着采用时，先问它解决什么业务问题，再按次序走：\n\n1. 留意新技术，把候选项目登记下来。\n2. 写业务论证，说明需要和预期效益。\n3. 评估风险，包括安全、法律、员工技能、供应商是否成熟、能否配合目标架构。\n4. 事先定好停止条件（Stop criteria），例如错误率超过 5% 就停。\n5. 小规模**试点**（Pilot），限定用户、数据和时间。\n6. 由有权限的人批准推广，之后继续监控。\n\n首先要做的是确认业务需要并评估风险。最大的风险，常常是没有评估就全面使用，出了问题又没有人懂得处理。没有事先写好停止条件，花了钱的试点很难叫停。\n\n| 技术 | 用来做什么 | 特有的风险 |\n|---|---|---|\n| **区块链**（Blockchain） | 几方共用一份很难改写的账本 | 错误记录难以更正，私钥丢了无法找回，自动执行的合约程序可能有漏洞 |\n| **物联网**（IoT） | 设备自动采集数据 | 数量多，常用默认密码，很少更新 |\n| **边缘计算**（Edge computing） | 在靠近数据的地方处理 | 设备分散，难保管和更新 |\n| **生成式 AI**（Generative AI） | 生成文字、代码和图像 | 内容可能是编造的，输入的数据可能外泄，版权不清 |\n\n### 定期审阅已有的系统\n\n架构审查管的是新项目，用了多年的系统也要看。除了每年一次，业务战略改变、并购、新法规或厂商停止支持时都要审阅。最好的办法是列出全部系统，与业务负责人一起把每套系统对应到业务目标。系统运行稳定，不能证明它仍支持目标。\n\n**应用组合审阅**（Application portfolio review）按业务价值和技术状况决定去留：\n\n| 业务价值 | 技术状况 | 处理 |\n|---|---|---|\n| 高 | 好 | 投资，继续发展 |\n| 高 | 差 | 迁移到新平台 |\n| 低 | 好 | 保留，不再加钱 |\n| 低 | 差 | 退役 |\n\n审阅还要找出功能重复的系统和不再受支持的平台。审计师报告差距，管理层和架构委员会决定处理办法并写入路线图。\n\n### 没有架构和技术标准会怎样\n\n题目里的 as-is 指当前架构，to-be 指目标架构。两者都没有时，各部门单独采购，系统互不兼容，同一客户在几处有不同资料，接口费用越来越高，安全要求有的系统有、有的没有。这些现象的共同根源，多半是缺少统一的架构和数据标准。只要求员工小心录入，解决不了。\n\n**技术标准**（Technology standards）清单给每项技术标明阶段：新兴（只准试用）、核准（新项目可用）、限制（只维持旧系统）、淘汰（按期停用）。架构委员会据此审查项目。各项目随意选平台，维护、补丁和人才都会分散，委员会也没有依据说不。\n\n### 系统怎样连接\n\n| 方式 | 做法 | 留意 |\n|---|---|---|\n| **点对点**（Point-to-point） | 每两套系统之间各写一个接口 | 系统一多就难维护，10 套系统全部互连要 45 个接口 |\n| **中间件**（Middleware） | 系统都连到中间层，由它转送 | 中间层故障会影响全部系统 |\n| **面向服务的体系结构**（SOA） | 把“查客户”等功能做成共用服务 | 谁负责服务，每次调用有没有核实身份 |\n| **微服务**（Microservices）加 API 网关 | 拆成许多独立的小服务，由统一入口接收请求 | 数量多，监控和日志更复杂 |\n\n服务化的主要好处是功能可以重用，业务改变时容易调整。新增的风险是一项共用服务出错，许多系统同时受影响。\n\n### 报表数据和安全也要有架构\n\n日常交易存在业务数据库，经过**抽取、转换和载入**（Extract, transform and load, ETL）进入数据仓库，再由**商业智能**（Business intelligence, BI）工具做成报表。数据仓库、数据集市和数据湖的区别见 4A11。报表与源系统不符时，先查抽取和转换这一步，核对两边的笔数和金额。例如转换时把美元和港元直接相加，源系统没有错，报表却是错的。\n\n**安全架构**（Security architecture）贯穿业务、数据、应用和技术四层。它先把网络和系统分成不同的安全区域，再提供统一的身份认证和日志服务，并规定共同的设计原则，例如没有明确允许的一律拒绝，只给必要的权限，一层失效还有另一层。新系统直接接入这些服务，比每个项目自己设计安全更一致。\n\n### 官方中文译法\n\n| 英文 | 本站 | 官方中文 |\n|---|---|---|\n| Business case | 业务论证 | 业务案例。不是指举例 |\n| Pilot | 试点 | 实验 |\n| Interface | 接口 | 界面。也可能指系统之间的接口 |\n| Baseline | 当前架构、基线 | 基准指标 |",
+  "moreEn": "### Governing a new technology before adoption\n\nAn **emerging technology** changes quickly and has few proven successes. When management is eager to adopt one, first ask which business problem it solves and then follow these steps:\n\n1. Watch for new technologies and record the candidates.\n2. Write a business case with the need and the expected benefits.\n3. Assess the risks, including security, law, staff skills, maturity of the vendor and fit with the target architecture.\n4. Set stop criteria in advance, such as stopping when the error rate exceeds 5%.\n5. Run a small **pilot** with limits on users, data and time.\n6. Have someone with authority approve wider use, and keep monitoring afterward.\n\nThe first thing to do is to confirm the business need and assess the risk. The greatest risk is often full use without any assessment, with nobody who knows what to do when it goes wrong. Without stop criteria set in advance, a pilot that has already cost money is hard to end.\n\n| Technology | What it is used for | Particular risks |\n|---|---|---|\n| **Blockchain** | Several parties share one ledger that is very hard to alter | Wrong entries are hard to correct, a lost private key cannot be recovered and contract programs that run by themselves may have flaws |\n| **Internet of Things (IoT)** | Devices collect data automatically | Many devices, default passwords and few updates |\n| **Edge computing** | Data are processed close to where they arise | Equipment is scattered and hard to secure and update |\n| **Generative AI** | Produces text, code and images | Content may be invented, input may leak and copyright may be unclear |\n\n### Reviewing existing systems regularly\n\nArchitecture review covers new projects, but systems in use for years need attention too. Review them once a year and also when strategy changes, a merger takes place, a new regulation appears or a vendor ends support. The best way is to list all systems and, with the business owners, match each one to a business objective. Stable operation does not prove that a system still supports the objectives.\n\nAn **application portfolio review** decides the future of each system by business value and technical condition:\n\n| Business value | Technical condition | Action |\n|---|---|---|\n| High | Good | Invest and develop |\n| High | Poor | Migrate to a new platform |\n| Low | Good | Retain without further spending |\n| Low | Poor | Retire |\n\nThe review should also find systems with duplicate functions and platforms no longer supported. The auditor reports the gaps. Management and the architecture board decide what to do and put it in the roadmap.\n\n### What happens without an architecture or technology standards\n\nIn questions, “as-is” means the current architecture and “to-be” means the target. Where neither exists, departments buy on their own, systems do not fit together, one customer has different details in several places, interfaces cost more each year and security is applied to some systems but not others. The common root cause is usually the lack of a shared architecture and data standards. Telling staff to enter data more carefully will not solve it.\n\nA list of **technology standards** gives each technology a stage: emerging (trial only), approved (open to new projects), contained (only for existing systems) or retired (to be switched off by a date). The architecture board reviews projects against it. If projects choose any platform they like, maintenance, patching and skills are spread thin, and the board has no basis for saying no.\n\n### How systems are connected\n\n| Style | How it works | Watch for |\n|---|---|---|\n| **Point-to-point** | Each pair of systems has its own interface | Hard to maintain as systems grow in number. Linking 10 systems with one another takes 45 interfaces |\n| **Middleware** | Every system connects to a layer in the middle that passes data on | A failure in that layer affects all systems |\n| **Service-oriented architecture (SOA)** | Functions such as “look up customer” become shared services | Who owns the service and whether each call is authenticated |\n| **Microservices** with an API gateway | Many small independent services receive requests through one entrance | Large numbers make monitoring and logging harder |\n\nThe main advantage of services is that functions can be reused and changed easily as the business changes. The added risk is that one faulty shared service affects many systems at once.\n\n### Architecture for reporting data and for security\n\nDaily transactions sit in operational databases. Through **extract, transform and load (ETL)** they enter a data warehouse, and **business intelligence (BI)** tools turn them into reports. Topic 4A11 explains how a data warehouse, a data mart and a data lake differ. If a report does not agree with the source system, look first at extraction and transformation, and reconcile record counts and amounts on both sides. If the conversion simply added US and Hong Kong dollars together, for example, the source is right and the report is wrong.\n\nA **security architecture** runs through all four layers of business, data, applications and technology. It divides networks and systems into security zones, provides shared services for authentication and logging and sets common design principles. Examples are refusing whatever is not expressly allowed, granting only necessary access and having another layer when one fails. New systems connect to these services, which is more consistent than having every project design its own security.\n\n### Official Chinese terms\n\n| English | Chinese on this site, literally | Official Chinese, literally |\n|---|---|---|\n| Business case | “Business justification” | “Business case,” with a word that can also mean an example |\n| Pilot | “Trial site” | “Experiment” |\n| Interface | “Connection point” | A word usually used for a screen. It may also mean a link between systems |\n| Baseline | “Current architecture,” “base line” | “Reference indicator” |"
  },
  "flashcards": [
   {
@@ -178,6 +199,30 @@
    "frontZh": "松耦合",
    "backZh": "系统只通过约定的接口往来，一方内部改变时，另一方通常不受影响。",
    "backEn": "Systems interact only through agreed interfaces, so an internal change in one usually does not affect the other."
+  },
+  {
+   "frontEn": "Application portfolio review",
+   "frontZh": "应用组合审阅",
+   "backZh": "列出全部系统，按业务价值和技术状况决定投资、保留、迁移还是退役。",
+   "backEn": "Lists all systems and decides by business value and technical condition whether to invest, retain, migrate or retire."
+  },
+  {
+   "frontEn": "Stop criteria",
+   "frontZh": "停止条件",
+   "backZh": "试点开始前写明的界限，一旦达到就停止，避免因为已经花了钱而继续。",
+   "backEn": "Limits set before a pilot starts. Reaching one ends the pilot, so that money already spent does not keep it going."
+  },
+  {
+   "frontEn": "Technology standards",
+   "frontZh": "技术标准",
+   "backZh": "给每项技术标明新兴、核准、限制或淘汰的清单，架构委员会据此审查项目。",
+   "backEn": "A list that marks each technology as emerging, approved, contained or retired. The architecture board reviews projects against it."
+  },
+  {
+   "frontEn": "Security architecture",
+   "frontZh": "安全架构",
+   "backZh": "由各系统共用的安全区域、身份认证、日志服务和设计原则组成，使安全要求一致。",
+   "backEn": "Security zones, authentication, logging services and design principles shared by all systems, so that security is applied consistently."
   }
  ]
 }

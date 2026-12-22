@@ -10,5 +10,12 @@
   {"zh":"金额总数","en":"Control total","ja":"コントロールトータル"},
   {"zh":"消息队列","en":"Message queue","ja":"メッセージキュー"},
   {"zh":"文件传送","en":"File transfer","ja":"ファイル転送","kana":"ファイルてんそう"},
-  {"zh":"重复入账","en":"Duplicate posting","ja":"二重計上","kana":"にじゅうけいじょう","alt":["重複計上"],"note":"同一笔款付了两次，叫「二重払い」（にじゅうばらい）。"}
+  {"zh":"重复入账","en":"Duplicate posting","ja":"二重計上","kana":"にじゅうけいじょう","alt":["重複計上"],"note":"同一笔款付了两次，叫「二重払い」（にじゅうばらい）。"},
+  {"zh":"托管文件传输","en":"Managed file transfer (MFT)","ja":"MFT（マネージドファイル転送）","note":"日本企业常用「HULFT」（ハルフト）等产品，现场多直接说产品名。"},
+  {"zh":"贸易伙伴协议","en":"Trading partner agreement","ja":"データ交換協定書","kana":"データこうかんきょうていしょ","note":"也有公司把这些约定写进「取引基本契約書」。"},
+  {"zh":"功能确认","en":"Functional acknowledgment","ja":"受信確認","kana":"じゅしんかくにん","alt":["受領確認"],"note":"只表示收到。对方承诺接单的文件叫「注文請書」（ちゅうもんうけしょ）。"},
+  {"zh":"奇偶校验","en":"Parity check","ja":"パリティチェック"},
+  {"zh":"循环冗余检测","en":"Cyclic redundancy check (CRC)","ja":"巡回冗長検査（CRC）","kana":"じゅんかいじょうちょうけんさ","alt":["CRCチェック"]},
+  {"zh":"死信队列","en":"Dead-letter queue","ja":"デッドレターキュー"},
+  {"zh":"数据共享协议","en":"Data-sharing agreement","ja":"データ提供契約","kana":"データていきょうけいやく","alt":["データ共有契約"]}
  ]}

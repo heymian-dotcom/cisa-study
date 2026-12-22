@@ -12,5 +12,12 @@
   {"zh":"查看文件、配置和日志","also":["观察和检查文件"],"en":"Inspection of documents","ja":"閲覧","kana":"えつらん","alt":["文書の閲覧"],"note":"审计师清点现金等实物叫「実査」（じっさ）。「検査」多指质检或官方检查。"},
   {"zh":"分析程序","en":"Analytical procedures","ja":"分析的手続","kana":"ぶんせきてきてつづき"},
   {"zh":"源数据","en":"Source data","ja":"元データ","kana":"もとデータ","alt":["原データ"],"note":"不是中文的“元数据”。元数据在日文里叫「メタデータ」。"},
-  {"zh":"截图","en":"Screenshot","ja":"画面キャプチャ","kana":"がめんキャプチャ","alt":["スクリーンショット","画面コピー"]}
+  {"zh":"截图","en":"Screenshot","ja":"画面キャプチャ","kana":"がめんキャプチャ","alt":["スクリーンショット","画面コピー"]},
+  {"zh":"文字叙述","en":"Narrative","ja":"業務記述書","kana":"ぎょうむきじゅつしょ","note":"J-SOX「3点セット」之一，另外两样是「フローチャート」和「RCM」。"},
+  {"zh":"流程图","en":"Flowchart","ja":"フローチャート","alt":["業務フロー図","業務の流れ図"]},
+  {"zh":"数据流图","en":"Data flow diagram (DFD)","ja":"データフロー図（DFD）","kana":"データフローず","alt":["データフローダイアグラム"]},
+  {"zh":"内部控制问卷","en":"Internal control questionnaire (ICQ)","ja":"内部統制質問書","kana":"ないぶとうせいしつもんしょ","alt":["チェックリスト"]},
+  {"zh":"管理层书面声明","en":"Management representation letter","ja":"経営者確認書","kana":"けいえいしゃかくにんしょ","note":"与函证的「確認状」只差一字，不要混淆。"},
+  {"zh":"岗位说明书","en":"Job description","ja":"職務記述書","kana":"しょくむきじゅつしょ","alt":["ジョブディスクリプション"]},
+  {"zh":"组织结构图","en":"Organization chart","ja":"組織図","kana":"そしきず"}
  ]}

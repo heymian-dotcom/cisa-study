@@ -14,5 +14,13 @@
   {"zh":"权限蔓延","en":"Privilege creep","ja":"権限の肥大化","kana":"けんげんのひだいか","alt":["特権クリープ"],"note":"没有固定说法。写审计发现时可以直接说明「異動前の権限が削除されていない」。"},
   {"zh":"复核权限","en":"Access recertification","ja":"アクセス権の棚卸","kana":"アクセスけんのたなおろし","alt":["IDの棚卸","アクセス権のレビュー"],"also":["权限复核"],"note":"「棚卸」本指盘点存货，这里指逐项核对账户和权限。"},
   {"zh":"特权账户","en":"Privileged account","ja":"特権ID","kana":"とっけんID","alt":["特権アカウント"],"note":"日企说的「ID」常指整个账户，例如「共有ID」「退職者のID」。"},
-  {"zh":"特权访问管理","en":"Privileged access management (PAM)","ja":"特権ID管理","kana":"とっけんIDかんり","alt":["特権アクセス管理"],"also":["PAM"]}
+  {"zh":"特权访问管理","en":"Privileged access management (PAM)","ja":"特権ID管理","kana":"とっけんIDかんり","alt":["特権アクセス管理"],"also":["PAM"]},
+  {"zh":"访问路径","en":"Access path","ja":"アクセス経路","kana":"アクセスけいろ","alt":["アクセスパス"],"note":"数据库调优时说的「アクセスパス」指查询取数据的方式，不是一回事。"},
+  {"zh":"访问控制列表","en":"Access control list (ACL)","ja":"アクセス制御リスト（ACL）","kana":"アクセスせいぎょリスト"},
+  {"zh":"职责分离矩阵","en":"Segregation of duties matrix","ja":"職務分掌マトリクス","kana":"しょくむぶんしょうマトリクス","alt":["SoDマトリクス"]},
+  {"zh":"目录服务","en":"Directory service","ja":"ディレクトリサービス","note":"日企多直接说「AD」，指 Active Directory。"},
+  {"zh":"休眠账户","en":"Dormant account","ja":"休眠アカウント","kana":"きゅうみんアカウント","alt":["休眠ID"]},
+  {"zh":"提问/回答令牌","en":"Challenge-response token","ja":"チャレンジレスポンス認証","kana":"チャレンジレスポンスにんしょう","note":"日文多说整套认证方式。ISACA 写「チャレンジ／レスポンス・トークン」。"},
+  {"zh":"初始密码","en":"Initial password","ja":"仮パスワード","kana":"かりパスワード","alt":["初期パスワード"]},
+  {"zh":"访问违规报告","en":"Access violation report","ja":"アクセス違反レポート","kana":"アクセスいはんレポート"}
  ]}

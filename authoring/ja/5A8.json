@@ -13,5 +13,10 @@
   {"zh":"云安全态势管理","en":"Cloud security posture management (CSPM)","ja":"クラウドセキュリティ態勢管理（CSPM）","kana":"クラウドセキュリティたいせいかんり","also":["CSPM"],"note":"「態勢」指应对的状态，「体制」指组织架构，两个词都读たいせい。"},
   {"zh":"混合云","en":"Hybrid cloud","ja":"ハイブリッドクラウド"},
   {"zh":"分包服务商","en":"Subservice organization","ja":"再受託会社","kana":"さいじゅたくがいしゃ","alt":["再委託先"],"note":"合同里多写「再委託先」，SOC 报告写「再受託会社」。"},
-  {"zh":"例外","en":"Exception noted in a SOC report","ja":"逸脱","kana":"いつだつ","alt":["例外事項"],"local":true,"note":"SOC 报告里指测试发现的偏差。公司规定的“例外”是「例外措置」。"}
+  {"zh":"例外","en":"Exception noted in a SOC report","ja":"逸脱","kana":"いつだつ","alt":["例外事項"],"local":true,"note":"SOC 报告里指测试发现的偏差。公司规定的“例外”是「例外措置」。"},
+  {"zh":"虚拟交换机","en":"Virtual switch","ja":"仮想スイッチ","kana":"かそうスイッチ"},
+  {"zh":"热迁移","en":"Live migration","ja":"ライブマイグレーション"},
+  {"zh":"司法管辖","en":"Jurisdiction","ja":"裁判管轄","kana":"さいばんかんかつ","alt":["管轄権"],"note":"指哪国法院有权审理。适用哪国法律写「準拠法」。"},
+  {"zh":"虚拟桌面","en":"Virtual desktop infrastructure (VDI)","ja":"仮想デスクトップ（VDI）","kana":"かそうデスクトップ"},
+  {"zh":"根账户","en":"Cloud root account","ja":"ルートアカウント","alt":["ルートユーザー"]}
  ]}

@@ -11,5 +11,11 @@
   {"zh":"完成率","en":"Training completion rate","ja":"受講率","kana":"じゅこうりつ","alt":["受講完了率"]},
   {"zh":"可疑邮件","en":"Suspicious email","ja":"不審メール","kana":"ふしんメール","alt":["不審なメール"],"note":"同音的「不信」是不信任，「不振」是业绩低迷。"},
   {"zh":"培训","en":"Security training","ja":"研修","kana":"けんしゅう","alt":["教育"],"note":"上课用「研修」「教育」，「訓練」多指演练，如「避難訓練」。"},
-  {"zh":"入职培训","en":"Onboarding training","ja":"入社時研修","kana":"にゅうしゃじけんしゅう","alt":["入社時教育"]}
+  {"zh":"入职培训","en":"Onboarding training","ja":"入社時研修","kana":"にゅうしゃじけんしゅう","alt":["入社時教育"]},
+  {"zh":"保密协议","en":"Nondisclosure agreement (NDA)","ja":"秘密保持契約（NDA）","kana":"ひみつほじけいやく","alt":["守秘義務契約","機密保持契約"],"note":"员工个人签的多叫「秘密保持誓約書」。"},
+  {"zh":"安全联络员","en":"Security champion","ja":"セキュリティ推進担当者","kana":"セキュリティすいしんたんとうしゃ","alt":["セキュリティチャンピオン"]},
+  {"zh":"提醒","en":"Security reminder","ja":"注意喚起","kana":"ちゅういかんき","note":"安全部门群发的提醒邮件，标题常写「【注意喚起】」。","local":true},
+  {"zh":"公共 Wi-Fi","en":"Public Wi-Fi","ja":"公衆無線LAN","kana":"こうしゅうむせんLAN","alt":["公衆Wi-Fi","フリーWi-Fi"]},
+  {"zh":"锁屏","en":"Screen lock","ja":"画面ロック","kana":"がめんロック","alt":["スクリーンロック"]},
+  {"zh":"明知故犯","en":"Deliberate violation","ja":"故意の違反","kana":"こいのいはん","note":"对应的无心之失是「過失」，读「かしつ」。"}
  ]}

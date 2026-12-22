@@ -14,5 +14,13 @@
   {"zh":"加固","en":"Hardening","ja":"堅牢化","kana":"けんろうか","alt":["要塞化","ハードニング"]},
   {"zh":"允许清单","en":"Application allowlisting","ja":"許可リスト","kana":"きょかリスト","alt":["ホワイトリスト"],"also":["应用允许清单"],"note":"以前的说法「ホワイトリスト」在公司里仍然常用。"},
   {"zh":"终端检测与响应","en":"Endpoint detection and response (EDR)","ja":"EDR（エンドポイントでの検知と対応）","also":["EDR"]},
-  {"zh":"纵深防御","en":"Defense in depth","ja":"多層防御","kana":"たそうぼうぎょ","alt":["縦深防御"]}
+  {"zh":"纵深防御","en":"Defense in depth","ja":"多層防御","kana":"たそうぼうぎょ","alt":["縦深防御"]},
+  {"zh":"堡垒主机","en":"Bastion host","ja":"要塞ホスト","kana":"ようさいホスト","note":"与「踏み台サーバー」不同，后者是管理员登录其他服务器用的跳板机。"},
+  {"zh":"屏蔽子网","en":"Screened subnet","ja":"スクリーンドサブネット","alt":["スクリーンド・サブネット"]},
+  {"zh":"网络地址转换","en":"Network address translation (NAT)","ja":"NAT（ネットワークアドレス変換）","alt":["ネットワーク・アドレス・トランスレーション"]},
+  {"zh":"过滤内容","local":true,"en":"Web content filtering","ja":"Webフィルタリング","alt":["コンテンツフィルタリング"]},
+  {"zh":"站点到站点 VPN","en":"Site-to-site VPN","ja":"拠点間VPN","kana":"きょてんかんVPN"},
+  {"zh":"来源验证","local":true,"en":"Email sender authentication (SPF, DKIM, DMARC)","ja":"送信ドメイン認証","kana":"そうしんドメインにんしょう","note":"SPF、DKIM、DMARC 的总称，日本邮件安全公告里常见。"},
+  {"zh":"跳板机","en":"Jump server","ja":"踏み台サーバー","kana":"ふみだいサーバー","note":"「踏み台にされる」另指电脑被攻击者利用来攻击别人。"},
+  {"zh":"沙箱","en":"Sandbox","ja":"サンドボックス"}
  ]}

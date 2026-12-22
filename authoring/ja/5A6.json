@@ -11,5 +11,11 @@
   {"zh":"全磁盘加密","en":"Full disk encryption","ja":"フルディスク暗号化","kana":"フルディスクあんごうか","alt":["ディスク全体の暗号化"]},
   {"zh":"密钥管理","en":"Key management","ja":"鍵管理","kana":"かぎかんり","alt":["暗号鍵管理"]},
   {"zh":"硬件安全模块","en":"Hardware security module (HSM)","ja":"ハードウェアセキュリティモジュール（HSM）","also":["HSM"]},
-  {"zh":"后量子加密","en":"Post-quantum cryptography","ja":"耐量子計算機暗号（PQC）","kana":"たいりょうしけいさんきあんごう","alt":["耐量子暗号","ポスト量子暗号"],"also":["后量子"],"note":"官方文件用「耐量子計算機暗号」。「量子暗号」是另一种技术。"}
+  {"zh":"后量子加密","en":"Post-quantum cryptography","ja":"耐量子計算機暗号（PQC）","kana":"たいりょうしけいさんきあんごう","alt":["耐量子暗号","ポスト量子暗号"],"also":["后量子"],"note":"官方文件用「耐量子計算機暗号」。「量子暗号」是另一种技术。"},
+  {"zh":"密钥长度","en":"Key length","ja":"鍵長","kana":"かぎちょう"},
+  {"zh":"椭圆曲线加密","en":"Elliptic curve cryptography (ECC)","ja":"楕円曲線暗号","kana":"だえんきょくせんあんごう","also":["椭圆曲线"]},
+  {"zh":"数字信封","en":"Digital envelope","ja":"ハイブリッド暗号方式","kana":"ハイブリッドあんごうほうしき","note":"日文多用这个说法。近年也指新旧公钥算法并用，要看语境。"},
+  {"zh":"前向保密","en":"Forward secrecy","ja":"前方秘匿性","kana":"ぜんぽうひとくせい","alt":["PFS"]},
+  {"zh":"密钥托管","en":"Key escrow","ja":"キーエスクロー","alt":["鍵預託"]},
+  {"zh":"端到端加密","en":"End-to-end encryption","ja":"エンドツーエンド暗号化","kana":"エンドツーエンドあんごうか","alt":["E2E暗号化"]}
  ]}

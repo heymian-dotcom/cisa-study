@@ -10,5 +10,13 @@
   {"zh":"询价书","en":"Request for quotation (RFQ)","ja":"見積依頼書（RFQ）","kana":"みつもりいらいしょ","note":"向多家公司询价叫「相見積もり」（あいみつもり），口头略称「アイミツ」。"},
   {"zh":"投资回报率","en":"Return on investment (ROI)","ja":"ROI（投資利益率）","alt":["投資収益率"],"note":"「稟議書」里更常写「投資対効果」或「費用対効果」，不一定按这个公式计算。"},
   {"zh":"差异分析","en":"Fit-gap analysis","ja":"フィット＆ギャップ分析","kana":"フィット＆ギャップぶんせき"},
-  {"zh":"自行开发","en":"Custom development","ja":"スクラッチ開発","kana":"スクラッチかいはつ","alt":["内製","自社開発"],"note":"「スクラッチ開発」指从零开发，也可委托外部公司。由自己的员工开发叫「内製」。","local":true}
+  {"zh":"自行开发","en":"Custom development","ja":"スクラッチ開発","kana":"スクラッチかいはつ","alt":["内製","自社開発"],"note":"「スクラッチ開発」指从零开发，也可委托外部公司。由自己的员工开发叫「内製」。","local":true},
+  {"zh":"企业资源规划","en":"Enterprise resource planning (ERP)","ja":"ERP（統合基幹業務システム）","alt":["エンタープライズ・リソース・プラニング"],"also":["ERP"],"note":"日企常把核心业务系统叫「基幹システム」。"},
+  {"zh":"大量定制","en":"Customization of a package","ja":"アドオン開発","kana":"アドオンかいはつ","alt":["カスタマイズ"],"note":"日企把为套装软件另外编写的程序叫「アドオン」。"},
+  {"zh":"无形收益","en":"Intangible benefits","ja":"定性的効果","kana":"ていせいてきこうか","note":"日企的立项材料把收益分成「定量的効果」和「定性的効果」。"},
+  {"zh":"收支平衡点分析","en":"Breakeven-point analysis","ja":"損益分岐点分析","kana":"そんえきぶんきてんぶんせき"},
+  {"zh":"周转时间","en":"Turnaround time","ja":"ターンアラウンドタイム"},
+  {"zh":"固定总价合同","en":"Fixed-price contract","ja":"一括請負契約","kana":"いっかつうけおいけいやく","note":"「請負」必须交付完成的成果。"},
+  {"zh":"按工时计价","en":"Time and materials contract","ja":"準委任契約","kana":"じゅんいにんけいやく","note":"日本开发合同中与「請負」相对的一类，按工时付费，不承诺完成。"},
+  {"zh":"里程碑付款","en":"Milestone payment","ja":"マイルストーン払い","kana":"マイルストーンばらい"}
  ]}

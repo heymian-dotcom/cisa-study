@@ -85,6 +85,25 @@
     "ISO27001",
     "NIST_CSF"
    ]
+  },
+  {
+   "zh": "持续监测还是定期巡查",
+   "en": "Continuous monitoring or periodic scans",
+   "caseZh": "一所小学只有两间办公室，每季度带扫描工具走一遍，结合有线网口的认证，已经相称。物流公司的分拣中心昼夜有外来人员进出，私设的接入点可能只用几天就撤走，季度巡查碰不上，应装设全天监听的无线入侵检测系统。",
+   "caseEn": "A primary school has only two offices. Walking through with a scanner each quarter, together with authentication on wired ports, is proportionate. At a logistics company’s sorting center, outsiders come and go day and night, and a private access point may be used for only a few days. A quarterly scan would miss it, so a wireless intrusion detection system that listens all day is needed.",
+   "refs": [
+    "ISO27001"
+   ]
+  },
+  {
+   "zh": "办公网络还是生产控制网络",
+   "en": "Office network or plant control network",
+   "caseZh": "办公电脑出现高危漏洞，当晚就统一打补丁。自来水厂的水泵控制器有同样的漏洞，仓促更新可能中断供水，应先限制外部连接，等厂商确认和计划停机时再装。前者优先保密，后者优先人身安全和持续运行。",
+   "caseEn": "When office computers have a serious vulnerability, they are all patched the same night. When a waterworks pump controller has the same flaw, a hasty update could interrupt the water supply. First restrict outside connections, then install the patch after the vendor confirms it and during planned downtime. The office puts confidentiality first. The plant puts human safety and continuous operation first.",
+   "refs": [
+    "ISO27001",
+    "NIST_CSF"
+   ]
   }
  ],
  "lesson": {
@@ -130,7 +149,9 @@
    "When old industrial equipment cannot be stopped for patching, choose network isolation and restricted access first. Shutting it down or forcing a patch may endanger safety and production."
   ],
   "mnemonic": "非授权接入点是自己人在公司墙上开了一道门。仿冒热点是外人在街上搭了一扇假门，挂着公司的招牌。",
-  "mnemonicEn": "A rogue access point is a door an insider cuts in the company's own wall. An evil twin is a fake door an outsider puts up on the street under the company's sign."
+  "mnemonicEn": "A rogue access point is a door an insider cuts in the company's own wall. An evil twin is a fake door an outsider puts up on the street under the company's sign.",
+  "more": "### 找出并防止无线攻击\n**驾车搜寻**（War driving）是带着设备沿街行驶，记录哪些无线网络存在、用什么加密，再挑弱的下手。防范从安装时开始。\n\n- **现场勘测**（Site survey）：测量信号能传到哪里，据此决定接入点的位置和发射功率，让信号尽量不越出建筑。审计师做同样的测量，是为了查出信号外泄和没有登记的接入点。\n- **更改出厂设置**：最先改管理员密码，因为默认密码在网上查得到，得手的人可以改动一切。**网络名称**（Service set identifier, SSID）也要改，默认名称会透露设备型号，新名称不宜写公司名。\n- **无线入侵检测系统**（WIDS）与**无线入侵防御系统**（WIPS）：传感器全天监听，新的非授权接入点出现后很快告警，后者还能切断它的连接。\n\n带扫描工具巡查，只能反映巡查当天的情况。每季度查一次，私设的接入点可能已用了将近三个月。考题要求及时发现时，选持续监测。\n\n### 看懂选项里的协议名称\n企业模式有三个角色：设备、接入点和 **RADIUS** 认证服务器。接入点只负责传话，由 RADIUS 服务器核对身份。用什么方法核对，由 **EAP** 的具体种类决定。\n\n| 名称 | 是什么 | 怎样判断 |\n|---|---|---|\n| **EAP-TLS** | 设备与服务器互相出示证书 | 最强，但要为每台设备发放和撤销证书 |\n| **PEAP** | 只有服务器出示证书，用户输入密码 | 较易推行，设备若不验证证书，密码会交给仿冒热点 |\n| **AES-CCMP** | WPA2 的加密方式 | 可以使用 |\n| **TKIP** | 当年为补救 WEP 漏洞而设的过渡加密 | 已过时，应停用 |\n| **WPS** | 按一下按钮或输入短 PIN 就能连接 | PIN 可以逐个试出，应关闭 |\n\n选项只写名称时，由强到弱是：WPA3 企业模式加 EAP-TLS，WPA2 企业模式加 AES，WPA2 个人模式加 AES，用 TKIP 的旧网络，WEP。\n\n### 一台设备同时连两个网络，以及近距离技术\n笔记本插着公司网线，又连上**手机热点**（Tethering）或邻居的 Wi-Fi，就成了绕过防火墙的通道，外面的人可能经它进入内网。**点对点模式**（Ad hoc mode）让两台设备直接相连，没有接入点，也就没有集中认证和记录。最好的技术控制是用系统策略强制执行：接上网线就自动关闭无线，并禁用点对点连接。\n\n**蓝牙攻击**有三种。Bluejacking 发送骚扰消息，Bluesnarfing 偷走通讯录等数据，Bluebugging 控制手机。关闭**可被发现模式**，不用时关掉蓝牙，并及时更新系统。\n\n**射频识别**（RFID）标签不必接触就能读取，持有人往往不知道。风险是私下读取、复制门禁卡和追踪持有人的行踪。标签里应只存编号，资料留在后台。读取要经过加密和验证，商品售出后让标签失效。\n\n### 生产控制网络\n**运营技术**（Operational technology, OT）是控制机器和流程的系统，例如自来水厂的水泵和阀门。常见名称还有**工业控制系统**（ICS），以及远程监控各处站点的 **SCADA**。\n\n办公网络往往最看重数据保密。生产控制网络把人身安全和持续运行放在首位，做法也因此不同：\n- 两个网络之间设隔离区，不直接相连。最令人担心的是，办公电脑中的恶意软件传到控制器，造成停产或伤人。\n- 补丁等厂商确认兼容，并在停机时间安装。\n- 主动扫描可能使旧控制器停机，应优先被动监听流量。\n- 厂商远程维护按次开通，限定时间，并全程记录。\n\n### 手机与物联网的其他要点\n- **数据只存在手机里**：设备摔坏时，加密和远程擦除都救不回数据，要靠定时同步或备份。\n- **SIM 卡盗换**（SIM swap）：诈骗者说服运营商把号码换到新卡上，收走短信验证码。应改用验证器应用或硬件安全密钥。\n- **充电口与应用**：公共 USB 充电口可能趁机读取数据，应自带充电器。应用只准从批准的商店安装，并检查它要求的定位、通讯录等权限。\n- **另外两种归属模式**：CYOD 由员工从公司批准的型号中选用，COBO 是公司拥有、只限工作。\n- **固件签名**：厂商用私钥给更新签名，设备验证通过才安装，每次开机再核对一次。这是确认大批设备所收更新属实的最好办法。\n- **传感器与个人数据**：摄像头和传感器会记录人的行踪。上线前要评估隐私影响并告知员工，也要查明数据是否送到厂商的云端，并把它纳入审计范围。\n\n### 官方中文译法\n| 英文 | 本站 | 官方中文 |\n|---|---|---|\n| Service set identifier (SSID) | 网络名称 | 服务集标识符 |\n| Residual risk | 剩余风险 | 残余风险 |\n| Wi-Fi Protected Access (WPA) | WPA | Wi-Fi 网络安全存取协议 |\n| Media access control (MAC) | MAC 地址 | 介质访问控制（MAC 也可指强制访问控制，要看上下文） |",
+  "moreEn": "### Finding and preventing wireless attacks\n**War driving** means driving along the street with equipment that records which wireless networks exist and how they are encrypted, then picking the weak ones to attack. Prevention starts at installation.\n\n- **Site survey**: measure how far the signal reaches and use the result to decide where access points go and how strongly they transmit, so that as little signal as possible leaves the building. An auditor takes the same measurements to find signal leakage and unregistered access points.\n- **Change factory settings**: change the administrator password first, because default passwords can be looked up online and whoever has one can alter everything. Change the network name, or **service set identifier (SSID)**, as well. A default name reveals the device model, and the new one should not contain the company name.\n- **Wireless intrusion detection system (WIDS)** and **wireless intrusion prevention system (WIPS)**: sensors listen all day and raise an alert soon after a new rogue access point appears. The second can also cut its connections.\n\nWalking around with a scanner shows only the situation on that day. With a check each quarter, a private access point may already have been in use for nearly three months. When a question asks for prompt detection, choose continuous monitoring.\n\n### Reading the protocol names in answer options\nEnterprise mode has three roles: the device, the access point and the **RADIUS** authentication server. The access point only passes messages on, and the RADIUS server checks identity. How it does so depends on the type of **EAP** in use.\n\n| Name | What it is | How to judge it |\n|---|---|---|\n| **EAP-TLS** | Device and server show each other certificates | Strongest, but certificates must be issued and revoked for every device |\n| **PEAP** | Only the server shows a certificate, and the user enters a password | Easier to introduce, but a device that does not verify the certificate hands its password to an evil twin |\n| **AES-CCMP** | The encryption used by WPA2 | Acceptable |\n| **TKIP** | Transitional encryption once introduced to patch the flaws in WEP | Outdated and should be disabled |\n| **WPS** | Connection by pressing a button or entering a short PIN | The PIN can be found by trying numbers, so turn it off |\n\nWhen options contain only names, the order from strong to weak is WPA3 enterprise mode with EAP-TLS, WPA2 enterprise mode with AES, WPA2 personal mode with AES, older networks using TKIP, and WEP.\n\n### One device on two networks, and short-range technology\nA laptop plugged into the company network that also joins a phone hotspot (**tethering**) or a neighbor's Wi-Fi becomes a path around the firewall, and outsiders may use it to enter the internal network. **Ad hoc mode** lets two devices connect directly. With no access point, there is no central authentication and no record. The best technical control is a system policy that enforces the rule: wireless turns off automatically when a cable is connected, and ad hoc connections are disabled.\n\nThere are three **Bluetooth attacks**. Bluejacking sends unwanted messages, bluesnarfing steals data such as contacts, and bluebugging takes control of the phone. Turn off **discoverable mode**, switch Bluetooth off when it is not needed and update the system promptly.\n\n**Radio frequency identification (RFID)** tags can be read without contact, often without the holder noticing. The risks are secret reading, cloning of access badges and tracking of the people who carry them. A tag should store only a number, with the details kept in the back-end system. Reading should require encryption and authentication, and tags should be disabled once goods are sold.\n\n### Plant control networks\n**Operational technology (OT)** means systems that control machines and processes, such as the pumps and valves of a waterworks. Other common names are **industrial control systems (ICS)** and **SCADA**, which monitors scattered sites from a distance.\n\nOffice networks usually care most about keeping data confidential. A plant control network puts human safety and continuous operation first, so the practices differ:\n- Place a DMZ between the two networks and do not connect them directly. The greatest concern is that malware on an office computer reaches the controllers and stops production or injures people.\n- Install patches only after the vendor confirms compatibility, and during planned downtime.\n- Active scanning may bring down old controllers, so prefer passive listening to traffic.\n- Open remote access for vendors one session at a time, with a time limit and a full record.\n\n### Other points on phones and IoT\n- **Data that exists only on the phone**: when the device breaks, neither encryption nor remote wipe brings the data back. Regular synchronization or backup does.\n- **SIM swap**: a fraudster persuades the carrier to move the number to a new card and receives the text message codes. Use an authenticator app or a hardware security key instead.\n- **Charging ports and apps**: a public USB charging port may be used to read data, so carry a charger. Allow apps only from approved stores and check the permissions they ask for, such as location and contacts.\n- **Two more ownership models**: with CYOD, employees choose from models the company has approved. With COBO, the company owns the device and it is for business only.\n- **Firmware signing**: the vendor signs updates with its private key, and the device installs them only after verification and checks again at each start. This gives the best assurance that an update sent to a large number of devices is genuine.\n- **Sensors and personal data**: cameras and sensors record people's movements. Before launch, assess the privacy impact and inform employees. Find out as well whether data goes to the vendor's cloud, and include it in the audit scope.\n\n### Official Chinese terms\n| English | This site’s Chinese | Official Chinese |\n|---|---|---|\n| Service set identifier (SSID) | “Network name” | “Service set identifier” |\n| Residual risk | “Remaining risk” | “Leftover risk” |\n| Wi-Fi Protected Access (WPA) | WPA | “Wi-Fi network secure access protocol” |\n| Media access control (MAC) | “MAC address” | “Media access control.” MAC can also mean mandatory access control, so check the context |"
  },
  "flashcards": [
   {
@@ -174,6 +195,36 @@
    "frontZh": "物联网（IoT）",
    "backZh": "带有网络连接的传感器、摄像头、门锁等物品。常见弱点是默认密码、缺少更新和没有登记。",
    "backEn": "Objects with a network connection, such as sensors, cameras and door locks. Common weaknesses are default passwords, missing updates and no registration."
+  },
+  {
+   "frontEn": "Site survey",
+   "frontZh": "现场勘测",
+   "backZh": "测量无线信号能传到哪里，用来决定接入点的位置和功率，也用来发现信号外泄和未登记的接入点。",
+   "backEn": "Measuring how far wireless signals reach, to decide where access points go and how strongly they transmit, and to find leakage and unregistered devices."
+  },
+  {
+   "frontEn": "Wireless intrusion prevention system (WIPS)",
+   "frontZh": "无线入侵防御系统（WIPS）",
+   "backZh": "全天监听无线信号，很快发现非授权接入点，并可切断其连接。定期巡查只反映当天情况。",
+   "backEn": "Listens to wireless signals all day, finds rogue access points quickly and can cut their connections. A periodic scan shows only that day."
+  },
+  {
+   "frontEn": "RADIUS and EAP-TLS",
+   "frontZh": "RADIUS 与 EAP-TLS",
+   "backZh": "RADIUS 是企业无线网络核对身份的服务器。EAP-TLS 要求设备和服务器互相出示证书，是最强的核对方法。",
+   "backEn": "RADIUS is the server that checks identity in enterprise wireless. EAP-TLS has the device and the server show each other certificates and is the strongest method."
+  },
+  {
+   "frontEn": "Operational technology (OT)",
+   "frontZh": "运营技术（OT）",
+   "backZh": "控制机器和流程的系统，包括 ICS 和 SCADA。首要目标是人身安全和持续运行，与办公网络之间要设隔离区。",
+   "backEn": "Systems that control machines and processes, including ICS and SCADA. Human safety and continuous operation come first, with a DMZ between them and the office network."
+  },
+  {
+   "frontEn": "Firmware signing",
+   "frontZh": "固件签名",
+   "backZh": "厂商用私钥给更新签名，设备验证通过才安装，用来确认更新真正来自厂商而且没有改动。",
+   "backEn": "The vendor signs updates with its private key and devices install them only after verification, which shows that the update is genuine and unchanged."
   }
  ]
 }

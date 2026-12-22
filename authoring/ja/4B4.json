@@ -11,5 +11,12 @@
   {"zh":"确认人员安全","also":["人员安全确认"],"en":"Confirming staff safety","ja":"安否確認","kana":"あんぴかくにん","note":"日企地震后会向员工发「安否確認」通知，员工要回报自己是否平安。"},
   {"zh":"危机负责人","en":"Crisis leader","ja":"対策本部長","kana":"たいさくほんぶちょう","note":"启动计划时先设「対策本部」，「本部長」多由社长担任。"},
   {"zh":"应急响应","en":"Emergency response","ja":"初動対応","kana":"しょどうたいおう","alt":["緊急時対応"]},
-  {"zh":"关键业务","en":"Critical business function","ja":"重要業務","kana":"じゅうようぎょうむ"}
+  {"zh":"关键业务","en":"Critical business function","ja":"重要業務","kana":"じゅうようぎょうむ"},
+  {"zh":"业务恢复计划","en":"Business resumption plan","ja":"業務復旧計画","kana":"ぎょうむふっきゅうけいかく","note":"ISACA 的日文译法。日企通常把这部分写在 BCP 里，不另立文件。"},
+  {"zh":"运营持续计划","en":"Continuity of operations plan (COOP)","ja":"業務継続計画","kana":"ぎょうむけいぞくけいかく","note":"日本的政府机关用「業務継続計画」，企业用「事業継続計画」，简称都是 BCP。"},
+  {"zh":"人员应急计划","en":"Occupant emergency plan","ja":"消防計画","kana":"しょうぼうけいかく","note":"日本的大楼依消防法制定「消防計画」，内容包括疏散，作用相近。"},
+  {"zh":"应急指挥中心","en":"Emergency operations center","ja":"災害対策本部","kana":"さいがいたいさくほんぶ","alt":["緊急対策本部"]},
+  {"zh":"通知名录","en":"Notification directory","ja":"緊急連絡先一覧","kana":"きんきゅうれんらくさきいちらん"},
+  {"zh":"额外费用","en":"Extra expense insurance","ja":"営業継続費用保険","kana":"えいぎょうけいぞくひようほけん","local":true},
+  {"zh":"营业中断","en":"Business interruption insurance","ja":"利益保険","kana":"りえきほけん","alt":["事業中断保険"],"note":"多作为火灾保险等的附加条款，名称因保险公司而异。","local":true}
  ]}

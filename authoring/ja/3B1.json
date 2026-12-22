@@ -12,5 +12,13 @@
   {"zh":"负载测试","en":"Load testing","ja":"負荷テスト","kana":"ふかテスト","alt":["ロードテスト"]},
   {"zh":"缺陷","en":"Software defect","ja":"不具合","kana":"ふぐあい","alt":["バグ","欠陥"],"note":"程序的缺陷写「不具合」，内部控制的缺陷写「不備」。"},
   {"zh":"上线决定","en":"Go-live decision","ja":"稼働判定","kana":"かどうはんてい","alt":["リリース判定","移行判定"],"note":"作决定的会议叫「稼働判定会議」。"},
-  {"zh":"恢复测试","en":"Recovery testing","ja":"回復テスト","kana":"かいふくテスト","alt":["リカバリテスト"],"local":true,"note":"指让系统从故障中恢复的测试。备份能否还原，叫「リストアテスト」。"}
+  {"zh":"恢复测试","en":"Recovery testing","ja":"回復テスト","kana":"かいふくテスト","alt":["リカバリテスト"],"local":true,"note":"指让系统从故障中恢复的测试。备份能否还原，叫「リストアテスト」。"},
+  {"zh":"Alpha 测试","en":"Alpha testing","ja":"アルファテスト","alt":["α版テスト"]},
+  {"zh":"Beta 测试","en":"Beta testing","ja":"ベータテスト","alt":["β版テスト"]},
+  {"zh":"试点测试","en":"Pilot testing","ja":"パイロットテスト","alt":["試行運用"],"note":"「試行運用」读作しこううんよう，公文和公司通知里多用。"},
+  {"zh":"性能测试","en":"Performance testing","ja":"性能テスト","kana":"せいのうテスト","alt":["パフォーマンス・テスト"]},
+  {"zh":"桩程序","en":"Stub","ja":"スタブ"},
+  {"zh":"驱动程序","en":"Test driver","ja":"ドライバ","local":true},
+  {"zh":"知识转移","en":"Knowledge transfer to support staff","ja":"スキルトランスファー","alt":["引継ぎ"],"note":"IT 供应商向客户交接技能时多用片假名。同事之间交接工作叫「引継ぎ」。"},
+  {"zh":"功能测试","en":"Function testing","ja":"機能テスト","kana":"きのうテスト"}
  ]}

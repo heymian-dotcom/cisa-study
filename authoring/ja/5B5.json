@@ -11,5 +11,12 @@
   {"zh":"赎金","en":"Ransom","ja":"身代金","kana":"みのしろきん"},
   {"zh":"防止再次发生","en":"Recurrence prevention","ja":"再発防止","kana":"さいはつぼうし","alt":["再発防止策"]},
   {"zh":"通知监管机构","en":"Regulator notification","ja":"監督官庁への報告","kana":"かんとくかんちょうへのほうこく","alt":["規制当局への報告"],"note":"个人数据泄露报「個人情報保護委員会」，分「速報」和「確報」。"},
-  {"zh":"公关","en":"Public relations","ja":"広報","kana":"こうほう","note":"同音的「公報」是政府等发布的公告。"}
+  {"zh":"公关","en":"Public relations","ja":"広報","kana":"こうほう","note":"同音的「公報」是政府等发布的公告。"},
+  {"zh":"初步处理","en":"Initial response","ja":"初動対応","kana":"しょどうたいおう","note":"评价事件处理时常说「初動対応の遅れ」，即头几步太慢。"},
+  {"zh":"网络安全保险","en":"Cyber insurance","ja":"サイバー保険","kana":"サイバーほけん"},
+  {"zh":"重建","en":"System rebuild","ja":"再構築","kana":"さいこうちく","alt":["クリーンインストール"],"local":true},
+  {"zh":"报警","en":"Report to the police","ja":"警察への届出","kana":"けいさつへのとどけで","alt":["被害届の提出"],"note":"「警報」是警告信号，与报警无关。","local":true},
+  {"zh":"网页被篡改","en":"Web defacement","ja":"Webサイトの改ざん","kana":"Webサイトのかいざん"},
+  {"zh":"事件处理人员","en":"Incident handler","ja":"インシデントハンドラー"},
+  {"zh":"结案","en":"Incident closure","ja":"クローズ","note":"常说「インシデントをクローズする」。","local":true}
  ]}

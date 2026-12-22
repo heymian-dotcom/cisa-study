@@ -14,5 +14,12 @@
   {"zh":"外键","en":"Foreign key","ja":"外部キー","kana":"がいぶキー"},
   {"zh":"回滚","en":"Transaction rollback","ja":"ロールバック"},
   {"zh":"并发控制","en":"Concurrency control","ja":"排他制御","kana":"はいたせいぎょ","alt":["同時実行制御"],"note":"教材把并发控制统称「同時実行制御」。「排他制御」指用锁定避免冲突，设计文件里多用这个词。"},
-  {"zh":"直接修改","en":"Direct data change","ja":"データの直接修正","kana":"データのちょくせつしゅうせい","alt":["データ直接更新"]}
+  {"zh":"直接修改","en":"Direct data change","ja":"データの直接修正","kana":"データのちょくせつしゅうせい","alt":["データ直接更新"]},
+  {"zh":"前滚","en":"Roll forward","ja":"ロールフォワード","alt":["前進復帰"],"note":"「前進復帰」是 IPA 考试里的说法，对应的回滚叫「後退復帰」。"},
+  {"zh":"检查点","en":"Database checkpoint","ja":"チェックポイント"},
+  {"zh":"事务日志","en":"Transaction log","ja":"トランザクションログ","alt":["更新ログ","ジャーナル"],"note":"前像和后像叫「更新前ログ」「更新後ログ」。"},
+  {"zh":"索引","en":"Database index","ja":"インデックス","alt":["索引"]},
+  {"zh":"数据库架构","en":"Database schema","ja":"スキーマ"},
+  {"zh":"存储过程","en":"Stored procedure","ja":"ストアドプロシージャ","note":"口语缩成「ストアド」。触发器是「トリガー」。"},
+  {"zh":"数据集市","en":"Data mart","ja":"データマート"}
  ]}

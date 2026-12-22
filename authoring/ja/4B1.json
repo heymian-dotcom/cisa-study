@@ -9,5 +9,11 @@
   {"zh":"最大可容忍中断","also":["MTO"],"en":"Maximum tolerable outage (MTO)","ja":"最大停止許容時間（MTO）","kana":"さいだいていしきょようじかん","note":"ISACA 的日文译法，与 MTD 的「最大許容停止時間」只差词序，要看缩写分辨。"},
   {"zh":"恢复次序","also":["恢复优先次序"],"en":"Recovery priority","ja":"復旧優先順位","kana":"ふっきゅうゆうせんじゅんい","alt":["復旧の優先度"]},
   {"zh":"依赖","also":["依赖关系"],"en":"Dependency","ja":"依存関係","kana":"いぞんかんけい"},
-  {"zh":"替代方式","en":"Alternate processing","ja":"代替手段","kana":"だいたいしゅだん"}
+  {"zh":"替代方式","en":"Alternate processing","ja":"代替手段","kana":"だいたいしゅだん"},
+  {"zh":"关键记录","en":"Vital records","ja":"バイタルレコード","alt":["重要書類"],"note":"经济产业省的 BCP 指引使用这个说法。口语中多直接说「重要書類」。"},
+  {"zh":"访谈","en":"Interview","ja":"ヒアリング","alt":["インタビュー"],"note":"公司里说「業務部門にヒアリングする」，意思是当面了解情况，与英语听力无关。"},
+  {"zh":"研讨会","en":"Workshop","ja":"ワークショップ"},
+  {"zh":"违约金","en":"Contractual penalty","ja":"違約金","kana":"いやくきん"},
+  {"zh":"定量","en":"Quantitative impact","ja":"定量的影響","kana":"ていりょうてきえいきょう","note":"与「定性的影響」（ていせいてきえいきょう）成对使用。"},
+  {"zh":"停机成本","en":"Downtime cost","ja":"停止による損失","kana":"ていしによるそんしつ","alt":["ダウンタイムコスト"]}
  ]}

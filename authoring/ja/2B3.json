@@ -10,5 +10,12 @@
   {"zh":"可用率","en":"Availability rate","ja":"稼働率","kana":"かどうりつ"},
   {"zh":"客户满意度","also":["满意度"],"en":"Customer satisfaction","ja":"顧客満足度","kana":"こきゃくまんぞくど","alt":["CS"]},
   {"zh":"偏差","en":"Deviation from target","ja":"乖離","kana":"かいり","alt":["差異"],"note":"日文的「偏差」多见于「標準偏差」「偏差値」。实绩偏离目标时说「目標との乖離」。"},
-  {"zh":"门槛","en":"Threshold for action","ja":"しきい値","kana":"しきいち","alt":["閾値"],"note":"「閾値」本来读「いきち」，IT 现场多读「しきいち」，所以常写成「しきい値」。"}
+  {"zh":"门槛","en":"Threshold for action","ja":"しきい値","kana":"しきいち","alt":["閾値"],"note":"「閾値」本来读「いきち」，IT 现场多读「しきいち」，所以常写成「しきい値」。"},
+  {"zh":"业务流程再造","en":"Business process reengineering (BPR)","ja":"業務改革（BPR）","kana":"ぎょうむかいかく","alt":["ビジネス・プロセス・リエンジニアリング"],"note":"「業務改善」指小幅改进，「業務改革」才是整个流程重新设计。"},
+  {"zh":"关键控制","en":"Key controls","ja":"キーコントロール","alt":["統制上の要点"],"note":"J-SOX 实施基准写「統制上の要点」，公司里多说「キーコントロール」。"},
+  {"zh":"学习与成长","en":"Learning and growth perspective","ja":"学習と成長の視点","kana":"がくしゅうとせいちょうのしてん"},
+  {"zh":"生命周期成本分析","en":"Life-cycle cost analysis","ja":"ライフサイクルコスト分析","kana":"ライフサイクルコストぶんせき","alt":["LCC分析"]},
+  {"zh":"IT 价值分析","en":"IT value analysis","ja":"IT投資評価","kana":"ITとうしひょうか","alt":["IT投資効果分析"]},
+  {"zh":"成熟度模型","en":"Maturity model","ja":"成熟度モデル","kana":"せいじゅくどモデル"},
+  {"zh":"使命","en":"Mission","ja":"ミッション","alt":["使命"],"local":true}
  ]}

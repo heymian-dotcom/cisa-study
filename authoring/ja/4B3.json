@@ -13,5 +13,13 @@
   {"zh":"快照","en":"Snapshot","ja":"スナップショット"},
   {"zh":"异地副本","en":"Off-site backup copy","ja":"遠隔地バックアップ","kana":"えんかくちバックアップ","alt":["遠隔地保管","オフサイトバックアップ"]},
   {"zh":"备份恢复测试","also":["恢复测试记录","恢复测试全部通过","日常恢复测试","做恢复测试"],"en":"Restoration test","ja":"リストアテスト","alt":["復元テスト"]},
-  {"zh":"保留期限","en":"Backup retention period","ja":"保存期間","kana":"ほぞんきかん","alt":["保管期間"]}
+  {"zh":"保留期限","en":"Backup retention period","ja":"保存期間","kana":"ほぞんきかん","alt":["保管期間"]},
+  {"zh":"异地存放","en":"Offsite storage","ja":"遠隔地保管","kana":"えんかくちほかん","alt":["外部遠隔地保管"],"note":"ISACA 的日文资料写「外部遠隔地保管」。"},
+  {"zh":"持续数据保护","en":"Continuous data protection (CDP)","ja":"継続的データ保護（CDP）","kana":"けいぞくてきデータほご"},
+  {"zh":"脱机备份","en":"Offline backup","ja":"オフラインバックアップ","alt":["コールドバックアップ"],"note":"日企谈勒索软件时，这个词指与网络断开保存的副本。"},
+  {"zh":"联机备份","en":"Online backup","ja":"オンラインバックアップ","alt":["ホットバックアップ"],"note":"「オンラインバックアップ」有时也指备份到云端，要看上下文。"},
+  {"zh":"重复数据删除","en":"Deduplication","ja":"重複排除","kana":"ちょうふくはいじょ","note":"「重複」规范读「ちょうふく」，口语也常读「じゅうふく」。"},
+  {"zh":"奇偶校验","en":"Parity","ja":"パリティ"},
+  {"zh":"热备盘","en":"Hot spare","ja":"ホットスペア"},
+  {"zh":"虚拟磁带库","en":"Virtual tape library (VTL)","ja":"仮想テープライブラリ（VTL）","kana":"かそうテープライブラリ"}
  ]}

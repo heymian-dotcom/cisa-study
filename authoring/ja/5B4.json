@@ -13,5 +13,11 @@
   {"zh":"分诊","en":"Alert triage","ja":"トリアージ"},
   {"zh":"平均检测时间","en":"Mean time to detect (MTTD)","ja":"平均検知時間（MTTD）","kana":"へいきんけんちじかん","alt":["平均検出時間"]},
   {"zh":"调校","en":"Rule tuning","ja":"チューニング"},
-  {"zh":"蜜罐","en":"Honeypot","ja":"ハニーポット"}
+  {"zh":"蜜罐","en":"Honeypot","ja":"ハニーポット"},
+  {"zh":"停留时间","en":"Dwell time","ja":"滞留時間","kana":"たいりゅうじかん","alt":["潜伏期間"]},
+  {"zh":"托管安全服务商","en":"Managed security service provider (MSSP)","ja":"マネージドセキュリティサービス（MSS）","alt":["セキュリティ監視サービス"],"note":"公司里谈外包监控时，常直接说「SOCサービス」。","also":["MSSP"]},
+  {"zh":"完整数据包捕获","en":"Full packet capture","ja":"パケットキャプチャ","also":["完整数据包"]},
+  {"zh":"流量记录","en":"Flow record","ja":"フローデータ","alt":["フロー情報"]},
+  {"zh":"登录警示","en":"Warning banner","ja":"ログイン時の警告表示","kana":"ログインじのけいこくひょうじ","alt":["警告バナー"]},
+  {"zh":"交班","en":"Shift handover","ja":"引き継ぎ","kana":"ひきつぎ","alt":["申し送り"],"note":"工厂和医院的交班多说「申し送り」。"}
  ]}

@@ -13,5 +13,11 @@
   {"zh":"证书撤销列表","en":"Certificate revocation list (CRL)","ja":"証明書失効リスト（CRL）","kana":"しょうめいしょしっこうリスト","also":["CRL"]},
   {"zh":"在线证书状态协议","en":"Online Certificate Status Protocol (OCSP)","ja":"OCSP（オンライン証明書状態プロトコル）","also":["OCSP"]},
   {"zh":"可信时间戳","en":"Trusted timestamp","ja":"タイムスタンプ","also":["时间戳"],"note":"「電子帳簿保存法」的保存要求里也常出现这个词。"},
-  {"zh":"不可否认","en":"Nonrepudiation","ja":"否認防止","kana":"ひにんぼうし"}
+  {"zh":"不可否认","en":"Nonrepudiation","ja":"否認防止","kana":"ひにんぼうし"},
+  {"zh":"证书签名请求","en":"Certificate signing request (CSR)","ja":"証明書署名要求（CSR）","kana":"しょうめいしょしょめいようきゅう","also":["CSR"]},
+  {"zh":"电子签名","en":"Electronic signature","ja":"電子署名","kana":"でんししょめい","note":"「電子署名法」规定它的法律效力。公司里的电子签约叫「電子契約」。"},
+  {"zh":"通配符证书","en":"Wildcard certificate","ja":"ワイルドカード証明書","kana":"ワイルドカードしょうめいしょ"},
+  {"zh":"交叉认证","en":"Cross-certification","ja":"相互認証","kana":"そうごにんしょう","note":"双向 TLS 的互相验证也叫「相互認証」，要看语境。"},
+  {"zh":"挂起","local":true,"en":"Certificate suspension","ja":"証明書の一時停止","kana":"しょうめいしょのいちじていし"},
+  {"zh":"证书库","en":"Certificate repository","ja":"リポジトリ"}
  ]}

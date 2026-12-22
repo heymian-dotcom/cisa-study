@@ -11,5 +11,11 @@
   {"zh":"盘点","en":"Physical inventory count","ja":"棚卸","kana":"たなおろし","alt":["棚卸し","実地棚卸"],"note":"盘点设备也用这个词。「ID棚卸」则是定期复核账户和权限。"},
   {"zh":"存在性","en":"Existence","ja":"実在性","kana":"じつざいせい","note":"财务报告的认定也写「実在性」，不写「存在性」。"},
   {"zh":"处置","en":"Asset disposal","ja":"廃棄","kana":"はいき","alt":["処分"],"note":"「処置」指应对措施，如「是正処置」。报废设备写「廃棄」，会计上销账叫「除却」。"},
-  {"zh":"处置证明","en":"Certificate of disposal","ja":"廃棄証明書","kana":"はいきしょうめいしょ","alt":["データ消去証明書"]}
+  {"zh":"处置证明","en":"Certificate of disposal","ja":"廃棄証明書","kana":"はいきしょうめいしょ","alt":["データ消去証明書"]},
+  {"zh":"本地管理员权限","en":"Local administrator rights","ja":"ローカル管理者権限","kana":"ローカルかんりしゃけんげん","alt":["管理者権限"]},
+  {"zh":"测量软件","en":"Metering software","ja":"ソフトウェアメータリング","alt":["使用状況の計測ツール"]},
+  {"zh":"著佐权","en":"Copyleft license","ja":"コピーレフト型ライセンス","kana":"コピーレフトがたライセンス"},
+  {"zh":"射频识别","also":["RFID"],"en":"Radio frequency identification (RFID)","ja":"RFID（ICタグ）","alt":["無線タグ"],"note":"盘点时说「ICタグで棚卸をする」。"},
+  {"zh":"条形码","en":"Barcode","ja":"バーコード"},
+  {"zh":"批准软件目录","en":"Approved software list","ja":"利用許可ソフトウェア一覧","kana":"りようきょかソフトウェアいちらん","alt":["標準ソフトウェア一覧"]}
  ]}

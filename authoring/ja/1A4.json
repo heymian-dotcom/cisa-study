@@ -13,5 +13,10 @@
   {"zh":"设计缺陷","en":"Design deficiency","ja":"整備上の不備","kana":"せいびじょうのふび","alt":["整備状況の不備"],"note":"J-SOX 现在说「不備」，不说「欠陥」。"},
   {"zh":"运行缺陷","en":"Operating deficiency","ja":"運用の不備","kana":"うんようのふび","alt":["運用上の不備","運用状況の不備"]},
   {"zh":"自动控制","en":"Automated control","ja":"自動化された統制","kana":"じどうかされたとうせい","alt":["自動統制"]},
-  {"zh":"人工控制","en":"Manual control","ja":"手作業による統制","kana":"てさぎょうによるとうせい","alt":["マニュアル統制","手作業統制"]}
+  {"zh":"人工控制","en":"Manual control","ja":"手作業による統制","kana":"てさぎょうによるとうせい","alt":["マニュアル統制","手作業統制"]},
+  {"zh":"控制目标","en":"Control objective","ja":"統制目標","kana":"とうせいもくひょう","alt":["コントロール目標"],"note":"ISO 27001 的旧版 JIS 写「管理目的」。"},
+  {"zh":"控制活动","en":"Control activity","ja":"統制活動","kana":"とうせいかつどう"},
+  {"zh":"控制环境","en":"Control environment","ja":"統制環境","kana":"とうせいかんきょう"},
+  {"zh":"控制矩阵","en":"Risk and control matrix","ja":"リスクコントロールマトリックス（RCM）","alt":["リスクと統制の対応"],"note":"口头直接说「RCM」。「リスクと統制の対応」是 J-SOX 实施基准的叫法。"},
+  {"zh":"管理层凌驾","en":"Management override","ja":"経営者による内部統制の無効化","kana":"けいえいしゃによるないぶとうせいのむこうか"}
  ]}

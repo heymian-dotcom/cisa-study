@@ -11,5 +11,12 @@
   {"zh":"容量管理","en":"Capacity management","ja":"キャパシティ管理","kana":"キャパシティかんり","alt":["容量・能力の管理"],"note":"「容量・能力の管理」是 JIS Q 27001 附录 A 的写法。"},
   {"zh":"响应时间","en":"Response time","ja":"応答時間","kana":"おうとうじかん","alt":["レスポンスタイム"]},
   {"zh":"纵向扩展","en":"Vertical scaling","ja":"スケールアップ","alt":["垂直スケーリング"]},
-  {"zh":"横向扩展","en":"Horizontal scaling","ja":"スケールアウト","alt":["水平スケーリング"]}
+  {"zh":"横向扩展","en":"Horizontal scaling","ja":"スケールアウト","alt":["水平スケーリング"]},
+  {"zh":"容错","en":"Fault tolerance","ja":"耐障害性","kana":"たいしょうがいせい","alt":["フォールトトレランス"],"note":"形容设备时说「フォールトトレラント」，如「FTサーバー」。"},
+  {"zh":"高可用性","en":"High availability (HA)","ja":"高可用性（HA）","kana":"こうかようせい"},
+  {"zh":"平均失效时间","en":"Mean time to failure (MTTF)","ja":"平均故障時間（MTTF）","kana":"へいきんこしょうじかん","note":"与 MTBF 的「平均故障間隔」只差最后两个字。"},
+  {"zh":"热插拔","en":"Hot swapping","ja":"ホットスワップ","alt":["活線挿抜"],"note":"「活線挿抜」读「かっせんそうばつ」，多见于硬件规格书。"},
+  {"zh":"精简配置","en":"Thin provisioning","ja":"シンプロビジョニング"},
+  {"zh":"需求管理","en":"Demand management","ja":"需要管理","kana":"じゅようかんり","note":"日文「需要」就是中文的“需求”。系统需求是「要件」。"},
+  {"zh":"使用率","en":"Resource utilization","ja":"使用率","kana":"しようりつ","alt":["リソース使用率"],"note":"CPU 和磁盘说「使用率」。「稼働率」指系统可用的时间比例。"}
  ]}
