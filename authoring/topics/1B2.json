@@ -1,0 +1,176 @@
+{
+ "id": "1B2",
+ "objectives": [
+  {
+   "en": "Choose between compliance testing and substantive testing",
+   "zh": "区分控制测试与实质性测试",
+   "tip": "想知道控制有没有照做，做控制测试。想知道数据或金额对不对，做实质性测试。控制越可靠，实质性测试可以越少。",
+   "tipEn": "Test controls to learn whether they operate as designed. Test substantively to learn whether data or amounts are right. The more reliable the controls, the less substantive work is needed."
+  },
+  {
+   "en": "Select a statistical or nonstatistical sampling approach",
+   "zh": "选择统计或非统计抽样",
+   "tip": "要用概率说明结论可靠到什么程度，就用统计抽样，并让每个项目都有已知的被抽中机会。凭判断挑选的样本不能推算总体。",
+   "tipEn": "Use statistical sampling when the result must state its reliability in terms of probability, and give every item a known chance of selection. A judgmental sample cannot be projected to the population."
+  },
+  {
+   "en": "Match attribute and variable sampling to the audit question",
+   "zh": "按审计问题选用属性抽样或变量抽样",
+   "tip": "答案是“有或没有”时用属性抽样，得出偏差率。答案是金额或数量时用变量抽样，得出估计值。",
+   "tipEn": "Use attribute sampling when the answer is yes or no, which gives a deviation rate. Use variable sampling when the answer is an amount or quantity, which gives an estimate."
+  },
+  {
+   "en": "Set sample size and evaluate sample results",
+   "zh": "确定样本量并评价结果",
+   "tip": "要求的置信水平越高、预期偏差率越高，样本越大。可容忍偏差率越高，样本越小。评价时用估计的偏差上限与可容忍偏差率比较。",
+   "tipEn": "Higher required confidence or expected deviation means a larger sample. A higher tolerable rate means a smaller one. Compare the estimated upper deviation limit with the tolerable rate when evaluating results."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "测控制还是测数据",
+   "en": "Testing controls or testing data",
+   "caseZh": "审计师抽查变更单有没有批准签名，是控制测试。重新计算利息，再与系统金额比较，是实质性测试。同一笔交易可以同时用于两种测试。",
+   "caseEn": "Checking change tickets for approval is a test of controls. Recalculating interest and comparing it with the system amount is a substantive test. One transaction can serve both.",
+   "refs": [
+    "ITAF1204",
+    "ITAF1205"
+   ]
+  },
+  {
+   "zh": "统计抽样还是判断抽样",
+   "en": "Statistical or judgmental sampling",
+   "caseZh": "要向审计委员会说明全年例外率的可靠范围，就要随机抽样。只想查看三笔可疑的大额退款，可凭判断直接挑选，但结论只限于这三笔。",
+   "caseEn": "To tell the audit committee how reliable a full-year exception rate is, draw a random sample. To look at three suspicious large refunds, pick them by judgment and limit the conclusion to those three.",
+   "refs": [
+    "ITAF1205"
+   ]
+  },
+  {
+   "zh": "属性抽样、变量抽样与发现抽样",
+   "en": "Attribute, variable and discovery sampling",
+   "caseZh": "查离职账户有没有及时停用，用属性抽样。估计存货总值，用变量抽样。担心出现舞弊，只要找到一宗就要调查，用发现抽样。",
+   "caseEn": "Use attribute sampling to see whether leavers' accounts were disabled on time and variable sampling to estimate the value of inventory. Use discovery sampling when even one instance, such as fraud, would trigger an investigation.",
+   "refs": [
+    "ITAF1205"
+   ]
+  },
+  {
+   "zh": "样本量受什么影响",
+   "en": "What drives sample size",
+   "caseZh": "审计师把置信水平由 90% 提高到 95%，样本要增加。若把可容忍偏差率由 3% 放宽到 6%，样本可以减少。总体由 5 万笔变成 8 万笔，样本几乎不变。",
+   "caseEn": "Raising confidence from 90% to 95% calls for a larger sample. Relaxing the tolerable rate from 3% to 6% allows a smaller one. Growth in the population from 50,000 to 80,000 items hardly matters.",
+   "refs": [
+    "ITAF1204"
+   ]
+  },
+  {
+   "zh": "抽样风险与非抽样风险",
+   "en": "Sampling and nonsampling risk",
+   "caseZh": "样本碰巧没有抽到例外，属于抽样风险，增加样本可以降低。审计师看到缺少批准却没有认出来，属于非抽样风险，要靠培训和督导解决。",
+   "caseEn": "A sample that happens to miss the exceptions is sampling risk, which a larger sample reduces. An auditor who sees a missing approval and fails to recognize it is nonsampling risk, which training and supervision address.",
+   "refs": [
+    "ITAF1204",
+    "ITAF1006"
+   ]
+  },
+  {
+   "zh": "抽样结果怎样解读",
+   "en": "Reading the results",
+   "caseZh": "60 个样本中有 3 个例外，样本偏差率是 5%。可容忍偏差率也是 5% 时，不能就此认为控制有效，因为总体的实际偏差率可能更高。",
+   "caseEn": "Three exceptions in 60 items give a sample deviation rate of 5%. If the tolerable rate is also 5%, the control cannot be relied on yet, because the true rate may be higher.",
+   "refs": [
+    "ITAF1205"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "ITAF 1204（执行与督导）· ITAF 1205（证据）",
+  "content": "### 先想清楚要回答什么问题\n测试分两类。**控制测试**（Compliance testing，也译符合性测试）检查控制有没有按规定执行，例如每张变更单是否都有批准。**实质性测试**（Substantive testing）检查数据、金额或交易本身对不对，例如重新计算利息，再与系统结果比较。\n\n两者有先后关系。审计师先了解流程和控制，再测试控制。控制可靠，就可以减少实质性测试。控制不可靠，就要扩大实质性测试，直接查明错误有多大。\n\n### 为什么抽样\n**总体**是要下结论的全部项目，例如全年 24,000 张变更单。逐张检查通常太贵，所以从中选出一部分，这就是**样本**。\n\n- **统计抽样**按随机方法选样，每个项目都有已知的机会被抽中。结果可以推算总体，并用概率说明可靠程度。\n- **非统计抽样**又称判断抽样，由审计师凭经验挑选。它适合查看高风险项目，但结果不能推算总体。\n\n> 抽样前先核实总体是否完整。清单漏掉了紧急变更，抽得再随机，也只能说明清单内的情况。\n\n### 按答案的类型选方法\n| 方法 | 回答的问题 | 结果 | 例子 |\n|---|---|---|---|\n| **属性抽样** | 有没有符合要求 | 偏差率 | 离职账户是否在一天内停用 |\n| **变量抽样** | 金额或数量是多少 | 估计值和范围 | 仓库存货的总值 |\n| **发现抽样** | 是否至少有一宗 | 找到或没有找到 | 是否有伪造的付款 |\n| **停走抽样** | 能否提早得出结论 | 够用便停，不够再抽 | 预计几乎没有例外的控制 |\n\n**分层**是先把总体按金额或风险分组，再从各组抽样。组内差异小，同样的样本量会更准确。\n\n### 样本量由什么决定\n1. **置信水平**。希望结论有 95% 把握，比 90% 需要更多样本。\n2. **可容忍偏差率**。审计师愿意接受的最高偏差率。容忍度越低，样本越大。\n3. **预期偏差率**。估计总体原本有多少例外。预期越高，样本越大。\n4. **总体大小**。总体很大时影响很小，8 万笔和 5 万笔需要的样本差不多。\n\n做变量抽样时，还要看**标准差**。金额越分散，样本越大。\n\n### 评价结果\n假设抽查 60 张变更单，3 张没有批准，样本偏差率是 3 ÷ 60 = 5%。总体的实际偏差率可能更高，所以要用统计表或工具算出**偏差上限**，再与可容忍偏差率比较。上限超过容忍度，就不能依赖这项控制。\n\n样本出错有两种来源。**抽样风险**是样本恰好不能代表总体，增加样本可以降低。**非抽样风险**是方法选错，或看到例外却没有认出，要靠培训和督导解决。\n\n发现例外后，先查明原因和性质。3 张都出在同一个周末，可能表示紧急变更流程有缺口，要针对这一类变更补做测试。",
+  "contentEn": "### Start with the question to be answered\nThere are two kinds of tests. **Compliance testing**, also called a test of controls, checks whether a control was followed, for example whether every change ticket was approved. **Substantive testing** checks whether the data, amounts or transactions themselves are right, for example by recalculating interest and comparing it with the system.\n\nOne leads to the other. The auditor first learns the process and its controls and then tests those controls. Reliable controls allow less substantive testing. Unreliable controls call for more of it, to find out directly how large the errors are.\n\n### Why auditors sample\nThe **population** is everything the conclusion will cover, such as all 24,000 change tickets for the year. Checking each one usually costs too much, so the auditor selects some of them. Those form the **sample**.\n\n- **Statistical sampling** selects items at random, and each has a known chance of selection. Results can be projected to the population, with their reliability stated as a probability.\n- **Nonstatistical sampling**, or judgmental sampling, relies on the auditor's experience. It suits a look at high-risk items, but the results cannot be projected.\n\n> Confirm that the population is complete before drawing from it. If emergency changes are missing from the list, even a perfectly random sample speaks only for what is on the list.\n\n### Choose the method by the type of answer\n| Method | Question answered | Result | Example |\n|---|---|---|---|\n| **Attribute sampling** | Was the requirement met? | Deviation rate | Were leavers' accounts disabled within one day? |\n| **Variable sampling** | What is the amount or quantity? | Estimate and range | Total value of warehouse inventory |\n| **Discovery sampling** | Is there at least one? | Found or not found | Are there forged payments? |\n| **Stop-or-go sampling** | Can we conclude early? | Stop when sufficient, otherwise extend | A control expected to have almost no exceptions |\n\n**Stratification** divides the population into groups by amount or risk before sampling each group. Items within a group are more alike, so the same sample size gives a more precise answer.\n\n### What determines sample size\n1. **Confidence level.** Being 95% confident takes more items than being 90% confident.\n2. **Tolerable deviation rate.** This is the highest rate the auditor will accept. The lower it is, the larger the sample.\n3. **Expected deviation rate.** This is the estimated share of exceptions already in the population. The higher it is, the larger the sample.\n4. **Population size.** This matters little once the population is large. 80,000 items need about the same sample as 50,000.\n\nIn variable sampling, look at the **standard deviation** as well. The more widely amounts are spread, the larger the sample.\n\n### Evaluate the results\nSuppose 3 of 60 change tickets lack approval. The sample deviation rate is 3 ÷ 60 = 5%. The true rate in the population may be higher, so use a statistical table or tool to find the **upper deviation limit** and compare it with the tolerable rate. If the limit exceeds the tolerable rate, the control cannot be relied on.\n\nSamples can mislead in two ways. **Sampling risk** is the chance that the sample does not represent the population, and a larger sample reduces it. **Nonsampling risk** comes from using the wrong method or failing to recognize an exception, and it is addressed through training and supervision.\n\nAfter finding exceptions, look into their cause and nature. If all three arose on the same weekend, the emergency change process may have a gap, and that type of change needs further testing.",
+  "keyPoints": [
+   {
+    "zh": "控制测试看控制有没有执行，实质性测试看数据和金额对不对。",
+    "en": "Tests of controls look at whether controls operated. Substantive tests look at whether data and amounts are right."
+   },
+   {
+    "zh": "控制可靠，可以减少实质性测试。控制失效，就要扩大实质性测试。",
+    "en": "Reliable controls allow less substantive testing. Failed controls call for more."
+   },
+   {
+    "zh": "只有统计抽样能用概率说明结论的可靠程度，并推算总体。",
+    "en": "Only statistical sampling can state reliability as a probability and project results to the population."
+   },
+   {
+    "zh": "属性抽样得出偏差率，变量抽样得出金额或数量，发现抽样寻找至少一宗。",
+    "en": "Attribute sampling gives a rate, variable sampling gives an amount and discovery sampling looks for at least one instance."
+   },
+   {
+    "zh": "置信水平和预期偏差率提高，样本增大。可容忍偏差率提高，样本减小。",
+    "en": "Higher confidence or expected deviation enlarges the sample. A higher tolerable rate reduces it."
+   },
+   {
+    "zh": "抽样前先核实总体完整，否则结论只适用于清单内的项目。",
+    "en": "Confirm that the population is complete first. Otherwise the conclusion covers only the items on the list."
+   }
+  ],
+  "examTips": [
+   "看到“有没有批准”“是否及时停用”，想到属性抽样。看到“总额是多少”，想到变量抽样。",
+   "题目要求“用概率表示误差”或“推算总体”，答案要落在统计抽样，不要选凭经验挑选大额项目。",
+   "增加样本只能降低抽样风险。审计师认错例外，属于非抽样风险，加大样本没有用。",
+   "发现例外后的第一步通常是查明原因和影响范围。直接断定控制失效或直接上报都太早。"
+  ],
+  "examTipsEn": [
+   "Phrases such as approved or not, or disabled on time or not, point to attribute sampling. A question about a total points to variable sampling.",
+   "If the result must be expressed as a probability or projected to the population, the answer is statistical sampling, not picking large items from experience.",
+   "A larger sample reduces only sampling risk. An auditor who misreads an exception creates nonsampling risk, and more items will not help.",
+   "The first step after finding exceptions is usually to learn their cause and extent. Declaring the control ineffective or escalating at once is premature."
+  ],
+  "mnemonic": "数“几张没批准”用属性抽样，算“一共多少钱”用变量抽样，找“有没有一宗假的”用发现抽样。",
+  "mnemonicEn": "Counting unapproved tickets calls for attribute sampling. Adding up money calls for variable sampling. Hunting for a single fake calls for discovery sampling."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Compliance testing",
+   "frontZh": "控制测试（符合性测试）",
+   "backZh": "取得证据，判断控制在审计期间有没有按设计执行。",
+   "backEn": "Gathering evidence on whether controls operated as designed during the audit period."
+  },
+  {
+   "frontEn": "Substantive testing",
+   "frontZh": "实质性测试",
+   "backZh": "直接检查交易、数据或金额是否完整、准确和有效。",
+   "backEn": "Checking directly whether transactions, data or amounts are complete, accurate and valid."
+  },
+  {
+   "frontEn": "Attribute sampling",
+   "frontZh": "属性抽样",
+   "backZh": "检查每个样本是否具有某项特征，用来估计总体的偏差率。常用于控制测试。",
+   "backEn": "Checking whether each item has a given characteristic, to estimate the deviation rate in the population. Often used in tests of controls."
+  },
+  {
+   "frontEn": "Variable sampling",
+   "frontZh": "变量抽样",
+   "backZh": "用样本估计总体的金额或数量。常用于实质性测试。",
+   "backEn": "Using a sample to estimate an amount or quantity for the population. Often used in substantive testing."
+  },
+  {
+   "frontEn": "Tolerable deviation rate",
+   "frontZh": "可容忍偏差率",
+   "backZh": "审计师仍愿意依赖控制时，可以接受的最高偏差率。它越低，需要的样本越多。",
+   "backEn": "The highest deviation rate the auditor can accept and still rely on the control. The lower it is, the larger the sample."
+  },
+  {
+   "frontEn": "Sampling risk",
+   "frontZh": "抽样风险",
+   "backZh": "根据样本得出的结论，与检查全部项目所得结论不同的可能性。",
+   "backEn": "The chance that a conclusion based on a sample differs from the one that would follow from examining every item."
+  },
+  {
+   "frontEn": "Stratified sampling",
+   "frontZh": "分层抽样",
+   "backZh": "按金额、风险等特征把总体分组，再从各组抽样，以减少组内差异。",
+   "backEn": "Dividing the population into groups by a feature such as amount or risk and sampling each, which reduces variation within groups."
+  }
+ ]
+}

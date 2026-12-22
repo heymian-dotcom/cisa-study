@@ -1,0 +1,205 @@
+/* Candidate workspace and exam sheet */
+.exam-switch{grid-template-columns:repeat(3,1fr)}
+.paper-select .paper-options{gap:14px;margin:20px 0}
+.blueprint .paper-note{display:none;margin:8px 0 0;color:var(--ink-2);font-size:13.5px}
+.training-page .paper-select> .line-title h2{font-size:18px}
+.paper-options button{border-radius:14px;padding:14px 16px;position:relative}
+.paper-options button b{font-size:16px}
+.paper-options button .row{gap:5px 10px}
+.paper-options button .row span{color:var(--ink-2);font-variant-numeric:tabular-nums}
+.paper-options button .fresh{font-size:13px;display:block;margin-top:12px;font-variant-numeric:tabular-nums}
+.paper-options button:hover{border-color:var(--primary)}
+.blueprint{background:var(--card-2);border-radius:16px;padding:20px 22px;border:1px solid var(--line)}
+.blueprint h2{font-size:18px}
+.blueprint-split{display:grid;grid-template-columns:1fr 1.25fr;gap:36px;align-items:center;margin-top:16px}
+.mode-tag{color:var(--primary);background:var(--primary-soft);border-radius:9px;font-weight:650;font-size:13px;padding:5px 10px;white-space:nowrap}
+.blueprint-facts{display:grid;grid-template-columns:repeat(3,1fr);color:var(--ink-2);font-size:13.5px;gap:6px}
+.blueprint-facts b{color:var(--ink);display:block;font-size:23px;font-variant-numeric:tabular-nums}
+.blueprint-facts b small{font-size:12.5px;color:var(--ink-2)}
+.exam-scale,.exam-legend{display:flex;align-items:center;gap:3px;font-size:13px}
+.exam-scale{border-radius:8px;overflow:hidden}
+.exam-scale span{text-align:center;background:#08665f;padding:5px 1px;font-weight:600;white-space:nowrap;color:#fff}
+.exam-scale span:nth-child(2){background:#197b90}
+.exam-scale span:nth-child(3){background:#4162a3}
+.exam-scale span:nth-child(4){background:#6251a1}
+.exam-legend{justify-content:space-between;font-size:12.5px;color:var(--ink-2);margin-top:7px;flex-wrap:wrap}
+.paper-help,.blueprint-detail,.paper-rules{font-size:14px;color:var(--ink-2);margin-top:12px}
+.paper-help summary,.blueprint-detail summary{color:var(--primary);font-size:13.5px;font-weight:600;width:fit-content}
+.paper-rules{margin:18px 0 0}
+.paper-help{margin:7px 0 12px;line-height:1.75}
+.paper-help p{margin:8px 0}
+.exam-start{margin:14px 0 20px}
+.paper-select .paper-help{margin-top:14px}
+.paper-select #choose-lang span{max-width:14em;overflow:hidden;text-overflow:ellipsis}
+.exam-start .btn{padding-inline:18px;min-height:46px}
+.exam-language p{line-height:1.68}
+.exam-language .line-title{flex-wrap:wrap}
+.in-exam .main{padding:16px var(--edge) calc(22px + var(--safe))}
+.in-exam .quiz{max-width:920px}
+.in-exam .test-room .exam-bar{gap:13px;margin:0;background:var(--card);padding:14px 22px;flex-wrap:nowrap;justify-content:space-between;border-radius:16px 16px 0 0;box-shadow:none;border-bottom:none}
+.exam-id{display:flex;align-items:center;gap:10px;color:var(--ink-2)}
+.exam-id svg{width:24px;height:24px;color:var(--primary)}
+.in-exam .test-room .test-clock{display:flex;align-items:center;flex-direction:column;font-size:13px}
+.test-clock .timer{font-size:22px;line-height:1.3;letter-spacing:.015em}
+.time-left{font:650 17px/1.5 var(--mono);color:var(--primary);font-variant-numeric:tabular-nums}
+.in-exam .test-room .exam-bar .row{gap:10px;flex-wrap:nowrap;flex:none}
+.in-exam .test-room .exam-bar .btn{min-height:42px}
+.in-exam #m-grid span{font-variant-numeric:tabular-nums}
+.exam-complete{position:absolute;inset:auto 0 0;z-index:1;height:4px;background:var(--line)}
+.exam-complete i{display:block;height:100%;background:var(--primary)}
+.test-room .qcard{padding:24px 34px 0;border-radius:0 0 17px 17px;border-top:0}
+.test-room .exam-tools{margin-bottom:18px}
+.test-room .exam-tools .row{flex-wrap:nowrap}
+.test-room .exam-tools .mono{color:var(--ink-2);font-family:var(--font);font-size:16px;font-variant-numeric:tabular-nums;font-weight:650}
+.test-room .exam-tools button{display:flex;align-items:center;gap:6px;font-size:14px;padding:6px 13px}
+.test-room .exam-tools button.on{color:var(--amber);background:var(--amber-soft);border-color:var(--amber)}
+#m-flag svg{width:16px;height:16px}
+#m-flag.on svg{fill:currentColor}
+.work-tools{margin:12px 0 14px;display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:4px 22px;align-items:center;position:relative}
+.work-tools details,.work-tools #keypad{display:contents}
+.work-tools details::details-content{grid-row:2;grid-column:1/-1;min-width:0;width:100%}
+.work-tools #keypad summary{grid-area:1/1}
+.work-tools #scratch summary{grid-area:1/2}
+.work-tools .work-reminder{grid-area:1/3;text-align:right}
+.work-tools .pad-panel,.scratch-area{scroll-margin:100px 0 82px}
+.work-tools summary,.work-tools #keypad summary{font-size:14px;font-weight:600;display:flex;align-items:center;gap:5px;min-height:39px;list-style:none;color:var(--primary);width:fit-content}
+.work-tools summary::-webkit-details-marker{display:none}
+.work-tools details summary::after{content:'＋';font-size:13px}
+.work-tools details[open] summary::after{content:'－'}
+.work-tools .pad-panel,.scratch-area{grid-column:1/-1;grid-row:2;margin:5px auto 13px;width:100%}
+.work-tools #keypad:not([open]) .pad-panel,#scratch:not([open]) .scratch-area{display:none}
+.work-reminder{font-size:12px;color:var(--ink-3);justify-self:end}
+.scratch-area textarea{display:block;width:100%;max-width:100%;padding:10px 14px;border:1px solid var(--line);background:var(--card-2);color:var(--ink);resize:vertical;min-height:88px;font-size:16px;line-height:1.55;border-radius:10px}
+.scratch-area small{font-size:13px;color:var(--ink-3)}
+.test-room .opts{margin-top:0;gap:12px}
+.candidate{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}
+.candidate .opt{padding:14px 17px;min-height:60px;border-width:1.5px;background:var(--card);border-color:var(--line)}
+.candidate .opt.sel{background:var(--primary-soft);border-color:var(--primary);box-shadow:inset 0 0 0 .5px var(--primary)}
+.candidate .opt:hover{border-color:var(--primary)}
+.candidate .opt .L{margin-top:1px}
+.candidate .strike{display:grid;place-items:center;background:none;border:0;border-radius:9px;width:38px;min-height:42px;padding:0;color:var(--ink-3)}
+.strike svg{width:19px;height:19px}
+.strike:disabled{opacity:.35;cursor:default}
+.strike:not(:disabled):hover,.candidate .strike[aria-pressed="true"]{color:var(--primary);background:var(--primary-soft)}
+.ruled-out .ot{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--ink-3)}
+.ruled-out .ot,.ruled-out .L{opacity:.76}
+.test-room .quiz-foot{position:sticky;bottom:0;z-index:6;margin:22px -18px 0;padding:14px 18px calc(14px + var(--safe));border-top:1px solid var(--line);background:var(--card);border-radius:0 0 16px 16px}
+.in-exam .test-room .quiz-foot .btn{min-height:44px}
+.test-room .exam-caption{padding:8px 0;font-size:13px}
+.review-mode{border-radius:9px;color:var(--primary);font-size:14px;margin:-5px 0 14px;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;background:var(--primary-soft)}
+.review-mode button{color:var(--primary);font-size:13px;font-weight:600;padding:4px 0;border:0;background:none}
+.nav-dialog .line-title{flex-wrap:wrap}
+.nav-dialog p{margin:7px 0}
+.nav-dialog .navgrid{grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:8px;padding:5px}
+.nav-dialog .navgrid button{height:40px;padding:0;font-size:13px}
+.nav-dialog .navgrid .unsure:before{content:'?';position:absolute;left:2px;top:0;color:var(--amber);font-size:11px;font-weight:bold}
+.nav-dialog .navgrid>p{grid-column:1/-1;text-align:center;color:var(--ink-3)}
+.nav-dialog .modal-scroll{max-height:min(51vh,470px);padding-block:5px;overflow-y:auto;overscroll-behavior:contain}
+.nav-filters{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}
+.nav-filters .chip{border-radius:10px;min-height:37px;padding-inline:11px}
+.nav-steps{gap:9px}
+.modal .nav-dialog .nav-steps{margin-top:12px;justify-content:start}
+.nav-steps .btn{min-height:41px}
+.nav-steps #nav-sub{margin-left:auto}
+.modal:has(.nav-dialog){max-width:790px;overflow-y:auto;overscroll-behavior:contain}
+.nav-dialog{display:flex;flex-direction:column;min-height:0}
+.nav-dialog .modal-scroll{flex:1 1 auto;min-height:70px}
+@media(max-height:560px){
+  .in-exam .modal-bg{padding:7px}
+  .modal.wide:has(.nav-dialog){max-height:96dvh;padding:10px 12px}
+  .nav-dialog .line-title .btn{min-height:34px}
+  .nav-dialog .line-title{gap:5px}
+  .modal.wide .nav-dialog .nav-filters{display:flex;gap:4px;padding-bottom:4px}
+  .modal.wide .nav-dialog .nav-filters .chip{flex:auto;min-height:31px;padding:4px 6px}
+  .nav-dialog .tiny{margin:3px 0}
+  .modal.wide .nav-dialog .nav-steps,.nav-dialog .modal-scroll{margin-top:4px}
+  .nav-dialog .nav-steps .btn{min-height:33px;padding-block:4px}
+}
+.submit-sheet .line-title{flex-wrap:wrap}
+.submit-sheet .btn{padding-inline:11px}
+@media(max-width:740px){
+  .paper-select .paper-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:16px 0}
+  .paper-select>.line-title{gap:6px}
+  .training-page .paper-select>.line-title h2{font-size:16px}
+  .paper-select .paper-options button small{display:none}
+  .blueprint .paper-note{display:block}
+  .paper-options button .row{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+  .paper-select .paper-options button .row span{font-size:12.5px}
+  .paper-select .paper-options button .fresh{font-size:12.5px}
+  .training-page .blueprint h2{font-size:16px}
+  .paper-select .paper-options button{padding:10px 13px;grid-column:auto}
+  .paper-select .paper-options button .fresh{font-size:12px;margin-top:4px}
+  .paper-options button b{font-size:15px}
+  .blueprint{padding:16px}
+  .blueprint h2{font-size:16px}
+  .blueprint .line-title{align-items:flex-start;flex-wrap:wrap}
+  .mode-tag{font-size:12px}
+  .blueprint-split{gap:12px;grid-template-columns:minmax(0,1fr);margin-top:12px}
+  .blueprint-facts b{font-size:20px}
+  .exam-legend{gap:3px 6px;font-size:12px}
+  .in-exam .main{padding:0 0 var(--safe)}
+  .in-exam .test-room .exam-bar{gap:5px;padding:10px var(--edge);border:none;border-radius:0}
+  .exam-bar .exam-id{display:none}
+  .test-clock .timer{font-size:20px}
+  .in-exam .test-room .test-clock{align-items:start}
+  .in-exam .test-room .exam-bar .row{gap:7px}
+  .in-exam .test-room .qcard{padding:14px var(--edge) 0;min-height:calc(100dvh - 68px);border:none;border-radius:0;display:flex;flex-direction:column}
+  .in-exam .test-room .exam-tools{margin-bottom:15px;gap:6px}
+  .test-room .exam-tools .mono{font-size:15px}
+  .test-room .exam-tools button{font-size:13px;padding:6px 10px;gap:4px}
+  .test-room .opts{gap:10px;margin-bottom:16px}
+  .test-room .work-tools{gap:4px 13px;margin:8px 0 12px}
+  .test-room .work-tools summary,.test-room .work-tools #keypad summary{font-size:13px;gap:4px}
+  .work-reminder{font-size:11.5px}
+  .candidate{gap:3px;margin-right:-5px}
+  .candidate .strike{width:33px}
+  .candidate .opt{padding:11px 12px}
+  .in-exam .test-room .quiz-foot{margin:auto calc(-1 * var(--edge)) 0;border-radius:0;box-shadow:0 -4px 8px rgb(14 42 54 / .025);padding:10px var(--edge) calc(10px + var(--safe))}
+  .test-room .exam-caption{padding:10px var(--edge)}
+  .modal-bg{padding:14px}
+  .modal{padding:18px}
+  .nav-dialog .navgrid{grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:7px}
+  .nav-dialog .navgrid button{font-size:12px;height:38px}
+  .modal .nav-dialog .nav-steps{gap:7px}
+  .nav-steps .btn,.nav-filters .chip{font-size:13px;padding:6px 9px}
+  .modal .nav-dialog .nav-filters .chip{min-height:38px;flex:1;padding:5px 6px}
+  .nav-dialog .nav-filters{display:grid;grid-template-columns:1fr 1fr}
+  .nav-dialog .modal-scroll{max-height:min(43vh,410px)}
+}
+@media(max-width:480px){
+  .paper-select .exam-start .btn{justify-content:center;min-height:47px;padding-inline:9px;font-size:14px}
+  .paper-select .exam-start{gap:7px;flex-wrap:wrap}
+  .paper-select #choose-lang span{max-width:7.2em}
+  .paper-select .paper-rules{font-size:13px;line-height:1.6}
+  .paper-select #start-mock{flex:auto}
+  .paper-select #choose-lang svg,.paper-select #start-mock svg{width:16px}
+  .paper-select .mode-tag{font-size:11.5px}
+  .in-exam .test-room .exam-bar .btn{padding:7px 10px;font-size:13px}
+  .test-room .exam-caption{font-size:12px;gap:6px}
+  .test-room .exam-bar .btn svg{width:17px;height:17px}
+}
+@media(max-width:370px){
+  .in-exam .test-room .exam-bar .btn{padding-inline:8px;font-size:13px}
+  .in-exam .test-room .exam-bar .btn svg{display:none}
+  .test-clock .timer{font-size:18px}
+  .in-exam #pace{font-size:10.5px}
+  .test-room .exam-tools button{padding-inline:8px}
+  .test-room #m-doubt{padding-inline:7px}
+  .test-room .exam-tools .mono{font-size:14px}
+  .work-reminder{font-size:10.5px}
+  .test-room .work-tools{gap:4px 11px}
+  .modal:has(.nav-dialog),.modal:has(.exam-language){padding:14px}
+  .candidate .strike{width:31px}
+  .candidate .opt{padding:10px 9px;gap:8px}
+  .test-room .quiz-foot #m-lang svg{display:none}
+  .time-left{font-size:15px}
+  .nav-dialog .line-title{gap:5px}
+  .paper-select .paper-options button{padding:10px}
+  .paper-select .paper-options button .row span{font-size:12px}
+  .paper-select .paper-options{gap:7px}
+  .paper-select .exam-start .btn{font-size:13px;padding-inline:7px}
+  .paper-select #start-mock svg{display:none}
+  .blueprint{padding:12px}
+  .blueprint-split{gap:10px}
+  .blueprint-facts{grid-template-columns:.75fr 1.3fr 1fr}
+}

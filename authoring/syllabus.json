@@ -1,0 +1,81 @@
+{
+"source":"ISACA CISA Exam Content Outline, effective 1 August 2024",
+"passingScore":450,"scaleMin":200,"scaleMax":800,"questions":150,"minutes":240,
+"domains":[
+{"id":1,"weight":18,"en":"Information Systems Auditing Process","zh":"信息系统审计过程"},
+{"id":2,"weight":18,"en":"Governance and Management of IT","zh":"IT 治理与管理"},
+{"id":3,"weight":12,"en":"Information Systems Acquisition, Development and Implementation","zh":"信息系统的购置、开发与实施"},
+{"id":4,"weight":26,"en":"Information Systems Operations and Business Resilience","zh":"信息系统的运营与业务韧性"},
+{"id":5,"weight":26,"en":"Protection of Information Assets","zh":"信息资产的保护"}],
+"modules":[
+{"id":"1A","weight":6,"en":"Planning","zh":"审计规划","topics":[
+ ["1A1","IS Audit Standards, Guidelines, Functions, and Codes of Ethics","信息系统审计准则、指南、职能与职业道德"],
+ ["1A2","Types of Audits, Assessments, and Reviews","审计、评估与审阅的类型"],
+ ["1A3","Risk-Based Audit Planning","基于风险的审计规划"],
+ ["1A4","Types of Controls and Considerations","控制的类型与考虑因素"]]},
+{"id":"1B","weight":12,"en":"Execution","zh":"审计执行","topics":[
+ ["1B1","Audit Project Management","审计项目管理"],
+ ["1B2","Audit Testing and Sampling Methodology","审计测试与抽样方法"],
+ ["1B3","Audit Evidence Collection Techniques","审计证据收集技术"],
+ ["1B4","Audit Data Analytics","审计数据分析"],
+ ["1B5","Reporting and Communication Techniques","报告与沟通技巧"],
+ ["1B6","Quality Assurance and Improvement of the Audit Process","审计过程的质量保证与改进"]]},
+{"id":"2A","weight":12,"en":"IT Governance","zh":"IT 治理","topics":[
+ ["2A1","Laws, Regulations, and Industry Standards","法律、法规与行业标准"],
+ ["2A2","Organizational Structure, IT Governance, and IT Strategy","组织结构、IT 治理与 IT 战略"],
+ ["2A3","IT Policies, Standards, Procedures, and Practices","IT 政策、标准、程序与实务"],
+ ["2A4","Enterprise Architecture and Considerations","企业架构与考虑因素"],
+ ["2A5","Enterprise Risk Management (ERM)","企业风险管理"],
+ ["2A6","Privacy Program and Principles","隐私计划与原则"],
+ ["2A7","Data Governance and Classification","数据治理与分类"]]},
+{"id":"2B","weight":6,"en":"IT Management","zh":"IT 管理","topics":[
+ ["2B1","IT Resource Management","IT 资源管理"],
+ ["2B2","IT Vendor Management","IT 供应商管理"],
+ ["2B3","IT Performance Monitoring and Reporting","IT 绩效监控与报告"],
+ ["2B4","Quality Assurance and Quality Management of IT","IT 质量保证与质量管理"]]},
+{"id":"3A","weight":6,"en":"Information Systems Acquisition and Development","zh":"信息系统的购置与开发","topics":[
+ ["3A1","Project Governance and Management","项目治理与管理"],
+ ["3A2","Business Case and Feasibility Analysis","业务论证与可行性分析"],
+ ["3A3","System Development Methodologies","系统开发方法"],
+ ["3A4","Control Identification and Design","控制的识别与设计"]]},
+{"id":"3B","weight":6,"en":"Information Systems Implementation","zh":"信息系统的实施","topics":[
+ ["3B1","System Readiness and Implementation Testing","系统就绪与实施测试"],
+ ["3B2","Implementation Configuration and Release Management","实施配置与发布管理"],
+ ["3B3","System Migration, Infrastructure Deployment, and Data Conversion","系统迁移、基础设施部署与数据转换"],
+ ["3B4","Post-Implementation Review","实施后审阅"]]},
+{"id":"4A","weight":18,"en":"Information Systems Operations","zh":"信息系统运营","topics":[
+ ["4A1","IT Components","IT 组件"],
+ ["4A2","IT Asset Management","IT 资产管理"],
+ ["4A3","Job Scheduling and Production Process Automation","作业调度与生产流程自动化"],
+ ["4A4","System Interfaces","系统接口"],
+ ["4A5","End-User Computing and Shadow IT","最终用户计算与影子 IT"],
+ ["4A6","Systems Availability and Capacity Management","系统可用性与容量管理"],
+ ["4A7","Problem and Incident Management","问题与事件管理"],
+ ["4A8","IT Change, Configuration, and Patch Management","IT 变更、配置与补丁管理"],
+ ["4A9","Operational Log Management","运营日志管理"],
+ ["4A10","IT Service Level Management","IT 服务水平管理"],
+ ["4A11","Database Management","数据库管理"]]},
+{"id":"4B","weight":8,"en":"Business Resilience","zh":"业务韧性","topics":[
+ ["4B1","Business Impact Analysis","业务影响分析"],
+ ["4B2","System and Operational Resilience","系统与运营韧性"],
+ ["4B3","Data Backup, Storage, and Restoration","数据备份、存储与恢复"],
+ ["4B4","Business Continuity Plan","业务连续性计划"],
+ ["4B5","Disaster Recovery Plans","灾难恢复计划"]]},
+{"id":"5A","weight":16,"en":"Information Asset Security and Control","zh":"信息资产安全与控制","topics":[
+ ["5A1","Information Asset Security Policies, Frameworks, Standards, and Guidelines","信息资产安全政策、框架、标准与指南"],
+ ["5A2","Physical and Environmental Controls","物理与环境控制"],
+ ["5A3","Identity and Access Management","身份与访问管理"],
+ ["5A4","Network and End-Point Security","网络与终端安全"],
+ ["5A5","Data Loss Prevention","数据防泄漏"],
+ ["5A6","Data Encryption","数据加密"],
+ ["5A7","Public Key Infrastructure (PKI)","公钥基础设施"],
+ ["5A8","Cloud and Virtualized Environments","云与虚拟化环境"],
+ ["5A9","Mobile, Wireless, and Internet-of-Things Devices","移动、无线与物联网设备"]]},
+{"id":"5B","weight":10,"en":"Security Event Management","zh":"安全事件管理","topics":[
+ ["5B1","Security Awareness Training and Programs","安全意识培训与计划"],
+ ["5B2","Information System Attack Methods and Techniques","信息系统攻击方法与技术"],
+ ["5B3","Security Testing Tools and Techniques","安全测试工具与技术"],
+ ["5B4","Security Monitoring Logs, Tools, and Techniques","安全监控日志、工具与技术"],
+ ["5B5","Security Incident Response Management","安全事件响应管理"],
+ ["5B6","Evidence Collection and Forensics","证据收集与取证"]]}
+]}
