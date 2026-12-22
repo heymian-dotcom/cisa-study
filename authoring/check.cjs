@@ -86,7 +86,8 @@ function questions(id,kind){
     if(Math.min(...z.slice(1))-z[0]>6)W(w,'correct option stands out as shortest zh '+z);
     if(Math.max(...z)-Math.min(...z)>12)W(w,'uneven options zh '+z);
     for(const r of q.refs||[])if(!REFS.has(r))E(w,'unknown ref '+r);
-    const key=(q.zh||'').replace(/[^\u4e00-\u9fff]/g,'').slice(0,16);if(stems.has(key))E(w,'same opening as '+stems.get(key));stems.set(key,w);
+    // Exam wording repeats its openings, so only a whole stem with the same key counts.
+    const key=((q.zh||'')+(q.opts?.[0]?.[0]||'')).replace(/[^\u4e00-\u9fff]/g,'');if(stems.has(key))E(w,'same question as '+stems.get(key));stems.set(key,w);
   });
   const n=list.length;
   if(kind==='plus'){
