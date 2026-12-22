@@ -42,7 +42,7 @@
   "o": "a",
   "d": 1,
   "l": 3,
-  "zh": "渡轮公司有 455 部手机在收取公司邮件，其中 420 部已在 MDM 登记。未登记的 35 部里，有 9 部属于已离职员工。哪项发现最需要立即处理？",
+  "zh": "轮渡公司有 455 部手机在收取公司邮件，其中 420 部已在 MDM 登记。未登记的 35 部里，有 9 部属于已离职员工。哪项发现最需要立即处理？",
   "en": "At a ferry company, 455 phones receive company email, and 420 of them are registered in MDM. Of the 35 that are not, 9 belong to former employees. Which finding needs the MOST urgent action?",
   "opts": [
    [
@@ -79,33 +79,33 @@
   "f": "A",
   "o": "d",
   "d": 6,
-  "l": 2,
+  "l": 3,
   "zh": "物业公司要为公寓采购联网门锁，预计使用八年。四家投标者的功能和价格相近。单从安全角度看，哪一份承诺最应入选？",
   "en": "A property manager is buying networked door locks for its apartments and expects to use them for eight years. Four bidders offer similar features and prices. From a security standpoint, which commitment is the BEST choice?",
   "opts": [
    [
-    "每把锁的密码不同，安全更新八年",
-    "A different password on each lock, with eight years of security updates",
-    "两个常见弱点都顾到了。每把锁密码不同，破解一把不会影响其他。更新期与使用年限一致，日后发现的漏洞才有人修补。",
-    "This covers both common weaknesses. With a different password on each lock, breaking one does not open the others, and updates that last as long as the locks mean later flaws can be fixed."
-   ],
-   [
-    "全部门锁初始密码相同，安全更新八年",
-    "The same initial password on all locks, with eight years of security updates",
-    "更新期足够，但通用的初始密码容易在网上查到。只要有一把忘记更改，外人就能进入。",
-    "The update period is long enough, but a shared initial password is easily found online. One lock left unchanged is enough to let an outsider in."
+    "初始密码相同但强制更改，安全更新八年",
+    "A shared initial password with a forced change at first use, and eight years of security updates",
+    "初始密码相同是弱点，但门锁强制更改，物业安装时就能补上。安全更新只有厂商能提供，期限又与使用年限一致，日后发现的漏洞才有人修补。密码各不相同固然更好，却弥补不了缺少更新的年份。",
+    "A shared initial password is a weakness, but the locks force a change, so the property manager can close it at installation. Only the manufacturer can supply updates, and these last as long as the locks. Different passwords are better in themselves but cannot make up for years without updates."
    ],
    [
     "每把锁的密码不同，安全更新两年",
-    "A different password on each lock, with two years of security updates",
-    "密码安排恰当，但两年后发现的漏洞没有人修补，余下六年只能靠隔离或提早更换。",
-    "The passwords are handled well, but flaws found after two years will not be fixed. The remaining six years would depend on isolation or early replacement."
+    "A different password on each lock, and two years of security updates",
+    "密码安排最好，但两年后发现的漏洞没有人修补，余下六年只能靠隔离或提早更换，物业自己补不上。",
+    "This is the best password arrangement, but flaws found after two years will not be fixed. The remaining six years would depend on isolation or early replacement, and the buyer cannot fill that gap."
    ],
    [
     "每把锁的密码不同，硬件保修八年",
-    "A different password on each lock, with an eight-year hardware warranty",
+    "A different password on each lock, and an eight-year hardware warranty",
     "保修处理的是零件损坏，不包括修补软件漏洞。投标书没有提到更新，正是要追问的地方。",
     "A warranty deals with broken parts and does not cover fixing software flaws. The bid is silent on updates, which is the very point to question."
+   ],
+   [
+    "交付时附渗透测试证书，更新按需提供",
+    "A penetration test certificate at delivery, and security updates whenever the customer asks",
+    "渗透测试能说明交付时的状况，管不到日后发现的漏洞。“按需提供”没有写明期限，厂商停止支持后，提出要求也未必有更新。",
+    "A penetration test describes the locks at delivery and says nothing about flaws found later. An offer of updates on request states no period, so asking may bring nothing once support ends."
    ]
   ],
   "refs": [

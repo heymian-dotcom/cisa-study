@@ -1,11 +1,344 @@
 [
-{"f": "T", "o": "b", "d": 2, "l": 2, "zh": "博物馆的网上购票系统每晚备份一次。过去服务器损坏，要临时购置新机才能恢复。现在馆方添置了一台装好系统的备用服务器，故障时载入最近一次备份便可使用，备份安排没有改变。这项投入带来什么效果？", "en": "A museum backs up its online ticketing system once a night. In the past, recovering from a broken server meant buying a new one first. The museum now has a standby server with the system already installed, which can take over once the latest backup is loaded. The backup schedule has not changed. What is the effect of this investment?", "opts": [["恢复得更快，可能丢失的数据不变", "Recovery is faster, but the possible data loss is unchanged", "备用服务器省去购置和安装的时间，改善的是恢复时间。数据仍只有昨晚的一份，最多还是会丢失将近一天，要减少丢失就得提高备份频率。", "The standby server saves the time to buy and install, which improves recovery time. The latest copy of the data is still from the night before, so almost a day could be lost. Reducing that takes more frequent backup."], ["恢复时间不变，可能丢失的数据减少", "Recovery time is unchanged, but the possible data loss is smaller", "这是把两者对调了。改为每小时备份、仍要临时购置服务器，才会得到这种效果。", "This reverses the two. It would describe a change to hourly backup while still having to buy a server after a failure."], ["恢复得更快，可能丢失的数据也减少", "Recovery is faster, and the possible data loss is smaller too", "备用服务器载入的仍是昨晚的备份，数据没有变新。若采用实时复制，两者才会同时改善。", "The standby server loads the same nightly backup, so the data is no more recent. Real-time copying to the standby would improve both."], ["恢复时间不变，可能丢失的数据也不变", "Recovery time and the possible data loss are both unchanged", "备份安排没有改变，所以数据一项判断正确，却忽略了省去购置和安装服务器的时间。", "The point about data is right because backup has not changed, but this overlooks the time saved by not having to buy and install a server."]], "refs": ["NIST_CP", "ISO22301"]},
-{"f": "A", "o": "c", "d": 5, "l": 2, "zh": "造船厂演练时，设计系统 3 小时内恢复，符合目标。但软件授权服务器到第 20 小时才恢复，此前设计人员打不开任何图纸。业务影响分析最可能漏了哪项工作？", "en": "In a shipyard's recovery exercise, the design system was back within 3 hours, meeting its objective. The software license server, however, returned only after 20 hours, and until then designers could not open any drawings. Which step did the business impact analysis MOST likely miss?", "opts": [["查清设计工作所依赖的共用服务", "Tracing the shared services that design work depends on", "授权服务器本身不起眼，却卡住了整项设计工作。分析若沿流程查清依赖，就会要求它比设计系统更早恢复。", "The license server looks minor, yet it held up all design work. Tracing dependencies along the process would have required it to come back before the design system."], ["估算设计停顿时每小时的损失", "Estimating the hourly loss while design work is stopped", "损失估算用来决定设计工作有多重要。设计系统已有 3 小时的目标，说明这一步做过了。", "Loss estimates decide how important design work is. The design system already has a tight objective, which suggests that this step was done."], ["为设计图纸设定可丢失的时间", "Setting how much drawing data may be lost", "这决定备份频率。演练中图纸没有丢失，只是打不开，与数据丢失无关。", "This determines backup frequency. No drawings were lost in the exercise. They simply could not be opened."], ["评估授权服务器发生故障的机会", "Assessing how likely the license server is to fail", "故障机会属于风险评估。影响分析假定停顿已经发生，要问的是谁依赖它、多快要恢复。", "Likelihood belongs to risk assessment. The impact analysis assumes the stoppage has happened and asks who depends on the server and how soon it must return."]], "refs": ["NIST_CP", "ISO22301"]},
-{"f": "A", "o": "b", "d": 3, "l": 3, "zh": "渡轮公司的售票业务最多能停顿 8 小时，系统的恢复时间目标为 6 小时。演练报告写明，系统在宣布启动计划后 5 小时恢复。审计师发现，宣布启动时中断已过了 2.5 小时，系统恢复后员工又用 1 小时核对座位才重新开售。应得出什么结论？", "en": "A ferry company's ticketing business can stop for 8 hours at most, and the system has a recovery time objective of 6 hours. The exercise report says the system was back 5 hours after the plan was activated. The auditor finds that activation came 2.5 hours after the outage began, and staff then needed 1 hour to check seats before sales resumed. What should be concluded?", "opts": [["业务从中断算起停了 8.5 小时，超过极限", "Counted from the outage, the business stopped for 8.5 hours, beyond its limit", "停顿从中断那一刻开始，到重新开售为止，2.5 + 5 + 1 = 8.5 小时。报告把判断和启动的时间略去，看似达标，业务其实已经承受不了。", "The stoppage runs from the outage until sales resume, so 2.5 + 5 + 1 = 8.5 hours. The report left out the time taken to decide and activate, which made the result look acceptable when it was not."], ["系统从启动算起用了 5 小时，符合目标", "Counted from activation, the system took 5 hours, which meets the objective", "恢复时间应从中断开始计算。系统实际用了 7.5 小时，已超出 6 小时的目标。", "Recovery time is counted from the interruption. The system really took 7.5 hours, which misses the 6-hour objective."], ["系统从中断算起停了 7.5 小时，未超极限", "Counted from the outage, the system was down for 7.5 hours, within the limit", "起点算对了，但业务极限要包括恢复后的核对工作。系统可用时，售票还没有重新开始。", "The starting point is right, but the business limit includes the checks after recovery. Sales had not yet resumed when the system came back."], ["业务从启动算起停了 6 小时，未超极限", "Counted from activation, the business stopped for 6 hours, within the limit", "这样算出 5 + 1 = 6 小时，漏掉了中断后尚未启动计划的 2.5 小时，顾客那时已经买不到票。", "This gives 5 + 1 = 6 hours and leaves out the 2.5 hours before activation, when customers already could not buy tickets."]], "refs": ["NIST_CP", "ISO22301"]},
-{"f": "A", "o": "c", "d": 4, "l": 2, "zh": "物业管理公司做业务影响分析时，15 个部门中有 12 个把自己的系统评为最高级，各自使用不同的理由和算法。统筹人员最应怎样处理？", "en": "In a property management company's business impact analysis, 12 of 15 departments rate their own systems at the top level, each with its own reasons and method. What is the BEST way for the coordinator to proceed?", "opts": [["用统一的损失标准比较，再交高级管理层裁定", "Compare them on one loss scale and let senior management decide", "各部门只看到自己的影响。换成同一套标准，例如停顿 4 小时和 24 小时的损失，才能互相比较。资源怎样分配，要由能兼顾全公司的管理层决定。", "Each department sees only its own impact. A common scale, such as losses at 4 and 24 hours, makes them comparable. How resources are shared should be decided by managers with a view of the whole company."], ["按各部门自己的评级，把 12 套系统同列最高级", "Accept the ratings and place all 12 systems at the top level", "部门资料应当尊重，但人人最高就等于没有次序。真正恢复时，团队仍不知道先做哪一项。", "Input from departments matters, but if everything is at the top there is no order. In a real recovery, the team still would not know where to begin."], ["由信息部门按各系统恢复的难易程度排出次序", "Have IT rank the systems by how hard each is to restore", "恢复难度影响怎样安排人手和时间，由信息部门提供。它不能说明哪项业务停顿的损失最大。", "IT can supply restoration effort, which helps with staffing and timing. It does not show which stoppage hurts the business most."], ["按各部门上年度的收入金额由高到低排出次序", "Rank the departments by last year's revenue from high to low", "收入是影响的一部分。保安、消防等部门没有收入，停顿却可能涉及人身安全和法律责任。", "Revenue is one part of impact. Security and fire safety bring in none, yet a stoppage there may involve human safety and legal liability."]], "refs": ["ISO22301", "COBIT"]},
-{"f": "B", "o": "e", "d": 4, "l": 2, "zh": "外卖平台的业务影响分析估计，派单停顿一小时会损失 200 万元，这个数字决定了平台要投入多少恢复费用。哪项证据最能支持这个估计？", "en": "The business impact analysis of a food delivery platform estimates that one hour without dispatch costs $2 million, and this figure drives how much is spent on recovery. Which evidence BEST supports the estimate?", "opts": [["去年一次派单中断的订单和退款记录", "Order and refund records from a dispatch outage last year", "实际中断留下的记录直接反映损失怎样发生，也可以重算。签名只表示负责人同意，不能说明数字从何而来。", "Records from a real outage show directly how the loss arose and can be recalculated. A signature shows only that the owner agrees and not where the figure came from."], ["派单业务负责人在报告上的签名确认", "The signature of the dispatch process owner on the report", "负责人是提供影响资料的合适人选，签名也有必要，但仍属于陈述，要有数据佐证。", "The owner is the right person to supply impact information, and the signature is needed, but it remains a statement that data must back up."], ["信息部门提供的派单服务器交易峰值", "Peak transaction figures for the dispatch servers from IT", "峰值有助于估算容量。交易笔数没有换算成收入、退款和赔偿，不能直接说明损失。", "Peak figures help to plan capacity. A transaction count that is not turned into revenue, refunds and compensation does not show the loss."], ["行业协会公布的同类平台平均损失", "Average losses at similar platforms published by a trade body", "行业数字可用来检查估计是否离谱，但规模和合同条款不同，说服力不及平台自己的记录。", "Industry figures can show whether an estimate is far off, but size and contract terms differ, so they are weaker than the platform's own records."]], "refs": ["ITAF1205", "ISO22301"]},
-{"f": "B", "o": "a", "d": 1, "l": 2, "zh": "酒庄为业务影响分析举行工作坊。装瓶部门经理说：“洪水三十年才有一次，所以生产线停顿的影响应评为低。”主持人最应怎样回应？", "en": "A winery holds a workshop for its business impact analysis. The bottling manager says, 'A flood comes once in thirty years, so the impact of the line stopping should be rated low.' How should the facilitator BEST respond?", "opts": [["请其假定生产线已停，再估计不同时长的损失", "Ask the manager to assume the line has stopped and estimate losses over time", "影响分析不问停顿的原因和机会，只看停了以后损失怎样增加。洪水少见不会令停产的损失变小，机会高低留给风险评估处理。", "An impact analysis sets aside why the line stops or how likely that is, and looks at how losses grow once it has stopped. Rare floods do not make a stoppage cheaper. Likelihood belongs in the risk assessment."], ["按三十年一次的机会，把估计损失折算为每年数额", "Convert the estimated loss to a yearly amount using the once-in-thirty-years rate", "折算年度损失是风险评估的做法，用来比较防护投入。它会掩盖一旦停产时的真实损失。", "A yearly expected loss belongs to risk assessment, where it helps to weigh safeguards. It hides the real size of the loss when the line does stop."], ["先向气象部门查证洪水的机会，再决定影响等级", "Check the flood rate with the weather service before settling the rating", "更准确的机会能改善风险评估，但影响等级本来就不取决于机会。", "A better estimate of likelihood improves the risk assessment, but an impact rating does not depend on likelihood in the first place."], ["改用较常发生的停电为原因，再重新评定影响", "Use a more common cause, such as power failure, and rate the impact again", "换一个原因仍然是从原因出发。停电也好，洪水也好，停产四小时的损失大致一样。", "Changing the cause still starts from a cause. Whether power or flood stops the line, four hours of lost production cost about the same."]], "refs": ["ISO22301", "RISK_FRAMEWORKS"]},
-{"f": "C", "o": "b", "d": 2, "l": 3, "zh": "水务局的水质读数错过便无法重测，监管规定最多可丢失 5 分钟。根据读数编制报表的系统停两天，影响却不大。哪种恢复安排最合适？", "en": "Water quality readings at a water authority cannot be taken again once missed, and regulation allows at most 5 minutes of them to be lost. The system that turns them into reports could be down for two days with little effect. Which recovery arrangement is MOST suitable?", "opts": [["读数实时复制到异地，报表系统两天内重建", "Copy readings off site in real time, and rebuild the reporting system within two days", "数据丢失和恢复时间是两个独立的要求。读数要求几乎不丢，报表则可以慢慢恢复。这个安排两项都满足，也没有为用不到的速度付费。", "Data loss and recovery time are separate requirements. Readings must hardly be lost at all, while reports can wait. This arrangement meets both without paying for speed nobody needs."], ["读数实时复制到异地，报表系统设实时后备", "Copy readings off site in real time, and keep a live standby of the reporting system", "两项要求都能满足，但报表可以停两天，长期运行一套实时后备系统的费用没有必要。", "Both requirements are met, but reports can wait two days, so running a live standby all the time is an unnecessary cost."], ["读数每晚备份到异地，报表系统两天内重建", "Back up readings off site nightly, and rebuild the reporting system within two days", "报表的安排合适，读数却可能丢失接近一天，远超 5 分钟的规定。", "The reporting side is right, but almost a full day of readings could be lost, far beyond the 5 minutes allowed."], ["读数每晚备份到异地，报表系统设实时后备", "Back up readings off site nightly, and keep a live standby of the reporting system", "这把投入放错了地方。最不能丢的读数只有每晚一份，可以等的报表却随时可用。", "This puts the money in the wrong place. Readings that must not be lost are copied only nightly, while reports that can wait are always available."]], "refs": ["NIST_CP", "ISO22301"]},
-{"f": "C", "o": "b", "d": 3, "l": 1, "zh": "地铁公司的票务系统停用时改用人工售票。管理层要求，在系统恢复之前，人工售票至少要维持平日客流的一半。这项要求属于哪个指标？", "en": "When its ticketing system is down, a metro operator sells tickets by hand. Management requires manual sales to handle at least half of normal passenger volume until the system is back. Which measure is this?", "opts": [["服务交付目标", "Service delivery objective", "它说明在使用替代方式期间要维持多高的服务水平，单位是业务量。最大可容忍中断量度的是替代方式能撑多久，单位是时间。", "It states how much service must be kept up in alternate mode and is expressed as volume. The maximum tolerable outage states how long alternate mode can last and is expressed as time."], ["恢复时间目标", "Recovery time objective", "恢复时间目标说明中断后多久要恢复系统，例如 4 小时，不说明其间要维持多少业务量。", "The recovery time objective says how soon the system must be back, such as 4 hours. It does not say how much business to handle in the meantime."], ["恢复点目标", "Recovery point objective", "恢复点目标说明最多可以丢失多长时间的数据，用来决定备份频率。", "The recovery point objective says how much data, measured in time, may be lost. It determines how often to back up."], ["最大可容忍中断", "Maximum tolerable outage", "在 ISACA 用语中，它指最多能靠替代方式运行多久，例如人手只够维持三天。", "As ISACA uses the term, this is how long the organization can keep running in alternate mode, for example three days before staff run out."]], "refs": ["ISO22301", "NIST_CP"]},
-{"f": "C", "o": "d", "d": 6, "l": 2, "zh": "建筑设计事务所为全部 30 套系统都配备了实时运行的后备，每年费用很高。其中内部培训、问卷等十多套系统停几天也影响轻微。怎样调整最能降低费用，又不损害业务？", "en": "An architecture practice keeps a live standby for all 30 of its systems at a high yearly cost. More than ten of them, such as internal training and surveys, could be down for days with little effect. Which adjustment would BEST cut the cost without harming the business?", "opts": [["按停顿影响分级，次要系统改用较慢的恢复方式", "Grade systems by stoppage impact and let minor ones recover more slowly", "恢复越快越贵，只有停顿损失够大的系统才值得。按影响分级，关键系统的保护不变，省下的是花在次要系统上的多余速度。", "Faster recovery costs more and pays off only where a stoppage is costly. Grading by impact leaves critical systems protected and saves money spent on speed that minor systems do not need."], ["全部系统一律改用预先安装、需要时启动的后备", "Switch every system to a standby installed in advance and started when needed", "费用会下降，但停顿损失大的系统也变慢了，可能超出业务能承受的极限。", "The cost falls, but systems where a stoppage is expensive also recover more slowly and may exceed what the business can bear."], ["保留全部实时后备，与供应商重新商议收费", "Keep every live standby and renegotiate the fees with the supplier", "压价能省一部分，却仍在为不需要的速度付费。分级之后再谈价，效果更好。", "A lower price saves something but still pays for speed that is not needed. Negotiation works better after the systems have been graded."], ["取消次要系统的全部后备和备份，停用后再重建", "Remove standby and backup for minor systems and rebuild them if they fail", "次要系统可以恢复得慢，但数据仍可能要用。连备份也取消，资料便永久丢失。", "Minor systems can recover slowly, but their data may still be needed. Without backup, it would be lost for good."]], "refs": ["ISO22301", "RISK_FRAMEWORKS"]}
+ {
+  "f": "T",
+  "o": "b",
+  "d": 2,
+  "l": 2,
+  "zh": "博物馆的网上购票系统每晚备份一次。过去服务器损坏，要临时购置新机才能恢复。现在馆方添置了一台装好系统的备用服务器，故障时载入最近一次备份便可使用，备份安排没有改变。这项投入带来什么效果？",
+  "en": "A museum backs up its online ticketing system once a night. In the past, recovering from a broken server meant buying a new one first. The museum now has a standby server with the system already installed, which can take over once the latest backup is loaded. The backup schedule has not changed. What is the effect of this investment?",
+  "opts": [
+   [
+    "恢复得更快，可能丢失的数据不变",
+    "Recovery is faster, but the possible data loss is unchanged",
+    "备用服务器省去购置和安装的时间，改善的是恢复时间。数据仍只有昨晚的一份，最多还是会丢失将近一天，要减少丢失就得提高备份频率。",
+    "The standby server saves the time to buy and install, which improves recovery time. The latest copy of the data is still from the night before, so almost a day could be lost. Reducing that takes more frequent backup."
+   ],
+   [
+    "恢复时间不变，可能丢失的数据减少",
+    "Recovery time is unchanged, but the possible data loss is smaller",
+    "这是把两者对调了。改为每小时备份、仍要临时购置服务器，才会得到这种效果。",
+    "This reverses the two. It would describe a change to hourly backup while still having to buy a server after a failure."
+   ],
+   [
+    "恢复得更快，可能丢失的数据也减少",
+    "Recovery is faster, and the possible data loss is smaller too",
+    "备用服务器载入的仍是昨晚的备份，数据没有变新。若采用实时复制，两者才会同时改善。",
+    "The standby server loads the same nightly backup, so the data is no more recent. Real-time copying to the standby would improve both."
+   ],
+   [
+    "恢复时间不变，可能丢失的数据也不变",
+    "Recovery time and the possible data loss are both unchanged",
+    "备份安排没有改变，所以数据一项判断正确，却忽略了省去购置和安装服务器的时间。",
+    "The point about data is right because backup has not changed, but this overlooks the time saved by not having to buy and install a server."
+   ]
+  ],
+  "refs": [
+   "NIST_CP",
+   "ISO22301"
+  ]
+ },
+ {
+  "f": "A",
+  "o": "c",
+  "d": 5,
+  "l": 2,
+  "zh": "造船厂演练时，设计系统 3 小时内恢复，符合目标。但软件授权服务器到第 20 小时才恢复，此前设计人员打不开任何图纸。业务影响分析最可能漏了哪项工作？",
+  "en": "In a shipyard's recovery exercise, the design system was back within 3 hours, meeting its objective. The software license server, however, returned only after 20 hours, and until then designers could not open any drawings. Which step did the business impact analysis MOST likely miss?",
+  "opts": [
+   [
+    "查清设计工作所依赖的共用服务",
+    "Tracing the shared services that design work depends on",
+    "授权服务器本身不起眼，却卡住了整项设计工作。分析若沿流程查清依赖，就会要求它比设计系统更早恢复。",
+    "The license server looks minor, yet it held up all design work. Tracing dependencies along the process would have required it to come back before the design system."
+   ],
+   [
+    "估算设计停顿时每小时的损失",
+    "Estimating the hourly loss while design work is stopped",
+    "损失估算用来决定设计工作有多重要。设计系统已有 3 小时的目标，说明这一步做过了。",
+    "Loss estimates decide how important design work is. The design system already has a tight objective, which suggests that this step was done."
+   ],
+   [
+    "为设计图纸设定可丢失的时间",
+    "Setting how much drawing data may be lost",
+    "这决定备份频率。演练中图纸没有丢失，只是打不开，与数据丢失无关。",
+    "This determines backup frequency. No drawings were lost in the exercise. They simply could not be opened."
+   ],
+   [
+    "评估授权服务器发生故障的可能性",
+    "Assessing how likely the license server is to fail",
+    "故障的可能性属于风险评估。影响分析假定停顿已经发生，要问的是谁依赖它、多快要恢复。",
+    "Likelihood belongs to risk assessment. The impact analysis assumes the stoppage has happened and asks who depends on the server and how soon it must return."
+   ]
+  ],
+  "refs": [
+   "NIST_CP",
+   "ISO22301"
+  ]
+ },
+ {
+  "f": "A",
+  "o": "b",
+  "d": 3,
+  "l": 3,
+  "zh": "轮渡公司的售票业务最多能停顿 8 小时，系统的恢复时间目标为 6 小时。演练报告写明，系统在宣布启动计划后 5 小时恢复。审计师发现，宣布启动时中断已过了 2.5 小时，系统恢复后员工又用 1 小时核对座位才重新开售。应得出什么结论？",
+  "en": "A ferry company's ticketing business can stop for 8 hours at most, and the system has a recovery time objective of 6 hours. The exercise report says the system was back 5 hours after the plan was activated. The auditor finds that activation came 2.5 hours after the outage began, and staff then needed 1 hour to check seats before sales resumed. What should be concluded?",
+  "opts": [
+   [
+    "业务从中断算起停了 8.5 小时，超过极限",
+    "Counted from the outage, the business stopped for 8.5 hours, beyond its limit",
+    "停顿从中断那一刻开始，到重新开售为止，2.5 + 5 + 1 = 8.5 小时。报告把判断和启动的时间略去，看似达标，业务其实已经承受不了。",
+    "The stoppage runs from the outage until sales resume, so 2.5 + 5 + 1 = 8.5 hours. The report left out the time taken to decide and activate, which made the result look acceptable when it was not."
+   ],
+   [
+    "系统从启动算起用了 5 小时，符合目标",
+    "Counted from activation, the system took 5 hours, which meets the objective",
+    "恢复时间应从中断开始计算。系统实际用了 7.5 小时，已超出 6 小时的目标。",
+    "Recovery time is counted from the interruption. The system really took 7.5 hours, which misses the 6-hour objective."
+   ],
+   [
+    "系统从中断算起停了 7.5 小时，未超极限",
+    "Counted from the outage, the system was down for 7.5 hours, within the limit",
+    "起点算对了，但业务极限要包括恢复后的核对工作。系统可用时，售票还没有重新开始。",
+    "The starting point is right, but the business limit includes the checks after recovery. Sales had not yet resumed when the system came back."
+   ],
+   [
+    "业务从启动算起停了 6 小时，未超极限",
+    "Counted from activation, the business stopped for 6 hours, within the limit",
+    "这样算出 5 + 1 = 6 小时，漏掉了中断后尚未启动计划的 2.5 小时，顾客那时已经买不到票。",
+    "This gives 5 + 1 = 6 hours and leaves out the 2.5 hours before activation, when customers already could not buy tickets."
+   ]
+  ],
+  "refs": [
+   "NIST_CP",
+   "ISO22301"
+  ]
+ },
+ {
+  "f": "A",
+  "o": "c",
+  "d": 4,
+  "l": 2,
+  "zh": "物业管理公司做业务影响分析时，15 个部门中有 12 个把自己的系统评为最高级，各自使用不同的理由和算法。统筹人员最应怎样处理？",
+  "en": "In a property management company's business impact analysis, 12 of 15 departments rate their own systems at the top level, each with its own reasons and method. What is the BEST way for the coordinator to proceed?",
+  "opts": [
+   [
+    "用统一的损失标准比较，再交高级管理层裁定",
+    "Compare them on one loss scale and let senior management decide",
+    "各部门只看到自己的影响。换成同一套标准，例如停顿 4 小时和 24 小时的损失，才能互相比较。资源怎样分配，要由能兼顾全公司的管理层决定。",
+    "Each department sees only its own impact. A common scale, such as losses at 4 and 24 hours, makes them comparable. How resources are shared should be decided by managers with a view of the whole company."
+   ],
+   [
+    "按各部门自己的评级，把 12 套系统同列最高级",
+    "Accept the ratings and place all 12 systems at the top level",
+    "部门资料应当尊重，但人人最高就等于没有次序。真正恢复时，团队仍不知道先做哪一项。",
+    "Input from departments matters, but if everything is at the top there is no order. In a real recovery, the team still would not know where to begin."
+   ],
+   [
+    "由信息部门按各系统恢复的难易程度排出次序",
+    "Have IT rank the systems by how hard each is to restore",
+    "恢复难度影响怎样安排人手和时间，由信息部门提供。它不能说明哪项业务停顿的损失最大。",
+    "IT can supply restoration effort, which helps with staffing and timing. It does not show which stoppage hurts the business most."
+   ],
+   [
+    "按各部门上年度的收入金额由高到低排出次序",
+    "Rank the departments by last year's revenue from high to low",
+    "收入是影响的一部分。保安、消防等部门没有收入，停顿却可能涉及人身安全和法律责任。",
+    "Revenue is one part of impact. Security and fire safety bring in none, yet a stoppage there may involve human safety and legal liability."
+   ]
+  ],
+  "refs": [
+   "ISO22301",
+   "COBIT"
+  ]
+ },
+ {
+  "f": "B",
+  "o": "e",
+  "d": 4,
+  "l": 2,
+  "zh": "外卖平台的业务影响分析估计，派单停顿一小时会损失 200 万元，这个数字决定了平台要投入多少恢复费用。哪项证据最能支持这个估计？",
+  "en": "The business impact analysis of a food delivery platform estimates that one hour without dispatch costs $2 million, and this figure drives how much is spent on recovery. Which evidence BEST supports the estimate?",
+  "opts": [
+   [
+    "去年一次派单中断的订单和退款记录",
+    "Order and refund records from a dispatch outage last year",
+    "实际中断留下的记录直接反映损失怎样发生，也可以重算。签名只表示负责人同意，不能说明数字从何而来。",
+    "Records from a real outage show directly how the loss arose and can be recalculated. A signature shows only that the owner agrees and not where the figure came from."
+   ],
+   [
+    "派单业务负责人在报告上的签名确认",
+    "The signature of the dispatch process owner on the report",
+    "负责人是提供影响资料的合适人选，签名也有必要，但仍属于陈述，要有数据佐证。",
+    "The owner is the right person to supply impact information, and the signature is needed, but it remains a statement that data must back up."
+   ],
+   [
+    "信息部门提供的派单服务器交易峰值",
+    "Peak transaction figures for the dispatch servers from IT",
+    "峰值有助于估算容量。交易笔数没有换算成收入、退款和赔偿，不能直接说明损失。",
+    "Peak figures help to plan capacity. A transaction count that is not turned into revenue, refunds and compensation does not show the loss."
+   ],
+   [
+    "行业协会公布的同类平台平均损失",
+    "Average losses at similar platforms published by a trade body",
+    "行业数字可用来检查估计是否离谱，但规模和合同条款不同，说服力不及平台自己的记录。",
+    "Industry figures can show whether an estimate is far off, but size and contract terms differ, so they are weaker than the platform's own records."
+   ]
+  ],
+  "refs": [
+   "ITAF1205",
+   "ISO22301"
+  ]
+ },
+ {
+  "f": "B",
+  "o": "a",
+  "d": 1,
+  "l": 2,
+  "zh": "酒庄为业务影响分析举行研讨会。装瓶部门经理说：“洪水三十年才有一次，所以生产线停顿的影响应评为低。”主持人最应怎样回应？",
+  "en": "A winery holds a workshop for its business impact analysis. The bottling manager says, 'A flood comes once in thirty years, so the impact of the line stopping should be rated low.' How should the facilitator BEST respond?",
+  "opts": [
+   [
+    "请其假定生产线已停，再估计不同时长的损失",
+    "Ask the manager to assume the line has stopped and estimate losses over time",
+    "影响分析不问停顿的原因和可能性，只看停了以后损失怎样增加。洪水少见不会让停产的损失变小，可能性高低留给风险评估处理。",
+    "An impact analysis sets aside why the line stops or how likely that is, and looks at how losses grow once it has stopped. Rare floods do not make a stoppage cheaper. Likelihood belongs in the risk assessment."
+   ],
+   [
+    "按三十年一次的频率，把估计损失折算为每年数额",
+    "Convert the estimated loss to a yearly amount using the once-in-thirty-years rate",
+    "折算年度损失是风险评估的做法，用来比较防护投入。它会掩盖一旦停产时的真实损失。",
+    "A yearly expected loss belongs to risk assessment, where it helps to weigh safeguards. It hides the real size of the loss when the line does stop."
+   ],
+   [
+    "先向气象部门查证洪水的频率，再决定影响等级",
+    "Check the flood rate with the weather service before settling the rating",
+    "更准确的频率能改善风险评估，但影响等级本来就不取决于发生的频率。",
+    "A better estimate of likelihood improves the risk assessment, but an impact rating does not depend on likelihood in the first place."
+   ],
+   [
+    "改用较常发生的停电为原因，再重新评定影响",
+    "Use a more common cause, such as power failure, and rate the impact again",
+    "换一个原因仍然是从原因出发。停电也好，洪水也好，停产四小时的损失大致一样。",
+    "Changing the cause still starts from a cause. Whether power or flood stops the line, four hours of lost production cost about the same."
+   ]
+  ],
+  "refs": [
+   "ISO22301",
+   "RISK_FRAMEWORKS"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "b",
+  "d": 2,
+  "l": 3,
+  "zh": "水务局的水质读数错过便无法重测，监管规定最多可丢失 5 分钟。根据读数编制报表的系统停两天，影响却不大。哪种恢复安排最合适？",
+  "en": "Water quality readings at a water authority cannot be taken again once missed, and regulation allows at most 5 minutes of them to be lost. The system that turns them into reports could be down for two days with little effect. Which recovery arrangement is MOST suitable?",
+  "opts": [
+   [
+    "读数实时复制到异地，报表系统两天内重建",
+    "Copy readings off site in real time, and rebuild the reporting system within two days",
+    "数据丢失和恢复时间是两个独立的要求。读数要求几乎不丢，报表则可以慢慢恢复。这个安排两项都满足，也没有为用不到的速度付费。",
+    "Data loss and recovery time are separate requirements. Readings must hardly be lost at all, while reports can wait. This arrangement meets both without paying for speed nobody needs."
+   ],
+   [
+    "读数实时复制到异地，报表系统设实时备用机",
+    "Copy readings off site in real time, and keep a live standby of the reporting system",
+    "两项要求都能满足，但报表可以停两天，长期运行一套实时备用系统的费用没有必要。",
+    "Both requirements are met, but reports can wait two days, so running a live standby all the time is an unnecessary cost."
+   ],
+   [
+    "读数每晚备份到异地，报表系统两天内重建",
+    "Back up readings off site nightly, and rebuild the reporting system within two days",
+    "报表的安排合适，读数却可能丢失接近一天，远超 5 分钟的规定。",
+    "The reporting side is right, but almost a full day of readings could be lost, far beyond the 5 minutes allowed."
+   ],
+   [
+    "读数每晚备份到异地，报表系统设实时备用机",
+    "Back up readings off site nightly, and keep a live standby of the reporting system",
+    "这把投入放错了地方。最不能丢的读数只有每晚一份，可以等的报表却随时可用。",
+    "This puts the money in the wrong place. Readings that must not be lost are copied only nightly, while reports that can wait are always available."
+   ]
+  ],
+  "refs": [
+   "NIST_CP",
+   "ISO22301"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "b",
+  "d": 3,
+  "l": 1,
+  "zh": "地铁公司的票务系统停用时改用人工售票。管理层要求，在系统恢复之前，人工售票至少要维持平日客流的一半。这项要求属于哪个指标？",
+  "en": "When its ticketing system is down, a metro operator sells tickets by hand. Management requires manual sales to handle at least half of normal passenger volume until the system is back. Which measure is this?",
+  "opts": [
+   [
+    "服务交付目标",
+    "Service delivery objective",
+    "它说明在使用替代方式期间要维持多高的服务水平，单位是业务量。最大可容忍中断说明的是替代方式能撑多久，单位是时间。",
+    "It states how much service must be kept up in alternate mode and is expressed as volume. The maximum tolerable outage states how long alternate mode can last and is expressed as time."
+   ],
+   [
+    "恢复时间目标",
+    "Recovery time objective",
+    "恢复时间目标说明中断后多久要恢复系统，例如 4 小时，不说明其间要维持多少业务量。",
+    "The recovery time objective says how soon the system must be back, such as 4 hours. It does not say how much business to handle in the meantime."
+   ],
+   [
+    "恢复点目标",
+    "Recovery point objective",
+    "恢复点目标说明最多可以丢失多长时间的数据，用来决定备份频率。",
+    "The recovery point objective says how much data, measured in time, may be lost. It determines how often to back up."
+   ],
+   [
+    "最大可容忍中断",
+    "Maximum tolerable outage",
+    "在 ISACA 用语中，它指最多能靠替代方式运行多久，例如人手只够维持三天。",
+    "As ISACA uses the term, this is how long the organization can keep running in alternate mode, for example three days before staff run out."
+   ]
+  ],
+  "refs": [
+   "ISO22301",
+   "NIST_CP"
+  ]
+ },
+ {
+  "f": "C",
+  "o": "d",
+  "d": 6,
+  "l": 2,
+  "zh": "建筑设计事务所为全部 30 套系统都配备了实时运行的备用系统，每年费用很高。其中内部培训、问卷等十多套系统停几天也影响轻微。怎样调整最能降低费用，又不损害业务？",
+  "en": "An architecture practice keeps a live standby for all 30 of its systems at a high yearly cost. More than ten of them, such as internal training and surveys, could be down for days with little effect. Which adjustment would BEST cut the cost without harming the business?",
+  "opts": [
+   [
+    "按停顿影响分级，次要系统改用较慢的恢复方式",
+    "Grade systems by stoppage impact and let minor ones recover more slowly",
+    "恢复越快越贵，只有停顿损失够大的系统才值得。按影响分级，关键系统的保护不变，省下的是花在次要系统上的多余速度。",
+    "Faster recovery costs more and pays off only where a stoppage is costly. Grading by impact leaves critical systems protected and saves money spent on speed that minor systems do not need."
+   ],
+   [
+    "全部系统一律改用预先安装、需要时启动的备用系统",
+    "Switch every system to a standby installed in advance and started when needed",
+    "费用会下降，但停顿损失大的系统也变慢了，可能超出业务能承受的极限。",
+    "The cost falls, but systems where a stoppage is expensive also recover more slowly and may exceed what the business can bear."
+   ],
+   [
+    "保留全部实时备用系统，与供应商重新商议收费",
+    "Keep every live standby and renegotiate the fees with the supplier",
+    "压价能省一部分，却仍在为不需要的速度付费。分级之后再谈价，效果更好。",
+    "A lower price saves something but still pays for speed that is not needed. Negotiation works better after the systems have been graded."
+   ],
+   [
+    "取消次要系统的备用系统和备份，停用后再重建",
+    "Remove standby and backup for minor systems and rebuild them if they fail",
+    "次要系统可以恢复得慢，但数据仍可能要用。连备份也取消，数据便永久丢失。",
+    "Minor systems can recover slowly, but their data may still be needed. Without backup, it would be lost for good."
+   ]
+  ],
+  "refs": [
+   "ISO22301",
+   "RISK_FRAMEWORKS"
+  ]
+ }
 ]

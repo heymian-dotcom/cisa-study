@@ -77,8 +77,8 @@
   "o": "b",
   "d": 2,
   "l": 1,
-  "zh": "电视台周六要停用一台数据库服务器来更换硬件，需要预先通知受影响的节目系统。查哪项资料最直接？",
-  "en": "A television station will take a database server offline on Saturday to replace hardware and must warn the users of any program systems affected. Which source gives the MOST direct answer?",
+  "zh": "电视台周六要停用一台数据库服务器来更换硬件，需要预先通知受影响的节目系统用户。查哪项资料最直接？",
+  "en": "A television station will take a database server offline on Saturday to replace hardware and must warn the users of any broadcast systems affected. Which source gives the MOST direct answer?",
   "opts": [
    [
     "配置管理数据库中的依赖关系",
@@ -169,7 +169,7 @@
    [
     "把 60 台列为遗失并立即核销",
     "Record the 60 as lost and write them off at once",
-    "扫描不到不等于遗失。贸然核销会令仍在使用的设备脱离补丁和监控。",
+    "扫描不到不等于遗失。贸然核销会使仍在使用的设备脱离补丁和监控。",
     "Not being seen in a scan does not mean lost. A hasty write-off would drop devices still in use from patching and monitoring."
    ],
    [
@@ -267,7 +267,7 @@
    [
     "核实各学院的需求后，再定续约数量",
     "Confirm each department’s needs, then set the renewal quantity",
-    "数量一签就锁定三年。登录记录说明现时有闲置，开课计划说明未来可能增加，两者都要核实，才能避免长期浪费或不足。",
+    "数量一签就锁定三年。登录记录说明目前有闲置，开课计划说明未来可能增加，两者都要核实，才能避免长期浪费或不足。",
     "The number is locked in for three years. Sign-in records show idle licenses now, and course plans may add demand later. Both must be confirmed to avoid lasting waste or shortage."
    ],
    [
@@ -279,7 +279,7 @@
    [
     "按 310 个续约，以便立即节省费用",
     "Renew only 310 so that costs fall immediately",
-    "这样最省钱，但没有考虑新课，也没有理会半年内没有登录却仍有需要的人。",
+    "这样最省钱，但没有考虑新课，也没有顾及半年内没有登录却仍有需要的人。",
     "This saves the most, but it ignores the new courses and anyone who still needs the software but did not sign in during those months."
    ],
    [
@@ -321,7 +321,7 @@
    [
     "保修将到期、仍获更新的办公打印机",
     "Office printers, warranty ending soon, still updated by the vendor",
-    "保修到期影响维修费用，不会令安全更新停止。",
+    "保修到期影响维修费用，不会使安全更新停止。",
     "The end of a warranty affects repair cost. It does not stop security updates."
    ]
   ],
@@ -431,7 +431,7 @@
    [
     "先在资产清单注销，再存档这张证明",
     "Close the asset records first and file the certificate",
-    "注销应在确认处置完成之后。现在注销，会令未销毁的硬盘不再有人追查。",
+    "注销应在确认处置完成之后。现在注销，会使未销毁的硬盘不再有人追查。",
     "Records are closed after disposal is confirmed. Doing it now means no one would look for drives that were not destroyed."
    ]
   ],

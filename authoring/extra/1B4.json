@@ -57,7 +57,7 @@
    [
     "按日期排序，删去格式异常的记录",
     "Sort the file by date and delete rows with unusual formats",
-    "排序可以帮助找出异常，但删去记录会令文件不完整，而且日月对调的日期看起来往往很正常。",
+    "排序可以帮助找出异常，但删去记录会使文件不完整，而且日月对调的日期看起来往往很正常。",
     "Sorting can help to spot oddities, but deleting rows makes the file incomplete. Dates with the day and month swapped also tend to look normal."
    ],
    [
@@ -195,7 +195,7 @@
    [
     "重算时没有加入格式错误的账单",
     "The recalculation included no bills with invalid formats",
-    "输入错误格式是测试数据的用途，用来看程序会否拒绝。平行模拟的目的是核对真实账单的计算。",
+    "输入错误格式是测试数据的用途，用来看程序会不会拒绝。平行模拟的目的是核对真实账单的计算。",
     "Invalid formats belong in a test data exercise, which shows whether a program rejects them. Parallel simulation is meant to check calculations on real bills."
    ],
    [
@@ -231,7 +231,7 @@
    [
     "答应请求，改由另一名审计师审计运营部",
     "Agree and have a different auditor review operations in future",
-    "换人可以处理个别审计师的利益冲突。这里是整个部门承担了营运工作，由哪名审计师评价都不够客观。",
+    "换人可以处理个别审计师的利益冲突。这里是整个部门承担了运营工作，由哪名审计师评价都不够客观。",
     "Switching people can resolve one auditor’s conflict. Here the whole department would be doing operations work, so no auditor in it could evaluate that work objectively."
    ],
    [

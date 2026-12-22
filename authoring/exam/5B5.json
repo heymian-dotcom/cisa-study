@@ -41,7 +41,7 @@
   "o": "c",
   "d": 3,
   "l": 3,
-  "zh": "证券交易所一个低权限账户被盗，尚无损失。管理层经法务同意，批准安全团队短暂观察，以查清攻击者还控制了哪些系统。次日，该账户开始向外部传送上市公司尚未公布的文件。团队应怎样做？",
+  "zh": "证券交易所一个低权限账户被盗，尚无损失。管理层经法务同意，批准安全团队短暂观察，以查清攻击者还控制了哪些系统。次日，该账户开始向外部发送上市公司尚未公布的文件。团队应怎样做？",
   "en": "A low-privilege account at a stock exchange was stolen, with no loss so far. With legal counsel's agreement, management let the security team observe briefly to learn which other systems the attacker controls. The next day the account begins sending listed companies' unpublished documents outside. What should the team do?",
   "opts": [
    [
@@ -120,7 +120,7 @@
   "en": "A duty analyst at an architecture practice finds four records this morning. Which one should be declared a security incident and trigger the response?",
   "opts": [
    [
-    "合伙人账户在凌晨导出全部图纸，本人否认登录",
+    "合伙人账户凌晨三点导出全部图纸，本人否认登录",
     "A partner's account exported all drawings at 3 a.m., and the partner denies logging in",
     "本人已否认登录，而大量图纸已被导出，说明机密性很可能已经受损。其余三条或已被拦下，或只是弱点，或有正常解释。",
     "The partner denies the login and a mass of drawings has gone out, so confidentiality has probably been harmed. The other records show something blocked, a mere weakness or an event with an ordinary explanation."
@@ -138,9 +138,9 @@
     "A missing patch is a weakness for vulnerability management to fix. Nothing suggests that anyone has exploited it."
    ],
    [
-    "一名员工连续输错密码五次，致电服务台后重设",
+    "一名员工连续输错密码五次，联系服务台后重设",
     "An employee entered a wrong password five times and had it reset by the service desk",
-    "账户锁定按设计运作，本人也已联系服务台，属于日常支援。若本人说没有尝试登录，情况才不同。",
+    "账户锁定按设计生效，本人也已联系服务台，属于日常支持。若本人说没有尝试登录，情况才不同。",
     "Lockout worked as designed and the employee called in person, so this is routine support. It would be different if the employee denied trying to log in."
    ]
   ],
@@ -157,13 +157,13 @@
   "en": "A publisher has an incident response plan and a disaster recovery plan, and its business can tolerate an outage of 24 hours at most. Which situation calls for the incident response plan alone?",
   "opts": [
    [
-    "编辑账户被盗并外发书稿，各系统运作如常",
+    "编辑账户被盗并外发书稿，各系统运行正常",
     "A stolen editor's account is sending out manuscripts while systems run normally",
     "这是安全事件，要遏制和根除，但服务没有中断，不必切换到备用系统。是否启动灾难恢复，要看中断会不会超过业务能承受的时间。",
     "This is a security incident that needs containment and eradication. No service is down, so nothing has to move to alternate systems. Disaster recovery depends on whether an outage will exceed what the business can bear."
    ],
    [
-    "勒索软件令排版系统停顿，预计三天才能恢复",
+    "勒索软件使排版系统停顿，预计三天才能恢复",
     "Ransomware has stopped the typesetting system, and restoring it will take three days",
     "这既是攻击，又会超出 24 小时，两个计划都要启动，一边清除原因，一边恢复服务。",
     "This is an attack and will also exceed 24 hours, so both plans are needed, one to remove the cause and the other to restore service."
@@ -266,7 +266,7 @@
   "o": "e",
   "d": 6,
   "l": 2,
-  "zh": "税务机关想检验各部门负责人是否清楚：纳税人资料外泄时，谁决定关闭报税网站，法务何时介入，由谁对外发言。现在正值报税高峰，不能触碰任何系统。哪种方式最合适？",
+  "zh": "税务机关想检验各部门负责人是否清楚：纳税人数据泄露时，谁决定关闭报税网站，法务何时介入，由谁对外发言。现在正值报税高峰，不能触碰任何系统。哪种方式最合适？",
   "en": "A tax agency wants to check whether department heads know who would decide to close the filing site if taxpayer data leaked, when legal counsel steps in and who speaks to the public. It is peak filing season, and no system may be touched. Which method is MOST suitable?",
   "opts": [
    [

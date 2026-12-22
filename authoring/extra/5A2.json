@@ -111,13 +111,13 @@
   "o": "c",
   "d": 4,
   "l": 1,
-  "zh": "一家宠物医院每次电压短暂下跌一两秒，挂号服务器就会重启。院内已有发电机，停电后 30 秒可以供电。最需要补上哪种设备？",
+  "zh": "一家宠物医院的电压每次短暂下降一两秒，挂号服务器就会重启。院内已有发电机，停电后 30 秒可以供电。最需要补上哪种设备？",
   "en": "Whenever the voltage drops for a second or two, the registration server at an animal hospital restarts. A generator on site can supply power 30 seconds after an outage begins. Which equipment is needed MOST?",
   "opts": [
    [
     "不间断电源",
     "An uninterruptible power supply",
-    "不间断电源用电池立即供电，能盖过一两秒的下跌，也能撑过发电机启动前的 30 秒。发电机再大，也来不及应付最初几秒。",
+    "不间断电源用电池立即供电，能应付一两秒的电压下降，也能撑过发电机启动前的 30 秒。发电机再大，也来不及应付最初几秒。",
     "An uninterruptible power supply switches to batteries at once. It covers a drop of a second or two and the 30 seconds before the generator starts. No generator, however large, can cover the first few seconds."
    ],
    [
@@ -129,13 +129,13 @@
    [
     "电涌保护器",
     "A surge protector",
-    "电涌保护器挡住瞬间高压，避免烧坏部件。这里是电压下跌，它不能补上电力。",
+    "电涌保护器挡住瞬间高压，避免烧坏部件。这里是电压下降，它不能补上电力。",
     "A surge protector blocks a moment of high voltage that could burn out parts. Here the voltage drops, and it cannot supply the missing power."
    ],
    [
     "柴油储备罐",
     "An additional diesel storage tank",
-    "多存燃料能延长发电机的运行时间，与一两秒的电压下跌无关。",
+    "多存燃料能延长发电机的运行时间，与一两秒的电压下降无关。",
     "More fuel lets the generator run longer. It has nothing to do with a voltage drop of a second or two."
    ]
   ],
@@ -238,7 +238,7 @@
    [
     "合同中关于机房控制的条款",
     "Clauses in the contract about controls at the facility",
-    "合同订明供应商有责任做什么，不能证明实际做到了。",
+    "合同写明供应商有责任做什么，不能证明实际做到了。",
     "A contract states what the provider must do. It does not show that the provider has done it."
    ],
    [
@@ -259,12 +259,12 @@
   "d": 6,
   "l": 3,
   "zh": "一份托管机房的独立审计报告，范围和期间都合适，但列出一项例外：全年 12 次发电机测试漏做了 4 次。供应商在报告中回应，说问题已经解决。客户的审计师最应怎样做？",
-  "en": "An independent audit report on a hosted data center has the right scope and period but lists one exception. Four of the year's 12 generator tests were missed. In its response, printed in the report, the provider says that the problem has been solved. What should the customer's auditor do?",
+  "en": "An independent audit report on a hosted data center has the right scope and period but lists one exception. Four of the year's 12 generator tests were missed. In its response, printed in the report, the provider says that the problem has been solved. What is the BEST course for the customer's auditor?",
   "opts": [
    [
     "评估对客户的影响，并取得整改的证据",
     "Assess the effect on the customer and obtain evidence of the fix",
-    "例外不会令整份报告作废，关键是漏测对客户的系统有多大影响。供应商的回应是它自己的说法，通常没有经过报告审计师测试，所以要看之后的测试记录。",
+    "例外不会使整份报告作废，关键是漏测对客户的系统有多大影响。供应商的回应是它自己的说法，通常没有经过报告审计师测试，所以要看之后的测试记录。",
     "An exception does not make the entire report worthless. What matters is how much the missed tests affect the customer's systems. The response is the provider's own statement and is usually not tested by the report's auditor, so later test records are needed."
    ],
    [

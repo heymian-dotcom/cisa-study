@@ -117,32 +117,32 @@
   "o": "d",
   "d": 4,
   "l": 2,
-  "zh": "酒店集团有 150 张公共网站证书，目前每年手动更换一次。公共证书的最长有效期降到 47 天后，哪项估算和安排最恰当？",
-  "en": "A hotel group has 150 public website certificates, each replaced by hand once a year. When the maximum life of public certificates drops to 47 days, which estimate and response is BEST?",
+  "zh": "酒店集团的 150 张公共网站证书一直靠手动更换。到 2029 年，公共证书的最长有效期将降到 47 天。哪项估算和安排最恰当？",
+  "en": "A hotel group has always replaced its 150 public website certificates by hand. In 2029 the maximum life of public certificates will drop to 47 days. Which estimate and response is BEST?",
   "opts": [
    [
     "每年约 1,200 次，应改为自动续期",
     "About 1,200 replacements a year, so automate renewal",
-    "365 ÷ 47 约等于 8，150 × 8 = 1,200 次，是现在的 8 倍。手动处理很容易遗漏，任何一次遗漏都会使网站中断。",
-    "365 ÷ 47 is about 8, and 150 × 8 = 1,200, or eight times the present number. Handling that by hand invites oversights, and each one takes a website down."
+    "365 ÷ 47 约等于 8，150 × 8 = 1,200 次，平均每天三次以上。手动处理很容易遗漏，任何一次遗漏都会使网站中断，所以单靠提醒不够。",
+    "365 ÷ 47 is about 8, and 150 × 8 = 1,200, which is more than three every day. Handling that by hand invites oversights, and each one takes a website down, so better reminders are not enough."
    ],
    [
-    "每年约 300 次，应加强表格提醒",
-    "About 300 replacements a year, so improve spreadsheet reminders",
-    "这只把次数加倍。47 天大约是一年的八分之一，每张证书每年要换约 8 次。",
-    "This only doubles the present number. A period of 47 days is about one-eighth of a year, so each certificate has to be replaced about eight times a year."
+    "每年约 1,200 次，应加强表格提醒",
+    "About 1,200 replacements a year, so improve spreadsheet reminders",
+    "次数算对了。表格提醒在证书少、周期长时还能应付，每天要换三张以上时，仍要靠人逐张处理，迟早会漏掉。",
+    "The number is right. Reminders can work for a few long-lived certificates. With more than three due every day, people would still have to handle each one, and some would be missed."
    ],
    [
-    "每年约 7,000 次，应停用部分网站",
-    "About 7,000 replacements a year, so retire some websites",
-    "这是把 150 乘以 47 的结果，误把天数当成次数。网站是否保留，也应由业务需要决定。",
-    "This multiplies 150 by 47, which mistakes days for the number of replacements. Whether to keep a website should also depend on business need."
+    "每年约 600 次，应改为自动续期",
+    "About 600 replacements a year, so automate renewal",
+    "自动续期是对的，但 600 次是按每季度换一次计算，即 150 × 4。47 天只有一个半月左右，每张证书每年要换约 8 次。",
+    "Automation is right, but 600 assumes one replacement a quarter, or 150 × 4. A period of 47 days is only about a month and a half, so each certificate needs about eight a year."
    ],
    [
-    "每年约 1,200 次，应改用自签名证书",
-    "About 1,200 replacements a year, so switch to self-signed certificates",
-    "次数算对了，但自签名证书不受住客的浏览器信任，公共网站会出现警告，不能用来减少工作量。",
-    "The number is right, but guests' browsers do not trust self-signed certificates and would show warnings, so they are no way to save work on public sites."
+    "每年约 600 次，应加强表格提醒",
+    "About 600 replacements a year, so improve spreadsheet reminders",
+    "次数按每季度一次计算，少算了一半。即使只有 600 次，表格提醒也不能代人完成更换，仍会有遗漏。",
+    "This assumes one replacement a quarter and so gives half the true figure. Even at 600, a spreadsheet reminds people but does not do the work, and some would be missed."
    ]
   ],
   "refs": [

@@ -64,8 +64,8 @@
    [
     "暂不向任何人提起，直到发出正式报告",
     "Mention it to nobody until the final report has been issued",
-    "事实没有经过负责人核实便写进报告，可能有误，对方也失去补充资料的机会。",
-    "Reporting facts that the owner has never confirmed risks an error and denies the owner a chance to supply more information."
+    "事实没有经过负责人核实便写进报告，可能有误，对方也失去补充证据的机会。",
+    "Reporting facts that the owner has never confirmed risks an error and denies the owner a chance to supply more evidence."
    ]
   ],
   "refs": [
@@ -124,7 +124,7 @@
    [
     "无法表示意见，因为有一个系统缺少证据",
     "A disclaimer, because evidence is missing for one system",
-    "可能的影响广泛，令整体结论无法成立时，才无法表示意见。为一个系统放弃其余四个的结论，会令读者失去有用的保证。",
+    "可能的影响广泛，使整体结论无法成立时，才无法表示意见。为一个系统放弃其余四个的结论，会让读者失去有用的保证。",
     "A disclaimer is for a possible effect so pervasive that no overall conclusion can stand. Giving up on four well-supported systems because of one would deprive readers of useful assurance."
    ],
    [
@@ -247,7 +247,7 @@
    [
     "保留事项，等到下一次薪酬审计再处理",
     "Leave the item open until the next audit of payroll",
-    "低风险事项可以等到下次审计。薪酬权限涉及付款，新系统又已经运行，延后检查会令风险无人留意。",
+    "低风险事项可以等到下次审计。薪酬权限涉及付款，新系统又已经运行，延后检查会使风险无人留意。",
     "Waiting may suit a low-risk item. Payroll access affects payments and the new system is already running, so a delay leaves the risk unwatched."
    ]
   ],

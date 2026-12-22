@@ -53,7 +53,7 @@
     "先执行审查，明年审计时说明曾经参与",
     "Perform the reviews and disclose the involvement in next year's audit",
     "披露能让读者知道客观性受损，但审计师仍在评价自己的工作。应当在事前避免。",
-    "Disclosure tells readers that objectivity is impaired, yet the auditor would still be judging personal work. It is better avoided beforehand."
+    "Disclosure tells readers that objectivity is impaired, yet auditors would still be judging their own work. It is better avoided beforehand."
    ],
    [
     "先执行审查，但不在发布记录上签名",
@@ -114,13 +114,13 @@
   "d": 2,
   "l": 3,
   "zh": "一家小型慈善机构只有两名开发人员，请不起专职质量人员。目前各人自行检查并发布自己写的程序。哪项安排最切实可行，又能降低风险？",
-  "en": "A small charity has only two developers and cannot afford dedicated quality staff. Each currently checks and releases programs that the same person wrote. Which arrangement is the MOST practical way to reduce the risk?",
+  "en": "A small charity has only two developers and cannot afford dedicated quality staff. At present each one checks and releases their own programs. Which arrangement is the MOST practical way to reduce the risk?",
   "opts": [
    [
     "两人互相审查程序，再由业务主管验收",
     "Have the two review each other's code and a business manager accept it",
     "写程序的人不再单独批准自己的工作，又不用增加人手。业务主管验收，还能从使用者的角度多一重把关。",
-    "No one approves personal work alone any longer, and no hiring is needed. Acceptance by a business manager adds a check from the user's side."
+    "Neither developer approves their own work alone any longer, and no hiring is needed. Acceptance by a business manager adds a check from the user's side."
    ],
    [
     "各人继续自查，但要填写更详细的清单",
@@ -187,7 +187,7 @@
   "o": "b",
   "d": 3,
   "l": 2,
-  "zh": "电信公司的账单曾出现四舍五入错误。团队认为原因是疏忽，于是增设了一份检查清单。其后半年，同样的错误又出现两次，每次都在当天修好。这最能说明什么？",
+  "zh": "电信公司的账单曾出现四舍五入错误。团队认为原因是疏忽，于是增设了一份检查清单。此后半年，同样的错误又出现两次，每次都在当天修好。这最能说明什么？",
   "en": "A telecom company's bills contained a rounding error. The team blamed carelessness and introduced a checklist. The same error came back twice in the next six months and was fixed the same day each time. What does this BEST indicate?",
   "opts": [
    [
@@ -231,7 +231,7 @@
     "31 万元",
     "$310,000",
     "原来合计 8 + 15 + 25 + 60 = 108 万元，现在合计 20 + 18 + 15 + 24 = 77 万元，净减少 31 万元。多花在预防和评估上的 15 万元，换来失败成本减少 46 万元。",
-    "The total was 80 + 150 + 250 + 600 = 1,080 thousand and is now 200 + 180 + 150 + 240 = 770 thousand, a fall of $310,000. An extra $150,000 on prevention and appraisal cut failure costs by $460,000."
+    "In thousands of dollars, the total was 80 + 150 + 250 + 600 = 1,080 and is now 200 + 180 + 150 + 240 = 770, a fall of $310,000. An extra $150,000 on prevention and appraisal cut failure costs by $460,000."
    ],
    [
     "46 万元",
@@ -277,9 +277,9 @@
     "Regression tests find changes that break existing functions. If the cases share the same misunderstanding, the errors will still pass."
    ],
    [
-    "上线之后，扩充全天候的技术支援团队",
+    "上线之后，扩充全天候的技术支持团队",
     "A larger round-the-clock support team after release",
-    "支援团队可以缩短故障影响，但处理的是代价最高的外部失败，缺陷数量不会减少。",
+    "支持团队可以缩短故障影响，但处理的是代价最高的外部失败，缺陷数量不会减少。",
     "A support team shortens the effect of failures. It works on external failure, the most expensive stage, and leaves the number of defects unchanged."
    ],
    [
@@ -350,7 +350,7 @@
     "Moving up one level at a time respects the order of the model. It still treats all processes as equally important and spends money where the return is low."
    ],
    [
-    "只提升目前评分最低的几个流程",
+    "只提升现时评分最低的几个流程",
     "Raise only the processes with the lowest current scores",
     "评分低的流程若对业务影响很小，提升它也没有多少价值。要看差距，也要看重要程度。",
     "A low-scoring process with little business effect gains little from improvement. The gap matters together with importance."

@@ -4,32 +4,32 @@
   "o": "c",
   "d": 3,
   "l": 2,
-  "zh": "造船厂因船体图纸被盗，起诉一名前员工。对方律师对电脑证据提出四项质疑。取证人员在制作镜像当天计算了哈希值，至今核对一致。这最能回应哪一项质疑？",
-  "en": "A shipyard is suing a former employee over stolen hull drawings. The other side's lawyer raises four objections to the computer evidence. The examiners calculated hash values on the day they made the image, and the values still match today. Which objection does this answer BEST?",
+  "zh": "造船厂因船体图纸被盗，起诉一名前员工。审计师审阅涉案硬盘的监管链记录。镜像的哈希值至今核对一致。哪条记录最需要追查？",
+  "en": "A shipyard is suing a former employee over stolen hull drawings. An auditor reviews the chain of custody for the disk. The hash of the image still matches. Which entry MOST needs to be followed up?",
   "opts": [
    [
-    "镜像在制作以后，内容曾被人增删",
-    "Content was added to or removed from the image afterward",
-    "内容只要改动一点，哈希值就会不同。当天的数值与今天一致，说明镜像其后没有改变。哈希值不记录由谁保管，也不能说明当时是谁在操作。",
-    "Any change in content changes the hash. The same value then and now shows that the image has stayed as it was. A hash does not record who held the evidence or who was at the keyboard."
+    "证据库周二下午交出，分析员周三上午才签收",
+    "Released by the store on Tuesday afternoon, signed for by the analyst on Wednesday morning",
+    "由交出到签收隔了一晚，没有人对硬盘负责，也说不清谁碰过它。哈希值一致只说明镜像算出数值以后没有改动，补不上这段空白。",
+    "A night passed between release and receipt. Nobody was responsible for the disk, and nobody can say who touched it. A matching hash shows only that the image has not changed since the value was calculated, so it cannot fill this gap."
    ],
    [
-    "电脑在制作镜像前，有两天去向不明",
-    "The computer was unaccounted for in the two days before imaging",
-    "两天的去向要靠监管链记录说明。哈希值在此之后才计算，反映不了先前发生过什么。",
-    "The chain of custody has to account for those two days. The hash was calculated later and cannot show what happened before."
+    "取证人员当面取走硬盘，设计主管同时签名",
+    "Collected in person by the examiner, with the head of design signing at the same time",
+    "交出人与接收人同时签名，时间没有间隔，正是监管链要求的交接方式。",
+    "Both sides signed at the same moment and no time is unaccounted for. This is how a handover should be recorded."
    ],
    [
-    "复制图纸的是别人，只是借用其账户",
-    "Someone else copied the drawings under the employee's account",
-    "要确认操作的人，需要门禁、监控录像和多因素认证记录互相印证。",
-    "Door records, camera footage and multi-factor authentication records are needed together to show who was using the account."
+    "证物袋破损后更换，新旧封条编号都已登记",
+    "Torn evidence bag replaced, with the numbers of the old and new seals both recorded",
+    "更换证物袋容易引起疑问，值得看一眼原因。这里写明了破损，新旧编号也接得上，记录没有中断。",
+    "A changed bag invites questions, and the reason deserves a look. Here the damage is explained and the seal numbers follow on, so the record is unbroken."
    ],
    [
-    "分析员误读了文件的时间记录",
-    "The analyst misread the timestamps on the files",
-    "这是对分析过程的质疑，要由报告写明方法和工具版本，让另一名专家重复验证。",
-    "This objection concerns the analysis. It is answered by a report that states methods and tool versions, so that another expert can repeat the work."
+    "分析员用完后当面交回，库管员当场签收",
+    "Returned in person by the analyst after use, with the storekeeper signing on the spot",
+    "归还与签收同时完成，说明硬盘重新由证据库保管，记录前后连贯。",
+    "Return and receipt took place together, which shows that the store took charge of the disk again. The record is continuous."
    ]
   ],
   "refs": [
@@ -153,8 +153,8 @@
   "o": "b",
   "d": 2,
   "l": 2,
-  "zh": "建筑设计事务所发现，一名前员工在离职当天删除了一批设计图。其电脑三周前已转交新同事，此后每天都在使用。这对调查最直接的影响是什么？",
-  "en": "An architecture practice finds that a former employee deleted a set of drawings on the last day of work. The computer was passed to a new colleague three weeks ago and has been used daily since. What is the MOST direct effect on the investigation?",
+  "zh": "建筑设计事务所发现，一名前员工在离职当天删除了一批设计图。其电脑用的是传统机械硬盘，三周前已转交新同事，此后每天都在使用。这对调查最直接的影响是什么？",
+  "en": "An architecture practice finds that a former employee deleted a set of drawings on the last day of work. The computer, which has a traditional magnetic hard disk, was passed to a new colleague three weeks ago and has been used daily since. What is the MOST direct effect on the investigation?",
   "opts": [
    [
     "删除的图纸可能已被新数据覆盖",
@@ -165,8 +165,8 @@
    [
     "图纸在删除时已从硬盘彻底消失",
     "The drawings vanished from the disk when they were deleted",
-    "多数情况下，内容在删除后仍会留存一段时间，所以越早停用设备，找回的机会越大。",
-    "In most cases, content remains for a time after deletion. The sooner a device is taken out of use, the better the chance of recovery."
+    "在机械硬盘上，内容删除后仍会留存一段时间，所以越早停用设备，找回的机会越大。",
+    "On a magnetic hard disk, content remains for a time after deletion. The sooner a device is taken out of use, the better the chance of recovery."
    ],
    [
     "电脑已换使用者，不能再制作镜像",

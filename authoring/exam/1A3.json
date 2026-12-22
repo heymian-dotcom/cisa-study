@@ -4,13 +4,13 @@
   "o": "a",
   "d": 4,
   "l": 2,
-  "zh": "水务局的审计组平均轮查 24 个系统，每个系统每三年审计一次。审计委员会问应怎样改进这个计划。最适当的建议是什么？",
+  "zh": "水务局的审计组轮流审计 24 个系统，每个系统每三年一次。审计委员会问应怎样改进这个计划。最适当的建议是什么？",
   "en": "A water authority's audit team rotates evenly through 24 systems, auditing each one every three years. The audit committee asks how to improve the plan. What is the BEST recommendation?",
   "opts": [
    [
     "按风险定审计频率，高风险系统查得更密",
     "Set audit frequency by risk, with high-risk systems audited more often",
-    "人手有限，应先用在风险高的地方。平均轮查会令加药控制这类关键系统三年才查一次，也会在低风险系统上花同样多的时间。",
+    "人手有限，应先用在风险高的地方。平均轮流会让加药控制这类关键系统三年才查一次，也会在低风险系统上花同样多的时间。",
     "Limited staff should go first to the areas of greatest risk. An even rotation leaves critical systems such as chemical dosing unchecked for three years while spending as much time on minor ones."
    ],
    [
@@ -20,7 +20,7 @@
     "Coverage is faster, but the workload rises by half and minor systems still take an equal share, so the lack of focus remains."
    ],
    [
-    "保持平均轮查，使每个系统受到同等检查",
+    "保持现有轮流安排，使每个系统受到同等检查",
     "Keep the even rotation so every system gets the same attention",
     "同等对待看似公平，但系统出错的后果差别很大。上次审计的时间只是评分因素之一。",
     "Equal treatment sounds fair, but the consequences of failure differ widely. Time since the last audit is only one factor in the ranking."
@@ -80,8 +80,8 @@
   "o": "c",
   "d": 3,
   "l": 3,
-  "zh": "审计师首次审计地铁运营商的轨道维修系统，正在规划。哪项工作最能帮助确定应重点检查哪些控制？",
-  "en": "An auditor is planning a first audit of a metro operator's track maintenance system. Which step would BEST help determine which controls to focus on?",
+  "zh": "地铁运营商的轨道维修系统有三十多项控制，审计时间只够深入测试其中一部分。哪项工作最能帮助审计师确定应重点检查哪些控制？",
+  "en": "A metro operator's track maintenance system has more than 30 controls, and there is time to test only some of them in depth. Which step would BEST help the auditor decide which controls to focus on?",
   "opts": [
    [
     "访谈维修主管，了解系统停用怎样影响行车",
@@ -125,11 +125,11 @@
     "重要，全年约少付 270 万元，并违反合同",
     "Material, because it totals about $2.7 million a year and breaches contracts",
     "0.3 × 900 万 = 270 万元。系统错误会不断重复，要看累计影响，再加上违约后果，足以影响使用者的决定。",
-    "0.30 × 9 million = 2.7 million. A system error repeats every time, so the cumulative effect counts, and the breach of contract adds to it. Together they would influence users' decisions."
+    "$0.30 × 9 million = $2.7 million. A system error repeats every time, so the cumulative effect counts, and the breach of contract adds to it. Together they would influence users' decisions."
    ],
    [
     "不重要，每次差额只有几角，低于审计门槛",
-    "Not material, because each difference is far below the audit threshold",
+    "Not material, because each difference is only cents and below the audit threshold",
     "只看单笔，忽略了同一错误重复 900 万次。偶然发生一次的小差额才可以这样看。",
     "This looks at one calculation and ignores 9 million repetitions. It would be reasonable for a small difference that occurred once."
    ],
@@ -156,32 +156,32 @@
   "o": "a",
   "d": 5,
   "l": 3,
-  "zh": "外卖平台的支付系统审计定于下月开始，风险评级为高。首席信息官以团队正忙于升级为由，要求推迟半年。审计负责人最应怎样做？",
-  "en": "A food delivery platform's payment system audit is due to start next month and is rated high risk. The CIO asks for a six-month delay because the team is busy with an upgrade. What should the head of audit do?",
+  "zh": "外卖平台的支付系统风险评级为高，审计定于下月开始。首席信息官因系统升级要求推迟半年，审计负责人准备提请审计委员会决定。哪项信息对委员会的决定最重要？",
+  "en": "A food delivery platform's payment system is rated high risk, and its audit is due to start next month. Citing an upgrade, the CIO asks for a six-month delay, and the head of audit will take the request to the audit committee. Which information matters MOST to the committee's decision?",
   "opts": [
    [
-    "评估延期的风险，再请审计委员会决定",
-    "Assess the risk of delay and refer the decision to the audit committee",
-    "计划由审计委员会批准，重大变动也应由其决定。审计负责人要先说明延期半年会留下什么风险，包括升级本身带来的变化。",
-    "The audit committee approved the plan and should decide on a major change. The head of audit first explains what six months of delay would leave exposed, including new risk from the upgrade."
+    "推迟期间支付风险有多大，可做哪些临时检查",
+    "How much payment risk the delay leaves and what interim checks are possible",
+    "委员会要决定的是高风险系统能不能再等半年，所以要知道这段时间留下什么风险，升级本身带来哪些变化，能不能先查一部分。升级进度只说明对方的理由是否属实。",
+    "The committee must decide whether a high-risk system can wait six months. It needs to know what the delay leaves exposed, what the upgrade itself changes and whether part of the work can be done now. Upgrade progress shows only whether the stated reason is true."
    ],
    [
-    "同意延期，由首席信息官书面承担风险",
-    "Agree to the delay once the CIO accepts the risk in writing",
-    "首席信息官可以接受业务风险，但无权改动审计计划。由被审计方决定何时受审，会损害独立性。",
-    "A CIO may accept operational risk but has no authority over the audit plan. Letting the auditee decide when it is audited weakens independence."
+    "升级项目现时的进度，以及团队的工作量",
+    "The progress of the upgrade and the workload of the CIO's team",
+    "这些可以核实延期的理由是否成立，应当附上。但团队确实很忙，也不表示高风险系统可以长期不受检查。",
+    "This helps verify the reason for the request and should be included. Even so, a team that is truly busy does not make it safe to leave a high-risk system unexamined."
    ],
    [
-    "按照原定日期进场，不再讨论延期要求",
-    "Begin on the planned date without further discussion of the request",
-    "对方的理由可能合理，升级期间审计也可能影响系统。应先评估，不能一口回绝。",
-    "The reason may be valid, and auditing during an upgrade could disrupt it. The request deserves an assessment before it is refused."
+    "首席信息官愿意签署的风险接受书及其期限",
+    "The risk acceptance that the CIO is willing to sign and how long it lasts",
+    "首席信息官可以在权限内接受业务风险，但不能决定自己何时受审。签了字，也没有说明风险有多大。",
+    "A CIO may accept operational risk within set limits but does not decide when IT is audited. A signature also says nothing about how large the risk is."
    ],
    [
-    "先改做另一项审计，年底再说明变动",
-    "Do another audit instead and explain the change at year-end",
-    "审计负责人自行撤下高风险项目，审计委员会到年底才知道缺口，已来不及处理。",
-    "This removes a high-risk audit without approval, and the committee would learn of the gap too late to act."
+    "审计组下半年的人手，以及可以提前的项目",
+    "Audit staffing later in the year and which audits could be moved up",
+    "人手和排期有助于落实决定，应在弄清风险之后考虑。只看排期方便，可能让低风险项目取代高风险项目。",
+    "Staffing and scheduling help carry out the decision once the risk is clear. Looking at convenience first could let low-risk audits replace a high-risk one."
    ]
   ],
   "refs": [
@@ -255,7 +255,7 @@
    [
     "不看登记册，按距上次审计的时间排序",
     "Ignore the register and rank by time since the last audit",
-    "登记册仍含有用的资料。只按时间排序也不反映风险，新系统更没有上次审计可作比较。",
+    "登记册仍含有用的信息。只按时间排序也不反映风险，新系统更没有上次审计可作比较。",
     "The register still holds useful information. Ranking by time alone does not reflect risk, and a new system has no earlier audit to count from."
    ]
   ],
@@ -281,14 +281,14 @@
    [
     "控制风险可改为中，因为审计力量已经加强",
     "Lower it to medium, because the audit team is now stronger",
-    "审计师的安排不会令票务系统的审批变得可靠。联盟修好控制并经过测试，才可以下调。",
+    "审计师的安排不会让票务系统的审批变得可靠。联盟修好控制并经过测试，才可以下调。",
     "Audit staffing does nothing to make change approval reliable. The rating can fall only after the league fixes the control and it passes testing."
    ],
    [
-    "控制风险仍为高，并可以相应减少直接测试",
+    "控制风险仍为高，并可以相应减少实质性测试",
     "Keep control risk high, and reduce substantive testing accordingly",
-    "前半句对，后半句方向相反。控制风险高时，要做更多直接测试来查明错误。",
-    "The first part is right and the second goes the wrong way. High control risk calls for more direct testing to find errors."
+    "前半句对，后半句方向相反。控制风险高时，要做更多实质性测试来查明错误。",
+    "The first part is right and the second goes the wrong way. High control risk calls for more substantive testing to find errors."
    ],
    [
     "控制风险可改为中，但须取得联盟管理层同意",

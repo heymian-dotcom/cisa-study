@@ -123,7 +123,7 @@
    [
     "哈希值上的数字签名",
     "A digital signature on each hash value",
-    "签名能证明来源和发现改动，不会令相同密码产生不同哈希值，也不是保存密码的常用做法。",
+    "签名能证明来源和发现改动，不会使相同密码产生不同哈希值，也不是保存密码的常用做法。",
     "A signature shows origin and reveals changes. It would not make identical passwords hash differently and is not a usual way to store passwords."
    ],
    [
@@ -148,25 +148,25 @@
   "o": "b",
   "d": 3,
   "l": 1,
-  "zh": "建筑公司向市政府投标，标书在开标前只准评标小组阅读。评标小组有一对密钥。建筑公司应用哪把密钥加密标书？",
+  "zh": "建筑公司向市政府投标，标书在开标前只准评标委员会阅读。评标委员会有一对密钥。建筑公司应用哪把密钥加密标书？",
   "en": "A construction company is bidding for a city contract. Only the evaluation panel may read the bid. The panel has its own key pair. Which key should the company use to encrypt the bid?",
   "opts": [
    [
-    "评标小组的公钥",
+    "评标委员会的公钥",
     "The evaluation panel's public key",
-    "用接收方的公钥加密后，只有持有对应私钥的评标小组能解开。用建筑公司的私钥处理只能证明来源，拿到其公钥的人都能看到内容。",
-    "What is encrypted with the recipient's public key can be opened only with the matching private key, which the panel holds. Using the company's private key would prove origin, but anyone with its public key could see the content."
+    "用接收方的公钥加密后，只有持有对应私钥的评标委员会能解开。建筑公司自己的私钥用来签名，解决的是标书由谁发出，不是谁能阅读。",
+    "What is encrypted with the recipient's public key can be opened only with the matching private key, which the panel holds. The company's own private key is for signing, which settles who sent the bid and not who may read it."
    ],
    [
-    "评标小组的私钥",
+    "评标委员会的私钥",
     "The evaluation panel's private key",
-    "私钥只由评标小组自己保管，不会交给投标公司。拿到它的人反而能解开所有标书。",
+    "私钥只由评标委员会自己保管，不会交给投标公司。拿到它的人反而能解开所有标书。",
     "The panel keeps its private key to itself and never gives it to bidders. Anyone who had it could open every bid."
    ],
    [
     "建筑公司的公钥",
     "The construction company's public key",
-    "这样加密后，只有建筑公司自己的私钥能解开，评标小组反而读不到标书。",
+    "这样加密后，只有建筑公司自己的私钥能解开，评标委员会反而读不到标书。",
     "Only the company's own private key could then open the bid, so the panel would be unable to read it."
    ],
    [
@@ -208,7 +208,7 @@
    [
     "要求诊所改用更长的加密密钥",
     "Ask the clinic to encrypt with a longer key",
-    "更长的密钥令内容更难被破解，解决不了来源不明或内容被改动的问题。",
+    "更长的密钥使内容更难被破解，解决不了来源不明或内容被改动的问题。",
     "A longer key makes the content harder to crack. It does nothing about uncertain origin or altered content."
    ]
   ],
@@ -336,13 +336,13 @@
    [
     "一个人就能重组并使用主密钥",
     "One person could rebuild and use the master key",
-    "把密钥分成两份，是为了令任何一人都不能独自使用。两份集中由一人掌握，这项职责分离便名存实亡。异地已有备份，所以保险柜受损不会令密钥永久丢失。",
+    "把密钥分成两份，是为了让任何一人都不能独自使用。两份集中由一人掌握，这项职责分离便名存实亡。异地已有备份，所以保险柜受损不会使密钥永久丢失。",
     "The key was split so that no one could use it alone. With both parts in one person's hands, that segregation of duties exists only on paper. The off-site backup means that damage to the safe would not lose the key for good."
    ],
    [
     "保险柜受损后主密钥无法恢复",
     "The master key would be lost if the safe were damaged",
-    "集中存放确实怕火灾和水浸，但异地已有备份，主密钥仍可恢复。",
+    "集中存放确实怕火灾和水淹，但异地已有备份，主密钥仍可恢复。",
     "Keeping everything in one place is vulnerable to fire or flood, but the off-site backup allows the master key to be recovered."
    ],
    [

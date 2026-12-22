@@ -4,29 +4,29 @@
   "o": "d",
   "d": 6,
   "l": 2,
-  "zh": "渡轮公司的新登船系统已通过全部测试，验收也由业务负责人签字。码头员工还没有受训，支持热线没有排班，退回旧系统的步骤也没有试过。下周能否上线？",
+  "zh": "轮渡公司的新登船系统已通过全部测试，验收也由业务负责人签字。码头员工还没有受训，支持热线没有排班，退回旧系统的步骤也没有试过。下周能否上线？",
   "en": "A ferry company's new boarding system has passed all tests, and the business owner has signed the acceptance. Dock staff have not been trained, the support line has no roster, and the steps for returning to the old system have never been tried. Is it ready to go live next week?",
   "opts": [
    [
     "尚未就绪，测试以外的准备还没有完成",
     "Not ready, because preparations beyond testing are incomplete",
-    "测试和验收证明系统本身可用。上线还要有人会用、有人支援、出错时能退回，三样都缺，码头很可能在第一天就停顿。",
+    "测试和验收证明系统本身可用。上线还要员工会用、有人提供支持、出错时能退回，三样都缺，码头很可能在第一天就停顿。",
     "Testing and acceptance show that the system itself works. Going live also needs trained users, support and a way back, and without all three the docks could come to a halt on day one."
    ],
    [
     "尚未就绪，应请独立人员重做系统测试",
     "Not ready, because independent staff should repeat the system test",
-    "怀疑测试质量时，才需要重做。现在没有这方面的迹象，再测一次也补不上培训、支援和退回方案。",
+    "怀疑测试质量时，才需要重做。现在没有这方面的迹象，再测一次也补不上培训、支持人员和退回方案。",
     "Repeating tests makes sense when their quality is in doubt. Nothing suggests that, and another round would not supply training, support or a fallback."
    ],
    [
     "可以上线，业务负责人已经签字接受",
     "Ready, because the business owner has signed the acceptance",
-    "签字说明系统满足业务需要，不等于员工和支援已经到位。上线决定还要参照其他就绪条件。",
-    "The signature shows that the system meets business needs, not that staff and support are in place. The go-live decision depends on other readiness conditions too."
+    "签字说明系统满足业务需要，不等于培训和支持人员已经到位。上线决定还要参照其他就绪条件。",
+    "The signature shows that the system meets business needs, not that training and support staff are in place. The go-live decision depends on other readiness conditions too."
    ],
    [
-    "可以上线，培训和支援可在运行后补上",
+    "可以上线，培训和支持可在运行后补上",
     "Ready, because training and support can follow after launch",
     "影响轻微的缺陷可以上线后补。员工不会操作，会直接影响乘客登船，不能留到运行后处理。",
     "Minor defects can be fixed after launch. Staff who cannot operate the system would directly disrupt boarding, so this cannot wait."
@@ -43,7 +43,7 @@
   "d": 3,
   "l": 3,
   "zh": "电信运营商把上月的通话记录同时送入新旧计费系统。5 万个账户中，有 60 户的金额不同。项目组最应怎样处理？",
-  "en": "A telecom operator runs last month's call records through both its old and new billing systems. Amounts differ for 60 of 50,000 accounts. What should the project team do?",
+  "en": "A telecom operator runs last month's call records through both its old and new billing systems. Amounts differ for 60 of 50,000 accounts. What is the BEST way for the project team to respond?",
   "opts": [
    [
     "按收费规则查明每项差异由哪一方算错",
@@ -52,9 +52,9 @@
     "Parallel testing shows only that the results differ, not which is right. The old system may have been wrong all along, so approved pricing rules must be the yardstick before anything is changed."
    ],
    [
-    "修改新系统，令 60 户的金额与旧系统相同",
+    "修改新系统，使 60 户的金额与旧系统相同",
     "Change the new system so that all 60 amounts match the old one",
-    "这样做假定旧系统一定正确，可能把旧有的错误搬到新系统，继续多收或少收客户的钱。",
+    "这样做假定旧系统一定正确，可能把原有的错误搬到新系统，继续多收或少收客户的钱。",
     "This assumes that the old system is always right. It could carry an old error into the new system and keep overcharging or undercharging customers."
    ],
    [
@@ -116,8 +116,8 @@
   "o": "a",
   "d": 1,
   "l": 2,
-  "zh": "物业管理公司做集成测试时，银行的支付接口尚未开通，便用一个固定返回“成功”的替代程序顶替，测试全部通过。哪方面仍然没有得到证明？",
-  "en": "During a property management company's integration testing, the bank's payment interface was not yet available. A stub that always returned “success” took its place, and every test passed. What remains unproven?",
+  "zh": "物业管理公司做集成测试时，银行的支付接口尚未开通，便用一个固定返回“成功”的替代程序顶替，测试全部通过。由于用了替代程序，这次集成测试本应证明却没有证明的是什么？",
+  "en": "During a property management company's integration testing, the bank's payment interface was not yet available. A stub that always returned “success” took its place, and every test passed. Because of the stub, what did this integration test fail to prove that it should have proved?",
   "opts": [
    [
     "与真实接口交换数据及处理失败的能力",
@@ -138,7 +138,7 @@
     "Ease of use is judged in user acceptance testing. Integration testing does not address it, with or without a stub."
    ],
    [
-    "系统在缴租高峰日同时处理大量付款的速度",
+    "系统在交租高峰日同时处理大量付款的速度",
     "The speed of handling many payments at once on a peak rent day",
     "高峰速度要靠负载测试。即使接口已经开通，集成测试也不会回答这个问题。",
     "Peak speed is a matter for load testing. Integration testing would not answer it even with the real interface in place."
@@ -153,7 +153,7 @@
   "o": "b",
   "d": 4,
   "l": 2,
-  "zh": "出版社每次发布前都重跑同一套 300 个回归用例，两年来次次通过。最近三次发布却都令去年新增的有声书功能出错。最合理的解释是什么？",
+  "zh": "出版社每次发布前都重跑同一套 300 个回归用例，两年来次次通过。可是最近三次发布，每次都弄坏了去年新增的有声书功能。最合理的解释是什么？",
   "en": "Before each release, a publisher reruns the same 300 regression cases, which have passed every time for two years. Yet each of the last three releases broke the audiobook function added last year. What is the BEST explanation?",
   "opts": [
    [
@@ -271,7 +271,7 @@
    [
     "事先定好可接受的错误率和绝不能出现的错误",
     "An agreed error rate and a list of forbidden errors",
-    "措辞可以不同，内容要在可接受的范围内。错误率控制整体质量，禁止清单防止泄露资料等严重后果，两者都要在测试前由业务方同意。",
+    "措辞可以不同，内容要在可接受的范围内。错误率控制整体质量，禁止清单防止泄露信息等严重后果，两者都要在测试前由业务方同意。",
     "Wording may vary as long as the content stays within acceptable limits. The error rate controls overall quality, the list prevents serious harm such as data leaks, and the business should agree to both before testing."
    ],
    [
@@ -283,7 +283,7 @@
    [
     "由多名测试人员试用，多数觉得回答自然便可",
     "A majority of testers finding that the answers sound natural",
-    "语句自然不等于内容正确。AI 可以流畅地说出错误的资料，凭感觉通过会漏掉这种情况。",
+    "语句自然不等于内容正确。AI 可以流畅地说出错误的内容，凭感觉通过会漏掉这种情况。",
     "Natural wording is not the same as correct content. AI can state wrong facts fluently, and approval by impression would miss that."
    ],
    [

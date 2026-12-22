@@ -4,32 +4,32 @@
   "o": "a",
   "d": 1,
   "l": 2,
-  "zh": "出版社的作者版税数据由合同部主管负责审批访问，该主管正在休假。职级更高的销售总监要求数据库管理员立即开通查看权限。管理员应怎样做？",
-  "en": "At a publisher, the head of contracts approves access to author royalty data and is now on vacation. The sales director, who is more senior, asks the database administrator for immediate read access. What should the administrator do?",
+  "zh": "出版社的作者版税数据属于机密级，数据所有者是合同部主管。数据库管理员为加快查询，想取消这些数据的加密。管理员应怎样做？",
+  "en": "At a publisher, author royalty data is classified as confidential, and its owner is the head of contracts. To speed up queries, the database administrator wants to remove encryption from the data. What should the administrator do?",
   "opts": [
    [
-    "把申请交给合同部主管指定的代理人审批",
-    "Send the request to the delegate the head of contracts named",
-    "访问由数据所有者决定，所有者不在时由其正式代理人决定。职级较高不等于对这些数据负责，销售总监看版税的理由也要由懂得后果的人判断。",
-    "Access is decided by the data owner or, in the owner's absence, by a properly named delegate. Seniority does not confer responsibility for this data, and the reason for the request has to be judged by someone who understands the consequences."
+    "向合同部主管说明影响，由其决定可否更改",
+    "Explain the effects to the head of contracts, who decides",
+    "保护要求取决于泄露造成的损害，要由对这些数据负责的合同部主管决定。管理员是保管者，应说明技术影响和其他提速办法，再按决定执行。信息安全经理的意见有用，但不能代替所有者。",
+    "How strictly data is protected depends on the harm a leak would do, which is for the accountable owner to judge. The administrator is the custodian, who explains the technical effects and other ways to gain speed and then carries out the decision. Advice from the security manager helps but does not replace the owner."
    ],
    [
-    "按销售总监的要求开通，因为其职级更高",
-    "Grant access as asked because the sales director is more senior",
-    "上级指示在本部门内有效。销售总监对版税数据没有责任，也就没有批准权，更不能替自己批准。",
-    "A senior manager's instruction carries weight within that manager's own area. The sales director is not accountable for royalty data and cannot approve a personal request."
+    "先取消加密，确认查询变快后再告知主管",
+    "Remove encryption first and tell the head of contracts once queries are faster",
+    "先试后报适合不影响保护的技术调优，例如增加索引。这里数据会先失去保护，一旦泄露就无法补救。",
+    "Trying first and reporting later suits tuning that leaves protection alone, such as adding an index. Here the data would lose its protection first, and a leak could not be undone."
    ],
    [
-    "先开通只读权限，等主管回来后再补批准",
-    "Grant read-only access now and obtain approval afterward",
-    "只读可以防止修改，却挡不住泄露。先开后批只适合事先规定的紧急程序，这里没有紧急业务。",
-    "Read-only access prevents changes but not disclosure. Approval afterward belongs in a defined emergency procedure, and nothing here is an emergency."
+    "请信息安全经理批准，然后便可取消加密",
+    "Obtain approval from the information security manager and then remove encryption",
+    "安全经理应提供意见，说明做法是否符合安全标准。这个角色不对版税数据的业务后果负责，不能单独批准。",
+    "The security manager should advise and say whether the change meets security standards. That role is not accountable for the business effect of a royalty leak and cannot approve alone."
    ],
    [
-    "请信息安全经理按访问标准代为批准权限",
-    "Ask the information security manager to approve under the standard",
-    "信息安全经理制定访问标准并监督执行，不了解版税数据的业务用途，不能代替所有者决定。",
-    "The security manager sets access standards and monitors compliance. That role does not know the business use of royalty data and cannot decide for the owner."
+    "由查询最频繁的财务部决定是否值得取消",
+    "Let finance, which runs the most queries, decide whether it is worthwhile",
+    "财务部是数据用户，可以说明速度慢对工作的影响。使用得多，不等于对数据泄露的后果负责。",
+    "Finance is a data user and can explain how slow queries affect its work. Heavy use does not make it accountable for the consequences of a leak."
    ]
   ],
   "refs": [
@@ -215,7 +215,7 @@
     "This shows sound day-to-day data management by the technical team. Backups can run well with no governance committee at all."
    ],
    [
-    "集团的数据政策已由行政总裁签署并公布",
+    "集团的数据政策已由首席执行官签署并公布",
     "The group's data policy has been signed by the CEO and published",
     "签署政策说明高层支持，也定下了规则。规则有没有执行，要看公布之后发生了什么。",
     "A signed policy shows support from the top and sets the rules. Whether they are followed depends on what happened after publication."
@@ -293,7 +293,7 @@
    [
     "培训员工遵守审批规定，并处分违规的人",
     "Train staff to follow the approval rule and discipline violations",
-    "员工明知规定而不遵守时，培训和纪律有作用。规定本身不合理，施加压力只会令绕开的做法更隐蔽。",
+    "员工明知规定而不遵守时，培训和纪律有作用。规定本身不合理，施加压力只会使绕开的做法更隐蔽。",
     "Training and discipline help when people disregard a reasonable rule. If the rule itself is out of proportion, pressure only makes the workarounds harder to see."
    ]
   ],

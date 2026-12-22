@@ -136,7 +136,7 @@
    ],
    [
     "统一三组人的底稿格式和评级",
-    "Align workpaper formats and rating scales across the three groups",
+    "Align working paper formats and rating scales across the three groups",
     "格式统一方便汇总和复核，但不能告诉审计组流程中哪里最容易出错。",
     "Common formats make review easier but do not tell the team where the process is most likely to go wrong."
    ]
@@ -150,13 +150,13 @@
   "o": "c",
   "d": 4,
   "l": 2,
-  "zh": "旅行社把顾客的护照资料存放在云端订票平台，最担心资料外泄。平台提供一份意见没有保留的 SOC 1 Type 2 报告。应怎样评价这份报告？",
+  "zh": "旅行社把顾客的护照信息存放在云端订票平台，最担心信息泄露。平台提供一份意见没有保留的 SOC 1 Type 2 报告。应怎样评价这份报告？",
   "en": "A travel agency stores customers' passport data on a cloud booking platform and worries most about a leak. The platform supplies a SOC 1 Type 2 report with an unqualified opinion. How should this report be evaluated?",
   "opts": [
    [
-    "没有针对资料保密，应索取 SOC 2",
+    "没有涵盖保密性，应索取 SOC 2",
     "It does not address confidentiality, so a SOC 2 is needed",
-    "SOC 1 检查与客户财务报告有关的控制。旅行社担心的是外泄，要看涵盖安全和保密性的 SOC 2。意见没有保留，也只适用于报告所检查的范围。",
+    "SOC 1 检查与客户财务报告有关的控制。旅行社担心的是泄露，要看涵盖安全和保密性的 SOC 2。意见没有保留，也只适用于报告所检查的范围。",
     "SOC 1 covers controls relevant to customers' financial reporting. The agency's worry calls for a SOC 2 that covers security and confidentiality. A clean opinion applies only to what was examined."
    ],
    [
@@ -168,7 +168,7 @@
    [
     "可以依赖，因为意见没有保留",
     "It can be relied on, because the opinion is unqualified",
-    "意见没有保留是好消息，但它没有对护照资料的保密作出结论。",
+    "意见没有保留是好消息，但它没有对护照信息的保密作出结论。",
     "A clean opinion is good news, but it draws no conclusion on the confidentiality of passport data."
    ],
    [
@@ -223,8 +223,8 @@
   "o": "c",
   "d": 5,
   "l": 3,
-  "zh": "托儿机构三周内要决定是否采用一个缴费平台。平台上个月才投入运营。要在签约前独立了解其安全控制，哪份资料最可行？",
-  "en": "A childcare operator must decide within three weeks whether to adopt a payment platform that went live only last month. Which source of independent information about its security controls is MOST feasible before signing?",
+  "zh": "托儿机构三周内要决定是否采用一个缴费平台。平台上个月才投入运营。机构想在签约前独立了解其安全控制，哪种信息来源最可行？",
+  "en": "A childcare operator must decide within three weeks whether to adopt a payment platform that went live only last month. It wants an independent view of the platform's security controls before signing. Which source is MOST feasible?",
   "opts": [
    [
     "SOC 2 Type 1 报告，日后再要求 Type 2",
@@ -241,7 +241,7 @@
    [
     "由平台管理层填写并签署的安全自查问卷",
     "A security questionnaire completed and signed by platform management",
-    "问卷取得快，适合初步筛选，但内容由平台自己填写，不是独立资料。",
+    "问卷取得快，适合初步筛选，但内容由平台自己填写，不是独立来源。",
     "A questionnaire is quick and useful for initial screening, but the platform fills it in, so it is not independent."
    ],
    [

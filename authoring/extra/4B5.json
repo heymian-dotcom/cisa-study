@@ -39,7 +39,7 @@
   "o": "b",
   "d": 2,
   "l": 2,
-  "zh": "两家地方报社约定，任何一方受灾时可以借用对方的机房。审计师的哪项发现最令这份协议不可靠？",
+  "zh": "两家地方报社约定，任何一方受灾时可以借用对方的机房。审计师的哪项发现最能说明这份协议靠不住？",
   "en": "Two regional newspapers agree that either may use the other's computer room after a disaster. Which audit finding MOST undermines this agreement?",
   "opts": [
    [
@@ -49,7 +49,7 @@
     "The main weakness of a reciprocal agreement is that no capacity is set aside. With both near their limits, the stricken paper's systems could not run at the other site. Other details can be settled in advance, but a lack of capacity defeats the agreement."
    ],
    [
-    "协议没有订明借用机房的收费标准",
+    "协议没有写明借用机房的收费标准",
     "The agreement sets no fee for using the room",
     "收费不明可能引起争议，可以事后协商，不影响系统能否运行。",
     "An unclear fee could lead to a dispute and can be settled later. It does not affect whether the systems can run."
@@ -57,7 +57,7 @@
    [
     "双方的机房相距约 60 公里",
     "The two computer rooms are about 60 km apart",
-    "有一段距离反而能减少同时受灾的机会，员工当天也到得了。",
+    "有一段距离反而能降低同时受灾的可能，员工当天也到得了。",
     "Some distance lowers the chance that one event hits both, and staff can still get there the same day."
    ],
    [
@@ -113,7 +113,7 @@
   "d": 3,
   "l": 2,
   "zh": "一家粮食贸易商的机房毁于火灾，备用站点的网络、登录服务和数据库已经恢复。恢复小组想先启动内部刊物网站来“试一试”新环境，再启动 RTO 为 4 小时的交易系统。审计师最应指出什么？",
-  "en": "Fire has destroyed a grain trader's data center. The network, login service and databases are already back at the alternate site. The recovery team wants to start the staff newsletter site first to 'try out' the new environment, and then the trading system, which has an RTO of 4 hours. What should the auditor point out?",
+  "en": "Fire has destroyed a grain trader's data center. The network, login service and databases are already back at the alternate site. The recovery team wants to start the staff newsletter site first to 'try out' the new environment, and then the trading system, which has an RTO of 4 hours. What is the MOST important point for the auditor to raise?",
   "opts": [
    [
     "受灾时应先恢复交易系统，次要系统靠后",
@@ -136,7 +136,7 @@
    [
     "应等火灾损失评估完毕，再启动任何系统",
     "No system should start until fire damage has been fully assessed",
-    "宣布启动前要估计损失，但不必等到全部评估完。拖延只会令交易系统超过 RTO。",
+    "宣布启动前要估计损失，但不必等到全部评估完。拖延只会使交易系统超过 RTO。",
     "Damage is estimated before activation, but a complete assessment is not needed. Waiting would only push trading past its RTO."
    ]
   ],

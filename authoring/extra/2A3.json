@@ -40,7 +40,7 @@
   "d": 1,
   "l": 2,
   "zh": "滑雪场的政策写明“服务器必须安全配置”。审计师抽查三个部门，服务器的设置各不相同，每个部门都说自己符合政策。最需要补上什么？",
-  "en": "A ski resort’s policy says, ‘Servers must be configured securely.’ An auditor checks three departments and finds different server settings, yet each department claims to comply. What is needed MOST?",
+  "en": "A ski resort’s policy says, “Servers must be configured securely.” An auditor checks three departments and finds different server settings, yet each department claims to comply. What is needed MOST?",
   "opts": [
    [
     "规定最低安全设置的配置标准",
@@ -61,7 +61,7 @@
     "A guideline helps administrators learn what settings exist. As advice it can be ignored, so the differences would remain."
    ],
    [
-    "列明各服务器负责人的登记册",
+    "列出各服务器负责人的登记册",
     "A register that shows who is responsible for each server",
     "登记册说明出了问题找谁，对资产管理有用，却没有说明服务器应该怎样设置。",
     "A register shows whom to contact and is useful for asset management. It does not say how a server should be set up."
@@ -76,7 +76,7 @@
   "o": "b",
   "d": 2,
   "l": 2,
-  "zh": "家居用品公司的 IT 部门起草手机使用政策，经董事会批准后发布，当中允许公司随时查看员工的私人手机。法务部门随后指出，这可能违反隐私法。最可能漏了哪个步骤？",
+  "zh": "家居用品公司的 IT 部门起草手机使用政策，经董事会批准后发布，其中允许公司随时查看员工的私人手机。法务部门随后指出，这可能违反隐私法。最可能漏了哪个步骤？",
   "en": "The IT department of a homeware company drafted a mobile phone policy, which was released after board approval. It lets the company inspect employees’ personal phones at any time. The legal department then warns that this may break privacy law. Which step was MOST likely missed?",
   "opts": [
    [
@@ -119,7 +119,7 @@
    [
     "要求较能反映一线实际面对的风险",
     "Requirements reflect the risks that operating units really face",
-    "由了解现场的人提出做法，内容较实用，也较易执行。代价是各单位可能互相矛盾，所以常要配合统一的上层政策。",
+    "由了解现场的人提出做法，内容比较实用，也更容易执行。代价是各单位可能互相矛盾，所以常要配合统一的上层政策。",
     "People who know the work propose the rules, so they are practical and easier to follow. The cost is that units may contradict one another, which is why an overall policy is often used as well."
    ],
    [
@@ -186,7 +186,7 @@
   "o": "c",
   "d": 4,
   "l": 3,
-  "zh": "水泥厂的一台旧设备获准一年内不装安全软件，条件是每周由人工检查日志。审计师在第八个月发现，最近两个月没有人检查过。应怎样看待这台设备目前的状况？",
+  "zh": "水泥厂的一台旧设备获准一年内不装安全软件，条件是每周由人工检查日志。审计师在第八个月发现，最近两个月没有人检查过。应怎样看待这台设备现时的状况？",
   "en": "An old machine at a cement plant was approved to run without security software for one year, on condition that its logs are checked by hand every week. In the eighth month, an auditor finds that nobody has checked them for two months. How should the machine’s present situation be regarded?",
   "opts": [
    [
@@ -227,7 +227,7 @@
   "en": "A home services company’s policy requires encryption on all laptops. Every laptop tested complies, but an employee has lost an unencrypted tablet that holds customer addresses. What should the auditor recommend?",
   "opts": [
    [
-    "修订政策，涵盖所有存有客户资料的设备",
+    "修订政策，涵盖所有存有客户数据的设备",
     "Extend the policy to every device that holds customer data",
     "员工做到了政策的要求，问题在于政策只写笔记本电脑，没有跟上平板的使用。扩大范围以后，才有依据要求加密和检查。",
     "Staff did what the policy asked. The policy names only laptops and has not kept up with tablets. Widening its scope provides a basis for requiring encryption and checking it."
@@ -260,7 +260,7 @@
   "o": "d",
   "d": 6,
   "l": 3,
-  "zh": "新法规两周后生效，缩短访客资料的保存期。会议中心的政策须由高级管理层会议批准，下次会议在两个月后。最应怎样做？",
+  "zh": "新法规两周后生效，缩短访客信息的保存期。会议中心的政策须由高级管理层会议批准，下次会议在两个月后。最应怎样做？",
   "en": "A new law that shortens the retention period for visitor data takes effect in two weeks. A conference center’s policies must be approved at a senior management meeting, and the next one is two months away. What is the BEST course of action?",
   "opts": [
    [

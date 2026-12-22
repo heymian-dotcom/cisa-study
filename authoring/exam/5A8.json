@@ -162,7 +162,7 @@
    [
     "旧服务商已删除数据和备份的证明",
     "Proof that the former provider deleted data and backups",
-    "关闭账户只表示客户不能再登录，数据和备份可能仍留在旧服务商那里。要有涵盖备份的删除证明，才知道租户资料不再外留。",
+    "关闭账户只表示客户不能再登录，数据和备份可能仍留在旧服务商那里。要有涵盖备份的删除证明，才能确认没有租户资料留在外面。",
     "Closing an account means only that the customer can no longer sign in. The data and backups may still be there. Proof of deletion that covers backups shows that no tenant records remain outside."
    ],
    [
@@ -244,7 +244,7 @@
    [
     "机房的门禁和监控是否全天运作",
     "Whether data center access control and cameras run all day",
-    "实体保护当然重要，但报告已测试机房控制，没有例外。再查一遍增加不了多少保证。",
+    "物理保护当然重要，但报告已测试机房控制，没有例外。再查一遍增加不了多少保证。",
     "Physical protection matters, but the report has already tested data center controls without exception. Checking again adds little assurance."
    ],
    [
@@ -326,7 +326,7 @@
    [
     "有 28 台共用硬件，使其余虚拟机失去隔离",
     "The other 28 share hardware, which removes isolation from the rest",
-    "共用硬件是虚拟化的正常情况，由管理程序负责隔离。有没有登记，不会改变隔离机制。",
+    "共用硬件是虚拟化的正常情况，由虚拟机管理程序负责隔离。有没有登记，不会改变隔离机制。",
     "Sharing hardware is normal in virtualization, and the hypervisor keeps machines apart. Whether a machine is registered does not change that."
    ],
    [

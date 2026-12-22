@@ -15,7 +15,7 @@
    [
     "变更管理",
     "Change management",
-    "变更管理评估并批准改动，适合决定应否升级到新版本，不负责列出现时的版本分布。",
+    "变更管理评估并批准改动，适合决定是否升级到新版本，不负责列出目前的版本分布。",
     "Change management assesses and approves changes. It suits the decision on whether to upgrade and does not list the versions currently in place."
    ],
    [
@@ -39,7 +39,7 @@
   "o": "a",
   "d": 1,
   "l": 2,
-  "zh": "航空公司上周分四次上线了四项改动，都涉及订票程序。每项改动都已获批，单独测试也通过，合在一起却令订票中断。最应改进哪项工作？",
+  "zh": "航空公司上周分四次上线了四项改动，都涉及订票程序。每项改动都已获批，单独测试也通过，合在一起却使订票中断。最应改进哪项工作？",
   "en": "Last week an airline put four changes live on four separate occasions, all affecting its booking program. Each had been approved and passed its own tests, but together they brought booking down. What needs improvement MOST?",
   "opts": [
    [
@@ -75,7 +75,7 @@
   "o": "b",
   "d": 2,
   "l": 3,
-  "zh": "一家小型美术馆只有一名程序员，既写程序又负责上线。作为补偿，系统自动记录每次部署，经理每周对照批准单复核。哪种情况最会令这项补偿控制失效？",
+  "zh": "一家小型美术馆只有一名程序员，既写程序又负责上线。作为补偿，系统自动记录每次部署，经理每周对照批准单复核。哪种情况最会使这项补偿控制失效？",
   "en": "A small art gallery has one programmer, who both writes and deploys programs. To compensate, the system logs every deployment and a manager checks the log against approvals each week. What would undermine this compensating control MOST?",
   "opts": [
    [
@@ -93,7 +93,7 @@
    [
     "复核每周一次而不是逐日进行",
     "The review takes place weekly and not every day",
-    "间隔较长会令问题晚几天才被发现，但仍然能够发现。",
+    "间隔较长会使问题晚几天才被发现，但仍然能够发现。",
     "A longer interval delays discovery by a few days, but problems would still be found."
    ],
    [
@@ -112,7 +112,7 @@
   "d": 2,
   "l": 2,
   "zh": "审计师要查证券公司有没有未经批准便放进生产环境的程序改动。从哪里抽样最合适？",
-  "en": "An auditor wants to find out whether any program changes reached production at a securities firm without approval. Which source should the sample be drawn from?",
+  "en": "An auditor wants to find out whether any program changes reached production at a securities firm without approval. Which is the BEST source for the sample?",
   "opts": [
    [
     "生产环境的自动部署日志",
@@ -256,7 +256,7 @@
   "d": 4,
   "l": 2,
   "zh": "电信公司的新版应用先给 5% 的用户试用一周，没有异常，便推广给全部用户，结果旧款手机大量闪退。这 5% 全部是使用新款手机的员工。问题主要出在哪里？",
-  "en": "A telecom company gave a new app version to 5% of users for a week, saw nothing wrong and released it to everyone. It then crashed on many older phones. The 5% were all employees with new phones. What was the main problem?",
+  "en": "A telecom company gave a new app version to 5% of users for a week, saw nothing wrong and released it to everyone. It then crashed on many older phones. The 5% were all employees with new phones. What was the MAIN problem?",
   "opts": [
    [
     "先行用户不能代表全部用户",
@@ -297,7 +297,7 @@
    [
     "按演练方案尽快发布修正版本",
     "Release a corrected version under the rehearsed plan",
-    "新数据已按新结构写入，退回旧版会令 6,000 张订单读不出来。错误轻微，新版仍可使用，向前修补的代价最小。",
+    "新数据已按新结构写入，退回旧版会使 6,000 张订单读不出来。错误轻微，新版仍可使用，向前修补的代价最小。",
     "New data is already stored in the new structure, and going back would leave 6,000 orders unreadable. The error is minor and the new version still works, so fixing forward costs least."
    ],
    [
@@ -373,7 +373,7 @@
     "The pipeline's rules are what enforce segregation of duties. Anyone able to change them could switch approval off, release and switch it back, leaving no trace. Changes to settings need approval and a record too."
    ],
    [
-    "不同人员的设置会令构建速度变慢",
+    "不同人员的设置会使构建速度变慢",
     "Different settings could make builds run more slowly",
     "设置不一致可能影响效率，但速度慢容易察觉，后果也远小于绕过审批。",
     "Inconsistent settings may affect efficiency, but slowness is easy to notice and matters far less than bypassing approval."
@@ -387,7 +387,7 @@
    [
     "新加入的开发人员难以学会使用流水线",
     "New developers may find the pipeline hard to learn",
-    "培训和说明文档能解决学习问题，它不会令未经批准的程序进入生产。",
+    "培训和说明文档能解决学习问题，它不会使未经批准的程序进入生产。",
     "Training and documentation solve this, and it does not let unapproved programs into production."
    ]
   ],
@@ -418,7 +418,7 @@
    [
     "开发人员合并了没有经过复核的分支",
     "A developer merged a branch that had not been reviewed",
-    "合并分支会令文件改变并留下记录，而文件三个月来没有改动。",
+    "合并分支会使文件改变并留下记录，而文件三个月来没有改动。",
     "A merge would change the files and leave a record, but they have not changed for three months."
    ],
    [

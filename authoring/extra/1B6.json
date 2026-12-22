@@ -21,7 +21,7 @@
    [
     "首席财务官",
     "The chief financial officer",
-    "首席财务官可以提供收购资料，但财务也是审计对象，由其决定审什么会损害独立性。",
+    "首席财务官可以提供收购方面的信息，但财务也是审计对象，由其决定审什么会损害独立性。",
     "The chief financial officer can supply information about the acquisition. Finance is also an area under audit, so letting it choose the topics would harm independence."
    ],
    [
@@ -112,7 +112,7 @@
   "o": "c",
   "d": 3,
   "l": 2,
-  "zh": "茶叶集团的审计部三个月前启用新的底稿模板。审计主管想尽快知道各项目有没有照用，以便及时纠正。哪种安排最合适？",
+  "zh": "茶叶集团的审计部三个月前启用新的底稿模板。审计主管想尽快知道各项目有没有使用新模板，以便及时纠正。哪种安排最合适？",
   "en": "The audit department of a tea group introduced a new working paper template three months ago. The head of audit wants to know soon whether it is being used, so that problems can be corrected. Which arrangement is MOST suitable?",
   "opts": [
    [
@@ -161,19 +161,19 @@
    [
     "汇报总体完成率，在附件列出三项名称",
     "Report the overall rate and list the three titles in an attachment",
-    "名称虽然有列出，却没有说明都是高风险。委员会很容易只记住 95%，以为整改进展良好。",
+    "名称虽然列了出来，却没有说明都是高风险。委员会很容易只记住 95%，以为整改进展良好。",
     "The titles are disclosed, but nothing says that they are all high risk. The committee may remember only the 95% and think that progress is good."
    ],
    [
     "等三项问题完成以后，才公布全年数字",
     "Wait until all three are complete and then publish the figure",
-    "延后会令委员会在风险最高的时候不知情。逾期本身就是需要上报的消息。",
+    "延后会让委员会在风险最高的时候不知情。逾期本身就是需要上报的消息。",
     "Waiting keeps the committee uninformed while the risk is highest. The delay is itself something that has to be reported."
    ],
    [
     "剔除三项逾期问题，重新计算完成率",
     "Leave out the three overdue issues and recalculate the rate",
-    "剔除后完成率会变成 100%，却完全掩盖了最重要的问题，令指标失去意义。",
+    "剔除后完成率会变成 100%，却完全掩盖了最重要的问题，使指标失去意义。",
     "Without them the rate becomes 100% and the most important issues disappear from view, which defeats the purpose of the measure."
    ]
   ],
@@ -204,7 +204,7 @@
    [
     "报告会因发现增加而较迟才能发出",
     "Reports will take longer to issue because they hold more findings",
-    "延误会减低报告的及时性，可以靠排期处理。它没有触及这项奖励怎样改变审计师的选择。",
+    "延误会降低报告的及时性，可以靠排期解决。它没有触及这项奖励怎样改变审计师的选择。",
     "Delay makes a report less timely and can be managed through scheduling. It does not touch on how the bonus changes what auditors choose to test."
    ],
    [
@@ -235,8 +235,8 @@
    [
     "负责安装该系统、最了解设置的供应商顾问",
     "The vendor consultant who installed the system and knows its settings best",
-    "这名顾问适合解答系统怎样设置，但由其评价自己安装的系统，难以期望会指出错误。",
-    "The consultant is a good source on how the system was set up. Asked to judge their own installation, vendors seldom point out their own mistakes."
+    "这名顾问适合解答系统怎样设置，但由其评价自己安装的系统，很难指望其指出错误。",
+    "The consultant is a good source on how the system was set up. Someone asked to judge a system they installed seldom points out its faults."
    ],
    [
     "上月才由该厂调入审计部的前系统负责人",
@@ -260,7 +260,7 @@
   "o": "d",
   "d": 6,
   "l": 3,
-  "zh": "质量检查发现，16 个项目中有 4 个没有写明范围限制，都由同一名新入职的审计师负责。其他审计师使用同一模板，全部有写明。最适当的处理是什么？",
+  "zh": "质量检查发现，16 个项目中有 4 个没有写明范围限制，都由同一名新入职的审计师负责。其他审计师使用同一模板，每次都写明了。最适当的处理是什么？",
   "en": "A quality review finds that four of 16 engagements fail to state their scope limitations. The same newly hired auditor ran all four. Other auditors using the same template stated theirs every time. What is the MOST appropriate response?",
   "opts": [
    [
@@ -284,7 +284,7 @@
    [
     "安排全体审计师重新接受报告写作的培训",
     "Send all auditors on refresher training in report writing",
-    "全体培训适合普遍的能力缺口。其他审计师都做得正确，这样会花掉时间，却没有特别帮助有需要的人。",
+    "全体培训适合普遍的能力缺口。其他审计师都做得正确，这样会占用大家的时间，真正需要帮助的人却得不到针对性的辅导。",
     "Training everyone suits a common skills gap. The others do this correctly, so it would take up their time without giving the person in need any special help."
    ]
   ],

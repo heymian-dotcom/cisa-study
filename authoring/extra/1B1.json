@@ -4,11 +4,11 @@
   "d": 1,
   "l": 2,
   "zh": "审计通知把审计目标写成“检查三个仓库四月至六月的盘点记录”。这个目标最需要怎样修改？",
-  "en": "An audit notice states the audit objective as “Examine stocktake records at three warehouses from April to June.” What change does this objective need MOST?",
+  "en": "An audit notice states the audit objective as “Examine inventory count records at three warehouses from April to June.” What change does this objective need MOST?",
   "opts": [
    [
     "写明要对盘点控制得出什么结论",
-    "State what the audit will conclude about stocktake controls",
+    "State what the audit will conclude about inventory count controls",
     "原文说的是查哪里和哪段时间，这是范围。目标要说明想回答的问题，例如差异是否及时查明，之后才能决定测试什么、抽多少。",
     "The wording gives places and dates, which is scope. An objective states the question to answer, such as whether differences are resolved promptly. Tests and sample sizes follow from that."
    ],
@@ -26,8 +26,8 @@
    ],
    [
     "写明盘点记录存放在哪个系统内",
-    "State which system holds the stocktake records",
-    "这会令范围更清楚，但范围再细，也没有说明要得出什么结论。",
+    "State which system holds the inventory count records",
+    "这会让范围更清楚，但范围再细，也没有说明要得出什么结论。",
     "This would sharpen the scope, but even a precise scope does not say what conclusion is sought."
    ]
   ],
@@ -100,7 +100,7 @@
    [
     "支付审计",
     "The payments audit",
-    "70% ÷ 75% 约为 93%，步骤做得比工时快，目前没有落后。",
+    "70% ÷ 75% 约为 93%，步骤做得比工时快，现时没有落后。",
     "70% ÷ 75% is about 93%. Steps are running ahead of hours, so it is not behind."
    ]
   ],
@@ -154,7 +154,7 @@
    [
     "了解拒绝的原因，商讨其他取得方式",
     "Learn the reason for the refusal and discuss other ways to obtain them",
-    "对方可能担心外泄或影响运行，弄清楚后往往可以改为现场查看。直接上报审计委员会，会跳过本来就能解决问题的步骤。",
+    "对方可能担心泄密或影响运行，弄清楚后往往可以改为现场查看。直接上报审计委员会，会跳过本来就能解决问题的步骤。",
     "The department may fear a leak or disruption, and on-site viewing often resolves this. Going straight to the audit committee skips steps that could settle the matter."
    ],
    [
@@ -233,7 +233,7 @@
    [
     "继续调查，但把所用时间控制在十小时之内",
     "Go on investigating but keep the time within ten hours",
-    "限时能减少影响，但仍是自行扩大范围，十小时也可能令高风险测试做不完。",
+    "限时能减少影响，但仍是自行扩大范围，十小时也可能让高风险测试做不完。",
     "A time cap limits the damage, but it is still an unapproved scope change, and ten hours may be needed for high-risk tests."
    ],
    [

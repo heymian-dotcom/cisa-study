@@ -42,7 +42,7 @@
   "o": "d",
   "d": 5,
   "l": 2,
-  "zh": "体育联盟使用云端服务管理球员合同。服务商提供独立审计报告，涵盖其数据中心，期间为 1 月至 6 月。联盟要用它支持全年的合规评价。最需要留意什么？",
+  "zh": "体育联盟用云服务管理球员合同。服务商提供独立审计报告，涵盖其数据中心，期间为 1 月至 6 月。联盟要用它支持全年的合规评价。最需要留意什么？",
   "en": "A sports league manages player contracts in a cloud service. The provider supplies an independent audit report that covers its data centers from January to June. The league wants to use it to support its compliance assessment for the full year. What matters MOST?",
   "opts": [
    [
@@ -80,8 +80,8 @@
   "o": "c",
   "d": 3,
   "l": 2,
-  "zh": "博物馆的网上售票系统 3 月通过支付卡行业数据安全标准的评估。5 月，团队在付款页面加入第三方营销脚本，并认为明年 3 月前不必理会合规。审计师最应建议什么？",
-  "en": "A museum’s online ticketing system passed its assessment against the payment card industry standard in March. In May, the team added a third party’s marketing script to the payment page. It believes that compliance needs no attention until next March. What should the auditor recommend?",
+  "zh": "博物馆的网上售票系统 3 月通过支付卡行业数据安全标准（PCI DSS）的评估。5 月，团队在付款页面加入第三方营销脚本，并认为明年 3 月前不必理会合规。审计师最应建议什么？",
+  "en": "A museum’s online ticketing system passed its Payment Card Industry Data Security Standard (PCI DSS) assessment in March. In May, the team added a third party’s marketing script to the payment page. It believes that compliance needs no attention until next March. What should the auditor recommend?",
   "opts": [
    [
     "现在评价脚本对卡数据和合规的影响",
@@ -104,7 +104,7 @@
    [
     "重新核对 3 月的评估报告是否准确无误",
     "Check again whether the March assessment report was accurate",
-    "报告对 3 月的系统可能完全正确。问题来自其后的改动，重看旧报告找不到答案。",
+    "报告对 3 月的系统可能完全正确。问题来自后来的改动，重看旧报告找不到答案。",
     "The report may be entirely right about the system in March. The issue comes from a later change, which an old report cannot address."
    ]
   ],
@@ -172,7 +172,7 @@
    [
     "公司的教学平台由一家德国企业开发",
     "A German company developed the teaching platform",
-    "软件由谁开发，不会决定公司受哪里的资料保护法约束，要看处理哪些人的资料。",
+    "软件由谁开发，不会决定公司受哪里的数据保护法约束，要看处理哪些人的数据。",
     "Who wrote the software does not decide which data protection law binds the company. Whose data it handles does."
    ],
    [
@@ -228,25 +228,25 @@
   "o": "d",
   "d": 5,
   "l": 2,
-  "zh": "酒店集团打算把住客资料迁到另一国家的云服务商，以降低成本。项目经理希望下周先用真实资料试用。试用之前首先应做什么？",
+  "zh": "酒店集团打算把住客数据迁到另一国家的云服务商，以降低成本。项目经理希望下周先用真实数据试用。试用之前首先应做什么？",
   "en": "A hotel group plans to move guest data to a cloud provider in another country to cut costs. The project manager wants to run a trial with real data next week. What should be done FIRST, before the trial?",
   "opts": [
    [
-    "确认资料能否出境和要满足哪些条件",
+    "确认数据能否出境和要满足哪些条件",
     "Confirm whether the data may leave the country and on what conditions",
-    "试用真实资料已经是一次跨境传输，违规从第一天便会发生。先确认可不可以传出，其他准备才有意义。",
+    "试用真实数据已经是一次跨境传输，违规从第一天就会发生。先确认可不可以传出，其他准备才有意义。",
     "A trial with real data is already a cross-border transfer, so any violation would begin on the first day. The other preparations matter only if the transfer is allowed."
    ],
    [
-    "与服务商签订保密协议并加密资料",
+    "与服务商签订保密协议并加密数据",
     "Sign a confidentiality agreement with the provider and encrypt the data",
-    "这些措施能降低外泄风险，通常也应该做。若法律不准资料出境，签约和加密都不能令传输变得合法。",
+    "这些措施能降低泄露风险，通常也应该做。若法律不准数据出境，签约和加密都不能使传输变得合法。",
     "These steps reduce the risk of a leak and should normally be taken. If the law bars the transfer, neither one makes it legal."
    ],
    [
     "取得服务商最近一年的独立审计报告",
     "Obtain the provider’s independent audit report for the past year",
-    "审计报告有助于评价服务商的控制，属于尽职调查的一部分，但不回答资料能否离境。",
+    "审计报告有助于评价服务商的控制，属于尽职调查的一部分，但不回答数据能否出境。",
     "The report helps in assessing the provider’s controls and is part of due diligence. It does not answer whether the data may leave."
    ],
    [
@@ -303,7 +303,7 @@
   "o": "e",
   "d": 4,
   "l": 3,
-  "zh": "水务局发生客户资料外泄。审计师已核实事实，法律顾问也认为必须向监管机构报告。行政总裁却要求暂不上报，并从审计报告中删去此事。审计师最应怎样做？",
+  "zh": "水务局发生客户数据泄露。审计师已核实事实，法律顾问也认为必须向监管机构报告。首席执行官却要求暂不上报，并从审计报告中删去此事。审计师最应怎样做？",
   "en": "Customer data has leaked from a water authority. The auditor has verified the facts, and legal counsel advises that the regulator must be told. The chief executive nevertheless wants to hold off and to have the matter removed from the audit report. What should the auditor do?",
   "opts": [
    [

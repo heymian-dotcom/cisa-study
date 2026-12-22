@@ -48,13 +48,13 @@
     "无法表示意见",
     "Disclaimer of opinion",
     "九个系统没有证据，可能的影响重大而且广泛。唯一有证据的系统虽然很差，也不足以证明全部控制都失效。",
-    "There is no evidence for nine systems, and the possible effect is material and widespread. One poor system does not prove that controls failed everywhere."
+    "There is no evidence for nine systems, and the possible effect is material and pervasive. One poor system does not prove that controls failed everywhere."
    ],
    [
     "否定意见",
     "Adverse opinion",
     "否定意见要有充分证据，证明问题重大而且广泛。这里只有一个系统的失效得到证实。",
-    "An adverse opinion needs sufficient evidence that problems are material and widespread. Failure has been proven in only one system."
+    "An adverse opinion needs sufficient evidence that problems are material and pervasive. Failure has been proven in only one system."
    ],
    [
     "保留意见",
@@ -84,7 +84,7 @@
    [
     "发现账户问题时，先与前厅经理核实",
     "Checking the accounts with the front office manager when they were found",
-    "事实应在现场工作期间与流程负责人核对，对方才能及时补充资料。结束会议用来讨论风险和建议，不是第一次核实事实的场合。",
+    "事实应在现场工作期间与流程负责人核对，对方才能及时补充情况。结束会议用来讨论风险和建议，不是第一次核实事实的场合。",
     "Facts should be confirmed with the process owner during fieldwork, so that more information can come in on time. The exit meeting is for discussing risks and recommendations."
    ],
    [
@@ -159,7 +159,7 @@
    [
     "保留 5 项例外，并追查审批表的来历",
     "Keep all five exceptions and look into where the forms came from",
-    "新资料要先核实才能改变发现。创建日期令人怀疑是事后补做，也可能只是昨天扫描，查清之前不能接受，也不能指责造假。",
+    "新材料要先核实才能改变发现。创建日期说明表格可能是事后补做，也可能只是昨天扫描，查清之前不能接受，也不能指责造假。",
     "New material changes a finding only after it is verified. The creation date suggests forms made after the fact, but they may have been scanned yesterday. Neither acceptance nor accusation is justified yet."
    ],
    [
@@ -195,7 +195,7 @@
   "en": "The risk acceptance form at a stock exchange has a field for “internal audit approval.” A business manager has decided to leave a vulnerability unpatched for now and asks the auditor to sign. What should the auditor do?",
   "opts": [
    [
-    "说明对风险的看法，由获授权的管理层批准",
+    "说明对风险的看法，由有权限的管理层批准",
     "Give a view of the risk and leave approval to authorized management",
     "接受风险是管理层的决定。审计师可以指出风险是否过高，但一旦批准，就参与了日后要评价的决定。",
     "Accepting risk is management’s decision. The auditor may say whether it looks too high, but approving it would mean taking part in a decision to be audited later."
@@ -209,7 +209,7 @@
    [
     "请审计主管代表审计部，在批准栏签字",
     "Ask the head of audit to sign as approver for the audit function",
-    "换由更高职级的审计人员签字，仍是审计职能替管理层承担决定，问题没有改变。",
+    "换成级别更高的审计人员签字，仍是审计职能替管理层承担决定，问题没有改变。",
     "A more senior signature still puts the audit function in the position of deciding for management, so the problem is the same."
    ],
    [
@@ -235,19 +235,19 @@
    [
     "漏洞细节会流到事务所以外",
     "Details of the weaknesses could leave the practice",
-    "草稿等于一份攻击指引。上传到未经批准的公开工具后，事务所无法控制资料由谁保存和使用。术语错误可以校对，外泄无法收回。",
+    "草稿等于一份攻击指引。上传到未经批准的公开工具后，事务所无法控制内容由谁保存和使用。术语错误可以校对，外泄无法收回。",
     "The draft amounts to a guide for attackers. Once it is in an unapproved public tool, the practice cannot control who keeps or uses it. Wrong terms can be corrected, but a leak cannot be undone."
    ],
    [
     "译文可能会误用审计专业术语",
     "The translation could misuse technical audit terms",
-    "译错术语会令读者误解，所以要由人校对。这个问题在发出报告前可以改正。",
+    "译错术语会让读者误解，所以要由人校对。这个问题在发出报告前可以改正。",
     "Wrong terms can mislead readers, so a person should check the text. The mistake can be fixed before the report goes out."
    ],
    [
     "译文的语气可能与原文不一致",
     "The tone of the translation could differ from the original",
-    "语气影响阅读感受，编辑时可以调整，不会令事务所受到攻击。",
+    "语气影响阅读感受，编辑时可以调整，不会使事务所受到攻击。",
     "Tone affects how the report reads and can be adjusted in editing. It does not expose the practice to attack."
    ],
    [
@@ -265,21 +265,21 @@
  {
   "f": "C",
   "o": "b",
-  "d": 2,
+  "d": 1,
   "l": 2,
   "zh": "电信运营商的审计师发现，大量计费服务器没有及时安装关键补丁。向董事会报告时，摘要最应突出哪项内容？",
   "en": "An auditor at a telecom operator finds that many billing servers did not receive critical patches on time. Which point should the summary for the board emphasize MOST?",
   "opts": [
    [
-    "计费系统可能停摆两天，影响当月收款",
-    "Billing could be down for two days and delay the month’s collections",
-    "董事会要知道问题对业务有多大影响，才能判断是否接受以及投入多少资源。技术资料留给系统主管使用。",
+    "客户账单可能迟发两周，影响当月收款",
+    "Bills could go out two weeks late and delay the month’s collections",
+    "董事会要知道问题对业务有多大影响，才能判断是否接受以及投入多少资源。技术细节留给系统主管使用。",
     "The board needs to know the effect on the business in order to judge whether it is acceptable and what resources to commit. Technical data belongs with the system manager."
    ],
    [
     "312 台服务器缺少关键补丁，名单见附件",
     "Critical patches are missing on 312 servers, listed in the appendix",
-    "服务器名单是系统主管动手整改时需要的资料。董事会看到数量，仍不知道后果有多严重。",
+    "服务器名单是系统主管动手整改时需要的信息。董事会看到数量，仍不知道后果有多严重。",
     "A system manager needs the list to fix the problem. The number alone does not tell the board how serious the consequences are."
    ],
    [
@@ -360,13 +360,13 @@
    [
     "抽调审计部人员，协助 IT 主管完成整改",
     "Lend audit staff to help the IT manager complete the action",
-    "这能缓解人手问题，却令审计师参与整改，日后难以客观验证结果。",
+    "这能缓解人手问题，却让审计师参与整改，日后难以客观验证结果。",
     "This would ease the staffing problem but involve audit in the fix, which makes objective verification difficult later."
    ],
    [
     "降低事项的风险等级，配合可用的人手",
     "Lower the item’s risk rating to match the staff available",
-    "风险等级取决于可能性和影响，不随人手多少改变。降级会令管理层误以为问题不急。",
+    "风险等级取决于可能性和影响，不随人手多少改变。降级会让管理层误以为问题不急。",
     "The rating depends on likelihood and impact, not on staffing. Lowering it would make management think that the matter can wait."
    ]
   ],

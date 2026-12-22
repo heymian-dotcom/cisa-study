@@ -32,7 +32,7 @@
 "opts":[
 ["用原盘重新制作镜像，并记录整个经过","Make a new image from the original disk and document what happened","原盘没有改动，仍是可靠的来源。重新制作并如实记录错误，证据的完整性可以说明清楚，分析也能在工作副本上重做。","The original is unchanged and still a reliable source. A new image and an honest record keep integrity explainable, and the analysis can be redone on a working copy."],
 ["沿用该镜像，在报告中说明两者有差异","Keep using the image and mention the difference in the report","披露差异是应该的，但用已改动的镜像得出结论，对方很容易提出质疑。","Disclosure is right, but conclusions drawn from an altered image are easy to challenge, and a clean source is available."],
-["更新记录，以镜像现在的哈希值为准","Update the record so that the image's present hash becomes the reference","这会掩盖改动，令记录失去意义，日后还可能被视为篡改证据。","This would hide the change, make the record meaningless and might later be seen as tampering."],
+["更新记录，以镜像现在的哈希值为准","Update the record so that the image's present hash becomes the reference","这会掩盖改动，使记录失去意义，日后还可能被视为篡改证据。","This would hide the change, make the record meaningless and might later be seen as tampering."],
 ["放弃这块硬盘，改从其他途径寻找证据","Abandon this disk and look for evidence elsewhere","原盘完好，仍可再次制作镜像，放弃它会白白失去重要证据。","The original is intact and can be imaged again. Abandoning it would throw away important evidence for no reason."]
 ],"refs":["FORENSICS","ITAF1205"]},
 {"o":"c","d":3,"l":2,
@@ -45,7 +45,7 @@
 ["保管人补写书面保证，说法便成立","The claim stands once the custodian signs a statement","事后补写的说明有一定参考作用，但不能代替当时的交接记录，也无法排除他人接触。","A later statement has some value, but it does not replace a record made at the time and cannot rule out access by others."]
 ],"refs":["FORENSICS","ITAF1205"]},
 {"o":"c","d":3,"l":1,
-"zh":"检测机构的分所要把一块证据硬盘交快递送往总部实验室。哪项安排最能说明途中由谁经手、包裹有没有打开过？",
+"zh":"检测机构的分部要通过快递把一块证据硬盘送往总部实验室。哪项安排最能说明途中由谁经手、包裹有没有打开过？",
 "en":"A branch of a testing agency must send an evidence disk to the head office laboratory by courier. Which arrangement BEST shows who handled the package on the way and whether it was opened?",
 "opts":[
 ["加上编号封条，经手人逐一签收","Use a numbered seal and have each handler sign for it","签收记录说明每段时间由谁保管，编号封条让人看出有没有打开过，两者合起来就是运送途中的监管链。","Signatures show who held the package at each stage, and a numbered seal shows whether it was opened. Together they form the chain of custody in transit."],
@@ -58,7 +58,7 @@
 "en":"At a streaming company, cloud containers that behave abnormally are deleted and rebuilt automatically, and service is back within seconds. After two suspected breaches, no clues could be found. Which improvement is MOST appropriate?",
 "opts":[
 ["删除容器前自动保存快照和日志","Save a snapshot and logs automatically before each deletion","这样既保留快速恢复，又留下当时的状态供调查。容器存在时间很短，保全证据必须事先设成自动进行。","Fast recovery is kept, and the state at that moment is preserved for investigation. Containers are short-lived, so preservation has to be automated in advance."],
-["停用自动重建，等人工逐个检查","Turn off automatic rebuilding and wait for manual checks","这能保留现场，但每次异常都会令服务中断，攻击者也可能继续使用该容器。","This keeps the scene intact, but every fault would interrupt service, and an attacker could go on using the container."],
+["停用自动重建，等人工逐个检查","Turn off automatic rebuilding and wait for manual checks","这能保留现场，但每次异常都会使服务中断，攻击者也可能继续使用该容器。","This keeps the scene intact, but every fault would interrupt service, and an attacker could go on using the container."],
 ["出事后向云服务商索取物理硬盘","Ask the cloud provider for the physical disk after a breach","云端硬盘由许多客户共用，服务商通常不会交出，删除的容器也未必留在上面。","Cloud disks are shared by many customers, and providers do not normally hand them over. A deleted container may not be on them anyway."],
 ["把容器自动重建的间隔延长一小时","Delay each automatic rebuild by one hour","延迟增加中断时间，一小时后仍会删除，若没有人及时取证，结果一样。","The delay lengthens the interruption, and the container is still deleted after an hour. If no one acts in time, the result is the same."]
 ],"refs":["CLOUD","FORENSICS"]},
@@ -67,7 +67,7 @@
 "en":"An emergency dispatch server has stopped working after a breach. Calls are handled by hand, and ambulances are already running late. Preparing the reinstallation takes 15 minutes, enough to save memory and the main logs. A full image would take five hours, and there is no spare machine. Management and legal counsel are present. What should they decide?",
 "opts":[
 ["趁准备重装时保存内存和日志，随即重建","Save memory and logs while preparing, then rebuild at once","人身安全优先，不能等五小时。保存内存和日志不会增加延误，又能留下最重要的线索，取舍和理由要记录下来。","Human safety comes first, so five hours is too long. Saving memory and logs adds no delay and keeps the most important clues. The trade-off and its reasons should be recorded."],
-["先用五小时完成完整镜像，随后才开始重建","Complete the full five-hour image first and rebuild afterward","完整镜像的证据最充分，在一般业务中值得争取，但这里会令病人多等五小时。","A full image gives the strongest evidence and is worth seeking in ordinary business. Here it would keep patients waiting five more hours."],
+["先用五小时完成完整镜像，随后才开始重建","Complete the full five-hour image first and rebuild afterward","完整镜像的证据最充分，在一般业务中值得争取，但这里会让病人多等五小时。","A full image gives the strongest evidence and is worth seeking in ordinary business. Here it would keep patients waiting five more hours."],
 ["不保存任何资料，准备完成便立即重建","Save nothing and rebuild as soon as preparation is finished","恢复时间与保存关键证据的做法相同，却白白失去查明入侵途径的机会，日后可能再次发生。","This restores service no sooner, yet it gives up the chance to learn how the breach happened, and it may happen again."],
 ["维持人工接听，等执法机关到场再处理","Keep handling calls by hand until law enforcement arrives","报警可以同时进行。为等待执法机关而延长人工调度，会继续危及病人。","Law enforcement can be contacted in parallel. Extending manual dispatch to wait for them would keep endangering patients."]
 ],"refs":["FORENSICS","NIST_IR"]},

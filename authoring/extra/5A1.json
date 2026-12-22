@@ -3,14 +3,14 @@
   "o": "a",
   "d": 1,
   "l": 1,
-  "zh": "一家翻译公司的多个海外客户要求它提供独立机构的证明，说明信息安全得到系统管理。哪项做法最符合这个要求？",
+  "zh": "一家翻译公司的多个海外客户要求独立机构出具证明，说明公司有一套系统化的信息安全管理。哪项做法最符合这个要求？",
   "en": "Overseas customers of a translation agency want proof from an independent body that it manages information security systematically. Which action BEST meets this request?",
   "opts": [
    [
     "取得 ISO/IEC 27001 认证",
     "Obtain ISO/IEC 27001 certification",
-    "27001 列出安全管理体系的要求，由认证机构独立审核后发证，正好回应客户。按 27002 实施控制虽然有用，却没有机构能凭它发证。",
-    "ISO/IEC 27001 sets requirements for a security management system, and a certification body audits them independently, which is what customers ask for. Following 27002 is useful, but nobody can be certified against it."
+    "27001 列出安全管理体系的要求，由认证机构独立审核后发证，正好回应客户。按 27002 实施控制虽然有用，但机构不能凭它取得认证。",
+    "ISO/IEC 27001 sets requirements for a security management system, and a certification body audits them independently, which is what customers ask for. Following 27002 is useful, but an organization cannot be certified against it."
    ],
    [
     "按 ISO/IEC 27002 实施控制",
@@ -78,7 +78,7 @@
   "d": 3,
   "l": 2,
   "zh": "销售总监是客户名单的所有者，批准把完整名单导出到一名外部顾问的个人电脑。公司标准禁止把客户数据存入个人设备。申请送到安全部门，安全部门最应怎样处理？",
-  "en": "A sales director, who owns the customer list, has approved exporting all of it to an outside consultant's personal laptop. The company's standard forbids customer data on personal devices. The request now reaches the security team. What should the team do?",
+  "en": "A sales director, who owns the customer list, has approved exporting all of it to an outside consultant's personal laptop. The company's standard forbids customer data on personal devices. The request now reaches the security team. What is the team's BEST response?",
   "opts": [
    [
     "暂不执行，请总监改用合规方式或申请例外",
@@ -89,7 +89,7 @@
    [
     "照样执行，因为数据所有者已经正式批准",
     "Carry it out because the data owner has formally approved it",
-    "数据所有者的批准是访问的前提，但还要符合公司标准。照样执行会令标准形同虚设。",
+    "数据所有者的批准是访问的前提，但还要符合公司标准。照样执行会使标准形同虚设。",
     "The owner's approval is needed for access, but the access must also meet the standard. Carrying it out would make the standard meaningless."
    ],
    [
@@ -101,7 +101,7 @@
    [
     "先执行申请，再修改标准来配合业务需要",
     "Carry it out and then change the standard to suit the business",
-    "标准不合用时可以检讨，但要先评估风险并获批准。先违反再修改，数据已经外流。",
+    "标准不适用时可以修订，但要先评估风险并获批准。先违反再修改，数据已经外流。",
     "A standard that does not work can be reviewed, but only after a risk assessment and approval. By then the data would already have left."
    ]
   ],
@@ -115,7 +115,7 @@
   "d": 3,
   "l": 2,
   "zh": "薪酬数据的所有者是人力资源总监。总监休假期间，一名项目经理急需查看部分薪酬数据。这项访问最应由谁批准？",
-  "en": "The human resources director owns the payroll data. While the director is on leave, a project manager urgently needs to see part of it. Who should approve this access?",
+  "en": "The human resources director owns the payroll data. While the director is on leave, a project manager urgently needs to see part of it. Who is BEST placed to approve this access?",
   "opts": [
    [
     "总监事先指定的代理人",
@@ -199,19 +199,19 @@
    [
     "维持现状，因为每项例外都经过批准",
     "Leave things as they are because every exception has been approved",
-    "批准和补偿控制使单项例外可以接受。大量相同的例外却说明基线本身需要检讨。",
+    "批准和补偿控制使单项例外可以接受。大量相同的例外却说明基线本身需要重新评估。",
     "Approval and compensating controls make a single exception acceptable. A large number of identical ones shows that the baseline itself needs a review."
    ],
    [
     "立即取消例外，所有服务器执行同一基线",
     "Cancel the exceptions now and apply one baseline everywhere",
-    "没有弄清原因就强制执行，可能令生产线的操作画面中途退出，影响生产。",
+    "没有弄清原因就强制执行，可能使生产线的操作画面中途退出，影响生产。",
     "Enforcing the rule before the cause is understood could log off screens in the middle of production."
    ],
    [
     "延长例外的有效期，减少每年续批的工作",
     "Extend the exceptions so that fewer renewals are needed",
-    "延长有效期省了手续，却令风险更久才重新评估一次，问题的根源没有改变。",
+    "延长有效期省了手续，风险却要隔更久才重新评估一次，问题的根源没有改变。",
     "Longer exceptions save paperwork, but risk would be reassessed less often and the underlying problem would remain."
    ]
   ],
@@ -235,7 +235,7 @@
    [
     "足以证明软件公司的安全管理达标",
     "It proves that the software company manages security well",
-    "证书只对持证机构和认证范围有效，使用它的服务并不会令客户也获得认证。",
+    "证书只对持证机构和认证范围有效，使用它的服务并不会使客户也获得认证。",
     "A certificate speaks only for its holder and scope. Buying the holder's services does not certify the customer."
    ],
    [

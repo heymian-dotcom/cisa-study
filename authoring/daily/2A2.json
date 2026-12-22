@@ -7,16 +7,16 @@
   "en": "A subway operator plans to replace its ticketing system on every line. Which decision MOST clearly belongs to the board?",
   "opts": [
    [
-    "批准可以承受的停运风险上限",
-    "Approve the limit on acceptable outage risk",
-    "设定风险限度属于治理，决定机构愿意承受多大后果。选供应商、排日程和分配人手，都是在这个限度内由管理层执行。",
-    "Setting risk limits is governance, because it decides what consequences the organization will accept. Choosing vendors, schedules and staff is management’s work within that limit."
+    "确定新系统要达到的业务目标",
+    "Set the business goals the new system must achieve",
+    "为什么要换、怎样才算成功，属于定方向，由董事会决定。技术配置、日程和人手，都是方向定下之后由管理层落实的事。",
+    "Why to replace the system and what counts as success are questions of direction, which the board decides. Configuration, dates and staffing carry out that direction and belong to management."
    ],
    [
-    "选定售票系统的云服务供应商",
-    "Select the cloud provider for the ticketing system",
-    "选择供应商属于管理工作，由管理层按采购程序和风险限度进行。",
-    "Selecting a provider is management work, done under the purchasing process and within the risk limits."
+    "批准售票服务器的技术配置",
+    "Approve the technical configuration of the ticketing servers",
+    "服务器配置应由 IT 管理层按标准决定。董事会逐项审批技术细节，反而没有时间监督成效。",
+    "IT management decides on server configuration in line with its standards. A board that approves technical details has less time to oversee results."
    ],
    [
     "安排各条线路的系统切换日期",
@@ -27,7 +27,7 @@
    [
     "分配开发和测试人员的工作",
     "Assign work to developers and testers",
-    "分配人手是日常管理，董事会介入会令职责不清。",
+    "分配人手是日常管理，董事会介入会使职责不清。",
     "Assigning staff is day-to-day management. Involvement by the board would blur responsibilities."
    ]
   ],
@@ -87,7 +87,7 @@
    [
     "IT 战略委员会",
     "The IT strategy committee",
-    "战略委员会在董事会层面就 IT 方向提建议，例如工厂未来几年应否走向智能制造。",
+    "战略委员会在董事会层面就 IT 方向提建议，例如工厂未来几年要不要走向智能制造。",
     "The strategy committee advises the board on IT direction, such as whether to move toward smart manufacturing over the coming years."
    ],
    [
@@ -206,9 +206,9 @@
     "Less testing raises the risk of claim errors and does not answer whether the system is still needed."
    ],
    [
-    "立即停止，并注销全部已投入成本",
+    "立即停止，并核销全部已投入成本",
     "Stop immediately and write off everything spent",
-    "公司可能还要处理旧保单的理赔，没有分析便停止，或会丢掉仍有用的部分。",
+    "公司可能还要处理旧保单的理赔，没有分析就停止，可能会丢掉仍有用的部分。",
     "The company may still have claims on old policies. Stopping without analysis could discard parts that remain useful."
    ]
   ],
@@ -353,7 +353,7 @@
    [
     "把安全官的奖金与项目按时上线挂钩",
     "Tie the CISO’s bonus to on-time project delivery",
-    "这会令安全官也倾向赶进度，进一步削弱对风险的把关。",
+    "这会让安全官也倾向赶进度，进一步削弱对风险的把关。",
     "This would push the CISO toward deadlines as well and weaken the check on risk even further."
    ]
   ],
@@ -403,7 +403,7 @@
   "o": "e",
   "d": 3,
   "l": 3,
-  "zh": "大学发现多个院系自行使用外部 AI 工具处理录取、批改和科研资料，管理层不知道有哪些用途。第一步最应采取哪项治理措施？",
+  "zh": "大学发现多个院系自行使用外部 AI 工具处理招生录取、作业批改和科研数据，管理层不知道有哪些用途。第一步最应采取哪项治理措施？",
   "en": "A university learns that several departments use outside AI tools on their own for admissions, grading and research data. Management does not know what all the uses are. Which governance measure should come FIRST?",
   "opts": [
    [
@@ -415,7 +415,7 @@
    [
     "封锁所有外部 AI 工具，直到另行通知",
     "Block all outside AI tools until further notice",
-    "全面封锁可能中断合理用途，也会促使人员改用私人设备。只有已知的严重风险才值得即时停用。",
+    "全面封锁可能中断合理用途，也会促使人员改用私人设备。只有已知的严重风险才值得立即停用。",
     "A total block may disrupt legitimate work and push staff to personal devices. Immediate suspension suits only uses with a known serious risk."
    ],
    [
@@ -427,7 +427,7 @@
    [
     "为全体教职员开设 AI 使用技巧的课程",
     "Offer all staff a course on using AI effectively",
-    "技巧课程提高使用效率，不能让管理层掌握资料流向和责任归属。",
+    "技巧课程提高使用效率，不能让管理层掌握数据流向和责任归属。",
     "Such a course improves productivity but does not tell management where data go or who is accountable."
    ]
   ],

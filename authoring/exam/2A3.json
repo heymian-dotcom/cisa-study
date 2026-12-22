@@ -22,7 +22,7 @@
    [
     "指南写得太简略，应先改成逐步的操作说明",
     "The guideline is too brief and should first be rewritten as step-by-step instructions",
-    "操作步骤有助于员工正确完成工作。欠缺的不是细节，是管理层的强制要求。",
+    "操作步骤有助于员工正确完成工作。这里缺少的是管理层的强制要求，写得再细也补不上。",
     "Steps help people do a task correctly. What is missing here is a binding requirement from management, not detail."
    ],
    [
@@ -53,13 +53,13 @@
    [
     "由于隔离仍然有效，让例外自动延续一年",
     "Extend the exception by a year automatically because the isolation still works",
-    "隔离有效是支持续期的理由之一。自动延续会令临时例外变成永久，三个月来的新风险也没有人看过。",
+    "隔离有效是支持续期的理由之一。自动延续会使临时例外变成永久，三个月来的新风险也没有人看过。",
     "Working isolation is one argument for renewal. Automatic extension turns a temporary exception into a permanent one, and nobody has looked at new risks."
    ],
    [
     "由于例外已经到期，立即停用电脑和灌装线",
     "Shut down the computer and the bottling line at once because the exception expired",
-    "停用能消除风险，但会令生产中断。补偿控制仍有效，应先评估，不必马上停产。",
+    "停用能消除风险，但会使生产中断。补偿控制仍有效，应先评估，不必马上停产。",
     "A shutdown removes the risk but stops production. With the compensating control still working, an assessment should come before such a step."
    ],
    [
@@ -79,13 +79,13 @@
   "o": "b",
   "d": 2,
   "l": 1,
-  "zh": "物业管理公司的政策禁止转发监控录像，经高级管理层批准后登在内联网。外包保安没有内联网账户，有人把录像发到聊天群。最可能的原因是什么？",
+  "zh": "物业管理公司的政策禁止转发监控录像，经高级管理层批准后发布在内网。外包保安没有内网账户，有人把录像发到聊天群。最可能的原因是什么？",
   "en": "A property management company’s policy bans forwarding security camera footage. Senior management approved it, and it was posted on the intranet. Contract guards have no intranet accounts, and one of them shared footage in a chat group. What is the MOST likely cause?",
   "opts": [
    [
     "政策没有传达到外包保安人员",
     "The policy was never communicated to the contract guards",
-    "保安无法登录内联网，很可能不知道有这项禁令。政策要传达给所有受影响的人，包括供应商人员。",
+    "保安无法登录内网，很可能不知道有这项禁令。政策要传达给所有受影响的人，包括供应商人员。",
     "The guards cannot open the intranet and probably never learned of the ban. A policy must reach everyone it affects, including vendors’ staff."
    ],
    [
@@ -95,7 +95,7 @@
     "The property company’s own senior management approves its policies. The guard company has to comply under its contract, not approve them."
    ],
    [
-    "政策没有列明录像的加密规格",
+    "政策没有写明录像的加密规格",
     "The policy did not specify how footage must be encrypted",
     "加密规格应写在标准中。规格写得再清楚，不知道禁令的人仍会转发。",
     "Encryption details belong in a standard. However clear they are, people who do not know of the ban will still forward footage."
@@ -103,7 +103,7 @@
    [
     "政策没有在过去一年重新审阅",
     "The policy was not reviewed again during the past year",
-    "定期审阅可以保持内容合时。这里的禁令没有过时，只是没有送到保安手上。",
+    "定期审阅可以防止内容过时。这里的禁令没有过时，只是没有送到保安手上。",
     "Regular review keeps content current. This ban is not out of date. It simply never reached the guards."
    ]
   ],
@@ -116,7 +116,7 @@
   "o": "c",
   "d": 5,
   "l": 3,
-  "zh": "律师事务所禁止把客户资料输入外部 AI 工具，全体员工都已受训并签名确认。日志却显示，三成员工每周仍在使用，多数人说所内没有获批的工具可用。哪项建议最有效？",
+  "zh": "律师事务所禁止把客户数据输入外部 AI 工具，全体员工都已受训并签名确认。日志却显示，三成员工每周仍在使用，多数人说所内没有获批的工具可用。哪项建议最有效？",
   "en": "A law firm bans entering client data into outside AI tools, and all employees have been trained and have signed a confirmation. Logs show that 30% still use such tools every week, most of them saying that the firm offers no approved tool. Which recommendation would be MOST effective?",
   "opts": [
    [
@@ -132,9 +132,9 @@
     "Training helps when people do not know or understand a rule. Everyone here has been trained, so repeating it is unlikely to change behavior."
    ],
    [
-    "修改政策，准许员工自行选用外部工具",
+    "修改政策，允许员工自行选用外部工具",
     "Change the policy so that employees may choose outside tools themselves",
-    "修改政策能令文件与做法一致，却等于接受客户资料外流，而这正是政策要控制的风险。",
+    "修改政策能使文件与做法一致，却等于接受客户数据外流，而这正是政策要控制的风险。",
     "This would bring the document into line with practice. It would also accept the leakage of client data, which is the very risk the policy addresses."
    ],
    [
@@ -154,7 +154,7 @@
   "o": "d",
   "d": 6,
   "l": 2,
-  "zh": "有人冒充商户致电外卖平台的服务台，成功重设账户密码。现行程序没有要求核实来电者身份，下次审阅在十个月后。管理层最应怎样处理这份程序？",
+  "zh": "有人冒充商户打电话给外卖平台的服务台，成功重置了账户密码。现行程序没有要求核实来电者身份，下次审阅在十个月后。管理层最应怎样处理这份程序？",
   "en": "A caller posing as a merchant persuades the service desk of a food delivery platform to reset an account password. The current procedure does not require callers to be identified, and its next review is ten months away. What should management do about the procedure?",
   "opts": [
    [
@@ -204,13 +204,13 @@
    [
     "按程序修订标准，以配合员工现有做法",
     "Revise the standard to match the procedure and current practice",
-    "标准若脱离实际，可以重新评估。单为迁就一份过时的程序而降低要求，会令全公司的保护减弱。",
+    "标准若脱离实际，可以重新评估。单为迁就一份过时的程序而降低要求，会使全公司的保护减弱。",
     "A standard that proves unrealistic can be reassessed. Lowering it just to fit an outdated procedure would weaken protection across the company."
    ],
    [
     "保留两份文件，由网络部选择适用的一份",
     "Keep both documents and let the network department choose between them",
-    "标准具有强制性，不能由部门选择是否遵守。互相矛盾的文件也会令员工无所适从。",
+    "标准具有强制性，不能由部门选择是否遵守。互相矛盾的文件也会让员工无所适从。",
     "A standard is mandatory, so a department cannot opt out. Contradictory documents also leave staff unsure what to do."
    ],
    [
@@ -239,7 +239,7 @@
     "The settings show whether the technical restriction is active, and the logs show what employees did. The other items prove only that the policy exists or is known."
    ],
    [
-    "全体员工签署的政策阅读确认书正本",
+    "全体员工签署的政策阅读确认书原件",
     "Confirmations signed by all employees that they have read the policy",
     "确认书证明政策已经传达，发生违规时也有助于追究责任，但看过不等于照做。",
     "The confirmations show that the policy was communicated and help with accountability. Reading a policy is not the same as following it."
@@ -265,37 +265,38 @@
   "f": "C",
   "o": "b",
   "d": 3,
-  "l": 1,
-  "zh": "体育联盟没有统一的信息安全政策，打算先由 20 家俱乐部各自写规定，再汇总成联盟文件。这种做法最主要的风险是什么？",
-  "en": "A sports league has no common information security policy. It plans to have each of its 20 clubs write its own rules first and then combine them into a league document. What is the MAIN risk of this approach?",
+  "l": 2,
+  "zh": "体育联盟总部独自制定了票务数据政策，20 家俱乐部从今年起执行。审计师担心政策脱离俱乐部的实际条件。哪项证据最能说明情况是否如此？",
+  "en": "The head office of a sports league wrote a ticketing data policy on its own, and its 20 clubs have followed it since the start of the year. The auditor is concerned that it does not fit conditions at the clubs. Which evidence would BEST show whether this is so?",
   "opts": [
    [
-    "各俱乐部的要求可能互相矛盾",
-    "Requirements from different clubs may contradict one another",
-    "自下而上能贴近各俱乐部的实际风险，代价是缺少共同的起点。20 套规定各有标准，汇总时就会冲突。",
-    "Working from the bottom up keeps rules close to each club’s actual risks, but there is no common starting point. Twenty sets of rules will clash when they are combined."
+    "各俱乐部申请例外的数量和理由",
+    "The number of exceptions that clubs requested and their reasons",
+    "自上而下的政策容易一致，却可能不合现场。多家俱乐部若为同一项要求申请例外，都说系统或人手做不到，就能看出政策在哪里脱离实际。其他证据只反映权威、传达或行业做法。",
+    "A top-down policy is consistent but may not fit local conditions. If many clubs ask to be excused from the same requirement because their systems or staffing cannot meet it, that shows where the policy is out of touch. The other items reflect authority, communication or industry practice."
    ],
    [
-    "各俱乐部的实际风险可能被忽略",
-    "The actual risks of individual clubs may be overlooked",
-    "这是自上而下时较常见的问题，因为总部未必了解现场。由俱乐部自己写，反而较能反映实际风险。",
-    "This is more common with a top-down approach, where headquarters may not know local conditions. Clubs writing their own rules will tend to reflect their risks."
+    "联盟高层批准这项政策的会议记录",
+    "The minutes of the meeting at which the league approved the policy",
+    "会议记录证明政策有适当的批准，因此具有约束力。总部批准时，未必知道各俱乐部能不能做到。",
+    "The minutes prove proper approval, which makes the policy binding. When headquarters approved it, it may not have known whether the clubs could comply."
    ],
    [
-    "各俱乐部可能认为规定由总部强加",
-    "Clubs may feel that the rules were imposed by headquarters",
-    "总部单方面制定时，员工较容易有这种感觉。参与起草通常会提高接受程度。",
-    "People are more likely to feel this way when headquarters writes the rules alone. Taking part in drafting usually increases acceptance."
+    "各俱乐部负责人签收政策的回执",
+    "The receipts signed by the head of each club for the policy",
+    "回执证明政策已经传达，日后追究责任时有用。收到文件不等于做得到其中的要求。",
+    "The receipts show that the policy was communicated and help with accountability later. Receiving a document does not mean being able to carry it out."
    ],
    [
-    "各俱乐部的规定可能缺少操作经验",
-    "The rules of the clubs may lack practical experience",
-    "一线自己提出做法，正好带来操作经验。总部闭门起草时，才较需要担心这一点。",
-    "Rules proposed by the front line bring practical experience with them. This is a greater worry when headquarters drafts in isolation."
+    "这项政策与同类联盟政策的对照表",
+    "A comparison of the policy with those of similar leagues",
+    "对照同类联盟可以看出内容有没有遗漏。别的联盟条件不同，说明不了这 20 家俱乐部的情况。",
+    "A comparison can reveal gaps in content. Other leagues work under different conditions, so it says nothing about these 20 clubs."
    ]
   ],
   "refs": [
-   "COBIT"
+   "COBIT",
+   "ITAF1205"
   ]
  },
  {

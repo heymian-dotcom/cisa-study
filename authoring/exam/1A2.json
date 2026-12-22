@@ -4,7 +4,7 @@
   "o": "a",
   "d": 1,
   "l": 2,
-  "zh": "出版社要向投资者正面说明，订户资料的访问控制全年有效，并希望这个结论有较高把握。应委托会计师事务所做哪种工作？",
+  "zh": "出版社要向投资者正面说明，订户数据的访问控制全年有效，并希望这个结论有较高把握。应委托会计师事务所做哪种工作？",
   "en": "A publisher wants to tell investors, in positive terms and with a high level of assurance, that access controls over subscriber data worked throughout the year. Which type of work should it commission from an accounting firm?",
   "opts": [
    [
@@ -104,7 +104,7 @@
    [
     "结论没有交审计委员会批准",
     "The conclusion was not approved by the audit committee",
-    "审计委员会可以了解结果，但不负责批准业务部门的自评。批准也不会令缺少现场信息的结论变得可靠。",
+    "审计委员会可以了解结果，但不负责批准业务部门的自评。批准也不会让缺少现场信息的结论变得可靠。",
     "The committee may be informed but does not approve a unit's own assessment. Approval would not repair a conclusion that lacks information from the floor."
    ]
   ],
@@ -167,7 +167,7 @@
    [
     "另写一份 IS 技术报告交给 IT 部",
     "Write a separate IS technical report for the IT department",
-    "单独的 IS 审计可以这样报告。在综合审计中，分开写会令读者看不出它与收入的关系。",
+    "单独的 IS 审计可以这样报告。在综合审计中，分开写会让读者看不出它与收入的关系。",
     "A stand-alone IS audit could report this way. In an integrated audit, a separate report hides the link with revenue."
    ],
    [
@@ -179,7 +179,7 @@
    [
     "留到下一次 IS 审计时再深入检查",
     "Leave it for closer examination in the next IS audit",
-    "票价表直接决定收入，正在这次审计的范围之内，延后会令整体结论缺了重要一环。",
+    "票价表直接决定收入，正在这次审计的范围之内，延后会让整体结论缺了重要一环。",
     "The fare table drives revenue and falls within this audit. Deferring the issue would leave a gap in the overall conclusion."
    ]
   ],

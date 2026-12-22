@@ -27,7 +27,7 @@
    [
     "两份报告的格式和读者并不相同",
     "The two reports differ in their format and their readers",
-    "格式和读者的差别可以分章处理，只影响阅读，不会令系统或合同出现损失。",
+    "格式和读者的差别可以分章处理，只影响阅读，不会使系统或合同出现损失。",
     "Different formats and readers can be handled with separate chapters. That affects presentation and does not expose the system or the contracts to loss."
    ]
   ],
@@ -82,7 +82,7 @@
    [
     "先按订单重新计算，再与 1% 比较",
     "Recalculate by order, then compare with 1%",
-    "目标按订单计，实际结果也要按订单计才可比。一张订单只要错一件就算出错，所以订单差错率会高于 0.6%，高多少要看错件怎样分布，必须用原始记录重算。",
+    "目标按订单计，实际结果也要按订单计才可比。一张订单只要错一件就算出错，所以订单差错率多半高于 0.6%，高多少要看错件怎样分布，必须用原始记录重算。",
     "The target counts orders, so the result must count orders as well. One wrong item spoils a whole order, so the order rate is likely higher than 0.6%. How much higher depends on how the errors are spread, which only the source records can show."
    ],
    [
@@ -131,7 +131,7 @@
    [
     "审批提速的效益已实现，停机无须跟进",
     "The faster approval benefit is realized, so outages need no action",
-    "效益部分判断正确，但半年停机六次会影响服务，也可能令成绩倒退，应报告并跟进。",
+    "效益部分判断正确，但半年停机六次会影响服务，也可能使成绩倒退，应报告并跟进。",
     "The part about the benefit is right. Six outages in half a year still disrupt service and could reverse the gain, so they should be reported and followed up."
    ],
    [

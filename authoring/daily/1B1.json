@@ -7,7 +7,7 @@
   "en": "An auditor planning an audit of a hospital's telemedicine platform writes four statements. Which one is an audit objective?",
   "opts": [
    [
-    "判断病历是否只有获授权人员能查看",
+    "判断病历是否只有经授权的人员能查看",
     "Determine whether only authorized staff can view patient records",
     "这句话说明审计要得出什么结论，所以是目标。抽取账户核对权限，是为了得出这个结论而做的测试。",
     "This states the conclusion the audit must reach, so it is an objective. Checking a sample of accounts is a test performed to reach it."
@@ -93,7 +93,7 @@
    [
     "继续执行原方案，把两项测试标为不适用",
     "Follow the original program and mark the two tests not applicable",
-    "这样会令两个风险没有测试，而场景已说明有替代办法。",
+    "这样两个风险都没有测试，而场景已说明有替代办法。",
     "This leaves two risks untested even though alternative tests exist."
    ],
    [
@@ -124,7 +124,7 @@
    [
     "在审计方案中写明日志测试的抽样方法",
     "Describe the log sampling method in the audit program",
-    "这能令测试做得更清楚，但资料没有拿到，步骤写得再细也不能开始。",
+    "这能让测试做得更清楚，但资料没有拿到，步骤写得再细也不能开始。",
     "This makes the test clearer, but even detailed steps cannot begin without the data."
    ],
    [
@@ -148,13 +148,13 @@
   "o": "b",
   "d": 3,
   "l": 2,
-  "zh": "一项零售系统审计的预算是 400 小时。目前已用 240 小时，完成一半步骤。若按现时速度继续，最可能的结果是什么？",
+  "zh": "一项零售系统审计的预算是 400 小时。目前已用 240 小时，完成一半步骤。若按目前的速度继续，最可能的结果是什么？",
   "en": "A retail system audit has a budget of 400 hours. So far 240 hours have been used and half of the steps are complete. If the current pace continues, what is the MOST likely result?",
   "opts": [
    [
     "共需 480 小时，超出 80 小时",
     "480 hours in total, 80 over budget",
-    "240 ÷ 50% = 480，比预算多 80 小时。余下一半步骤也要按现时速度计算，不能假设会回到原来的估计。",
+    "240 ÷ 50% = 480，比预算多 80 小时。余下一半步骤也要按目前的速度计算，不能假设会回到原来的估计。",
     "240 ÷ 50% = 480, which is 80 above budget. The remaining half must be projected at the current pace, not at the original estimate."
    ],
    [
@@ -227,8 +227,8 @@
    [
     "提议在检修期间导出配置来检查",
     "Propose examining exported settings during planned maintenance",
-    "主管的顾虑合理，而且有别的办法取得同样的证据。先提出替代做法，仍被拒绝才需要逐级上报。",
-    "The concern is reasonable, and the same evidence can be obtained another way. Offer the alternative first and escalate only if it is refused too."
+    "主管的顾虑合理，而且有别的办法取得同样的证据。检修期间导出配置，既不影响生产，又能看到实际设置，比依据章程强行扫描稳妥。",
+    "The concern is reasonable, and the same evidence can be obtained another way. Exporting settings during maintenance shows the actual configuration without risking production, which a forced scan would not."
    ],
    [
     "依据审计章程立即要求进行扫描",

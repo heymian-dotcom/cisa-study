@@ -238,7 +238,7 @@
    [
     "快照保留 30 天，会占用太多空间",
     "Thirty days of snapshots would take up too much space",
-    "空间影响成本和性能，可以扩容或缩短保留期，不会令公司失去全部数据。",
+    "空间影响成本和性能，可以扩容或缩短保留期，不会使公司失去全部数据。",
     "Space affects cost and performance and can be solved with more storage or a shorter period. It would not cost the company all its data."
    ],
    [
@@ -262,7 +262,7 @@
    [
     "把云端一份设为锁定期内不可删除",
     "Make the cloud copy impossible to delete during a set lock period",
-    "设定锁定期后，连管理员账户也删不掉这一份，账户失守仍有东西可以恢复。加强密码只降低被盗的机会。",
+    "设定锁定期后，连管理员账户也删不掉这一份，账户失守仍有东西可以恢复。加强密码只降低被盗的可能。",
     "During the lock period even the administrator account cannot remove this copy, so something is left to restore after a compromise. A stronger password only lowers the chance of theft."
    ],
    [
@@ -280,7 +280,7 @@
    [
     "为该账户换上更长的密码并每月更换",
     "Give the account a longer password and change it every month",
-    "这样可以减少被猜中的机会。密码一旦被骗走，攻击者仍能马上删除全部备份。",
+    "这样可以降低被猜中的可能。密码一旦被骗走，攻击者仍能马上删除全部备份。",
     "This makes guessing harder. Once the password has been stolen, the attacker can still delete everything at once."
    ]
   ],
@@ -317,7 +317,7 @@
    [
     "把记录打印成册，存入公司档案室",
     "Print and bind the records and store them in the archive room",
-    "纸本能长期保存，但大量记录难以随时检索，还会失去数据之间的关联。",
+    "纸质文件能长期保存，但大量记录难以随时检索，还会失去数据之间的关联。",
     "Paper lasts a long time, but large volumes are hard to search on demand, and links between data items are lost."
    ]
   ],
@@ -335,7 +335,7 @@
    [
     "按用途定出期限，安全销毁逾期磁带",
     "Set a retention period by purpose and securely destroy older tapes",
-    "保留期限由法律和业务用途决定，磁带便宜不能成为理由。加密能减少泄露，但超期保存本身已经违规，还会令更多人受影响。",
+    "保留期限由法律和业务用途决定，磁带便宜不能成为理由。加密能减少泄露，但超期保存本身已经违规，还会使更多人受影响。",
     "Legal and business needs set the retention period, and cheap tape is no justification. Encryption would limit a leak, but keeping data too long is itself a violation and puts more people at risk."
    ],
    [
@@ -415,7 +415,7 @@
    [
     "测试文件由备份管理员挑选",
     "The backup administrator picks the test files",
-    "自己挑选可能避开有问题的备份，令测试证据变弱，应改为随机抽取。但这些系统至少有备份。",
+    "自己挑选可能避开有问题的备份，使测试证据变弱，应改为随机抽取。但这些系统至少有备份。",
     "Picking the files allows problem backups to be avoided and weakens the evidence, so selection should be random. These systems do at least have backups."
    ],
    [

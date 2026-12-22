@@ -192,7 +192,7 @@
    [
     "每月生产时段内，排产员能提交计划的时间达 99.5%",
     "Schedulers can submit plans for 99.5% of production hours each month",
-    "它写明了指标、时段和周期，量度的是排产员能否完成工作。其他写法或测错对象，或没有可核对的标准。",
+    "它写明了指标、时段和周期，衡量的是排产员能否完成工作。其他写法或测错对象，或没有可核对的标准。",
     "It names the metric, the hours and the period, and measures whether schedulers can do their work. The others measure the wrong thing or cannot be checked."
    ],
    [
@@ -235,13 +235,13 @@
    [
     "约 99.8%，高于承诺",
     "About 99.8%, above the commitment",
-    "这是三个数的平均值。平均数忽略了任何一个组件停顿都会令购票中断。",
+    "这是三个数的平均值。平均数忽略了任何一个组件停顿都会使购票中断。",
     "This is the average of the three. An average ignores the fact that a stop in any one component halts ticketing."
    ],
    [
     "为 99.7%，高于承诺",
     "Exactly 99.7%, above the commitment",
-    "这是取表现最差的组件。另外两个组件在其他时间停顿，也会令购票中断。",
+    "这是取表现最差的组件。另外两个组件在其他时间停顿，也会使购票中断。",
     "This takes the weakest component. The other two can also halt ticketing when they fail at different times."
    ],
    [
@@ -296,32 +296,32 @@
   "o": "d",
   "d": 5,
   "l": 2,
-  "zh": "物流公司的运单系统月报显示，全月平均响应 0.9 秒，优于 SLA 的两秒。仓库却反映每天傍晚装车时系统很慢。最合理的解释是什么？",
-  "en": "A logistics company's waybill system shows an average response of 0.9 seconds for the month, better than the two seconds in the SLA. The warehouse says the system is very slow every evening at loading time. What is the MOST likely explanation?",
+  "zh": "物流公司的运单系统月报显示，99% 的查询在两秒内完成，符合 SLA，计算也没有错误。全部仓库的计时记录却显示，全天每次查询都要等五六秒。审计师首先应查明什么？",
+  "en": "A logistics company's monthly report shows that 99% of waybill lookups finish within two seconds. This meets the SLA, and the arithmetic is correct. Timings taken at every warehouse, however, show waits of five to six seconds all day long. What should the auditor find out FIRST?",
   "opts": [
    [
-    "平均数掩盖了傍晚高峰时段的表现",
-    "The average hides performance at the evening peak",
-    "空闲时段的大量快速响应拉低了平均数。应分时段报告，或改用在规定时间内完成的比例。",
-    "Many fast responses in quiet hours pull the average down. Report by time of day, or use the share of requests completed within the limit."
+    "响应时间是在哪个位置测量的",
+    "Where along the chain response time is measured",
+    "两组数字都没有算错，却相差几秒，最可能是测量的位置不同。月报若只记录服务器处理的时间，就漏掉了数据传到仓库的时间。先查明这一点，才能判断用户有没有得到约定的服务。",
+    "Both sets of figures are right, yet they differ by several seconds, so they were probably taken at different points. If the report times only the work done by the server, it leaves out the trip to the warehouse. The measuring point shows whether users receive the agreed service."
    ],
    [
-    "月报的可用性没有扣除计划内的维护",
-    "The availability figure ignores planned maintenance",
-    "可用性说明服务能否使用，这里争议的是响应快慢，两者是不同的指标。",
-    "Availability shows whether the service can be used. The dispute here is about speed, which is a different metric."
+    "月报用的是平均数还是中位数",
+    "Whether the report uses an average or a median",
+    "月报用的是两秒内完成的比例，两者都没有用到。平均数能掩盖某个时段的缓慢，这里却是全天都慢。",
+    "The report uses the share completed within two seconds, neither an average nor a median. An average can hide one slow period, but here the wait is long all day."
    ],
    [
-    "响应目标定得比仓库实际需要更严格",
-    "The response target is stricter than the warehouse needs",
-    "目标过严会令报告更难达标，与仓库感到太慢的情况相反。",
-    "A target that is too strict would make the report look worse. The warehouse is complaining of the opposite."
+    "两秒的目标是否严于仓库所需",
+    "Whether the target is stricter than the warehouses need",
+    "目标是否合适值得与业务部门讨论。但目标过严只会让报告更难达标，解释不了两组数字为什么不同。",
+    "Whether the target suits the business is worth discussing. A target that is too strict would only make the report harder to pass and does not explain why the two sets of figures differ."
    ],
    [
-    "仓库人员把网络延误当成了系统停机",
-    "Warehouse staff mistake network delay for an outage",
-    "仓库反映的是变慢，并没有说停机。网络延误同样属于用户感受到的响应时间。",
-    "The warehouse reports slowness, not an outage. Network delay is also part of the response time that users experience."
+    "仓库的投诉是否都已登记在案",
+    "Whether every warehouse complaint has been logged",
+    "登记投诉有助于了解影响范围。仓库已经有计时记录，投诉齐全与否，都改变不了两组数字的差距。",
+    "Logged complaints show how widespread the effect is. The warehouses already have timings, and a complete list of complaints would not explain the gap."
    ]
   ],
   "refs": [
@@ -419,7 +419,7 @@
    [
     "把目标放宽到系统目前达到的水平",
     "Relax the target to what the system achieves now",
-    "报告会立刻变得好看，但市民仍要久等。目标应由业务需要决定，不能迁就现况。",
+    "报告会立刻变得好看，但市民仍要久等。目标应由业务需要决定，不能迁就现状。",
     "The report would look good at once, but residents would still wait. Business need sets the target, not the current state."
    ],
    [

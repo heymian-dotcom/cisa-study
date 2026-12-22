@@ -9,11 +9,11 @@
 ["修补在门店电脑上发现的漏洞","Fixing vulnerabilities found on the store computers","修补漏洞属于补丁管理，监控系统只负责汇总记录和提出告警。","Fixing vulnerabilities belongs to patch management. A monitoring system brings records together and raises alerts."]
 ],"refs":["NIST_CSF"]},
 {"o":"a","d":1,"l":2,
-"zh":"港口有一条告警规则：同一员工刷卡进入大楼前后 30 分钟内，又从外地远程登录。审计师找到两宗相符的记录，都没有告警。门禁记录用本地时间，远程登录记录用 UTC，相差八小时。最应修正什么？",
+"zh":"港口有一条告警规则：同一员工刷卡进入大楼前后 30 分钟内，又从外地远程登录。审计师找到两次符合条件的情况，都没有告警。门禁记录用本地时间，远程登录记录用 UTC，相差八小时。最应修正什么？",
 "en":"A port has a rule that alerts when the same employee badges into the building and logs in remotely from another city within 30 minutes of each other. An auditor finds two matching cases that raised no alert. The door system records local time and the remote access system records UTC, eight hours apart. What MOST needs to be corrected?",
 "opts":[
 ["把各来源的时间转换为统一标准","Convert the times from all sources to one standard","相隔几分钟的两件事，在系统里相差八小时，永远落不进 30 分钟的范围。关联之前要先把时间和格式统一。","Two events minutes apart look eight hours apart in the system and never fall within 30 minutes. Times and formats must be made consistent before correlation."],
-["把规则的时间范围放宽到九小时","Widen the time window of the rule to nine hours","放宽后这两宗会触发，但早上上班、傍晚在家登录的员工也会大量误报。","These two cases would then trigger, but so would many employees who arrive in the morning and log in from home in the evening."],
+["把规则的时间范围放宽到九小时","Widen the time window of the rule to nine hours","放宽后这两次会触发，但早上上班、傍晚在家登录的员工也会大量误报。","These two cases would then trigger, but so would many employees who arrive in the morning and log in from home in the evening."],
 ["为每名员工建立登录的行为基线","Build a login behavior baseline for each employee","行为基线适合没有明确规则的异常。这条规则本身合理，问题出在输入的数据。","A baseline suits unusual behavior that has no clear rule. This rule is sound, and the fault lies in the data fed into it."],
 ["让门禁系统每分钟都发送新记录","Have the door system send new records every minute","加快发送能减少延迟，但两套系统的时间仍相差八小时，规则照样不会触发。","Faster delivery reduces delay, but the two systems would still differ by eight hours and the rule would still not trigger."]
 ],"refs":["ISO27001"]},
@@ -21,7 +21,7 @@
 "zh":"影视公司与一家供应商终止合作，其账户按规定不得再有任何登录。公司希望一有登录就收到告警。哪种检测方式最合适？",
 "en":"A film studio has ended its contract with a supplier, and under its rules the supplier's account must never be used again. The studio wants an alert as soon as any login occurs. Which detection method is MOST suitable?",
 "opts":[
-["针对该账户登录的固定规则","A fixed rule on logins by that account","条件非常明确，出现一次就是违规，用固定规则最直接。行为分析要先学习习惯，适合界线不清楚的情况。","The condition is clear, and one occurrence is a violation, so a fixed rule is the most direct choice. Behavior analytics has to learn habits first and suits cases without a clear line."],
+["针对该账户登录的固定规则","A fixed rule on logins by that account","条件非常明确，出现一次就是违规，用固定规则最直接。行为分析要先学习习惯，适合界线不清楚的情况。账户本身也应停用，这条规则用来发现停用失效的情况。","The condition is clear, and one occurrence is a violation, so a fixed rule is the most direct choice. Behavior analytics has to learn habits first and suits cases without a clear line. The account itself should also be disabled, and the rule catches a case in which that fails."],
 ["学习账户习惯的行为分析","Behavior analytics that learns account habits","行为分析擅长发现偏离习惯的操作。这个账户不应再有任何活动，不需要学习什么是正常。","Behavior analytics is good at spotting departures from habit. This account should have no activity at all, so there is no normal pattern to learn."],
 ["放置在内网中的诱饵系统","A decoy system placed on the internal network","诱饵系统能发现有人在内网探测，但用旧账户登录真实系统，未必会碰到它。","A decoy reveals someone probing the internal network. A login to a real system with the old account may never touch it."],
 ["监控关键文件的哈希值变化","Monitoring for changes in key file hashes","文件完整性监控能发现文件被改动，登录本身不一定会改动受监控的文件。","File integrity monitoring notices altered files. A login does not necessarily change any monitored file."]
@@ -36,12 +36,12 @@
 ["分析员误把这名员工的告警当成误报","An analyst dismissed the alerts on this employee as false positives","误关告警的前提是曾经有告警，这里全程没有触发过任何一条。","Dismissing an alert requires that there was one. None was ever triggered here."]
 ],"refs":["NIST_CSF"]},
 {"o":"b","d":4,"l":2,
-"zh":"石油公司收到同业分享的 2,000 个恶意地址，都是八个月前收集的。公司与自己的连接记录比对，没有发现相符。主管认为这证明没有被入侵。审计师应怎样看待？",
+"zh":"石油公司收到同行分享的 2,000 个恶意地址，都是八个月前收集的。公司与自己的连接记录比对，没有发现相符。主管认为这证明没有被入侵。审计师应怎样看待？",
 "en":"An oil company receives 2,000 malicious addresses from an industry group, all collected eight months ago. It compares them with its connection records and finds no match. The manager says this proves that no breach has occurred. How should the auditor view this?",
 "opts":[
 ["攻击者可能早已换地址，不足以下结论","Attackers may have changed addresses, so it supports no such conclusion","恶意地址容易更换，八个月后多已失效。没有相符只说明没有连接过这些旧地址，还要检查常见的攻击手法。","Addresses are easy to change, and most will be stale after eight months. No match shows only that these old ones were not contacted. Common attack techniques should be checked too."],
 ["比对了全部连接记录，结论是可靠的","All connection records were compared, so the conclusion is reliable","比对得再完整，也只能找到名单上的地址，名单以外的攻击看不出来。","However complete the comparison, it finds only addresses on the list. Attacks that use others stay invisible."],
-["名单来自外部机构，不应用作监控依据","The list came from outside, so monitoring should not rely on it","同业分享的情报很有用，只要及时更新并知道其局限，就应当采用。","Shared intelligence is useful and should be adopted, as long as it is current and its limits are understood."],
+["名单来自外部机构，不应用作监控依据","The list came from outside, so monitoring should not rely on it","同行分享的情报很有用，只要及时更新并知道其局限，就应当采用。","Shared intelligence is useful and should be adopted, as long as it is current and its limits are understood."],
 ["没有任何相符，说明比对过程出了错","The lack of any match shows that the comparison went wrong","没有相符是常见的结果，本身不能证明出错。工具有没有问题要另外测试。","Finding no match is a common result and does not itself show an error. Whether the tool works must be tested separately."]
 ],"refs":["NIST_CSF","ITAF1205"]},
 {"o":"b","d":4,"l":2,
@@ -63,13 +63,13 @@
 ["误报增加，发现攻击的能力提高了","False positives have increased, and detection has improved","误报由 760 条减至 270 条，检出的攻击也减少，两个方向都看反了。","False positives fell from 760 to 270 and fewer attacks were detected, so both directions are reversed."]
 ],"refs":["NIST_CSF"]},
 {"o":"c","d":3,"l":3,
-"zh":"会计师事务所的“大量外传”规则九成是误报，都来自备份服务器每晚一点向异地机房传送数据。分析员已习惯直接关闭这类告警。哪种调校方法最合适？",
+"zh":"会计师事务所的“大量外传”规则九成是误报，都来自备份服务器每晚一点向异地机房传输数据。分析员已习惯直接关闭这类告警。哪种调校方法最合适？",
 "en":"At an accounting firm, 90% of alerts from the large outbound transfer rule are false positives. All of these come from the backup server sending data to the remote site at 1 a.m. Analysts now close such alerts out of habit. Which tuning is MOST appropriate?",
 "opts":[
 ["只排除该服务器定时传往异地机房的流量","Exclude only that server's scheduled transfers to the remote site","误报来源、去向和时间都已清楚，精确排除就能去掉九成误报。其他外传仍会告警，备份服务器若传往别处也会被发现。","The source, destination and time are known, so a narrow exclusion removes 90% of the noise. Other transfers still raise alerts, and so would the backup server sending data elsewhere."],
 ["把备份服务器从所有监控规则中全部排除","Exclude the backup server from every monitoring rule","这样同样能消除误报，但备份服务器存有全部数据，一旦被入侵就没有任何告警。","This also removes the noise, but the backup server holds copies of everything, and a breach of it would raise no alert at all."],
 ["提高整条规则触发告警所需的数据量","Raise the data volume that triggers the rule for everyone","阈值要高过每晚的备份量，员工分批带走大量客户数据就不会触发。","The threshold would have to exceed the nightly backup, so staff could take large amounts of client data without triggering it."],
-["在夜间十二点至早上六点停用这条规则","Turn the rule off between midnight and 6 a.m.","停用能避开备份时间，但攻击者常在夜间行动，会留下六小时的空白。","This avoids the backup window, but attackers often work at night, and six hours would go unwatched."]
+["在午夜至早上六点之间停用这条规则","Turn the rule off between midnight and 6 a.m.","停用能避开备份时间，但攻击者常在夜间行动，会留下六小时的空白。","This avoids the backup window, but attackers often work at night, and six hours would go unwatched."]
 ],"refs":["NIST_CSF","RISK_FRAMEWORKS"]},
 {"o":"c","d":5,"l":1,
 "zh":"玻璃厂的安全平台会在发现恶意程序后自动断开设备的网络。哪台设备最应改为由值班负责人确认后才断网？",
@@ -86,7 +86,7 @@
 "opts":[
 ["短时间内锁定数量过多时暂停并转人工","Pause and hand over to a person when too many accounts lock at once","攻击者利用了没有上限的自动动作。少量锁定仍可自动执行，超过上限说明情况异常，由人决定，可避免全面停摆。","The attacker exploited an automated action without a limit. Small numbers can still lock automatically, while an unusual surge goes to a person, which avoids a complete standstill."],
 ["取消自动锁定，每个账户都由人工判断","End automatic locking and have a person judge every account","人工逐个判断赶不上攻击速度，平日被盗的账户也会失去及时保护。","People cannot keep up with an attack case by case, and accounts stolen on ordinary days would lose prompt protection."],
-["把锁定时间由一小时缩短到十分钟","Shorten the lock from one hour to ten minutes","缩短能减轻影响，但攻击者可以不断重复尝试，令账户一再被锁。","A shorter lock eases the effect, but the attacker could keep trying and lock the accounts again and again."],
+["把锁定时间由一小时缩短到十分钟","Shorten the lock from one hour to ten minutes","缩短能减轻影响，但攻击者可以不断重复尝试，使账户一再被锁。","A shorter lock eases the effect, but the attacker could keep trying and lock the accounts again and again."],
 ["增加分析员，在开市前逐个解锁账户","Add analysts to unlock accounts one by one before the market opens","人手只能加快事后的恢复，两万个账户也来不及处理，起因没有消除。","More staff only speed up recovery, 20,000 accounts are too many to handle in time and the cause remains."]
 ],"refs":["NIST_IR","AI_GOV"]},
 {"o":"d","d":6,"l":2,
@@ -94,7 +94,7 @@
 "en":"With authorization, an auditor creates a test administrator account at a water utility on a Saturday evening. The platform raises an alert two minutes later. Someone first opens it at 9 a.m. on Monday. What does this BEST show?",
 "opts":[
 ["规则能够检出，但周末没有人处理告警","The rule works, but no one handles alerts on weekends","告警及时出现，说明日志和规则都正常。拖了一天多才有人看，缺口在值班安排，应按夜间和假日的风险补上。","The prompt alert shows that logging and the rule work. The delay of more than a day points to a gap in duty coverage, which should be closed for nights and holidays."],
-["日志传送延误，令告警迟了一天多","Delayed log delivery held up the alert for more than a day","告警在两分钟内已经出现，日志传送没有延误，延误发生在人员处理。","The alert appeared within two minutes, so delivery was not delayed. The delay came from the people handling it."],
+["日志传输延误，使告警迟了一天多","Delayed log delivery held up the alert for more than a day","告警在两分钟内已经出现，日志传输没有延误，延误发生在人员处理。","The alert appeared within two minutes, so delivery was not delayed. The delay came from the people handling it."],
 ["规则太敏感，把正常操作当成攻击","The rule is too sensitive and treats normal work as an attack","新建管理员账户属于高风险动作，告警是应有的结果，不算误报。","Creating an administrator is a high-risk action. An alert is the intended result and not a false positive."],
 ["分析员分诊有误，低估了告警的级别","An analyst misjudged the alert and rated it too low","分诊要先打开告警。直到周一都没有人看过，谈不上判断错误。","Triage starts with opening the alert. No one looked at it before Monday, so no judgment had been made."]
 ],"refs":["ITAF1205","ISO27001"]},

@@ -80,7 +80,7 @@
   "o": "c",
   "d": 3,
   "l": 2,
-  "zh": "太阳能电站聘请测试员查找远程控制平台的漏洞，监控团队的反应不在评估之列。两名值班运维人员一见异常流量就会切断平台，令电站停止发电。测试前怎样安排最恰当？",
+  "zh": "太阳能电站聘请测试员查找远程控制平台的漏洞，监控团队的反应不在评估之列。两名值班运维人员一见异常流量就会切断平台，使电站停止发电。测试前怎样安排最恰当？",
   "en": "A solar farm hires testers to look for vulnerabilities in its remote control platform. How the monitoring team reacts is not part of the assessment. The two operators on duty cut off the platform whenever they see unusual traffic, which stops power generation. Which arrangement before the test is MOST appropriate?",
   "opts": [
    [
@@ -332,7 +332,7 @@
    [
     "负责跟进整改的审计师",
     "The auditor who follows up on remediation",
-    "审计师评价风险接受的过程是否恰当并跟进。若由审计师批准，就是代管理层作决定，会损害独立性。",
+    "审计师评价风险接受的过程是否恰当并跟进。若由审计师批准，就是代管理层作出决定，会损害独立性。",
     "The auditor evaluates whether risk acceptance was handled properly and follows up. Approving it would mean deciding for management and would impair independence."
    ]
   ],

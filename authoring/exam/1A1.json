@@ -28,7 +28,7 @@
    [
     "没有受损，因为审计组独立于 IT 部",
     "Nothing is impaired, because the team is independent of IT",
-    "部门独立不代表每个人都客观。审计师的旧职责仍会影响判断，也会令报告使用者怀疑结论。",
+    "部门独立不代表每个人都客观。审计师的旧职责仍会影响判断，也会让报告使用者怀疑结论。",
     "An independent department does not make every member objective. A recent role can still sway judgment and lead report users to doubt the conclusion."
    ]
   ],
@@ -42,7 +42,7 @@
   "o": "a",
   "d": 1,
   "l": 2,
-  "zh": "证券交易所的首席执行官要求周五出具审计报告，但验证访问控制所需的服务器日志下周才能取得，目前只有访谈记录。哪种做法符合 ITAF 的要求？",
+  "zh": "证券交易所的首席执行官要求周五出具审计报告，但验证访问控制所需的服务器日志下周才能取得，现时只有访谈记录。哪种做法符合 ITAF 的要求？",
   "en": "A stock exchange's CEO wants the audit report by Friday. The server logs needed to verify access controls will not arrive until next week, and only interview notes are available. Which approach meets ITAF requirements?",
   "opts": [
    [
@@ -53,7 +53,7 @@
    ],
    [
     "先给出整体结论，日志到后补底稿",
-    "Issue the overall conclusion now and complete the workpapers later",
+    "Issue the overall conclusion now and complete the working papers later",
     "先有结论、后找证据，次序颠倒。日志若显示控制失效，已发出的结论就是错的。",
     "This puts the conclusion before the evidence. If the logs show that the controls failed, the issued conclusion will be wrong."
    ],
@@ -98,7 +98,7 @@
    [
     "审计章程会因为工作外包而自动失效",
     "The audit charter automatically ceases to apply once work is outsourced",
-    "章程规定审计职能的权力和职责，改由外部人员执行不会令它失效，但可能需要更新。",
+    "章程规定审计职能的权力和职责，改由外部人员执行不会让它失效，但可能需要更新。",
     "The charter defines the function's authority and duties. Using outside staff does not cancel it, although it may need an update."
    ],
    [
@@ -135,9 +135,9 @@
    ],
    [
     "引用前一家的底稿作为这次审计的证据",
-    "Cite the first firm's workpapers as evidence for this audit",
+    "Cite the first firm's working papers as evidence for this audit",
     "前一家的底稿既是机密，也不能证明后一家怎样设置。每次审计都要取得自己的证据。",
-    "Those workpapers are confidential and prove nothing about the second firm's settings. Each audit needs its own evidence."
+    "Those working papers are confidential and prove nothing about the second firm's settings. Each audit needs its own evidence."
    ],
    [
     "不测试这项设置，以免用到机密信息",
@@ -167,9 +167,9 @@
    ],
    [
     "审计委员会无法再独立批准审计计划",
-    "The audit committee can no longer approve the audit plan",
+    "The audit committee can no longer approve the audit plan independently",
     "审计委员会的权力没有改变，仍可批准计划。受影响的是执行审计的人。",
-    "The committee's authority is unchanged and it can still approve the plan. The people affected are those doing the audit."
+    "The committee's authority is unchanged, and it can still approve the plan independently. The people affected are those doing the audit."
    ],
    [
     "项目组可能不愿向审计师提供资料",
@@ -256,7 +256,7 @@
    [
     "停止使用脚本，以免影响审计客观性",
     "Stop using the script so that audit objectivity is protected",
-    "编写分析工具用于审计没有问题。停用会令公司失去有用的检查，客观性可以用移交来保护。",
+    "编写分析工具用于审计没有问题。停用会让公司失去有用的检查，客观性可以用移交来保护。",
     "Building analytics for an audit is acceptable. Stopping it would cost the company a useful check, and a handover already protects objectivity."
    ]
   ],
@@ -270,7 +270,7 @@
   "o": "d",
   "d": 1,
   "l": 2,
-  "zh": "渡轮公司的审计报告发出三个月后，两名主管串通伪造维修发票被揭发，审计当时没有发现。要判断审计师有没有尽到职业谨慎，最应看什么？",
+  "zh": "轮渡公司的审计报告发出三个月后，两名主管串通伪造维修发票被揭发，审计当时没有发现。要判断审计师有没有尽到职业谨慎，最应看什么？",
   "en": "Three months after a ferry company's audit report was issued, two managers were found to have colluded in forging repair invoices. The audit had not detected this. What matters MOST in judging whether the auditor exercised due professional care?",
   "opts": [
    [

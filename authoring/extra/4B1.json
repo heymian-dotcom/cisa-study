@@ -13,7 +13,7 @@
     "The analysis looks at how losses grow once a process stops, which shows what to restore first and how soon. How common each threat is belongs to risk assessment."
    ],
    [
-    "各项威胁发生的机会和风险的等级",
+    "各项威胁发生的可能性和风险等级",
     "The likelihood of each threat and the level of risk",
     "这是风险评估的结果，用来决定怎样预防，与停顿后损失多大是两个问题。",
     "This is the result of risk assessment, which guides prevention. How much is lost after a stoppage is a separate question."
@@ -44,15 +44,15 @@
   "en": "A publishing group moves its data center from a riverbank to high ground. Its business, systems and staff stay the same. Which conclusion MOST needs to be revised?",
   "opts": [
    [
-    "风险评估中水灾发生的机会",
+    "风险评估中水灾发生的可能性",
     "The likelihood of flooding in the risk assessment",
-    "搬迁改变的是威胁有多大机会造成停顿，这属于风险评估。业务停下来的损失与停顿原因无关，所以影响分析的结论大致不变。",
+    "搬迁改变的是威胁造成停顿的可能性，这属于风险评估。业务停下来的损失与停顿原因无关，所以影响分析的结论大致不变。",
     "The move changes how likely a threat is to cause a stoppage, which belongs to risk assessment. Losses once the business stops do not depend on the cause, so the impact analysis stays much the same."
    ],
    [
     "影响分析中业务停顿的损失",
     "The loss from a stoppage in the impact analysis",
-    "停顿一天的损失取决于业务本身。业务没有改变，机房换了地点也不会令损失变小。",
+    "停顿一天的损失取决于业务本身。业务没有改变，机房换了地点也不会使损失变小。",
     "The loss from a day's stoppage depends on the business. The business is unchanged, and a new location does not make the loss smaller."
    ],
    [
@@ -114,7 +114,7 @@
   "o": "b",
   "d": 3,
   "l": 2,
-  "zh": "血库的主楼失火后，运作转到备用场地。场地 2 小时内启用，处理量维持平日的六成，只丢失几分钟的数据，三项都在规定之内。备用场地的人手和物资最多支持 5 天，主楼却要 8 天才修好。哪项指标将无法满足？",
+  "zh": "血库的主楼失火后，业务转到备用场地。场地 2 小时内启用，处理量维持平日的六成，只丢失几分钟的数据，三项都在规定之内。备用场地的人手和物资最多支持 5 天，主楼却要 8 天才修好。哪项指标将无法满足？",
   "en": "After a fire in its main building, a blood bank moves operations to a standby site. The site is running within 2 hours, handles 60% of normal volume and loses only a few minutes of data, all as required. Staff and supplies can sustain it for 5 days at most, but repairs to the main building will take 8. Which measure will not be met?",
   "opts": [
    [
@@ -126,7 +126,7 @@
    [
     "恢复时间目标",
     "Recovery time objective",
-    "它限定中断后多久要恢复运作。备用场地 2 小时内启用，已经在规定之内。",
+    "它限定中断后多久要恢复运行。备用场地 2 小时内启用，已经在规定之内。",
     "This limits how soon operations must resume after an interruption. The standby site was running within 2 hours, as required."
    ],
    [
@@ -155,7 +155,7 @@
   "en": "In a business impact analysis, which information is the IT department BEST placed to provide?",
   "opts": [
    [
-    "系统之间的依赖和目前的恢复能力",
+    "系统之间的依赖和现时的恢复能力",
     "Dependencies between systems and current recovery capability",
     "IT 最清楚哪些系统互相依赖，以及现在多久能恢复。损失有多大、哪个流程优先，要由业务负责人和高级管理层判断。",
     "IT knows best how systems depend on one another and how long recovery takes today. How large the loss is and which process comes first are for business owners and senior management."
@@ -241,9 +241,9 @@
     "Training and exercises can cover experience, and nothing suggests that these workers are unsuitable. Permanent staff could be counted twice in the same way."
    ],
    [
-    "两天的支援期太短，应统一延长到一周",
+    "两天的支持期太短，应统一延长到一周",
     "Two days of support is too short and should be extended to a week",
-    "支援期由各流程的需要决定，没有资料说明两天不够。延长只会令争用持续更久。",
+    "支持期由各流程的需要决定，没有资料说明两天不够。延长只会使争用持续更久。",
     "The needs of each process set the period, and nothing shows that two days is too short. Extending it would prolong the competition."
    ],
    [

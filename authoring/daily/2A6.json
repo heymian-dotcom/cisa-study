@@ -76,7 +76,7 @@
   "o": "a",
   "d": 2,
   "l": 1,
-  "zh": "芯片设计公司一台笔记本电脑被盗，里面只有电路图和测试程序，没有任何员工或客户的信息。怎样归类这宗事件最恰当？",
+  "zh": "芯片设计公司一台笔记本电脑被盗，里面只有电路图和测试程序，没有任何员工或客户的信息。怎样归类这起事件最恰当？",
   "en": "A laptop is stolen from a chip design firm. It holds only circuit drawings and test programs and nothing about any employee or customer. How is this event BEST classified?",
   "opts": [
    [
@@ -333,13 +333,13 @@
   "o": "c",
   "d": 5,
   "l": 3,
-  "zh": "物业公司要核实维修员的交通津贴，打算全天记录每人手机的位置。隐私影响评估认为，这对员工影响过大。哪项改动最能降低隐私风险，又能核实津贴？",
+  "zh": "物业公司要核实维修员的交通补贴，打算全天记录每人手机的位置。隐私影响评估认为，这对员工影响过大。哪项改动最能降低隐私风险，又能核实补贴？",
   "en": "A property management firm wants to verify technicians' travel allowances by tracking each person's phone around the clock. The privacy impact assessment finds the effect on staff too great. Which change BEST lowers privacy risk while still verifying allowances?",
   "opts": [
    [
     "只在出工时记录出发地和到达地",
     "Record only the start and end points of work trips",
-    "核实津贴只需要知道工作行程的起点和终点。少收集最有效，下班后的行踪根本不会进入系统。",
+    "核实补贴只需要知道工作行程的起点和终点。少收集最有效，下班后的行踪根本不会进入系统。",
     "Checking an allowance takes only the start and end of each work trip. Collecting less is the strongest measure, because movements after work never enter the system."
    ],
    [
@@ -357,7 +357,7 @@
    [
     "全天记录位置，由员工签字表示同意",
     "Track all day and have each technician sign a consent form",
-    "员工很难拒绝雇主，这种同意未必出于自愿。即使签了字，收集也超出了核实津贴的需要。",
+    "员工很难拒绝雇主，这种同意未必出于自愿。即使签了字，收集也超出了核实补贴的需要。",
     "Employees can hardly refuse an employer, so such consent may not be freely given. Even with a signature, the collection exceeds what the check requires."
    ]
   ],
@@ -412,7 +412,7 @@
    [
     "记录事件和风险评估，说明不通知的理由",
     "Document the event and risk assessment, including why no notice is given",
-    "拾到电脑的人读不到内容，机构也没有失去数据，对个人的风险很低。这时一般不必通知，但要留下评估记录，以便日后说明。",
+    "捡到电脑的人读不到内容，机构也没有失去数据，对个人的风险很低。这时一般不必通知，但要留下评估记录，以便日后说明。",
     "Whoever finds the laptop cannot read it, and the charity still has the data, so risk to individuals is unlikely. Notice is generally not required, but the assessment must be on record to explain the decision."
    ],
    [

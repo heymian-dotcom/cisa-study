@@ -39,32 +39,32 @@
   "o": "a",
   "d": 1,
   "l": 3,
-  "zh": "市政府规定补助发放服务最多中断 4 小时。服务依赖三个系统，要依次恢复，前一个可用后才能启动下一个。每个系统的恢复目标是 2 小时，测试中也各用了 2 小时。审计师应得出什么结论？",
-  "en": "A city council allows its benefit payment service to be down for at most 4 hours. The service depends on three systems that must be restored one after another. Each has a 2-hour recovery target, and each took 2 hours in a test. What should the auditor conclude?",
+  "zh": "市政府规定补助发放服务最多中断 4 小时。服务依赖三个系统，要依次恢复，前一个可用后才能启动下一个。每个系统的恢复目标是 2 小时，测试中也各用了 2 小时。审计师最恰当的建议是什么？",
+  "en": "A city council allows its benefit payment service to be down for at most 4 hours. The service depends on three systems that must be restored one after another. Each has a 2-hour recovery target, and each took 2 hours in a test. What is the auditor's BEST recommendation?",
   "opts": [
    [
-    "服务要 6 小时才能恢复，超出容忍度",
-    "The service needs 6 hours to return, which exceeds its tolerance",
-    "三个系统依次恢复，2 + 2 + 2 = 6 小时，市民要等的时间超过 4 小时。中断容忍度针对整项服务，单个系统达标不能证明服务守得住上限。",
-    "Restoring three systems in turn takes 2 + 2 + 2 = 6 hours, longer than the 4 hours allowed. The tolerance applies to the whole service, so success for each system does not show that the service stays within it."
+    "缩短各段恢复时间，使合计不超过 4 小时",
+    "Shorten the recoveries so that they total no more than 4 hours",
+    "三个系统依次恢复，2 + 2 + 2 = 6 小时，市民等候的时间超过 4 小时。容忍度针对整项服务，要把各段时间加起来看，再决定压缩哪一段。每个系统都达标，不代表服务守得住上限。",
+    "Restored in turn, the three systems take 2 + 2 + 2 = 6 hours, longer than the 4 hours allowed. The tolerance applies to the whole service, so the stages must be added up before deciding which to shorten. Meeting each system's own target is not enough."
    ],
    [
-    "每个系统都已达标，服务在容忍度之内",
-    "Every system met its target, so the service is within its tolerance",
-    "系统目标是分别定的，没有计入先后等待的时间。三个系统能同时恢复时，这个结论才成立。",
-    "The targets were set system by system and ignore the time spent waiting in sequence. This conclusion would hold only if all three could be restored at the same time."
+    "把每个系统的恢复目标收紧到 1.5 小时",
+    "Tighten each system's recovery target to 1.5 hours",
+    "收紧目标的方向是对的，但 1.5 × 3 = 4.5 小时，仍然超出 4 小时的上限。",
+    "Tightening the targets is the right direction, but 1.5 × 3 = 4.5 hours, which is still over the 4-hour limit."
    ],
    [
-    "容忍度应改成 6 小时，与测试相符",
-    "The tolerance should be changed to 6 hours to match the test",
-    "容忍度由管理层按市民受到的影响来定。为了迁就现有能力而放宽上限，次序颠倒了。",
-    "Management sets the tolerance by the effect on residents. Relaxing it to suit current capability gets the order backward."
+    "多做几次测试，使每个系统稳定在 2 小时",
+    "Repeat the tests until each system steadily takes 2 hours",
+    "反复测试能让结果更稳定。每个系统都稳定在 2 小时，依次恢复仍要 6 小时。",
+    "Repeated tests make the results more consistent. Even if each system always took 2 hours, restoring them in turn would still take 6."
    ],
    [
-    "平均恢复只需 2 小时，服务仍有余量",
-    "Average recovery is 2 hours, so the service has time to spare",
-    "平均值掩盖了依次等待的时间。最后一个系统恢复之后，市民才能用到服务。",
-    "An average hides the waiting in sequence. Residents cannot use the service until the last system is back."
+    "向市民公布，服务要 6 小时才能恢复",
+    "Announce to residents that recovery takes 6 hours",
+    "市民知道实情，可以早作安排。这样做没有缩短中断，市政府定下的要求仍然达不到。",
+    "Knowing the facts helps residents to plan. It does not shorten the outage, and the council's requirement is still missed."
    ]
   ],
   "refs": [
@@ -75,33 +75,33 @@
  {
   "o": "b",
   "d": 2,
-  "l": 1,
-  "zh": "连锁诊所的预约系统有主用和备用两套，分放两地，供电和线路都分开。两套都要经同一个登录服务才能进入。登录服务故障后，员工两套都用不了。这最能说明什么？",
-  "en": "A chain of clinics has a primary and a standby booking system in two places, with separate power and links. Staff reach both through the same login service. When that service failed, neither system could be used. What does this BEST show?",
+  "l": 2,
+  "zh": "连锁诊所要找出预约服务的单点故障。IT 部门交来一份设备清单，每台服务器和交换机旁都注明了后备设备。审计师用哪种方法最能找出清单遗漏的单点故障？",
+  "en": "A chain of clinics wants to find the single points of failure in its booking service. IT provides an equipment list that shows a backup beside every server and switch. Which method would BEST help the auditor find any that the list misses?",
   "opts": [
    [
-    "两套系统仍有共同的失效原因",
-    "The two systems still shared a cause of failure",
-    "设施虽然分开，两套系统却都依赖同一个登录服务，它一停就全部不能用，这是共因故障。应为登录服务准备后备，再多一套预约系统没有帮助。",
-    "The facilities were separate, but both systems relied on one login service, so its loss disabled them together. This is a common-cause failure. The login service needs a backup, and a third booking system would not help."
+    "沿一次预约走一遍，逐个环节问谁来接替",
+    "Follow one booking from start to finish and ask what replaces each step",
+    "清单只写了 IT 想到的设备。沿着预约走一遍，会碰到清单以外的环节，例如发送提醒短信的供应商，或唯一会操作的人。核对清单只能证明已列出的设备有后备。",
+    "The list holds only the equipment that IT thought of. Following a booking leads to parts outside it, such as the supplier that sends reminder messages or the one person who can run a step. Checking the list proves only that listed equipment has a backup."
    ],
    [
-    "两套系统所在的地点相距太近",
-    "The two systems were located too close to each other",
-    "相距太近会让洪水或停电同时影响两地。这次没有地区性灾难，拉开距离也绕不过登录服务。",
-    "Sites that are too close can be hit by the same flood or power cut. No regional event occurred here, and distance does not get around the login service."
+    "按清单逐台清点，确认后备设备都在场",
+    "Count each item on the list and confirm that its backup is there",
+    "清点可以证明清单属实，值得抽查。清单以外的环节仍然没有人看。",
+    "A count shows that the list is accurate and is worth doing on a sample. Parts that are not on the list would still go unnoticed."
    ],
    [
-    "备用系统没有预留足够的余量",
-    "The standby system had not reserved enough capacity",
-    "余量不足是指备用系统接手后撑不住流量。这里员工连进都进不去，余量再多也用不上。",
-    "Lack of capacity matters when a standby takes over and cannot carry the load. Here staff could not even get in, so spare capacity was irrelevant."
+    "查看去年的故障记录，找出最常坏的设备",
+    "Review last year's incident records for the equipment that fails most",
+    "常坏的设备需要维修或更换。从来没有坏过的部件，停下时也可能没有接替者。",
+    "Equipment that often fails needs repair or replacement. A part that has never failed may still have nothing to replace it when it does."
    ],
    [
-    "主用与备用之间的切换太慢",
-    "Switching from the primary to the standby took too long",
-    "备用系统能正常使用时，切换快慢才有意义。两套都进不去，切换再快也没有作用。",
-    "Switching speed matters only when the standby is usable. With both out of reach, a faster switch would have changed nothing."
+    "先检查价格最高、更换最慢的几台设备",
+    "Start with the items that cost most and take longest to replace",
+    "价格和供货时间影响修复的快慢，看不出有没有接替者。一台便宜的路由器也可能是单点故障。",
+    "Price and delivery time affect how fast a repair is made. They do not show whether anything can take over, and a cheap router can be a single point of failure too."
    ]
   ],
   "refs": [
@@ -125,7 +125,7 @@
    [
     "RAID 6 最多只能承受两块硬盘损坏",
     "RAID 6 can survive the loss of only two disks",
-    "两块硬盘接连损坏的机会不高，这项保护对硬盘已算充分。更大的问题在硬盘以外的部件。",
+    "两块硬盘接连损坏的可能性不大，这项保护对硬盘已算充分。更大的问题在硬盘以外的部件。",
     "Losing more than two disks close together is unlikely, so this is good protection for disks. The bigger problem lies in the other parts of the device."
    ],
    [
@@ -149,7 +149,7 @@
   "o": "c",
   "d": 3,
   "l": 2,
-  "zh": "票务平台的两台双活服务器平时各用 45% 的能力。IT 想迁入新应用，令每台升到 65%，理由是每台仍有 35% 余量。审计师最应指出什么？",
+  "zh": "票务平台的两台双活服务器平时各用 45% 的能力。IT 想迁入新应用，使每台升到 65%，理由是每台仍有 35% 余量。审计师最应指出什么？",
   "en": "A ticketing platform runs two active-active servers, each at 45% of capacity. IT wants to add applications that would raise each to 65%, arguing that 35% would still be spare. What is the MOST important point for the auditor to raise?",
   "opts": [
    [
@@ -331,32 +331,32 @@
   "o": "d",
   "d": 5,
   "l": 2,
-  "zh": "大学把选课、图书馆和缴费服务交给三家供应商，认为中断风险已经分散。审计师查到，三家的系统都放在同一家云服务商的同一地区。哪项判断最恰当？",
-  "en": "A university uses three suppliers for course registration, library services and fee payment and believes that it has spread its outage risk. The auditor finds that all three host their systems with one cloud provider in the same region. Which judgment is MOST appropriate?",
+  "zh": "大学把选课、图书馆和缴费服务交给三家供应商，认为中断风险已经分散。审计师查到，三家的系统都放在同一家云服务商的同一地区。大学首先应做什么？",
+  "en": "A university uses three suppliers for course registration, library services and fee payment and believes that it has spread its outage risk. The auditor finds that all three host their systems with one cloud provider in the same region. What should the university do FIRST?",
   "opts": [
    [
-    "一次云服务故障仍会让三项服务一起停",
-    "One cloud failure could still stop all three services",
-    "供应商有三家，底层却是同一家云服务商的同一地区，集中风险没有消除。大学应把这层依赖画进依赖图，并按三项服务同时中断来测试。",
-    "There are three suppliers, but underneath them is one region of one provider, so concentration risk remains. The university should add this layer to its dependency map and test a scenario in which all three stop at once."
+    "评估三项服务同时中断的影响和应对办法",
+    "Assess the effect of losing all three at once and how to respond",
+    "三家供应商共用一个云地区，集中风险仍在。先把这层依赖画进依赖图，看三项服务同时停下会不会超出容忍度，才知道值不值得花钱搬迁。",
+    "The three suppliers share one cloud region, so concentration risk remains. The university should add that layer to its dependency map and check whether a joint outage would exceed its tolerances. Only then is it clear whether a move is worth paying for."
    ],
    [
-    "合同分给三家，中断风险已经分散",
-    "Using three separate contracts has already spread the outage risk",
-    "分开签约能减少对单一供应商的商业依赖，但三家共用同一地区，技术上仍会一起停。",
-    "Separate contracts reduce commercial dependence on one supplier, but the three share one region and can still go down together."
+    "要求三家供应商分别改用其他云服务商",
+    "Require the suppliers to move to different cloud providers",
+    "搬迁可以真正分散风险，但费用高、耗时长。还不清楚影响有多大，就无法判断值不值得。",
+    "A move would really spread the risk, but it is costly and slow. Until the effect is known, nobody can say whether it is justified."
    ],
    [
-    "云服务商承担后果，大学无须处理",
-    "The cloud provider bears the consequences, so no action is needed",
-    "云服务商可能作出赔偿，学生不能选课的后果仍由大学承担，风险不能靠合同全部转走。",
-    "The provider may pay compensation, but the university still faces students who cannot register. A contract cannot transfer all of the risk."
+    "再增加第四家供应商，把合同分得更散",
+    "Add a fourth supplier to spread the contracts further",
+    "多一家供应商能减轻商业上的依赖。新供应商若也放在同一地区，中断时照样一起停。",
+    "Another supplier reduces commercial dependence. If it uses the same region, it goes down with the others."
    ],
    [
-    "应把三项服务改由一家供应商负责",
-    "All three services should be moved to a single supplier",
-    "集中给一家便于管理，但会加深对单一供应商的依赖，也没有改变底层的云地区。",
-    "A single supplier is easier to manage, but dependence on it grows and the underlying cloud region stays the same."
+    "修改三份合同，提高服务中断的赔偿金额",
+    "Amend all three contracts to raise compensation for outages",
+    "赔偿能弥补部分费用。学生不能选课的后果仍由大学承担，服务也不会因此恢复。",
+    "Compensation covers part of the cost. The university still faces students who cannot register, and the money does not bring the services back."
    ]
   ],
   "refs": [

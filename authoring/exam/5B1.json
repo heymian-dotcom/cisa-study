@@ -4,32 +4,32 @@
   "o": "d",
   "d": 3,
   "l": 2,
-  "zh": "地铁运营商的安全意识课程完成率达到 100%，测验平均 95 分。管理层准备向董事会报告，员工的安全行为已经改善。审计师应怎样评价这项结论？",
-  "en": "A metro operator reports 100% completion of its security awareness course and an average quiz score of 95. Management plans to tell the board that employees now behave more securely. How should the auditor assess this conclusion?",
+  "zh": "地铁运营商的安全意识计划推行满一年。管理层要向董事会说明计划有没有见效，只能提交一项指标。哪项最合适？",
+  "en": "A metro operator's security awareness program has run for a year. Management may show the board only one measure of whether it is working. Which measure is BEST?",
   "opts": [
    [
-    "依据不足，这些数据没有反映日常做法",
-    "Not supported, because the data says nothing about daily practice",
-    "完成率说明人人上过课，测验说明当时记得。行为有没有改变，要看演练、现场观察和人为失误引起的事件。换一套更严格的测验，量度的仍然只是知识。",
-    "Completion shows that everyone took the course, and the quiz shows what they remembered. Whether behavior changed must be judged from exercises, observation and incidents caused by human error. A stricter quiz would still measure only knowledge."
+    "员工失误引起的安全事件按季变化",
+    "Quarterly trend in security incidents caused by staff error",
+    "计划的目的是改变行为、减少人为失误。失误引起的事件直接反映员工平日的做法，按季比较又能看出趋势。测验分数再高，也只说明员工知道什么。",
+    "The program exists to change behavior and reduce human error. Incidents caused by error reflect what staff do day to day, and a quarterly comparison shows the trend. A quiz score, however high, shows only what they know."
    ],
    [
-    "依据不足，测验应改由外部机构命题",
-    "Not supported, because an outside body should set the quiz",
-    "外部命题能减少题目过于简单的疑虑，但测验再客观，也只能说明员工知道什么，说明不了平时怎样做。",
-    "Outside questions would ease doubts about an easy quiz. However objective, a quiz still shows what staff know and not what they do."
+    "课程结束时测验平均分按季变化",
+    "Quarterly trend in average quiz scores after the course",
+    "测验能看出内容有没有学会，适合用来改进课程。员工回到岗位后会不会照做，分数反映不出来。",
+    "Scores show whether the content was learned and help to improve the course. They do not reveal whether staff act on it back at work."
    ],
    [
-    "依据充分，全体员工都参加并通过测验",
-    "Well supported, because all staff attended and passed the quiz",
-    "参加和合格是计划执行到位的证据，可以用来汇报进度。员工回到岗位后仍可能照旧行事。",
-    "Attendance and passing scores are good evidence that the course was delivered. Staff may still go back to old habits at work."
+    "各部门安全课程完成率按季变化",
+    "Quarterly trend in course completion rates by department",
+    "完成率说明计划有没有覆盖到人，适合跟踪推行进度。人人上过课，工作习惯仍可能照旧。",
+    "Completion shows how far the program has reached and suits tracking the rollout. Everyone may take the course and still keep old habits."
    ],
    [
-    "依据充分，但应附上各部门的成绩比较",
-    "Supported, although scores by department should be attached",
-    "按部门比较有助于找出哪些单位需要补课，但它把同一类数据拆得更细，没有补上行为方面的证据。",
-    "A comparison by department helps to find units that need more teaching. It only splits the same kind of data and adds no evidence of behavior."
+    "员工对安全课程满意度按季变化",
+    "Quarterly trend in staff satisfaction with the course",
+    "满意度有助于改善授课方式和提高参与度。员工喜欢课程，不等于工作时更加小心。",
+    "Satisfaction ratings help to improve teaching and participation. Liking a course is not the same as working more carefully."
    ]
   ],
   "refs": [
@@ -156,7 +156,7 @@
   "o": "c",
   "d": 5,
   "l": 3,
-  "zh": "渡轮公司规定，泄露密码者一律记过。一名售票员误在假网站输入密码，因怕受处分，隔天被查出才承认，其间账户已被盗用。这条规定怎样修改，对安全最有利？",
+  "zh": "轮渡公司规定，泄露密码者一律记过。一名售票员误在假网站输入密码，因怕受处分，隔天被查出才承认，其间账户已被盗用。这条规定怎样修改，对安全最有利？",
   "en": "A ferry company's rule gives a formal reprimand to anyone who discloses a password. A ticket agent who had entered a password on a fake site feared the penalty and admitted it only when found out the next day. By then the account had been misused. Which change to the rule would serve security BEST?",
   "opts": [
    [
@@ -248,13 +248,13 @@
     "Training teaches people who do not know how to do something. These employees already do, so another session adds little."
    ],
    [
-    "资助部门主管修读信息安全专业课程",
+    "资助部门主管进修信息安全专业课程",
     "Sponsor department heads for a professional security course",
     "专业课程属于教育，适合培养能独立判断的安全人员，与员工临时忘记锁屏相距太远。",
     "A professional course is education and suits people who must make security judgments. It is far removed from staff forgetting to lock a screen."
    ],
    [
-    "向全体员工派发详细的电脑操作手册",
+    "向全体员工发放详细的电脑操作手册",
     "Give all staff a detailed manual on using their computers",
     "手册适合查阅不熟悉的步骤。员工并非不知道怎样锁屏，忙的时候也不会去翻手册。",
     "A manual helps people look up unfamiliar steps. Staff know how to lock a screen, and nobody consults a manual when busy."
@@ -270,32 +270,32 @@
   "o": "b",
   "d": 2,
   "l": 2,
-  "zh": "造船厂的出纳接到电话，对方声音与总经理一模一样，要求马上付款。事后证实是 AI 仿声。财务人员的培训最应加入哪种做法？",
-  "en": "A cashier at a shipyard took a call from someone who sounded exactly like the general manager and wanted a payment made at once. It turned out to be an AI imitation. Which practice should finance staff be taught ABOVE ALL?",
+  "zh": "造船厂规定，付款指令须用登记的号码回拨核实。一名出纳明知规定，仍按来电付了款，因为对方声音像总经理，又说事情紧急，不可告诉别人。事后证实是 AI 仿声。财务人员的培训最应加入什么内容？",
+  "en": "A shipyard requires payment orders to be verified by calling back a number on file. A cashier who knew the rule still paid on the strength of a phone call, because the caller sounded like the general manager and said the matter was urgent and secret. The voice was an AI imitation. What should training for finance staff cover ABOVE ALL?",
   "opts": [
    [
-    "挂断电话，改拨已登记的号码核实",
-    "Hang up and call back on a number already on file",
-    "声音已不能证明身份。改用预先登记的号码，等于绕开对方控制的通话，无论仿声多逼真都有效。训练耳朵分辨破绽，技术一进步就会失灵。",
-    "A voice no longer proves identity. Calling a number already on file bypasses the line the caller controls, so it works however good the imitation is. An ear trained to spot flaws fails as the technology improves."
+    "遇到紧急保密的指令，怎样坚持核实",
+    "How to insist on verification when an order is called urgent and secret",
+    "出纳知道规定，是在催促和保密的压力下放弃了核实。骗子专门制造这种压力，培训要让财务人员练习怎样回应。学会分辨仿声的破绽，技术一进步就会失灵。",
+    "The cashier knew the rule but let it go under pressure to hurry and keep quiet. Scammers create that pressure on purpose, so finance staff need to practice responding to it. Learning to spot flaws in an imitation stops working as the technology improves."
    ],
    [
-    "留意语气和停顿，分辨出合成的声音",
-    "Listen for odd tone and pauses that reveal a synthetic voice",
+    "AI 仿声怎样制作，有哪些常见破绽",
+    "How AI voices are made and which flaws tend to reveal them",
     "了解破绽能提高警觉，但仿声越来越自然，靠耳朵判断并不可靠，不能作为付款依据。",
     "Knowing the signs raises alertness. Imitations keep getting more natural, so judging by ear is not a reliable basis for paying."
    ],
    [
-    "向来电者提问公司内部才知道的细节",
-    "Ask the caller about details known only inside the company",
-    "提问能难倒准备不足的骗子。攻击者往往已从社交网站或被盗邮箱掌握内情，答对了也不能证明身份。",
-    "Questions may stop an unprepared caller. Attackers often gather inside details from social networks or stolen mailboxes, so a right answer proves little."
+    "公司各级主管批准付款的权限和限额",
+    "Which managers may approve payments and up to what amount",
+    "财务人员应当熟悉批准权限，可以防止越权付款。这次对方冒充的正是有权批准的总经理。",
+    "Finance staff should know the approval limits, which prevent payments beyond authority. Here the caller posed as someone who does have that authority."
    ],
    [
-    "请来电者用邮件补发一份付款的指令",
-    "Ask the caller to send the payment order by email as well",
-    "邮件能留下书面记录，但地址和内容同样可以伪造，而且仍由来电的一方提供。",
-    "An email leaves a written record. Its address and content can be faked as well, and it still comes from the caller's side."
+    "可疑邮件的识别方法和内部报告渠道",
+    "How to recognize suspicious email and where to report it",
+    "这是全体员工都要学的基本内容。这次的骗局经电话进行，出纳缺的也不是报告渠道。",
+    "This is basic content that everyone needs. The scam came by phone, and a reporting channel was not what the cashier lacked."
    ]
   ],
   "refs": [
@@ -326,7 +326,7 @@
    [
     "只接受演练成绩良好的员工提交报告",
     "Accept reports only from staff who do well in exercises",
-    "成绩好的员工报告较准，可以优先处理。攻击可能寄给任何人，拒收其他人的报告会留下盲点。",
+    "成绩好的员工报告较准，可以优先处理。攻击邮件可能发给任何人，拒收其他人的报告会留下盲点。",
     "Reports from these staff may be more accurate and could be handled first. An attack can reach anyone, and refusing the rest would create blind spots."
    ],
    [

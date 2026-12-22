@@ -8,7 +8,7 @@
   "en": "A property management company suspects that a system administrator switched off a building's door alarms one night. The administrator has full rights on the door access server. Which evidence BEST shows what was done that night?",
   "opts": [
    [
-    "安全组日志平台即时收到的当晚操作记录",
+    "安全组日志平台实时收到的当晚操作记录",
     "That night's activity records received in real time by the security team's log platform",
     "记录一产生就离开了管理员能控制的服务器，由另一个团队保管，事后无法修改。其余来源不是可以被该管理员改动，就是没有直接看到操作。",
     "These records left the server the moment they were created and are kept by another team, so the administrator could not alter them later. Other sources either were within reach of the administrator or did not capture the action itself."
@@ -54,7 +54,7 @@
    [
     "下载发生在离开之前近 8 小时，次序没有疑点",
     "The download came nearly 8 hours before the departure, so nothing looks odd",
-    "这是直接比较 13:20 和 21:05，忽略了两份日志使用不同的时区，会令真正的疑点被放过。",
+    "这是直接比较 13:20 和 21:05，忽略了两份日志使用不同的时区，会使真正的疑点被放过。",
     "This compares 13:20 with 21:05 directly and ignores the different time zones, which lets the real question slip by."
    ],
    [
@@ -98,7 +98,7 @@
    [
     "可以继续保存，但应限制只有管理员能查看",
     "They may be kept but only the administrator should have access",
-    "限制查看可以降低泄露机会，却没有回答为什么还需要保存。没有必要的数据不应留下。",
+    "限制查看可以降低泄露的可能，却没有回答为什么还需要保存。没有必要的数据不应留下。",
     "Restricted access lowers the chance of a leak but does not explain why the data is still needed. Unneeded personal data should not remain."
    ],
    [
@@ -129,7 +129,7 @@
    [
     "收集更多系统的日志，扩大告警涵盖范围",
     "Collect logs from more systems to widen alert coverage",
-    "故障前已有告警，说明覆盖没有问题。再增加来源只会令告警更多，更容易漏看。",
+    "故障前已有告警，说明覆盖没有问题。再增加来源只会使告警更多，更容易漏看。",
     "The failure did trigger alerts, so coverage was not the gap. More sources would add more alerts and make misses more likely."
    ],
    [
@@ -210,13 +210,13 @@
    [
     "网站的时钟与标准时间不一致",
     "The website clock is out of step with standard time",
-    "时钟偏差会令记录出现在错误的时刻，但失败记录仍会送达，不会一条都没有。",
+    "时钟偏差会使记录出现在错误的时刻，但失败记录仍会送达，不会一条都没有。",
     "Clock drift would put entries at the wrong time, but failed logins would still arrive somewhere in the record."
    ],
    [
     "会员已改用较易记住的新密码",
     "Members switched to passwords that are easier to remember",
-    "密码易记可能令失败减少，但会员众多，总会有人输错，十天完全为零并不合理。",
+    "密码易记可能使失败减少，但会员众多，总会有人输错，十天完全为零并不合理。",
     "Easier passwords might reduce failures, but among many members someone always mistypes. Ten days at zero is not realistic."
    ]
   ],
@@ -272,7 +272,7 @@
   "en": "A telecom operator now runs its billing interface in containers, each of which shuts down automatically when its work is done. After a billing error, engineers found that the container involved was gone and had left no log. Which improvement would BEST prevent a recurrence?",
   "opts": [
    [
-    "在容器运行期间，把日志即时送往中央平台",
+    "在容器运行期间，把日志实时送往中央平台",
     "Send logs to the central platform while the container is running",
     "容器一停，本机记录随之消失。运行时就送出，记录便不依赖容器是否还在，也便于与其他系统对照。",
     "Local records vanish when a container stops. Sending them out during operation means they no longer depend on the container and can be compared with other systems."

@@ -27,7 +27,7 @@
    [
     "厂商已停止支持的视频终端数量",
     "Number of video terminals no longer supported by the maker",
-    "终端失去支持会令故障和入侵的可能上升，属于 KRI，不说明本月问诊的结果。",
+    "终端失去支持会使故障和入侵的可能上升，属于 KRI，不说明本月问诊的结果。",
     "Unsupported terminals raise the chance of failures and attacks, so this is a KRI. It does not show how consultations went this month."
    ]
   ],
@@ -39,7 +39,7 @@
   "o": "a",
   "d": 1,
   "l": 2,
-  "zh": "港口希望旺季时九成五的货车在三十分钟内通过闸口。距离旺季还有两个月，管理层想提早知道目标有没有把握达到。最应跟踪哪项指标？",
+  "zh": "港口希望旺季时 95% 的货车在三十分钟内通过闸口。距离旺季还有两个月，管理层想提早知道目标有没有把握达到。最应跟踪哪项指标？",
   "en": "A port wants 95% of trucks to clear its gates within thirty minutes in peak season. Peak season is two months away, and management wants an early sign of whether the goal is within reach. Which measure is BEST to track?",
   "opts": [
    [
@@ -209,7 +209,7 @@
    [
     "每位员工每年接受技术培训的小时数",
     "Hours of technical training per employee each year",
-    "培训时数属于未来导向，已有安全认证比例反映能力建设。",
+    "培训小时数属于未来导向，已有安全认证比例反映能力建设。",
     "Training hours belong to future orientation, where the share of certified staff already reflects skill building."
    ]
   ],
@@ -227,7 +227,7 @@
    [
     "按相同的定义重算，再判断差距",
     "Recalculate on the same definition and then judge the gap",
-    "两个数字的算法不同，不能直接相减。剔除计划内停机后，差距可能缩小甚至消失，再决定应否花 200 万元。",
+    "两个数字的算法不同，不能直接相减。剔除计划内停机后，差距可能缩小甚至消失，再决定值不值得花 200 万元。",
     "The figures are calculated differently and cannot be compared as they stand. Without planned downtime the gap may shrink or vanish, and the spending decision should follow from that."
    ],
    [
@@ -294,13 +294,13 @@
   "o": "b",
   "d": 5,
   "l": 3,
-  "zh": "餐饮集团的 IT 服务台上月处理总部 900 宗请求，98% 按时完成。分店有 100 宗，60% 按时完成。目标是整体 90%。审计师应怎样评价？",
+  "zh": "餐饮集团的 IT 服务台上月处理总部 900 条请求，98% 按时完成。分店有 100 条，60% 按时完成。目标是整体 90%。审计师应怎样评价？",
   "en": "Last month, the IT service desk of a restaurant group handled 900 requests from headquarters, 98% of them on time, and 100 from restaurants, 60% on time. The overall target is 90%. How should the auditor assess this?",
   "opts": [
    [
     "整体 94.2% 达标，但分店得到的服务明显不足",
     "The overall 94.2% meets the target, but restaurants are clearly underserved",
-    "按时完成 882 + 60 = 942 宗，占 1,000 宗的 94.2%。总数由总部主导，掩盖了分店每十宗就有四宗逾期。",
+    "按时完成 882 + 60 = 942 条，占 1,000 条的 94.2%。总数由总部主导，掩盖了分店每十条请求就有四条逾期。",
     "On-time requests total 882 + 60 = 942 out of 1,000, or 94.2%. Headquarters dominates the figure and hides the fact that four in ten restaurant requests were late."
    ],
    [
@@ -331,32 +331,32 @@
   "o": "d",
   "d": 5,
   "l": 3,
-  "zh": "外卖平台的 IT 报告称可用率为 99.95%，加盟店却经常投诉晚餐时段无法接单。审计师得知，数字由运维组从服务器状态算出。哪种做法最能得出可靠的结论？",
-  "en": "A food delivery platform reports 99.95% availability, yet restaurants often complain that they cannot receive orders at dinner time. The auditor learns that the operations team derives the figure from server status. Which approach would give the MOST reliable conclusion?",
+  "zh": "外卖平台的 IT 报告称，接单故障平均 20 分钟修复，加盟店却说常常要等两小时。审计师得知，修复时间由运维组事后人工填写。哪种做法最能得出可靠的结论？",
+  "en": "A food delivery platform's IT report says that ordering failures are fixed in 20 minutes on average, yet restaurants say they often wait two hours. The auditor learns that the operations team enters repair times by hand afterward. Which approach would give the MOST reliable conclusion?",
   "opts": [
    [
-    "从系统日志取原始记录，按能否接单重算",
-    "Take raw records from system logs and recalculate by whether orders could be received",
-    "服务器开着，接单功能仍可能失灵。审计师直接取得原始记录，按用户能否完成操作来计算，既独立又符合服务目标。",
-    "A server can be running while ordering fails. Taking raw records directly and measuring whether users could complete the task is independent and matches the purpose of the service."
+    "从系统日志提取故障起止时间，重新计算",
+    "Take failure start and end times from system logs and recalculate",
+    "数字由被考核的运维组自己填写，可能记错或少报。审计师直接从系统日志取得起止时间再计算，既独立，又能与报告逐条对照。加盟店的说法是线索，但不够精确。",
+    "The team being measured writes its own figures, which may be wrong or understated. Times taken directly from system logs are independent and can be compared with the report entry by entry. The restaurants offer a lead, but not precise times."
    ],
    [
-    "请运维组书面确认，现有算法没有错误",
-    "Ask the operations team to confirm in writing that its method is correct",
-    "运维组算的可能没有错，错在衡量的对象。书面确认来自被考核的一方，证据也较弱。",
-    "The arithmetic may be fine while the thing being measured is wrong. A confirmation from the team under review is also weak evidence."
+    "请运维组书面确认，填写的时间没有错误",
+    "Ask the operations team to confirm in writing that its entries are correct",
+    "书面确认可以明确由谁负责。它来自被考核的一方，没有原始记录支持，证明力较弱。",
+    "A written confirmation makes clear who is responsible. It comes from the team under review, has no source records behind it and is weak evidence."
    ],
    [
-    "向加盟店发问卷，用满意度代替可用率",
-    "Survey the restaurants and use satisfaction in place of availability",
-    "问卷能补充使用者的感受，但受记忆和情绪影响，得不出停顿的时间和次数。",
-    "A survey adds the users' view. It is affected by memory and mood and cannot establish how long or how often ordering failed."
+    "向加盟店发问卷，以平均答案代替报告数字",
+    "Survey the restaurants and use their average answer in place of the report",
+    "问卷能补充使用者的感受，但受记忆和情绪影响，问不出每次故障准确的起止时间。",
+    "A survey adds the users' view. It is affected by memory and mood and cannot establish exactly when each failure began and ended."
    ],
    [
-    "把可用率目标提高到 99.99%，再观察一季",
-    "Raise the availability target to 99.99% and watch for a quarter",
-    "目标再高，仍以服务器状态计算，接单失灵还是不会反映在数字里。",
-    "However high the target, a figure based on server status would still miss failures in ordering."
+    "把修复目标缩短到 10 分钟，再观察一季度",
+    "Cut the repair target to 10 minutes and watch for a quarter",
+    "目标再严，时间仍由运维组自己填写，数字照样不可靠。压力加大，还可能使人少报。",
+    "However strict the target, the team would still enter its own times, so the figures would stay unreliable. More pressure might even lead to underreporting."
    ]
   ],
   "refs": [

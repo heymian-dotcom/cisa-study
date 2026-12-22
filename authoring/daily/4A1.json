@@ -61,9 +61,9 @@
     "The firmware version is stored in the device and does not change when power is off. It can be read again at any time."
    ],
    [
-    "备份库中上周的整机映像",
+    "备份库中上周的整机镜像",
     "Last week’s full server image in the backup library",
-    "备份映像不在这台服务器上，关机不会影响它。日后可以用它比较哪些内容被改动。",
+    "备份镜像不在这台服务器上，关机不会影响它。日后可以用它比较哪些内容被改动。",
     "The image is not on this server, so shutdown does not affect it. It can be used later to see what has changed."
    ]
   ],
@@ -100,7 +100,7 @@
    [
     "能查询并导出赔付明细的财务账户",
     "Finance accounts that can view and export payout details",
-    "查询和导出带来资料外泄的风险，但不能改变赔付金额。",
+    "查询和导出带来数据泄露的风险，但不能改变赔付金额。",
     "Viewing and exporting raises the risk of a data leak, but it does not allow a payout amount to be changed."
    ]
   ],
@@ -125,7 +125,7 @@
    [
     "把工具移除，损坏记录留待厂商处理",
     "Remove the tool and leave corrupted records to the vendor",
-    "没有业务需要时应移除这类工具。这里每月都要用，移除会令账单延误。",
+    "没有业务需要时应移除这类工具。这里每月都要用，移除会使账单延误。",
     "Such tools should be removed when there is no need for them. Here they are used every month, and removal would delay billing."
    ],
    [
@@ -381,7 +381,7 @@
    [
     "把定期检查的次数增加到每月",
     "Increase the regular inspections to once a month",
-    "已达到厂商建议的周期，没有迹象显示要更频繁。增加次数会令停机更多。",
+    "已达到厂商建议的周期，没有迹象显示要更频繁。增加次数会使停机更多。",
     "The vendor’s interval is already met and nothing suggests that more is needed. More inspections would mean more downtime."
    ],
    [

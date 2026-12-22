@@ -7,7 +7,7 @@
   "en": "A bank is incorporated locally, serves only local customers and stores its data in a local data center. Which fact MOST requires it to assess rules on cross-border data?",
   "opts": [
    [
-    "境外的外包团队可以远程查看客户资料",
+    "境外的外包团队可以远程查看客户数据",
     "An outsourced team abroad can view customer data remotely",
     "数据存放在本地，但境外人员能看到，在许多地方已经算向境外提供。看谁能接触数据，比看服务器在哪里更可靠。",
     "The data stay in local storage, yet people abroad can see them, which many jurisdictions treat as a transfer. Who can reach the data matters more than where the server stands."
@@ -15,19 +15,19 @@
    [
     "银行的部分股份由外国投资基金持有",
     "Foreign investment funds hold part of the bank’s shares",
-    "外资股东可能带来持股申报的要求，但股东身份并不等于能取得客户资料。",
+    "外资股东可能带来持股申报的要求，但股东身份并不等于能取得客户数据。",
     "Foreign shareholders may trigger ownership filings, but holding shares does not give access to customer data."
    ],
    [
     "核心系统的软件由外国供应商开发",
     "The core system was developed by a foreign software vendor",
-    "要留意许可和供应风险。供应商若没有接触数据的途径，便不涉及跨境提供资料。",
+    "要留意许可和供应风险。供应商若没有接触数据的途径，便不涉及跨境提供数据。",
     "Licensing and supply risk deserve attention. Unless the vendor can reach the data, no data cross a border."
    ],
    [
     "客户出国时会使用银行的手机应用",
     "Customers use the bank’s mobile app while traveling abroad",
-    "客户在境外查看自己的资料，通常不是银行把资料交给境外的第三方。",
+    "客户在境外查看自己的数据，通常不是银行把数据交给境外的第三方。",
     "Customers looking at their own data abroad does not normally mean that the bank has given data to a third party there."
    ]
   ],
@@ -95,7 +95,7 @@
    [
     "牌照条件",
     "A license condition",
-    "牌照条件由监管机构订明，违反会影响经营资格。这里的承诺只向客户作出。",
+    "牌照条件由监管机构规定，违反会影响经营资格。这里的承诺只向客户作出。",
     "License conditions are set by a regulator and affect the right to operate. Here the promise was made only to a customer."
    ],
    [
@@ -113,7 +113,7 @@
   "o": "b",
   "d": 1,
   "l": 2,
-  "zh": "连锁餐厅的收银系统没有达到支付卡行业数据安全标准（PCI DSS）的要求，目前没有发生资料外泄。谁最可能直接追究餐厅的责任？",
+  "zh": "连锁餐厅的收银系统没有达到支付卡行业数据安全标准（PCI DSS）的要求，现时没有发生数据泄露。谁最可能直接追究餐厅的责任？",
   "en": "The checkout systems of a restaurant chain do not meet the Payment Card Industry Data Security Standard (PCI DSS). No data have been leaked so far. Who is MOST likely to hold the chain to account directly?",
   "opts": [
    [
@@ -129,9 +129,9 @@
     "This body is responsible for the content of the standard. Enforcement is left to the card brands and acquiring banks."
    ],
    [
-    "负责个人资料保护的政府监管机构",
+    "负责个人信息保护的政府监管机构",
     "The government regulator for personal data protection",
-    "个人资料外泄或违反隐私法时，监管机构才会直接介入，这里没有外泄。",
+    "个人信息泄露或违反隐私法时，监管机构才会直接介入，这里没有泄露。",
     "This regulator acts on violations of privacy law or leaks of personal data. No leak has occurred here."
    ],
    [
@@ -153,28 +153,28 @@
   "en": "After its patient record system passes an annual compliance inspection, a hospital’s management cancels the risk assessment of network-connected medical devices, saying that the inspection is enough. What is the GREATEST concern?",
   "opts": [
    [
-    "医疗设备的风险因此没有人评估",
-    "The risks of the medical devices are left unassessed",
-    "检查只涵盖病历系统，结论不能延伸到医疗设备。设备直接影响病人安全，取消评估令重大风险无人察觉。",
-    "The inspection covered only the record system, so its result says nothing about the devices. They directly affect patient safety, and canceling the assessment leaves a major risk unseen."
+    "合规检查只看最低要求，不能代替风险评估",
+    "Passing a compliance inspection does not replace a risk assessment",
+    "检查只证明病历系统当时达到最低要求，说明不了医疗设备面对什么威胁。即使明年把设备也列入检查，得到的仍是最低要求，设备出事会直接影响病人安全，所以要先评估风险。",
+    "The inspection shows only that the record system met minimum requirements at the time. It says nothing about threats to the devices, which directly affect patient safety. Even if they were inspected next year, the result would again cover only the minimum."
    ],
    [
-    "年度检查的频率不足以保护病历",
-    "An annual inspection is too infrequent to protect patient records",
-    "检查频率可以讨论，但病历系统至少有检查，医疗设备完全没有。",
-    "Frequency is open to debate, but the record system is at least inspected. The devices receive no review whatever."
+    "医疗设备没有列入明年合规检查的范围",
+    "The medical devices are not on the list for next year’s inspection",
+    "列入检查可以确认设备达到最低要求。但检查按固定条文进行，找不出医院自己特有的风险，也要等到明年才做。",
+    "Listing them would confirm that they meet minimum requirements. An inspection follows fixed rules, though, so it would miss risks particular to this hospital, and it is a year away."
    ],
    [
-    "检查人员可能不熟悉医院的运作",
-    "The inspectors may not be familiar with how hospitals work",
-    "这会影响检查质量，但没有事实显示检查人员能力不足。",
-    "That would affect the quality of the inspection, but nothing suggests that the inspectors lacked knowledge."
+    "年度合规检查的频率不足以保护病历系统",
+    "An annual inspection is too infrequent to protect the record system",
+    "频率可以讨论，但多查几次也只是反复确认最低要求，而且对象仍是病历系统，医疗设备照样没有人评估。",
+    "Frequency is open to debate. More inspections would only confirm the minimum again, and they would still look at the record system and leave the devices out."
    ],
    [
-    "管理层没有公布病历系统的检查结果",
-    "Management has not published the results of the inspection",
-    "公布结果涉及透明度，对设备会不会出事没有帮助。",
-    "Publishing results is about transparency and does nothing to reduce the risk of device failure or attack."
+    "检查人员未必熟悉医院的设备和日常运作",
+    "The inspectors may not know the hospital’s devices and daily operations",
+    "这会影响检查质量，但没有事实显示检查人员能力不足。即使换成更熟悉医院的人，检查也不等于风险评估。",
+    "That would affect the quality of the inspection, but nothing suggests that the inspectors lacked knowledge. Even with better informed inspectors, an inspection is not a risk assessment."
    ]
   ],
   "refs": [
@@ -192,7 +192,7 @@
    [
     "按入侵风险延长保存期，并确认符合隐私规定",
     "Extend retention to match the risk, within the limits of privacy rules",
-    "法规只定下限。公司自己的经验显示 6 个月不够调查使用，应按风险延长，同时避免超期保存个人资料。",
+    "法规只定下限。公司自己的经验显示 6 个月不够调查使用，应按风险延长，同时避免超期保存个人信息。",
     "The regulation sets only a minimum. The company’s own experience shows that six months is too short for investigations, so retention should follow the risk without keeping personal data too long."
    ],
    [
@@ -204,7 +204,7 @@
    [
     "永久保存所有日志，以应付将来的任何调查",
     "Keep all logs permanently in case of any future investigation",
-    "永久保存成本高，也可能违反个人资料的保存期限，超出风险所需。",
+    "永久保存成本高，也可能违反个人信息的保存期限，超出风险所需。",
     "Permanent storage is costly, goes beyond what the risk calls for and may breach limits on keeping personal data."
    ],
    [
@@ -229,17 +229,17 @@
    [
     "机构仍须负责，但可以按合同向对方追偿",
     "The charity remains responsible but may claim against the company",
-    "捐款人把资料交给慈善机构，由机构选择和监督服务商。外包转移了工作和部分费用风险，没有转移对捐款人的责任。",
+    "捐款人把个人信息交给慈善机构，由机构选择和监督服务商。外包转移了工作和部分费用风险，没有转移对捐款人的责任。",
     "Donors entrusted their data to the charity, which chose and supervised the provider. Outsourcing passes on the work and some of the cost, not the duty to donors."
    ],
    [
     "责任已经随名单和工作转给邮寄公司",
     "Responsibility passed to the company along with the list",
-    "把工作和资料交出去，监管机构仍会追问机构怎样选择和监督服务商。",
+    "把工作和数据交出去，监管机构仍会追问机构怎样选择和监督服务商。",
     "Regulators will still ask how the charity selected and supervised the provider after handing over the work and the data."
    ],
    [
-    "只要签有保密协议，机构便无须负责",
+    "只要签了保密协议，机构就不用负责",
     "The charity is not responsible if a confidentiality agreement was signed",
     "保密协议约束邮寄公司，也有助于追偿，但不能免去机构自身的义务。",
     "Such an agreement binds the company and supports a claim, but it does not release the charity from its own duties."
@@ -247,7 +247,7 @@
    [
     "邮寄公司规模较大，应由其承担主要责任",
     "The company is larger and should bear most of the responsibility",
-    "责任取决于谁收集资料和决定用途，不看哪一方规模较大。",
+    "责任取决于谁收集数据和决定用途，不看哪一方规模较大。",
     "Responsibility depends on who collected the data and decided how to use them, not on which party is larger."
    ]
   ],
@@ -259,7 +259,7 @@
   "o": "d",
   "d": 5,
   "l": 2,
-  "zh": "法规要求保险公司得知客户资料外泄后尽快上报。其呼叫中心服务商发生外泄，五周后才告诉保险公司。哪项合同条款最能避免这种情况？",
+  "zh": "法规要求保险公司得知客户数据泄露后尽快上报。其呼叫中心服务商发生泄露，五周后才告诉保险公司。哪项合同条款最能避免这种情况？",
   "en": "Regulations require an insurer to report a leak of customer data promptly. Its call center provider suffered a leak but told the insurer only five weeks later. Which contract clause would BEST have prevented this?",
   "opts": [
    [
@@ -271,19 +271,19 @@
    [
     "规定保险公司可以审计服务商",
     "The insurer’s right to audit the provider",
-    "审计权有助于检查控制，但审计定期进行，不能保证外泄发生后立刻得知。",
+    "审计权有助于检查控制，但审计定期进行，不能保证泄露发生后立刻得知。",
     "The right to audit helps in checking controls, but audits are periodic and do not ensure immediate news of a leak."
    ],
    [
-    "规定服务商赔偿外泄造成的损失",
+    "规定服务商赔偿泄露造成的损失",
     "Compensation by the provider for losses from leaks",
-    "赔偿条款在事后分担费用，不会令服务商更早通报。",
+    "赔偿条款在事后分担费用，不会让服务商更早通报。",
     "Compensation shares the cost afterward. It does not make the provider report any sooner."
    ],
    [
-    "规定客户资料只能存放在本地",
+    "规定客户数据只能存放在本地",
     "A requirement to store customer data only in the local market",
-    "限制存放地点能处理跨境问题，与外泄后何时通知没有关系。",
+    "限制存放地点能处理跨境问题，与泄露后何时通知没有关系。",
     "Limiting the storage location addresses cross-border issues and has nothing to do with when a leak is reported."
    ]
   ],
@@ -342,13 +342,13 @@
     "So far this is only a suspicion. Establishing the data, dates and consent gives management and legal counsel a basis for deciding whether a breach occurred and must be reported."
    ],
    [
-    "向个人资料保护监管机构通报这项违规",
+    "向个人信息保护监管机构通报这项违规",
     "Report the violation to the personal data protection regulator",
     "是否对外上报由公司按法律决定，事实未清之前由审计师通报并不恰当。",
     "The company decides under the law whether to report externally. A report from the auditor before the facts are clear would be improper."
    ],
    [
-    "通知受影响的客户，提醒其位置已经外泄",
+    "通知受影响的客户，提醒其位置数据已经泄露",
     "Notify the affected customers that their location was disclosed",
     "通知客户是公司的决定，通常在确认事实并取得法律意见以后进行。",
     "Notifying customers is a decision for the company, normally taken after the facts are confirmed and legal advice obtained."

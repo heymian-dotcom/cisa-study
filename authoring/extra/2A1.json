@@ -9,7 +9,7 @@
    [
     "已经签署的客户和供应商合同",
     "Signed contracts with customers and suppliers",
-    "合同一经签署便有约束力，当中可能写明加密、认证或通报时限。最佳做法指南再有权威，公司没有承诺采用，就不是必须遵守的要求。",
+    "合同一经签署便有约束力，其中可能写明加密、认证或通报时限。最佳做法指南再有权威，公司没有承诺采用，就不是必须遵守的要求。",
     "A signed contract is binding and may set terms on encryption, certification or incident notice. However respected a best practice guide is, it does not bind a company that never committed to it."
    ],
    [
@@ -45,7 +45,7 @@
    [
     "查明有没有合同或监管机构要求持证",
     "Find out whether any contract or regulator requires the certificate",
-    "自愿标准写进合同或监管要求后，就成为义务。先查清这一点，管理层才知道停止续证会不会违约，费用高低是其后的考虑。",
+    "自愿标准写进合同或监管要求后，就成为义务。先查清这一点，管理层才知道停止续证会不会违约，费用高低要放在这之后考虑。",
     "Once a contract or regulator calls for it, a voluntary standard becomes an obligation. Management needs to know whether a lapse would be a breach before weighing the savings."
    ],
    [
@@ -117,7 +117,7 @@
   "en": "A regulation requires e-wallet companies to have an independent party perform a penetration test each year. One company’s own security team tests monthly and fixes every weakness, but no independent party has ever been used. How should the auditor assess this?",
   "opts": [
    [
-    "内部测试有助安全，但没有满足独立测试的要求",
+    "内部测试有助于安全，但没有满足独立性要求",
     "Internal tests help security, but the independence requirement is not met",
     "安全做得好和符合规定是两件事，要分开评价。规定指明由独立人员执行，次数再多也不能代替，同时应肯定每月测试降低了风险。",
     "Good security and compliance are separate questions. The regulation names an independent party, which no number of internal tests can replace, although the monthly work deserves credit for lowering risk."
@@ -135,7 +135,7 @@
     "Noncompliance does not equal insecurity. Weaknesses are sought and fixed every month, so the missing independent test does not by itself prove that systems are unsafe."
    ],
    [
-    "内部测试效果较好，可以向管理层建议取代规定",
+    "内部测试效果较好，管理层可用它代替独立测试",
     "Internal testing works better, so management may use it in place of the rule",
     "机构可以做得比规定更多，但不能自行取代规定。想用其他方法，要先得到监管机构同意。",
     "A company may do more than a rule demands but cannot swap the rule for something else. Any alternative would need the regulator’s agreement."
@@ -150,11 +150,11 @@
   "o": "e",
   "d": 4,
   "l": 2,
-  "zh": "玩具公司的法律顾问书面认定，手机应用在收集儿童资料之前，必须取得家长同意。审计师接下来最应做什么？",
+  "zh": "玩具公司的法律顾问书面认定，手机应用在收集儿童的个人信息之前，必须取得家长同意。审计师接下来最应做什么？",
   "en": "A toy company’s legal counsel has concluded in writing that its mobile app must obtain a parent’s consent before collecting children’s data. What should the auditor do next?",
   "opts": [
    [
-    "测试应用是否先取得同意才收集资料",
+    "测试应用是否先取得同意才收集数据",
     "Test whether the app obtains consent before it collects data",
     "法律问题已由顾问回答，审计师可以把它用作标准，再查明实际做法有没有达到。重新解释条文并非审计师的工作。",
     "Counsel has answered the legal question, which gives the auditor a criterion. The auditor’s part is to find out whether practice meets it, not to interpret the law again."
@@ -193,17 +193,17 @@
    [
     "公司怎样挑选和持续监督这家服务商",
     "How the company selected the provider and monitors it",
-    "工作外包以后，公司对员工资料仍有责任，要看它有没有做尽职调查、订明要求和定期检查。追讨赔偿是出事以后的补救。",
+    "工作外包以后，公司对员工数据仍有责任，要看它有没有做尽职调查、写明要求和定期检查。追讨赔偿是出事以后的补救。",
     "The company is still responsible for its employees’ data after outsourcing. The audit should look at due diligence, contract terms and regular checks. Claiming compensation is only a remedy after the event."
    ],
    [
     "公司按合同可以向服务商追讨多少赔偿",
     "How much compensation the company can claim under the contract",
-    "赔偿条款能减少财务损失，但不能说明公司有没有尽到保护员工资料的责任。",
+    "赔偿条款能减少财务损失，但不能说明公司有没有尽到保护员工数据的责任。",
     "A compensation clause limits financial loss. It does not show whether the company met its duty to protect employee data."
    ],
    [
-    "服务商有没有足够资金按时缴付罚款",
+    "服务商有没有足够资金按时缴纳罚款",
     "Whether the provider has enough money to pay the penalty on time",
     "财务状况会影响服务能否持续，可以列入监督内容，但它不是数据保护责任的核心。",
     "Financial strength affects whether the service can continue and may be part of monitoring. It is not central to responsibility for data protection."
@@ -228,9 +228,9 @@
   "en": "A licensed lending company has its customer system run by its parent’s data center. There is no service agreement because both belong to the same group. What should the auditor point out?",
   "opts": [
    [
-    "信贷公司仍须负责，应订明要求并持续监督",
+    "信贷公司仍须负责，应写明要求并持续监督",
     "The lender stays responsible and should set and monitor requirements",
-    "牌照和客户都属于信贷公司，集团内部外包一样没有转移责任。没有书面要求，母公司服务欠佳或资料外泄时，便没有依据追究。",
+    "牌照和客户都属于信贷公司，集团内部外包一样没有转移责任。没有书面要求，母公司服务不到位或发生数据泄露时，就没有依据追究。",
     "The license and the customers belong to the lender, and outsourcing within a group transfers no responsibility. Without written requirements, it has no basis to act if service is poor or data leak."
    ],
    [
@@ -242,13 +242,13 @@
    [
     "集团内部共用系统不属外包，风险可以接受",
     "Sharing within a group is not outsourcing, so the risk is acceptable",
-    "工作由另一法律实体执行，风险与外包相似。未经评估就说可以接受，忽略了客户资料的控制。",
+    "工作由另一法律实体执行，风险与外包相似。未经评估就说可以接受，忽略了客户数据的控制。",
     "Another legal entity does the work, so the risk is much like outsourcing. Calling it acceptable without an assessment ignores control over customer data."
    ],
    [
     "信贷公司应收回系统，改由自己的团队运行",
     "The lender should take the system back and run it with its own staff",
-    "使用母公司的数据中心可以是合理的选择。缺少的是协议和监督，补上便可，不一定要收回。",
+    "使用母公司的数据中心可以是合理的选择。缺少的是协议和监督，补上即可，不一定要收回。",
     "Using the parent’s data center can be a sound choice. What is missing is an agreement and monitoring, which can be added without bringing the system back."
    ]
   ],
@@ -267,7 +267,7 @@
    [
     "现在重新评估适用性，并开始差距分析",
     "Reassess applicability now and begin a gap analysis",
-    "92 + 3 × 3 = 101，约三个月后便会达到门槛。适用性随业务改变，提早找出差距，才来得及安排改动，又不会未看清缺口就花钱。",
+    "92 万 + 3 万 × 3 = 101 万，约三个月后就会达到门槛。适用性随业务改变，提早找出差距，才来得及安排改动，也不会没看清缺口就先花钱。",
     "920,000 + 3 × 30,000 = 1,010,000, so the threshold is about three months away. Applicability changes with the business. Finding the gaps early leaves time to act without spending blindly."
    ],
    [

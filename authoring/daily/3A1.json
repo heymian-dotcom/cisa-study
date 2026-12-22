@@ -1,14 +1,436 @@
 [
-{"o": "a", "d": 1, "l": 1, "zh": "一家医院的电子处方项目已上线一年，用药差错却没有像业务论证承诺的那样减少。谁应对收益没有实现负责？", "en": "A hospital's e-prescribing project went live a year ago, but medication errors have not fallen as the business case promised. Who is accountable for the missing benefits?", "opts": [["项目发起人", "Project sponsor", "发起人落实资金并对预期收益负责，这份责任延续到上线以后。项目经理的责任主要是按范围、进度和预算交付系统。", "The sponsor secures the funding and answers for the expected benefits, including after go-live. The project manager's duty is mainly to deliver the system to scope, schedule and budget."], ["项目经理", "Project manager", "项目经理管理日常执行和交付。系统按计划完成后，收益能否实现要看业务方怎样使用。", "The project manager runs daily work and delivery. Once the system is delivered, benefits depend on how the business uses it."], ["项目管理办公室", "Project management office", "项目管理办公室统一方法、模板和汇报口径，为各项目提供支持，不承担单个项目的收益。", "The PMO sets common methods, templates and reporting rules. It supports projects and does not answer for the benefits of any one of them."], ["开发团队负责人", "Development team leader", "开发团队对程序质量负责，例如修复缺陷。用药差错减少多少，属于业务成果。", "The development team answers for program quality, such as fixing defects. How far medication errors fall is a business result."]], "refs": ["COBIT"]},
-{"o": "a", "d": 1, "l": 2, "zh": "物流公司的运输调度项目设有指导委员会，六名成员全部来自 IT 部门。审计师最应关注哪项风险？", "en": "The steering committee for a logistics company's dispatch project has six members, all from the IT department. Which risk should concern the auditor MOST?", "opts": [["重大取舍缺少业务方的判断", "Major trade-offs are made without business judgment", "指导委员会要在方向、范围和资金之间取舍。没有业务和财务负责人参加，系统可能技术上成功，却不符合调度工作的需要，也难以争取业务资源。", "The committee weighs direction, scope and money. Without business and finance leaders, the system may work technically but miss what dispatchers need, and business resources will be hard to obtain."], ["技术方案没有得到充分的讨论", "Technical options do not receive enough discussion", "成员都来自 IT 部门，技术讨论通常较充分，欠缺的是业务角度。", "With members drawn entirely from IT, technical matters are likely to be well discussed. The business view is what is missing."], ["日常任务没有人负责分配和跟进", "Nobody is assigning and following up daily tasks", "日常分工和跟进是项目经理的职责，不取决于指导委员会由谁组成。", "Assigning and tracking daily work is the project manager's job and does not depend on who sits on the committee."], ["项目文档没有采用统一的模板", "Project documents do not follow a common template", "统一模板通常由项目管理办公室负责，对项目能否满足业务的影响也较小。", "Common templates are usually the PMO's concern and have far less bearing on whether the project serves the business."]], "refs": ["COBIT"]},
-{"o": "a", "d": 2, "l": 1, "zh": "一所大学采用职能型组织，招生系统项目的成员仍由各部门主管分派工作和考核。这对项目经理最直接的影响是什么？", "en": "A university uses a functional organization. Members of its admissions system project still get their assignments and appraisals from department heads. What is the most direct effect on the project manager?", "opts": [["调配人手要靠部门主管配合", "Staffing depends on cooperation from department heads", "职能型组织中，成员归部门主管管理，项目经理主要起协调作用。要争取人手，只能与部门主管商量或上报。", "In a functional organization, staff belong to department heads and the project manager mostly coordinates. Getting people means negotiating with those heads or escalating."], ["可以自行决定项目成员的去留", "The project manager can decide who joins or leaves", "这是项目型组织的特点，那里的成员由项目经理直接管理。", "This describes a projectized organization, where the project manager manages the members directly."], ["与部门主管享有同等的管理权", "Authority over staff is shared equally with department heads", "双方分享权力是矩阵型组织的特点，这里的分工和考核都归部门主管。", "Shared authority describes a matrix organization. Here both assignments and appraisals rest with the department heads."], ["由项目经理承担成员的年度考核", "The project manager takes over members' annual appraisals", "情境已说明考核由部门主管负责。只有成员归项目经理管理时，才由项目经理主持考核。", "The appraisals stay with department heads here. A project manager conducts them only when the staff report to the project."]], "refs": ["COBIT"]},
-{"o": "a", "d": 2, "l": 3, "zh": "港口公司采用矩阵型组织。两个月内，运营主管三次临时调走同一名测试人员，闸口系统的测试一再中断。哪项做法最能减少这类冲突？", "en": "A port operator uses a matrix organization. In two months the operations manager has pulled the same tester off the gate system project three times, interrupting the tests. Which measure would BEST reduce such conflicts?", "opts": [["双方事先约定优先次序和争议裁决人", "Agree in advance on priorities and who settles disputes", "矩阵型组织由双方共同管理人手，冲突来自没有约定谁优先。事先说清次序和裁决人，运营和项目都能照此安排，不必每次临时争夺。", "A matrix shares authority over staff, and the conflict arises because nobody has settled whose work comes first. Fixing priorities and a decision maker lets both sides plan instead of competing each time."], ["把测试安排到运营较空闲的季节", "Move the testing to a quieter season for operations", "避开繁忙时段只能缓解一时，还会推迟完工。主管仍可随时把人调走。", "Avoiding the busy period gives temporary relief and delays completion. The manager could still withdraw the tester at any time."], ["由项目经理单独指挥全部成员", "Give the project manager sole control of team members", "这等于改成项目型组织。运营部门仍要用这名员工，单方面收走权力很难执行。", "That would turn the matrix into a projectized organization. Operations still needs this person, so a one-sided transfer of authority would be hard to enforce."], ["每次调走人员后由项目经理上报", "Have the project manager report each withdrawal afterward", "事后上报能留下记录，让管理层知道问题，但测试已经中断。", "Reporting afterward leaves a record and informs management, but by then the testing has already been interrupted."]], "refs": ["COBIT"]},
-{"o": "b", "d": 3, "l": 2, "zh": "保险公司的理赔项目先做 3 周需求，然后开发（8 周）与数据清理（6 周）同时进行，两者都完成后测试 4 周。若数据清理多用 3 周，完工会推迟多久？", "en": "An insurer's claims project starts with 3 weeks of requirements. Development (8 weeks) and data cleansing (6 weeks) then run side by side, and 4 weeks of testing follow once both are done. If cleansing takes 3 weeks longer, how much later will the project finish?", "opts": [["1 周", "1 week", "原来最长的路径是 3 + 8 + 4 = 15 周，数据清理有 2 周时差。清理变成 9 周后，路径为 3 + 9 + 4 = 16 周，比原来多 1 周。", "The longest path was 3 + 8 + 4 = 15 weeks, which gave cleansing 2 weeks of slack. With 9 weeks of cleansing the path becomes 3 + 9 + 4 = 16 weeks, one week more."], ["不会推迟", "No delay", "数据清理原来不在关键路径上，延误不超过 2 周才不影响完工。这里多用 3 周，已超出时差。", "Cleansing was not on the critical path, so a slip of up to 2 weeks would not matter. Three weeks exceeds that slack."], ["2 周", "2 weeks", "2 周是数据清理原有的时差，即能够吸收的延误，不是完工推迟的时间。", "Two weeks is the slack cleansing had to begin with. It is the delay that can be absorbed, not the delay to completion."], ["3 周", "3 weeks", "把延误全部加到总工期，只适用于关键路径上的工作。这里有 2 周被时差吸收了。", "Adding the full slip to the total applies only to tasks on the critical path. Here 2 of the 3 weeks are absorbed by slack."]], "refs": ["SDLC"]},
-{"o": "b", "d": 3, "l": 3, "zh": "游戏工作室增加人手，把关键路径上的美术制作如期缩短了 5 周，整个项目却只提早 2 周完成。最合理的解释是什么？", "en": "A game studio added staff and shortened art production, a task on the critical path, by 5 weeks as intended. The whole project finished only 2 weeks earlier. What is the BEST explanation?", "opts": [["另一条路径成为新的关键路径", "Another path became the critical path", "原来的关键路径缩短后，总工期改由另一条路径决定。两条路径原来只差 2 周，超出 2 周的压缩不再起作用。每次压缩后都要重新计算。", "Once the original critical path was shortened, another path set the total duration. The two differed by only 2 weeks, so any further shortening had no effect. The path must be recalculated each time."], ["美术制作原来就有较多的时差", "Art production already had plenty of slack", "有时差的工作缩短后，完工日期不会提前。项目提早了 2 周，说明美术制作原来确实在关键路径上。", "Shortening a task that has slack does not bring the finish date forward. The 2-week gain shows that the task really was on the critical path."], ["增加人手令沟通时间明显变长", "Extra staff greatly increased communication time", "加人确实可能降低效率，但美术制作已如期缩短 5 周，这不能解释其余的差距。", "Adding people can reduce efficiency, but art production was shortened by the full 5 weeks, so this does not explain the gap."], ["项目的工作没有分解到足够细", "The work was not broken down finely enough", "分解不够细会令估算不准。这里的缩短已按计划实现，差距来自各路径之间的关系。", "Coarse breakdown makes estimates unreliable. Here the planned reduction was achieved, and the gap comes from how the paths relate."]], "refs": ["SDLC"]},
-{"o": "c", "d": 4, "l": 2, "zh": "电力公司正在更换智能电表。第六个月末，计划价值是 500 万元，挣值是 450 万元，实际成本是 400 万元。项目处于什么状态？", "en": "A power utility is installing smart meters. At the end of month six, planned value is $5 million, earned value is 4.5 million and actual cost is 4 million. What is the status of the project?", "opts": [["进度落后，成本节省", "Behind schedule and under budget", "SPI 是 450 ÷ 500 = 0.9，低于 1，表示落后。CPI 是 450 ÷ 400 = 1.125，高于 1，表示已完成的工作花费低于预算。", "SPI is 4.5 ÷ 5 = 0.9, below 1, so the project is late. CPI is 4.5 ÷ 4 = 1.125, above 1, so the finished work cost less than budgeted."], ["进度超前，成本节省", "Ahead of schedule and under budget", "成本判断正确，但挣值低于计划价值，说明完成的工作比计划少。", "The cost reading is right, but earned value is below planned value, so less work is finished than planned."], ["进度落后，成本超支", "Behind schedule and over budget", "进度判断正确，但实际成本低于挣值，已完成的工作并没有超支。", "The schedule reading is right, but actual cost is below earned value, so the finished work has not overspent."], ["进度超前，成本超支", "Ahead of schedule and over budget", "两项都看反了，通常是把比率的分子和分母颠倒。两个指数都应以挣值作分子。", "Both readings are reversed, usually because the ratios were inverted. Earned value belongs on top in both indexes."]], "refs": ["SDLC"]},
-{"o": "c", "d": 4, "l": 2, "zh": "工厂的生产管理系统项目连续三个月报告“完成 90%”。审计师要核实实际进度，哪项证据最可靠？", "en": "A factory's production management system project has been reported as “90% complete” for three months in a row. Which evidence is MOST reliable for verifying actual progress?", "opts": [["已验收的成果与原定计划的对照", "Accepted deliverables compared with the plan", "已验收的成果表明工作确实完成，再按计划折算，就能看出真正的进度。这比付款和工时更直接，因为钱和时间可以花掉而工作没有做完。", "Accepted deliverables show that work is really finished, and comparing them with the plan reveals true progress. Payments and hours are weaker because both can be used up while work remains undone."], ["项目经理签署的最新进度说明", "The latest progress statement signed by the project manager", "这仍是被审计方的陈述，与反复报告“90%”的来源相同，不能互相印证。", "This is still a representation from the party being audited, the same source that keeps reporting 90%, so it corroborates nothing."], ["财务部门保存的累计付款记录", "Cumulative payment records kept by finance", "付款记录可靠，但只说明花了多少钱，不能说明完成了多少工作。", "Payment records are reliable, but they show how much has been spent and not how much work is finished."], ["项目成员填报的累计工作时数", "Cumulative working hours reported by team members", "工时说明投入了多少人力，可用来分析成本，不能证明成果已经完成。", "Hours show how much effort was put in and help with cost analysis. They do not prove that deliverables are complete."]], "refs": ["ITAF1205"]},
-{"o": "c", "d": 5, "l": 1, "zh": "酒店集团开发预订应用时，前台员工常在聊天群里提出新要求，开发人员随手加上。三个月后，完工日期已推迟六周。哪项控制最能防止情况恶化？", "en": "While a hotel group builds a booking app, front desk staff keep asking for extras in a group chat and developers simply add them. After three months the finish date has slipped by six weeks. Which control would BEST keep this from getting worse?", "opts": [["新要求先评估影响再报请批准", "Assess each request and seek approval before building it", "范围蔓延的原因是要求没有经过评估和批准。先看成本、进度和风险，再由有权的人决定，合理的要求仍可加入，计划也会同步更新。", "Scope creep happens because nobody assesses or approves requests. Weighing cost, schedule and risk before someone with authority decides still lets worthwhile requests in, and the plan is updated to match."], ["增加开发人手来完成新的要求", "Hire more developers to keep up with the requests", "加人可以多做一些工作，但要求仍会无限增加，成本也会随之上升。", "More people can handle more work, but requests would keep growing and cost would rise with them."], ["在每周例会上通报已加的功能", "Report the added features at each weekly meeting", "通报能让大家知情，但功能已经做完，没有人事先判断是否值得。", "Reporting keeps people informed, but the features are already built and nobody has judged beforehand whether they were worthwhile."], ["需求确定以后不再接受新的改动", "Accept no further changes once requirements are set", "完全不接受改动可能令系统不合用。需要的是受控的变更，不是禁止变更。", "Refusing everything could leave the system unfit for use. The aim is to control changes, not to ban them."]], "refs": ["SDLC", "COBIT"]},
-{"o": "b", "d": 5, "l": 3, "zh": "市政府的许可证系统临近上线，项目组才发现培训 400 名窗口人员既没有排进进度，也没有预算。需求自批准后没有改动。这最能说明什么？", "en": "A city's permit system is close to go-live when the team finds that training for 400 counter staff was never scheduled or budgeted. Requirements have not changed since approval. What does this BEST indicate?", "opts": [["工作分解结构漏掉了必要的工作", "The work breakdown structure left out necessary work", "进度和预算都根据工作分解结构编制。培训一开始没有列入，后面的计划自然也没有。需求没有改动，所以不是后来新增的范围。", "Both the schedule and the budget are built from the WBS. Training was never listed, so it is missing from everything that followed. Requirements have not changed, so this is not added scope."], ["需求陆续增加造成了范围蔓延", "A steady growth in requirements caused scope creep", "范围蔓延是指批准后不断加入新要求。这里需求没有变，培训从一开始就应列入。", "Scope creep means new requirements keep arriving after approval. Nothing was added here, and training should have been listed from the start."], ["关键路径上的工期计算出现错误", "Task durations on the critical path were miscalculated", "计算错误会令已列出的工作日期不准，不会令一项工作完全没有出现。", "A calculation error makes the dates of listed tasks wrong. It does not make a whole task disappear from the plan."], ["变更申请的审批时间拖得太长", "Approval of change requests took much too long", "审批太慢会耽误已提出的变更。没有证据显示曾有人提出培训这项变更。", "Slow approval holds up changes that were requested. Nothing suggests that anyone submitted a request about training."]], "refs": ["SDLC"]},
-{"o": "d", "d": 6, "l": 2, "zh": "一家银行正在更换核心系统，项目经理邀请内部审计师加入指导委员会，并对重大变更投票。审计师怎样回应最合适？", "en": "A bank is replacing its core system. The project manager invites an internal auditor to join the steering committee and vote on major changes. What is the MOST appropriate response?", "opts": [["列席会议提供意见，但不投票", "Attend and advise, but do not vote", "列席能让审计师及早指出控制缺口。不投票就没有参与项目决定，日后仍可客观地审计这个系统。", "Attending lets the auditor point out control gaps early. Without a vote the auditor takes no part in project decisions and can still audit the system objectively."], ["参加投票，并在报告中披露", "Vote, and disclose this in the audit report", "披露只让读者知道有这种情况。审计师仍会评价自己参与过的决定。", "Disclosure only tells readers about the situation. The auditor would still be judging decisions in which the auditor took part."], ["只对涉及控制的议题投票", "Vote only on matters that involve controls", "控制正是审计师日后要评价的内容，对它投票反而更直接地损害客观性。", "Controls are exactly what the auditor will evaluate later, so voting on them impairs objectivity even more directly."], ["上线以前不出席项目组的会议", "Stay away from project meetings until go-live", "完全不参与能避免角色冲突，但会错过在设计阶段提出控制建议的机会，那时修改最便宜。", "Staying away avoids a role conflict but gives up the chance to recommend controls during design, when changes are cheapest."]], "refs": ["ITAF1003"]},
-{"o": "d", "d": 6, "l": 3, "zh": "航空公司的会员系统三周后上线。审计师发现积分调整不需要任何人批准，项目经理提议留到上线后的审计再谈。审计师最应怎样做？", "en": "An airline's loyalty system goes live in three weeks. The auditor finds that point adjustments need no approval, and the project manager suggests leaving this to the audit after go-live. What should the auditor do?", "opts": [["现在就向指导委员会说明缺口和影响", "Explain the gap and its impact to the steering committee now", "及时上报，让有权的人在上线前决定修正、延期或接受风险。审计师提供事实和建议，没有代替管理层作决定。", "Prompt escalation lets those with authority decide before go-live whether to fix the gap, delay or accept the risk. The auditor supplies facts and advice without making management's decision."], ["替项目组设计并设置积分审批流程", "Design and configure the approval process for the project team", "这能很快补上缺口，但审计师亲自设计控制，日后就不能客观地评价它。", "This would close the gap quickly, but an auditor who designs a control cannot later evaluate it objectively."], ["同意延后处理，在上线审计时正式报告", "Agree to wait and report it formally in the later audit", "上线后虚假的积分调整可能已经发生，修改程序的费用也更高。", "False adjustments could occur as soon as the system is live, and changing the program would cost more by then."], ["直接要求技术人员停止上线的准备工作", "Tell technical staff directly to stop preparing for go-live", "是否停止上线由指导委员会或业务负责人决定，审计师没有这项权限。", "Whether to stop go-live is for the steering committee or the business owner to decide. The auditor has no authority to order it."]], "refs": ["ITAF1003", "ITAF1401"]}
+ {
+  "o": "a",
+  "d": 1,
+  "l": 1,
+  "zh": "一家医院的电子处方项目已上线一年，用药差错却没有像业务论证承诺的那样减少。谁应对收益没有实现负责？",
+  "en": "A hospital's e-prescribing project went live a year ago, but medication errors have not fallen as the business case promised. Who is accountable for the missing benefits?",
+  "opts": [
+   [
+    "项目发起人",
+    "Project sponsor",
+    "发起人落实资金并对预期收益负责，这份责任延续到上线以后。项目经理的责任主要是按范围、进度和预算交付系统。",
+    "The sponsor secures the funding and answers for the expected benefits, including after go-live. The project manager's duty is mainly to deliver the system to scope, schedule and budget."
+   ],
+   [
+    "项目经理",
+    "Project manager",
+    "项目经理管理日常执行和交付。系统按计划完成后，收益能否实现要看业务方怎样使用。",
+    "The project manager runs daily work and delivery. Once the system is delivered, benefits depend on how the business uses it."
+   ],
+   [
+    "项目管理办公室",
+    "Project management office",
+    "项目管理办公室统一方法、模板和汇报口径，为各项目提供支持，不承担单个项目的收益。",
+    "The PMO sets common methods, templates and reporting rules. It supports projects and does not answer for the benefits of any one of them."
+   ],
+   [
+    "开发团队负责人",
+    "Development team leader",
+    "开发团队对程序质量负责，例如修复缺陷。用药差错减少多少，属于业务成果。",
+    "The development team answers for program quality, such as fixing defects. How far medication errors fall is a business result."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 1,
+  "l": 2,
+  "zh": "物流公司的运输调度项目设有指导委员会，六名成员全部来自 IT 部门。审计师最应关注哪项风险？",
+  "en": "The steering committee for a logistics company's dispatch project has six members, all from the IT department. Which risk should concern the auditor MOST?",
+  "opts": [
+   [
+    "重大取舍缺少业务方的判断",
+    "Major trade-offs are made without business judgment",
+    "指导委员会要在方向、范围和资金之间取舍。没有业务和财务负责人参加，系统可能技术上成功，却不符合调度工作的需要，也难以争取业务资源。",
+    "The committee weighs direction, scope and money. Without business and finance leaders, the system may work technically but miss what dispatchers need, and business resources will be hard to obtain."
+   ],
+   [
+    "技术方案没有得到充分的讨论",
+    "Technical options do not receive enough discussion",
+    "成员都来自 IT 部门，技术讨论通常较充分，欠缺的是业务角度。",
+    "With members drawn entirely from IT, technical matters are likely to be well discussed. The business view is what is missing."
+   ],
+   [
+    "日常任务没有人负责分配和跟进",
+    "Nobody is assigning and following up daily tasks",
+    "日常分工和跟进是项目经理的职责，不取决于指导委员会由谁组成。",
+    "Assigning and tracking daily work is the project manager's job and does not depend on who sits on the committee."
+   ],
+   [
+    "项目文档没有采用统一的模板",
+    "Project documents do not follow a common template",
+    "统一模板通常由项目管理办公室负责，对项目能否满足业务的影响也较小。",
+    "Common templates are usually the PMO's concern and have far less bearing on whether the project serves the business."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 2,
+  "l": 1,
+  "zh": "一所大学采用职能型组织，招生系统项目的成员仍由各部门主管分派工作和考核。这对项目经理最直接的影响是什么？",
+  "en": "A university uses a functional organization. Members of its admissions system project still get their assignments and appraisals from department heads. What is the MOST direct effect on the project manager?",
+  "opts": [
+   [
+    "调配人手要靠部门主管配合",
+    "Staffing depends on cooperation from department heads",
+    "职能型组织中，成员归部门主管管理，项目经理主要起协调作用。要争取人手，只能与部门主管商量或上报。",
+    "In a functional organization, staff belong to department heads and the project manager mostly coordinates. Getting people means negotiating with those heads or escalating."
+   ],
+   [
+    "可以自行决定项目成员的去留",
+    "The project manager can decide who joins or leaves",
+    "这是项目型组织的特点，那里的成员由项目经理直接管理。",
+    "This describes a projectized organization, where the project manager manages the members directly."
+   ],
+   [
+    "与部门主管享有同等的管理权",
+    "Authority over staff is shared equally with department heads",
+    "双方分享权力是矩阵型组织的特点，这里的分工和考核都归部门主管。",
+    "Shared authority describes a matrix organization. Here both assignments and appraisals rest with the department heads."
+   ],
+   [
+    "由项目经理承担成员的年度考核",
+    "The project manager takes over members' annual appraisals",
+    "情境已说明考核由部门主管负责。只有成员归项目经理管理时，才由项目经理主持考核。",
+    "The appraisals stay with department heads here. A project manager conducts them only when the staff report to the project."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 2,
+  "l": 3,
+  "zh": "港口公司采用矩阵型组织。两个月内，运营主管三次临时调走同一名测试人员，闸口系统的测试一再中断。哪项做法最能减少这类冲突？",
+  "en": "A port operator uses a matrix organization. In two months the operations manager has pulled the same tester off the gate system project three times, interrupting the tests. Which measure would BEST reduce such conflicts?",
+  "opts": [
+   [
+    "双方事先约定优先次序和争议裁决人",
+    "Agree in advance on priorities and who settles disputes",
+    "矩阵型组织由双方共同管理人手，冲突来自没有约定谁优先。事先说清次序和裁决人，运营和项目都能照此安排，不必每次临时争夺。",
+    "A matrix shares authority over staff, and the conflict arises because nobody has settled whose work comes first. Fixing priorities and a decision maker lets both sides plan instead of competing each time."
+   ],
+   [
+    "把测试安排到运营较空闲的季节",
+    "Move the testing to a quieter season for operations",
+    "避开繁忙时段只能缓解一时，还会推迟完工。主管仍可随时把人调走。",
+    "Avoiding the busy period gives temporary relief and delays completion. The manager could still withdraw the tester at any time."
+   ],
+   [
+    "由项目经理单独指挥全部成员",
+    "Give the project manager sole control of team members",
+    "这等于改成项目型组织。运营部门仍要用这名员工，单方面收走权力很难执行。",
+    "That would turn the matrix into a projectized organization. Operations still needs this person, so a one-sided transfer of authority would be hard to enforce."
+   ],
+   [
+    "每次调走人员后由项目经理上报",
+    "Have the project manager report each withdrawal afterward",
+    "事后上报能留下记录，让管理层知道问题，但测试已经中断。",
+    "Reporting afterward leaves a record and informs management, but by then the testing has already been interrupted."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 3,
+  "l": 2,
+  "zh": "保险公司的理赔项目先做 3 周需求，然后开发（8 周）与数据清理（6 周）同时进行，两者都完成后测试 4 周。若数据清理多用 3 周，完工会推迟多久？",
+  "en": "An insurer's claims project starts with 3 weeks of requirements. Development (8 weeks) and data cleansing (6 weeks) then run side by side, and 4 weeks of testing follow once both are done. If cleansing takes 3 weeks longer, how much later will the project finish?",
+  "opts": [
+   [
+    "1 周",
+    "1 week",
+    "原来最长的路径是 3 + 8 + 4 = 15 周，数据清理有 2 周时差。清理变成 9 周后，路径为 3 + 9 + 4 = 16 周，比原来多 1 周。",
+    "The longest path was 3 + 8 + 4 = 15 weeks, which gave cleansing 2 weeks of slack. With 9 weeks of cleansing the path becomes 3 + 9 + 4 = 16 weeks, one week more."
+   ],
+   [
+    "不会推迟",
+    "No delay",
+    "数据清理原来不在关键路径上，延误不超过 2 周才不影响完工。这里多用 3 周，已超出时差。",
+    "Cleansing was not on the critical path, so a slip of up to 2 weeks would not matter. Three weeks exceeds that slack."
+   ],
+   [
+    "2 周",
+    "2 weeks",
+    "2 周是数据清理原有的时差，即能够吸收的延误，不是完工推迟的时间。",
+    "Two weeks is the slack cleansing had to begin with. It is the delay that can be absorbed, not the delay to completion."
+   ],
+   [
+    "3 周",
+    "3 weeks",
+    "把延误全部加到总工期，只适用于关键路径上的工作。这里有 2 周被时差吸收了。",
+    "Adding the full slip to the total applies only to tasks on the critical path. Here 2 of the 3 weeks are absorbed by slack."
+   ]
+  ],
+  "refs": [
+   "SDLC"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 3,
+  "l": 3,
+  "zh": "游戏工作室增加人手，把关键路径上的美术制作如期缩短了 5 周，整个项目却只提早 2 周完成。最合理的解释是什么？",
+  "en": "A game studio added staff and shortened art production, a task on the critical path, by 5 weeks as intended. The whole project finished only 2 weeks earlier. What is the BEST explanation?",
+  "opts": [
+   [
+    "另一条路径成为新的关键路径",
+    "Another path became the critical path",
+    "原来的关键路径缩短后，总工期改由另一条路径决定。两条路径原来只差 2 周，超出 2 周的压缩不再起作用。每次压缩后都要重新计算。",
+    "Once the original critical path was shortened, another path set the total duration. The two differed by only 2 weeks, so any further shortening had no effect. The path must be recalculated each time."
+   ],
+   [
+    "美术制作原来就有较多的时差",
+    "Art production already had plenty of slack",
+    "有时差的工作缩短后，完工日期不会提前。项目提早了 2 周，说明美术制作原来确实在关键路径上。",
+    "Shortening a task that has slack does not bring the finish date forward. The 2-week gain shows that the task really was on the critical path."
+   ],
+   [
+    "增加人手使沟通时间明显变长",
+    "Extra staff greatly increased communication time",
+    "加人确实可能降低效率，但美术制作已如期缩短 5 周，这不能解释其余的差距。",
+    "Adding people can reduce efficiency, but art production was shortened by the full 5 weeks, so this does not explain the gap."
+   ],
+   [
+    "项目的工作没有分解到足够细",
+    "The work was not broken down finely enough",
+    "分解不够细会使估算不准。这里的缩短已按计划实现，差距来自各路径之间的关系。",
+    "Coarse breakdown makes estimates unreliable. Here the planned reduction was achieved, and the gap comes from how the paths relate."
+   ]
+  ],
+  "refs": [
+   "SDLC"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 2,
+  "zh": "电力公司正在更换智能电表。第六个月末，计划价值是 500 万元，挣值是 450 万元，实际成本是 400 万元。项目处于什么状态？",
+  "en": "A power utility is installing smart meters. At the end of month six, planned value is $5 million, earned value is $4.5 million and actual cost is $4 million. What is the status of the project?",
+  "opts": [
+   [
+    "进度落后，成本节省",
+    "Behind schedule and under budget",
+    "SPI 是 450 ÷ 500 = 0.9，低于 1，表示落后。CPI 是 450 ÷ 400 = 1.125，高于 1，表示已完成的工作花费低于预算。",
+    "SPI is 4.5 ÷ 5 = 0.9, below 1, so the project is late. CPI is 4.5 ÷ 4 = 1.125, above 1, so the finished work cost less than budgeted."
+   ],
+   [
+    "进度超前，成本节省",
+    "Ahead of schedule and under budget",
+    "成本判断正确，但挣值低于计划价值，说明完成的工作比计划少。",
+    "The cost reading is right, but earned value is below planned value, so less work is finished than planned."
+   ],
+   [
+    "进度落后，成本超支",
+    "Behind schedule and over budget",
+    "进度判断正确，但实际成本低于挣值，已完成的工作并没有超支。",
+    "The schedule reading is right, but actual cost is below earned value, so the finished work has not overspent."
+   ],
+   [
+    "进度超前，成本超支",
+    "Ahead of schedule and over budget",
+    "两项都看反了，通常是把比率的分子和分母颠倒。两个指数都应以挣值作分子。",
+    "Both readings are reversed, usually because the ratios were inverted. Earned value belongs on top in both indexes."
+   ]
+  ],
+  "refs": [
+   "SDLC"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 2,
+  "zh": "工厂的生产管理系统项目连续三个月报告“完成 90%”。审计师要核实实际进度，哪项证据最可靠？",
+  "en": "A factory's production management system project has been reported as “90% complete” for three months in a row. Which evidence is MOST reliable for verifying actual progress?",
+  "opts": [
+   [
+    "已验收的成果与原定计划的对照",
+    "Accepted deliverables compared with the plan",
+    "已验收的成果表明工作确实完成，再按计划折算，就能看出真正的进度。这比付款和工时更直接，因为钱和时间可以花掉而工作没有做完。",
+    "Accepted deliverables show that work is really finished, and comparing them with the plan reveals true progress. Payments and hours are weaker because both can be used up while work remains undone."
+   ],
+   [
+    "项目经理签署的最新进度说明",
+    "The latest progress statement signed by the project manager",
+    "这仍是被审计方的陈述，与反复报告“90%”的来源相同，不能互相印证。",
+    "This is still a representation from the party being audited, the same source that keeps reporting 90%, so it corroborates nothing."
+   ],
+   [
+    "财务部门保存的累计付款记录",
+    "Cumulative payment records kept by finance",
+    "付款记录可靠，但只说明花了多少钱，不能说明完成了多少工作。",
+    "Payment records are reliable, but they show how much has been spent and not how much work is finished."
+   ],
+   [
+    "项目成员填报的累计工作时数",
+    "Cumulative working hours reported by team members",
+    "工时说明投入了多少人力，可用来分析成本，不能证明成果已经完成。",
+    "Hours show how much effort was put in and help with cost analysis. They do not prove that deliverables are complete."
+   ]
+  ],
+  "refs": [
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 5,
+  "l": 1,
+  "zh": "酒店集团开发预订应用时，前台员工常在聊天群里提出新要求，开发人员随手加上。三个月后，完工日期已推迟六周。哪项控制最能防止情况恶化？",
+  "en": "While a hotel group builds a booking app, front desk staff keep asking for extras in a group chat and developers simply add them. After three months the finish date has slipped by six weeks. Which control would BEST keep this from getting worse?",
+  "opts": [
+   [
+    "新要求先评估影响再报请批准",
+    "Assess each request and seek approval before building it",
+    "范围蔓延的原因是要求没有经过评估和批准。先看成本、进度和风险，再由有权的人决定，合理的要求仍可加入，计划也会同步更新。",
+    "Scope creep happens because nobody assesses or approves requests. Weighing cost, schedule and risk before someone with authority decides still lets worthwhile requests in, and the plan is updated to match."
+   ],
+   [
+    "增加开发人手来完成新的要求",
+    "Hire more developers to keep up with the requests",
+    "加人可以多做一些工作，但要求仍会无限增加，成本也会随之上升。",
+    "More people can handle more work, but requests would keep growing and cost would rise with them."
+   ],
+   [
+    "在每周例会上通报已加的功能",
+    "Report the added features at each weekly meeting",
+    "通报能让大家知情，但功能已经做完，没有人事先判断是否值得。",
+    "Reporting keeps people informed, but the features are already built and nobody has judged beforehand whether they were worthwhile."
+   ],
+   [
+    "需求确定以后不再接受新的改动",
+    "Accept no further changes once requirements are set",
+    "完全不接受改动可能使系统不合用。需要的是受控的变更，不是禁止变更。",
+    "Refusing everything could leave the system unfit for use. The aim is to control changes, not to ban them."
+   ]
+  ],
+  "refs": [
+   "SDLC",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 5,
+  "l": 3,
+  "zh": "市政府的许可证系统临近上线，项目组才发现培训 400 名窗口人员既没有排进进度，也没有预算。需求自批准后没有改动。这最能说明什么？",
+  "en": "A city's permit system is close to go-live when the team finds that training for 400 counter staff was never scheduled or budgeted. Requirements have not changed since approval. What does this BEST indicate?",
+  "opts": [
+   [
+    "工作分解结构漏掉了必要的工作",
+    "The work breakdown structure left out necessary work",
+    "进度和预算都根据工作分解结构编制。培训一开始没有列入，后面的计划自然也没有。需求没有改动，所以不是后来新增的范围。",
+    "Both the schedule and the budget are built from the WBS. Training was never listed, so it is missing from everything that followed. Requirements have not changed, so this is not added scope."
+   ],
+   [
+    "需求陆续增加造成了范围蔓延",
+    "A steady growth in requirements caused scope creep",
+    "范围蔓延是指批准后不断加入新要求。这里需求没有变，培训从一开始就应列入。",
+    "Scope creep means new requirements keep arriving after approval. Nothing was added here, and training should have been listed from the start."
+   ],
+   [
+    "关键路径上的工期计算出现错误",
+    "Task durations on the critical path were miscalculated",
+    "计算错误会使已列出的工作日期不准，不会使一项工作完全没有出现。",
+    "A calculation error makes the dates of listed tasks wrong. It does not make a whole task disappear from the plan."
+   ],
+   [
+    "变更申请的审批时间拖得太长",
+    "Approval of change requests took much too long",
+    "审批太慢会耽误已提出的变更。没有证据显示曾有人提出培训这项变更。",
+    "Slow approval holds up changes that were requested. Nothing suggests that anyone submitted a request about training."
+   ]
+  ],
+  "refs": [
+   "SDLC"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 6,
+  "l": 2,
+  "zh": "一家银行正在更换核心系统，项目经理邀请内部审计师加入指导委员会，并对重大变更投票。审计师怎样回应最合适？",
+  "en": "A bank is replacing its core system. The project manager invites an internal auditor to join the steering committee and vote on major changes. What is the MOST appropriate response?",
+  "opts": [
+   [
+    "列席会议提供意见，但不投票",
+    "Attend and advise, but do not vote",
+    "列席能让审计师及早指出控制缺口。不投票就没有参与项目决定，日后仍可客观地审计这个系统。",
+    "Attending lets the auditor point out control gaps early. Without a vote the auditor takes no part in project decisions and can still audit the system objectively."
+   ],
+   [
+    "参加投票，并在报告中披露",
+    "Vote, and disclose this in the audit report",
+    "披露只让读者知道有这种情况。审计师仍会评价自己参与过的决定。",
+    "Disclosure only tells readers about the situation. The auditor would still be judging decisions in which the auditor took part."
+   ],
+   [
+    "只对涉及控制的议题投票",
+    "Vote only on matters that involve controls",
+    "控制正是审计师日后要评价的内容，对它投票反而更直接地损害客观性。",
+    "Controls are exactly what the auditor will evaluate later, so voting on them impairs objectivity even more directly."
+   ],
+   [
+    "上线以前不出席项目组的会议",
+    "Stay away from project meetings until go-live",
+    "完全不参与能避免角色冲突，但会错过在设计阶段提出控制建议的机会，那时修改最便宜。",
+    "Staying away avoids a role conflict but gives up the chance to recommend controls during design, when changes are cheapest."
+   ]
+  ],
+  "refs": [
+   "ITAF1003"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 6,
+  "l": 3,
+  "zh": "航空公司的会员系统三周后上线。审计师发现积分调整不需要任何人批准，项目经理提议留到上线后的审计再谈。审计师最应怎样做？",
+  "en": "An airline's loyalty system goes live in three weeks. The auditor finds that point adjustments need no approval, and the project manager suggests leaving this to the audit after go-live. What is the auditor's BEST course of action?",
+  "opts": [
+   [
+    "现在就向指导委员会说明缺口和影响",
+    "Explain the gap and its impact to the steering committee now",
+    "及时上报，让有权的人在上线前决定修正、延期或接受风险。审计师提供事实和建议，没有代替管理层作决定。",
+    "Prompt escalation lets those with authority decide before go-live whether to fix the gap, delay or accept the risk. The auditor supplies facts and advice without making management's decision."
+   ],
+   [
+    "替项目组设计并设置积分审批流程",
+    "Design and configure the approval process for the project team",
+    "这能很快补上缺口，但审计师亲自设计控制，日后就不能客观地评价它。",
+    "This would close the gap quickly, but an auditor who designs a control cannot later evaluate it objectively."
+   ],
+   [
+    "同意延后处理，在上线审计时正式报告",
+    "Agree to wait and report it formally in the later audit",
+    "上线后虚假的积分调整可能已经发生，修改程序的费用也更高。",
+    "False adjustments could occur as soon as the system is live, and changing the program would cost more by then."
+   ],
+   [
+    "直接要求技术人员停止上线的准备工作",
+    "Tell technical staff directly to stop preparing for go-live",
+    "是否停止上线由指导委员会或业务负责人决定，审计师没有这项权限。",
+    "Whether to stop go-live is for the steering committee or the business owner to decide. The auditor has no authority to order it."
+   ]
+  ],
+  "refs": [
+   "ITAF1003",
+   "ITAF1401"
+  ]
+ }
 ]

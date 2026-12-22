@@ -260,7 +260,7 @@
  "o": "d",
  "d": 6,
  "l": 3,
- "zh": "停车场的收入报表把部分付款计算了两次。收费机等不到回复时，会用同一编号重发付款，财务系统收到后又再入账。哪项措施最能持久解决问题？",
+ "zh": "停车场的收入报表把部分付款计算了两次。收费机等不到回复时，会用同一编号重发付款，财务系统收到后又入账一次。哪项措施最能持久解决问题？",
  "en": "A parking operator's revenue report counts some payments twice. When a pay station gets no reply, it resends the payment under the same number, and the finance system records it a second time. Which measure provides the MOST lasting fix?",
  "opts": [
   [

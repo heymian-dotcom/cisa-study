@@ -269,7 +269,7 @@
    [
     "不作处理，因为备份不属于审计范围",
     "Leave it alone, because backup is outside the audit scope",
-    "范围决定测试什么，不免除告知重大事实的责任。系统一旦故障，血液库存资料可能无法恢复。",
+    "范围决定测试什么，不免除告知重大事实的责任。系统一旦故障，血液库存数据可能无法恢复。",
     "Scope determines what is tested and does not remove the duty to pass on significant facts. If the system fails, inventory data may be unrecoverable."
    ],
    [
@@ -280,7 +280,7 @@
    ],
    [
     "记入底稿，等下次审计备份时再提出",
-    "Record it in the workpapers and raise it at the next backup audit",
+    "Record it in the working papers and raise it at the next backup audit",
     "记入底稿是应做的，但下次备份审计可能在很久以后，风险会一直没有人处理。",
     "Recording it is right, but the next backup audit may be far off, and the risk would stay unaddressed until then."
    ]

@@ -39,7 +39,7 @@
   "o": "a",
   "d": 1,
   "l": 3,
-  "zh": "航空公司审计师要核实某海外站的旅客资料访问情况。当地法律禁止向境外人员提供这些记录，审计师因此无法取得准则要求的证据。最适当的做法是什么？",
+  "zh": "航空公司审计师要核实某海外站的旅客信息访问情况。当地法律禁止向境外人员提供这些记录，审计师因此无法取得准则要求的证据。最适当的做法是什么？",
   "en": "An airline auditor must verify access to passenger data at an overseas station. Local law forbids giving these records to anyone abroad, so the auditor cannot obtain the evidence that the standards require. What is the MOST appropriate course of action?",
   "opts": [
    [
@@ -51,7 +51,7 @@
    [
     "依照准则取得记录，并加密后传送",
     "Obtain the records as the standards require and send them encrypted",
-    "加密能保护传送中的资料，但不能令违法的跨境提供变成合法。",
+    "加密能保护传输中的数据，但不能让违法的跨境传输变得合法。",
     "Encryption protects data in transit, but it does not make an unlawful transfer lawful."
    ],
    [
@@ -191,13 +191,13 @@
    [
     "向审计管理层披露这层关系",
     "Disclose the relationship to audit management",
-    "亲属关系会令人怀疑审计师的客观性。先披露，再由审计管理层决定改派还是加防范措施，个人不应自行决定。",
+    "亲属关系会让人怀疑审计师的客观性。先披露，再由审计管理层决定改派还是加防范措施，个人不应自行决定。",
     "A family tie casts doubt on objectivity. Disclosure comes first so that audit management can reassign the work or add safeguards. The auditor should not settle the matter alone."
    ],
    [
     "继续工作，并请同事复核底稿",
     "Continue the work and ask a colleague to review it",
-    "加强复核可以是披露后的一项防范措施，私下安排则令审计管理层不知情。",
+    "加强复核可以是披露后的一项防范措施，私下安排，审计管理层就不知情。",
     "Extra review may be a safeguard once the matter is disclosed. Arranging it privately keeps audit management in the dark."
    ],
    [
@@ -368,7 +368,7 @@
   "o": "e",
   "d": 6,
   "l": 3,
-  "zh": "审计报告草稿指出，市政府的缴费网站曾泄露市民资料。部门主管已开始修补，要求在定稿中删去这项发现。审计师最应怎样做？",
+  "zh": "审计报告草稿指出，市政府的缴费网站曾泄露市民个人信息。部门主管已开始修补，要求在定稿中删去这项发现。审计师最应怎样做？",
   "en": "A draft audit report states that a city government's payment website exposed residents' data. The department head has begun repairs and asks for the finding to be removed from the final report. What should the auditor do?",
   "opts": [
    [
@@ -380,19 +380,19 @@
    [
     "删去发现，待修补完成后再复查",
     "Remove the finding and check again once repairs are complete",
-    "后续复查有必要，但删去重大事实会令报告使用者作出错误判断。",
+    "后续复查有必要，但删去重大事实会让报告使用者作出错误判断。",
     "Follow-up is needed anyway, but removing a significant fact would mislead those who rely on the report."
    ],
    [
     "删去发现，改为口头告知该主管",
     "Remove the finding and raise it orally with the department head",
-    "主管早已知情。需要知道的是更高层和审计委员会，口头处理会令他们看不到问题。",
+    "主管早已知情。需要知道的是更高层和审计委员会，口头处理会让他们看不到问题。",
     "The department head already knows. Senior management and the audit committee are the ones who need to know, and an oral remark would not reach them."
    ],
    [
     "保留发现，但不提整改已经开始",
     "Keep the finding but omit that repairs have begun",
-    "保留发现是对的，但隐去整改进度会令读者以为没有人处理，报告不够客观。",
+    "保留发现是对的，但隐去整改进度会让读者以为没有人处理，报告不够客观。",
     "Keeping the finding is right, but hiding the progress suggests that nobody is acting, so the report would not be fair and objective."
    ]
   ],
@@ -423,13 +423,13 @@
    [
     "删去员工姓名后，把底稿发给对方",
     "Send the papers after deleting the employee's name",
-    "去掉姓名可以减少个人资料外泄，底稿中的其他机密仍会交给没有获授权的人。",
+    "去掉姓名可以减少个人信息泄露，底稿中的其他机密仍会交给未经授权的人。",
     "Removing the name limits exposure of personal data, but other confidential content would still reach an unauthorized person."
    ],
    [
     "拒绝要求，并告知对方底稿永不外传",
     "Refuse and state that working papers are never released",
-    "保密并非绝对。对方若持有合法命令，断然拒绝可能令公司违法。",
+    "保密并非绝对。对方若持有合法命令，断然拒绝可能让公司违法。",
     "Confidentiality is not absolute. If the caller holds a lawful order, a flat refusal could put the company in breach of the law."
    ]
   ],

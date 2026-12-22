@@ -190,8 +190,8 @@
    [
     "防火墙内侧的第一个网段",
     "The first segment inside the firewall",
-    "内侧看到的是防火墙已经放行的流量，正好回答哪些攻击穿了过去。外侧能看到全部尝试，却分不出其中哪些已被拦下。",
-    "A sensor on the inside sees what the firewall let through, which answers the question. One on the outside sees every attempt but cannot tell which ones were later stopped."
+    "内侧看到的是防火墙已经放行的流量，正好回答哪些攻击穿了过去。外侧能看到更多尝试，却分不出其中哪些随后被拦下。",
+    "A sensor on the inside sees what the firewall let through, which answers the question. One on the outside sees more attempts but cannot tell which ones the firewall then stopped."
    ],
    [
     "防火墙外侧的互联网线路",
@@ -262,7 +262,7 @@
    [
     "只开放起重机控制服务器",
     "Allow access only to the crane control server",
-    "厂商只维护起重机，没有理由到达其他系统。收窄可达范围后，恶意程序即使随连接进来，也碰不到其余内网。复核记录只能在事后发现问题。",
+    "厂商只维护起重机，没有理由到达其他系统。缩小可达范围后，恶意程序即使随连接进来，也碰不到其余内网。复核记录只能在事后发现问题。",
     "The manufacturer maintains only cranes and has no reason to reach anything else. With a narrow scope, malware that arrives over the connection cannot touch the rest of the network. Reviewing records finds problems only afterward."
    ],
    [
@@ -371,7 +371,7 @@
    [
     "办公网段可以连接薪资服务器",
     "The office segment can reach the payroll server",
-    "去往薪资服务器的连接先符合第 3 条，立即获得放行，第 9 条没有机会执行。只看清单上有禁止规则，就会误以为控制有效。应把第 9 条移到前面，并收窄第 3 条。",
+    "去往薪资服务器的连接先符合第 3 条，立即获得放行，第 9 条没有机会执行。只看清单上有禁止规则，就会误以为控制有效。应把第 9 条移到前面，并缩小第 3 条的范围。",
     "A connection to the payroll server matches rule 3 first and is allowed at once, so rule 9 never runs. Seeing a deny rule on the list could give false comfort. Rule 9 should move up, and rule 3 should be narrowed."
    ],
    [
@@ -402,8 +402,8 @@
   "o": "e",
   "d": 6,
   "l": 3,
-  "zh": "博物馆声称访客无线网络到不了薪资服务器。审计师要证明目前确实如此。哪项证据最可靠？",
-  "en": "A museum states that its guest wireless network cannot reach the payroll server. The auditor needs to show that this is true at present. Which evidence is MOST reliable?",
+  "zh": "博物馆声称访客无线网络到不了薪资服务器。审计师要查证目前是否属实。哪项证据最可靠？",
+  "en": "A museum states that its guest wireless network cannot reach the payroll server. The auditor needs to establish whether this is true at present. Which evidence is MOST reliable?",
   "opts": [
    [
     "审计师从访客网络尝试连接的结果",
@@ -426,7 +426,7 @@
    [
     "外部公司去年出具的渗透测试报告",
     "A penetration test report issued by an outside firm last year",
-    "独立测试有参考价值，但一年来规则和设备可能已经改动，说明不了目前的情况。",
+    "独立测试有参考价值，但一年来规则和设备可能已经改动，说明不了现时的情况。",
     "An independent test is informative, but rules and devices may have changed in a year, so it does not show the present position."
    ]
   ],

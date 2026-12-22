@@ -50,7 +50,7 @@
 "opts":[
 ["由知情的管理者核对告警并在必要时叫停","A manager in the know checks alerts and calls a halt if needed","监控团队仍不知情，照常应对。升级到要停止业务时，知情者能分辨是演练还是真攻击，及时叫停。","The team stays unaware and responds as usual. When a step would stop business, the manager can tell exercise from real attack and halt it in time."],
 ["事先告诉监控团队演练的日期和来源地址","The monitoring team is told the dates and source addresses","这样不会误判，但团队会特别留意这些地址，演练便测不出真实的发现能力。","This avoids the misunderstanding, but the team will watch for those addresses, and the exercise no longer measures real detection."],
-["要求监控团队在演练期间只记录不处置","The monitoring team only records during the exercise","不处置就测不出应对能力，真正的攻击若同时发生，也会没有人理会。","Without a response, the ability to respond goes untested, and a real attack at the same time would be left alone."],
+["要求监控团队在演练期间只记录不处置","The monitoring team records events and takes no action during the exercise","不处置就测不出应对能力，真正的攻击若同时发生，也会没有人理会。","Without a response, the ability to respond goes untested, and a real attack at the same time would be left alone."],
 ["把演练改在休市后的测试环境里进行","The exercise moves to a test environment after trading hours","测试环境安全，但监控的系统和流量都与平时不同，不能反映实际的发现和应对。","A test environment is safe, but its systems and traffic differ from normal, so it does not reflect real detection and response."]
 ],"refs":["NIST_IR"]},
 {"o":"b","d":4,"l":1,
@@ -77,21 +77,21 @@
 "opts":[
 ["取得书面授权并遵守托管方规定","Obtain written authorization and follow the host's rules","未经授权的测试即使出于好意也可能违法，网站又在别人的机房。授权和范围确定后，其他准备才有意义。","Even well-meant testing may be illegal without authorization, and the site runs in someone else's facility. Other preparation matters only after consent and scope are settled."],
 ["选定适合该网站的测试工具版本","Choose the versions of testing tools that suit the site","工具影响测试的质量，应在授权和范围确定后，由测试员按范围选择。","Tools affect the quality of the test. They are chosen to fit the scope once it has been authorized."],
-["备份网站程序和捐款人的数据库","Back up the site and the donor database","备份能减少测试出错的损失，值得做，但不能使未经同意的测试变成合法。","A backup limits the loss if something goes wrong and is worth making, but it does not make testing without consent lawful."],
+["备份网站程序和捐款人的数据库","Back up the site and the donor database","备份能减少测试出错的损失，值得做，但不能让未经同意的测试变得合法。","A backup limits the loss if something goes wrong and is worth making, but it does not make testing without consent lawful."],
 ["商定测试报告的格式和交付日期","Agree on the format and delivery date of the report","报告安排属于测试规则的一部分，次序在取得同意之后。","Reporting arrangements belong in the rules of engagement and come after consent has been obtained."]
 ],"refs":["ISO27001","CLOUD"]},
 {"o":"c","d":5,"l":3,
 "zh":"渗透测试员攻入服装公司的网站服务器后，发现可以用其中保存的密码直接登录一家供应商的系统。供应商不在约定范围内。测试员应怎样做？",
 "en":"After breaking into a clothing company's web server, a penetration tester finds a saved password that would open a supplier's system directly. The supplier is outside the agreed scope. What should the tester do?",
 "opts":[
-["停在边界，立即向委托方报告这条路径","Stop at the boundary and report the path to the client at once","供应商没有同意接受测试，登录一次也可能违法。密码外露是严重发现，要即时告诉委托方，由双方决定是否扩大范围。","The supplier has not agreed to be tested, so even one login may be illegal. The exposed password is a serious finding, so the client is told at once and the two companies decide on any wider scope."],
+["停在边界，立即向委托方报告这条路径","Stop at the boundary and report the path to the client at once","供应商没有同意接受测试，登录一次也可能违法。密码外露是严重发现，要立即告诉委托方，由双方决定是否扩大范围。","The supplier has not agreed to be tested, so even one login may be illegal. The exposed password is a serious finding, so the client is told at once and the two companies decide on any wider scope."],
 ["登录后只查看数据，不作任何改动","Log in and only view the data without changing anything","只看不改仍是未经授权的访问，并且会接触到供应商的数据。","Viewing without changing is still unauthorized access, and it exposes the supplier's data."],
 ["不写进报告，因为供应商不在测试范围","Leave it out of the report because the supplier is out of scope","不能测试供应商，但密码保存在委托方的服务器上，这是范围内的发现，应当报告。","The supplier must not be tested, but the password sits on the client's server. That is an in-scope finding and should be reported."],
 ["直接通知供应商的管理员更改该密码","Tell the supplier's administrator directly to change the password","测试员对委托方负责并受保密约束，应由委托方联系供应商，私下通知会泄露测试内容。","The tester answers to the client and is bound by confidentiality. The client should contact the supplier, and a private notice would disclose the test."]
 ],"refs":["ISO27001"]},
 {"o":"d","d":6,"l":2,
-"zh":"机场扫描后得到 90 项高危漏洞，核实有 18 项是误报。整改团队关闭了 60 张工单，复扫发现其中 6 项仍然存在。属实的高危漏洞有多少比例已确认修复？",
-"en":"A scan at an airport reports 90 high-severity vulnerabilities, of which 18 prove to be false positives. The team closes 60 tickets, and a rescan shows that 6 of those vulnerabilities are still there. What share of the real vulnerabilities is confirmed as fixed?",
+"zh":"机场扫描后得到 90 项高危漏洞，核实有 18 项是误报。整改团队关闭了其中 60 项属实漏洞的工单，复扫发现这 60 项中仍有 6 项存在。属实的高危漏洞有多少比例已确认修复？",
+"en":"A scan at an airport reports 90 high-severity vulnerabilities, of which 18 prove to be false positives. The team closes the tickets for 60 of the real vulnerabilities, and a rescan shows that 6 of these are still there. What share of the real vulnerabilities is confirmed as fixed?",
 "opts":[
 ["75%","75%","属实的有 90 − 18 = 72 项，复扫确认修复的有 60 − 6 = 54 项，54 ÷ 72 = 75%。只看已关闭的工单会高估成果。","Real vulnerabilities number 90 − 18 = 72. The rescan confirms 60 − 6 = 54 as fixed, and 54 ÷ 72 = 75%. Counting closed tickets would overstate the result."],
 ["83%","83%","这是 60 ÷ 72 的结果，把工单关闭当成了修复，没有扣除复扫仍存在的 6 项。","This is 60 ÷ 72. It treats a closed ticket as a fix and does not subtract the 6 that the rescan still found."],

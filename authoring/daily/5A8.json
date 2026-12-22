@@ -3,26 +3,26 @@
   "o": "a",
   "d": 1,
   "l": 1,
-  "zh": "慈善机构使用 SaaS 捐款人管理系统。一名员工离职两个月后，仍能登录查看捐款人资料。主要由谁负责？",
-  "en": "A charity uses a SaaS donor management system. Two months after leaving, a former employee can still log in and view donor records. Who is PRIMARILY responsible?",
+  "zh": "慈善机构使用 SaaS 捐款人管理系统，账户和权限都已正确设置。系统程序有漏洞，外人不用登录就能读到捐款人资料。修补漏洞主要由谁负责？",
+  "en": "A charity uses a SaaS donor management system and has set accounts and access rights correctly. A flaw in the application lets outsiders read donor records without logging in. Who is PRIMARILY responsible for fixing the flaw?",
   "opts": [
    [
-    "慈善机构，因为账户和权限由客户管理",
-    "The charity, because customers manage accounts and access rights",
-    "无论 IaaS、PaaS 还是 SaaS，谁能使用系统都由客户决定。服务商不知道慈善机构有谁离职，因此停用账户只能由机构自己处理。",
-    "Under IaaS, PaaS and SaaS alike, the customer decides who may use the system. The provider does not know who has left the charity, so only the charity can see to disabling the account."
+    "SaaS 服务商，因为应用程序由其维护",
+    "The SaaS provider, because it maintains the application",
+    "在 SaaS 下，程序、操作系统和机房都由服务商负责，客户改不了程序代码。慈善机构对捐款人资料仍有最终责任，要跟进修补并处理对捐款人的影响，但漏洞只能由服务商修补。",
+    "Under SaaS the provider is responsible for the application, operating system and facilities, and the customer cannot change the code. The charity remains accountable for donor data, so it should follow the repair and deal with the effect on donors, but only the provider can fix the flaw."
    ],
    [
-    "SaaS 服务商，因为应用程序由其运行",
-    "The SaaS provider, because it runs and maintains the application",
-    "服务商负责程序、操作系统和机房。账户由客户建立和停用，不会因为程序由服务商运行而转移。",
-    "The provider handles the application, operating system and facilities. Accounts are created and disabled by the customer, whoever runs the software."
+    "慈善机构，因为数据始终由客户负责",
+    "The charity, because the customer always answers for its data",
+    "数据、账户和权限确实由客户负责，但这些设置都没有出错。程序漏洞不在慈善机构能控制的范围内。",
+    "The customer does answer for data, accounts and access rights, but none of those settings was wrong. A flaw in the application is outside what the charity can control."
    ],
    [
     "机房运营商，因为数据存放在其设备上",
     "The data center operator, because the data sits on its equipment",
-    "机房运营商负责设备和环境安全，接触不到应用里的账户名单。",
-    "The operator is responsible for equipment and physical security. It has nothing to do with the list of accounts in the application."
+    "机房运营商负责设备和环境安全，不维护在上面运行的应用程序。",
+    "The operator is responsible for equipment and physical security. It does not maintain the application that runs on that equipment."
    ],
    [
     "双方各负一半，因为云端责任由双方共担",
@@ -111,11 +111,11 @@
   "o": "b",
   "d": 2,
   "l": 3,
-  "zh": "大学数据中心用同一组实体主机，以虚拟机运行教务、财务和科研系统。以下四种情况中，哪种风险最大？",
+  "zh": "大学数据中心用同一组物理主机，以虚拟机运行教务、财务和科研系统。以下四种情况中，哪种风险最大？",
   "en": "A university data center runs its student, finance and research systems as virtual machines on one group of physical hosts. Which of these findings presents the GREATEST risk?",
   "opts": [
    [
-    "管理程序控制台可从校园网以密码登录",
+    "虚拟机管理程序控制台可从校园网以密码登录",
     "The hypervisor console accepts password logins from the campus network",
     "控制台管着全部虚拟机。校园网人多，只靠密码便能尝试进入，一旦失守，教务、财务和科研系统会同时受影响。缺补丁的虚拟机虽要尽快处理，影响主要限于一台。",
     "The console controls every VM. Many people use the campus network, and a password is the only barrier. If it falls, the student, finance and research systems are all affected at once. The unpatched VM needs prompt attention, but its impact is largely limited to one machine."
@@ -245,7 +245,7 @@
    [
     "停用模板，改为手工建立新环境",
     "Drop the template and build new environments by hand",
-    "手工建立会令各环境不一致，也失去部署前自动检查的机会，错误可能更多。",
+    "手工建立会使各环境不一致，也失去部署前自动检查的机会，错误可能更多。",
     "Building by hand makes environments inconsistent and gives up automated checks before deployment. Errors may increase."
    ]
   ],
@@ -307,7 +307,7 @@
    [
     "把报告的结论直接用于 2026 年全年",
     "Apply the conclusions of the report to all of 2026",
-    "报告没有涵盖最后三个月，期间的人员或系统变化可能令控制失效。",
+    "报告没有涵盖最后三个月，期间的人员或系统变化可能使控制失效。",
     "The report does not cover the last three months, when changes in staff or systems could have caused controls to fail."
    ],
    [

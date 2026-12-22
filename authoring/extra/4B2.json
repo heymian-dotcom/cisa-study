@@ -4,7 +4,7 @@
   "d": 1,
   "l": 2,
   "zh": "一家急救调度中心的接警服务中断不能超过 1 分钟。现有恢复计划经过测试，可以在 3 小时内到另一处重建系统。最应建议增加什么？",
-  "en": "An emergency dispatch center can go no longer than 1 minute without answering calls. Its recovery plan has been tested and rebuilds the system at another site within 3 hours. Which addition should be recommended MOST?",
+  "en": "An emergency dispatch center can go no longer than 1 minute without answering calls. Its recovery plan has been tested and rebuilds the system at another site within 3 hours. What is the MOST important addition to recommend?",
   "opts": [
    [
     "一套同时运行、可自动接替的系统",
@@ -268,7 +268,7 @@
     "A failover in a real incident shows the result just as a test does. The logs show when service stopped, when the standby took over and whether data was missing, which is more direct than comparing settings and needs no wait for the next test."
    ],
    [
-    "主机与备机目前的配置比对结果",
+    "主机与备机现时的配置比对结果",
     "A comparison of current settings on the primary and standby",
     "配置一致是切换成功的前提，值得检查，但不能说明故障时备机真的接得上。",
     "Matching settings are a condition for success and worth checking, but they do not show that the standby really takes over in a failure."

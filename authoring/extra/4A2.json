@@ -39,7 +39,7 @@
   "o": "b",
   "d": 1,
   "l": 2,
-  "zh": "货运公司去年处置了一批手持终端。审计师担心部分终端已经处置，清单却仍显示在用，令每年的维保费多付。哪种测试最能直接发现这种情况？",
+  "zh": "货运公司去年处置了一批手持终端。审计师担心部分终端已经处置，清单却仍显示在用，使每年的维保费多付。哪种测试最能直接发现这种情况？",
   "en": "A freight company disposed of a batch of handheld terminals last year. The auditor is concerned that some still appear as in use in the inventory, which would inflate annual maintenance fees. Which test would find such cases MOST directly?",
   "opts": [
    [
@@ -76,7 +76,7 @@
   "o": "b",
   "d": 2,
   "l": 2,
-  "zh": "度假村要编列明年更换设备的预算，需要知道哪些设备明年停止支持、归哪个部门、原价多少。哪项资料最合适？",
+  "zh": "度假村要编制明年更换设备的预算，需要知道哪些设备明年停止支持、归哪个部门、原价多少。哪项资料最合适？",
   "en": "A resort is preparing next year's equipment replacement budget. It needs to know which equipment goes out of support next year, which department owns it and what it cost. Which source is MOST suitable?",
   "opts": [
    [
@@ -270,8 +270,8 @@
    [
     "销毁密钥后硬盘就不能再次使用",
     "The drives cannot be used again once the key is destroyed",
-    "加密擦除后硬盘仍可重新格式化使用，这正是它的优点。粉碎才会令介质报废。",
-    "After cryptographic erase, a drive can be formatted and used again, which is one of its advantages. Shredding is what makes media unusable."
+    "加密擦除后硬盘仍可重新格式化使用，这正是它的优点。焚烧或熔化才会使介质报废。",
+    "After cryptographic erase, a drive can be formatted and used again, which is one of its advantages. Incineration or melting is what makes media unusable."
    ],
    [
     "加密擦除只适合在机构内部转用",

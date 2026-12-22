@@ -6,13 +6,13 @@
 ["查明隔离前程序有没有运行过","Find out whether the program ran before it was quarantined","隔离只说明现在受控。程序若在六小时内运行过，密码可能已经外流，这决定了它是一次小告警，还是要重设账户的安全事件。","Quarantine shows only that it is under control now. If it ran during those six hours, passwords may be gone, which decides whether this is a minor alert or an incident that calls for resetting accounts."],
 ["确认已经隔离，记录后关闭告警","Confirm the quarantine, record it and close the alert","文件一出现就被清除，这样处理才合适。中间有六小时空档，直接关闭可能漏掉真正的事件。","This would be right if the file had been removed as it arrived. With a six-hour gap, closing the alert could miss a real incident."],
 ["立即重装酒店前台的全部电脑","Reinstall all of the front desk computers immediately","重装可能是后续的根除措施。现在还不知道有没有运行、影响几台，先重装会毁掉线索。","Reinstalling may come later as part of eradication. Without knowing whether it ran or how many machines are affected, it would destroy clues."],
-["通知监管机构客户密码可能外泄","Notify the regulator that customer passwords may have leaked","是否需要通知要由法务根据事实判断，目前连程序有没有运行都还不清楚。","Legal counsel decides on notification based on the facts, and it is not yet known whether the program even ran."]
+["通知监管机构客户密码可能外泄","Notify the regulator that customer passwords may have leaked","是否需要通知要由法务根据事实判断，现时连程序有没有运行都还不清楚。","Legal counsel decides on notification based on the facts, and it is not yet known whether the program even ran."]
 ],"refs":["NIST_IR"]},
 {"o":"b","d":1,"l":1,
-"zh":"签证服务中心同一天收到四宗报告，都已核实。事件级别按涉及的数据、业务影响和是否仍在扩大来评定。哪一宗应定为最高级别？",
-"en":"A visa service center receives four reports on the same day, and all are verified. Severity is rated by the data involved, the business impact and whether the damage is still growing. Which should be rated HIGHEST?",
+"zh":"签证服务中心同一天收到四起事件的报告，都已核实。事件级别按涉及的数据、业务影响和是否仍在扩大来评定。哪一起应定为最高级别？",
+"en":"A visa service center receives reports of four incidents on the same day, and all are verified. Severity is rated by the data involved, the business impact and whether the damage is still growing. Which should be rated HIGHEST?",
 "opts":[
-["载有八千份护照影像的未加密笔记本被盗","Theft of an unencrypted laptop holding 8,000 passport scans","大量敏感的个人资料已落入他人手中，又没有加密，会损害申请人并可能触发通知义务。其他三宗影响小或已经受控。","A large amount of sensitive personal data is in someone else's hands without encryption. Applicants could be harmed and notification duties may apply. The other three are minor or under control."],
+["存有八千份护照扫描件的未加密笔记本被盗","Theft of an unencrypted laptop holding 8,000 passport scans","大量敏感的个人信息已落入他人手中，又没有加密，会损害申请人并可能触发通知义务。其他三起影响小或已经受控。","A large amount of sensitive personal data is in someone else's hands without encryption. Applicants could be harmed and notification duties may apply. The other three are minor or under control."],
 ["十五台办公电脑的恶意程序已被清除","Malware already removed from fifteen office computers","电脑数量较多，但程序已经清除，没有数据外流的迹象，属于较低级别。","The number of computers is larger, but the malware is gone and nothing suggests data left, so the rating is lower."],
 ["介绍办公时间的网页停用二十分钟","A twenty-minute outage of the page showing office hours","网页停用影响可用性，但时间很短，内容也不关键。","The outage affects availability, but it was short and the content is not critical."],
 ["一名员工收到并报告了钓鱼邮件","A phishing email that one employee received and reported","员工没有上当并及时报告，没有造成损害，删除其他邮箱里的同一封邮件即可。","The employee was not fooled and reported it promptly. No harm was done, and removing the same email from other mailboxes is enough."]
@@ -27,7 +27,7 @@
 ["事后总结","Post-incident review","事后总结分析原因和处理过程，并指定负责人改进，在业务恢复之后进行。","The review analyzes the cause and the response and assigns improvements. It takes place after business is back to normal."]
 ],"refs":["NIST_IR"]},
 {"o":"c","d":2,"l":3,
-"zh":"建筑设计公司 5 月 20 日发现服务器被入侵，随即断网、打补丁并重设全部密码，再用 5 月 15 日的备份恢复上线。数日后，同一个后门再次运作。调查证实攻击者 5 月 2 日已经进入。最可能的原因是什么？",
+"zh":"建筑设计公司 5 月 20 日发现服务器被入侵，随即断网、打补丁并重设全部密码，再用 5 月 15 日的备份恢复上线。数日后，同一个后门再次活动。调查证实攻击者 5 月 2 日已经进入。最可能的原因是什么？",
 "en":"On May 20 an architecture firm finds that a server has been breached. It disconnects the server, patches it, resets all passwords and restores it from the May 15 backup. Days later the same back door is active again. The investigation confirms that the attacker first got in on May 2. What is the MOST likely cause?",
 "opts":[
 ["所用备份制作时，后门已经存在","The back door was already present when the backup was made","攻击者 5 月 2 日进入，5 月 15 日的备份很可能连后门一起保存，恢复时又把它带回来。应选用入侵之前的备份，或重建系统后只恢复经检查的数据。","The attacker entered on May 2, so the May 15 backup probably saved the back door too and restored it. Use a backup from before the breach, or rebuild the system and restore only checked data."],
@@ -41,14 +41,14 @@
 "opts":[
 ["由护士先接手人工给药，随即断网隔离","Have nurses take over by hand first, then disconnect at once","人身安全优先于系统。先用几分钟安排人工给药，患者有了保障就马上隔离，也不让勒索软件继续扩散。","Human safety comes before systems. A few minutes to arrange manual delivery protects patients, and isolation follows at once so that the ransomware does not spread further."],
 ["立即断网隔离，再通知病房处理中断","Disconnect at once, then tell the wards to deal with the interruption","勒索软件扩散时通常要立即隔离，但这里断网会中断患者用药，次序必须调整。","Immediate isolation is the usual answer when ransomware spreads. Here it would interrupt patients' medication, so the order must change."],
-["保持联网，待查清攻击来源后再断开","Stay connected until the source of the attack has been traced","短暂观察只适合损失可控的情况。勒索软件正在扩散，拖延会令输液泵也失去控制。","Brief observation suits cases where losses are under control. The ransomware is spreading, and delay would put the pumps out of control as well."],
+["保持联网，待查清攻击来源后再断开","Stay connected until the source of the attack has been traced","短暂观察只适合损失可控的情况。勒索软件正在扩散，拖延会使输液泵也失去控制。","Brief observation suits cases where losses are under control. The ransomware is spreading, and delay would put the pumps out of control as well."],
 ["保持联网，待服务器备份完成后再断开","Stay connected until a backup of the server has been completed","事件发生中才备份既费时，也可能把恶意程序一并保存，风险继续扩大。","A backup made during the attack takes time and may capture the malware, while the risk keeps growing."]
 ],"refs":["NIST_IR"]},
 {"o":"c","d":3,"l":2,
-"zh":"气候研究所发现一个低权限访客账户被盗用，没有数据外传。日志显示，攻击者可能还控制了其他账户，但不知道是哪些。哪种做法最合适？",
-"en":"A climate research institute finds that a low-privilege guest account has been hijacked. No data has left. Logs suggest that the attacker may control other accounts as well, but not which ones. Which approach is MOST appropriate?",
+"zh":"气候研究所发现一个低权限访客账户被盗用，没有数据外传。日志显示，攻击者可能还控制了其他账户，但不知道是哪些。停用一个账户就会惊动攻击者，而团队可以全程监视，并能随时切断其访问。哪种做法最合适？",
+"en":"A climate research institute finds that a low-privilege guest account has been hijacked. No data has left. Logs suggest that the attacker may control other accounts as well, but not which ones. Disabling one account would alert the attacker, while the team can watch all activity and cut off access at any moment. Which approach is MOST appropriate?",
 "opts":[
-["经管理层和法务同意，短暂监视以查清范围","Observe briefly to learn the scope, with management and legal agreement","损失可控而范围不明时，过早动手会惊动攻击者，令其改用未被发现的账户。短暂观察要有授权和期限，情况恶化就马上遏制。","Losses are under control but the scope is unclear. Acting too early alerts the attacker, who may switch to accounts not yet found. Observation needs approval and a time limit, with containment ready."],
+["经管理层和法务同意，短暂监视以查清范围","Observe briefly to learn the scope, with management and legal agreement","损失可控而范围不明时，过早动手会惊动攻击者，使其改用未被发现的账户。短暂观察要有授权和期限，情况恶化就马上遏制。","Losses are under control but the scope is unclear. Acting too early alerts the attacker, who may switch to accounts not yet found. Observation needs approval and a time limit, with containment ready."],
 ["立即停用该访客账户，其他账户日后再查","Disable the guest account now and look into other accounts later","停用一个账户能处理眼前的问题，但攻击者会察觉，并经其他账户继续活动。","Disabling one account deals with the visible problem, but the attacker will notice and carry on through the others."],
 ["立即切断研究所的对外网络，再逐一检查","Cut off all outside connections now and check accounts one by one","全面断网适合数据正在外传或恶意程序扩散时采用。目前损失很小，代价过高。","A full cutoff suits data leaving or malware spreading. With so little loss at present, the cost is out of proportion."],
 ["长期保留该账户作诱饵，收集攻击者手法","Keep the account open indefinitely as bait to study the attacker","诱饵应与真实系统隔离。长期放任攻击者留在真实网络，损失随时可能扩大。","A decoy should be kept apart from real systems. Leaving an attacker in the real network indefinitely lets losses grow at any time."]
@@ -59,11 +59,11 @@
 "opts":[
 ["授权值班负责人按既定条件先行隔离","Authorize the duty manager to isolate servers under set conditions","扩散中的攻击不能等一个人批准。事先写明哪些情况可以由值班负责人马上隔离，既快又有界限，影响重大的决定仍留给管理层。","A spreading attack cannot wait for one person. Setting out in advance when the duty manager may isolate is fast and still bounded, and major decisions stay with management."],
 ["规定首席信息官必须全天候接听电话","Require the chief information officer to answer calls around the clock","一个人难以保证随时联系得上，生病或在飞机上时，同样的延误会重演。","No one can be reachable at every moment. Illness or a flight would cause the same delay again."],
-["准许全体员工发现异常时自行断开服务器","Allow any employee who sees something odd to disconnect servers","速度最快，但没有判断条件和授权界限，误判可能令正常播出中断。","This is the fastest, but without conditions or limits on authority a mistake could take normal broadcasts off the air."],
+["允许全体员工发现异常时自行断开服务器","Allow any employee who sees something odd to disconnect servers","速度最快，但没有判断条件和授权界限，误判可能使正常播出中断。","This is the fastest, but without conditions or limits on authority a mistake could take normal broadcasts off the air."],
 ["把批准人改为更高级别的首席执行官","Move the approval up to the chief executive officer","级别更高的人未必更容易联系，也不熟悉技术情况，延误可能更久。","A more senior person is not necessarily easier to reach and knows less about the technical situation, so the delay could grow."]
 ],"refs":["NIST_IR","COBIT"]},
 {"o":"d","d":4,"l":1,
-"zh":"食品公司被勒索软件攻击。不付赎金，预计停产四天。付款则可能违反制裁规定，也未必能取回数据。是否付款应由谁作最后决定？",
+"zh":"食品公司被勒索软件攻击。不付赎金，预计停产四天。付款则可能违反制裁规定，也未必能取回数据。是否付款应由谁作出最终决定？",
 "en":"A food company is hit by ransomware. Without paying, it expects to stop production for four days. Paying might violate sanctions and would not guarantee that data comes back. Who should make the final decision on payment?",
 "opts":[
 ["听取法务意见后的高级管理层","Senior management, after hearing from legal counsel","付款涉及法律、财务和经营取舍，影响整个公司，只有高级管理层有权承担这项决定。响应经理提供事实和建议。","Payment involves legal, financial and business trade-offs for the whole company, and only senior management has the authority to own it. The incident manager supplies facts and advice."],
@@ -77,7 +77,7 @@
 "opts":[
 ["继续清除，同时启动灾难恢复并切换","Continue the cleanup and start disaster recovery in parallel","清除时间远超业务能承受的限度，两个计划要同时进行。备用系统让服务恢复，响应团队继续查明并清除原因。","Cleanup will far exceed what the business can bear, so both plans run together. The alternate system restores service while the response team finds and removes the cause."],
 ["完成清除后，才启动灾难恢复计划","Start disaster recovery only after the cleanup is finished","等待 30 小时，业务早已超过可承受的限度。备用系统干净，没有理由等待。","Waiting 30 hours far exceeds what the business can tolerate, and with a clean alternate system there is no reason to wait."],
-["停止事件响应，把人手转去切换系统","Stop the incident response and move everyone to the switchover","切换只恢复服务。原因没有清除，攻击者可能用同样的方法进入备用系统。","Switching only restores service. If the cause remains, the attacker may enter the alternate system the same way."],
+["停止事件响应，把人员转去切换系统","Stop the incident response and move everyone to the switchover","切换只恢复服务。原因没有清除，攻击者可能用同样的方法进入备用系统。","Switching only restores service. If the cause remains, the attacker may enter the alternate system the same way."],
 ["把业务可承受的中断时间改为 30 小时","Raise the tolerable outage for the business to 30 hours","可承受的时间来自业务影响分析，不能因为恢复来不及就临时放宽。","The tolerable outage comes from a business impact analysis. It cannot be relaxed just because recovery is slow."]
 ],"refs":["NIST_IR","NIST_CP"]},
 {"o":"a","d":5,"l":2,
@@ -87,7 +87,7 @@
 ["被加密的文件会同步到第二机房","Encrypted files would be replicated to the second data center","实时复制适合应对机房故障，却会把破坏也原样传过去，切换后得到的同样是加密文件。要另备离线或不可改写的备份。","Real-time replication handles the loss of a site, but it copies the damage just as faithfully, so the second site would hold the same encrypted files. An offline or unchangeable backup is also needed."],
 ["十分钟的切换过程会中断票据交换","The ten-minute switchover would interrupt clearing","十分钟的中断在多数情况下可以接受，与失去全部可用数据相比影响很小。","A ten-minute interruption is acceptable in most cases and minor compared with losing all usable data."],
 ["第二机房平日没有承担正式的业务","The second data center handles no live business on normal days","平日不承担业务是常见的做法，只要定期测试切换，就不是主要的弱点。","This is a common arrangement and not a main weakness as long as the switchover is tested regularly."],
-["实时复制占用大量机房之间的带宽","Replication uses much of the bandwidth between the sites","带宽影响成本和性能，不会令数据在勒索软件攻击后无法恢复。","Bandwidth affects cost and performance. It does not make data unrecoverable after a ransomware attack."]
+["实时复制占用大量机房之间的带宽","Replication uses much of the bandwidth between the sites","带宽影响成本和性能，不会使数据在勒索软件攻击后无法恢复。","Bandwidth affects cost and performance. It does not make data unrecoverable after a ransomware attack."]
 ],"refs":["NIST_CP","NIST_IR"]},
 {"o":"e","d":6,"l":2,
 "zh":"自来水公司连续三年只做桌面演练，各部门对分工和通知都很熟悉。真正遭到攻击时，工程师却用了四天才恢复控制系统。最应增加哪种演练？",

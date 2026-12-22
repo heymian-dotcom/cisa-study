@@ -4,32 +4,32 @@
   "o": "a",
   "d": 1,
   "l": 2,
-  "zh": "证券交易所的交易大厅改造项目进度正常，费用也在预算之内。董事会上月决定两年后关闭大厅，全部改为电子交易。指导委员会最应怎样做？",
-  "en": "A stock exchange's project to renovate its trading floor is on schedule and within budget. Last month the board decided to close the floor in two years and move all trading online. What should the steering committee do?",
+  "zh": "证券交易所今年的 IT 资金和人手已全部排给六个项目。年中，一个业务部门提出新提案，回报看来比部分项目更高。指导委员会最应怎样处理？",
+  "en": "A stock exchange has committed all of this year's IT money and staff to six projects. Midway through the year, a business unit submits a new proposal that appears to offer a higher return than some of them. What should the steering committee do?",
   "opts": [
    [
-    "按新战略重新评估是否值得继续投入",
-    "Reassess further investment in light of the new strategy",
-    "进度和预算正常，只说明单个项目管理得好。战略改变后，要看今后的投入还能带来什么收益，这是项目组合管理的决定。按原计划做完，可能做成一项已经没有用处的工程。",
-    "Being on time and on budget shows only that the project is well managed. Now that the strategy has changed, the question is what further spending will bring, which is a portfolio decision. Finishing as planned may deliver something nobody needs."
+    "把它与在做的项目一起比较，再重排次序",
+    "Compare it with the active projects and set the order again",
+    "项目组合包括新提案和在做的项目，要放在一起按价值、成本、风险和人手比较。新提案若更值得做，就推迟或停掉较弱的一个。留到明年再看，资源可能一直用在价值较低的项目上。",
+    "A portfolio covers new proposals as well as active projects, and all are compared by value, cost, risk and staff needed. If the newcomer is worth more, a weaker project is postponed or stopped. Waiting until next year could leave resources on work of lower value."
    ],
    [
-    "按原计划完成，因为进度和预算都受控",
-    "Finish as planned because schedule and budget are under control",
-    "业务目标没有改变时，受控的项目自然应继续。这里的问题是项目还有没有用，进度和预算回答不了。",
-    "A project under control should go on when business goals are unchanged. The issue here is whether it is still useful, which schedule and budget cannot answer."
+    "立即批准新提案，由各团队加班一并完成",
+    "Approve it now and have all teams work overtime to fit it in",
+    "回报高是有利因素，但数字还没有核实，人手也已用尽。不作取舍就增加项目，会使原来的六个一起延误。",
+    "A high return counts in its favor, but the figure is unverified and no staff are free. Adding a project without giving anything up would delay the other six."
    ],
    [
-    "尽快完成余下工程，以免浪费已付款项",
-    "Complete the rest quickly so that money already paid is not wasted",
-    "已经付出的钱无论做不做都收不回，不应影响决定。赶工只会令交易所再多投入一笔。",
-    "Money already paid is gone either way and should not influence the decision. Rushing ahead would only add further spending."
+    "留到明年编制预算时，再与其他提案比较",
+    "Hold it for next year's budget and compare it with other proposals then",
+    "年度预算便于集中比较，适合不急而且价值相近的提案。项目组合要定期重审，不必等到年底才调整。",
+    "The annual budget is a convenient time to compare proposals that are not urgent and similar in value. A portfolio is reviewed regularly and can be adjusted before year-end."
    ],
    [
-    "请项目经理修改范围，加入电子交易功能",
-    "Have the project manager widen the scope to cover online trading",
-    "电子交易需要自己的立项理由和预算。把它塞进装修项目，会绕过投资比较，也超出项目经理的权限。",
-    "Online trading needs its own business case and budget. Adding it to a renovation bypasses the comparison of investments and exceeds the project manager's authority."
+    "交给进度最快的项目经理，并入现有项目",
+    "Give it to the manager of the most advanced project to absorb",
+    "这样会改变原项目的范围和预算，也绕过了投资比较。项目经理负责做好选定的项目，无权决定投资次序。",
+    "This would change the scope and budget of that project and bypass the comparison of investments. A project manager delivers what was chosen and does not decide investment priorities."
    ]
   ],
   "refs": [
@@ -92,7 +92,7 @@
     "招聘一名熟悉旧数据库的长期员工",
     "Recruit a permanent employee who knows the old database",
     "长期都要用到的关键技能，适合招聘正式员工。迁移完成后旧数据库便停用，这个职位也没有工作可做。",
-    "Permanent hiring suits a critical skill needed for years. Once the move is done, the old database is retired and the post has no work."
+    "Permanent hiring suits a critical skill needed for years. Once the move is done, the old database is retired and the position has no work."
    ],
    [
     "安排两名馆内人员参加旧数据库课程",
@@ -178,7 +178,7 @@
    [
     "付款步骤可能没有随培训写成文件",
     "The steps may not have been written down during training",
-    "书面步骤有助于以后的人接手，是减少人员依赖的配套措施。欠缺文件不会直接造成虚假付款。",
+    "书面步骤有助于以后的人接手，是减少人员依赖的配套措施。缺少文件不会直接造成虚假付款。",
     "Written steps help later successors and support continuity. Missing documents do not directly allow a false payment."
    ]
   ],

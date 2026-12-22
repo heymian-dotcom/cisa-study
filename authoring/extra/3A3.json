@@ -45,7 +45,7 @@
    [
     "原型只确认了页面和流程，处理和控制还没做",
     "The prototype settled screens and steps, while processing and controls remain",
-    "原型用来帮助用户说清需求。背后的数据处理、权限、错误处理和测试都还没有开始，这些才是主要工作量。看到页面就以为快完成，会令管理层压缩必要的工期。",
+    "原型用来帮助用户说清需求。背后的数据处理、权限、错误处理和测试都还没有开始，这些才是主要工作量。看到页面就以为快完成，会使管理层压缩必要的工期。",
     "A prototype helps users explain what they need. Data processing, access rights, error handling and testing have not started, and they make up most of the work. Mistaking screens for progress leads management to cut time that is really needed."
    ],
    [
@@ -223,7 +223,7 @@
   "d": 6,
   "l": 2,
   "zh": "开发人员用获批的 AI 助手写了一段计算加班费的程序，规则来自劳动合同，代码已并入工资系统。审计师要确认计算可靠，最应查看什么？",
-  "en": "A developer used an approved AI assistant to write a program that calculates overtime pay under rules from labor contracts, and the code is now part of the payroll system. What should the auditor examine to confirm that the calculation is reliable?",
+  "en": "A developer used an approved AI assistant to write a program that calculates overtime pay under rules from labor contracts, and the code is now part of the payroll system. What is MOST important for the auditor to examine to confirm that the calculation is reliable?",
   "opts": [
    [
     "这段代码的同事复核和测试结果",
@@ -259,7 +259,7 @@
   "o": "e",
   "d": 6,
   "l": 3,
-  "zh": "灯具厂用 AI 模型从照片中挑出次品，次品约占产量的 4%。供应商用独立的测试照片得出 96% 的准确率，管理层认为很理想。审计师首先应要求什么资料？",
+  "zh": "灯具厂用 AI 模型从照片中挑出次品，次品约占产量的 4%。供应商用独立的测试照片得出 96% 的准确率，管理层认为很理想。审计师首先应索取哪项信息？",
   "en": "A lighting factory plans to use an AI model to pick out defective items from photos. About 4% of output is defective. The vendor measured 96% accuracy on independent test photos, and management considers this excellent. Which information should the auditor ask for FIRST?",
   "opts": [
    [
@@ -271,7 +271,7 @@
    [
     "测试照片有没有参加过模型的训练",
     "Whether the test photos had been used to train the model",
-    "混用会令结果虚高，是评价模型时必查的一点，但资料已说明测试照片是独立的。",
+    "混用会使结果虚高，是评价模型时必查的一点，但这里已经知道测试照片是独立的。",
     "Reusing training data inflates results and always deserves a check. In this case the test photos are already known to be independent."
    ],
    [

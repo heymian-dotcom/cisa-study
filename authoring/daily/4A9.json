@@ -131,13 +131,13 @@
    [
     "服务器的时钟与平台不一致",
     "The server clock differs from the platform's",
-    "时钟偏差会令记录的时间错位，记录仍会送达，不会连续九天归零。",
+    "时钟偏差会使记录的时间错位，记录仍会送达，不会连续九天归零。",
     "A clock difference puts the wrong time on records, but they would still arrive. It would not cause nine days of zero."
    ],
    [
     "平台的告警阈值设得太低",
     "The alert threshold on the platform is too low",
-    "阈值太低会令告警变多，与没有任何警告的现象相反。",
+    "阈值太低会使告警变多，与没有任何警告的现象相反。",
     "A threshold set too low produces more alerts, which is the opposite of what was seen."
    ]
   ],
@@ -242,7 +242,7 @@
    [
     "保护足够，实时传送没有留下删改时间",
     "Adequate, since real-time transfer leaves no time to alter",
-    "实时传送减少了传送前被改动的机会。记录到达平台之后，仍然可以被删除。",
+    "实时传送降低了传送前被改动的可能。记录到达平台之后，仍然可以被删除。",
     "Real-time transfer reduces the chance of changes before sending. Records can still be deleted after they arrive."
    ],
    [
@@ -267,8 +267,8 @@
    [
     "发现日志内容有没有被改动",
     "To detect whether log content was altered",
-    "日志改动一处，重新计算的哈希值就会不同。另一部门保管原值，改动者便无法同时换掉它。",
-    "If anything in the log changes, a new hash will differ. With the original value held elsewhere, whoever alters the log cannot replace it too."
+    "日志只要改动一处，重新计算的哈希值就会与原值不同。原值由另一部门保存，比对结果才可信。",
+    "If anything in the log changes, a new hash will differ from the original. Having another department keep the original value makes the comparison trustworthy."
    ],
    [
     "防止无关人员看到日志内容",
@@ -371,7 +371,7 @@
   "o": "d",
   "d": 6,
   "l": 2,
-  "zh": "电信公司要定下计费日志的保存期。客户合同要求 6 个月，法规要求 12 个月，处理账单争议一般需要 9 个月，存储设备目前只能放 4 个月。至少应保存多久？",
+  "zh": "电信公司要定下计费日志的保存期。客户合同要求 6 个月，法规要求 12 个月，处理账单争议一般需要 9 个月，存储设备现时只能放 4 个月。至少应保存多久？",
   "en": "A telecom company is setting the retention period for billing logs. Customer contracts require 6 months, regulation requires 12, billing disputes usually need 9, and current storage holds 4. What is the minimum retention?",
   "opts": [
    [
@@ -393,7 +393,7 @@
     "The requirements run at the same time and do not add up. Keeping logs 15 months longer also adds privacy risk."
    ],
    [
-    "4 个月，配合目前的存储容量",
+    "4 个月，配合现时的存储容量",
     "4 months, which fits the current storage",
     "容量是可以改变的技术条件，不能凌驾法规和合同。",
     "Capacity is a technical condition that can be changed. It does not override regulation and contracts."
@@ -408,7 +408,7 @@
   "o": "d",
   "d": 6,
   "l": 3,
-  "zh": "铁路公司的站场系统日志将在本周末到期并自动删除。法务部门刚通知，其中一部分涉及一宗正在审理的事故诉讼。IT 部门现在应怎样处理？",
+  "zh": "铁路公司的站场系统日志将在本周末到期并自动删除。法务部门刚通知，其中一部分涉及一起正在审理的事故诉讼。IT 部门现在应怎样处理？",
   "en": "Yard system logs at a railroad will reach the end of their retention period this weekend and be deleted automatically. The legal department has just said that some of them concern an accident case now in court. What should IT do?",
   "opts": [
    [
@@ -420,7 +420,7 @@
    [
     "全部按期删除，因为已经符合保存规定",
     "Delete everything on schedule because retention was met",
-    "保存期届满不能凌驾诉讼的要求。明知涉案仍然删除，可能被视为毁灭证据。",
+    "保存期满不能凌驾诉讼的要求。明知涉案仍然删除，可能被视为毁灭证据。",
     "An expired retention period does not override litigation. Deleting records known to be relevant may be treated as destroying evidence."
    ],
    [

@@ -39,32 +39,32 @@
   "o": "a",
   "d": 1,
   "l": 2,
-  "zh": "连锁超市有 27 家门店的收银价格出错。原因是发布工具允许没有测试记录的价格文件直接上线。哪项建议最能防止问题再次出现？",
-  "en": "Checkout prices were wrong in 27 stores of a supermarket chain because the release tool let price files go live without any record of testing. Which recommendation would BEST prevent a recurrence?",
+  "zh": "连锁超市有 27 家门店的收银价格出错。审计师查明，发布工具允许没有测试记录的价格文件直接上线。审计草稿只建议更正这些门店的价格。这项建议最主要的不足是什么？",
+  "en": "Checkout prices were wrong in 27 stores of a supermarket chain. The auditor found that the release tool lets price files go live without any record of testing. The draft report recommends only correcting the prices in those stores. What is the MAIN weakness of this recommendation?",
   "opts": [
    [
-    "设定工具，没有测试记录便不能发布",
-    "Make the tool block releases without a test record",
-    "原因在于工具没有把关。由系统强制要求测试记录，每次发布都受控，效果比靠人提醒和抽查稳定。",
-    "The cause is that the tool lets untested files through. A block enforced by the system applies to every release and is more dependable than reminders or spot checks."
+    "没有消除价格出错的原因",
+    "It leaves the cause of the wrong prices in place",
+    "原因是工具允许跳过测试。更正价格只处理了现状，下一个未经测试的文件仍会上线。影响和标准也要写清，但它们属于发现的其他部分，补上也不能防止问题重演。",
+    "The cause is that the tool lets testing be skipped. Correcting prices treats only the condition, and the next untested file would still go live. Effect and criteria must be clear too, but they are other parts of the finding, and adding them would not prevent a repeat."
    ],
    [
-    "更正 27 家门店的价格并退还差价",
-    "Correct the prices in the 27 stores and refund customers",
-    "更正和退款必须尽快做，但只处理了已经出现的错误，下一个未测试的文件仍会上线。",
-    "Corrections and refunds are needed soon, but they deal only with existing errors. The next untested file would still go live."
+    "没有说明价格出错的影响",
+    "It does not describe the effect of the wrong prices",
+    "顾客多付了多少，应写在发现的影响部分，用来说明问题有多严重。建议里加上这一点，出错的途径仍然敞开。",
+    "How much customers overpaid belongs in the effect section, where it shows how serious the problem is. Adding it to the recommendation would leave the way open for new errors."
    ],
    [
-    "要求门店经理每周抽查货架和收银价",
-    "Have store managers compare shelf and checkout prices weekly",
-    "每周抽查能较早发现错误，但那时顾客已经付错了钱，也没有改变发布方式。",
-    "Weekly checks find errors sooner, but customers have already been charged the wrong price and the release process is unchanged."
+    "没有引用价格管理的政策",
+    "It does not cite the policy on price management",
+    "政策是判断对错的标准，应在发现开头交代。引用它能说明为什么算有问题，却不会改变发布方式。",
+    "Policy supplies the criteria and belongs at the start of the finding. Citing it explains why the prices are a problem but does not change how files are released."
    ],
    [
-    "向发布人员重申价格文件须先经测试",
-    "Remind release staff that price files must be tested first",
-    "重申规定成本低，但工具仍允许跳过测试，赶时间时很容易重犯。",
-    "A reminder costs little, but the tool still allows testing to be skipped, so the lapse can easily recur under time pressure."
+    "没有写明更正价格的日期",
+    "It does not set a date for correcting the prices",
+    "完成日期通常由管理层在书面回复中承诺。有了日期，也只是更快改好这 27 家门店。",
+    "Management normally commits to a completion date in its written reply. A date would only get these 27 stores corrected sooner."
    ]
   ],
   "refs": [
@@ -87,7 +87,7 @@
    [
     "留到审计结束会议上与其他发现一并讨论",
     "Raise it at the exit meeting with the other findings",
-    "一般问题可以这样安排，但病历随时可能丢失，等待会令损失扩大。",
+    "一般问题可以这样安排，但病历随时可能丢失，等待会使损失扩大。",
     "That is suitable for ordinary issues. Here patient data could be lost at any time, and waiting could increase the damage."
    ],
    [
@@ -117,7 +117,7 @@
    [
     "没有涉事、有权处理的更高层管理者",
     "An uninvolved senior executive with authority to act",
-    "一般发现要先与流程负责人核实，但负责人本身可能涉事，提前告知会令证据被销毁，所以要向上一层报告。",
+    "一般发现要先与流程负责人核实，但负责人本身可能涉事，提前告知可能导致证据被销毁，所以要向上一层报告。",
     "Ordinary findings are confirmed with the process owner first. Here the owner may be involved, and an early warning could lead to the destruction of evidence, so the matter goes higher."
    ],
    [
@@ -155,24 +155,24 @@
     "保留意见",
     "Qualified opinion",
     "问题重大，但只影响版税这一部分，其余结论仍然成立。若六个系统大多失效，影响遍及整体，才用否定意见。",
-    "The problem is material but limited to royalties, and the other conclusions stand. An adverse opinion would fit if most of the systems had failed and the effect were widespread."
+    "The problem is material but limited to royalties, and the other conclusions stand. An adverse opinion would fit if most of the systems had failed and the effect were pervasive."
    ],
    [
     "否定意见",
     "Adverse opinion",
     "否定意见用于问题重大而且影响广泛的情况。这里五个系统的控制都有效。",
-    "An adverse opinion is for problems that are both material and widespread. Here the controls in five systems work."
+    "An adverse opinion is for problems that are both material and pervasive. Here the controls in five systems work."
    ],
    [
     "无法表示意见",
     "Disclaimer of opinion",
     "证据不足而且影响广泛时才无法表示意见。这里证据充分，结论很清楚。",
-    "A disclaimer applies when evidence is lacking and the possible effect is widespread. Here the evidence is sufficient and the result clear."
+    "A disclaimer applies when evidence is lacking and the possible effect is pervasive. Here the evidence is sufficient and the result clear."
    ],
    [
     "无保留意见",
     "Unqualified opinion",
-    "版税系统的问题重大，不加保留会令读者误以为六个系统都可靠。",
+    "版税系统的问题重大，不加保留会让读者误以为六个系统都可靠。",
     "The royalty system has a material problem. An unqualified opinion would lead readers to believe that all six systems are reliable."
    ]
   ],
@@ -188,7 +188,7 @@
   "en": "A logistics company has eight data centers. Because some were being relocated, the auditor could examine the firewalls at only three, and all three were in order. The draft report says, “The company manages its firewalls effectively.” Which change is MOST needed?",
   "opts": [
    [
-    "把结论限于三个机房，写明其余未查及原因",
+    "把结论限于三个机房，写明其余未查的原因",
     "Limit the conclusion to the three sites and say why the rest were not examined",
     "三个机房的证据充分，可以下结论，但不能推到没有查过的五个。写明限制，读者才知道哪些地方仍未得到保证。",
     "The evidence supports a conclusion on three sites but cannot be stretched to the other five. Stating the limitation tells readers where they still have no assurance."
@@ -208,7 +208,7 @@
    [
     "撤回全部结论，对整项审计无法表示意见",
     "Withdraw all conclusions and disclaim an opinion on the entire audit",
-    "三个机房已有充分证据，全部撤回会丢掉有用的结论，说明范围限制便可。",
+    "三个机房已有充分证据，全部撤回会丢掉有用的结论，说明范围限制即可。",
     "Evidence for three sites is sufficient. Withdrawing everything discards a useful conclusion when stating the limitation would do."
    ]
   ],
@@ -233,7 +233,7 @@
    [
     "维持 12 条，把登记册写进管理层回复",
     "Keep the number at 12 and mention the register in management’s response",
-    "管理层回复用来反映不同意见。明知数字可能有误仍然保留，会令报告失实。",
+    "管理层回复用来反映不同意见。明知数字可能有误仍然保留，会使报告失实。",
     "The response is a place for differing views. Keeping a number that may be wrong would make the report inaccurate."
    ],
    [
@@ -276,7 +276,7 @@
    [
     "保留发现，但在报告中不列出风险评级",
     "Keep the finding but leave the risk rating out of the report",
-    "删去评级能避免争论，却令管理层无法判断先处理哪项问题。",
+    "删去评级能避免争论，却让管理层无法判断先处理哪项问题。",
     "Dropping the rating avoids the argument but leaves management unable to tell which issue to deal with first."
    ],
    [
@@ -294,33 +294,33 @@
  {
   "o": "d",
   "d": 5,
-  "l": 1,
-  "zh": "市政府的税务系统有一个漏洞，供应商要到明年才能修补。是否在这段时间接受剩余风险，应由谁决定？",
-  "en": "A city government’s tax system has a weakness that the vendor cannot fix until next year. Who should decide whether to accept the residual risk in the meantime?",
+  "l": 2,
+  "zh": "市政府的税务系统有一个漏洞，供应商要到明年才能修补。有相应权限的主管决定在这段时间接受剩余风险。除批准人外，书面记录最应写明什么？",
+  "en": "A city government’s tax system has a weakness that the vendor cannot fix until next year. An executive with the proper authority decides to accept the residual risk until then. Besides the approver, what is MOST important to state in the written record?",
   "opts": [
    [
-    "对税务业务负责并有相应权限的主管",
-    "The executive accountable for tax operations with the proper authority",
-    "风险后果由税务业务承担，所以由拥有权限的业务主管决定。审计师和技术人员可以提供意见，但不承担这项责任。",
-    "Tax operations would bear the consequences, so the executive with authority over them decides. Auditors and technical staff can advise but do not carry that responsibility."
+    "接受的理由、临时措施和重新评估日期",
+    "The reason, the interim measures and the date for reassessment",
+    "理由和临时措施说明剩余风险为什么可以承受，日期可以防止暂时接受变成长期搁置。漏洞的技术细节另有记录，看不出批准人了解了哪些后果。",
+    "The reason and the interim measures show why the residual risk is bearable, and the date keeps a temporary decision from becoming permanent. Technical details are recorded elsewhere and do not show what consequences the approver understood."
    ],
    [
-    "发现漏洞并评估风险的信息系统审计师",
-    "The IS auditor who found the weakness and assessed the risk",
-    "审计师评估并报告风险。替管理层接受风险，日后就无法客观审查这个决定。",
-    "The auditor assesses and reports the risk. Accepting it for management would make it impossible to review the decision objectively later."
+    "漏洞的技术原理、影响版本和修补步骤",
+    "The technical cause, the versions affected and the steps to fix it",
+    "技术细节供 IT 部门修补时使用。只写这些，看不出风险为什么可以接受，也不知道何时再作决定。",
+    "IT needs these details to make the fix. On their own they do not explain why the risk is acceptable or when the decision will be looked at again."
    ],
    [
-    "负责税务系统日常维护的系统管理员",
-    "The system administrator who maintains the tax system every day",
-    "系统管理员了解技术细节，可以提出临时措施，但没有权限代表业务承担后果。",
-    "The administrator knows the technical details and can suggest interim measures, but has no authority to accept consequences for the business."
+    "其他城市接受同类风险的做法和先例",
+    "The way other cities have accepted the same kind of risk",
+    "先例可以帮助比较，但各市的系统、数据和承受能力不同，不能说明本市为什么可以接受。",
+    "Precedents help with comparison, but systems, data and tolerance differ from city to city. They do not explain why this city can accept the risk."
    ],
    [
-    "开发税务系统并提供修补程序的供应商",
-    "The vendor that developed the tax system and will supply the fix",
-    "供应商负责按合同交付修补，市政府的风险不能由外部公司决定是否接受。",
-    "The vendor must deliver the fix under its contract. An outside company cannot decide whether the city accepts its own risk."
+    "供应商保证明年完成修补的书面承诺",
+    "The vendor’s written promise to complete the fix next year",
+    "承诺有助于跟踪修补进度，但供应商不承担市政府的风险。修补一旦延误，没有重新评估日期就没有人过问。",
+    "The promise helps in tracking the fix, but the vendor does not bear the city’s risk. If the fix slips and no reassessment date exists, nobody will look at the matter again."
    ]
   ],
   "refs": [
@@ -356,7 +356,7 @@
    [
     "在底稿记录分歧，明年审计时再检查",
     "Record the disagreement in the files and check again next year",
-    "记录有必要，但客户资料现在就可能外泄，拖到明年等于隐瞒重大的未决风险。",
+    "记录有必要，但客户数据现在就可能泄露，拖到明年等于隐瞒重大的未决风险。",
     "A record is needed, but customer data are exposed now. Waiting a year would amount to concealing a significant unresolved risk."
    ]
   ],
@@ -424,13 +424,13 @@
    [
     "保留发现，不提整改以免影响评级",
     "Keep the finding and omit the correction to protect the rating",
-    "略去已经验证的整改，会令读者误以为账号仍可登录，报告并不公允。",
+    "略去已经验证的整改，会让读者误以为账号仍可登录，报告并不公允。",
     "Leaving out a verified correction would lead readers to think the accounts are still active, which is unfair."
    ],
    [
     "移到下一年度的审计报告再作说明",
     "Move the finding to next year’s report and explain it there",
-    "发现属于这次审计的期间，推迟会令负责监督的人太迟得知。",
+    "发现属于这次审计的期间，推迟会让负责监督的人太迟得知。",
     "The finding belongs to this audit period. Postponing it would inform those with oversight far too late."
    ]
   ],

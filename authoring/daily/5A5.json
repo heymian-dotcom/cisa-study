@@ -162,7 +162,7 @@
    [
     "号码格式的范围设得过于宽松",
     "The range of number formats is set too loosely",
-    "格式范围是模式匹配的设定。设得太宽会带来更多误报，不会令某一批保单完全没有告警。",
+    "格式范围是模式匹配的设定。设得太宽会带来更多误报，不会使某一批保单完全没有告警。",
     "Formats are a pattern matching setting. A loose range creates more false positives and would not leave one group of policies with no alerts."
    ],
    [
@@ -174,7 +174,7 @@
    [
     "新增告警没有指派给处理人员",
     "New alerts have not been assigned to an analyst",
-    "没有指派会令告警积压，但告警仍会出现在系统里。这里根本没有触发。",
+    "没有指派会使告警积压，但告警仍会出现在系统里。这里根本没有触发。",
     "Unassigned alerts pile up, but they still appear in the system. Here none were triggered at all."
    ]
   ],
@@ -235,7 +235,7 @@
    [
     "两条规则都改为阻断，再处理投诉",
     "Set both rules to block and then deal with complaints",
-    "账号规则可以阻断，但关键词规则每 100 宗约有 85 宗是正常邮件，阻断会令日常工作大受影响。",
+    "账号规则可以阻断，但关键词规则每 100 条约有 85 条是正常邮件，阻断会使日常工作大受影响。",
     "The account rule can block. With the keyword rule, about 85 of every 100 hits are normal emails, and blocking them would badly disrupt daily work."
    ],
    [
@@ -296,20 +296,20 @@
   "o": "c",
   "d": 5,
   "l": 3,
-  "zh": "证券公司放宽 DLP 规则后，每月告警由 400 宗降到 100 宗，核实属实的由 60 宗降到 20 宗。外发邮件量没有变化。审计师最应担心什么？",
+  "zh": "证券公司放宽 DLP 规则后，每月告警由 400 条降到 100 条，核实属实的由 60 条降到 20 条。外发邮件量没有变化。审计师最应担心什么？",
   "en": "After a brokerage loosened its DLP rules, monthly alerts fell from 400 to 100, and confirmed leaks fell from 60 to 20. The volume of outgoing email did not change. What should concern the auditor MOST?",
   "opts": [
    [
     "规则可能放过了真正的外传",
     "The rules may be letting real leaks through",
-    "属实个案减少了三分之二，而邮件量不变，较可能是漏报增加。误报比例由 85% 降到 80%，改善很少，代价却可能是一批看不见的外泄。",
-    "Confirmed cases fell by two-thirds while email volume stayed the same, so an increase in false negatives is the likely reason. The false positive rate moved only from 85% to 80%, a small gain that may have cost a number of unseen leaks."
+    "属实的告警减少了三分之二，而邮件量不变，较可能是漏报增加。误报比例由 85% 降到 80%，改善很少，代价却可能是一批看不见的外泄。",
+    "Confirmed leaks fell by two-thirds while email volume stayed the same, so an increase in false negatives is the likely reason. The share of alerts that were false moved only from 85% to 80%, a small gain that may have cost a number of unseen leaks."
    ],
    [
     "误报比例比放宽之前更高",
-    "The false positive rate is higher than before",
+    "False positives make up a larger share than before",
     "放宽前误报占 340 ÷ 400 = 85%，放宽后占 80 ÷ 100 = 80%，比例实际略有下降。",
-    "False positives were 340 ÷ 400 = 85% before and 80 ÷ 100 = 80% after, so the rate actually fell slightly."
+    "False positives were 340 ÷ 400 = 85% before and 80 ÷ 100 = 80% after, so the share actually fell slightly."
    ],
    [
     "处理告警的人手依然不足",
@@ -320,7 +320,7 @@
    [
     "更多正常邮件会受到阻碍",
     "More legitimate emails will be held up",
-    "放宽规则会令命中的正常邮件减少。这个担心适用于收紧规则的时候。",
+    "放宽规则会使命中的正常邮件减少。这个担心适用于收紧规则的时候。",
     "Loosening rules means fewer legitimate emails are caught. This would be the worry if the rules had been tightened."
    ]
   ],
@@ -338,7 +338,7 @@
    [
     "经同意后用虚构试卷试行外发",
     "Sending out fictitious papers with prior permission",
-    "试发直接检验系统会不会反应，也能发现漏报。已结案的告警只包含系统认出的个案，漏掉的外传不会出现在里面。",
+    "试发直接检验系统会不会反应，也能发现漏报。已结案的告警只包含系统认出的外传，漏掉的不会出现在里面。",
     "A trial transfer tests directly whether the system reacts, and it can reveal false negatives. Closed alerts contain only cases the system recognized, so missed leaks never appear there."
    ],
    [
@@ -422,13 +422,13 @@
    [
     "从告警中删除所有邮件正文",
     "Delete the body of every email from the alerts",
-    "这样保护了隐私，却令调查人员无法判断外传了什么，告警也难以核实。",
+    "这样保护了隐私，却使调查人员无法判断外传了什么，告警也难以核实。",
     "This protects privacy, but investigators could no longer tell what was sent, and alerts would be hard to verify."
    ],
    [
     "停止用 DLP 检查员工的邮件",
     "Stop using DLP to inspect employee email",
-    "问题在于谁能看告警内容。停止检查会令公司失去对敏感数据外传的保护。",
+    "问题在于谁能看告警内容。停止检查会使公司失去对敏感数据外传的保护。",
     "The problem is who can read the alerts. Ending inspection would remove protection against leaks of sensitive data."
    ]
   ],

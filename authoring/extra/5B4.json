@@ -3,7 +3,7 @@
   "o": "a",
   "d": 1,
   "l": 2,
-  "zh": "拍卖行须按规定保存两年的登录记录，出现争议时用来查证，目前没有实时发现攻击的要求，预算也很有限。哪种方案最符合需要？",
+  "zh": "拍卖行须按规定保存两年的登录记录，出现争议时用来查证，现时没有实时发现攻击的要求，预算也很有限。哪种方案最符合需要？",
   "en": "An auction house must keep login records for two years so that disputes can be investigated. It has no requirement at present to detect attacks in real time, and its budget is tight. Which solution fits the need BEST?",
   "opts": [
    [
@@ -113,25 +113,25 @@
   "o": "c",
   "d": 3,
   "l": 1,
-  "zh": "检测规则的触发门槛设得过高，最大的风险是什么？",
+  "zh": "检测规则的触发阈值设得过高，最大的风险是什么？",
   "en": "What is the GREATEST risk of setting the threshold of a detection rule too high?",
   "opts": [
    [
     "真实攻击没有触发告警",
     "Real attacks raise no alert",
-    "门槛越高，触发越少，较小或较慢的攻击便会漏掉，也没有人知道。门槛过低才会带来大量误报，那是另一种代价。",
+    "阈值越高，触发越少，较小或较慢的攻击便会漏掉，也没有人知道。阈值过低才会带来大量误报，那是另一种代价。",
     "A higher threshold triggers less often, so smaller or slower attacks slip through without anyone knowing. A flood of false positives is the cost of a threshold that is too low."
    ],
    [
     "分析员被大量误报淹没",
     "Analysts are buried in false alerts",
-    "这是门槛过低的结果。误报太多会造成告警疲劳，应收紧规则或按风险排序。",
+    "这是阈值过低的结果。误报太多会造成告警疲劳，应收紧规则或按风险排序。",
     "That is what happens when the threshold is too low. The remedy for alert fatigue is a tighter rule or ranking by risk."
    ],
    [
     "正常操作被系统自动拦截",
     "Normal work is blocked automatically",
-    "误拦正常操作多由过于敏感的规则加上自动处置造成。门槛过高时，触发的动作反而较少。",
+    "误拦正常操作多由过于敏感的规则加上自动处置造成。阈值过高时，触发的动作反而较少。",
     "Normal work is blocked when an oversensitive rule is tied to automatic action. A high threshold causes fewer actions."
    ],
    [
@@ -205,7 +205,7 @@
    [
     "在出现异常登录时停用全部财务人员账户",
     "Disable all finance accounts when an unusual login appears",
-    "停用一个可疑账户影响有限，停用整个部门会令付款停顿，还可能被攻击者利用来造成中断。",
+    "停用一个可疑账户影响有限，停用整个部门会使付款停顿，还可能被攻击者利用来造成中断。",
     "Disabling one suspicious account has limited effect. Disabling a whole department stops payments, and an attacker could trigger it on purpose."
    ],
    [
@@ -229,7 +229,7 @@
    [
     "经授权在测试电脑上关闭软件，看是否告警",
     "With authorization, turn it off on a test computer and watch for an alert",
-    "从未触发可能是没有发生，也可能是规则或日志失效。亲自重现一次动作，才能直接知道这条规则有没有用。查看设定只能证明规则存在。",
+    "从未触发可能是没有发生，也可能是规则或日志失效。亲自重现一次动作，才能直接知道这条规则有没有用。查看设置只能证明规则存在。",
     "Silence may mean that nothing happened or that the rule or its logs do not work. Reproducing the action shows directly whether the rule does its job. Looking at the settings only proves that the rule exists."
    ],
    [
@@ -275,7 +275,7 @@
     "One miss does not represent everything. The method excludes misses altogether, though, so even several more would leave the figure unchanged."
    ],
    [
-    "数字没有意义，查看告警的速度不值得量度",
+    "数字没有意义，查看告警的速度不值得衡量",
     "It has no meaning, because the speed of opening alerts is not worth measuring",
     "查看速度能反映人手是否足够，值得保留，只是不能称为检测时间。",
     "The speed of opening alerts shows whether staffing is adequate and is worth keeping. It should simply not be called time to detect."

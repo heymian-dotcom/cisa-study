@@ -43,10 +43,10 @@
   "en": "In a wholesale club's first trial conversion, 2,600 records were rejected because their joining dates could not be read. The second trial had no rejections. The auditor finds that conversion staff had the program fill in January 1, 2000 for all such dates. What is the GREATEST concern?",
   "opts": [
    [
-    "错误被占位日期掩盖，没有经数据负责人决定",
-    "Placeholder dates hide the errors, and the data owner did not decide this",
-    "拒绝数为零，看来问题已经解决，其实 2,600 名会员带着假日期进入新系统，年资和优惠都会算错。查找真实日期、留空还是接受占位值，应由数据负责人决定。",
-    "Zero rejections suggest the problem is solved, yet 2,600 members enter the new system with false dates, and seniority and benefits will be wrong. Whether to find the real dates, leave them blank or accept a placeholder is for the data owner to decide."
+    "占位日期掩盖了错误，也没有经数据负责人同意",
+    "Placeholder dates hide the errors, and the data owner never approved them",
+    "拒绝数为零，看来问题已经解决，其实 2,600 名会员带着假日期进入新系统，会员年限和优惠都会算错。查找真实日期、留空还是接受占位值，应由数据负责人决定。",
+    "Zero rejections suggest the problem is solved, yet 2,600 members enter the new system with false dates, and their length of membership and benefits will be wrong. Whether to find the real dates, leave them blank or accept a placeholder is for the data owner to decide."
    ],
    [
     "没有拒绝记录，说明例外报告没有正常生成",
@@ -61,7 +61,7 @@
     "Run time matters for planning the cutover night and should be taken from the final version. It has no effect on whether the data is right."
    ],
    [
-    "占位日期相同，会令按日期查询的速度变慢",
+    "占位日期相同，会使按日期查询的速度变慢",
     "Identical placeholder dates may slow down searches by date",
     "性能影响很小，也容易调整。会员资料失实才会直接影响业务。",
     "Any effect on performance is small and easy to tune. False member data is what directly affects the business."
@@ -125,7 +125,7 @@
    [
     "日元账户在试转换时被重复载入了多次",
     "Yen accounts were loaded several times during the trial",
-    "重复载入会令记录数偏高，而且每条记录的余额仍然正确。这里记录数相符。",
+    "重复载入会使记录数偏高，而且每条记录的余额仍然正确。这里记录数相符。",
     "Repeated loading would raise the record count, while each record would still show the right balance. Here the count agrees."
    ],
    [
@@ -272,13 +272,13 @@
    [
     "延长旧系统保持只读状态的时间",
     "Keep the old system in read-only mode for a longer period",
-    "只读期用来完成数据核对，这一步已经做完。延长只会令旧系统在网络上多留一段时间。",
+    "只读期用来完成数据核对，这一步已经做完。延长只会使旧系统在网络上多留一段时间。",
     "The read-only period exists so that data can be verified, and that is finished. Extending it would only keep the old system on the network longer."
    ],
    [
     "请人事部门再次核对转换后的数据",
     "Have the personnel department verify the converted data again",
-    "数据核对是停用的前提，已经完成并归档。再核对一次不会令旧账户失效。",
+    "数据核对是停用的前提，已经完成并归档。再核对一次不会使旧账户失效。",
     "Verification is a precondition for retirement and has been completed. Repeating it would not disable the old account."
    ],
    [

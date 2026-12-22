@@ -10,7 +10,7 @@
    [
     "设计有缺陷，批准应在发货前完成",
     "The design is deficient; approval should come before shipment",
-    "这项风险是不当折扣令酒庄受损。货物已经发出，经理不同意也追不回来。先看设计能否应对风险，再看执行，40 张齐全也弥补不了次序上的漏洞。",
+    "这里要防的是不当折扣造成损失。货物已经发出，经理不同意也追不回来。先看设计能否应对风险，再看执行，40 张齐全也弥补不了次序上的漏洞。",
     "The risk is loss from improper discounts. Once goods have shipped, a refusal changes nothing. Design is judged before operation, and 40 complete records cannot make up for approval at the wrong time."
    ],
    [
@@ -98,7 +98,7 @@
    [
     "律师逐条查找旧记录，再由系统登记结论",
     "A lawyer searches the past records, and the system logs the conclusion",
-    "判断由律师作出是对的，但人手翻查十万条记录既慢又容易遗漏，登记得再整齐也补不回来。",
+    "判断由律师作出是对的，但人工查找十万条记录既慢又容易遗漏，登记得再整齐也补不回来。",
     "A lawyer making the judgment is right, but searching 100,000 records by hand is slow and prone to omissions, which neat logging cannot make up for."
    ],
    [
@@ -117,7 +117,7 @@
   "o": "b",
   "d": 2,
   "l": 2,
-  "zh": "渡轮公司的网上售票页面限制每单最多 10 张票，测试时超量会弹出提示。审计师却在数据库中发现几张 500 票的订单，都来自网站。最可能的原因是什么？",
+  "zh": "轮渡公司的网上售票页面限制每单最多 10 张票，测试时超量会弹出提示。审计师却在数据库中发现几张 500 票的订单，都来自网站。最可能的原因是什么？",
   "en": "A ferry company's online ticket page limits each order to 10 tickets, and tests show a warning above that number. Yet an auditor finds several website orders for 500 tickets in the database. What is the MOST likely cause?",
   "opts": [
    [
@@ -155,32 +155,32 @@
   "o": "c",
   "d": 4,
   "l": 2,
-  "zh": "出版社的版税系统把作者账号不符的付款转入挂起文件。审计师发现文件中有 640 笔，最早的已有八个月，没有人负责。最应建议什么？",
-  "en": "A publisher's royalty system moves payments with unmatched author accounts to a suspense file. An auditor finds 640 items there, the oldest eight months old, and nobody responsible for them. What is the MOST important recommendation?",
+  "zh": "出版社的版税系统把作者账号不符的付款转入挂起文件，现有 640 笔，最早的已有八个月。为清理积压，财务经理提议把其中超过半年的 210 笔转作其他收入。审计师首先应确认什么？",
+  "en": "A publisher's royalty system moves payments with unmatched author accounts to a suspense file. The file now holds 640 items, the oldest eight months old. To clear the backlog, the finance manager proposes booking the 210 items older than six months as other income. What should the auditor establish FIRST?",
   "opts": [
    [
-    "指定负责人限期清理，并定期上报积压时间",
-    "Assign an owner to clear items by set deadlines and report their age",
-    "挂起出错的付款做得对，但挂起之后要有人查明、更正并重新提交。指定负责人和期限，并让管理层看到积压时间，才能避免再次堆积。",
-    "Suspending faulty payments is right, but someone must investigate, correct and resubmit them. An owner, deadlines and visible aging keep the backlog from building again."
+    "这些付款为何不符，是否仍欠作者",
+    "Why the items failed to match and whether authors are still owed",
+    "挂起只表示账号对不上，不表示不用付款。原因若是账号录错，钱仍属于作者，转作收入便是错账。弄清这一点，才谈得上金额、审批和清理方法。",
+    "Suspense means only that the account did not match, not that nothing is owed. If an account was miskeyed, the money still belongs to the author, and booking it as income would be wrong. Amounts, approval and cleanup methods come after that."
    ],
    [
-    "取消账号校验，让付款按原定日期发出",
-    "Remove the account check so that payments go out on schedule",
-    "这样会消除积压，却把版税付到错误的账号。校验正在发挥作用，缺少的是后续处理。",
-    "That would end the backlog by paying royalties to the wrong accounts. The check is doing its job, and what is missing is the follow-up."
+    "210 笔的总额是否低于重要性水平",
+    "Whether the 210 items together fall below materiality",
+    "重要性水平有助于判断对报表的影响。金额再小，欠作者的版税也不能因此当作收入。",
+    "Materiality helps to judge the effect on the financial statements. However small the amount, royalties owed to authors do not become income because of it."
    ],
    [
-    "每月底清空文件，把旧记录转存备查",
-    "Empty the file each month end and archive the old items",
-    "转存能让文件看来整洁，作者仍收不到应得的款项，欠款也更难被发现。",
-    "Archiving makes the file look tidy, but authors still do not receive what they are owed, and the debt becomes harder to notice."
+    "转作收入的分录由谁录入和批准",
+    "Who would enter and approve the entry to income",
+    "录入和批准分开是必要的控制，但要先知道这笔分录该不该做。批准手续齐全，也不能使错误的处理变对。",
+    "Separating entry from approval is a necessary control, but the first question is whether the entry should be made at all. Proper sign-off does not turn a wrong treatment into a right one."
    ],
    [
-    "把不符的付款退回财务部，整批重新计算",
-    "Return unmatched payments to finance and recalculate the whole batch",
-    "出错的是个别作者账号，其他付款正确。整批重算会延误所有作者，也没有解决谁来更正账号的问题。",
-    "Only certain author accounts are wrong, and the rest are correct. Recalculating the batch delays everyone and still leaves open who corrects the accounts."
+    "系统能否自动清除过期的挂起记录",
+    "Whether the system can clear expired items automatically",
+    "自动清除能减少人工整理，却会使没有查清的付款从此消失，作者更难追讨。",
+    "Automatic clearing saves manual work, but unexplained payments would simply disappear, and authors would find it harder to claim them."
    ]
   ],
   "refs": [
@@ -193,7 +193,7 @@
   "o": "c",
   "d": 5,
   "l": 2,
-  "zh": "物业管理公司每月用电子邮件寄出租金账单。上月金额全部正确，但邮寄名单错开一行，42 名租户收到了别人的账单。哪项控制最能防止这种情况？",
+  "zh": "物业管理公司每月用电子邮件发送租金账单。上月金额全部正确，但收件名单错开一行，42 名租户收到了别人的账单。哪项控制最能防止这种情况？",
   "en": "A property management company emails rent statements each month. Last month every amount was correct, but the mailing list slipped by one row and 42 tenants received someone else's statement. Which control would BEST prevent this?",
   "opts": [
    [
@@ -215,7 +215,7 @@
     "Encryption protects against interception on the way. If the recipient is wrong, the statement is still delivered securely to the wrong person."
    ],
    [
-    "寄出后抽查若干租户，确认是否收到",
+    "发出后抽查若干租户，确认是否收到",
     "Contacting a sample of tenants afterward to confirm receipt",
     "事后抽查能较早发现出错，但账单已经泄露，无法收回，只能减少后续影响。",
     "A check afterward reveals the error sooner, but the statements have already been disclosed and cannot be recalled. It only limits later harm."

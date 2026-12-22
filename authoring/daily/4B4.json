@@ -40,17 +40,17 @@
   "d": 1,
   "l": 2,
   "zh": "珠宝批发商的系统停用两天，改用纸质单据出货。为了加快速度，公司暂停了大额出货的双人批准。系统恢复后，单据已全部补录。接下来哪项跟进最重要？",
-  "en": "A jewelry wholesaler's system was down for two days and it shipped with paper forms. To save time, the company suspended the rule that two people approve large shipments. All forms have since been entered. Which follow-up is MOST important?",
+  "en": "A jewelry wholesaler's system was down for two days and it shipped with paper forms. To save time, the company suspended the rule that two people approve high-value shipments. All forms have since been entered. Which follow-up is MOST important?",
   "opts": [
    [
     "把大额出货逐笔与订单和收款核对",
-    "Check each large shipment against its order and payment",
+    "Check each high-value shipment against its order and payment",
     "手工期间失去了关键批准，可能有人发出没有订单支持的货物。录入完整只说明记录齐全，逐笔核对才知道出货是否正当。今后手工处理也要保留双人批准。",
     "Without the key approval, goods may have left with no order behind them. Complete entry shows only that records exist, while matching shows whether each shipment was legitimate. Dual approval should stay in force in future manual work."
    ],
    [
     "请主管在大额出货单据上补签批准",
-    "Have managers sign the forms for large shipments afterward",
+    "Have managers sign the forms for high-value shipments afterward",
     "补签让文件看来齐全，货物却早已发出。没有核对就签名，会掩盖控制曾经失效。",
     "Late signatures make the paperwork look complete after the goods have gone. Signing without checking would hide the fact that the control failed."
    ],
@@ -64,7 +64,7 @@
     "统计停用两天造成的销售损失总额",
     "Work out the total sales lost during the two days",
     "损失数字可用于保险理赔和改进计划，不能说明大额出货是否正当。",
-    "The figure is useful for an insurance claim and for improving the plan. It says nothing about whether the large shipments were proper."
+    "The figure is useful for an insurance claim and for improving the plan. It says nothing about whether the high-value shipments were proper."
    ]
   ],
   "refs": [
@@ -343,7 +343,7 @@
    [
     "演练失败，因为发现的问题太多",
     "The exercise failed because it found too many problems",
-    "发现问题正是演练的价值。把它视为失败，会令部门日后隐瞒问题。",
+    "发现问题正是演练的价值。把它视为失败，会使部门日后隐瞒问题。",
     "Finding problems is what an exercise is for. Treating that as failure would encourage departments to hide them."
    ],
    [
@@ -386,7 +386,7 @@
    [
     "在联络树上为每个岗位多列两名联系人",
     "List two more contacts for each position on the call tree",
-    "多列联系人能提高接通机会，但新增的人日后同样会离职或调岗。",
+    "多列联系人更容易找到人，但新增的人日后同样会离职或调岗。",
     "More contacts raise the chance of reaching someone, but they too will leave or change jobs in time."
    ],
    [

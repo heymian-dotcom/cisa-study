@@ -21,7 +21,7 @@
   [
    "托管员工邮箱并每天备份",
    "Hosting staff email and backing it up daily",
-   "邮箱载有内部资料，合同要写明保护要求。但邮件服务相当成熟，自行托管很少带来竞争优势。",
+   "邮箱里有内部资料，合同要写明保护要求。但邮件服务相当成熟，自行托管很少带来竞争优势。",
    "Email contains internal information, so the contract must set protection requirements. The service is mature, though, and running it in-house rarely brings an advantage."
   ],
   [
@@ -40,7 +40,7 @@
  "o": "a",
  "d": 2,
  "l": 2,
- "zh": "机场签约购买行李追踪服务后，才开始安全调查，发现服务商没有事故应对流程。服务商表示，补上流程要另外收费。哪项改进最能避免日后出现同类问题？",
+ "zh": "机场签约购买行李追踪服务后，才开始安全调查，发现服务商没有安全事件响应流程。服务商表示，补上流程要另外收费。哪项改进最能避免日后出现同类问题？",
  "en": "An airport began its security review only after signing for a baggage tracking service. It found that the vendor had no incident response process, and the vendor wants extra payment to set one up. Which improvement would BEST avoid this kind of problem in the future?",
  "opts": [
   [
@@ -77,7 +77,7 @@
  "o": "b",
  "d": 3,
  "l": 3,
- "zh": "渡轮公司使用云端订票服务，因担心服务商倒闭，签订了源代码托管协议，托管一直按约定执行。要在服务商倒闭后继续售票，最需要补充什么？",
+ "zh": "轮渡公司使用云端订票服务，因担心服务商倒闭，签订了源代码托管协议，托管一直按约定执行。要在服务商倒闭后继续售票，最需要补充什么？",
  "en": "A ferry company uses a cloud booking service. Fearing that the vendor might fail, it signed a source code escrow agreement, which has been carried out as agreed. To keep selling tickets after a failure, what does it MOST need to add?",
  "opts": [
   [

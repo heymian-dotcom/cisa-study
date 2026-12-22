@@ -192,7 +192,7 @@
    [
     "服务商一侧有保证，客户一侧仍有缺口",
     "The provider's side is covered, but a gap remains on the customer's side",
-    "报告的结论以客户做好指定的控制为前提。服务商的测试结果仍然可用，但没有人复核管理员账户，闲置或过大的权限就可能让数据外泄，公司要自行补上。",
+    "报告的结论以客户做好指定的控制为前提。服务商的测试结果仍然可用，但没有人复核管理员账户，闲置或过大的权限就可能让数据泄露，公司要自行补上。",
     "The report's conclusion assumes that customers perform the controls assigned to them. The results for the provider still stand. With nobody reviewing administrator accounts, though, idle or excessive access could expose data, and the company must fix that itself."
    ],
    [

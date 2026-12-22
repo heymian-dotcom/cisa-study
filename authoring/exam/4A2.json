@@ -18,7 +18,7 @@
 ["改由各部门轮流使用现有许可","Have departments take turns using the existing licenses","轮流使用适合按同时使用人数授权的合同，减少不了已经安装的数量。","Taking turns helps when a contract counts simultaneous users. It does not reduce the number of installed copies."]
 ],"refs":["COBIT"]},
 {"f":"A","o":"d","d":5,"l":2,
-"zh":"造船厂的设计服务器将在 14 个月后停止支持。采购新设备要 9 个月，迁移和测试再要 4 个月。IT 经理打算半年后才编列预算并开始采购。审计师最应指出什么？",
+"zh":"造船厂的设计服务器将在 14 个月后停止支持。采购新设备要 9 个月，迁移和测试再要 4 个月。IT 经理打算半年后才编制预算并开始采购。审计师最应指出什么？",
 "en":"A shipbuilder's design servers will reach end of support in 14 months. Buying new equipment takes 9 months, and migration and testing take another 4. The IT manager plans to set the budget and begin purchasing in six months. What is MOST important for the auditor to point out?",
 "opts":[
 ["更换完成前约 5 个月没有安全更新","The servers will go about 5 months without security updates","6 + 9 + 4 = 19 个月才能完成，比停止支持晚 5 个月。期间发现的漏洞不会再有补丁，所以采购最晚要在下个月启动，或预先安排补偿控制。","The work will finish in 6 + 9 + 4 = 19 months, 5 months after support ends. Vulnerabilities found in that gap will not be patched, so purchasing must begin within a month or compensating controls must be planned."],
@@ -30,7 +30,7 @@
 "zh":"电信公司一块存有客户通话记录的硬盘损坏，数据没有加密，也已无法写入。厂商要求寄回坏盘，才会按保修免费更换。哪种处理最合适？",
 "en":"A telecom operator's hard drive holding customer call records has failed. The data was not encrypted, and the drive can no longer be written to. The vendor will replace it free under warranty only if the failed drive is sent back. What is the BEST course of action?",
 "opts":[
-["保留并销毁坏盘，自费购买新盘","Keep and destroy the failed drive and pay for a new one","坏盘写不进去，不能覆盖，也不能靠自带命令清理，里面的通话记录仍可能被读出。销毁才可靠，一块新盘的费用远低于客户数据外泄的损失。","The drive cannot be overwritten or cleaned with its own sanitize command, and the call records may still be readable. Destruction is the reliable option, and one new drive costs far less than a leak of customer data."],
+["保留并销毁坏盘，自费购买新盘","Keep and destroy the failed drive and pay for a new one","坏盘写不进去，不能覆盖，也不能靠自带命令清理，里面的通话记录仍可能被读出。销毁才可靠，一块新盘的费用远低于客户数据泄露的损失。","The drive cannot be overwritten or cleaned with its own sanitize command, and the call records may still be readable. Destruction is the reliable option, and one new drive costs far less than a leak of customer data."],
 ["先用软件覆盖坏盘，再寄回厂商","Overwrite the failed drive with software and send it back","覆盖适合仍能正常写入的硬盘。这块硬盘已经写不进去，覆盖不会成功。","Overwriting suits drives that still accept data. This one does not, so the attempt would fail."],
 ["与厂商签保密协议后寄回坏盘","Sign a confidentiality agreement and send the drive back","保密协议能追究责任，但未加密的数据已经离开公司控制，途中遗失也无法补救。","The agreement provides a remedy, but unencrypted data would leave the company's control, and a loss in transit could not be undone."],
 ["删除分区信息后按保修程序寄回","Delete the partition information and send it back under warranty","删除分区信息只移除索引，内容仍可恢复，而且这块硬盘已经不能写入。","Deleting partition information removes only the index, so the content could be recovered. The drive also no longer accepts changes."]
@@ -48,7 +48,7 @@
 "zh":"证券交易所准备停用一台旧服务器。配置管理数据库显示有 3 个系统依赖它，近一个月的连接日志却显示有 5 个系统每天都在使用。这个差异最能说明什么？",
 "en":"A stock exchange plans to retire an old server. The configuration management database shows that 3 systems depend on it, but connection logs show 5 systems using it every day over the past month. What does the difference MOST likely indicate?",
 "opts":[
-["配置库记录的依赖关系不完整","The database does not hold all of the dependencies","配置管理数据库应反映组件之间的关系。日志是实际连接的证据，多出的两个系统天天使用却没有记录，照配置库停用服务器会令它们中断。","The configuration management database should show how components relate. Logs are evidence of actual connections, and two systems in daily use are missing. Retiring the server on the strength of the database would disrupt them."],
+["配置库记录的依赖关系不完整","The database does not hold all of the dependencies","配置管理数据库应反映组件之间的关系。日志是实际连接的证据，多出的两个系统天天使用却没有记录，照配置库停用服务器会使它们中断。","The configuration management database should show how components relate. Logs are evidence of actual connections, and two systems in daily use are missing. Retiring the server on the strength of the database would disrupt them."],
 ["资产清单漏记了两台服务器","The asset inventory has left out two servers","资产清单记录有哪些设备和由谁负责。这里不一致的是系统之间的依赖，没有显示设备漏记。","The asset inventory records what exists and who is responsible. The mismatch here is about dependencies and does not suggest unrecorded equipment."],
 ["有两个系统正受到外部入侵","Two systems are under attack from outside","每天稳定的连接更像正常业务。要有异常来源或时间等迹象，才会先怀疑入侵。","Steady daily connections look like normal business. An intrusion would be suspected first only with signs such as unusual sources or times."],
 ["服务器仍在厂商的支持期内","The server is still within the vendor's support period","支持期由厂商决定，关系到有没有安全更新，与多少系统正在使用无关。","The support period is set by the vendor and concerns security updates. It has nothing to do with how many systems use the server."]

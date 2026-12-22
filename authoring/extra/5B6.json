@@ -3,7 +3,7 @@
   "o": "a",
   "d": 1,
   "l": 1,
-  "zh": "一台被入侵的电脑仍在运行，没有数据正在被清除。应最先收集哪项数据？",
+  "zh": "一台被入侵的电脑仍在运行，没有程序在清除数据。应最先收集哪项数据？",
   "en": "A compromised computer is still running, and nothing is being erased. Which data should be collected FIRST?",
   "opts": [
    [
@@ -62,7 +62,7 @@
     "An image is necessary. A sealed disk will not change in the short term, though, so it can wait until the expiring log is safe."
    ],
    [
-    "向保安部门索取门禁记录",
+    "向安保部门索取门禁记录",
     "Request the door records from the security office",
     "门禁记录有助于确认当时谁在现场，但会保存 90 天，不必抢在最前。",
     "Door records help to establish who was on site. They are kept for 90 days and need not come first."
@@ -94,7 +94,7 @@
    [
     "合同所在文件夹的压缩包",
     "A compressed archive of the folder holding the contract",
-    "压缩包便于传送整批文件，同样只收录看得见的文件，不包括残留的旧内容。",
+    "压缩包便于发送整批文件，同样只收录看得见的文件，不包括残留的旧内容。",
     "An archive is handy for sending many files together. It too takes only visible files and none of the remnants."
    ],
    [
@@ -149,13 +149,13 @@
   "o": "a",
   "d": 4,
   "l": 3,
-  "zh": "暖气设备厂的 IT 团队一发现恶意程序，就在半小时内重装电脑。同类感染一年内出现九次，始终查不出来源。审计师最应建议什么？",
+  "zh": "供暖设备厂的 IT 团队一发现恶意程序，就在半小时内重装电脑。同类感染一年内出现九次，始终查不出来源。审计师最应建议什么？",
   "en": "At a heating equipment plant, the IT team reinstalls a computer within half an hour of finding malware. The same kind of infection occurred nine times in a year, and its source was never found. What should the auditor recommend ABOVE ALL?",
   "opts": [
    [
     "按事件级别写明重装前须保存的证据",
     "Define by severity what evidence to save before a reinstall",
-    "每次重装都抹去了线索，所以来源一直不明。按级别规定先保存内存、日志或镜像，既能查明原因，也不会令普通事件停工太久。",
+    "每次重装都抹去了线索，所以来源一直不明。按级别规定先保存内存、日志或镜像，既能查明原因，也不会使普通事件停工太久。",
     "Each reinstall wipes the clues, so the source stays unknown. Setting out by severity whether memory, logs or an image must be saved allows the cause to be found without long stoppages for routine cases."
    ],
    [
@@ -247,7 +247,7 @@
    [
     "约谈采购主管，请其解释字条提到的事",
     "Meet the purchasing manager and ask for an explanation of the note",
-    "一般的审计例外可先向负责人了解。涉及疑似舞弊时，这样做会惊动当事人，令证据有机会被毁。",
+    "一般的审计例外可先向负责人了解。涉及疑似舞弊时，这样做会惊动当事人，也给了对方毁掉证据的机会。",
     "Asking the person in charge is normal for ordinary exceptions. With suspected fraud it alerts the person concerned and gives time to destroy evidence."
    ]
   ],

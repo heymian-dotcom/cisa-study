@@ -77,7 +77,7 @@
  "o": "b",
  "d": 3,
  "l": 3,
- "zh": "一名已销户的客户要求证券公司删除本人的全部个人数据。当地法律规定，交易记录要在销户后保存七年，目前只过了两年。公司最适当的做法是什么？",
+ "zh": "一名已销户的客户要求证券公司删除本人的全部个人数据。当地法律规定，交易记录要在销户后保存七年，现时只过了两年。公司最适当的做法是什么？",
  "en": "A customer who closed a brokerage account asks the firm to delete all of the customer's personal data. Local law requires transaction records to be kept for seven years after closure, and only two have passed. What is the MOST appropriate response?",
  "opts": [
   [
@@ -222,7 +222,7 @@
  "o": "d",
  "d": 6,
  "l": 2,
- "zh": "一家酒店预订公司适用 GDPR。IT 部门周一确认客户数据外泄，周五才告诉隐私负责人，结果错过了通知监管机构的期限。哪项建议最能防止再次发生？",
+ "zh": "一家酒店预订公司适用 GDPR。IT 部门周一确认客户数据泄露，周五才告诉隐私负责人，结果错过了通知监管机构的期限。哪项建议最能防止再次发生？",
  "en": "A hotel booking company is subject to the GDPR. IT confirmed a leak of customer data on Monday but told the privacy lead only on Friday, so the deadline for notifying the regulator was missed. Which recommendation would BEST prevent a recurrence?",
  "opts": [
   [

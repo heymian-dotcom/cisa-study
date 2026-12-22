@@ -50,8 +50,8 @@
   {
    "zh": "时间对不上，还是顺序真的如此",
    "en": "Clock error or true sequence",
-   "caseZh": "日志显示数据在 14:02 被导出，用户在 14:05 才登录。应用服务器的时钟慢了六分钟。先校正时间差，再判断先后次序。",
-   "caseEn": "Logs show data exported at 14:02 and the user logging in at 14:05. The application server clock was six minutes slow. Correct for the difference before drawing conclusions about the order of events.",
+   "caseZh": "应用服务器的日志显示，数据在 14:02 被导出。登录系统的日志显示，用户在 14:05 才登录。应用服务器的时钟慢了六分钟，实际导出时间是 14:08，在登录之后。先校正时间差，再判断先后次序。",
+   "caseEn": "The application server log shows data exported at 14:02, and the sign-on system shows the user logging in at 14:05. The application server clock was six minutes slow, so the export really happened at 14:08, after the login. Correct for the difference before drawing conclusions about the order of events.",
    "refs": [
     "ISO27001",
     "FORENSICS"

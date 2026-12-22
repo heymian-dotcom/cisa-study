@@ -28,7 +28,7 @@
    [
     "在程序内加装模块，记录高额漫游交易",
     "Install a module in the program to record large roaming charges",
-    "嵌入式模块适合在交易发生时留下记录。它要等客户使用后才有资料，也不检查计算对不对。",
+    "嵌入式模块适合在交易发生时留下记录。它要等客户使用后才有数据，也不检查计算对不对。",
     "An embedded module is good for capturing transactions as they occur. It has to wait for customers and does not check the calculation."
    ]
   ],
@@ -47,19 +47,19 @@
    [
     "转换文件时丢失了金额的小数点",
     "The decimal point in the amounts was lost in conversion",
-    "12.50 变成 1250，每笔都放大 100 倍，笔数却不变，正好符合两项核对结果。重复或遗漏都会令笔数改变。",
+    "12.50 变成 1250，每笔都放大 100 倍，笔数却不变，正好符合两项核对结果。重复或遗漏都会使笔数改变。",
     "When 12.50 becomes 1250, each amount grows 100 times and the count stays the same, which fits both checks. Duplicates or omissions would change the count."
    ],
    [
     "转换文件时重复载入了部分订单",
     "Some orders were loaded more than once in conversion",
-    "重复载入会令合计偏高，但笔数也会多于汇总报告，与核对结果不符。",
+    "重复载入会使合计偏高，但笔数也会多于汇总报告，与核对结果不符。",
     "Loading orders twice raises the total, but the count would also exceed the summary report, and it does not."
    ],
    [
     "取数脚本漏掉了某一类小额订单",
     "The extraction script left out a class of small orders",
-    "遗漏会令笔数减少，合计也只会偏低。核对笔数正是为了发现这种情况。",
+    "遗漏会使笔数减少，合计也只会偏低。核对笔数正是为了发现这种情况。",
     "An omission lowers the count and the total. Agreeing the count is the check that would reveal it."
    ],
    [
@@ -78,7 +78,7 @@
   "o": "d",
   "d": 5,
   "l": 2,
-  "zh": "渡轮公司的票务部一年来用监控工具查找异常退票，并派人跟进警报。审计师希望据此减少自己的退票测试。首先应做什么？",
+  "zh": "轮渡公司的票务部一年来用监控工具查找异常退票，并派人跟进警报。审计师希望据此减少自己的退票测试。首先应做什么？",
   "en": "For a year, the ticketing department of a ferry company has used a monitoring tool to find unusual refunds and has assigned staff to follow up on alerts. The auditor hopes to reduce audit testing of refunds as a result. What should the auditor do FIRST?",
   "opts": [
    [
@@ -128,13 +128,13 @@
    [
     "模型用来训练的历史付款数量太少",
     "The model was trained on too few historical payments",
-    "数据太少会令分数不稳定。这里有五年资料，而分数一直偏低，问题在于内容受了污染。",
-    "Too little data makes scores unstable. Here there were five years of data and the scores were consistently low, so the content was at fault."
+    "数据太少会使分数不稳定。这里有五年数据，分数却一直偏低，问题在于数据里本来就混有虚假付款。",
+    "Too little data makes scores unstable. Here there were five years of data and the scores were consistently low, so the problem was the false payments already in the data."
    ],
    [
     "模型把警报门槛设得太低而误报多",
     "The model’s alert threshold was too low and raised false alarms",
-    "门槛太低会多出警报，不会令虚假付款得到低分。门槛只决定什么分数才提醒。",
+    "门槛太低会多出警报，不会使虚假付款得到低分。门槛只决定什么分数才提醒。",
     "A low threshold produces more alerts. It only decides which scores trigger one and does not give a false payment a low score."
    ],
    [
@@ -154,7 +154,7 @@
   "o": "c",
   "d": 4,
   "l": 2,
-  "zh": "太阳能电站的结算系统按公式计算上网电费，并即时传送给监管机构，因此不得加入虚拟交易。审计师想验证去年全部真实读数的计费结果。应采用哪种技术？",
+  "zh": "太阳能电站的结算系统按公式计算上网电费，并实时传送给监管机构，因此不得加入虚拟交易。审计师想验证去年全部真实读数的计费结果。应采用哪种技术？",
   "en": "The settlement system of a solar farm calculates payments for power by formula and sends them to the regulator in real time, so no dummy transactions are allowed. The auditor wants to verify the results for all of last year’s real meter readings. Which technique should be used?",
   "opts": [
    [
@@ -197,7 +197,7 @@
    [
     "确定系统需求的阶段",
     "While system requirements are being defined",
-    "嵌入式审计模块要与应用一起设计。早提出，模块可以随系统开发和测试，成本和对性能的影响都较易控制。",
+    "嵌入式审计模块要与应用一起设计。早提出，模块可以随系统开发和测试，成本和对性能的影响都更容易控制。",
     "An embedded audit module should be designed along with the application. Raised early, it is built and tested with the system, which keeps cost and performance effects under control."
    ],
    [
@@ -321,7 +321,7 @@
    [
     "用计费主管的账户，事后更改密码",
     "The billing supervisor’s account, with a new password afterward",
-    "借用账户会令操作记录不能反映真正使用者，主管的权限也可能包括修改账单。",
+    "借用账户会使操作记录不能反映真正使用者，主管的权限也可能包括修改账单。",
     "Borrowing an account makes the activity records point to the wrong person, and the supervisor may be able to edit bills."
    ],
    [
@@ -341,7 +341,7 @@
   "o": "e",
   "d": 6,
   "l": 3,
-  "zh": "造船厂的审计部复查去年的加班费分析。另一名审计师用底稿保存的同一份数据重做，得到 63 项例外，底稿记录的却是 48 项。底稿缺少哪项资料，最能解释这个差别？",
+  "zh": "造船厂的审计部复查去年的加班费分析。另一名审计师用底稿保存的同一份数据重做，得到 63 项例外，底稿记录的却是 48 项。底稿缺少哪项内容，最能解释这个差别？",
   "en": "The audit function of a shipbuilder reviews last year’s overtime analysis. A second auditor repeats it on the same data file kept in the working papers and gets 63 exceptions, while the papers report 48. The absence of which item BEST explains the difference?",
   "opts": [
    [

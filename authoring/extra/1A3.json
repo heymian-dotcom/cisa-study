@@ -63,8 +63,8 @@
    [
     "可接受的检查风险",
     "The acceptable detection risk",
-    "控制风险下降后，审计师可以接受较高的检查风险，直接测试可以相应减少。",
-    "When control risk falls, the auditor can accept a higher detection risk and may do somewhat less direct testing."
+    "控制风险下降后，审计师可以接受较高的检查风险，实质性测试可以相应减少。",
+    "When control risk falls, the auditor can accept a higher detection risk and may do somewhat less substantive testing."
    ]
   ],
   "refs": [
@@ -204,7 +204,7 @@
    [
     "把得分调到最高，再排在第一位",
     "Raise its score to the top so that it ranks first",
-    "改分会令风险排序失真。注明这是法定审计就可以列入，不需要改动评分。",
+    "改分会让风险排序失真。注明这是法定审计就可以列入，不需要改动评分。",
     "Altering the score distorts the ranking. The audit can simply be marked as required by law and included."
    ],
    [
@@ -229,7 +229,7 @@
    [
     "重新评估风险，看原定次序是否仍然合适",
     "Reassess risk and check whether the planned order still fits",
-    "收购改变了数据量和系统连接，要先弄清哪些风险上升，才能提出有依据的调整。直接请审计委员会批准新项目，委员会也没有资料判断应换掉哪一项。",
+    "收购改变了数据量和系统连接，要先弄清哪些风险上升，才能提出有依据的调整。直接请审计委员会批准新项目，委员会也没有依据判断应换掉哪一项。",
     "The acquisition changed data volumes and system links. Knowing which risks rose is the basis for a sound proposal. Without it, the audit committee cannot judge which audit to replace."
    ],
    [

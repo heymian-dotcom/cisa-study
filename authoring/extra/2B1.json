@@ -130,7 +130,7 @@
   ],
   [
    "让技术员定期轮换到其他 IT 岗位",
-   "Rotate technicians periodically into other IT posts",
+   "Rotate technicians periodically into other IT positions",
    "岗位轮换用来避免一个人长期独占某项工作。总工时没有增加，积压不会减少。",
    "Job rotation keeps anyone from holding sole control of a task for long. Total hours stay the same, so the backlog would not shrink."
   ],
@@ -173,9 +173,9 @@
   ],
   [
    "让员工不再长期负责同一个岗位",
-   "Keeping staff from holding the same post for years",
+   "Keeping staff from holding the same position for years",
    "这是岗位轮换的作用。休假结束后，员工会回到原来的岗位。",
-   "That is what job rotation does. After the vacation, the employee returns to the same post."
+   "That is what job rotation does. After the vacation, the employee returns to the same position."
   ]
  ],
  "refs": [
@@ -267,12 +267,12 @@
   [
    "账户按合同结束日自动到期，续期须申请",
    "Accounts that expire on the contract end date unless renewed",
-   "承包商人员离场时没有人通知 IT，就要让账户自己失效。到期日在开设时定好，不靠任何人记得通知。续期时，由负责合同的主管确认仍有需要。",
+   "承包商人员离场时没有人通知 IT，就要让账户自己失效。到期日在创建账户时定好，不靠任何人记得通知。续期时，由负责合同的主管确认仍有需要。",
    "Nobody tells IT when contractors leave, so the accounts must end by themselves. The date is set when the account is opened and depends on no one's memory. For a renewal, the manager of the contract confirms the need."
   ],
   [
    "每月用人力资源部的离职名单核对账户",
-   "A monthly match of accounts to human resources' leaver list",
+   "A monthly match of accounts to human resources' departure list",
    "这项核对适合检查正式员工。承包商人员从来不在名单上，核对多少次也找不出来。",
    "This works for employees. Contractors never appear on that list, so no number of checks would find them."
   ],

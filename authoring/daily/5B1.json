@@ -3,7 +3,7 @@
 "zh":"市政府想让两名技术人员在两年内能够独立评审新系统的安全设计，不再依赖外部顾问。哪种安排最合适？",
 "en":"A city government wants two IT staff to be able, within two years, to review the security design of new systems on their own, without outside consultants. Which arrangement fits BEST?",
 "opts":[
-["资助修读信息安全专业课程","Sponsor a professional information security program","独立评审要懂原理，还要能对没见过的设计作出判断，这属于教育的层次。工具操作培训只教会固定做法，遇到新设计就不够用。","Independent review takes an understanding of principles and the ability to judge unfamiliar designs, which is what education builds. Tool training teaches set procedures and falls short when the design is new."],
+["资助进修信息安全专业课程","Sponsor a professional information security program","独立评审要懂原理，还要能对没见过的设计作出判断，这属于教育的层次。工具操作培训只教会固定做法，遇到新设计就不够用。","Independent review takes an understanding of principles and the ability to judge unfamiliar designs, which is what education builds. Tool training teaches set procedures and falls short when the design is new."],
 ["安排安全工具的操作培训","Arrange hands-on training in security tools","操作培训让人学会使用某种工具，适合日常扫描或配置工作，不足以支持对设计的独立判断。","Hands-on training teaches people to use a given tool, which suits routine scanning or configuration. It does not prepare them to judge a design."],
 ["加入全体员工的意识活动","Enroll them in the all-staff awareness campaign","意识活动让所有人注意到风险和报告渠道，内容浅而广，不会培养专业评审能力。","An awareness campaign helps everyone notice risks and know where to report them. It is broad and basic and does not build review skills."],
 ["订阅厂商每月的威胁简报","Subscribe to a vendor's monthly threat briefing","威胁简报可以更新专业人员的知识，但零散的消息代替不了系统的学习。","Briefings help specialists keep up to date, but scattered news items do not replace structured study."]
@@ -14,7 +14,7 @@
 "opts":[
 ["由督导带领的来电情景演练","Supervised role-play of incoming calls","客服已经知道有风险，缺的是实际做法。让特定岗位反复练习应有的步骤，正是培训的作用，再做宣传只会重复已知的内容。","Agents already know the risk. What they lack is the skill, and having a specific role practice the required steps is what training does. More publicity would repeat what they know."],
 ["提醒冒充来电的海报和短片","Posters and videos that warn about impostor calls","这是意识活动，适合员工还不知道有这种骗局的时候。这里人人都知道，仍然不会做。","This is awareness, which suits staff who do not yet know about the scam. Here everyone knows and still cannot perform the steps."],
-["客服主管修读的安全管理课程","A security management course for the supervisors","课程可以提高主管的专业判断，但接听电话的客服仍未学会怎样核实。","The course may improve the supervisors' judgment, but the agents who take the calls would still not know how to verify them."],
+["为客服主管开设的安全管理课程","A security management course for the supervisors","课程可以提高主管的专业判断，但接听电话的客服仍未学会怎样核实。","The course may improve the supervisors' judgment, but the agents who take the calls would still not know how to verify them."],
 ["全体客服重新签署的保密承诺","A new confidentiality pledge signed by all agents","承诺书说明责任，出事后有助于追究，却不会让客服掌握核实的步骤。","A pledge makes responsibilities clear and helps with accountability afterward. It does not teach anyone the verification steps."]
 ],"refs":["ISO27001"]},
 {"o":"b","d":2,"l":1,
@@ -51,13 +51,13 @@
 ["员工更愿意报告，也看得更准","Staff report more readily and judge more accurately","报告量增至三倍，属实比例由 20% 升到 30%，而进入邮箱的攻击没有增加，说明被看出来的部分变多了。这是行为改善的证据。","Reports tripled and the share that proved real rose from 20% to 30%, while attacks reaching mailboxes stayed flat. Staff are catching more of them, which is evidence of better behavior."],
 ["针对大学的钓鱼攻击明显增多","Phishing attacks on the university increased sharply","攻击增多也会推高报告量，但清查显示进入邮箱的数量没有变化，数据不支持这个解释。","More attacks would also raise the number of reports, but the sweeps show no change in what reached mailboxes, so the data do not support this."],
 ["员工分不清真假，报告质量下降","Staff cannot tell the difference, so report quality fell","误报的数量确实由 40 封增至 105 封，但属实比例上升，质量没有下降。","The number of false reports did rise from 40 to 105, but the share that proved real went up, so quality did not fall."],
-["邮件过滤变差，漏进更多攻击","Email filtering weakened and let more attacks through","过滤变差会令进入邮箱的钓鱼邮件增加，清查结果却显示数量不变。","Weaker filtering would put more phishing emails in mailboxes, yet the sweeps show the number did not change."]
+["邮件过滤变差，漏进更多攻击","Email filtering weakened and let more attacks through","过滤变差会使进入邮箱的钓鱼邮件增加，清查结果却显示数量不变。","Weaker filtering would put more phishing emails in mailboxes, yet the sweeps show the number did not change."]
 ],"refs":["ITAF1205","NIST_CSF"]},
 {"o":"c","d":4,"l":2,
 "zh":"银行 3 月向全体 1,000 名员工发出演练邮件，点击率 12%。9 月用难度相近的邮件，只发给刚受训的总部 400 人，点击率 5%。管理层称全行都有进步。审计师应指出什么？",
 "en":"In March a bank sent an exercise email to all 1,000 employees and 12% clicked. In September an equally difficult email went only to 400 head office staff who had just been trained, and 5% clicked. Management says the whole bank has improved. What should the auditor point out?",
 "opts":[
-["两次的受测人员不同，不能代表全行","The groups differed, so the result does not cover the whole bank","第二次没有分行员工，总部又刚受过培训，点击率本来就会较低。要下全行的结论，就要向相同范围的人发送难度相近的邮件。","Branch staff were left out and head office had just been trained, so a lower rate was to be expected. A claim about the whole bank needs the same coverage as well as similar difficulty."],
+["两次的受测人员不同，不能代表全行","The groups differed, so the result does not cover the whole bank","第二次没有分行员工，总部又刚受过培训，点击率本来就会较低。要对全行下结论，就要向相同范围的人发送难度相近的邮件。","Branch staff were left out and head office had just been trained, so a lower rate was to be expected. A claim about the whole bank needs the same coverage as well as similar difficulty."],
 ["第二次发出的邮件太少，比率算不准","Too few emails went out the second time to calculate a rate","400 封足以算出总部的点击率。问题在于选了哪些人，不在数量。","Four hundred emails are enough to calculate a rate for head office. The problem is who received them, not how many were sent."],
 ["点击率还没有降到零，不能算有进步","The click rate is not zero, so there has been no progress","点击率几乎不可能降到零，进步要看可比的趋势。以零为标准会否定所有改善。","A click rate of zero is hardly achievable. Progress is judged by a comparable trend, and a zero standard would dismiss every improvement."],
 ["两次演练相隔半年，数据已失去意义","The exercises were six months apart, so the data mean nothing","相隔半年仍可比较，而且正适合观察培训的效果，前提是对象和难度相同。","Results six months apart can be compared and suit a look at training effects, provided the audience and difficulty are the same."]
@@ -76,7 +76,7 @@
 "en":"A game studio posts the names of employees who click on exercise emails on a notice board. After six months the click rate is unchanged, but the report rate has fallen from 30% to 9%. Which consequence is of GREATEST concern?",
 "opts":[
 ["员工真的上当时隐瞒，延误处理","Staff hide a real mistake and delay the response","报告率大跌说明员工怕被点名。遇到真正的攻击，安全团队要靠及早报告才能删除其他邮箱里的同一封邮件，隐瞒会让损失扩大。","The drop shows that staff fear being named. In a real attack, the security team needs an early report to remove the same email from other mailboxes, so silence lets the damage grow."],
-["员工互相提醒，令演练结果失真","Staff warn one another and distort the exercise results","互相提醒会影响数据，但点击率没有下降，看不出有这种情况。即使有，也不如隐瞒真实攻击严重。","Warnings among staff would affect the data, but the click rate has not fallen, so there is no sign of this. It would also matter less than hiding a real attack."],
+["员工互相提醒，使演练结果失真","Staff warn one another and distort the exercise results","互相提醒会影响数据，但点击率没有下降，看不出有这种情况。即使有，也不如隐瞒真实攻击严重。","Warnings among staff would affect the data, but the click rate has not fallen, so there is no sign of this. It would also matter less than hiding a real attack."],
 ["演练太容易，看不出薄弱的部门","The exercises are too easy to reveal weak departments","点击率没有变化不能说明难度太低，报告率下跌也与邮件难度无关。","An unchanged click rate does not show that the emails are too easy, and difficulty does not explain the fall in reporting."],
 ["被点名的员工可能提出劳动投诉","Employees who were named may file employment complaints","投诉是人事方面的风险，值得留意，但报告率下跌直接削弱了发现攻击的能力。","Complaints are a personnel risk worth noting, but the fall in reporting directly weakens the ability to detect attacks."]
 ],"refs":["NIST_CSF"]},
@@ -90,21 +90,21 @@
 ["按违纪处理并扣减奖金，以警示其他人","Treat it as misconduct and cut the bonus as a warning to others","故意违规才适合纪律处分。为演练失误扣奖金，会让其他人出错时不敢报告。","Discipline suits deliberate violations. Cutting pay over an exercise teaches others to keep quiet when they make a mistake."]
 ],"refs":["NIST_CSF","ISO27001"]},
 {"o":"b","d":6,"l":2,
-"zh":"慈善机构规定用加密平台传送捐款人名单，每次要等两天审批。多名志愿者受过两次培训后，仍改用个人邮箱发送。最能解决问题的做法是什么？",
+"zh":"慈善机构规定用加密平台发送捐款人名单，每次要等两天审批。多名志愿者受过两次培训后，仍改用个人邮箱发送。最能解决问题的做法是什么？",
 "en":"A charity requires donor lists to be sent through an encrypted platform, and each transfer waits two days for approval. Several volunteers have been trained twice and still use personal email. What would BEST solve the problem?",
 "opts":[
 ["缩短平台的审批，让合规做法更方便","Shorten the approval so that the compliant way is easier","志愿者知道规定，绕开它是因为等不及。去掉流程的障碍才会改变行为，再次讲课只会重复已经知道的要求。","Volunteers know the rule and go around it because they cannot wait. Removing the obstacle changes behavior, while another lecture repeats what they already know."],
 ["再办一次培训，加入真实的外泄案例","Hold another course that includes real data leaks","案例可以加深印象，适合员工低估后果时使用。两次培训后问题仍在，原因已不在知识。","Real cases leave an impression and help when people underestimate the consequences. After two courses, lack of knowledge is no longer the cause."],
 ["每季抽查志愿者邮箱，向主管通报违规","Check volunteers' email each quarter and report violations","机构难以检查个人邮箱，事后通报也是在名单外传之后，而且审批太慢的原因仍在。","The charity can hardly inspect personal mailboxes, reports would come after the lists had left, and the slow approval would remain."],
-["要求志愿者签署不用个人邮箱的承诺书","Have volunteers sign a pledge not to use personal email","承诺书明确了责任，但急着寄出名单的志愿者仍没有可行的办法。","A pledge clarifies responsibility, but a volunteer who urgently needs to send a list still has no workable way to do it."]
+["要求志愿者签署不用个人邮箱的承诺书","Have volunteers sign a pledge not to use personal email","承诺书明确了责任，但急着发出名单的志愿者仍没有可行的办法。","A pledge clarifies responsibility, but a volunteer who urgently needs to send a list still has no workable way to do it."]
 ],"refs":["ISO27001"]},
 {"o":"d","d":6,"l":2,
 "zh":"酒店集团的服务台两次被冒充员工的来电所骗，替对方重设了多因素认证。服务台人员都受过防骗培训，而系统允许一人仅凭工号完成重设。哪项改进最有效？",
 "en":"The help desk of a hotel group was fooled twice by callers posing as employees and reset their multi-factor authentication. All agents had anti-fraud training, but the system lets one agent complete a reset with only an employee number. Which improvement is MOST effective?",
 "opts":[
-["系统须在回拨登记号码后才准重设","Have the system require a call-back to the registered number before a reset","培训后仍然出事，说明不能只靠个人警觉。把核实步骤放进系统，来电者说得再像，也拿不到重设结果。","Incidents after training show that individual alertness is not enough. With verification built into the system, even a convincing caller cannot obtain a reset."],
+["系统须待员工的主管批准才可重设","Have the system block a reset until the employee's manager approves it","培训后仍然出事，说明不能只靠个人警觉。主管认识本人，批准又由系统强制执行，来电者说得再像，服务台一人也完成不了重设。","Incidents after training show that individual alertness is not enough. The manager knows the employee and the system enforces the approval, so even a convincing caller cannot get a reset from a single agent."],
 ["用两次真实录音再办一次防骗培训","Retrain the agents using recordings of the two real calls","录音是很好的教材，可以作为补充，但一人凭工号就能重设的缺口仍然存在。","The recordings make good training material and could supplement a fix, but one agent could still complete a reset with only an employee number."],
-["每月由主管抽查重设记录并跟进","Have a supervisor sample the reset records each month and follow up","抽查能在事后发现异常，但攻击者拿到账户后几分钟就能造成损失，一个月太迟。","Sampling finds problems afterward, but an attacker can do harm within minutes of getting an account, so a month is too late."],
+["每月由服务台主管抽查重设记录","Have a supervisor sample the reset records each month and follow up","抽查能在事后发现异常，但攻击者拿到账户后几分钟就能造成损失，一个月太迟。","Sampling finds problems afterward, but an attacker can do harm within minutes of getting an account, so a month is too late."],
 ["通知全体员工不要向外人透露工号","Tell all employees not to share employee numbers with outsiders","工号常印在工牌和文件上，很难保密，本来就不应用来证明身份。","Employee numbers appear on badges and documents and are hard to keep secret. They should not serve as proof of identity in the first place."]
 ],"refs":["COSO_IC","ISO27001"]}
 ]

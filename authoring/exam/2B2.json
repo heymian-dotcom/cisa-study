@@ -4,37 +4,37 @@
   "o": "a",
   "d": 1,
   "l": 2,
-  "zh": "酒店集团把会员系统外包。合同规定，资料泄露造成的损失全部由服务商赔偿，管理层因此停止了对服务商的安全监督。审计师应怎样评价这个做法？",
-  "en": "A hotel group has outsourced its membership system. The contract makes the vendor pay for all losses from a data leak, so management has ended its security monitoring of the vendor. How should the auditor assess this?",
+  "zh": "造纸厂把 IT 运维外包已有一年。审计师要判断管理层外包之后有没有继续对结果负责，哪项证据最有说服力？",
+  "en": "A paper mill outsourced its IT operations a year ago. An auditor wants to know whether management has kept answering for the results since then. Which evidence is MOST persuasive?",
   "opts": [
    [
-    "不恰当，赔偿只分担损失，管理层仍要监督",
-    "Inappropriate, because compensation shares losses and management must still monitor",
-    "工作交了出去，对会员和监管机构的责任仍在集团。赔偿在泄露之后才有作用，收不回外泄的资料和会员的信任，也取决于服务商付不付得起。监督才能及早发现控制转差。",
-    "The work was handed over, but the group still answers to members and regulators. Compensation comes only after a leak, cannot recover exposed data or lost trust, and depends on the vendor's ability to pay. Monitoring is what reveals weakening controls in time."
+    "每月检查服务表现并跟踪整改的记录",
+    "Records of monthly performance reviews and follow-up on fixes",
+    "责任留在企业，就要有人持续检查结果，发现问题后追到改好为止。这些记录直接显示管理层做了什么。赔偿条款只在出事后分担损失，不能代替平日的监督。",
+    "Keeping accountability means that someone keeps checking results and pursues problems until they are fixed. These records show directly what management did. A compensation clause only shares losses after the event and does not replace regular oversight."
    ],
    [
-    "恰当，风险已经随合同全部转给了服务商",
-    "Appropriate, because the contract moved all of the risk to the vendor",
-    "合同可以转移一部分财务损失，这一点没有错。声誉、监管处罚和对会员的责任不会随合同转走。",
-    "A contract can indeed pass on part of the financial loss. Reputation, regulatory penalties and duties to members do not move with it."
+    "规定服务商赔偿一切损失的合同条款",
+    "A contract clause making the provider pay for all losses",
+    "这类条款可以收回一部分财务损失，值得在签约时争取。它只说明出事后由谁付钱，看不出管理层有没有监督。",
+    "Such a clause can recover part of a financial loss and is worth negotiating. It shows only who pays after an incident, not whether management watches the service."
    ],
    [
-    "不恰当，监督工作应该改由内部审计部执行",
-    "Inappropriate, because internal audit should carry out the monitoring instead",
-    "日常监督供应商是管理层的职责。内部审计评价监督是否有效，自己执行会损害独立性。",
-    "Day-to-day vendor monitoring belongs to management. Internal audit assesses whether it works and would impair its independence by doing it."
+    "服务商每年保证控制有效的书面声明",
+    "The provider's yearly written statement that its controls work",
+    "声明可以作为监督时参考的资料。它来自服务商自己，看不出管理层核实过什么，也没有独立测试支持。",
+    "The statement can be one input to oversight. It comes from the provider itself, has no independent testing behind it and does not show what management verified."
    ],
    [
-    "恰当，只要服务商每年书面保证系统安全",
-    "Appropriate, provided the vendor confirms security in writing each year",
-    "书面保证可以作为监督的一项资料。它是服务商自己的说法，不能代替独立报告或直接检查。",
-    "Written confirmation can be one input to monitoring. It is the vendor's own word and does not replace an independent report or direct checks."
+    "董事会当初批准外包方案的会议记录",
+    "Minutes of the board meeting that approved the outsourcing",
+    "会议记录证明外包决定经过授权。批准是一年前的事，说明不了此后有没有人管理这项服务。",
+    "The minutes prove that the decision was authorized. Approval took place a year ago and says nothing about whether anyone has managed the service since."
    ]
   ],
   "refs": [
    "COBIT",
-   "CLOUD"
+   "ITAF1205"
   ]
  },
  {
@@ -80,37 +80,37 @@
   "o": "d",
   "d": 6,
   "l": 2,
-  "zh": "安全机构公布，一个常用的开源组件有严重漏洞。广播公司用了 140 套外购软件，不知道哪些含有这个组件。事前取得哪项资料，最能加快查找？",
-  "en": "A security agency announces a serious flaw in a widely used open-source component. A broadcaster runs 140 purchased software products and does not know which contain it. Which information, obtained beforehand, would speed up the search MOST?",
+  "zh": "广播公司的字幕服务商把语音识别交给一家分包商。分包商突然停业，字幕中断三天，广播公司这时才知道有这家公司。哪项改进最能防止再次发生？",
+  "en": "A broadcaster's captioning provider relied on a subcontractor for speech recognition. The subcontractor closed without warning, captions were down for three days, and only then did the broadcaster learn that this company existed. Which improvement would BEST prevent a recurrence?",
   "opts": [
    [
-    "每套软件的组件和版本清单",
-    "A list of components and versions in each product",
-    "软件物料清单列出每套软件由哪些组件构成。漏洞公布后，搜索组件名称和版本就能找出受影响的产品，不必逐家询问供应商。",
-    "A software bill of materials shows what each product is built from. When a flaw is announced, searching for the component name and version finds the affected products without asking every vendor."
+    "要求服务商申报关键分包商，并备好替代安排",
+    "Require the provider to disclose key subcontractors and keep a fallback for each",
+    "中断来自服务商背后的第四方。知道谁在支撑服务，并预先备好替代，分包商停业时才能及时接替。查看可用率报告只能看到服务商过去的表现，看不到背后的依赖。",
+    "The outage came from a fourth party behind the provider. Knowing who supports the service, with a fallback ready, allows another to step in when one closes. Availability reports show past performance and not the dependency behind it."
    ],
    [
-    "每家供应商的 SOC 2 报告",
-    "The latest SOC 2 report from each of the vendors",
-    "SOC 2 报告评价供应商的控制，有助于了解其漏洞管理是否可靠。它不列出产品用了哪些组件。",
-    "A SOC 2 report assesses a vendor's controls, including how it manages flaws. It does not list the components inside a product."
+    "要求服务商按中断的时间，支付更高的赔偿",
+    "Require the provider to pay higher compensation for each hour of interruption",
+    "赔偿可以分担损失，也使服务商更重视服务。它没有让广播公司看到分包关系，分包商停业时字幕照样中断。",
+    "Compensation shares the loss and gives the provider a reason to take more care. It does not reveal the subcontracting, and captions would still stop when a subcontractor closed."
    ],
    [
-    "每套软件的许可证数量记录",
-    "A record of the license count for each product",
-    "许可证记录用来控制费用和防止超量使用。它显示公司装了什么产品，看不到产品内部的构成。",
-    "License records control cost and prevent overuse. They show which products are installed but nothing about what is inside them."
+    "每季度审阅服务商过去的可用率和故障记录",
+    "Review the provider's past availability and incident records every quarter",
+    "这类记录反映日常表现，适合检查服务水平。分包商停业之前，这些数字可能一直很好，不会透露依赖在哪里。",
+    "Such records reflect daily performance and suit a check of service levels. Until the subcontractor closed, the figures may have looked fine and hidden the dependency."
    ],
    [
-    "每份合同中的服务响应时限",
-    "The support response time set in each contract",
-    "响应时限约束供应商多快处理问题，在确定哪些产品受影响之后才有用。",
-    "Response times govern how fast a vendor must act on a problem. They become useful after the affected products have been identified."
+    "另外签一份合同，由广播公司直接管理分包商",
+    "Sign a separate contract and have the broadcaster manage the subcontractor directly",
+    "直接签约会使服务商的责任变得含糊，也增加管理工作。即使有了合同，分包商停业时仍要有人接替。",
+    "A direct contract blurs the provider's responsibility and adds management work. Even with one in place, someone would still have to take over when the subcontractor closed."
    ]
   ],
   "refs": [
    "NIST_CSF",
-   "ISO27001"
+   "NIST_CP"
   ]
  },
  {
@@ -154,33 +154,33 @@
   "f": "B",
   "o": "c",
   "d": 4,
-  "l": 1,
-  "zh": "一家太阳能监控服务商想在网站上公开一份独立审计师的报告，让潜在客户初步了解其安全控制，但不透露测试细节。哪种报告最合适？",
-  "en": "A solar monitoring provider wants to publish an independent auditor's report on its website so that prospective customers can get a first impression of its security controls without seeing test details. Which report is MOST suitable?",
+  "l": 2,
+  "zh": "太阳能公司从监控服务商那里取得了 SOC 2 第二类报告。一家同行也在考虑这家服务商，想要一份副本参考。公司不应直接转发，最主要的原因是什么？",
+  "en": "A solar energy company has obtained a SOC 2 Type 2 report from its monitoring provider. A peer that is considering the same provider asks for a copy. What is the MAIN reason why the company should not simply forward the report?",
   "opts": [
    [
-    "SOC 3 报告",
-    "SOC 3 report",
-    "SOC 3 与 SOC 2 主题相同，只提供概要，可以向公众公开。SOC 2 第二类报告的证据更充分，但载有控制和测试细节，一般只提供给有需要而且同意保密的客户。",
-    "SOC 3 covers the same subjects as SOC 2 in summary form and may be made public. A SOC 2 Type 2 report is stronger evidence, but it contains control and test details and normally goes only to customers with a need and a duty of confidentiality."
+    "报告写有控制和测试细节，只限特定读者使用",
+    "It describes controls and tests in detail and is restricted to certain readers",
+    "SOC 2 报告列明控制、测试方法和结果，通常只提供给客户及其审计师，并要求保密。同行应自行向服务商索取，或先看可以公开的 SOC 3 概要。",
+    "A SOC 2 report sets out controls, tests and results. It normally goes only to customers and their auditors under a duty of confidentiality. The peer should ask the provider for it or start with a SOC 3 summary, which can be public."
    ],
    [
-    "SOC 2 第二类报告",
-    "SOC 2 Type 2 report",
-    "客户要依赖服务商的控制作出审计结论时，应索取这种报告。它列明测试方法、结果和例外，不适合放上公开网站。",
-    "Customers should request this report when they need to rely on the provider's controls. It lists tests, results and exceptions and is not meant for a public website."
+    "报告只评价某一天的控制设计，参考价值低",
+    "It covers only the design of controls on one day, so it has little value",
+    "只评价某一天设计的是第一类报告。这份是第二类，测试了控制在一段期间内的运行，参考价值较高。",
+    "A report on design at a single date is Type 1. This one is Type 2, which tested how controls operated over a period and is worth more to a reader."
    ],
    [
-    "SOC 2 第一类报告",
-    "SOC 2 Type 1 report",
-    "它说明控制在某一天的设计是否合适，常用于刚建立控制的服务商。报告同样描述控制细节，不供公开发布。",
-    "It states whether controls were suitably designed on one date and is common among providers with new controls. It also describes controls in detail and is not for public release."
+    "报告针对财务报告相关控制，没有涉及安全",
+    "It deals with controls over financial reporting and leaves out security",
+    "针对客户财务报告相关控制的是 SOC 1，例如薪资计算。SOC 2 评价的正是安全、可用性等方面。",
+    "SOC 1 is the report on controls that affect customers' financial reporting, such as payroll. SOC 2 deals precisely with areas such as security and availability."
    ],
    [
-    "SOC 1 第二类报告",
-    "SOC 1 Type 2 report",
-    "它针对影响客户财务报告的控制，例如薪资计算，读者是客户和其审计师。它不回答安全方面的问题。",
-    "It covers controls that affect customers' financial reporting, such as payroll, and is written for customers and their auditors. It does not address the question of security."
+    "报告只是概要，没有列出测试方法和结果",
+    "It is only a summary and does not set out tests and results",
+    "只有概要、可以公开的是 SOC 3 报告。SOC 2 第二类报告会写出测试和例外，所以才要限制流传。",
+    "The summary that can be made public is SOC 3. A SOC 2 Type 2 report lists tests and exceptions, which is why its circulation is limited."
    ]
   ],
   "refs": [
@@ -247,7 +247,7 @@
    [
     "不使用现有报告，直到平台方把机房纳入范围",
     "Set this report aside until the platform brings the data center into scope",
-    "把分包商排除在外是常见而且容许的做法。整份弃用会失去对平台控制的有用证据，等待也没有必要。",
+    "把分包商排除在外是常见而且允许的做法。整份弃用会失去对平台控制的有用证据，等待也没有必要。",
     "Leaving a subcontractor out is common and permitted. Discarding the whole report wastes useful evidence on the platform, and there is no need to wait."
    ],
    [
@@ -264,40 +264,40 @@
  },
  {
   "f": "C",
-  "o": "d",
+  "o": "a",
   "d": 2,
   "l": 2,
-  "zh": "酒庄灌装线的维护商年费很低，工程师共用一个远程账户，全天随时可以登录控制系统。哪项改进最能降低这家供应商带来的风险？",
-  "en": "The firm that maintains a winery's bottling line charges a small annual fee. Its engineers share one remote account and can log in to the control system at any hour. Which improvement would BEST reduce the risk from this vendor?",
+  "zh": "酒庄灌装线的控制软件由一家三人公司维护，年费 2 万元。没有别家能够接手，灌装线一停，全厂就要停产。采购部因金额小把它评为低风险，签约前只查了营业执照。审计师最应建议什么？",
+  "en": "A three-person company maintains the control software of a winery's bottling line for $20,000 a year. No other firm is able to take over, and the whole plant stops when the line does. Procurement rated the company low risk because of the small fee and checked only its business license before signing. What is the BEST recommendation?",
   "opts": [
    [
-    "按需开通，使用个人账户、多因素认证和日志",
-    "Open access on request, with personal accounts, multifactor login and logging",
-    "风险来自随时可用而又无法追查的高权限访问，与年费高低无关。按需开通减少暴露时间，个人账户和日志使操作可以追查。定期换密码仍留下共用和随时登录的问题。",
-    "The risk comes from powerful access that is always open and cannot be traced, however small the fee. Opening it on request limits exposure, and personal accounts with logs make actions traceable. A new password leaves sharing and round-the-clock access in place."
+    "调高风险级别，补查财务状况和替补人手",
+    "Raise its risk tier and review its finances and backup staffing",
+    "级别要看业务关键程度、数据、访问权限和更换难度。这家公司一旦无法服务，酒庄就要停产，又找不到替代，年费再低也属于高风险。补查之后，才知道它能不能持续提供服务。",
+    "The tier depends on business criticality, data, access and difficulty of replacement. If this company fails, the winery stops, and nobody can step in, so the risk is high however small the fee. The added review shows whether it can keep up the service."
    ],
    [
-    "每季度更换一次共用远程账户的登录密码",
-    "Change the password of the shared remote account every quarter",
-    "定期更换可以阻止知道旧密码的离职工程师。共用账户仍分不清是谁操作，登录也随时开放。",
-    "Regular changes shut out former engineers who know the old password. Actions still cannot be tied to a person, and access stays open at all hours."
+    "维持低风险级别，每年续约时再查执照",
+    "Keep the low tier and recheck the license at each renewal",
+    "执照只证明公司合法经营。查得再勤，也看不出它会不会倒闭，或唯一懂系统的人会不会离开。",
+    "A license proves only that the company operates legally. However often it is checked, it does not show whether the firm may fail or lose the one person who knows the system."
    ],
    [
-    "在合同中提高因维护失误造成损失的赔偿金额",
-    "Raise the contract's compensation for losses caused by maintenance errors",
-    "赔偿条款可以分担事后的财务损失。它不会减少未经授权登录的机会，停产也已经发生。",
-    "Compensation shares the financial loss afterward. It does not make unauthorized access less likely, and production would already have stopped."
+    "维持低风险级别，提高延误维修的罚款",
+    "Keep the low tier and raise the penalty for late repairs",
+    "罚款能促使有能力的供应商尽快维修。三人公司若倒闭或流失人员，罚款换不回服务，级别偏低的问题也没有改正。",
+    "A penalty pushes a capable vendor to repair faster. If a three-person firm fails or loses staff, it would not bring the service back, and the tier would still be too low."
    ],
    [
-    "要求维护商每年提交经审计的财务报表",
-    "Require the firm to submit audited financial statements each year",
-    "财务报表有助于判断维护商会不会倒闭。这里的主要风险在远程访问，财务稳健的公司也可能密码外泄。",
-    "Financial statements help to judge whether the firm may fail. The main risk here is remote access, and a sound company can still leak a password."
+    "调高风险级别，马上终止现有维护合同",
+    "Raise its risk tier and end the maintenance contract at once",
+    "调高级别是对的。但没有别家能够接手，马上终止等于自己造成停产。应先查清风险，再准备替代方案。",
+    "Raising the tier is right. With nobody able to take over, ending the contract at once would cause the very stoppage the winery wants to avoid. It should first understand the risk and prepare an alternative."
    ]
   ],
   "refs": [
-   "ISO27001",
-   "NIST_CSF"
+   "RISK_FRAMEWORKS",
+   "COBIT"
   ]
  }
 ]

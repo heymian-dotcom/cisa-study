@@ -1,14 +1,444 @@
 [
-{"o": "a", "d": 2, "l": 1, "zh": "审计师查询医院数据库，发现化验结果表有 37 条记录，所填的病人编号在病人表里并不存在。哪一项没有得到保证？", "en": "An auditor queries a hospital database and finds 37 lab results whose patient number does not exist in the patient table. What was not maintained?", "opts": [["参照完整性", "Referential integrity", "病人编号是指向病人表的外键，被指向的记录必须存在。找不到对应病人，说明这项规则没有启用或曾被关闭。", "The patient number is a foreign key to the patient table, and the record it points to must exist. Missing patients mean that the rule was never enabled or was turned off."], ["实体完整性", "Entity integrity", "它要求主键不为空、不重复。若两名病人共用一个编号，才属于这一类。", "This requires primary keys to be present and unique. Two patients sharing one number would be an example."], ["域完整性", "Domain integrity", "它要求数值符合类型和范围，例如血压不能是负数或文字。这里的编号格式可能完全正确。", "This requires values of the right type and range, so a blood pressure cannot be negative or text. The numbers here may be perfectly formed."], ["事务隔离性", "Transaction isolation", "它防止同时进行的事务互相干扰，与一条记录指向的对象是否存在没有直接关系。", "This keeps simultaneous transactions from interfering. It does not concern whether the record pointed to exists."]], "refs": ["COBIT", "ITAF1205"]},
-{"o": "a", "d": 2, "l": 2, "zh": "航空公司把 200 万条会员记录导入新数据库。为了加快速度，团队在导入期间关闭了主键和外键检查。导入完成后，开放使用前最重要的一步是什么？", "en": "An airline loads two million loyalty program records into a new database. To save time, the team turns off primary key and foreign key checks during the load. What is the MOST important step before the database is opened for use?", "opts": [["重新启用检查，并处理违反规则的记录", "Turn the checks back on and resolve records that break the rules", "关闭期间，重复编号和找不到会员的记录都可能进入。重新启用并清理，才能确认已导入的数据正确，也防止以后再出错。", "Duplicate numbers and records without a member may have entered while the checks were off. Turning them on and cleaning up confirms the loaded data and prevents new errors."], ["建立索引，并测试常用查询的响应时间", "Build indexes and test the response time of common queries", "索引能加快查询，适合在数据正确之后做。它不会找出全部违反规则的记录。", "Indexes speed up queries and are best built once the data is right. They do not identify all the records that break the rules."], ["备份导入后的数据库，并保存导入日志", "Back up the loaded database and keep the load log", "备份是好的做法，但错误的数据也会一起备份，问题仍留在库里。", "A backup is good practice, but it copies the bad data too, and the errors remain in the database."], ["比较导入前后的记录总数是否一致", "Compare the number of records before and after the load", "总数一致只说明没有漏掉记录。重复的编号和无效的引用不会令总数改变。", "Matching counts show only that nothing was dropped. Duplicate numbers and invalid references do not change the count."]], "refs": ["COBIT", "SDLC"]},
-{"o": "b", "d": 3, "l": 2, "zh": "乘客从平台钱包转 200 元到交通卡，两个余额存放在同一数据库。系统扣减钱包后突然断电，交通卡余额没有增加。哪项设计最能防止这种结果？", "en": "A passenger moves $200 from an app wallet to a transit card. Both balances are in the same database. The power fails right after the wallet is reduced, and the transit card balance never goes up. Which design BEST prevents this outcome?", "opts": [["把两步放进同一事务，中途失败便回滚", "Put both steps in one transaction that rolls back on failure", "减少钱包和增加交通卡必须一起成功或一起撤销。断电后，数据库会按事务日志撤销只做了一半的操作。", "The two balance updates must succeed or be undone together. After the power failure, the database uses its transaction log to undo the half-finished work."], ["更新余额时锁定交通卡的记录", "Lock the transit card record while the balance is updated", "锁用来防止两笔操作同时修改同一记录。这里只有一笔操作，问题是它中途停止。", "A lock keeps two operations from changing the same record at once. There was only one operation here, and it stopped halfway."], ["规定交通卡余额必须是正数", "Require the transit card balance to be a positive number", "这项规则能挡住不合理的数值。余额没有增加，仍是合理的正数，规则不会发现。", "This rule blocks impossible values. A balance that failed to increase is still a valid positive number, so the rule would not notice."], ["每小时备份一次交通卡余额数据", "Back up the transit card balances every hour", "备份用于数据损坏后恢复。恢复到一小时前的余额，也补不回这次充值。", "Backups help after data is damaged. Going back to the balance of an hour ago would not add the missing value."]], "refs": ["COBIT"]},
-{"o": "b", "d": 3, "l": 3, "zh": "某航班剩余货位 10 吨。两名调度员几乎同时读到这个数字，各自订出 6 吨并保存，系统最后显示剩余 4 吨。哪项控制最能防止超额订位？", "en": "A flight has 10 tons of cargo space left. Two schedulers read that figure at almost the same moment, and each books 6 tons and saves. The system now shows 4 tons left. Which control BEST prevents this overbooking?", "opts": [["修改期间锁定该航班，后者等待后重新读取", "Lock the flight during an update and make the second user reread", "第二人等第一笔保存后再读，会看到只剩 4 吨，不能再订 6 吨。错误来自同时修改，所以要控制并发。", "The second scheduler would wait, see that only 4 tons remain and be unable to book 6. Simultaneous updates caused the error, so concurrency is what must be controlled."], ["保存中途出错时，撤销该笔预订的全部步骤", "Undo all steps of a booking if an error occurs while saving", "两笔预订都顺利保存，没有中途失败，撤销机制不会启动。", "Both bookings were saved without any failure, so the rollback would never be triggered."], ["输入时检查吨数不超过界面显示的剩余量", "Check at entry that the booking fits the space shown", "检查有用，但两人的界面都显示剩余 10 吨，各订 6 吨都能通过。问题在于读到的数字已经过时。", "The check is useful, but both screens showed 10 tons, so each booking of 6 passes. The trouble is that the figure on the screen was already out of date."], ["每晚核对预订总量与舱位，并列出超额航班", "Match bookings to capacity nightly and list overbooked flights", "核对可以发现超额，但客户那时已收到确认，属于事后补救。", "This finds overbooking, but customers already hold confirmations by then. It corrects after the fact."]], "refs": ["COBIT"]},
-{"o": "c", "d": 4, "l": 1, "zh": "大学把学生地址分别存放在选课、宿舍和图书馆三张表里，由三个部门各自更新。这种设计的主要风险是什么？", "en": "A university stores student addresses in three tables, one each for registration, housing and the library, and three departments update them separately. What is the PRIMARY risk of this design?", "opts": [["同一学生的地址互相矛盾", "Conflicting addresses for the same student", "同一事实存了三处，漏改一处就不一致，也无法判断哪个正确。日常系统应把地址只存一处，供其他表引用。", "One fact is stored in three places. Miss one update and they disagree, with no way to tell which is right. An everyday system should store the address once and let other tables refer to it."], ["查询一名学生要连接的表太多", "Too many tables to join for one student", "这是把数据拆得很细时的代价。重复存放反而令每个部门只查一张表。", "This is the price of splitting data very finely. With repeated data, each department needs to read only one table."], ["不同学生得到相同的编号", "Different students given the same number", "编号是否重复由主键规则控制，与地址存放在几张表没有关系。", "Duplicate numbers are controlled by the primary key rule. They have nothing to do with how many tables hold addresses."], ["各部门同时更新时互相等待", "Departments kept waiting for one another's updates", "三个部门更新的是不同的表，较少争用同一条记录。", "The three departments update different tables, so they seldom compete for the same record."]], "refs": ["COBIT", "EA"]},
-{"o": "c", "d": 4, "l": 3, "zh": "审计师发现，零售商的分析库把分店名称和地区重复存进每条销售记录。该库每晚从规范化的交易库载入，分析员只能查询。审计师最适当的评价是什么？", "en": "An auditor finds that a retailer's analysis database repeats the store name and region in every sales record. It is loaded each night from a normalized transaction database, and analysts can only query it. What is the MOST appropriate assessment?", "opts": [["设计可以接受，应检查每晚载入后是否与来源一致", "The design is acceptable, and nightly loads should be reconciled", "没有人在库内逐条修改，重复不易造成矛盾，还能加快报表。剩下的风险是载入遗漏或出错，所以要核对来源。", "Nobody edits records there, so the repetition rarely causes conflicts and it speeds up reports. The remaining risk is a load that is incomplete or wrong, hence the comparison with the source."], ["设计存在缺陷，应把名称和地区拆到不同的表", "The design is flawed, and names and regions need separate tables", "这适合日常更新的交易库。分析库拆得太细，报表要连接很多表，速度会变慢。", "This suits a transaction database with daily updates. In an analysis database it would mean many joins and slower reports."], ["设计可以接受，应让分析员直接更正重复的名称", "The design is acceptable, and analysts should fix repeated names", "在分析库直接改动，会令它与来源不同，下次载入又被覆盖。更正应在交易库进行。", "Edits there would make it differ from the source and be overwritten by the next load. Corrections belong in the transaction database."], ["设计存在缺陷，应取消该库并直接查询交易库", "The design is flawed, and reports should run on the transaction database", "大量分析查询会拖慢收银等日常业务，把两者分开正是为了避免这种影响。", "Heavy analysis would slow daily work such as checkout. The two were separated to avoid exactly that."]], "refs": ["COBIT", "EA"]},
-{"o": "d", "d": 1, "l": 1, "zh": "公司要每季度确认，哪些员工仍需要访问薪资数据库。谁最适合作出这项判断？", "en": "Every quarter a company needs to confirm which employees still require access to the payroll database. Who is BEST placed to decide?", "opts": [["负责薪资数据的人力资源主管", "The HR head who owns the payroll data", "数据所有者了解谁因工作需要使用薪资资料，也对资料的使用负责。技术人员只按批准设置权限。", "The data owner knows whose work requires payroll information and answers for how it is used. Technical staff set permissions according to that decision."], ["负责设置账户的数据库管理员", "The database administrator who sets up accounts", "数据库管理员知道现有权限怎样设置，却不了解各人的工作是否仍需要这些资料。", "The administrator knows how current permissions are set but not whether each person's work still requires the data."], ["负责安全政策的信息安全经理", "The information security manager who writes policy", "安全经理规定复核的做法和频率，具体的业务需要仍由数据所有者判断。", "The security manager decides how and how often reviews take place. The business need is still judged by the data owner."], ["负责测试控制的内部审计师", "The internal auditor who tests the controls", "审计师检查复核有没有做好。代替管理层决定权限，会损害日后评价的独立性。", "The auditor checks whether the review was done well. Deciding access for management would impair independence later."]], "refs": ["COBIT", "ISO27001"]},
-{"o": "d", "d": 1, "l": 2, "zh": "证券公司的数据库管理员要在夜间抢修，必须保留全部权限。管理层担心其滥用权限。哪项控制最合适？", "en": "The database administrator at a securities firm handles repairs at night and must keep full privileges. Management is worried about misuse. Which control is MOST suitable?", "opts": [["操作实时记录到独立平台，由安全组审阅", "Log actions to a separate platform reviewed by security", "全部权限是工作需要，只能靠监督。记录放在管理员改不了的地方，并由另一组审阅，才能及时发现滥用。", "The work requires full privileges, so oversight must do the job. Records the administrator cannot change, read by another team, reveal misuse in time."], ["收回修改权限，抢修时由经理临时批准", "Remove change rights and have a manager approve each repair", "临时授权通常可以降低风险，但这里已说明夜间抢修必须保留权限，等候批准会延误恢复。", "Temporary access often lowers risk, but the facts say that full rights are needed for night repairs. Waiting for approval would delay recovery."], ["由管理员每周提交本人操作的书面报告", "Have the administrator report on own actions every week", "报告由本人编写，可以略去不当操作，不能作为独立的监督。", "The administrator writes the report and can leave out improper actions, so it is not independent oversight."], ["增聘一名管理员，两人共用账户并轮流值班", "Hire a second administrator and share one account in shifts", "共用账户令操作追不到个人，会削弱问责，也多了一个人拥有全部权限。", "A shared account hides who acted, weakens accountability and gives full privileges to one more person."]], "refs": ["COBIT", "ISO27001"]},
-{"o": "d", "d": 5, "l": 3, "zh": "燃气公司的应用系统规定，更正抄表读数须经主管批准，测试显示控制有效。审计师却在数据库日志看到，有 18 次更正用查询工具直接写入。下一步最应做什么？", "en": "In a gas company's application, meter reading corrections need a supervisor's approval, and tests show that this control works. The database log, however, shows 18 corrections written directly with a query tool. What should the auditor do next?", "opts": [["追查 18 次更正的执行人、批准和前后数值", "Trace who made the 18 corrections, their approval and the values", "这些更正绕过了应用内的批准，要直接查明是否获授权、数值是否正确。应用内的测试结果不适用于它们。", "These corrections went around the approval step, so check directly whether they were authorized and correct. The application test says nothing about them."], ["扩大应用内审批的样本，以增加结论的把握", "Enlarge the approval sample in the application for confidence", "应用内的控制已证明有效，再多样本也不会包括从数据库直接写入的更正。", "That control has been shown to work. A larger sample would still not include corrections written directly to the database."], ["依赖已测试的审批控制，把直接写入列为备注", "Rely on the tested approval and mention direct writes in a note", "审批控制只管经过应用的更正。直接写入说明有另一条路径，影响还没有查清。", "The approval covers only corrections made in the application. Direct writes reveal another route, and their effect is still unknown."], ["要求开发团队在应用内加入第二层主管审批", "Ask the developers to add a second approval in the application", "再加一层审批，仍然只对经过应用的更正有效，直接写入照样可以绕过。", "A second approval would also apply only inside the application, and direct writes would still go around it."]], "refs": ["ITAF1205", "COBIT"]},
-{"o": "d", "d": 5, "l": 2, "zh": "市议会的研究员只需统计住房申请人的年龄和收入，却持有申请人整张表的读写权限。哪项做法最符合需要？", "en": "Researchers at a city council need only the age and income of housing applicants for statistics, yet they can read and write the whole applicant table. Which approach BEST fits the need?", "opts": [["改为只读视图，只显示年龄和收入", "Switch to a read-only view that shows only age and income", "视图只给出工作需要的字段，也不能修改数据，同时解决了看得太多和改得到两个问题。", "A view gives only the fields the work requires and allows no changes, so it solves both excessive visibility and the ability to edit."], ["改为整张申请人表的只读权限", "Switch to read-only access to the full applicant table", "这样防止了修改，但研究员仍能看到姓名、地址等不需要的个人资料。", "This prevents changes, but the researchers would still see names, addresses and other personal data they do not need."], ["保留现有权限，签署保密承诺", "Keep the current access and sign a confidentiality pledge", "保密承诺明确了责任，却没有减少能看到的资料，也没有收回修改能力。", "A pledge makes responsibility clear but neither reduces what they can see nor removes the ability to change data."], ["由管理员每月导出整张表供其使用", "Have the administrator export the full table every month", "导出的文件脱离数据库的权限控制，可以复制和转发，泄露风险更高。", "An exported file leaves the database's access control and can be copied and forwarded, which raises the risk of a leak."]], "refs": ["ISO27001", "PRIVACY"]},
-{"o": "c", "d": 6, "l": 2, "zh": "诊所集团把预约数据库移到云端托管服务。IT 经理认为供应商已通过安全认证，公司无须再检查。审计师最应检查哪方面？", "en": "A clinic group moves its appointment database to a managed cloud service. The IT manager says the provider holds a security certification, so the group has nothing left to check. What should the auditor MOST want to examine?", "opts": [["账户权限、网络开放范围和安全设置", "Account rights, network exposure and security settings", "使用托管服务后，这几项通常仍由客户决定，设错了，供应商的认证也保护不了数据。", "With a managed service, these are usually still decided by the customer. If they are wrong, the provider's certification does not protect the data."], ["数据库引擎的补丁安装和版本更新", "Patching and version updates of the database engine", "引擎维护通常由托管供应商负责，可以从其独立审计报告了解，不是公司自己的首要缺口。", "The managed provider usually maintains the engine. Its independent audit report covers this, so it is not the group's own main gap."], ["供应商机房的门禁、供电和消防", "Access control, power and fire safety at the provider's site", "机房由供应商管理，客户一般无法进入检查，通常依靠独立报告。", "The provider runs the site, and customers usually cannot inspect it. They rely on independent reports."], ["底层服务器的硬件故障和更换记录", "Failure and replacement records of the underlying servers", "硬件由供应商维护，客户关心的是服务能否达到约定的可用性。", "The provider maintains the hardware. What matters to the customer is whether the service meets the agreed availability."]], "refs": ["CLOUD", "SOC_REPORTS"]},
-{"o": "c", "d": 6, "l": 3, "zh": "出版社的云端托管数据库默认保留备份 7 天，服务条款写明保留天数由客户设定。编辑误删了一批稿件资料，12 天后才发现，已无法恢复。最根本的控制缺口是什么？", "en": "A publisher's managed cloud database keeps backups for 7 days by default, and the terms say the customer sets the period. An editor deleted a set of manuscript records by mistake. It was noticed after 12 days, when recovery was no longer possible. What is the underlying control gap?", "opts": [["出版社没有按业务需要设定备份保留期", "The publisher never set backup retention to suit its needs", "供应商提供了设置，决定保留多久是客户的责任。沿用默认值而没有评估误删多久才会被发现，造成了这次损失。", "The provider offered the setting, and choosing the period was up to the customer. The default was kept without asking how long a mistaken deletion might go unnoticed."], ["供应商没有主动延长客户的备份保留期", "The provider did not extend the customer's retention period", "条款已写明由客户设定。供应商不了解稿件的业务价值，也不应自行更改。", "The terms leave this to the customer. The provider does not know the business value of the manuscripts and should not change it unasked."], ["供应商没有把数据同步到另一个地区", "The provider did not copy the data to another region", "异地副本应对地区性故障。删除操作也会同步过去，找不回 12 天前的稿件。", "A copy in another region helps when a whole region fails. The deletion would be copied too, so the records would still be gone."], ["出版社没有购置一台备用数据库服务器", "The publisher did not buy a standby database server", "备用服务器应对主服务器停机。这次服务没有中断，缺少的是较早的数据版本。", "A standby server helps when the main one goes down. Service never stopped here. What was missing was an older version of the data."]], "refs": ["CLOUD", "COBIT"]}
+ {
+  "o": "a",
+  "d": 2,
+  "l": 1,
+  "zh": "审计师查询医院数据库，发现化验结果表有 37 条记录，所填的病人编号在病人表里并不存在。哪一项没有得到保证？",
+  "en": "An auditor queries a hospital database and finds 37 lab results whose patient number does not exist in the patient table. What was not maintained?",
+  "opts": [
+   [
+    "参照完整性",
+    "Referential integrity",
+    "病人编号是指向病人表的外键，被指向的记录必须存在。找不到对应病人，说明这项规则没有启用或曾被关闭。",
+    "The patient number is a foreign key to the patient table, and the record it points to must exist. Missing patients mean that the rule was never enabled or was turned off."
+   ],
+   [
+    "实体完整性",
+    "Entity integrity",
+    "它要求主键不为空、不重复。若两名病人共用一个编号，才属于这一类。",
+    "This requires primary keys to be present and unique. Two patients sharing one number would be an example."
+   ],
+   [
+    "域完整性",
+    "Domain integrity",
+    "它要求数值符合类型和范围，例如血压不能是负数或文字。这里的编号格式可能完全正确。",
+    "This requires values of the right type and range, so a blood pressure cannot be negative or text. The numbers here may be perfectly formed."
+   ],
+   [
+    "事务隔离性",
+    "Transaction isolation",
+    "它防止同时进行的事务互相干扰，与一条记录指向的对象是否存在没有直接关系。",
+    "This keeps simultaneous transactions from interfering. It does not concern whether the record pointed to exists."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 2,
+  "l": 2,
+  "zh": "航空公司把 200 万条会员记录导入新数据库。为了加快速度，团队在导入期间关闭了主键和外键检查。导入完成后，开放使用前最重要的一步是什么？",
+  "en": "An airline loads two million loyalty program records into a new database. To save time, the team turns off primary key and foreign key checks during the load. What is the MOST important step before the database is opened for use?",
+  "opts": [
+   [
+    "重新启用检查，并处理违反规则的记录",
+    "Turn the checks back on and resolve records that break the rules",
+    "关闭期间，重复编号和找不到会员的记录都可能进入。重新启用并清理，才能确认已导入的数据正确，也防止以后再出错。",
+    "Duplicate numbers and records without a member may have entered while the checks were off. Turning them on and cleaning up confirms the loaded data and prevents new errors."
+   ],
+   [
+    "建立索引，并测试常用查询的响应时间",
+    "Build indexes and test the response time of common queries",
+    "索引能加快查询，适合在数据正确之后做。它不会找出全部违反规则的记录。",
+    "Indexes speed up queries and are best built once the data is right. They do not identify all the records that break the rules."
+   ],
+   [
+    "备份导入后的数据库，并保存导入日志",
+    "Back up the loaded database and keep the load log",
+    "备份是好的做法，但错误的数据也会一起备份，问题仍留在库里。",
+    "A backup is good practice, but it copies the bad data too, and the errors remain in the database."
+   ],
+   [
+    "比较导入前后的记录总数是否一致",
+    "Compare the number of records before and after the load",
+    "总数一致只说明没有漏掉记录。重复的编号和无效的引用不会使总数改变。",
+    "Matching counts show only that nothing was dropped. Duplicate numbers and invalid references do not change the count."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "SDLC"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 3,
+  "l": 2,
+  "zh": "乘客从平台钱包转 200 元到交通卡，两个余额存放在同一数据库。系统扣减钱包后突然断电，交通卡余额没有增加。哪项设计最能防止这种结果？",
+  "en": "A passenger moves $200 from an app wallet to a transit card. Both balances are in the same database. The power fails right after the wallet is reduced, and the transit card balance never goes up. Which design BEST prevents this outcome?",
+  "opts": [
+   [
+    "把两步放进同一事务，中途失败便回滚",
+    "Put both steps in one transaction that rolls back on failure",
+    "减少钱包和增加交通卡必须一起成功或一起撤销。断电后，数据库会按事务日志撤销只做了一半的操作。",
+    "The two balance updates must succeed or be undone together. After the power failure, the database uses its transaction log to undo the half-finished work."
+   ],
+   [
+    "更新余额时锁定交通卡的记录",
+    "Lock the transit card record while the balance is updated",
+    "锁用来防止两笔操作同时修改同一记录。这里只有一笔操作，问题是它中途停止。",
+    "A lock keeps two operations from changing the same record at once. There was only one operation here, and it stopped halfway."
+   ],
+   [
+    "规定交通卡余额必须是正数",
+    "Require the transit card balance to be a positive number",
+    "这项规则能挡住不合理的数值。余额没有增加，仍是合理的正数，规则不会发现。",
+    "This rule blocks impossible values. A balance that failed to increase is still a valid positive number, so the rule would not notice."
+   ],
+   [
+    "每小时备份一次交通卡余额数据",
+    "Back up the transit card balances every hour",
+    "备份用于数据损坏后恢复。恢复到一小时前的余额，也补不回这次充值。",
+    "Backups help after data is damaged. Going back to the balance of an hour ago would not add the missing value."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 3,
+  "l": 3,
+  "zh": "某航班剩余货位 10 吨。两名调度员几乎同时读到这个数字，各自订出 6 吨并保存，系统最后显示剩余 4 吨。哪项控制最能防止超额订位？",
+  "en": "A flight has 10 tons of cargo space left. Two schedulers read that figure at almost the same moment, and each books 6 tons and saves. The system now shows 4 tons left. Which control BEST prevents this overbooking?",
+  "opts": [
+   [
+    "修改期间锁定该航班，后者等待后重新读取",
+    "Lock the flight during an update and make the second user reread",
+    "第二人等第一笔保存后再读，会看到只剩 4 吨，不能再订 6 吨。错误来自同时修改，所以要控制并发。",
+    "The second scheduler would wait, see that only 4 tons remain and be unable to book 6. Simultaneous updates caused the error, so concurrency is what must be controlled."
+   ],
+   [
+    "保存中途出错时，撤销该笔预订的全部步骤",
+    "Undo all steps of a booking if an error occurs while saving",
+    "两笔预订都顺利保存，没有中途失败，撤销机制不会启动。",
+    "Both bookings were saved without any failure, so the rollback would never be triggered."
+   ],
+   [
+    "输入时检查吨数不超过界面显示的剩余量",
+    "Check at entry that the booking fits the space shown",
+    "检查有用，但两人的界面都显示剩余 10 吨，各订 6 吨都能通过。问题在于读到的数字已经过时。",
+    "The check is useful, but both screens showed 10 tons, so each booking of 6 passes. The trouble is that the figure on the screen was already out of date."
+   ],
+   [
+    "每晚核对预订总量与舱位，并列出超额航班",
+    "Match bookings to capacity nightly and list overbooked flights",
+    "核对可以发现超额，但客户那时已收到确认，属于事后补救。",
+    "This finds overbooking, but customers already hold confirmations by then. It corrects after the fact."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 1,
+  "zh": "大学把学生地址分别存放在选课、宿舍和图书馆三张表里，由三个部门各自更新。这种设计的主要风险是什么？",
+  "en": "A university stores student addresses in three tables, one each for registration, housing and the library, and three departments update them separately. What is the PRIMARY risk of this design?",
+  "opts": [
+   [
+    "同一学生的地址互相矛盾",
+    "Conflicting addresses for the same student",
+    "同一事实存了三处，漏改一处就不一致，也无法判断哪个正确。日常系统应把地址只存一处，供其他表引用。",
+    "One fact is stored in three places. Miss one update and they disagree, with no way to tell which is right. An everyday system should store the address once and let other tables refer to it."
+   ],
+   [
+    "查询一名学生要连接的表太多",
+    "Too many tables to join for one student",
+    "这是把数据拆得很细时的代价。重复存放反而使每个部门只查一张表。",
+    "This is the price of splitting data very finely. With repeated data, each department needs to read only one table."
+   ],
+   [
+    "不同学生得到相同的编号",
+    "Different students given the same number",
+    "编号是否重复由主键规则控制，与地址存放在几张表没有关系。",
+    "Duplicate numbers are controlled by the primary key rule. They have nothing to do with how many tables hold addresses."
+   ],
+   [
+    "各部门同时更新时互相等待",
+    "Departments kept waiting for one another's updates",
+    "三个部门更新的是不同的表，较少争用同一条记录。",
+    "The three departments update different tables, so they seldom compete for the same record."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "EA"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 3,
+  "zh": "审计师发现，零售商的分析库把分店名称和地区重复存进每条销售记录。该库每晚从规范化的交易库载入，分析员只能查询。审计师最适当的评价是什么？",
+  "en": "An auditor finds that a retailer's analysis database repeats the store name and region in every sales record. It is loaded each night from a normalized transaction database, and analysts can only query it. What is the MOST appropriate assessment?",
+  "opts": [
+   [
+    "设计可以接受，应检查每晚载入后是否与来源一致",
+    "The design is acceptable, and nightly loads should be reconciled",
+    "没有人在库内逐条修改，重复不易造成矛盾，还能加快报表。剩下的风险是载入遗漏或出错，所以要核对来源。",
+    "Nobody edits records there, so the repetition rarely causes conflicts and it speeds up reports. The remaining risk is a load that is incomplete or wrong, hence the comparison with the source."
+   ],
+   [
+    "设计存在缺陷，应把名称和地区拆到不同的表",
+    "The design is flawed, and names and regions need separate tables",
+    "这适合日常更新的交易库。分析库拆得太细，报表要连接很多表，速度会变慢。",
+    "This suits a transaction database with daily updates. In an analysis database it would mean many joins and slower reports."
+   ],
+   [
+    "设计可以接受，应让分析员直接更正重复的名称",
+    "The design is acceptable, and analysts should fix repeated names",
+    "在分析库直接改动，会使它与来源不同，下次载入又被覆盖。更正应在交易库进行。",
+    "Edits there would make it differ from the source and be overwritten by the next load. Corrections belong in the transaction database."
+   ],
+   [
+    "设计存在缺陷，应取消该库并直接查询交易库",
+    "The design is flawed, and reports should run on the transaction database",
+    "大量分析查询会拖慢收银等日常业务，把两者分开正是为了避免这种影响。",
+    "Heavy analysis would slow daily work such as checkout. The two were separated to avoid exactly that."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "EA"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 1,
+  "l": 1,
+  "zh": "公司要每季度确认，哪些员工仍需要访问薪资数据库。谁最适合作出这项判断？",
+  "en": "Every quarter a company needs to confirm which employees still require access to the payroll database. Who is BEST placed to decide?",
+  "opts": [
+   [
+    "负责薪资数据的人力资源主管",
+    "The HR head who owns the payroll data",
+    "数据所有者了解谁因工作需要使用薪资数据，也对数据的使用负责。技术人员只按批准设置权限。",
+    "The data owner knows whose work requires payroll information and answers for how it is used. Technical staff set permissions according to that decision."
+   ],
+   [
+    "负责设置账户的数据库管理员",
+    "The database administrator who sets up accounts",
+    "数据库管理员知道现有权限怎样设置，却不了解各人的工作是否仍需要这些数据。",
+    "The administrator knows how current permissions are set but not whether each person's work still requires the data."
+   ],
+   [
+    "负责安全政策的信息安全经理",
+    "The information security manager who writes policy",
+    "安全经理规定复核的做法和频率，具体的业务需要仍由数据所有者判断。",
+    "The security manager decides how and how often reviews take place. The business need is still judged by the data owner."
+   ],
+   [
+    "负责测试控制的内部审计师",
+    "The internal auditor who tests the controls",
+    "审计师检查复核有没有做好。代替管理层决定权限，会损害日后评价的独立性。",
+    "The auditor checks whether the review was done well. Deciding access for management would impair independence later."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "ISO27001"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 1,
+  "l": 2,
+  "zh": "证券公司的数据库管理员要在夜间抢修，必须保留全部权限。管理层担心其滥用权限。哪项控制最合适？",
+  "en": "The database administrator at a securities firm handles repairs at night and must keep full privileges. Management is worried about misuse. Which control is MOST suitable?",
+  "opts": [
+   [
+    "操作实时记录到独立平台，由安全组审阅",
+    "Log actions to a separate platform reviewed by security",
+    "全部权限是工作需要，只能靠监督。记录放在管理员改不了的地方，并由另一组审阅，才能及时发现滥用。",
+    "The work requires full privileges, so oversight must do the job. Records the administrator cannot change, read by another team, reveal misuse in time."
+   ],
+   [
+    "收回修改权限，抢修时由经理临时批准",
+    "Remove change rights and have a manager approve each repair",
+    "临时授权通常可以降低风险，但这里已说明夜间抢修必须保留权限，等候批准会延误恢复。",
+    "Temporary access often lowers risk, but the facts say that full rights are needed for night repairs. Waiting for approval would delay recovery."
+   ],
+   [
+    "由管理员每周提交本人操作的书面报告",
+    "Have the administrator report on own actions every week",
+    "报告由本人编写，可以略去不当操作，不能作为独立的监督。",
+    "The administrator writes the report and can leave out improper actions, so it is not independent oversight."
+   ],
+   [
+    "增聘一名管理员，两人共用账户并轮流值班",
+    "Hire a second administrator and share one account in shifts",
+    "共用账户使操作追不到个人，会削弱问责，也多了一个人拥有全部权限。",
+    "A shared account hides who acted, weakens accountability and gives full privileges to one more person."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "ISO27001"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 3,
+  "zh": "燃气公司的应用系统规定，更正抄表读数须经主管批准，测试显示控制有效。审计师却在数据库日志看到，有 18 次更正用查询工具直接写入。下一步最应做什么？",
+  "en": "In a gas company's application, meter reading corrections need a supervisor's approval, and tests show that this control works. The database log, however, shows 18 corrections written directly with a query tool. What should the auditor do next?",
+  "opts": [
+   [
+    "追查 18 次更正的执行人、批准和前后数值",
+    "Trace who made the 18 corrections, their approval and the values",
+    "这些更正绕过了应用内的批准，要直接查明是否获授权、数值是否正确。应用内的测试结果不适用于它们。",
+    "These corrections went around the approval step, so check directly whether they were authorized and correct. The application test says nothing about them."
+   ],
+   [
+    "扩大应用内审批的样本，以增加结论的把握",
+    "Enlarge the approval sample in the application for confidence",
+    "应用内的控制已证明有效，再多样本也不会包括从数据库直接写入的更正。",
+    "That control has been shown to work. A larger sample would still not include corrections written directly to the database."
+   ],
+   [
+    "依赖已测试的审批控制，把直接写入列为备注",
+    "Rely on the tested approval and mention direct writes in a note",
+    "审批控制只管经过应用的更正。直接写入说明有另一条路径，影响还没有查清。",
+    "The approval covers only corrections made in the application. Direct writes reveal another route, and their effect is still unknown."
+   ],
+   [
+    "要求开发团队在应用内加入第二层主管审批",
+    "Ask the developers to add a second approval in the application",
+    "再加一层审批，仍然只对经过应用的更正有效，直接写入照样可以绕过。",
+    "A second approval would also apply only inside the application, and direct writes would still go around it."
+   ]
+  ],
+  "refs": [
+   "ITAF1205",
+   "COBIT"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 2,
+  "zh": "市议会的研究员只需统计住房申请人的年龄和收入，却持有申请人整张表的读写权限。哪项做法最符合需要？",
+  "en": "Researchers at a city council need only the age and income of housing applicants for statistics, yet they can read and write the whole applicant table. Which approach BEST fits the need?",
+  "opts": [
+   [
+    "改为只读视图，只显示年龄和收入",
+    "Switch to a read-only view that shows only age and income",
+    "视图只给出工作需要的字段，也不能修改数据，同时解决了看得过多和可以改动两个问题。",
+    "A view gives only the fields the work requires and allows no changes, so it solves both excessive visibility and the ability to edit."
+   ],
+   [
+    "改为整张申请人表的只读权限",
+    "Switch to read-only access to the full applicant table",
+    "这样防止了修改，但研究员仍能看到姓名、地址等不需要的个人信息。",
+    "This prevents changes, but the researchers would still see names, addresses and other personal data they do not need."
+   ],
+   [
+    "保留现有权限，签署保密承诺",
+    "Keep the current access and sign a confidentiality pledge",
+    "保密承诺明确了责任，却没有减少能看到的数据，也没有收回修改能力。",
+    "A pledge makes responsibility clear but neither reduces what they can see nor removes the ability to change data."
+   ],
+   [
+    "由管理员每月导出整张表供其使用",
+    "Have the administrator export the full table every month",
+    "导出的文件脱离数据库的权限控制，可以复制和转发，泄露风险更高。",
+    "An exported file leaves the database's access control and can be copied and forwarded, which raises the risk of a leak."
+   ]
+  ],
+  "refs": [
+   "ISO27001",
+   "PRIVACY"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 6,
+  "l": 2,
+  "zh": "诊所集团把预约数据库移到云端托管服务。IT 经理认为供应商已通过安全认证，公司无须再检查。审计师最应检查哪方面？",
+  "en": "A clinic group moves its appointment database to a managed cloud service. The IT manager says the provider holds a security certification, so the group has nothing left to check. What should the auditor MOST want to examine?",
+  "opts": [
+   [
+    "账户权限、网络开放范围和安全设置",
+    "Account rights, network exposure and security settings",
+    "使用托管服务后，这几项通常仍由客户决定，设错了，供应商的认证也保护不了数据。",
+    "With a managed service, these are usually still decided by the customer. If they are wrong, the provider's certification does not protect the data."
+   ],
+   [
+    "数据库引擎的补丁安装和版本更新",
+    "Patching and version updates of the database engine",
+    "引擎维护通常由托管供应商负责，可以从其独立审计报告了解，不是公司自己的首要缺口。",
+    "The managed provider usually maintains the engine. Its independent audit report covers this, so it is not the group's own main gap."
+   ],
+   [
+    "供应商机房的门禁、供电和消防",
+    "Access control, power and fire safety at the provider's site",
+    "机房由供应商管理，客户一般无法进入检查，通常依靠独立报告。",
+    "The provider runs the site, and customers usually cannot inspect it. They rely on independent reports."
+   ],
+   [
+    "底层服务器的硬件故障和更换记录",
+    "Failure and replacement records of the underlying servers",
+    "硬件由供应商维护，客户关心的是服务能否达到约定的可用性。",
+    "The provider maintains the hardware. What matters to the customer is whether the service meets the agreed availability."
+   ]
+  ],
+  "refs": [
+   "CLOUD",
+   "SOC_REPORTS"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 6,
+  "l": 3,
+  "zh": "出版社的云端托管数据库默认保留备份 7 天，服务条款写明保留天数由客户设定。编辑误删了一批稿件资料，12 天后才发现，已无法恢复。最根本的控制缺口是什么？",
+  "en": "A publisher's managed cloud database keeps backups for 7 days by default, and the terms say the customer sets the period. An editor deleted a set of manuscript records by mistake. It was noticed after 12 days, when recovery was no longer possible. What is the underlying control gap?",
+  "opts": [
+   [
+    "出版社没有按业务需要设定备份保留期",
+    "The publisher never set backup retention to suit its needs",
+    "供应商提供了设置，决定保留多久是客户的责任。沿用默认值而没有评估误删多久才会被发现，造成了这次损失。",
+    "The provider offered the setting, and choosing the period was up to the customer. The default was kept without asking how long a mistaken deletion might go unnoticed."
+   ],
+   [
+    "供应商没有主动延长客户的备份保留期",
+    "The provider did not extend the customer's retention period",
+    "条款已写明由客户设定。供应商不了解稿件的业务价值，也不应自行更改。",
+    "The terms leave this to the customer. The provider does not know the business value of the manuscripts and should not change it unasked."
+   ],
+   [
+    "供应商没有把数据同步到另一个地区",
+    "The provider did not copy the data to another region",
+    "异地副本应对地区性故障。删除操作也会同步过去，找不回 12 天前的稿件。",
+    "A copy in another region helps when a whole region fails. The deletion would be copied too, so the records would still be gone."
+   ],
+   [
+    "出版社没有购置一台备用数据库服务器",
+    "The publisher did not buy a standby database server",
+    "备用服务器应对主服务器停机。这次服务没有中断，缺少的是较早的数据版本。",
+    "A standby server helps when the main one goes down. Service never stopped here. What was missing was an older version of the data."
+   ]
+  ],
+  "refs": [
+   "CLOUD",
+   "COBIT"
+  ]
+ }
 ]

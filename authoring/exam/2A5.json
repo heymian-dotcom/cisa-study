@@ -4,32 +4,32 @@
   "o": "d",
   "d": 6,
   "l": 2,
-  "zh": "外卖平台的商户结算系统经整改后，剩余风险仍高于董事会批准的偏好。信息安全经理认为再整改太贵，便在登记册标为“已接受”。审计师最应关注什么？",
-  "en": "After remediation, residual risk in a food delivery platform's merchant payment system is still above the appetite approved by the board. The information security manager considers further work too expensive and marks the item “accepted” in the register. What should concern the auditor MOST?",
+  "zh": "外卖平台的登记册列有 52 项 IT 风险，所有者一栏全部填写 IT 总监，连商户结算延误和订单丢失也不例外。审计师最应建议什么？",
+  "en": "A food delivery platform's register lists 52 IT risks and names the IT director as owner of every one, including late payments to restaurants and lost orders. What is the BEST recommendation?",
   "opts": [
    [
-    "接受决定没有由获授权的业务负责人作出",
-    "No authorized business owner made the decision to accept",
-    "信息安全经理提供意见，不拥有结算业务的风险。剩余风险高于偏好时，要由有授权的业务负责人决定，必要时再上报。费用可以是考虑因素，关键在于谁有权衡量并承担后果。",
-    "The security manager advises and does not own the risk in merchant payments. Residual risk above appetite needs a decision by an authorized business owner, escalated if necessary. Cost may be weighed, but only by someone entitled to answer for the consequences."
+    "按受影响的业务目标，重新指定风险所有者",
+    "Reassign ownership according to the business objectives affected",
+    "商户结算延误损害的是结算业务的目标。该业务的主管对结果负责，也有权取舍和动用资源，应拥有这项风险。IT 总监负责落实控制，只适合拥有 IT 自身运作的风险。",
+    "Late payments hurt the objectives of the payment business. Its manager answers for the result and can weigh options and commit resources, so that manager should own the risk. The IT director puts controls in place and should own only the risks of running IT itself."
    ],
    [
-    "以整改费用太高为由接受风险并不恰当",
-    "High remediation cost is not a proper reason for acceptance",
-    "控制费用高于可以减少的损失时，接受风险可能合理。理由本身没有错，但要由有权的人衡量。",
-    "Acceptance can be reasonable when a control costs more than the loss it prevents. The reason may be valid, but the right person has to weigh it."
+    "改由风险经理统一担任全部风险的所有者",
+    "Make the risk manager the owner of all the risks instead",
+    "风险经理提供评分方法、提出质疑并汇总结果。由其拥有全部风险，业务主管便更不会过问，也没有人能客观地质疑评分。",
+    "The risk manager supplies the method, challenges scores and consolidates results. As owner of everything, this role would let business managers off the hook and leave nobody to challenge the scores."
    ],
    [
-    "已标为接受的风险仍然留在风险登记册中",
-    "A risk marked as accepted is still listed in the register",
-    "接受的风险本来就应留在登记册，方便日后重新评估。删除记录反而会失去跟踪。",
-    "Accepted risks belong in the register so that they can be reassessed. Removing the entry would end any tracking."
+    "保留现有的安排，由 IT 总监每季度向董事会汇报",
+    "Keep the arrangement and have the IT director report to the board quarterly",
+    "定期汇报使董事会了解重大风险，值得去做。IT 总监仍然无权决定结算业务可以承受多久的延误。",
+    "Regular reports keep the board informed of major risks and are worth having. The IT director would still lack the authority to decide how long a delay the payment business can bear."
    ],
    [
-    "没有购买保险来分担整改后剩余的损失",
-    "No insurance was bought to share the loss that remains",
-    "保险是可选的应对方式，适合分担财务损失。买不买保险，也要由风险所有者先作决定。",
-    "Insurance is one possible response and suits financial loss. Whether to buy it is again a decision for the risk owner."
+    "在 IT 总监之下，为每项风险增设一名技术负责人",
+    "Name a technical lead under the IT director for each of the risks",
+    "技术负责人有助于按时落实控制。责任仍然全部留在 IT，业务主管没有参与权衡后果和费用。",
+    "Technical leads help to get controls done on time. Accountability would still sit entirely in IT, with no business manager weighing consequences against cost."
    ]
   ],
   "refs": [
@@ -140,7 +140,7 @@
    [
     "限制可以连接控制系统的外部地址",
     "Restrict the outside addresses that can reach the system",
-    "限制来源可以缩小攻击面，令攻击者较难接触系统，作用同样在入侵发生之前。",
+    "限制来源可以缩小攻击面，使攻击者较难接触系统，作用同样在入侵发生之前。",
     "Restricting sources shrinks the attack surface and makes the system harder to reach. This again takes effect before a break-in."
    ]
   ],
@@ -160,7 +160,7 @@
    [
     "购买保险，分担这笔罕见的巨额损失",
     "Buy insurance to share this rare but very large loss",
-    "损失罕见、金额巨大，而且主要是现金赔付，正适合用保险分担。虽然发生机会低，但损失超过承受能力，直接接受会令公司无法继续经营。",
+    "损失罕见、金额巨大，而且主要是现金赔付，正适合用保险分担。虽然发生机会低，但损失超过承受能力，直接接受会使公司无法继续经营。",
     "A rare, very large and mainly monetary loss is the kind insurance is made for. The likelihood is low, but the loss exceeds what the company can withstand, so simply accepting it could end the business."
    ],
    [

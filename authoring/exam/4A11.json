@@ -4,32 +4,32 @@
   "o": "d",
   "d": 5,
   "l": 2,
-  "zh": "酒店集团的预订系统规定，超过 30% 的折扣必须由两名经理批准。审计师测试过这项控制，结果有效。数据库里却有 12 笔超过 30% 的折扣，预订系统中找不到任何申请或批准记录。最可能的原因是什么？",
-  "en": "A hotel group's reservation system requires two managers to approve any discount above 30%. The auditor tested this control and found it effective. Yet the database holds 12 discounts above 30%, and the system shows no request or approval for any of them. What is the MOST likely cause?",
+  "zh": "酒店集团的预订系统规定，超过 30% 的折扣须由两名经理批准。部分 IT 人员可以用查询工具直接写入数据库。审计师要找出去年有没有未经批准的大额折扣，哪项测试最有效？",
+  "en": "A hotel group's reservation system requires two managers to approve any discount above 30%. Some IT staff can write directly to the database with a query tool. The auditor wants to find out whether any large discounts last year went without approval. Which test is MOST effective?",
   "opts": [
    [
-    "有人绕过预订系统，直接改了数据表",
-    "Someone changed the tables directly, going around the system",
-    "应用里的审批只对经过应用的操作有效。连申请都没有留下，说明这些折扣不是从系统输入的，最可能是用查询工具直接写入。应查数据库日志和写入权限。",
-    "Approval built into an application works only on what passes through it. With no request on record, these discounts were not entered there and were most likely written with a query tool. Check the database log and write permissions."
+    "从数据库取出全部超过 30% 的折扣，逐笔对应批准记录",
+    "Extract every discount above 30% from the database and match each to an approval",
+    "数据库里既有经系统输入的折扣，也有直接写入的折扣。逐笔对应批准，找不到记录的就是例外。其他做法要么只看经过系统的折扣，要么依赖相关人员的说法。",
+    "The database holds every discount, whether entered in the system or written directly. Matching each one to an approval leaves the exceptions in plain view. The other approaches see only what passed through the system or rely on what the people involved say."
    ],
    [
-    "有经理把自己的账户借给同事使用",
-    "A manager lent an account to a colleague",
-    "借用账户批准时，系统仍会留下以该经理名义的批准记录。现在完全没有记录，不符合这种情况。",
-    "Approval through a borrowed account would still leave a record in that manager's name. No record at all does not fit."
+    "从预订系统抽取批准记录，检查是否都有两名经理签批",
+    "Sample approval records in the system and check that two managers signed each one",
+    "这项测试能说明走过审批的折扣是否按规定批准。绕过系统的折扣没有批准记录，不可能被抽中。",
+    "This shows whether discounts that went through approval were approved properly. A discount that went around the system has no approval record and could never be sampled."
    ],
    [
-    "两名经理同时批准，记录互相覆盖",
-    "Two managers approved at once and overwrote each other",
-    "同时修改可能丢失其中一次更新，但至少会留下申请和一次批准，也不会恰好十二次全部消失。",
-    "Simultaneous updates may lose one change, but the request and one approval would remain, and it would not wipe out all 12."
+    "在测试环境输入 35% 的折扣，看系统是否要求两人批准",
+    "Enter a 35% discount in a test environment and see whether two approvals are required",
+    "这能证明审批功能设置正确。功能正常，不等于没有人绕过它直接写入数据。",
+    "This shows that the approval function is set up correctly. A working function does not mean that nobody went around it."
    ],
    [
-    "折扣字段没有设定允许的数值范围",
-    "The discount field has no limit on allowed values",
-    "缺少范围规则会让错误的数值得以存入，但从系统输入时仍要经过两级批准，不能解释没有申请。",
-    "A missing range rule lets wrong values be stored, but entries made in the system would still need two approvals. It does not explain the missing requests."
+    "请有写入权限的 IT 人员书面确认去年没有改动过折扣",
+    "Ask the IT staff with write access to confirm in writing that they changed no discounts",
+    "确认来自可能做过改动的人，只能作为辅助。审计师可以直接用数据测试，不必依赖声明。",
+    "The statement comes from the very people who could have made the changes. It is only supporting evidence when the data can be tested directly."
    ]
   ],
   "refs": [
@@ -47,15 +47,15 @@
   "opts": [
    [
     "被撤销的事务事后有没有重新执行",
-    "Whether the cancelled transaction was run again afterward",
+    "Whether the canceled transaction was run again afterward",
     "发生死锁时，数据库撤销一方是正常处理。撤销后数据回到原状，若程序没有重做，这笔出账或收款就漏掉了，这才是业务上的风险。",
-    "Cancelling one side is the normal way to resolve a deadlock. The data returns to its earlier state, so unless the program repeats the work, that bill or payment is simply missing. That is the business risk."
+    "Canceling one side is the normal way to resolve a deadlock. The data returns to its earlier state, so unless the program repeats the work, that bill or payment is simply missing. That is the business risk."
    ],
    [
     "另一个事务有没有完整提交到数据库",
     "Whether the other transaction was fully committed",
-    "没有被撤销的一方会照常提交或回滚，由数据库保证完整，出错的机会远低于被撤销的一方。",
-    "The surviving transaction commits or rolls back as usual under the control of the database. It is far less exposed than the one that was cancelled."
+    "没有被撤销的一方会照常提交或回滚，由数据库保证完整，出错的可能远低于被撤销的一方。",
+    "The surviving transaction commits or rolls back as usual under the control of the database. It is far less exposed than the one that was canceled."
    ],
    [
     "两个作业的锁定功能有没有及时关闭",
@@ -178,7 +178,7 @@
    [
     "原文件更新后，数据库中的内容可能较旧",
     "The database content may lag after the original files are updated",
-    "内容滞后会令回答过时，应定期同步。它影响的是准确程度，不会让人看到无权查阅的案件。",
+    "内容滞后会使回答过时，应定期同步。它影响的是准确程度，不会让人看到无权查阅的案件。",
     "Lagging content makes answers outdated and calls for regular updates. It affects accuracy but does not expose restricted cases."
    ]
   ],
@@ -204,7 +204,7 @@
    [
     "三地各存一份数据，会占用更多存储空间",
     "Keeping data at three sites takes up more storage space",
-    "多份存放会增加费用，也换来一地停运时继续服务的能力，不会令余额出错。",
+    "多份存放会增加费用，也换来一地停运时继续服务的能力，不会使余额出错。",
     "Several copies cost more but keep the service going when one site is down. They do not cause wrong balances."
    ],
    [
@@ -214,7 +214,7 @@
     "Spreading data over several sites is meant to avoid exactly this. The others can normally take over, though the last few seconds of updates may be missing."
    ],
    [
-    "卡片资料的格式多变，数据库难以存放",
+    "卡片数据的格式多变，数据库难以存放",
     "Card data comes in changing formats that are hard to store",
     "格式多变正是 NoSQL 擅长处理的情况。何况储值卡余额的格式固定，不构成困难。",
     "Changing formats are what NoSQL handles well. Card balances have a fixed format anyway, so this is not a difficulty."
@@ -229,33 +229,33 @@
   "f": "C",
   "o": "c",
   "d": 4,
-  "l": 2,
-  "zh": "广播公司的版权交易库把数据拆成多张表，录入准确，但月度分析报表要连接 14 张表，十分缓慢。开发组建议在交易库的每条记录里重复存入节目名称和代理商资料。哪项做法最合适？",
-  "en": "A broadcaster's rights database splits data into many tables. Entry is accurate, but the monthly analysis report joins 14 tables and is very slow. Developers propose repeating program names and agent details in every record of this live database. Which approach is MOST suitable?",
+  "l": 3,
+  "zh": "广播公司的版权交易库把数据拆成多张表，月度分析报表要连接 14 张表，十分缓慢。为加快报表，开发组建议在交易库的每条记录里重复存入节目名称和代理商信息。哪项事实最能说明这个建议不合适？",
+  "en": "A broadcaster's rights database splits data into many tables, and the monthly analysis report joins 14 of them and is very slow. To speed it up, developers propose repeating program names and agent details in every record of this live database. Which fact would weigh MOST against the proposal?",
   "opts": [
    [
-    "另建分析库保留冗余，交易库保持不变",
-    "Build a separate analysis database with repetition and leave the live one as it is",
-    "日常录入需要每项事实只存一处，分析则需要查得快。分开处理，两边都得到适合的设计，资料更新时交易库也不会互相矛盾。",
-    "Daily entry needs each fact stored once, while analysis needs speed. Separating them gives each a suitable design, and updates do not create contradictions in the live database."
+    "代理商信息每周都有改动，由多名员工更新",
+    "Several employees change agent details every week",
+    "同一信息重复存进大量记录后，每次改动都要逐条更新，漏改一处就互相矛盾。改得越频繁、经手的人越多，风险越大。要加快报表，可以把分析放到另外的数据库里做。",
+    "Once details are repeated across many records, every change has to be made in each of them, and one missed record creates a contradiction. The more often the data changes and the more people touch it, the greater the risk. Running the analysis in a separate database would also speed up the report."
    ],
    [
-    "按建议修改交易库，由代理商核对资料",
-    "Change the live database as proposed and have agents check the details",
-    "报表会变快，但代理商资料一改，就要同时更新大量记录，漏改便互相矛盾，事后核对也很费力。",
-    "The report would speed up, but one change to an agent would mean updating many records. Missed ones would contradict each other, and checking afterward takes much effort."
+    "月度分析报表每次要运行三小时才能完成",
+    "The monthly analysis report takes three hours to run",
+    "这说明报表确实需要加快，是支持改善的理由，没有指出这种做法会带来什么坏处。",
+    "This shows that the report needs to be faster. It is an argument for improvement and says nothing about harm from this approach."
    ],
    [
-    "把交易库的 14 张表合并为一张大表",
-    "Merge the 14 tables of the live database into one large table",
-    "合并后不用连接，却把重复推到极端，录入和更新都容易出错，不适合日常交易。",
-    "One table removes the joins but takes repetition to the extreme. Entry and updates become error-prone, which does not suit daily transactions."
+    "重复存入这些信息，存储用量会增加约两成",
+    "Repeating the data would use about 20% more storage",
+    "多占空间会增加费用，但可以扩充，金额通常也不大。信息互相矛盾却会直接影响版税和合同。",
+    "Extra space adds cost, but it can be expanded and is usually affordable. Contradictory data would directly affect royalties and contracts."
    ],
    [
-    "取消月度报表，由各部门直接查交易库",
-    "Drop the monthly report and let departments query the live database",
-    "分散查询会加重交易库的负担，各部门的算法也可能不同，管理层仍需要统一的报表。",
-    "Scattered queries would load the live database further, and each department might calculate differently. Management still needs one consistent report."
+    "节目名称录入以后，从来没有再作过更改",
+    "Program names have never been changed once entered",
+    "从不更改的信息重复存放，不容易互相矛盾，所以这一点反而对建议有利。",
+    "Data that never changes can be repeated with little risk of contradiction, so this fact favors the proposal."
    ]
   ],
   "refs": [

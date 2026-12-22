@@ -43,8 +43,8 @@
   "en": "An airline caterer states in a bid that it is 'certified to ISO/IEC 27002.' Procurement asks the auditor to assess this claim. What is the MOST appropriate advice?",
   "opts": [
    [
-    "27002 不能用于认证，应索取 27001 证书",
-    "Nobody can be certified to 27002, so ask for a 27001 certificate",
+    "机构不能凭 27002 认证，应索取 27001 证书",
+    "Organizations cannot be certified to 27002, so ask for a 27001 certificate",
     "27002 是实施控制的指南，机构不能凭它取得认证。可认证的是 27001。投标方若有这份证书，还要再核对认证范围。",
     "27002 is guidance on implementing controls, and no organization can be certified against it. 27001 is the certifiable standard. If the bidder has that certificate, its scope still needs checking."
    ],
@@ -61,7 +61,7 @@
     "Checking the expiry date makes sense for a genuine 27001 certificate. No organization can hold one for 27002, so there is nothing to expire."
    ],
    [
-    "说法不足，应改为要求对方遵守 PCI DSS",
+    "说法不足以取信，应改为要求对方遵守 PCI DSS",
     "The claim is not enough, so require compliance with PCI DSS instead",
     "PCI DSS 适用于处理支付卡数据的机构。这次配餐投标没有显示涉及支付卡。",
     "PCI DSS applies to organizations that handle payment card data. Nothing suggests that this catering bid involves cards."
@@ -113,11 +113,11 @@
   "d": 2,
   "l": 2,
   "zh": "机场的风险评估把离职人员账户没有停用列为最高风险。采购计划却把余下的预算全部用于更换防火墙，因为“框架里有这一项”。最恰当的建议是什么？",
-  "en": "An airport's risk assessment ranks leavers' accounts that stay active as the top risk. The purchase plan spends the entire remaining budget on new firewalls because 'the framework lists them.' What is the BEST recommendation?",
+  "en": "An airport's risk assessment ranks active accounts of former employees as the top risk. The purchase plan spends the entire remaining budget on new firewalls because 'the framework lists them.' What is the BEST recommendation?",
   "opts": [
    [
     "先把预算用于及时停用离职账户",
-    "Spend first on disabling leavers' accounts promptly",
+    "Spend first on promptly disabling former employees' accounts",
     "控制应按风险大小来安排。最高风险还没有处理，把钱花在清单上的其他项目，剩余风险不会明显下降。",
     "Controls should follow the size of the risk. With the top risk untreated, spending on other listed items would barely lower residual risk."
    ],
@@ -260,14 +260,14 @@
   "o": "d",
   "d": 4,
   "l": 3,
-  "zh": "汽车零件厂的旧机床控制器不支持多因素认证，达不到安全基线，两年后才会更换。停用它会令生产线停工。哪种处理最恰当？",
+  "zh": "汽车零件厂的旧机床控制器不支持多因素认证，达不到安全基线，两年后才会更换。停用它会使生产线停工。哪种处理最恰当？",
   "en": "An old machine controller at a car parts factory does not support multifactor authentication and falls short of the security baseline. It will be replaced in two years, and shutting it down would stop the production line. What is the BEST way to handle it?",
   "opts": [
    [
-    "由生产主管批准限期例外，并隔离网络",
-    "Have the production head approve a time-limited exception and isolate the network",
-    "风险由生产业务承担，应由其负责人正式接受。隔离网络是补偿控制，到期日促使工厂按时更换，比停产或默许都合适。",
-    "Production bears the risk, so its head should formally accept it. Isolation is the compensating control, and the expiry date keeps the replacement on schedule. This is better than stopping work or looking away."
+    "生产主管批准限期例外，控制器放进独立网段",
+    "Have the production head approve a time-limited exception and isolate the controller",
+    "风险由生产业务承担，应由其负责人正式接受。独立网段把控制器与其他系统隔开，是补偿控制。到期日促使工厂按时更换，比停产或默许都合适。",
+    "Production bears the risk, so its head should formally accept it. The isolated segment keeps the controller apart from other systems and is the compensating control, and the expiry date keeps the replacement on schedule. This is better than stopping work or looking away."
    ],
    [
     "立即停用控制器，直到能够达到基线",

@@ -21,7 +21,7 @@
    [
     "把提醒作业改为每晚运行两次",
     "Run the alert job twice every night",
-    "第二次运行可能补回正确结果，但第一次仍会发出错误提醒，令医护人员混淆。",
+    "第二次运行可能补回正确结果，但第一次仍会发出错误提醒，使医护人员混淆。",
     "The second run might produce correct results, but the first would still send wrong alerts and confuse clinical staff."
    ],
    [
@@ -57,7 +57,7 @@
    [
     "文件未到时，自动使用前一晚的文件",
     "Use the previous night’s file automatically when none arrives",
-    "旧文件的积分已经入账，再用一次会令会员重复得到积分。",
+    "旧文件的积分已经入账，再用一次会使会员重复得到积分。",
     "Points in the old file have already been posted. Using it again would credit members twice."
    ],
    [
@@ -76,7 +76,7 @@
   "o": "a",
   "d": 2,
   "l": 1,
-  "zh": "养老基金导入缴费文件，调度软件显示成功，导入笔数也与来源相同，但不少金额因小数点移位而缩小了一百倍。哪项核对最能及时发现？",
+  "zh": "养老基金导入缴费文件，调度软件显示成功，导入笔数也与来源相同，但不少金额因小数点移位，变成了原来的百分之一。哪项核对最能及时发现？",
   "en": "A pension fund imports a contribution file. The scheduler shows success and the record count matches the source, but a shifted decimal point made many amounts one hundred times too small. Which check would BEST catch this in time?",
   "opts": [
    [
@@ -248,7 +248,7 @@
    [
     "核对作业既然常被跳过，可从排程删除",
     "The job is skipped so often that it can be removed",
-    "常被跳过说明时间不足，不说明核对没有价值。删除会令数据错误长期无人发现。",
+    "常被跳过说明时间不足，不说明核对没有价值。删除会使数据错误长期无人发现。",
     "Frequent skipping shows a lack of time, not a lack of value. Without the check, data errors would go undetected."
    ]
   ],
@@ -304,7 +304,7 @@
    [
     "开设专用账户，权限只限录入资料",
     "A dedicated account with access only to data entry",
-    "专用账户令日志能分清是机器人还是员工操作，有限的权限减少出错或被盗用时的影响。员工离职也不会令机器人停摆。",
+    "专用账户使日志能分清是机器人还是员工操作，有限的权限减少出错或被盗用时的影响。员工离职也不会使机器人停摆。",
     "With a dedicated account, logs show whether the robot or a person acted, and narrow access limits harm from errors or misuse. The robot also keeps running when an employee leaves."
    ],
    [
@@ -352,13 +352,13 @@
    [
     "机器人停摆时没有人工替代办法",
     "There is no manual fallback when the robot stops",
-    "停摆会令付款延误，应准备替代办法。延误可以补救，错误付出的款项未必追得回来。",
+    "停摆会使付款延误，应准备替代办法。延误可以补救，错误付出的款项未必追得回来。",
     "A stoppage delays payments, so a fallback should be prepared. A delay can be made up, while money paid out wrongly may never come back."
    ],
    [
     "录入画面改版时没有通知负责人",
     "The owner is not told when the entry screen changes",
-    "画面改版可能令机器人停下或录错位置，要纳入变更流程。只要批准环节仍由人把关，录错的发票还能被拦下。",
+    "画面改版可能使机器人停下或录错位置，要纳入变更流程。只要批准环节仍由人把关，录错的发票还能被拦下。",
     "A new screen may stop the robot or misplace data, so change management should cover it. If a person still approved payments, wrong entries could be caught."
    ]
   ],

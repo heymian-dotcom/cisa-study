@@ -1,14 +1,434 @@
 [
-{"o": "a", "d": 1, "l": 1, "zh": "主题公园要为新的网上退票功能设计控制，项目组已收到五款控制软件的报价。设计控制时首先应做什么？", "en": "A theme park is designing controls for a new online refund function, and the project team already has quotes for five control products. What should come FIRST in designing the controls?", "opts": [["确定退票过程可能出什么问题", "Identify what could go wrong in the refund process", "控制要从风险推出来。先知道可能有重复退票或冒领，才能定出控制目标，再判断哪种控制合适。直接比较产品，可能买来解决不了问题的工具。", "Controls are derived from risk. Knowing that refunds might be duplicated or claimed falsely leads to a control objective and then to a suitable control. Comparing products first may buy a tool that solves nothing."], ["比较五款软件的功能和价格", "Compare the features and prices of the five products", "选产品是最后一步。没有控制目标，就没有比较的标准。", "Choosing a product comes last. Without a control objective, there is no standard for comparison."], ["为退票审批编写测试用例", "Write test cases for refund approval", "测试用例用来验证已定下的控制，控制还没有确定，无从编写。", "Test cases verify controls that have been decided. They cannot be written before then."], ["设置每名员工的退票权限", "Set each employee's refund permissions", "权限是一种具体控制，要等知道哪些退票风险高，才能定出合适的限额。", "Permissions are one specific control. Sensible limits can be set only after the riskier refunds are known."]], "refs": ["COBIT"]},
-{"o": "a", "d": 1, "l": 2, "zh": "健康保险公司设计新的理赔应用，产品经理想收集用户的位置和通讯录，说“以后可能用得上”。设计评审时，哪项建议最合适？", "en": "A health insurer is designing a new claims app. The product manager wants to collect users' location and contact lists because “they may be useful later.” Which recommendation is MOST appropriate at the design review?", "opts": [["只收集处理理赔所必需的数据", "Collect only the data needed to process claims", "隐私保护设计要求在设计时就减少收集。没有收集的数据不会泄露，也不需要保护，比收集以后再加密和监控更有效。", "Privacy by design reduces collection at the outset. Data that is never collected cannot leak and needs no protection, which beats encrypting and monitoring it afterward."], ["收集后对全部数据做加密保存", "Encrypt all of the data after it is collected", "加密能降低泄露的影响，但公司仍持有没有明确用途的个人数据。", "Encryption limits the harm of a leak, but the company would still hold personal data with no clear purpose."], ["在隐私声明中列明所收集的数据", "List the data collected in the privacy notice", "告知用户是必要的，但说明了并不等于有必要收集。", "Telling users is necessary, but disclosure does not make the collection justified."], ["上线后定期审查谁看过这些数据", "Review regularly after launch who has viewed the data", "审查访问记录能发现滥用，属于事后检查，不能减少不必要的收集。", "Reviewing access can reveal misuse after the fact. It does nothing to cut unnecessary collection."]], "refs": ["PRIVACY"]},
-{"o": "b", "d": 2, "l": 2, "zh": "电力公司录入抄表读数时，一户平时每月用电约 300 度的家庭被录成 3,000 度。系统允许 0 至 10,000 度，因此接受了这条记录。增加哪项校验最能发现这类错误？", "en": "When meter readings are keyed in at a power company, a household that normally uses about 300 units a month is entered at 3,000. The system allows 0 to 10,000 and accepts it. Which added check would BEST catch this kind of error?", "opts": [["合理性检查", "Reasonableness check", "数值在允许范围内，但与这户的通常用量相差十倍。合理性检查把录入值与历史情况比较，能提示人员核实。", "The value is within bounds but ten times the household's usual consumption. A reasonableness check compares the entry with past usage and prompts someone to verify it."], ["范围检查", "Range check", "系统已有 0 至 10,000 的范围检查。大型用户需要较高的上限，所以这条错误仍会通过。", "The system already has a range check of 0 to 10,000. Large customers need the high ceiling, so this error still passes."], ["有效性检查", "Validity check", "有效性检查看数值是否在允许的清单内，适合用户类别等代码，不适合用电量。", "A validity check tests a value against a permitted list. It suits codes such as customer type and not consumption."], ["完整性检查", "Completeness check", "完整性检查找出漏填的内容。这里读数已经填写，只是数值不对。", "A completeness check finds missing entries. The reading was entered here, but with the wrong value."]], "refs": ["COBIT"]},
-{"o": "b", "d": 2, "l": 1, "zh": "航空公司的订票系统中，有一张机票的类型是“单程”，却填有回程日期。两个字段各自的内容都是允许的。哪项校验最能发现这个错误？", "en": "In an airline booking system, a ticket is typed as “one way” but also has a return date. Each field on its own holds a permitted value. Which check would BEST detect the error?", "opts": [["逻辑关系检查", "Logical relationship check", "错误在于两个字段互相矛盾，单独看每个字段都没有问题。逻辑关系检查把相关字段放在一起比较，因此能够发现。", "The fault is that two fields contradict each other, while each looks fine alone. A logical relationship check compares related fields and therefore finds it."], ["有效性检查", "Validity check", "“单程”和这个日期都是允许的内容，逐个字段核对清单不会发现矛盾。", "“One way” and the date are both permitted values. Checking each field against a list would not reveal the conflict."], ["校验位", "Check digit", "校验位用来核对编号有没有录错，例如会员编号，不涉及字段之间的关系。", "A check digit verifies that a number, such as a member number, was keyed correctly. It does not look at how fields relate."], ["重复检查", "Duplicate check", "重复检查找出已录过的记录。这里只有一张机票，没有重复录入。", "A duplicate check finds records entered before. There is only one ticket here, and nothing was entered twice."]], "refs": ["COBIT"]},
-{"o": "c", "d": 3, "l": 3, "zh": "工会发放补助时，录入员把两名会员的金额互相录错，其余内容正确。批次的记录数、金额总数和会员编号散列总数都与原始单据相符。哪种做法最能发现这个错误？", "en": "While entering benefit payments, a union clerk swaps the amounts of two members. Everything else is right. The record count, amount total and hash total of member numbers all agree with the source documents. Which measure would BEST find the error?", "opts": [["逐笔核对会员编号和对应的金额", "Match each member number to its amount", "两个金额互换后，每一个总数都不变，因为总数不看哪个金额属于谁。只有逐笔比较编号与金额，才能发现对应关系错了。", "Swapping two amounts leaves every total unchanged, because totals ignore which amount belongs to whom. Only a line-by-line comparison of number and amount reveals the mismatch."], ["由另一人再计算一次散列总数", "Have another person recompute the hash total", "散列总数能发现编号录错。这里编号都正确，再算一次结果仍然相符。", "A hash total catches wrong member numbers. The numbers are all correct here, so recomputing gives the same agreement."], ["在录入前增加金额的限额检查", "Add a limit check on amounts at entry", "限额检查能拦截过大的金额。两个金额都在正常范围内，不会触发。", "A limit check stops amounts that are too large. Both amounts are normal, so nothing would be flagged."], ["每一步处理后核对逐段总数", "Compare run-to-run totals after each processing step", "逐段总数能发现处理途中丢失或改动的数据。这里在录入时已经出错。", "Run-to-run totals find data lost or altered during processing. This error was made at entry."]], "refs": ["COBIT"]},
-{"o": "c", "d": 3, "l": 1, "zh": "连锁洗衣店传送一批收款记录。批次单写明 85 条、合计 42,300 元，系统收到 85 条、合计 42,570 元。最可能的情况是什么？", "en": "A laundry chain sends a batch of receipts. The batch slip shows 85 records totaling $42,300. The system received 85 records totaling $42,570. What is the MOST likely situation?", "opts": [["至少有一笔金额录入错误", "An amount was entered incorrectly", "记录数相同而金额总数多出 270 元，说明没有明显的漏传或多传，问题在金额本身。应逐笔与原始单据核对。", "The count agrees but the amount is $270 higher, so records do not seem to be missing or extra. The amounts themselves are wrong and need to be checked against source documents."], ["有一条记录在传送中丢失", "One record was lost in transmission", "丢失记录会令系统收到的条数少于 85，金额通常也会减少。", "A lost record would leave fewer than 85 in the system, and the total would normally be lower."], ["有一条记录被重复传送", "One record was sent twice", "重复传送会令条数变成 86，这里的记录数没有改变。", "A repeated record would raise the count to 86. The count here has not changed."], ["有一名客户的编号录错", "One customer number was entered incorrectly", "编号录错不影响条数和金额，要用编号的散列总数才能发现。", "A wrong customer number changes neither the count nor the amount. A hash total of the numbers would reveal it."]], "refs": ["COBIT"]},
-{"o": "c", "d": 4, "l": 2, "zh": "连锁影院每晚批量登记会员积分。今晚的 20,000 条记录中，有 14 条会员编号无效，其余都正确。积分错误的影响很小，会员希望次日就能使用。哪种处理办法最合适？", "en": "A cinema chain posts member points in a nightly batch. Tonight 14 of 20,000 records have invalid member numbers, and the rest are correct. Errors in points have little impact, and members expect to use them the next day. Which way of handling the batch is MOST appropriate?", "opts": [["退回 14 条更正，登记其余记录", "Return the 14 for correction and post the rest", "错误的后果轻微，又能准确找出是哪 14 条。只退回它们，不会耽误其他会员。更正后重新提交时，仍要通过全部校验。", "The consequences are minor and the 14 records are clearly identified. Returning only those avoids delaying other members, and the corrections must pass every check when resubmitted."], ["拒绝整批，更正后全部重新提交", "Reject the whole batch and resubmit it after correction", "整批拒绝适合错误后果严重或找不出错在哪里的情况，这里会无故耽误近两万名会员。", "Rejecting everything suits serious errors or ones that cannot be located. Here it would delay almost 20,000 members for no good reason."], ["挂起整批，等 14 条查清后放行", "Hold the whole batch until the 14 are explained", "挂起适合付款等不能出错的批次。积分影响很小，不值得让全部记录等候。", "Holding a batch suits payments and other work that cannot be wrong. Points have little impact and do not justify making everything wait."], ["接收整批，由会员自行发现错误", "Accept the whole batch and let members find the errors", "无效编号的积分无法记到正确的会员名下，也没有人负责更正。", "Points with invalid numbers cannot reach the right members, and nobody would be responsible for correcting them."]], "refs": ["COBIT"]},
-{"o": "c", "d": 4, "l": 3, "zh": "基金公司的赎回付款批次共 3,200 笔，系统收到的总额比批次单多 30 元，记录数相符。运营经理认为差额太小，想先付款再查。最合适的做法是什么？", "en": "A fund company's redemption payment batch has 3,200 items. The system total is $30 higher than the batch slip, and the count agrees. The operations manager thinks the difference is trivial and wants to pay first and investigate later. What is the MOST appropriate action?", "opts": [["挂起整批，查清差额后再付款", "Hold the batch and pay once the difference is explained", "30 元只是净差，可能是几笔较大的多付和少付互相抵消后的结果。付款很难追回，应先查清再放行。", "The $30 is only a net figure and may hide larger overpayments and underpayments that offset each other. Payments are hard to recover, so the cause comes before release."], ["按时付款，因为差额远低于重要性水平", "Pay on time because the difference is far below materiality", "重要性水平用来判断报表的错报。小额净差不能说明每笔付款都对。", "Materiality is used to judge misstatements in reports. A small net difference does not show that every payment is right."], ["按时付款，在下一批中调整 30 元", "Pay on time and adjust $30 in the next batch", "这样能令账面相符，但没有找出哪一笔出错，收款人仍可能收到错误的金额。", "The books would balance, but the faulty item stays unidentified and an investor may still receive the wrong amount."], ["修改批次单的总额，令两边一致后付款", "Change the total on the batch slip to match and then pay", "批次单是独立的核对依据。改掉它，等于取消了这项控制。", "The batch slip is the independent figure used for checking. Altering it removes the control."]], "refs": ["COBIT"]},
-{"o": "c", "d": 5, "l": 2, "zh": "自来水公司每月生成账单。系统接收 48,200 条读数，计价后有 48,200 条，合并多表用户后得到 47,950 条，开出 47,930 张账单。合并规则应减少 250 条。逐段核对最能说明什么？", "en": "A water company produces monthly bills. The system receives 48,200 readings, has 48,200 after pricing and 47,950 after combining customers with several meters, and prints 47,930 bills. The combining rule should remove 250 records. What do the run-to-run figures BEST show?", "opts": [["开单步骤少了 20 张账单", "The billing step is short by 20 bills", "合并减少 250 条符合规则，48,200 − 250 = 47,950。开单后只有 47,930 张，少了 20 张，应从开单这一步查起。", "The drop of 250 in combining follows the rule, since 48,200 − 250 = 47,950. Only 47,930 bills came out, so 20 are missing and the search starts at the billing step."], ["合并步骤丢失了 250 条读数", "The combining step lost 250 readings", "这 250 条是按规则合并的，属于预期的变化，不是丢失。", "These 250 were combined under the rule. The change was expected and nothing was lost."], ["接收时漏收了 270 条读数", "Receipt missed 270 readings", "270 是首尾两个数字之差，把合并和开单混在一起，也没有显示接收有误。", "The figure 270 is the gap between the first and last numbers. It mixes combining with billing and shows no fault in receipt."], ["各步骤的数量全部符合预期", "The counts at every step are as expected", "前三个数字符合预期，但开单前后相差 20，仍须解释。", "The first three counts are as expected, but the difference of 20 at billing still needs an explanation."]], "refs": ["COBIT"]},
-{"o": "c", "d": 5, "l": 2, "zh": "报关公司的系统每天准确列出逾期未申报的货物。报告打印后归档，没有记录显示有人处理，上月有 9 票货物因此被罚款。这项控制的主要问题是什么？", "en": "A customs broker's system correctly lists overdue declarations every day. The report is printed and filed, with no sign that anyone acted on it. Last month nine shipments were fined as a result. What is the main weakness in this control?", "opts": [["没有指定的人跟进报告所列的异常", "No named person follows up reported items", "例外报告只能指出异常，要有人处理并记录结果才算控制。系统识别准确，罚款是因为没有人采取行动。", "An exception report only points out problems. It becomes a control when someone acts and records the outcome. The system identified the items correctly, and the fines arose because nobody responded."], ["系统识别逾期货物的规则不够准确", "The rules for identifying overdue items are inaccurate", "报告已准确列出逾期货物，识别规则没有问题。", "The report listed the overdue shipments correctly, so the rules are working."], ["报告打印后没有限制可查阅的人员", "Access to the printed report is not restricted", "限制查阅能保护敏感资料，与货物逾期被罚没有直接关系。", "Restricting access protects sensitive information but is not directly related to the fines."], ["报告的生成次数应由每天改为每小时", "The report should run hourly instead of daily", "每天的报告都没有人看，增加次数只会产生更多没有处理的报告。", "Nobody acts on the daily report. Running it more often would only add to the pile of ignored reports."]], "refs": ["COBIT"]},
-{"o": "d", "d": 6, "l": 3, "zh": "租车公司的系统自动限制每日最高租价。审计师在三月测试了各种车型，每种一笔，全部正确。要据此对全年下结论，还最需要什么证据？", "en": "A car rental company's system automatically caps the daily rate. In March the auditor tested one rental of each car type, and all were correct. What further evidence is MOST needed to support a conclusion for the whole year?", "opts": [["全年程序变更和权限管理的测试结果", "Results of testing change and access management for the year", "自动控制对相同情况给出相同结果，前提是程序和参数没有被擅自改动。测试证明变更和权限管理全年有效，三月的结果才能推到全年。", "An automated control gives the same result for the same conditions only while its program and settings stay as approved. If tests show that change and access management worked all year, the March result can stand for the whole period."], ["每个月各抽数十笔租约的测试结果", "Results of testing dozens of rentals from every month", "这种做法适合人工控制。自动控制在程序不变时重复给出同样的结果，加大样本用处不大。", "This suits a manual control. An automated one repeats the same result while the program is unchanged, so a larger sample adds little."], ["系统管理员对程序没有改动的书面确认", "Written confirmation from the administrator that nothing changed", "书面确认仍是被审计方的陈述，可靠性不如变更记录和权限日志。", "The administrator's word is only a representation and is less reliable than change records and access logs."], ["全年没有收到租价投诉的客服记录", "Service records showing no rate complaints all year", "没有投诉可作参考，但顾客未必知道租价上限，错误可能没有人发现。", "A lack of complaints is of some interest, but customers may not know the cap, so errors could go unnoticed."]], "refs": ["ITAF1205"]},
-{"o": "d", "d": 6, "l": 2, "zh": "酒店集团的 AI 客服可以直接发放补偿券。提示词写明每次不超过 200 元，但测试人员用一段话就诱使它发出 3,000 元。哪项控制最能防止这种情况？", "en": "A hotel group's AI service agent can issue compensation vouchers. Its prompt sets a limit of $200 each, yet a tester talked it into issuing $3,000. Which control would BEST prevent this?", "opts": [["由模型以外的程序执行金额上限", "Enforce the limit in a program outside the model", "提示词只是给模型的说明，可以被用户的输入推翻。把上限放在普通程序中，无论模型作出什么决定，超额的券都发不出去。", "A prompt is only guidance to the model and can be overridden by what a user types. With the limit in an ordinary program, an oversized voucher cannot be issued whatever the model decides."], ["在提示词中加入更严厉的措辞", "Use stronger wording in the prompt", "更清楚的提示词可以减少误发，但仍可能被新的说法绕过。", "A clearer prompt may cut mistakes, but a new form of words could still get around it."], ["用更多客服对话重新训练模型", "Retrain the model on more service conversations", "更多数据可能改善回答质量，不能保证模型每次都遵守上限。", "More data may improve the answers but cannot guarantee that the model respects the limit every time."], ["每周抽查客服对话和发券记录", "Review a sample of chats and vouchers each week", "抽查能发现已发出的超额券，但损失已经发生，属于事后检查。", "A weekly review finds oversized vouchers after they have been issued, when the loss has already occurred."]], "refs": ["AI_GOV"]}
+ {
+  "o": "a",
+  "d": 1,
+  "l": 1,
+  "zh": "主题公园要为新的网上退票功能设计控制，项目组已收到五款控制软件的报价。设计控制时首先应做什么？",
+  "en": "A theme park is designing controls for a new online refund function, and the project team already has quotes for five control products. What should come FIRST in designing the controls?",
+  "opts": [
+   [
+    "确定退票过程可能出什么问题",
+    "Identify what could go wrong in the refund process",
+    "控制要从风险推出来。先知道可能有重复退票或冒领，才能定出控制目标，再判断哪种控制合适。直接比较产品，可能买来解决不了问题的工具。",
+    "Controls are derived from risk. Knowing that refunds might be duplicated or claimed falsely leads to a control objective and then to a suitable control. Comparing products first may buy a tool that solves nothing."
+   ],
+   [
+    "比较五款软件的功能和价格",
+    "Compare the features and prices of the five products",
+    "选产品是最后一步。没有控制目标，就没有比较的标准。",
+    "Choosing a product comes last. Without a control objective, there is no standard for comparison."
+   ],
+   [
+    "为退票审批编写测试用例",
+    "Write test cases for refund approval",
+    "测试用例用来验证已定下的控制，控制还没有确定，无从编写。",
+    "Test cases verify controls that have been decided. They cannot be written before then."
+   ],
+   [
+    "设置每名员工的退票权限",
+    "Set each employee's refund permissions",
+    "权限是一种具体控制，要等知道哪些退票风险高，才能定出合适的限额。",
+    "Permissions are one specific control. Sensible limits can be set only after the riskier refunds are known."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 1,
+  "l": 2,
+  "zh": "健康保险公司设计新的理赔应用，产品经理想收集用户的位置和通讯录，说“以后可能用得上”。设计评审时，哪项建议最合适？",
+  "en": "A health insurer is designing a new claims app. The product manager wants to collect users' location and contact lists because “they may be useful later.” Which recommendation is MOST appropriate at the design review?",
+  "opts": [
+   [
+    "只收集处理理赔所必需的数据",
+    "Collect only the data needed to process claims",
+    "隐私保护设计要求在设计时就减少收集。没有收集的数据不会泄露，也不需要保护，比收集以后再加密和监控更有效。",
+    "Privacy by design reduces collection at the outset. Data that is never collected cannot leak and needs no protection, which beats encrypting and monitoring it afterward."
+   ],
+   [
+    "收集后对全部数据做加密保存",
+    "Encrypt all of the data after it is collected",
+    "加密能降低泄露的影响，但公司仍持有没有明确用途的个人数据。",
+    "Encryption limits the harm of a leak, but the company would still hold personal data with no clear purpose."
+   ],
+   [
+    "在隐私声明中列明所收集的数据",
+    "List the data collected in the privacy notice",
+    "告知用户是必要的，但说明了并不等于有必要收集。",
+    "Telling users is necessary, but disclosure does not make the collection justified."
+   ],
+   [
+    "上线后定期审查谁看过这些数据",
+    "Review regularly after launch who has viewed the data",
+    "审查访问记录能发现滥用，属于事后检查，不能减少不必要的收集。",
+    "Reviewing access can reveal misuse after the fact. It does nothing to cut unnecessary collection."
+   ]
+  ],
+  "refs": [
+   "PRIVACY"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 2,
+  "zh": "电力公司录入抄表读数时，一户平时每月用电约 300 度的家庭被录成 3,000 度。系统允许 0 至 10,000 度，因此接受了这条记录。增加哪项校验最能发现这类错误？",
+  "en": "When meter readings are keyed in at a power company, a household that normally uses about 300 units a month is entered at 3,000. The system allows 0 to 10,000 and accepts it. Which added check would BEST catch this kind of error?",
+  "opts": [
+   [
+    "合理性检查",
+    "Reasonableness check",
+    "数值在允许范围内，但与这户的通常用量相差十倍。合理性检查把录入值与历史情况比较，能提示人员核实。",
+    "The value is within bounds but ten times the household's usual consumption. A reasonableness check compares the entry with past usage and prompts someone to verify it."
+   ],
+   [
+    "范围检查",
+    "Range check",
+    "系统已有 0 至 10,000 的范围检查。大型用户需要较高的上限，所以这条错误仍会通过。",
+    "The system already has a range check of 0 to 10,000. Large customers need the high ceiling, so this error still passes."
+   ],
+   [
+    "有效性检查",
+    "Validity check",
+    "有效性检查看数值是否在允许的清单内，适合用户类别等代码，不适合用电量。",
+    "A validity check tests a value against a permitted list. It suits codes such as customer type and not consumption."
+   ],
+   [
+    "完整性检查",
+    "Completeness check",
+    "完整性检查找出漏填的内容。这里读数已经填写，只是数值不对。",
+    "A completeness check finds missing entries. The reading was entered here, but with the wrong value."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 1,
+  "zh": "航空公司的订票系统中，有一张机票的类型是“单程”，却填有回程日期。两个字段各自的内容都是允许的。哪项校验最能发现这个错误？",
+  "en": "In an airline booking system, a ticket is typed as “one way” but also has a return date. Each field on its own holds a permitted value. Which check would BEST detect the error?",
+  "opts": [
+   [
+    "逻辑关系检查",
+    "Logical relationship check",
+    "错误在于两个字段互相矛盾，单独看每个字段都没有问题。逻辑关系检查把相关字段放在一起比较，因此能够发现。",
+    "The fault is that two fields contradict each other, while each looks fine alone. A logical relationship check compares related fields and therefore finds it."
+   ],
+   [
+    "有效性检查",
+    "Validity check",
+    "“单程”和这个日期都是允许的内容，逐个字段核对清单不会发现矛盾。",
+    "“One way” and the date are both permitted values. Checking each field against a list would not reveal the conflict."
+   ],
+   [
+    "校验位",
+    "Check digit",
+    "校验位用来核对编号有没有录错，例如会员编号，不涉及字段之间的关系。",
+    "A check digit verifies that a number, such as a member number, was keyed correctly. It does not look at how fields relate."
+   ],
+   [
+    "重复检查",
+    "Duplicate check",
+    "重复检查找出已录过的记录。这里只有一张机票，没有重复录入。",
+    "A duplicate check finds records entered before. There is only one ticket here, and nothing was entered twice."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 3,
+  "l": 3,
+  "zh": "工会发放补助时，录入员把两名会员的金额互相录错，其余内容正确。批次的记录数、金额总数和会员编号散列总数都与原始单据相符。哪种做法最能发现这个错误？",
+  "en": "While entering benefit payments, a union clerk swaps the amounts of two members. Everything else is right. The record count, amount total and hash total of member numbers all agree with the source documents. Which measure would BEST find the error?",
+  "opts": [
+   [
+    "逐笔核对会员编号和对应的金额",
+    "Match each member number to its amount",
+    "两个金额互换后，每一个总数都不变，因为总数不看哪个金额属于谁。只有逐笔比较编号与金额，才能发现对应关系错了。",
+    "Swapping two amounts leaves every total unchanged, because totals ignore which amount belongs to whom. Only a line-by-line comparison of number and amount reveals the mismatch."
+   ],
+   [
+    "由另一人再计算一次散列总数",
+    "Have another person recompute the hash total",
+    "散列总数能发现编号录错。这里编号都正确，再算一次结果仍然相符。",
+    "A hash total catches wrong member numbers. The numbers are all correct here, so recomputing gives the same agreement."
+   ],
+   [
+    "在录入前增加金额的限额检查",
+    "Add a limit check on amounts at entry",
+    "限额检查能拦截过大的金额。两个金额都在正常范围内，不会触发。",
+    "A limit check stops amounts that are too large. Both amounts are normal, so nothing would be flagged."
+   ],
+   [
+    "每一步处理后核对逐段总数",
+    "Compare run-to-run totals after each processing step",
+    "逐段总数能发现处理途中丢失或改动的数据。这里在录入时已经出错。",
+    "Run-to-run totals find data lost or altered during processing. This error was made at entry."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 3,
+  "l": 1,
+  "zh": "连锁洗衣店传送一批收款记录。批次单写明 85 条、合计 42,300 元，系统收到 85 条、合计 42,570 元。最可能的情况是什么？",
+  "en": "A laundry chain sends a batch of receipts. The batch slip shows 85 records totaling $42,300. The system received 85 records totaling $42,570. What is the MOST likely situation?",
+  "opts": [
+   [
+    "至少有一笔金额录入错误",
+    "At least one amount was entered incorrectly",
+    "记录数相同而金额总数多出 270 元，说明没有明显的漏传或多传，问题在金额本身。应逐笔与原始单据核对。",
+    "The count agrees but the amount is $270 higher, so records do not seem to be missing or extra. The amounts themselves are wrong and need to be checked against source documents."
+   ],
+   [
+    "有一条记录在传送中丢失",
+    "One record was lost in transmission",
+    "丢失记录会使系统收到的条数少于 85，金额通常也会减少。",
+    "A lost record would leave fewer than 85 in the system, and the total would normally be lower."
+   ],
+   [
+    "有一条记录被重复传送",
+    "One record was sent twice",
+    "重复传送会使条数变成 86，这里的记录数没有改变。",
+    "A repeated record would raise the count to 86. The count here has not changed."
+   ],
+   [
+    "有一名客户的编号录错",
+    "One customer number was entered incorrectly",
+    "编号录错不影响条数和金额，要用编号的散列总数才能发现。",
+    "A wrong customer number changes neither the count nor the amount. A hash total of the numbers would reveal it."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 2,
+  "zh": "连锁影院每晚批量登记会员积分。今晚的 20,000 条记录中，有 14 条会员编号无效，其余都正确。积分错误的影响很小，会员希望次日就能使用。哪种处理办法最合适？",
+  "en": "A cinema chain posts member points in a nightly batch. Tonight 14 of 20,000 records have invalid member numbers, and the rest are correct. Errors in points have little impact, and members expect to use them the next day. Which way of handling the batch is MOST appropriate?",
+  "opts": [
+   [
+    "退回 14 条更正，登记其余记录",
+    "Return the 14 for correction and post the rest",
+    "错误的后果轻微，又能准确找出是哪 14 条。只退回它们，不会耽误其他会员。更正后重新提交时，仍要通过全部校验。",
+    "The consequences are minor and the 14 records are clearly identified. Returning only those avoids delaying other members, and the corrections must pass every check when resubmitted."
+   ],
+   [
+    "拒绝整批，更正后全部重新提交",
+    "Reject the whole batch and resubmit it after correction",
+    "整批拒绝适合错误后果严重或找不出错在哪里的情况，这里会无故耽误近两万名会员。",
+    "Rejecting everything suits serious errors or ones that cannot be located. Here it would delay almost 20,000 members for no good reason."
+   ],
+   [
+    "挂起整批，等 14 条查清后放行",
+    "Hold the whole batch until the 14 are explained",
+    "挂起适合付款等不能出错的批次。积分影响很小，不值得让全部记录等候。",
+    "Holding a batch suits payments and other work that cannot be wrong. Points have little impact and do not justify making everything wait."
+   ],
+   [
+    "接收整批，由会员自行发现错误",
+    "Accept the whole batch and let members find the errors",
+    "无效编号的积分无法记到正确的会员名下，也没有人负责更正。",
+    "Points with invalid numbers cannot reach the right members, and nobody would be responsible for correcting them."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 3,
+  "zh": "基金公司的赎回付款批次共 3,200 笔，系统收到的总额比批次单多 30 元，记录数相符。运营经理认为差额太小，想先付款再查。最合适的做法是什么？",
+  "en": "A fund company's redemption payment batch has 3,200 items. The system total is $30 higher than the batch slip, and the count agrees. The operations manager thinks the difference is trivial and wants to pay first and investigate later. What is the MOST appropriate action?",
+  "opts": [
+   [
+    "挂起整批，查清差额后再付款",
+    "Hold the batch and pay once the difference is explained",
+    "30 元只是净差，可能是几笔较大的多付和少付互相抵消后的结果。付款很难追回，应先查清再放行。",
+    "The $30 is only a net figure and may hide larger overpayments and underpayments that offset each other. Payments are hard to recover, so the cause comes before release."
+   ],
+   [
+    "按时付款，因为差额远低于重要性水平",
+    "Pay on time because the difference is far below materiality",
+    "重要性水平用来判断报表的错报。小额净差不能说明每笔付款都对。",
+    "Materiality is used to judge misstatements in reports. A small net difference does not show that every payment is right."
+   ],
+   [
+    "按时付款，在下一批中调整 30 元",
+    "Pay on time and adjust $30 in the next batch",
+    "这样能使账面相符，但没有找出哪一笔出错，收款人仍可能收到错误的金额。",
+    "The books would balance, but the faulty item stays unidentified and an investor may still receive the wrong amount."
+   ],
+   [
+    "修改批次单的总额，使两边一致后付款",
+    "Change the total on the batch slip to match and then pay",
+    "批次单是独立的核对依据。改掉它，等于取消了这项控制。",
+    "The batch slip is the independent figure used for checking. Altering it removes the control."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 5,
+  "l": 2,
+  "zh": "自来水公司每月生成账单。系统接收 48,200 条读数，计价后有 48,200 条，合并多表用户后得到 47,950 条，开出 47,930 张账单。合并规则应减少 250 条。逐段核对最能说明什么？",
+  "en": "A water company produces monthly bills. The system receives 48,200 readings, has 48,200 after pricing and 47,950 after combining customers with several meters, and prints 47,930 bills. The combining rule should remove 250 records. What do the run-to-run figures BEST show?",
+  "opts": [
+   [
+    "开单步骤少了 20 张账单",
+    "The billing step is short by 20 bills",
+    "合并减少 250 条符合规则，48,200 − 250 = 47,950。开单后只有 47,930 张，少了 20 张，应从开单这一步查起。",
+    "The drop of 250 in combining follows the rule, since 48,200 − 250 = 47,950. Only 47,930 bills came out, so 20 are missing and the search starts at the billing step."
+   ],
+   [
+    "合并步骤丢失了 250 条读数",
+    "The combining step lost 250 readings",
+    "这 250 条是按规则合并的，属于预期的变化，不是丢失。",
+    "These 250 were combined under the rule. The change was expected and nothing was lost."
+   ],
+   [
+    "接收时漏收了 270 条读数",
+    "Receipt missed 270 readings",
+    "270 是首尾两个数字之差，把合并和开单混在一起，也没有显示接收有误。",
+    "The figure 270 is the gap between the first and last numbers. It mixes combining with billing and shows no fault in receipt."
+   ],
+   [
+    "各步骤的数量全部符合预期",
+    "The counts at every step are as expected",
+    "前三个数字符合预期，但开单前后相差 20，仍须解释。",
+    "The first three counts are as expected, but the difference of 20 at billing still needs an explanation."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 5,
+  "l": 2,
+  "zh": "报关公司的系统每天准确列出逾期未申报的货物。报告打印后归档，没有记录显示有人处理，上月有 9 票货物因此被罚款。这项控制的主要问题是什么？",
+  "en": "A customs broker's system correctly lists overdue declarations every day. The report is printed and filed, with no sign that anyone acted on it. Last month nine shipments were fined as a result. What is the MAIN weakness in this control?",
+  "opts": [
+   [
+    "没有指定的人跟进报告所列的异常",
+    "No named person follows up reported items",
+    "例外报告只能指出异常，要有人处理并记录结果才算控制。系统识别准确，罚款是因为没有人采取行动。",
+    "An exception report only points out problems. It becomes a control when someone acts and records the outcome. The system identified the items correctly, and the fines arose because nobody responded."
+   ],
+   [
+    "系统识别逾期货物的规则不够准确",
+    "The rules for identifying overdue items are inaccurate",
+    "报告已准确列出逾期货物，识别规则没有问题。",
+    "The report listed the overdue shipments correctly, so the rules are working."
+   ],
+   [
+    "报告打印后没有限制可查阅的人员",
+    "Access to the printed report is not restricted",
+    "限制查阅能保护敏感信息，与货物逾期被罚没有直接关系。",
+    "Restricting access protects sensitive information but is not directly related to the fines."
+   ],
+   [
+    "报告的生成次数应由每天改为每小时",
+    "The report should run hourly instead of daily",
+    "每天的报告都没有人看，增加次数只会产生更多没有处理的报告。",
+    "Nobody acts on the daily report. Running it more often would only add to the pile of ignored reports."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 6,
+  "l": 3,
+  "zh": "租车公司的系统自动限制每日最高租价。审计师在三月测试了各种车型，每种一笔，全部正确。要据此对全年下结论，还最需要什么证据？",
+  "en": "A car rental company's system automatically caps the daily rate. In March the auditor tested one rental of each car type, and all were correct. What further evidence is MOST needed to support a conclusion for the whole year?",
+  "opts": [
+   [
+    "全年程序变更和权限管理的测试结果",
+    "Results of testing change and access management for the year",
+    "自动控制对相同情况给出相同结果，前提是程序和参数没有被擅自改动。测试证明变更和权限管理全年有效，三月的结果才能推到全年。",
+    "An automated control gives the same result for the same conditions only while its program and settings stay as approved. If tests show that change and access management worked all year, the March result can stand for the whole period."
+   ],
+   [
+    "每个月各抽数十笔租约的测试结果",
+    "Results of testing dozens of rentals from every month",
+    "这种做法适合人工控制。自动控制在程序不变时重复给出同样的结果，加大样本用处不大。",
+    "This suits a manual control. An automated one repeats the same result while the program is unchanged, so a larger sample adds little."
+   ],
+   [
+    "系统管理员对程序没有改动的书面确认",
+    "Written confirmation from the administrator that nothing changed",
+    "书面确认仍是被审计方的陈述，可靠性不如变更记录和权限日志。",
+    "The administrator's word is only a representation and is less reliable than change records and access logs."
+   ],
+   [
+    "全年没有收到租价投诉的客服记录",
+    "Service records showing no rate complaints all year",
+    "没有投诉可作参考，但顾客未必知道租价上限，错误可能没有人发现。",
+    "A lack of complaints is of some interest, but customers may not know the cap, so errors could go unnoticed."
+   ]
+  ],
+  "refs": [
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 6,
+  "l": 2,
+  "zh": "酒店集团的 AI 客服可以直接发放补偿券。提示词写明每次不超过 200 元，但测试人员用一段话就诱使它发出 3,000 元。哪项控制最能防止这种情况？",
+  "en": "A hotel group's AI service agent can issue compensation vouchers. Its prompt sets a limit of $200 each, yet a tester talked it into issuing $3,000. Which control would BEST prevent this?",
+  "opts": [
+   [
+    "由模型以外的程序执行金额上限",
+    "Enforce the limit in a program outside the model",
+    "提示词只是给模型的说明，可以被用户的输入推翻。把上限放在普通程序中，无论模型作出什么决定，超额的券都发不出去。",
+    "A prompt is only guidance to the model and can be overridden by what a user types. With the limit in an ordinary program, an oversized voucher cannot be issued whatever the model decides."
+   ],
+   [
+    "在提示词中加入更严厉的措辞",
+    "Use stronger wording in the prompt",
+    "更清楚的提示词可以减少误发，但仍可能被新的说法绕过。",
+    "A clearer prompt may cut mistakes, but a new form of words could still get around it."
+   ],
+   [
+    "用更多客服对话重新训练模型",
+    "Retrain the model on more service conversations",
+    "更多数据可能改善回答质量，不能保证模型每次都遵守上限。",
+    "More data may improve the answers but cannot guarantee that the model respects the limit every time."
+   ],
+   [
+    "每周抽查客服对话和发券记录",
+    "Review a sample of chats and vouchers each week",
+    "抽查能发现已发出的超额券，但损失已经发生，属于事后检查。",
+    "A weekly review finds oversized vouchers after they have been issued, when the loss has already occurred."
+   ]
+  ],
+  "refs": [
+   "AI_GOV"
+  ]
+ }
 ]

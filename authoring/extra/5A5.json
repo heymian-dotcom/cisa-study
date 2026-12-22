@@ -117,13 +117,13 @@
   "en": "A corporate legal department writes new legal opinions every day. They have no fixed format or number, and there is no time to register each one. Which method is MOST suitable for DLP to recognize them?",
   "opts": [
    [
-    "用过往意见书训练的机器学习分类",
+    "用以往意见书训练的机器学习分类",
     "Machine learning classification trained on past opinions",
     "机器学习从样本归纳这类文件的特征，刚写好的意见书也有机会认出，但要持续测试和调校。文件指纹只认得已经登记的文件，每天新写的都会漏掉。",
     "Machine learning picks up the features of this kind of document from samples, so it can recognize an opinion written today, although it needs continued testing. Fingerprints recognize only registered documents and would miss each day's new work."
    ],
    [
-    "登记过往意见书后作文件指纹比对",
+    "登记以往意见书后作文件指纹比对",
     "Fingerprint comparison against registered past opinions",
     "文件指纹适合定稿的合同和设计图。新写的意见书与旧文件内容不同，比对不上。",
     "Fingerprints suit finalized contracts and drawings. A newly written opinion differs from the old ones and would not match."
@@ -161,7 +161,7 @@
    [
     "先行阻断，由主管逐封查看后放行",
     "Block each one until a manager has reviewed it",
-    "阻断适合准确度高、后果严重的外传。这里几乎全是正常邮件，逐封审批会令业务受阻。",
+    "阻断适合准确度高、后果严重的外传。这里几乎全是正常邮件，逐封审批会使业务受阻。",
     "Blocking suits rules that are accurate and leaks that are severe. Almost all of these emails are legitimate, so reviewing each one would obstruct the business."
    ],
    [
@@ -243,7 +243,7 @@
     "Alerts are bound to fall, but nothing would show whether the drop came from false alarms or real leaks. Protection would also be weaker for that month."
    ],
    [
-    "建议增加分析员，使每宗告警都能及时处理",
+    "建议增加分析员，使每条告警都能及时处理",
     "Recommend more analysts so that every alert is handled on time",
     "人手不足时，这项建议有用。误报数字是否可靠还不清楚，现在谈增加人手为时过早。",
     "This is useful when staffing is short. It is too early to suggest it while the reliability of the figure is unknown."
@@ -257,13 +257,13 @@
   "o": "d",
   "d": 6,
   "l": 3,
-  "zh": "一家快餐集团启用 DLP 时告知员工，记录只用来防止资料外泄。人力资源部现在想取用这些记录，评核员工每天的工作效率。最适当的回应是什么？",
+  "zh": "一家快餐集团启用 DLP 时告知员工，记录只用来防止数据泄露。人力资源部现在想取用这些记录，考核员工每天的工作效率。最适当的回应是什么？",
   "en": "When a fast-food group introduced DLP, it told employees that the records would be used only to prevent data leaks. Human resources now wants the records to rate each employee's daily productivity. What is the MOST appropriate response?",
   "opts": [
    [
     "暂不提供，先由法务评估新用途并告知员工",
     "Hold the request until legal has assessed the new purpose and staff are informed",
-    "记录是为防外泄而收集的，拿来评核效率属于另一个目的，要重新确认依据和必要性，并让员工知道。主管批准只解决内部授权，不能代替这两步。",
+    "记录是为防外泄而收集的，拿来考核效率属于另一个目的，要重新确认依据和必要性，并让员工知道。主管批准只解决内部授权，不能代替这两步。",
     "The records were collected to prevent leaks. Rating productivity is a different purpose, so its legal basis and necessity must be examined and staff must be told. A manager's approval settles internal authority only and does not replace those steps."
    ],
    [
@@ -275,7 +275,7 @@
    [
     "删去邮件正文，只提供发送的时间和次数",
     "Remove the message text and provide only times and counts",
-    "减少内容能降低隐私影响，但时间和次数仍会用来评核个人，用途依然超出告知的范围。",
+    "减少内容能降低隐私影响，但时间和次数仍会用来考核个人，用途依然超出告知的范围。",
     "Less content means less intrusion, but the times and counts would still be used to judge individuals, which goes beyond what staff were told."
    ],
    [

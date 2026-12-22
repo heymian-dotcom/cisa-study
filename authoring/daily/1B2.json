@@ -63,7 +63,7 @@
 [
 "把复核控制从审计范围中剔除",
 "Remove the review control from the audit scope",
-"控制失效正是需要报告的问题，移出范围会令风险得不到说明。",
+"控制失效正是需要报告的问题，移出范围会让风险得不到说明。",
 "The failed control is the very issue to report. Taking it out of scope would leave the risk unexplained."
 ]
 ],
@@ -220,19 +220,19 @@
 "o": "c",
 "d": 3,
 "l": 3,
-"zh": "银行怀疑可能有员工伪造小额转账指令，只要出现一宗就要立案调查。预计发生率极低，应选哪种抽样？",
+"zh": "银行怀疑可能有员工伪造小额转账指令，只要出现一起就要立案调查。预计发生率极低，应选哪种抽样？",
 "en": "A bank suspects that staff may have forged small transfer orders. A single case would trigger an investigation, and the expected rate is very low. Which sampling approach fits best?",
 "opts": [
 [
 "发现抽样",
 "Discovery sampling",
-"发现抽样按预期发生率极低来设计，目的是在给定把握下至少找到一宗，适合舞弊这类关键例外。",
+"发现抽样按预期发生率极低来设计，目的是在给定把握下至少找到一例，适合舞弊这类关键例外。",
 "Discovery sampling is designed for very low expected rates and aims to find at least one instance at a given confidence, which suits critical exceptions such as fraud."
 ],
 [
 "停走抽样",
 "Stop-or-go sampling",
-"停走抽样用于例外很少时尽早结束控制测试，目的是省样本，不是找出单一关键个案。",
+"停走抽样用于例外很少时尽早结束控制测试，目的是省样本，不是找出某一例关键的例外。",
 "Stop-or-go sampling ends a test of controls early when few errors are expected. It saves effort and is not aimed at finding one critical case."
 ],
 [
@@ -244,7 +244,7 @@
 [
 "分层抽样",
 "Stratified sampling",
-"分层能减少组内差异，提高估计的准确度，但本身不是为寻找罕见个案而设。",
+"分层能减少组内差异，提高估计的准确度，但本身不是为寻找罕见的例外而设。",
 "Stratification reduces variation within groups and improves precision, but it is not designed for finding rare cases."
 ]
 ],
@@ -268,7 +268,7 @@
 [
 "减少，因为可接受的偏差变少",
 "It decreases because fewer deviations are accepted",
-"方向相反。放宽容忍度才会令样本减少，收紧容忍度要求更充分的证据。",
+"方向相反。放宽容忍度才会让样本减少，收紧容忍度要求更充分的证据。",
 "The direction is reversed. Relaxing the tolerable rate reduces the sample, while tightening it demands more evidence."
 ],
 [
@@ -316,7 +316,7 @@
 [
 "减少样本，因为去年结果令人满意",
 "Reduce it because last year's result was good",
-"去年的结果不能抵消今年人员变动带来的风险，应按现时情况规划。",
+"去年的结果不能抵消今年人员变动带来的风险，应按目前的情况规划。",
 "Last year's result does not offset the risk from this year's staff changes. Planning should reflect current conditions."
 ]
 ],
@@ -329,11 +329,11 @@
 "d": 5,
 "l": 2,
 "zh": "督导复核底稿时发现，审计师把三张没有批准的访问申请记为合格。哪项措施最能降低这类风险？",
-"en": "A supervisor reviewing workpapers finds that an auditor recorded three unapproved access requests as compliant. Which measure BEST reduces this type of risk?",
+"en": "A supervisor reviewing working papers finds that an auditor recorded three unapproved access requests as compliant. Which measure BEST reduces this type of risk?",
 "opts": [
 [
 "加强审计师培训和底稿复核",
-"Strengthen auditor training and workpaper review",
+"Strengthen auditor training and working paper review",
 "审计师看到例外却没有认出，属于非抽样风险，要靠提高能力和督导质量来降低。",
 "The auditor saw the exceptions and failed to recognize them. That is nonsampling risk, which better skills and supervision reduce."
 ],
@@ -371,7 +371,7 @@
 [
 "抽样风险",
 "Sampling risk",
-"样本碰巧没有包含例外，令结论与检查全部项目的结果不同，这就是抽样风险。",
+"样本碰巧没有包含例外，使结论与检查全部项目的结果不同，这就是抽样风险。",
 "The sample happened to contain no exceptions, so the conclusion differed from that of a full review. This is sampling risk."
 ],
 [
@@ -423,7 +423,7 @@
 "This treats the count of 4 as a percentage and does not divide it by the sample of 50."
 ],
 [
-"12.5%，直接与容忍度作出比较",
+"12.5%，直接与可容忍偏差率比较",
 "12.5%, compared directly with the tolerable rate",
 "12.5 是 50 除以 4 的结果，分子和分母颠倒了，也没有考虑抽样误差。",
 "The figure 12.5 comes from dividing 50 by 4, which inverts the ratio, and sampling error is ignored."
@@ -455,7 +455,7 @@
 [
 "把三张例外剔除后再计算比率",
 "Exclude the three exceptions and recalculate the rate",
-"剔除例外会令结果失真。即使原因特殊，也要记录并评价。",
+"剔除例外会让结果失真。即使原因特殊，也要记录并评价。",
 "Excluding exceptions distorts the result. Even unusual ones must be documented and evaluated."
 ],
 [

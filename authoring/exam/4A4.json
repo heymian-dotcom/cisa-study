@@ -4,18 +4,18 @@
 "en":"A tax agency sends a refund file to a bank every day, and the bank then posts each refund. The auditor wants to confirm that every refund last quarter was posted correctly. Which evidence is STRONGEST?",
 "opts":[
 ["发出明细与入账明细的独立核对","An independent comparison of refunds sent with refunds posted","逐笔比较来源与最终入账，才能发现账号无效、金额不符或没有入账的退税。其他证据都停在文件到达这一步，没有触及入账结果。","Comparing the source with final postings item by item reveals refunds with invalid accounts, wrong amounts or no posting at all. The other evidence stops at the arrival of the file and never reaches the posting."],
-["两边文件哈希值完全相同的记录","Records showing identical file hashes on both sides","哈希值相同说明文件在传送中没有改动，不能说明银行其后怎样处理每一笔。","Matching hashes show that the file was not altered on the way. They do not show what the bank then did with each refund."],
+["两边文件哈希值完全相同的记录","Records showing identical file hashes on both sides","哈希值相同说明文件在传送中没有改动，不能说明银行之后怎样处理每一笔。","Matching hashes show that the file was not altered on the way. They do not show what the bank then did with each refund."],
 ["银行对每个文件发回的确认记录","The acknowledgments the bank returned for each file","确认说明文件已收到且格式可读，个别退税仍可能在入账时被拒绝。","An acknowledgment shows that the file arrived and could be read. Individual refunds could still be rejected at posting."],
-["传送软件整个季度没有报错的日志","Transfer software logs with no errors for the whole quarter","日志说明文件都顺利送出。入账是其后的另一步，出了问题也不会写在这里。","The logs show that every file was sent smoothly. Posting is a later step, and its problems would not appear here."]
+["传送软件整个季度没有报错的日志","Transfer software logs with no errors for the whole quarter","日志说明文件都顺利送出。入账是之后的另一步，出了问题也不会写在这里。","The logs show that every file was sent smoothly. Posting is a later step, and its problems would not appear here."]
 ],"refs":["ITAF1205","COBIT"]},
 {"f":"A","o":"b","d":2,"l":2,
-"zh":"渡轮公司的付款系统恢复后，付款编号从 1 重新开始。银行按编号识别重复请求。其后 210 笔新付款都收到“已处理”的回复，供应商却说没有收到钱。最可能的原因是什么？",
+"zh":"轮渡公司的付款系统恢复后，付款编号从 1 重新开始。银行按编号识别重复请求。此后 210 笔新付款都收到“已处理”的回复，供应商却说没有收到钱。最可能的原因是什么？",
 "en":"After a ferry company restored its payment system, payment numbers started again from 1. The bank uses the number to recognize repeated requests. Since then, 210 new payments have been answered with “already processed,” yet suppliers say no money arrived. What is the MOST likely cause?",
 "opts":[
 ["新付款与从前的付款用了相同编号","New payments carried the same numbers as earlier ones","银行见到处理过的编号，便当成重发，只返回从前的结果，不会再付款。唯一编号不但在重发时要保持不变，新付款也不能重用旧编号。","The bank treats a number it has seen before as a resend and simply returns the earlier result without paying. A unique number must stay the same when a payment is resent and must never be reused for a new one."],
 ["付款请求超时后没有重新发送","Requests that timed out were not sent again","没有重发的请求不会得到“已处理”的回复，这种情况应当是没有回应。","A request that was never resent would get no reply at all, not a message that it was processed."],
 ["供应商的银行账号已经失效","The suppliers' bank accounts were no longer valid","账号无效时，银行会拒绝并说明原因，也不会恰好从系统恢复后才开始。","The bank would reject an invalid account and give the reason. The problem would not begin exactly when the system was restored."],
-["银行两次导入同一个付款文件","The bank imported the same payment file twice","重复导入会造成多付，或被编号检查拦下，不会令供应商收不到钱。","A second import would cause overpayment or be stopped by the number check. It would not leave suppliers unpaid."]
+["银行两次导入同一个付款文件","The bank imported the same payment file twice","重复导入会造成多付，或被编号检查拦下，不会使供应商收不到钱。","A second import would cause overpayment or be stopped by the number check. It would not leave suppliers unpaid."]
 ],"refs":["COBIT"]},
 {"f":"A","o":"c","d":5,"l":2,
 "zh":"制药实验室经加密通道向监管机构传送受试者的检验结果。导入一旦失败，系统会把原文件附在邮件里，发给 20 人的支持组。最应优先改善什么？",
@@ -33,7 +33,7 @@
 ["约定变更须事先通知并共同重测","Agree on advance notice and joint retesting of changes","双方对同一字段的理解不同，各自测试看不出来。伙伴之间要约定，任何一方变更前先通知，再用真实订单从下单测到对方发货，单位错误便会显现。","The two sides read the same field differently, which separate tests cannot show. Partners should agree that either side gives notice before a change and that real orders are then tested from entry to shipment, which would expose the wrong unit."],
 ["为每个订单文件附上哈希值核对","Attach a cryptographic hash to each order file","哈希值能发现传送途中的改动。这里文件没有改动，只是对方读法不同。","A hash reveals changes made in transit. Here the file was unchanged and simply read differently."],
 ["由供应商核对订单笔数和总数量","Have the supplier check order counts and total quantity","核对总数能发现漏传或改动。数字本身相同，单位不同时照样相符。","Totals reveal missing or altered records. The numbers are the same, so they agree even when the unit differs."],
-["改用即时接口逐张传送每份订单","Send each order individually through a real-time interface","即时接口可以加快传送，数量的单位仍要双方约定，读错的结果一样。","A real-time interface speeds up delivery. The unit still has to be agreed, and the misreading would be the same."]
+["改用实时接口逐张传送每份订单","Send each order individually through a real-time interface","实时接口可以加快传送，数量的单位仍要双方约定，读错的结果一样。","A real-time interface speeds up delivery. The unit still has to be agreed, and the misreading would be the same."]
 ],"refs":["SDLC"]},
 {"f":"B","o":"c","d":4,"l":3,
 "zh":"物业公司的租户应用采用双重验证登录。审计师发现，服务器会把整栋楼的租户数据发到手机，再由应用只显示本人的部分。哪项改进最有效？",
@@ -45,10 +45,10 @@
 ["在登录时再增加一种身份验证","Add one more form of verification at sign-in","身份验证确认登录的是谁。问题出在登录之后，合法租户收到了过多数据。","Verification confirms who is signing in. The problem comes afterward, when a legitimate tenant receives too much data."]
 ],"refs":["OWASP","PRIVACY"]},
 {"f":"B","o":"a","d":1,"l":2,
-"zh":"证券交易所每天收市后要把约 300 万条成交记录交给监管机构，对方次日早上才使用。双方都要能核对数量和金额。哪种传送方式最合适？",
+"zh":"证券交易所每天收盘后要把约 300 万条成交记录交给监管机构，对方次日早上才使用。双方都要能核对数量和金额。哪种传送方式最合适？",
 "en":"After each market close, a stock exchange must give a regulator about 3 million trade records, which the regulator uses the next morning. Both sides need to check counts and amounts. Which transfer method is MOST suitable?",
 "opts":[
-["收市后传送一个附核对总数的文件","One file after the close with control totals","数据量大、每天一次、次日才用，正适合文件传送，附上笔数和金额总数便可整批核对。即时接口的速度在这里没有用处，反而增加请求负担。","Large volume, once a day and next-morning use all favor a file transfer, and counts and totals let the whole batch be checked. The speed of a real-time interface adds nothing here and brings a heavy load of requests."],
+["收盘后传送一个附核对总数的文件","One file after the close with control totals","数据量大、每天一次、次日才用，正适合文件传送，附上笔数和金额总数便可整批核对。实时接口的速度在这里没有用处，反而增加请求负担。","Large volume, once a day and next-morning use all favor a file transfer, and counts and totals let the whole batch be checked. The speed of a real-time interface adds nothing here and brings a heavy load of requests."],
 ["每笔成交后调用一次监管机构的接口","A call to the regulator's interface after every trade","逐笔调用适合对方需要马上知道结果的情况。300 万次请求会加重双方负担，也较难整批核对。","A call per trade suits a receiver that needs results at once. Three million requests burden both sides and make batch checking harder."],
 ["让监管机构直接查询交易数据库","Direct access for the regulator to the trading database","直接查询可以省去传送，但会扩大核心系统的访问范围，也可能拖慢交易处理。","Direct queries avoid a transfer, but they open the core system to more users and could slow trading."],
 ["由员工导出表格，再分批人工上传","Spreadsheets exported by staff and uploaded in parts","人工处理适合偶尔的小量数据。每天 300 万条很容易漏传或传错版本，中途也可能被改动。","Manual handling suits small, occasional transfers. With 3 million records a day, parts are easily missed, duplicated or altered."]
@@ -59,7 +59,7 @@
 "opts":[
 ["在课程系统录入时强制填写代码","Make the code mandatory at entry in the course system","更正和重送做得及时，问题在于同一个错误不断产生。在来源录入时就要求填写代码，错误便不会进入接口，比加快处理更能解决根本原因。","Corrections are prompt, but the same error keeps being created. Requiring the code at entry stops it from reaching the interface, which addresses the cause better than faster handling."],
 ["放宽财务系统对课程代码的校验","Relax the course code check in the finance system","放宽校验后记录可以入账，但收入会归不到正确的课程，错误只是转移到总账。","The records would then post, but revenue could not be matched to the right course. The error would simply move into the ledger."],
-["由财务部在暂记文件中补上代码","Have finance fill in the code in the suspense file","由接收方补填会令两边数据不一致，财务部也未必知道正确的课程。","Edits by the receiver leave the two systems different, and finance may not know the right course."],
+["由财务部在暂记文件中补上代码","Have finance fill in the code in the suspense file","由接收方补填会使两边数据不一致，财务部也未必知道正确的课程。","Edits by the receiver leave the two systems different, and finance may not know the right course."],
 ["安排更多人手处理被拒绝的记录","Assign more staff to handle rejected records","现有人手当天便能处理完，增加人手不会减少每天出现的错误。","Current staff already clear the rejections the same day. More people would not reduce the number of errors."]
 ],"refs":["COBIT"]},
 {"f":"C","o":"b","d":5,"l":3,
@@ -67,7 +67,7 @@
 "en":"A sports league sends its bank a compressed package containing a file of player bonuses and the file's cryptographic hash. The bank recalculates the hash and it matches, yet amounts are later proved to have been altered in transit. What is the BEST explanation?",
 "opts":[
 ["改动者把文件和哈希值一并换掉","The attacker replaced both the file and the hash","哈希值与文件放在一起，截取的人改完文件便能重算一个新的哈希值，银行核对时自然相符。应经另一途径传送哈希值，或加上数字签名。","With the hash packed beside the file, anyone who intercepts the package can alter the file and calculate a new hash, so the check passes. The hash should travel by another route or be protected by a digital signature."],
-["哈希值只反映笔数，不反映金额","The hash reflects the record count but not amounts","哈希值按整个文件的内容计算，任何一个金额改变都会令结果不同。只反映笔数的是记录数。","A cryptographic hash is calculated from the entire file, so any changed amount gives a different result. A record count is what reflects only the number of records."],
+["哈希值只反映笔数，不反映金额","The hash reflects the record count but not amounts","哈希值按整个文件的内容计算，任何一个金额改变都会使结果不同。只反映笔数的是记录数。","A cryptographic hash is calculated from the entire file, so any changed amount gives a different result. A record count is what reflects only the number of records."],
 ["压缩文件时哈希值没有同时更新","The hash was not updated when the file was compressed","哈希值若没有更新，核对结果应当是不相符，与银行所见的情况相反。","An outdated hash would cause a mismatch, which is the opposite of what the bank saw."],
 ["银行入账以后才有人更改了金额","Amounts were changed after the bank had posted them","入账后改动属于银行内部控制问题，但事后已证实改动发生在传送途中。","A change after posting would be a control issue inside the bank, but it is established that the alteration happened in transit."]
 ],"refs":["CRYPTO"]},

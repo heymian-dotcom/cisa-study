@@ -77,7 +77,7 @@
   "d": 3,
   "l": 2,
   "zh": "两家厂商推销面部识别门禁。一家只公布严格设置下的误识率，另一家只公布宽松设置下的误拒率。要比较两台设备的整体准确度，最应索取什么数据？",
-  "en": "Two vendors offer facial recognition door systems. One quotes only the false acceptance rate at a strict setting, and the other quotes only the false rejection rate at a loose setting. Which data should the buyer request to compare overall accuracy?",
+  "en": "Two vendors offer facial recognition door systems. One quotes only the false acceptance rate at a strict setting, and the other quotes only the false rejection rate at a loose setting. Which data is MOST important for the buyer to request in order to compare overall accuracy?",
   "opts": [
    [
     "两台设备各自的相等错误率",
@@ -124,13 +124,13 @@
    [
     "维持现有设置，由职员逐一核对被拒者",
     "Keep the setting and have staff check each refused visitor by hand",
-    "人工核对适合药品库这类高风险地点。这里被拒的人很多，逐一核对会令队伍更长。",
+    "人工核对适合药品库这类高风险地点。这里被拒的人很多，逐一核对会使队伍更长。",
     "A manual check suits high-risk places such as a drug store. With so many visitors refused, checking each one would lengthen the line."
    ],
    [
     "进一步收紧设置，把误识率降到最低",
     "Tighten the setting further to bring false acceptance to a minimum",
-    "收紧会令更多真正的持票人被拒，为了省下几张门票，排队会更久。",
+    "收紧会使更多真正的持票人被拒，为了省下几张门票，排队会更久。",
     "A tighter setting would refuse even more genuine holders and lengthen the wait, all to save a few tickets."
    ],
    [
@@ -283,7 +283,7 @@
    [
     "只让两名最资深的工程师继续使用账户",
     "Let only the two most senior engineers keep using the account",
-    "人数减少可以降低滥用的机会，但两个人共用，仍无法证明某次操作是哪一位做的。",
+    "人数减少可以降低滥用的可能，但两个人共用，仍无法证明某次操作是哪一位做的。",
     "Fewer users mean fewer chances of misuse. With two people sharing, it still cannot be shown which one took an action."
    ]
   ],

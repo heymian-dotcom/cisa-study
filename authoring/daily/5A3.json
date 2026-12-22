@@ -58,7 +58,7 @@
     "经销商员工另设一套平台专用密码",
     "Dealership staff create separate passwords for the platform",
     "另设密码会失去统一登录。员工离职时还要在平台单独停用，更容易遗漏。",
-    "Separate passwords give up the single login, and each leaver would have to be disabled on the platform as well, which is easily missed."
+    "Separate passwords give up the single login, and access for each departing employee would have to be shut off on the platform as well, which is easily missed."
    ],
    [
     "经销商每年提供一次在职员工名单",
@@ -119,7 +119,7 @@
    [
     "改用与真网站绑定的通行密钥",
     "Switch to passkeys tied to the genuine site",
-    "通行密钥只对登记过的真网站有效，假网站拿不到可用的凭证。一次性验证码由人手输入，仍会被转交给攻击者。",
+    "通行密钥只对登记过的真网站有效，假网站拿不到可用的凭证。一次性验证码由人手工输入，仍会被转交给攻击者。",
     "A passkey works only with the genuine site where it was registered, so a fake site gets nothing usable. One-time codes are typed by hand and can still be passed on to an attacker."
    ],
    [
@@ -192,14 +192,14 @@
    [
     "保持严格设定，由专人核验被拒的员工",
     "Keep the strict setting and have a person verify refused staff",
-    "放宽会令误识率上升，外人更容易进入麻醉药库，后果比排队严重。由专人核验被拒的员工，可以减少误拒带来的不便。",
-    "A looser setting raises false acceptance and makes it easier for outsiders to reach narcotics, which is worse than a queue. Having someone verify refused staff reduces the inconvenience."
+    "放宽会使误识率上升，外人更容易进入麻醉药库，后果比排队严重。由专人核验被拒的员工，可以减少误拒带来的不便。",
+    "A looser setting raises false acceptance and makes it easier for outsiders to reach narcotics, which is worse than a line at the door. Having someone verify refused staff reduces the inconvenience."
    ],
    [
     "放宽设定，直到员工几乎不会被拒绝",
     "Loosen the setting until staff are almost never refused",
     "这适合食堂等低风险地点。麻醉药库应先压低误识率。",
-    "This would suit a low-risk place such as a canteen. At a narcotics storeroom, false acceptance must be kept low first."
+    "This would suit a low-risk place such as a cafeteria. At a narcotics storeroom, false acceptance must be kept low first."
    ],
    [
     "改用刷卡进入，不再使用指纹设备",
@@ -300,9 +300,9 @@
   "opts": [
    [
     "通知本人解雇的同时",
-    "At the moment the dismissal is announced",
+    "When the administrator is told of the dismissal",
     "管理员权限大，得知被解雇后可能删除或带走数据。同时停用可以不留空档，也不会提早泄露消息。",
-    "An administrator has wide access and might delete or take data on hearing the news. Disabling the accounts at that moment leaves no gap and does not give the news away early."
+    "An administrator has wide access and might delete or take data on hearing the news. Disabling the accounts at that same moment leaves no gap and does not give the news away early."
    ],
    [
     "完成全部工作交接之后",
@@ -416,13 +416,13 @@
    [
     "安全部门每个月才复核一次操作日志",
     "The security team reviews the logs only once a month",
-    "间隔较长，会令异常较晚才被发现，特权操作宜更常复核。日志只要没有被改动，仍查得到是谁做的。",
+    "间隔较长，异常会较晚才被发现，特权操作应当更常复核。日志只要没有被改动，仍查得到是谁做的。",
     "A long interval delays detection, and privileged actions deserve more frequent review. As long as the logs are intact, the person responsible can still be found."
    ],
    [
     "多因素认证只在登录的时候验证一次",
     "Multifactor authentication is checked only at login",
-    "高风险操作可以要求重新认证，减少会话被人接管的机会。这是加强保护的措施，影响不及日志可以改动。",
+    "高风险操作可以要求重新认证，降低会话被人接管的可能。这是加强保护的措施，影响不及日志可以改动。",
     "Asking again before high-risk actions would reduce the chance of a hijacked session. This would strengthen protection but matters less than logs that can be altered."
    ],
    [

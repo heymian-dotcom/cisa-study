@@ -128,7 +128,7 @@
     "This is useful when identity is in doubt. Here the device has changed, and the computer stays unprotected after the same person verifies again."
    ],
    [
-    "维持会话，直到员工登出后再作核实",
+    "维持会话，直到员工退出后再作核实",
     "Keep the session open and verify again after sign-out",
     "这是一次登录、长期信任的旧做法。电脑可能在余下时间中毒，恶意程序会借这个会话进入理赔系统。",
     "This is the older habit of trusting a user after one sign-in. The computer could be infected meanwhile, and malware could use the open session to reach the claims system."
@@ -172,7 +172,7 @@
    [
     "暂时不准接入，等对方网络完成评估再开放",
     "Refuse access until the other network has been fully assessed",
-    "这样风险最低，却令店铺在评估期间无法订货。已有办法把风险控制在可接受的范围，就不必停下业务。",
+    "这样风险最低，却使店铺在评估期间无法订货。已有办法把风险控制在可接受的范围，就不必停下业务。",
     "This carries the least risk but leaves the shops unable to order during the assessment. There is a way to keep the risk acceptable without stopping the business."
    ]
   ],

@@ -3,8 +3,8 @@
   "o": "a",
   "d": 1,
   "l": 3,
-  "zh": "一所大学的实体校园卡项目已花 600 万元，还要 300 万元才能完成。校方刚决定改用手机身份证明，新卡只会使用一年，预计收益 100 万元。指导委员会应怎样决定？",
-  "en": "A university has spent $6 million on a physical campus card project and needs another $3 million to finish it. It has just decided to move to mobile ID, so the cards would be used for only one year, with expected benefits of $1 million. What should the steering committee decide?",
+  "zh": "一所大学的校园卡项目已花 600 万元，还要 300 万元才能完成。多数商户最近决定不再接受这种卡，完成后的收益预计只剩 100 万元。指导委员会应怎样决定？",
+  "en": "A university has spent $6 million on a campus card project and needs another $3 million to finish it. Most merchants have recently decided not to accept the card, so the benefits expected after completion are down to $1 million. What should the steering committee decide?",
   "opts": [
    [
     "停止项目，因为后续投入高于收益",
@@ -21,14 +21,14 @@
    [
     "继续项目，但更换经理以控制费用",
     "Continue it, but replace the manager to control spending",
-    "更换经理针对执行不力。这个项目即使按预算完成，业务上也已经不再需要。",
-    "A new manager addresses poor delivery. Even if this project finished on budget, the business would no longer need the result."
+    "更换经理针对执行不力。这里的问题是收益下降，就算严格按预算完成，300 万元也只换回 100 万元。",
+    "A new manager addresses poor delivery. The problem here is that benefits have fallen. Even exactly on budget, $3 million would bring back only $1 million."
    ],
    [
-    "暂停项目，等手机方案完成后再恢复",
-    "Pause it, and resume after the mobile ID is in place",
-    "暂停适合需求尚未明确的情况。手机方案上线后，实体卡更没有用处，等待只会增加成本。",
-    "A pause suits unclear requirements. Once mobile ID is running, physical cards would be of even less use, so waiting only adds cost."
+    "暂停项目，等明年预算批下来再恢复",
+    "Pause it, and resume when next year's budget is approved",
+    "暂停适合项目值得做、资金一时不足的情况。推迟一年不会使收益回升，剩下的投入仍然不划算。",
+    "A pause suits a worthwhile project that is short of funds for now. Waiting a year would not bring the benefits back, so the remaining spending would still not pay off."
    ]
   ],
   "refs": [
@@ -185,13 +185,13 @@
   "o": "b",
   "d": 3,
   "l": 2,
-  "zh": "游戏工作室的云账单三个月内增加了两倍。调查发现，许多测试服务器属于早已结束的项目，没有人知道由谁开设。哪项控制最能防止再次发生？",
+  "zh": "游戏工作室的云账单三个月内增加了两倍。调查发现，许多测试服务器属于早已结束的项目，没有人知道是谁创建的。哪项控制最能防止再次发生？",
   "en": "A game studio's cloud bill tripled in three months. An investigation finds many test servers left over from finished projects, and nobody knows who started them. Which control would BEST prevent a recurrence?",
   "opts": [
    [
-    "开设时须标明所属团队，闲置便自动关停",
+    "创建时须标明所属团队，闲置便自动关停",
     "Require a team tag at creation and shut down idle servers automatically",
-    "浪费来自资源无人认领，又一直运行。开设时写明所属团队，再自动关停闲置资源，正好解决这两点。",
+    "浪费来自资源无人认领，又一直运行。创建时写明所属团队，再自动关停闲置资源，正好解决这两点。",
     "The waste came from servers that nobody owned and that never stopped. A tag at creation and automatic shutdown deal with both causes."
    ],
    [
@@ -207,7 +207,7 @@
     "Such a check finds overcharging by the provider. This bill is accurate. The servers should not have been running."
    ],
    [
-    "每次开设服务器都由财务总监签字批准",
+    "每次新建服务器都由财务总监签字批准",
     "Require the CFO to sign for every new server",
     "层层审批能挡住部分支出，但会拖慢开发，也不会关掉已经用完的服务器。",
     "Heavy approval blocks some spending but slows development, and it does nothing to stop servers that have served their purpose."
@@ -276,11 +276,11 @@
    [
     "与外部公司签订负荷预测的外包合同",
     "An outsourcing contract for load forecasting",
-    "外包是补足差距的方法之一。没有先分析需要和现有能力，就无法判断应否外包、外包哪一部分。",
+    "外包是补足差距的方法之一。没有先分析需要和现有能力，就无法判断要不要外包、外包哪一部分。",
     "Outsourcing is one way to close a gap. Until needs and current ability are analyzed, there is no basis for deciding whether to outsource or which part."
    ],
    [
-    "一份调整数据科学家薪酬的市场调查",
+    "一份关于数据科学家薪酬的市场调查",
     "A market survey of pay for data scientists",
     "薪酬调查在确定要招聘哪类人员之后才有用。此时连需要多少人都还没有依据。",
     "A pay survey is useful once the type of hire is settled. At this stage even the number needed has no basis."
@@ -368,14 +368,14 @@
   "o": "d",
   "d": 6,
   "l": 3,
-  "zh": "制药公司一名销售分析员辞职，两周后加入竞争对手，期间还要交接工作。这个岗位可以下载全国客户名单。怎样处理访问权限最恰当？",
-  "en": "A sales analyst at a pharmaceutical company resigns to join a competitor in two weeks and must hand over work in the meantime. The post can download the national customer list. How should access be handled?",
+  "zh": "制药公司一名销售分析员辞职，两周后加入竞争对手，离职前还要在系统内完成交接。这个岗位可以下载全国客户名单。怎样处理访问权限最恰当？",
+  "en": "A sales analyst at a pharmaceutical company resigns and will join a competitor in two weeks. Before leaving, the analyst has to complete a handover inside the system. The position can download the national customer list. How should access be handled?",
   "opts": [
    [
-    "只保留交接所需的权限，离职当天全部停用",
-    "Keep only what the handover needs and disable everything on the last day",
-    "交接仍要进行，所以不能全部停用。但名单对竞争对手很有价值，应立即收回下载等不需要的权限，最后一天再停用其余部分。",
-    "The handover has to go on, so access cannot all be cut. The list is valuable to a competitor, so download rights and anything else not needed should go now and the rest on the last day."
+    "立即取消下载权限，其余在离职当天停用",
+    "Remove the download right now and disable the rest on the last day",
+    "交接要在系统内完成，所以不能马上全部停用。名单对竞争对手很有价值，下载又不是交接所需，这项权限应立即取消，其余权限留到最后一天停用。",
+    "The handover takes place in the system, so access cannot all be cut now. The list is valuable to a competitor and downloading it is not part of the handover, so that right should go immediately and the rest on the last day."
    ],
    [
     "维持全部现有权限，离职当天统一停用",
@@ -386,14 +386,14 @@
    [
     "立即停用全部账户，交接改用口头说明",
     "Disable all accounts now and do the handover by word of mouth",
-    "因违规被解雇时应立即停用。这名员工是主动辞职并要交接，全部停用会影响工作，口头说明也容易遗漏。",
-    "Immediate cutoff is right for a dismissal for misconduct. This analyst resigned and has work to hand over, so it would disrupt operations, and verbal notes are easily incomplete."
+    "因违规被解雇时应立即停用。这名员工是主动辞职，交接又要在系统内进行，全部停用会使交接做不成，口头说明也容易遗漏。",
+    "Immediate cutoff is right for a dismissal for misconduct. This analyst resigned, and the handover has to be done in the system. Cutting all access would make it impossible, and verbal notes are easily incomplete."
    ],
    [
     "维持全部现有权限，请员工重签保密协议",
     "Leave all current access in place and have the analyst sign a new confidentiality agreement",
-    "保密协议有助于事后追究，但不能阻止下载。既然知道风险升高，就应先收窄权限。",
-    "An agreement helps with action after the fact but does not stop a download. Once the risk is known to be higher, access should be narrowed."
+    "保密协议有助于事后追究，但不能阻止下载。既然知道风险升高，就应先取消不需要的权限。",
+    "An agreement helps with action after the fact but does not stop a download. Once the risk is known to be higher, rights that are not needed should go."
    ]
   ],
   "refs": [
@@ -405,11 +405,11 @@
   "d": 6,
   "l": 2,
   "zh": "审计师要测试电信公司有没有及时停用离职人员的账户。哪一份名单作为抽样来源最可靠？",
-  "en": "An auditor wants to test whether a telecom company disables leavers' accounts promptly. Which list is the MOST reliable source for the sample?",
+  "en": "An auditor wants to test whether a telecom company disables the accounts of departed employees promptly. Which list is the MOST reliable source for the sample?",
   "opts": [
    [
     "审计师从人力资源系统导出的离职记录",
-    "Leaver records the auditor exports from the human resources system",
+    "Departure records the auditor exports from the human resources system",
     "人力资源系统记录所有离职，又独立于负责停用账户的 IT。审计师亲自导出，可以减少遗漏或改动的机会。",
     "The HR system records every departure and is independent of IT, which disables the accounts. Exporting it personally lowers the chance of omissions or changes."
    ],
@@ -417,11 +417,11 @@
     "IT 部门提供的已完成账户停用工单",
     "Completed account closure tickets supplied by IT",
     "这些工单只包含已经处理的账户。漏掉没有停用的人，正好不会出现在里面。",
-    "These tickets cover only accounts that were dealt with. The leavers IT missed are exactly the ones that would not appear."
+    "These tickets cover only accounts that were dealt with. The departed employees IT missed are exactly the ones who would not appear."
    ],
    [
     "各部门主管凭记忆填写的离职名单",
-    "Lists of leavers written by department managers from memory",
+    "Lists of departures written by department managers from memory",
     "主管可以协助解释个别情况，但凭记忆填写容易遗漏，不能作为完整的总体。",
     "Managers can help explain individual cases. Lists written from memory are likely to have gaps and cannot serve as a complete population."
    ],
@@ -429,7 +429,7 @@
     "门禁系统中三个月没有刷卡的人员名单",
     "People with no entry card activity for three months",
     "没有刷卡可能是长期病假或在家工作，最近才离职的人也不会列入，只能作为补充线索。",
-    "A lack of card use may mean sick leave or remote work, and recent leavers would be missing. It offers only extra clues."
+    "A lack of card use may mean sick leave or remote work, and people who left recently would be missing. It offers only extra clues."
    ]
   ],
   "refs": [

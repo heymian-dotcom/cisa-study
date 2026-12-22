@@ -244,7 +244,7 @@
    [
     "只提交格式正确而且金额合理的订单",
     "Submit only bookings with valid formats and reasonable amounts",
-    "只用正常订单，就看不到系统会不会拒绝错误输入，测试的价值会减少一半。",
+    "只用正常订单，就看不到系统会不会拒绝错误输入，测试就失去了大半意义。",
     "Using only valid bookings would never show whether the system rejects bad input, which is much of the point of the test."
    ]
   ],
@@ -262,7 +262,7 @@
    [
     "两套程序在不同步骤做四舍五入",
     "The two programs round at different steps",
-    "差额固定为一分钱，与余额无关，是进位方法不同的典型现象。审计师的程序也可能有错，要先对照批准的计算规则，再判断谁对。",
+    "差额固定为一分钱，与余额无关，是舍入方法不同的典型现象。审计师的程序也可能有错，要先对照批准的计算规则，再判断谁对。",
     "A fixed one-cent gap that does not depend on the balance is typical of different rounding. The auditor’s program may be the one at fault, so check it against the approved calculation rule."
    ],
    [
@@ -272,9 +272,9 @@
     "With a wrong rate, the difference would grow with the balance. It would not be one cent for every account."
    ],
    [
-    "取数时漏掉了部分账户的资料",
+    "取数时漏掉了部分账户的记录",
     "Some account records were lost during extraction",
-    "漏掉资料会令账户对不上，或出现较大差额，不会造成整齐的一分钱差异。",
+    "漏掉记录会使账户对不上，或出现较大差额，不会造成整齐的一分钱差异。",
     "Lost records would show up as unmatched accounts or larger differences, not a uniform gap of one cent."
    ],
    [
@@ -376,7 +376,7 @@
    [
     "与其余 4 次一并列为审计发现",
     "Include them in the finding together with the other four logins",
-    "工具标出的只是线索。已经有合理解释的登录写成发现，会令报告失实。",
+    "工具标出的只是线索。已经有合理解释的登录写成发现，会使报告失实。",
     "A flag is only a lead. Reporting logins that have a valid explanation would make the report inaccurate."
    ],
    [
@@ -406,7 +406,7 @@
   "opts": [
    [
     "用已知答案的小样本运行，核对结果",
-    "Running it on a small sample with known answers",
+    "Running it on a small sample and comparing with known answers",
     "预先放入已知的重复和正常退款，就能直接看到脚本有没有漏掉或错报。能顺利运行只说明语法没有问题，不代表逻辑正确。",
     "With known duplicates and normal refunds in the sample, any miss or false alarm is visible at once. Running without errors proves only that the syntax works, not that the logic is right."
    ],

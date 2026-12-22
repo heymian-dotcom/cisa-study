@@ -19,7 +19,7 @@
     "One message to everyone with the aim of collecting passwords is mass phishing. Multi-factor authentication and awareness work well against it."
    ],
    [
-    "“同事”附上收件人手上项目的图纸",
+    "“同事”附上收件人手头项目的图纸",
     "A “colleague” attaches drawings from the project the recipient is working on",
     "内容按某个人的工作编写，目的是让其打开附件，这是鱼叉式钓鱼。",
     "The message is written around one person's work and aims to have the attachment opened. That is spear phishing."
@@ -58,7 +58,7 @@
    [
     "有人在员工手机上装了恶意软件",
     "Someone has installed malware on the employee's phone",
-    "手机中毒可能令确认被自动批准或信息外泄。请求由登录系统发出，不能证明手机有问题。",
+    "手机中毒可能使确认被自动批准或信息外泄。请求由登录系统发出，不能证明手机有问题。",
     "Malware on the phone might approve prompts or leak data. These prompts come from the login system and are no evidence of a problem with the phone."
    ],
    [
@@ -83,13 +83,13 @@
    [
     "许多账户在短时间内各失败一两次",
     "Many accounts each fail once or twice within a short time",
-    "密码喷洒把尝试分散到很多账户，单个账户的次数永远很低。只有把所有账户的失败合起来看，才会显出异常。降低单个账户的门槛仍然看不到。",
+    "密码喷洒把尝试分散到很多账户，单个账户的次数永远很低。只有把所有账户的失败合起来看，才会显出异常。降低单个账户的阈值仍然看不到。",
     "Spraying spreads the attempts over many accounts, so the count for each stays low. The pattern appears only when failures are viewed across all accounts. A lower limit per account would still miss it."
    ],
    [
     "同一账户在一小时内失败达到五次",
     "One account fails five times within an hour",
-    "降低门槛可以更早发现针对一个账户的暴力破解，但喷洒对每个账户只试一两次，仍不会触发。",
+    "降低阈值可以更早发现针对一个账户的暴力破解，但喷洒对每个账户只试一两次，仍不会触发。",
     "A lower limit reveals brute force against one account sooner. Spraying tries each account only once or twice, so the rule would stay silent."
    ],
    [
@@ -209,7 +209,7 @@
     "This harms integrity. Every backup from the last 30 days already holds wrong prices, so corrections must come from approvals and logs."
    ],
    [
-    "大量受控设备的请求令网站无法打开",
+    "大量受控设备的请求使网站无法打开",
     "Requests from a mass of hijacked devices keep the website from opening",
     "这同样影响可用性，但文件没有损坏，恢复备份后请求仍会涌来，应过滤攻击流量。",
     "This also affects availability, but no file is damaged. The requests would keep coming after a restore, so the attack traffic has to be filtered."

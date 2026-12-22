@@ -95,13 +95,13 @@
    [
     "每隔一小时重发一次远程擦除命令",
     "Send the remote wipe command again every hour",
-    "命令已在等待手机联网，重发不会令离线的手机收到，风险没有减少。",
+    "命令已在等待手机联网，重发不会使离线的手机收到，风险没有减少。",
     "The command is already waiting for the phone to go online. Sending it again does not reach an offline phone or reduce the risk."
    ],
    [
-    "为主管配发新手机，然后结束个案",
+    "为主管配发新手机，然后结束处理",
     "Issue a replacement phone and then close the case",
-    "新手机能恢复工作，但遗失的那部仍登录着邮箱，个案不能就此结束。",
+    "新手机能恢复工作，但遗失的那部仍登录着邮箱，处理不能就此结束。",
     "A new phone restores the ability to work. The lost one is still logged in to the mailbox, so the case cannot be closed."
    ]
   ],
@@ -138,7 +138,7 @@
    [
     "电信公司停用 SIM 卡的确认书",
     "The carrier's confirmation that the SIM cards were canceled",
-    "停用 SIM 卡可防止话费损失，手机里已存的数据不受影响，而且会令擦除命令更难送达。",
+    "停用 SIM 卡可防止话费损失，手机里已存的数据不受影响，而且会使擦除命令更难送达。",
     "Canceling a SIM prevents call charges. Data stored on the phone is unaffected, and the wipe command becomes less likely to arrive."
    ]
   ],
@@ -210,7 +210,7 @@
    [
     "每年换一个同样短的密码",
     "Set another password of the same length each year",
-    "更换可令旧密码失效，但短密码很快又会被猜出，风险没有实质减少。",
+    "更换可使旧密码失效，但短密码很快又会被猜出，风险没有实质减少。",
     "A change makes the old password useless, but another short one can be guessed just as quickly, so the risk hardly falls."
    ]
   ],
@@ -308,7 +308,7 @@
    [
     "当天同时更新 400 台，不影响就继续",
     "Update all 400 on the same day and carry on if nothing fails",
-    "速度最快，但更新会中断正在进行的输液，补丁若有问题还会令全部设备同时停摆。",
+    "速度最快，但更新会中断正在进行的输液，补丁若有问题还会使全部设备同时停摆。",
     "This is the fastest route, but updating would interrupt infusions in progress, and a faulty patch could disable every pump at once."
    ],
    [
@@ -374,7 +374,7 @@
   "en": "A gas company is about to buy 50,000 smart meters that it expects to use for 12 years. The chosen manufacturer commits to only three years of security updates. What is MOST important for the auditor to point out to management?",
   "opts": [
    [
-    "往后九年新发现的漏洞将无法修补",
+    "其余九年新发现的漏洞可能无法修补",
     "New flaws could go unpatched for the remaining nine years",
     "12 年减去三年，大部分使用期都没有更新。签约前仍可要求延长支持或改选厂商，安装 5 万个之后才补救，成本会高得多。",
     "Twelve years less three leaves most of the service life without updates. Before signing, the company can still ask for longer support or choose another supplier. Fixing this after 50,000 meters are installed would cost far more."
@@ -394,7 +394,7 @@
    [
     "厂商可能在三年内推出更新的型号",
     "The manufacturer may bring out a newer model within three years",
-    "新型号上市不会令已安装的表变得不安全，更新支持何时结束才是关键。",
+    "新型号上市不会使已安装的表变得不安全，更新支持何时结束才是关键。",
     "A newer model does not make installed meters unsafe. What matters is when update support ends."
    ]
   ],

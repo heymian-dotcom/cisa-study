@@ -8,7 +8,7 @@
   "opts": [
    [
     "写明紧急变更的条件，不符合的退回常规流程",
-    "Define what qualifies as an emergency and return the rest to the normal process",
+    "Define emergency criteria and return the rest to the normal process",
     "紧急变更只为正在中断或漏洞正被利用而设。新功能提得晚，不会变成紧急情况。把好入口，这些改动才会在上线前经过完整评估，事后审阅再及时也补不回这一步。",
     "The emergency route exists for outages and flaws under attack. A late request for a feature does not become an emergency. Controlling entry puts these changes through full assessment before release, which even a prompt later review cannot replace."
    ],
@@ -130,9 +130,9 @@
     "A matching date is a useful clue, but a different version could have been placed there on the same day."
    ],
    [
-    "变更工单上有业务负责人和测试人员的签署",
+    "变更工单上有业务负责人和测试人员的签字",
     "Sign-off on the change ticket by the business owner and the testers",
-    "签署说明这个版本获得批准，不能说明生产环境装的就是它。",
+    "签字说明这个版本获得批准，不能说明生产环境装的就是它。",
     "The signatures show that a version was approved. They do not show that this version is what was installed."
    ],
    [
@@ -274,7 +274,7 @@
    [
     "提前结束例外，当天为全部借书机安装补丁",
     "End the exception early and patch every machine the same day",
-    "方向正确，步子太急。测试通过仍可能遇到个别机器的问题，全部同时安装会令借书服务一起停顿。",
+    "方向正确，步子太急。测试通过仍可能遇到个别机器的问题，全部同时安装会使借书服务一起停顿。",
     "The direction is right but the pace is not. Individual machines may still have trouble after a successful test, and patching all at once could stop the whole service."
    ],
    [
@@ -286,7 +286,7 @@
    [
     "维持例外并增加监控，因为隔离已降低风险",
     "Keep the exception and add monitoring, because isolation lowers the risk",
-    "隔离和监控是不能修补时的补偿控制。它们降低被攻击的机会，漏洞本身仍在。",
+    "隔离和监控是不能修补时的补偿控制。它们降低被攻击的可能，漏洞本身仍在。",
     "Isolation and monitoring compensate when patching is impossible. They make an attack less likely, but the flaw itself remains."
    ]
   ],

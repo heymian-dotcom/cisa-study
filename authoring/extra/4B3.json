@@ -148,7 +148,7 @@
   "o": "c",
   "d": 4,
   "l": 1,
-  "zh": "与一份异地联机的备份相比，再增加一份离线备份，主要多防住了哪种威胁？",
+  "zh": "某机构已有一份异地联机备份，再增加一份离线备份，主要能多防哪种威胁？",
   "en": "An organization already has an online backup at another site. Which additional threat does an offline copy MAINLY address?",
   "opts": [
    [

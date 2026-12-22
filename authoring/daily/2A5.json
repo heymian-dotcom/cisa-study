@@ -37,35 +37,35 @@
   ]
  },
  {
-  "o": "d",
+  "o": "a",
   "d": 1,
   "l": 2,
-  "zh": "电信公司规定，逾期未做的权限复核不得超过 5%。近三个月分别是 7%、9% 和 12%，报告每月照发，却没有人处理。审计师最应建议什么？",
-  "en": "A telecom company allows no more than 5% of access reviews to be overdue. The last three months show 7%, 9% and 12%. Reports went out each month and nobody acted. What is the BEST recommendation?",
+  "zh": "电信公司规定，逾期未做的权限复核不得超过 5%。近三个月分别是 7%、9% 和 12%。IT 主管说，董事会的风险偏好声明没有提到权限复核，所以不算超限。哪种看法最正确？",
+  "en": "A telecom company allows no more than 5% of access reviews to be overdue. The last three months show 7%, 9% and 12%. The IT head argues that no limit was exceeded, because the board's risk appetite statement never mentions access reviews. Which view is MOST accurate?",
   "opts": [
    [
-    "超限时由风险所有者限期处理并上报",
-    "Require the risk owner to act and escalate when the limit is crossed",
-    "指标已经发出警讯，缺的是超限后的行动。指明由谁处理、何时完成、何时上报，指标才会起到控制作用。",
-    "The indicator is already giving a warning. What is missing is a response. Naming who acts, by when and to whom it is escalated turns the indicator into a control."
+    "已超出容忍度，应由风险所有者处理并上报",
+    "Tolerance has been exceeded, so the risk owner should act and escalate",
+    "5% 是单个目标上可以接受的偏离，也就是容忍度。它由风险偏好细化而来，偏好声明不会逐项列明。连续三个月超限，就要有人处理并上报。",
+    "The 5% is the acceptable deviation on one objective, which makes it a tolerance. Tolerances put appetite into detail, so the statement does not list each one. Three months over the limit call for action and escalation."
    ],
    [
-    "把上限放宽到 12%，使指标符合现况",
-    "Raise the limit to 12% so that it reflects current conditions",
-    "容忍度应由目标和风险决定。为了让数字好看而放宽上限，等于没有经过评估就接受更高的风险。",
-    "Tolerance follows from objectives and risk. Moving the limit to match poor results accepts more risk without any assessment."
+    "偏好声明没有列明，不算超出任何限度",
+    "Appetite does not mention it, so no limit has been exceeded",
+    "偏好声明说明公司总体上愿意承担哪些风险。具体界限写在容忍度里，照样要遵守。",
+    "The statement describes the risk the company is willing to take overall. Specific limits are set as tolerances, and they bind just the same."
    ],
    [
-    "把报告由每月一次改为每周一次",
-    "Issue the report weekly instead of monthly",
-    "提高频率有助于更早看见变化。现在的问题是看见了也没有人行动，多发几份报告改变不了。",
-    "More frequent reports help people see changes sooner. Here the changes were seen and ignored, so extra reports would not help."
+    "仍在承受能力以内，继续每月观察便可",
+    "It is still within capacity, so watching it each month is enough",
+    "承受能力是公司撑得住的上限。等到接近这个上限才行动，容忍度就失去了预警的作用。",
+    "Capacity is the most the company can survive. Waiting until that limit is near would rob tolerance of its value as a warning."
    ],
    [
-    "由内部审计补做全部积压的复核",
-    "Have internal audit complete the backlog of reviews",
-    "权限复核属于管理层的控制。审计师代做会损害客观性，下个月仍会出现新的积压。",
-    "Access reviews are a management control. Performing them would impair the auditor's objectivity, and a new backlog would form next month."
+    "实际已达 12%，应把界限放宽到同一水平",
+    "The actual level is 12%, so the limit should be raised to match",
+    "界限应由目标和风险决定。为了迁就结果而放宽，等于没有经过评估就接受更高的风险。",
+    "Limits follow from objectives and risk. Raising one to match poor results accepts more risk without any assessment."
    ]
   ],
   "refs": [
@@ -114,7 +114,7 @@
   "o": "b",
   "d": 2,
   "l": 1,
-  "zh": "市立图书馆的风险情景写道：前员工仍知道共享的管理密码，可能登录后删除借阅记录，令借还服务停顿。哪一项是漏洞？",
+  "zh": "市立图书馆的风险情景写道：前员工仍知道共享的管理密码，可能登录后删除借阅记录，使借还服务中断。哪一项是漏洞？",
   "en": "A city library records this risk scenario: a former employee still knows a shared administrator password and could log in, delete loan records and bring lending to a halt. Which element is the vulnerability?",
   "opts": [
    [
@@ -130,9 +130,9 @@
     "The former employee is a possible source of harm, which makes this the threat. The library cannot control intent, only opportunity."
    ],
    [
-    "借书和还书服务全面停顿",
+    "借书和还书服务全面中断",
     "A complete halt to borrowing and returning books",
-    "服务停顿是事件发生后的结果，属于影响，用来估计损失有多大。",
+    "服务中断是事件发生后的结果，属于影响，用来估计损失有多大。",
     "The halt is what follows once the event occurs. It is the impact and is used to estimate how much would be lost."
    ],
    [
@@ -249,7 +249,7 @@
     "接受",
     "Acceptance",
     "接受是了解风险后决定保留它，并作记录。取消业务说明银行不愿意保留这项风险。",
-    "Acceptance means keeping a known risk and recording the decision. Cancelling the service shows that the bank was unwilling to keep it."
+    "Acceptance means keeping a known risk and recording the decision. Canceling the service shows that the bank was unwilling to keep it."
    ]
   ],
   "refs": [
@@ -260,7 +260,7 @@
   "o": "c",
   "d": 4,
   "l": 2,
-  "zh": "酒店集团担心客人资料外泄，购买了网络保险。总经理认为，这项风险从此已经解决。哪种看法最能说明这份保险的作用？",
+  "zh": "酒店集团担心客人数据泄露，购买了网络保险。总经理认为，这项风险从此已经解决。哪种看法最能说明这份保险的作用？",
   "en": "A hotel group worried about leaks of guest data buys cyber insurance. The general manager believes that the risk is now settled. Which statement BEST describes what the insurance does?",
   "opts": [
    [

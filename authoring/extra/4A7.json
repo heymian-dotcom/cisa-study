@@ -39,7 +39,7 @@
   "o": "c",
   "d": 1,
   "l": 2,
-  "zh": "存储设备厂商公告，某版固件运行满约四年后会令控制器停机。一家档案馆的设备正使用这个版本，已运行三年半，至今没有故障。IT 部门最应怎样做？",
+  "zh": "存储设备厂商公告，某版固件运行满约四年后会使控制器停机。一家档案馆的设备正使用这个版本，已运行三年半，至今没有故障。IT 部门最应怎样做？",
   "en": "A storage vendor announces that one firmware version makes controllers shut down after about four years of operation. An archive runs that version, its units have been in use for three and a half years, and nothing has failed. What should the IT department do?",
   "opts": [
    [
@@ -82,13 +82,13 @@
    [
     "提交紧急变更，获批后当晚之前更正参数",
     "Submit an emergency change and correct the parameter once approved, before tonight",
-    "原因已经查明，永久修复要经变更管理。紧急变更照顾到当晚的时限，也保留了批准、检查和退回安排，因此胜过由工程师立即自行更正。",
+    "原因已经查明，永久修复要经变更管理。紧急变更照顾到当晚的时限，也保留了批准、检查和回退安排，因此胜过由工程师立即自行更正。",
     "The cause is known, and a permanent fix goes through change management. An emergency change meets tonight's deadline and keeps approval, checking and a way back, which an immediate correction by the engineer would lack."
    ],
    [
     "由工程师立即更正，再写入问题记录",
     "Have the engineer correct it now and note it in the problem record",
-    "有权限不等于获得批准。参数可能影响其他功能，跳过变更流程，出错时没有人事先评估过后果。",
+    "有权限不等于获得批准。参数可能影响其他功能，跳过变更流程，就没有人事先评估过后果。",
     "Having the rights is not the same as having approval. The parameter may affect other functions, and nobody would have assessed the consequences."
    ],
    [
@@ -118,7 +118,7 @@
    [
     "先处理制版电脑，因为出版即将受阻且无替代",
     "Platemaking computer first, because printing is about to be blocked with no substitute",
-    "优先级看实际影响和损失来得多快。编辑没有受影响，制版却会在两小时后令报纸印不出来。主服务器也要修，但可以排在后面。",
+    "优先级看实际影响和损失来得多快。编辑没有受影响，制版电脑不修好，两小时后报纸就印不出来。主服务器也要修，但可以排在后面。",
     "Priority follows actual impact and how soon the loss arrives. Editors are unaffected, while the paper cannot be printed in two hours. The main server still needs repair, but it can wait."
    ],
    [
@@ -130,13 +130,13 @@
    [
     "先处理主服务器，因为使用它的员工人数更多",
     "Main server first, because more employees depend on it",
-    "使用人数是衡量影响的线索，前提是这些人真的受影响。编辑目前可以照常工作。",
+    "使用人数是衡量影响的线索，前提是这些人真的受影响。编辑现时可以照常工作。",
     "The number of users is a clue to impact only when those users are affected. Editors can work as usual at present."
    ],
    [
     "同列最高级，因为两者都是出报所需的设备",
     "Rank both at the top level, because both are needed to publish",
-    "两者对出报都有用，但目前的影响和紧急程度相差很大。一律列为最高级，就失去了排序的意义。",
+    "两者对出报都有用，但现时的影响和紧急程度相差很大。一律列为最高级，就失去了排序的意义。",
     "Both contribute to the paper, but their present impact and urgency differ widely. Giving both the top level defeats the purpose of ranking."
    ]
   ],
@@ -172,7 +172,7 @@
    [
     "工程师表示已经修好，用户却说仍不能使用",
     "The engineer reports a repair, but the user says it still does not work",
-    "用户没有确认恢复，事件应保持开启并继续排查，目前没有需要高层决定的事。",
+    "用户没有确认恢复，事件应保持开启并继续排查，现时没有需要高层决定的事。",
     "The user has not confirmed recovery, so the incident stays open and work continues. Nothing here needs a senior decision yet."
    ]
   ],
@@ -196,7 +196,7 @@
    [
     "关闭已有变通办法的记录，只保留其余记录",
     "Close the records that have a workaround and keep the others",
-    "变通办法只能让事件关闭。原因仍在，关闭问题记录会令缺陷从管理层视线中消失。",
+    "变通办法只能让事件关闭。原因仍在，关闭问题记录会使缺陷从管理层视线中消失。",
     "A workaround allows an incident to be closed. The cause remains, and closing the problem record would hide the defect from management."
    ],
    [
@@ -208,7 +208,7 @@
    [
     "改为事件工单，让恢复时限自动适用于它们",
     "Convert them into incident tickets so that recovery targets apply",
-    "服务目前没有中断，恢复时限没有对象。改了类别，修复仍然没有人负责。",
+    "服务现时没有中断，恢复时限没有对象。改了类别，修复仍然没有人负责。",
     "Service is not down, so a recovery target has nothing to measure. Changing the category still leaves nobody responsible for the fix."
    ]
   ],
@@ -233,7 +233,7 @@
    [
     "增加分析人员，使根本原因能在一天内查明",
     "Add analysts so that root causes can be found within one day",
-    "有些原因本来就要调查数周。加人之后，指标量度的仍是调查时间，不是恢复时间。",
+    "有些原因本来就要调查数周。加人之后，指标衡量的仍是调查时间，不是恢复时间。",
     "Some causes take weeks to investigate. With more analysts, the figure would still measure the investigation and not the recovery."
    ],
    [

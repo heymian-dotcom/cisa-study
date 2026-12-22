@@ -3,7 +3,7 @@
   "o": "a",
   "d": 1,
   "l": 1,
-  "zh": "税务机关的一份文件写明：“网上服务闲置 15 分钟后，必须自动注销用户。”这属于哪类文件的内容？",
+  "zh": "税务机关的一份文件写明：“网上服务闲置 15 分钟后，必须自动退出登录。”这属于哪类文件的内容？",
   "en": "A document at a tax authority states, “Online services must sign users out automatically after 15 minutes of inactivity.” What type of document would contain this?",
   "opts": [
    [
@@ -21,7 +21,7 @@
    [
     "程序",
     "A procedure",
-    "程序会列出操作步骤，例如在哪个界面设定注销时间、由谁复核。",
+    "程序会列出操作步骤，例如在哪个界面设定退出时间、由谁复核。",
     "A procedure would list steps, such as where to set the timeout and who checks it."
    ],
    [
@@ -130,7 +130,7 @@
    [
     "政策没有发送给每一家门店的员工",
     "The policy was not distributed to staff in every store",
-    "没有传达会令员工不知道，但这里的员工知道有这份政策。",
+    "没有传达时，员工才会不知道有规定。这里的员工知道有这份政策。",
     "Poor distribution would leave staff unaware, but these employees know that the policy exists."
    ],
    [
@@ -148,7 +148,7 @@
   "o": "b",
   "d": 3,
   "l": 2,
-  "zh": "酒店集团在 14 个城市的酒店各自订立住客资料规定，保存期由三个月到十年不等，互相矛盾。最适当的解决办法是什么？",
+  "zh": "酒店集团在 14 个城市的酒店各自制定住客信息规定，保存期由三个月到十年不等，互相矛盾。最适当的解决办法是什么？",
   "en": "Hotels in 14 cities belong to one group, and each has written its own rules for guest data. Retention periods range from three months to ten years and contradict one another. What is the MOST appropriate solution?",
   "opts": [
    [
@@ -164,7 +164,7 @@
     "The contradictions would remain, and staff would not know which rule to follow."
    ],
    [
-    "由各酒店继续自订，因为当地最了解风险",
+    "由各酒店继续自行制定，因为当地最了解风险",
     "Let each hotel keep its own rules because it knows local risks best",
     "当地意见有价值，但完全分散正是造成矛盾的原因。",
     "Local knowledge is valuable, but leaving everything to the hotels is what created the contradictions."
@@ -188,7 +188,7 @@
   "en": "The head office of a mining company requires fingerprint login on underground equipment. Workers wear gloves, so they share one account that stays logged in. What would BEST solve the problem?",
   "opts": [
    [
-    "保留个人登录的要求，与矿区共同改订方式",
+    "保留个人登录的要求，与矿区共同改进方式",
     "Keep the individual login requirement and rework the method with the sites",
     "要求本身合理，是方法脱离现场。吸收一线意见，例如改用感应卡，既能追究到人，工人也做得到。",
     "The requirement is sound, but the method ignores conditions on site. With input from the front line, such as using proximity cards, each login is traceable and workers can comply."
@@ -275,13 +275,13 @@
    [
     "立即撤销所有例外，要求服务器全部达标",
     "Withdraw all exceptions at once and enforce the standard",
-    "许多服务器可能确有技术限制，全部撤销会令系统中断，也没有查明原因。",
+    "许多服务器可能确有技术限制，全部撤销会使系统中断，也没有查明原因。",
     "Many servers may have genuine technical limits. Withdrawing everything could cause outages and skips the question of why."
    ],
    [
     "把例外的到期日延长，减少反复审批的工作",
     "Extend the expiry dates to cut down on repeated approvals",
-    "延长期限减少了文书工作，却会令偏离标准的状态更难纠正。",
+    "延长期限减少了文书工作，却会使偏离标准的状态更难纠正。",
     "Longer terms reduce paperwork but make departures from the standard even harder to correct."
    ]
   ],
@@ -312,7 +312,7 @@
    [
     "废除程序，因为自动备份已无须文件",
     "Withdraw the procedure because automated backups need no document",
-    "自动执行仍要有人处理失败和定期测试恢复，没有程序便会依赖个别人员。",
+    "自动执行仍要有人处理失败和定期测试恢复，没有程序就只能依赖个别人员。",
     "Someone still has to handle failures and test restoration. Without a procedure, this would depend on individuals."
    ],
    [
@@ -343,7 +343,7 @@
    [
     "暂停审计，直到公司写好程序为止",
     "Suspend the audit until the company has written procedures",
-    "停下来会令现有风险没有人评价，公司也未必很快写好。",
+    "停下来会使现有风险没有人评价，公司也未必很快写好。",
     "Stopping would leave current risks unevaluated, and the company may take a long time to write anything."
    ],
    [
@@ -372,10 +372,10 @@
   "en": "A publisher reviews its remote work policy every December. Which event in May would MOST require an immediate update?",
   "opts": [
    [
-    "一条关于远程访问个人资料的法规将在 7 月生效",
-    "A law on remote access to personal data will take effect in July",
-    "法规在 12 月之前生效，等到年度审阅会有几个月不合规。其他事项不影响政策要求是否仍然正确。",
-    "The law takes effect before December, so waiting would leave months of noncompliance. The other events do not change whether the policy’s requirements are right."
+    "公司开始让员工用自己的电脑远程办公",
+    "Employees are allowed to start using their own computers for remote work",
+    "政策原本只为公司配发的电脑而写。私人电脑怎样加密、丢失后怎样清除数据，都是新的风险，等到 12 月才修改，中间几个月没有要求可依。其他事项不影响政策要求是否仍然正确。",
+    "The policy was written for company computers. How to encrypt a private computer or erase its data after a loss is a new risk, and waiting until December would leave months without any rules for it. The other events do not change whether the policy’s requirements are right."
    ],
    [
     "远程办公软件按计划升级，设置要求不变",
@@ -386,7 +386,7 @@
    [
     "政策的起草人调到另一部门，已有人接任",
     "The author of the policy moves to another department and is replaced",
-    "应更新文件的负责人资料，但政策内容仍然有效，不必马上修订。",
+    "应更新文件上的负责人姓名，但政策内容仍然有效，不必马上修订。",
     "The owner’s name should be updated, but the content remains valid and needs no immediate revision."
    ],
    [
@@ -397,8 +397,7 @@
    ]
   ],
   "refs": [
-   "COBIT",
-   "PRIVACY"
+   "COBIT"
   ]
  },
  {

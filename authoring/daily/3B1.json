@@ -171,7 +171,7 @@
    [
     "恢复测试",
     "Recovery testing",
-    "恢复测试故意中断系统，看能否按要求恢复，不能说明多大的流量会令它中断。",
+    "恢复测试故意中断系统，看能否按要求恢复，不能说明多大的流量会使它中断。",
     "Recovery testing interrupts the system on purpose to see whether it recovers as required. It does not show how much traffic would bring it down."
    ]
   ],
@@ -187,13 +187,13 @@
   "en": "A tax authority expects 8,000 people to search at the same time during the peak. Load testing met the target at that number, but the test database held one month of records and production holds seven years. Which untested problem is MOST likely after go-live?",
   "opts": [
    [
-    "大量历史记录令查询变慢",
+    "大量历史记录使查询变慢",
     "Searches slow down because of the many past records",
     "测试只模拟了人数，没有模拟数据量。查询要在七年的记录中查找，耗时可能大增，这要靠容量测试才能发现。",
     "The test reproduced the number of users but not the amount of data. Searching seven years of records may take much longer, which volume testing would reveal."
    ],
    [
-    "同时查询的人数令系统停止响应",
+    "同时查询的人数使系统停止响应",
     "The number of simultaneous users stops the system",
     "负载测试已在 8,000 人的水平达标，预期人数内的风险较低。",
     "Load testing already met the target at 8,000 users, so the risk within the expected number is low."
@@ -303,7 +303,7 @@
    [
     "假值的格式可能与真实数据不同",
     "False values may differ in format from real data",
-    "格式不同会令部分测试失败，影响测试质量。与泄露病情相比，后果轻得多。",
+    "格式不同会使部分测试失败，影响测试质量。与泄露病情相比，后果轻得多。",
     "A different format may cause some tests to fail and lower their quality. That matters far less than exposing someone's medical condition."
    ],
    [
@@ -315,7 +315,7 @@
    [
     "外包团队可能不熟悉药店的流程",
     "The outside team may not know how pharmacies work",
-    "不熟悉流程可以通过说明和用例解决，不会令敏感资料外泄。",
+    "不熟悉流程可以通过说明和用例解决，不会使敏感信息外泄。",
     "Unfamiliarity can be solved with briefings and test cases and does not expose sensitive information."
    ]
   ],
@@ -363,13 +363,13 @@
   "o": "d",
   "d": 6,
   "l": 2,
-  "zh": "市政府的津贴系统准备上线，还剩四个未修复的缺陷。按照事先定好的标准，哪一个必须在上线前解决？",
+  "zh": "市政府的补贴系统准备上线，还剩四个未修复的缺陷。按照事先定好的标准，哪一个必须在上线前解决？",
   "en": "A city's benefits system is ready to go live with four open defects. Under criteria set in advance, which one must be resolved before go-live?",
   "opts": [
    [
-    "通知信偶尔印上另一位申请人的资料",
+    "通知信偶尔印上另一位申请人的信息",
     "Letters sometimes show another applicant's details",
-    "把一个人的资料寄给另一个人，会违反隐私法规，也无法收回。会造成违规或损失的缺陷不能带着上线。",
+    "把一个人的信息寄给另一个人，会违反隐私法规，也无法收回。会造成违规或损失的缺陷不能带着上线。",
     "Mailing one person's details to another breaks privacy law and cannot be undone. A defect that causes a violation or a loss cannot remain at go-live."
    ],
    [
@@ -381,7 +381,7 @@
    [
     "查询结果页的按钮颜色与设计稿不同",
     "Buttons on the results page differ in color from the design",
-    "这只影响外观，不影响津贴计算和申请人的资料，属于轻微缺陷。",
+    "这只影响外观，不影响补贴计算和申请人的信息，属于轻微缺陷。",
     "This affects appearance only. Benefit calculations and applicants' data are untouched, so the defect is minor."
    ],
    [
@@ -401,7 +401,7 @@
   "d": 6,
   "l": 3,
   "zh": "上线标准规定严重缺陷不得超过两个。上线前一天仍有七个，项目经理提议把其中五个改列为轻微，以便如期上线，缺陷本身没有变化。审计师最应建议什么？",
-  "en": "The go-live criteria allow no more than two serious defects. The day before go-live there are seven. The project manager proposes relabeling five of them as minor to keep the date, although nothing about the defects has changed. What should the auditor recommend?",
+  "en": "The go-live criteria allow no more than two serious defects. The day before go-live there are seven. The project manager proposes relabeling five of them as minor to keep the date, although nothing about the defects has changed. What is the auditor's BEST recommendation?",
   "opts": [
    [
     "按原标准如实上报，由业务负责人决定",

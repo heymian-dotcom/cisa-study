@@ -63,7 +63,7 @@
    [
     "用户会绕过服务台直接找技术人员",
     "Users go around the desk and call technicians directly",
-    "用户等得太久时可能这样做，会令记录不全。这是处理缓慢引起的后续影响，主要损失仍来自中断没有被优先处理。",
+    "用户等得太久时可能这样做，会使记录不全。这是处理缓慢引起的后续影响，主要损失仍来自中断没有被优先处理。",
     "Users may do this when they wait too long, and records would suffer. It is a side effect of slow handling. The main harm still comes from outages that get no priority."
    ]
   ],
@@ -124,7 +124,7 @@
    [
     "把周一早上的值班人数增加到两人",
     "Schedule two people for duty on Monday mornings",
-    "多一人值班可能令重启更快，但系统下周一仍会死机。",
+    "多一人值班，重启可能更快，但系统下周一仍会死机。",
     "A second person may make the restart faster, but the system would still freeze the following Monday."
    ],
    [
@@ -209,7 +209,7 @@
    [
     "增加专门处理最高级事件的技术人员",
     "Hire more technicians for top-level incidents",
-    "增加人手能多处理几宗，但六成都是最高级，仍然无法判断先做哪一宗。",
+    "增加人手能多处理几起，但六成都是最高级，仍然无法判断先做哪一起。",
     "More staff can handle more cases, but with 60% rated at the top, there is still no way to tell which one comes first."
    ]
   ],
@@ -276,7 +276,7 @@
    [
     "把工单转给应用开发组，继续排查故障",
     "Pass the ticket to the application developers for more checks",
-    "这是寻找技术能力的升级。故障已经查明是零件，开发组无法令零件早到。",
+    "这是寻找技术能力的升级。故障已经查明是零件，开发组无法让零件早到。",
     "This escalates to find technical skill. The fault is already traced to a part, and developers cannot make it arrive sooner."
    ],
    [
@@ -307,7 +307,7 @@
    [
     "事件和问题都保持开启",
     "Incident open, problem open",
-    "事件的目标是恢复服务，这一点已经做到。让它再开一个月，会令处理时间的统计失真。",
+    "事件的目标是恢复服务，这一点已经做到。让它再开一个月，会使处理时间的统计失真。",
     "The goal of the incident is to restore service, and that has been achieved. Leaving it open for a month would distort handling times."
    ],
    [
@@ -349,7 +349,7 @@
    [
     "把再次来电合并到原来的工单内",
     "Merge repeat calls into the original ticket",
-    "合并可以令统计更清楚，却发生在用户再次受影响之后，不能避免过早关闭。",
+    "合并可以使统计更清楚，却发生在用户再次受影响之后，不能避免过早关闭。",
     "Merging makes the statistics clearer, but it happens after users have been affected again and does not prevent early closure."
    ],
    [
@@ -410,7 +410,7 @@
    [
     "用监控告警和停机记录核对工单是否完整",
     "Compare monitoring alerts and downtime records with tickets",
-    "新奖金令人员有动机少登记。要用不受其控制的记录找出漏登的故障，否则减少六成这个数字没有意义。",
+    "新奖金让技术人员有动机少登记。要用不受其控制的记录找出漏登的故障，否则减少六成这个数字没有意义。",
     "The bonus gives staff a reason to log less. Records they do not control can reveal unlogged failures. Until that is done, the 60% drop means little."
    ],
    [

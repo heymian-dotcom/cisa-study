@@ -86,7 +86,7 @@
    [
     "高峰时接不住，负荷会达到约 140%",
     "It cannot cope at the peak, because the load would reach about 140%",
-    "一台故障后，另一台要承受 70% + 70%，超出能力四成。后备是否足够，要按高峰和少一台的情况计算，单看每台的使用率看不出来。",
+    "一台故障后，另一台要承受 70% + 70%，超出能力四成。备用能力是否足够，要按高峰和少一台的情况计算，单看每台的使用率看不出来。",
     "After a failure, the other server must carry 70% + 70%, well beyond what it can do. Whether a backup is sufficient has to be worked out at the peak with one server missing, which each server's own figure does not show."
    ],
    [
@@ -102,10 +102,10 @@
     "On average, one server would carry 60%, which looks fine. The worst time to fail is the market opening, and the average hides it."
    ],
    [
-    "高峰时接不住，因为两台必须同时运行",
-    "It cannot cope at the peak, because both servers must run together",
-    "两台分担同样的工作，任何一台都能单独处理请求。接不住是能力不足所致，与两台能否单独运行无关。",
-    "The two share the same work, and either can handle requests alone. The shortfall comes from capacity and not from any need to run as a pair."
+    "高峰时接不住，负荷会达到约 100%",
+    "It cannot cope at the peak, because the load would reach about 100%",
+    "这是用 70% 加上全天平均的 30%。故障发生在高峰时，转过来的是另一台当时承担的 70%，不是全天平均值，所以负荷会达到 140%。",
+    "This adds 70% to the daily average of 30%. A server that fails at the peak hands over the 70% it is carrying at that moment, not its average, so the load would reach 140%."
    ]
   ],
   "refs": [
@@ -118,8 +118,8 @@
   "o": "c",
   "d": 3,
   "l": 2,
-  "zh": "渡轮公司连续三年的存储需求预测都比实际低约四成，每年都要高价紧急采购。容量团队每年仍用同一方法编制预测。审计师最应建议什么？",
-  "en": "A ferry company's storage forecast has come in about 40% below actual need three years running, leading to expensive emergency purchases each year. The capacity team still uses the same method. What should the auditor recommend MOST strongly?",
+  "zh": "轮渡公司连续三年的存储需求预测都比实际低约四成，每年都要高价紧急采购。容量团队每年仍用同一方法编制预测。审计师最应建议什么？",
+  "en": "A ferry company's storage forecast has come in about 40% below actual need three years running, leading to expensive emergency purchases each year. The capacity team still uses the same method. What is the auditor's BEST recommendation?",
   "opts": [
    [
     "分析历年差距的原因并修正预测方法",
@@ -156,13 +156,13 @@
   "o": "b",
   "d": 2,
   "l": 2,
-  "zh": "电子书平台有两条互联网线路、一台负载均衡器、六台网页服务器，以及一套能自动切换的双机数据库。管理层据此认为单一设备故障不会令服务中断。审计师最应指出什么？",
+  "zh": "电子书平台有两条互联网线路、一台负载均衡器、六台网页服务器，以及一套能自动切换的双机数据库。管理层据此认为单一设备故障不会使服务中断。审计师最应指出什么？",
   "en": "An e-book platform has two internet lines, one load balancer, six web servers and a pair of databases with automatic switchover. Management concludes that no single equipment failure can interrupt the service. What is the MOST important point for the auditor to raise?",
   "opts": [
    [
     "负载均衡器故障时，六台服务器都收不到请求",
     "If the load balancer fails, none of the six web servers receives requests",
-    "所有请求都要经过这一台设备，它没有后备，是唯一的单点故障。后面有多少台服务器都帮不上忙，应为它增设一台后备。",
+    "所有请求都要经过这一台设备，它没有备用机，是唯一的单点故障。后面有多少台服务器都帮不上忙，应为它增设一台。",
     "Every request passes through this one device, and it has no backup, so it is the single point of failure. The number of servers behind it makes no difference. It needs a standby unit."
    ],
    [
@@ -174,7 +174,7 @@
    [
     "一台数据库故障时，此前保存的订单会全部丢失",
     "If one database fails, every order saved earlier is lost",
-    "双机数据库各有一份资料，自动切换后可以继续使用，最多影响切换瞬间尚未完成的订单。",
+    "双机数据库各有一份数据，自动切换后可以继续使用，最多影响切换瞬间尚未完成的订单。",
     "Each database of the pair holds a copy and the other takes over automatically. At most, orders in progress at that moment are affected."
    ],
    [
@@ -206,7 +206,7 @@
    [
     "批准把内存加倍，并比较前后的速度",
     "Approve the extra memory and then compare speed before and after",
-    "业务增长令内存不足时，增加内存是合理的。这里用量与业务无关，多少内存最后都会被占满。",
+    "业务增长使内存不足时，增加内存是合理的。这里用量与业务无关，多少内存最后都会被占满。",
     "More memory makes sense when business growth causes the shortage. Here use is unrelated to business, so any amount would fill up in the end."
    ],
    [
@@ -237,7 +237,7 @@
    [
     "后续请求转到别的服务器，已选座位会丢失",
     "Chosen seats may be lost when a later request goes to another server",
-    "增加台数的前提是任何一台都能接手工作。座位只存在一台的内存里，换一台就看不到。台数越多，换机的机会越大，应先改为集中存放。",
+    "增加台数的前提是任何一台都能接手工作。座位只存在一台的内存里，换一台就看不到。台数越多，换机的可能性越大，应先改为集中存放。",
     "Adding machines works only if any of them can take over the work. Seats held in one server's memory are invisible to the others, and with more servers a switch is more likely. The data should be stored centrally first."
    ],
    [
@@ -249,7 +249,7 @@
    [
     "平日使用率偏低，新增的八台会长期闲置",
     "The eight added servers may sit idle on ordinary days",
-    "闲置会浪费费用，值得留意，但可以在开售后减少台数。这不会令购票失败。",
+    "闲置会浪费费用，值得留意，但可以在开售后减少台数。这不会使购票失败。",
     "Idle servers waste money and deserve attention, but they can be removed after the sale. They would not cause purchases to fail."
    ],
    [

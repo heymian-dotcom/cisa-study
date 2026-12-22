@@ -46,7 +46,7 @@
    [
     "由管理层指定一位业务主管为所有者",
     "Have management name one business manager as the owner",
-    "责任要落在一个有权决定的业务主管身上。多方使用同一数据时，由管理层指定，其他部门可以提出需要，但由一人作主。",
+    "责任要落在一个有权决定的业务主管身上。多方使用同一数据时，由管理层指定，其他部门可以提出需要，但由一人做主。",
     "Accountability needs one business manager with the authority to decide. When several departments share data, management appoints that person, and the others can state their needs."
    ],
    [
@@ -83,7 +83,7 @@
    [
     "规定谁有权裁决学籍数据的定义争议",
     "Settling who may rule on disputes over student record definitions",
-    "治理决定谁有权作主、按什么规则使用数据。其余三项都是按既定规则进行的日常工作，属于数据管理。",
+    "治理决定谁有权做主、按什么规则使用数据。其余三项都是按既定规则进行的日常工作，属于数据管理。",
     "Governance settles who has authority and which rules apply. The other three are routine work done under existing rules, which is data management."
    ],
    [
@@ -207,8 +207,8 @@
     "Size affects only storage cost. Promotional films are meant for the public and belong at the public level."
    ],
    [
-    "存放在加密机房的员工食堂菜单",
-    "Staff cafeteria menus kept in an encrypted data center",
+    "存放在加密服务器上的员工食堂菜单",
+    "Staff cafeteria menus stored on an encrypted server",
     "存放在安全的地方不会使内容变得敏感。应由级别决定保护措施，次序不能倒过来。",
     "A secure location does not make content sensitive. Classification determines protection, not the other way around."
    ]
@@ -295,19 +295,19 @@
   "d": 5,
   "l": 2,
   "zh": "大学的旧答卷今晚会按保留期自动删除。下午，学校收到两名学生就考试评分提出的诉讼通知。首先应做什么？",
-  "en": "Old exam scripts at a university are due for automatic deletion tonight under the retention schedule. This afternoon the university is served with a lawsuit from two students over how their exams were graded. What should be done FIRST?",
+  "en": "Old exam papers at a university are due for automatic deletion tonight under the retention schedule. This afternoon the university is served with a lawsuit from two students over how their exams were graded. What should be done FIRST?",
   "opts": [
    [
     "暂停删除与诉讼相关的答卷",
-    "Suspend deletion of the scripts related to the lawsuit",
+    "Suspend deletion of the papers related to the lawsuit",
     "今晚删除后就无法恢复，所以要立即停下。法律保全优先于保留期，停止之后才有时间确认完整的范围。",
-    "Once deleted tonight, the scripts are gone, so the job must be stopped at once. A legal hold overrides the retention schedule, and the full scope can be confirmed afterward."
+    "Once deleted tonight, the papers are gone, so the job must be stopped at once. A legal hold overrides the retention schedule, and the full scope can be confirmed afterward."
    ],
    [
     "把全校答卷的保留期延长五年",
-    "Extend the retention period for all scripts by five years",
-    "一宗诉讼不需要改变全校的保留规则。保留所有答卷会增加成本和隐私风险。",
-    "One lawsuit does not call for a new rule across the university. Keeping every script would add cost and privacy risk."
+    "Extend the retention period for all papers by five years",
+    "一起诉讼不需要改变全校的保留规则。保留所有答卷会增加成本和隐私风险。",
+    "One lawsuit does not call for a new rule across the university. Keeping every paper would add cost and privacy risk."
    ],
    [
     "按原计划删除，保留删除记录",
@@ -317,9 +317,9 @@
    ],
    [
     "请评分教师写下当时的评分理由",
-    "Ask the graders to write down their reasons for the marks",
+    "Ask the graders to write down their reasons for the grades",
     "书面说明有助于准备答辩，但可以明天再做。答卷今晚就会消失，不能排在后面。",
-    "Written explanations help the defense and can wait until tomorrow. The scripts will be gone tonight and cannot wait."
+    "Written explanations help the defense and can wait until tomorrow. The papers will be gone tonight and cannot wait."
    ]
   ],
   "refs": [

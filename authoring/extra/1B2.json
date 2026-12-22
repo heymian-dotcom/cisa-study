@@ -130,7 +130,7 @@
    [
     "发现抽样",
     "Discovery sampling",
-    "它用来确定是否至少有一宗关键例外。多报的情况已经出现，再找一宗不能回答总数。",
+    "它用来确定是否至少有一例关键例外。多报的情况已经出现，再找到一例也回答不了总数。",
     "It is used to find at least one critical exception. Overstatements are already known, so finding another does not give a total."
    ],
    [
@@ -196,19 +196,19 @@
    [
     "把样本量加倍，以便压低偏差上限",
     "Double the sample to bring the upper deviation limit down",
-    "增加样本会令估计更接近实际，实际若在 9% 左右，上限仍会高于 5%。",
+    "增加样本会让估计更接近实际，实际若在 9% 左右，上限仍会高于 5%。",
     "A larger sample brings the estimate closer to the true rate. If that is near 9%, the upper limit will still be above 5%."
    ],
    [
     "把可容忍偏差率调高到 10% 再测试",
     "Raise the tolerable rate to 10% and then test",
-    "容忍度应由控制的重要性决定，为了通过测试而放宽，会令结论失去意义。",
+    "容忍度应由控制的重要性决定，为了通过测试而放宽，会让结论失去意义。",
     "Tolerance should reflect how important the control is. Raising it so that the test passes makes the conclusion meaningless."
    ],
    [
     "把置信水平调低到 80%，减少样本",
     "Lower the confidence level to 80% to reduce the sample",
-    "这样可以省下人手，但只会令结论更不可靠，控制的问题仍然存在。",
+    "这样可以省下人手，但只会让结论更不可靠，控制的问题仍然存在。",
     "This saves effort but only makes the conclusion less reliable. The control problem is still there."
    ]
   ],

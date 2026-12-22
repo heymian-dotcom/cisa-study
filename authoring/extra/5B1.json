@@ -40,11 +40,11 @@
   "o": "b",
   "d": 2,
   "l": 2,
-  "zh": "保险公司的培训平台只为新入职者自动派发课程。审计师发现，去年由理赔部调任数据库管理员的员工，只上过入职时的全员课程。哪项建议最合适？",
+  "zh": "保险公司的培训平台只为新入职者自动分配课程。审计师发现，去年由理赔部调任数据库管理员的员工，只上过入职时的全员课程。哪项建议最合适？",
   "en": "An insurer's training platform assigns courses automatically to new hires only. An auditor finds that an employee who moved from claims to database administration last year has taken nothing but the general course given at hiring. Which recommendation is MOST appropriate?",
   "opts": [
    [
-    "调岗时派发新岗位课程，完成后才开通权限",
+    "调岗时分配新岗位课程，完成后才开通权限",
     "Assign the new role's course on transfer, before access opens",
     "缺口出在调岗没有触发培训。把课程与调岗和权限开通连在一起，员工接触新系统之前就学会该岗位的做法，以后的调岗也不会遗漏。",
     "The gap is that a transfer triggers no training. Linking the course to the transfer and to the opening of access means people learn the role before touching the systems, and later transfers are covered too."
@@ -64,7 +64,7 @@
    [
     "由人力资源部每年统计各部门的完成率",
     "Have human resources report completion by department every year",
-    "统计能发现谁没有完成已派发的课程。这里的课程从未派发，完成率看不出问题。",
+    "统计能发现谁没有完成已分配的课程。这里的课程从未分配，完成率看不出问题。",
     "The figures show who has not finished an assigned course. Here the course was never assigned, so completion rates would look fine."
    ]
   ],
@@ -174,7 +174,7 @@
    [
     "向董事会报告员工的警觉性明显下降",
     "Tell the board that staff alertness has dropped sharply",
-    "重大的行为恶化应该上报，但数字尚未核实，现在上报会令董事会得出错误判断。",
+    "重大的行为恶化应该上报，但数字尚未核实，现在上报会使董事会得出错误判断。",
     "A serious decline in behavior would deserve reporting. The figures have not been verified, so reporting now would mislead the board."
    ]
   ],
@@ -198,7 +198,7 @@
    [
     "按部门列出点击者的员工编号",
     "List the employee numbers of those who clicked, by department",
-    "编号代替了姓名，同事仍认得出是谁，效果与公开点名差不多，会令人隐瞒失误。",
+    "编号代替了姓名，同事仍认得出是谁，效果与公开点名差不多，会使人隐瞒失误。",
     "Numbers replace names, but colleagues can still work out who is meant. The effect is close to public naming and encourages people to hide mistakes."
    ],
    [
@@ -223,7 +223,7 @@
   "o": "d",
   "d": 6,
   "l": 3,
-  "zh": "工程顾问公司的系统强制每份文件选定密级，员工都有照做。抽查发现约三分之一选错，访谈显示多数人分不清“内部”与“机密”。哪项改进最对症？",
+  "zh": "工程顾问公司的系统强制每份文件选定密级，员工也都照做了。抽查发现约三分之一选错，访谈显示多数人分不清“内部”与“机密”。哪项改进最对症？",
   "en": "The system at an engineering consultancy forces staff to choose a classification for every document, and they do. A sample shows that about one-third are wrong, and interviews reveal that most people cannot tell “internal” from “confidential.” Which improvement addresses the problem BEST?",
   "opts": [
    [

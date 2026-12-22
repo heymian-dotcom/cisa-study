@@ -43,9 +43,9 @@
   "en": "A hospital’s registration desk must confirm on the spot that a patient’s insurance is valid. The project team proposes that the insurer send a list of insured people every night. What is the GREATEST concern?",
   "opts": [
    [
-    "当天的投保变化不能反映",
+    "名单反映不了当天的投保变化",
     "Changes in coverage during the day will not show",
-    "名单停留在前一晚的状态，当天刚投保或刚失效的人都会判断错误。需要即时答案时，应由挂号系统通过 API 向保险公司查询。",
+    "名单停留在前一晚的状态，当天刚投保或刚失效的人都会判断错误。需要马上得到答案时，应由挂号系统通过 API 向保险公司查询。",
     "The list stays as it was the night before, so anyone who joined or lapsed that day is judged wrongly. When an immediate answer is needed, the registration system should query the insurer through an API."
    ],
    [
@@ -116,9 +116,9 @@
   "en": "By the end of the day, a shipping agency has received no reply from the bank on six payment requests. The cashier wants to record them as failed and submit them as new payments tomorrow. What is the auditor’s BEST recommendation?",
   "opts": [
    [
-    "列为状态未明，向银行查清后再入账",
+    "列为状态不明，向银行查清后再入账",
     "List them as unresolved and post only after checking with the bank",
-    "没有回应可能是请求没有到，也可能是已经付款而回应丢失。结果未明时，记成功或失败都没有依据。查清以后再入账或重发，账目才正确，也不会付两次。",
+    "没有回应可能是请求没有到，也可能是已经付款而回应丢失。结果不明时，记成功或失败都没有依据。查清以后再入账或重发，账目才正确，也不会付两次。",
     "No reply may mean that the request never arrived or that the bank paid and the reply was lost. Until the result is known, there is no basis for recording either outcome. Checking before posting or resending keeps the books right and avoids double payment."
    ],
    [
@@ -222,32 +222,32 @@
   "o": "c",
   "d": 4,
   "l": 2,
-  "zh": "审计师检查快递公司的手机应用。顾客登录后，只要在请求中换一个运单号，就能取得别人的收件地址。哪项措施最能解决问题？",
-  "en": "An auditor examines a courier company’s mobile app. After signing in, a customer can replace the shipment number in a request and obtain someone else’s delivery address. Which measure BEST solves the problem?",
+  "zh": "健身连锁店发给合作平台一个接口密钥，约定只能查询课程时间。审计师用这个密钥发出取消课程的请求，系统照样执行。哪项措施最能解决问题？",
+  "en": "A gym chain gives a partner platform an API key that is meant only for looking up class times. Using that key, the auditor sends a request to cancel a class, and the system carries it out. Which measure BEST solves the problem?",
   "opts": [
    [
-    "每次请求都核对运单是否属于该顾客",
-    "Check on every request that the shipment belongs to the customer",
-    "系统已经知道顾客是谁，缺的是判断这个人能不能看这一张运单。在服务器上逐次核对，换运单号就不再有用。",
-    "The system already knows who the customer is. What is missing is a decision on whether this person may see this shipment. With a server-side check each time, changing the number no longer works."
+    "由服务器核对每个密钥获准的操作",
+    "Have the server check which actions each key allows",
+    "密钥有效，只说明来者是合作平台，系统没有再问它能不能取消课程。在服务器上限定每个密钥的操作，并在每次请求时核对，取消请求就会被拒绝。",
+    "A valid key shows only that the caller is the partner platform. The system never asked whether that partner may cancel classes. If the server limits what each key can do and checks every request, the cancellation is refused."
    ],
    [
-    "要求顾客登录时再输入一次性验证码",
-    "Ask customers for a one-time code when they sign in",
-    "验证码加强身份核实，能减少账户被盗。合法登录的顾客仍可以换运单号查看别人的地址。",
-    "A code strengthens identity checks and reduces account theft. A properly signed-in customer could still change the number and see other addresses."
+    "把密钥的更换周期缩短为一个月",
+    "Shorten the interval for changing the key to one month",
+    "定期更换能缩短密钥泄露后的影响时间。换上的新密钥仍然可以取消课程，权限没有收窄。",
+    "Regular changes limit how long a leaked key can be misused. The new key could still cancel classes, because its rights are no narrower."
    ],
    [
-    "缩短顾客登录后可以保持在线的时间",
-    "Shorten how long customers stay signed in",
-    "缩短时间能减少手机遗失后的冒用，在线期间越权读取的问题依旧存在。",
-    "A shorter session reduces misuse of a lost phone, but improper reading during the session remains possible."
+    "限制每个密钥每小时的请求次数",
+    "Limit the number of requests each key can make per hour",
+    "调用上限能减慢大量抓取，也能防止系统被拖垮，但一次取消请求就足以影响顾客。",
+    "A rate limit slows mass collection and protects the system from overload. A single cancellation is enough to affect customers, however."
    ],
    [
-    "对手机应用与服务器之间的流量加密",
-    "Encrypt traffic between the app and the server",
-    "加密防止旁人截取传送中的数据。这里的数据是服务器自己交给请求者的。",
-    "Encryption stops outsiders from intercepting data in transit. Here the server itself hands the data to the requester."
+    "在合作合同中写明禁止取消课程",
+    "State in the contract that the partner must not cancel classes",
+    "合同可以分清责任，供事后追究。系统仍会执行请求，对方程序出错或密钥被盗时拦不住。",
+    "The contract settles responsibility after the event. The system would still carry out the request if the partner’s program failed or the key were stolen."
    ]
   ],
   "refs": [
@@ -417,7 +417,7 @@
    [
     "由仓库主管批准每次改正，并留下记录",
     "Have a warehouse supervisor approve and record each correction",
-    "批准和记录令改动可以追查，但订单系统没有更新，差异仍会增加。",
+    "批准和记录使改动可以追查，但订单系统没有更新，差异仍会增加。",
     "Approval and records make the edits traceable, but the order system is still not updated and the differences keep growing."
    ],
    [

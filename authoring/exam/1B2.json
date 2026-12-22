@@ -141,7 +141,7 @@
    [
     "另外抽取一张变更单替换，再重新评价",
     "Replace it with another ticket and evaluate the sample again",
-    "样本作废或不适用时才可以替换。替换真实的例外，会令结果失真。",
+    "样本作废或不适用时才可以替换。替换真实的例外，会让结果失真。",
     "Replacement is acceptable only for void or inapplicable items. Swapping out a real exception distorts the result."
    ]
   ],
@@ -155,20 +155,20 @@
   "o": "c",
   "d": 3,
   "l": 2,
-  "zh": "广播公司的节目上传审批，连续三年没有查出例外。审计师预计今年也几乎没有，希望用最少的样本就能对这项控制下结论。哪种方法最合适？",
-  "en": "Approval of program uploads at a broadcaster has shown no exceptions for three years. The auditor expects almost none this year and wants to reach a conclusion on the control with the smallest sample. Which method is MOST suitable?",
+  "zh": "广播公司的节目上传审批连续三年没有查出例外，也没有舞弊迹象。审计师希望先测少量样本，结果足以支持结论时就停止。哪种方法最合适？",
+  "en": "Approval of program uploads at a broadcaster has shown no exceptions for three years, and there are no signs of fraud. The auditor wants to start with a small sample and stop as soon as the results support a conclusion. Which method is MOST suitable?",
   "opts": [
    [
     "停走抽样",
     "Stop-or-go sampling",
-    "停走抽样先抽少量，结果理想就停，不理想再增加，适合预计几乎没有例外的控制。发现抽样也用于发生率很低的情况，但目的是找出一个严重例外。",
-    "Stop-or-go sampling starts small, stops if results are clean and continues if they are not, which suits a control with few expected exceptions. Discovery sampling also fits low rates, but its purpose is to find one critical case."
+    "停走抽样先抽少量，结果理想就停，不理想再增加，正合审计师的要求。发现抽样也用于发生率很低的情况，但样本量事先定好，目的是找出一个严重例外。",
+    "Stop-or-go sampling starts small, stops if results are clean and continues if they are not, which is what the auditor wants. Discovery sampling also fits low rates, but its size is fixed in advance and its purpose is to find one critical case."
    ],
    [
     "发现抽样",
     "Discovery sampling",
-    "怀疑有舞弊，只要出现一例就要追查时，才用发现抽样。这里没有这种怀疑，只想评价控制。",
-    "This is used when fraud is suspected and a single case would trigger action. Here there is no such suspicion, only a control to evaluate."
+    "怀疑有舞弊，只要出现一例就要追查时，才用发现抽样。这里没有舞弊迹象，只想评价控制。",
+    "This is used when fraud is suspected and a single case would trigger action. Here there are no signs of fraud, only a control to evaluate."
    ],
    [
     "变量抽样",
@@ -192,7 +192,7 @@
   "o": "d",
   "d": 5,
   "l": 3,
-  "zh": "在线学习公司的审计师随机抽查 80 份资料删除请求，全部判为合格。督导发现，审计师用的是旧版政策，处理期限比现行规定长十天。应怎样处理？",
+  "zh": "在线学习公司的审计师随机抽查 80 份数据删除请求，全部判为合格。督导发现，审计师用的是旧版政策，处理期限比现行规定长十天。应怎样处理？",
   "en": "An auditor at an e-learning company randomly tests 80 data deletion requests and passes them all. The supervisor finds that the auditor used an old policy with a deadline ten days longer than the current one. How should this be handled?",
   "opts": [
    [

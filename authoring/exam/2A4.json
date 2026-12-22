@@ -4,14 +4,14 @@
   "o": "b",
   "d": 1,
   "l": 2,
-  "zh": "渡轮公司提交五年系统更换路线图。现有系统图经核实无误，14 个项目按厂商停止支持的日期排序。哪项发现最值得审计师关注？",
+  "zh": "轮渡公司提交五年系统更换路线图。现有系统图经核实无误，14 个项目按厂商停止支持的日期排序。哪项发现最值得审计师关注？",
   "en": "A ferry company presents a five-year roadmap for replacing its systems. The diagrams of current systems have been verified, and 14 projects are ordered by the date vendor support ends. Which finding should concern the auditor MOST?",
   "opts": [
    [
     "公司没有说明五年后要支持的业务和系统",
     "The company has not described the business and systems it wants in five years",
-    "没有目标架构，就无法判断这 14 个项目该换、该合并还是该停用，按支持日期排序也只是逐个换新。项目晚于支持期完成是局部问题，可以用延长支持来应对，方向不明会影响全部投资。",
-    "Without a target architecture, nobody can tell which of the 14 systems should be replaced, merged or retired. Late projects are a local problem that extended support can cover, while a missing direction affects every investment on the list."
+    "没有目标架构，就无法判断列出的系统该换、该合并还是该停用，按支持日期排序也只是逐个换新。项目晚于支持期完成是局部问题，可以用延长支持来应对，方向不明会影响全部投资。",
+    "Without a target architecture, nobody can tell which of the listed systems should be replaced, merged or retired. Late projects are a local problem that extended support can cover, while a missing direction affects every investment on the list."
    ],
    [
     "有三个项目预计在厂商停止支持后才能完成",
@@ -22,7 +22,7 @@
    [
     "架构团队绘制系统图时没有采用公认的框架",
     "The architecture team did not use a recognized framework for its diagrams",
-    "公认的框架有助于统一描述和查漏，但系统图已经核实无误。不用某个框架不会令投资方向出错。",
+    "公认的框架有助于统一描述和查漏，但系统图已经核实无误。不用某个框架不会使投资方向出错。",
     "A recognized framework helps with consistency and completeness, but the diagrams have already been verified. Doing without one does not send investment in the wrong direction."
    ],
    [
@@ -41,32 +41,32 @@
   "o": "c",
   "d": 2,
   "l": 2,
-  "zh": "酒庄只有 60 名员工，打算用 TOGAF 整理架构。顾问坚持要完成每个阶段的全部文件，预计要两年。最恰当的建议是什么？",
-  "en": "A winery with 60 employees wants to use TOGAF to put its architecture in order. A consultant insists on producing every document in every phase, which would take two years. What is the BEST advice?",
+  "zh": "酒庄的架构团队用了半年，填好 Zachman 表格的每一格。管理层认为架构工作已经完成，准备据此给各系统项目拨款。审计师最应指出什么？",
+  "en": "The architecture team at a winery has spent six months filling in every cell of the Zachman table. Management considers the architecture work complete and is about to fund system projects on that basis. What is MOST important for the auditor to point out?",
   "opts": [
    [
-    "按规模裁剪步骤，保留决策需要的成果",
-    "Tailor the steps to its size and keep what decisions need",
-    "架构开发方法可以按机构规模和目标裁剪，也可以分几轮进行。酒庄需要的是能指导投资的成果，不是文件数量。完全放弃框架，又会失去有次序的方法。",
-    "The development method may be tailored to an organization's size and goals and carried out in several rounds. The winery needs results that guide investment, not a volume of documents. Dropping the framework altogether would lose an orderly method."
+    "表格没有说明先做什么和怎样过渡",
+    "The table does not say what to do first or how to make the transition",
+    "表格填满，只说明描述齐全。项目的先后、相互依赖和过渡安排，要靠 TOGAF 架构开发方法这类步骤推出来，再写进路线图。跳过这一步就拨款，项目可能互相冲突。价格也影响预算，但要先定下项目才问得到。",
+    "A full table shows only that the descriptions are complete. The order of projects, their dependencies and the transition come from a step-by-step method such as the TOGAF Architecture Development Method and are then written into a roadmap. Funding without them invites conflict between projects. Prices matter too, but they can be obtained only once the projects are settled."
    ],
    [
-    "按次序完成全部阶段，确保符合框架要求",
-    "Complete every phase in order to conform to the framework",
-    "完整执行适合规模大、系统复杂的机构。TOGAF 是方法指引，没有规定每家机构都要交齐全部文件。",
-    "Full execution may suit a large organization with complex systems. TOGAF is guidance on method and does not oblige everyone to produce every document."
+    "表格没有列出各套系统的购买价格",
+    "The table does not list the purchase price of each system",
+    "编制预算确实需要价格。先要定下做哪些项目、按什么次序做，才知道向谁询价，所以价格不是最先要补的缺口。",
+    "Budgets do need prices. Nobody knows what to price until the projects and their order are settled, so this is not the first gap to close."
    ],
    [
-    "改用 Zachman 框架，代替开发架构的步骤",
-    "Use the Zachman Framework in place of development steps",
-    "Zachman 适合检查描述有没有遗漏。它是分类表，没有告诉酒庄先做什么、后做什么。",
-    "Zachman is good for finding missing descriptions. It is a classification table and would not tell the winery what to do first and next."
+    "表格没有请外部顾问逐格复核内容",
+    "The table was not reviewed cell by cell by an outside consultant",
+    "外部复核可以提高描述的准确程度。即使每一格都准确，表格也不会告诉酒庄怎样一步步走到目标。",
+    "An outside review could make the descriptions more accurate. Even a perfectly accurate table would not tell the winery how to reach its target step by step."
    ],
    [
-    "不采用任何框架，由各部门自行规划系统",
-    "Use no framework and let each department plan its systems",
-    "各部门规划，启动较快。没有统一方法，系统之间很容易重复或互不相通，正是架构要避免的情况。",
-    "Departments could start quickly on their own. Without a common method, systems tend to overlap or fail to connect, which is what architecture is meant to prevent."
+    "表格没有改写成 TOGAF 要求的格式",
+    "The table was not rewritten in the format that TOGAF uses",
+    "两个框架可以一起使用。用 Zachman 整理好的描述可以直接作为开发架构的材料，不必为了格式重写。",
+    "The two frameworks can be used together. Descriptions organized with Zachman can feed directly into development work and need not be rewritten for the sake of format."
    ]
   ],
   "refs": [
@@ -78,14 +78,14 @@
   "o": "d",
   "d": 4,
   "l": 2,
-  "zh": "证券交易所的监察项目需要极快的查询，标准数据库经测试无法达到。项目组申请改用另一种产品，业务需要已经核实。架构委员会最适当的决定是什么？",
+  "zh": "证券交易所的交易监控项目需要极快的查询，标准数据库经测试无法达到。项目组申请改用另一种产品，业务需要已经核实。架构委员会最适当的决定是什么？",
   "en": "A market surveillance project at a stock exchange needs extremely fast queries, and tests show that the standard database cannot deliver them. The team asks to use another product, and the business need has been confirmed. What is the MOST appropriate decision for the architecture board?",
   "opts": [
    [
-    "批准偏离，写明期限和日后回归标准的安排",
-    "Approve the departure with a time limit and return plan",
-    "架构标准服务于业务，有充分理由时可以偏离。写明理由、期限和回归安排，可以满足业务需要，又防止临时做法变成长期。一口拒绝会让已核实的业务需要落空。",
-    "Architecture standards serve the business and may be set aside for good reason. Recording the reason, a limit and a way back meets the need and keeps a temporary choice from becoming permanent. Refusal would leave a confirmed need unmet."
+    "批准偏离，写明期限和恢复到标准的计划",
+    "Approve the departure with a time limit and a plan to return",
+    "架构标准服务于业务，有充分理由时可以偏离。写明理由、期限和恢复到标准的计划，可以满足业务需要，又防止临时做法变成长期。一口拒绝会让已核实的业务需要落空。",
+    "Architecture standards serve the business and may be set aside for good reason. Recording the reason, a time limit and a plan to return meets the need and keeps a temporary choice from becoming permanent. Refusal would leave a confirmed need unmet."
    ],
    [
     "拒绝申请，使全部系统继续采用同一标准",
@@ -96,7 +96,7 @@
    [
     "批准申请，并把这种产品定为新的标准",
     "Approve the request and make this product the new standard",
-    "多个项目都有同样需要时，才值得修改标准。一个项目的特殊要求，不足以令其他系统跟着改变。",
+    "多个项目都有同样需要时，才值得修改标准。一个项目的特殊要求，不足以使其他系统跟着改变。",
     "Changing the standard makes sense when many projects share the need. One project's special requirement does not justify moving every other system."
    ],
    [
@@ -228,7 +228,7 @@
   "o": "b",
   "d": 1,
   "l": 2,
-  "zh": "地铁公司准备依据一份当前架构图规划系统整合。审计师要确认图中内容与现况一致，哪项程序取得的证据最可靠？",
+  "zh": "地铁公司准备依据一份当前架构图规划系统整合。审计师要确认图中内容与实际情况一致，哪项程序取得的证据最可靠？",
   "en": "A metro operator plans to consolidate systems on the basis of its baseline architecture diagram. Which procedure gives an auditor the MOST reliable evidence that the diagram matches reality?",
   "opts": [
    [
@@ -270,16 +270,16 @@
   "en": "An e-learning start-up has recorded four items of technical debt and can deal with only one this quarter. Which should come FIRST?",
   "opts": [
    [
-    "厂商已停止安全更新的网上付款组件",
-    "Online payment component whose vendor has ended security updates",
-    "这个组件面向互联网，又处理付款，新漏洞出现后不会再有补丁，可能造成的损失最大，而且随时间上升。课程目录虽然拖慢开发，付出的主要是工时。",
-    "This component faces the internet, handles payments and will get no fix when a new flaw appears, so its possible loss is largest and growing. The course catalog slows development, but its cost is mainly labor."
+    "厂商已停止安全更新的学员登录组件",
+    "Learner login component whose vendor has ended security updates",
+    "登录组件面向互联网，又把守全部学员账户，新漏洞出现后不会再有补丁，可能造成的损失最大，而且随时间上升。课程目录虽然拖慢开发，付出的主要是工时。",
+    "The login component faces the internet, guards every learner account and will get no fix when a new flaw appears, so its possible loss is largest and growing. The course catalog slows development, but its cost is mainly labor."
    ],
    [
     "每次修改都要多花两天的课程目录程序",
     "Course catalog program that adds two days to every change",
-    "它确实不断产生额外成本，应排入后续计划。影响限于开发效率，没有令付款数据暴露。",
-    "It does keep adding cost and belongs in a later quarter. The effect is limited to development speed and does not expose payment data."
+    "它确实不断产生额外成本，应排入后续计划。影响限于开发效率，没有使学员数据暴露。",
+    "It does keep adding cost and belongs in a later quarter. The effect is limited to development speed and does not expose learner data."
    ],
    [
     "使用旧编程语言但运行稳定的内部报表",
@@ -290,7 +290,7 @@
    [
     "依靠手工步骤安装新版本的测试服务器",
     "Test server on which new versions are installed by hand",
-    "手工安装费时，也容易令环境不一致，自动化有好处。它不处理真实客户的交易，紧迫程度较低。",
+    "手工安装费时，也容易使环境不一致，自动化有好处。它不处理真实客户的交易，紧迫程度较低。",
     "Manual installation is slow and can make environments inconsistent, so automation would help. The server handles no real customer transactions and is less urgent."
    ]
   ],
@@ -321,13 +321,13 @@
    [
     "三个项目集中在半年内完成，人手可能不足",
     "Three projects within half a year may stretch the staff",
-    "人手紧张会令进度延误，应由项目管理跟踪。即使三项都按时完成，资料中断仍会发生。",
+    "人手紧张会使进度延误，应由项目管理跟踪。即使三项都按时完成，资料中断仍会发生。",
     "Tight staffing may cause delays and should be tracked. Even if all three finish on time, the gap in data will still occur."
    ],
    [
     "路线图没有列出每个项目可以节省多少费用",
     "The roadmap does not state how much each project will save",
-    "节省金额有助于比较投资价值，通常写在各项目的立项文件中。缺少它不会使业务停顿。",
+    "节省金额有助于比较投资价值，通常写在各项目的立项文件中。缺少它不会使业务中断。",
     "Savings help to compare investments and normally appear in each business case. Leaving them out does not interrupt the business."
    ]
   ],

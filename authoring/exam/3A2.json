@@ -122,7 +122,7 @@
    [
     "净现值变为负数，不再值得投资",
     "NPV becomes negative, so it is no longer worth funding",
-    "内部收益率是令净现值等于 0 的折现率。要求回报率由低于 12% 升到高于 12%，净现值便由正转负。",
+    "内部收益率是使净现值等于 0 的折现率。要求回报率由低于 12% 升到高于 12%，净现值便由正转负。",
     "The IRR is the discount rate at which NPV equals zero. When the required return moves from below 12% to above it, NPV turns from positive to negative."
    ],
    [
@@ -253,8 +253,8 @@
    [
     "三份业务论证由不同部门编写，格式不一",
     "The three cases were written by different units in different formats",
-    "格式不统一会令比较较费时，可由项目管理办公室提供模板。即使格式相同，重复计算仍会存在。",
-    "Different formats make comparison slower, and the project office can supply a template. The double counting would remain even with identical formats."
+    "格式不统一会使比较较费时，可由项目管理办公室提供模板。即使格式相同，重复计算仍会存在。",
+    "Different formats make comparison slower, and the project management office can supply a template. The double counting would remain even with identical formats."
    ]
   ],
   "refs": [

@@ -230,7 +230,7 @@
    [
     "为机器人另设账户，并限制权限和登录来源",
     "Give the robot its own account with limited rights and sign-in sources",
-    "豁免会令一个真人账户失去保护，日志也继续分不清操作者。专用账户可以限定只从机器人的服务器登录，权限只够录单，专员则照常使用多因素认证。",
+    "豁免会使一个真人账户失去保护，日志也继续分不清操作者。专用账户可以限定只从机器人的服务器登录，权限只够录单，专员则照常使用多因素认证。",
     "An exemption strips protection from a real person's account, and logs would still mix the two. A dedicated account can be limited to the robot's server and to data entry, while the specialist keeps multifactor authentication."
    ],
    [
@@ -272,7 +272,7 @@
    [
     "智能体可以采用，只要另设专用账户",
     "The agent is acceptable as long as it has its own account",
-    "专用账户能分清是谁操作，是必要的控制，但不能令每次计算结果一致。",
+    "专用账户能分清是谁操作，是必要的控制，但不能使每次计算结果一致。",
     "A dedicated account shows who acted and is a necessary control. It does not make results consistent."
    ],
    [

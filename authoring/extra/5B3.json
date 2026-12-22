@@ -188,7 +188,7 @@
   "o": "c",
   "d": 5,
   "l": 2,
-  "zh": "献血中心将在生产系统上做渗透测试，书面批准和测试范围都已齐备。审计师审阅测试规则时，哪项遗漏最值得关注？",
+  "zh": "血站将在生产系统上做渗透测试，书面批准和测试范围都已齐备。审计师审阅测试规则时，哪项遗漏最值得关注？",
   "en": "A blood donation center is about to run a penetration test on its production system. Written approval and the scope are in place. As the auditor reviews the rules of engagement, which omission is of GREATEST concern?",
   "opts": [
    [
@@ -242,7 +242,7 @@
    [
     "全部视为属实，要求限期装好所有补丁",
     "Treat all as real and require every patch by a deadline",
-    "若抽查证实结论不可靠，才需要重新处理。未经核实便要求修补，可能浪费人手，还会影响系统稳定。",
+    "若抽查证实结论不可靠，才需要重新处理。未经核实便要求修补，可能浪费人力，还会影响系统稳定。",
     "Reworking the list would be right if sampling showed the decisions to be unreliable. Demanding patches without verification may waste effort and disturb stable systems."
    ],
    [

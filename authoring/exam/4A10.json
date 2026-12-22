@@ -28,7 +28,7 @@
    [
     "计划内维护不计入停机时间的例外条款",
     "A clause that excludes planned maintenance from downtime",
-    "除外条款用来避免双方争论维护时段。它只会令可用性更高，与球迷买不到票无关。",
+    "除外条款用来避免双方争论维护时段。它只会使可用性更高，与球迷买不到票无关。",
     "An exclusion clause avoids disputes over maintenance windows. It would only raise the availability figure and has nothing to do with fans who could not buy."
    ]
   ],
@@ -42,7 +42,7 @@
   "o": "b",
   "d": 3,
   "l": 2,
-  "zh": "酒店集团的信息部门按设备能力拟定了各系统的服务水平，由信息总监签署后放上内部网页。前台和宴会部门从未参与，也不知道内容。审计师最应指出什么？",
+  "zh": "酒店集团的信息部门按设备能力拟定了各系统的服务水平，由信息总监签字后发布在内网。前台和宴会部门从未参与，也不知道内容。审计师最应指出什么？",
   "en": "A hotel group's IT department set service levels for each system according to what the equipment can do. The IT director signed them, and they were posted on the intranet. The front desk and banqueting departments were never involved and do not know what they say. What is the MOST important point for the auditor to raise?",
   "opts": [
    [
@@ -60,11 +60,11 @@
    [
     "服务水平没有统一为所有系统定在同一级",
     "The levels were not set at the same grade for every system",
-    "不同系统的重要性不同，水平本来就应有高低。统一标准会令次要系统花费过多。",
+    "不同系统的重要性不同，水平本来就应有高低。统一标准会使次要系统花费过多。",
     "Systems differ in importance, so their levels should differ too. One grade for all would overspend on minor systems."
    ],
    [
-    "服务水平没有在签署之前交内部审计批准",
+    "服务水平没有在签字之前交内部审计批准",
     "The levels were not approved by internal audit before signing",
     "内部审计评价协议是否合适，不应批准或参与决定，否则日后审计时客观性会受影响。",
     "Internal audit evaluates the agreements and should not approve them, because that would impair objectivity in later audits."
@@ -80,7 +80,7 @@
   "o": "c",
   "d": 4,
   "l": 2,
-  "zh": "票务平台对客户承诺可用性 99.5%，目前整体实测为 99.6%。为防止黄牛，平台打算在付款前加入一项外部实名核验，核验不可用时便不能购票。该服务的可用性为 99.5%。审计师应在签约前指出什么？",
+  "zh": "票务平台对客户承诺可用性 99.5%，现时整体实测为 99.6%。为防止黄牛，平台打算在付款前加入一项外部实名核验，核验不可用时便不能购票。该服务的可用性为 99.5%。审计师应在签约前指出什么？",
   "en": "A ticketing platform promises customers 99.5% availability and currently measures 99.6% overall. To deter scalpers, it plans to add an outside identity check before payment, and no ticket can be sold when the check is down. The check is available 99.5% of the time. What should the auditor point out before the contract is signed?",
   "opts": [
    [
@@ -129,7 +129,7 @@
    [
     "合同时限比对外承诺严格，费用偏高",
     "The contract is stricter than the outside promise and costs too much",
-    "支撑合同本来就应比对外承诺严格，留出余量。这里的问题是两个时限量度的事情不同。",
+    "支撑合同本来就应比对外承诺严格，留出余量。这里的问题是两个时限约定的事情不同。",
     "A supporting contract should be stricter than the outward promise to leave a margin. The issue here is that the two limits measure different things."
    ],
    [
@@ -141,7 +141,7 @@
    [
     "合同没有允许参展商直接向其索赔",
     "The contract does not let exhibitors claim directly from the supplier",
-    "参展商的合约对象是会展中心，索赔也向会展中心提出。缺少这一条不影响系统能否按时恢复。",
+    "与参展商签约的是会展中心，索赔也向会展中心提出。缺少这一条不影响系统能否按时恢复。",
     "The exhibitors' agreement is with the convention center, so claims go there. The missing clause does not affect whether the system is restored on time."
    ]
   ],
@@ -152,35 +152,35 @@
  },
  {
   "f": "B",
-  "o": "c",
+  "o": "b",
   "d": 2,
-  "l": 2,
-  "zh": "天气数据公司对客户承诺接口可用性 99.5%，团队内部目标为 99.8%。最近三个月的实测依次是 99.9%、99.8% 和 99.6%。最恰当的处理是什么？",
-  "en": "A weather data company promises customers 99.5% interface availability, and the team aims for 99.8% internally. Results for the last three months were 99.9%, 99.8% and 99.6%. What is the MOST appropriate response?",
+  "l": 3,
+  "zh": "天气数据公司对客户承诺接口可用性 99.5%，团队内部目标为 99.8%。过去一年，每月结果都在 99.8% 至 99.9% 之间。销售部门提议把对客户的承诺也提高到 99.8%，内部目标不变。审计师应怎样评价这项提议？",
+  "en": "A weather data company promises customers 99.5% interface availability, and the team aims for 99.8% internally. Every monthly result last year was between 99.8% and 99.9%. Sales proposes raising the customer promise to 99.8% as well and leaving the internal target unchanged. How should the auditor assess the proposal?",
   "opts": [
    [
-    "虽未违约，应趁早查明下降的原因",
-    "No promise is broken, but find the cause of the decline early",
-    "99.6% 仍高于对外的 99.5%，却已低于内部目标，而且逐月下降。内部目标定得较严，就是为了在违约之前发出这种提醒。",
-    "At 99.6% the promise of 99.5% still holds, but the result is below the internal target and falling each month. A stricter internal target exists to give this warning before a breach."
+    "不妥，内部目标一旦落空就等于对客户违约",
+    "Unwise, because any miss of the internal target would break the customer promise",
+    "内部目标定得较严，是为了在违约之前留出发现和处理的余地。两个数字相同，余地就没有了，而去年有的月份只是刚好达到 99.8%。要提高承诺，应先确认客户需要，并同时提高内部目标和能力。",
+    "An internal target is stricter so that there is room to notice and act before a breach. With the two figures equal, that room is gone, and some months last year only just reached 99.8%. A higher promise should start from customer need and come with a higher internal target and the capability to match."
    ],
    [
-    "尚未违约，待低于承诺时再作处理",
-    "No promise is broken, so act only if results fall below it",
-    "等到违约才处理，客户已经受影响，也要付出赔偿。内部目标的预警便失去意义。",
-    "By the time the promise is broken, customers are affected and compensation is due. This would waste the warning that the internal target provides."
+    "可行，因为过去一年每个月都达到这个水平",
+    "Reasonable, because every month last year reached this level",
+    "过去的结果说明目前能力大致够用，却没有余量。只要某个月稍差一点，就会对客户违约。",
+    "Past results show that present capability is roughly enough, with nothing to spare. One slightly weaker month would break the promise to customers."
    ],
    [
-    "已经违约，应按条款向客户减免费用",
-    "The promise is broken, so reduce customer fees under the terms",
-    "违约要以对客户的 99.5% 衡量。99.6% 没有低于它，未达到的只是团队自己的目标。",
-    "A breach is judged against the 99.5% promised to customers. At 99.6% that still holds, and only the team's own target was missed."
+    "可行，因为内外采用同一个数字更便于管理",
+    "Reasonable, because one figure inside and outside is easier to manage",
+    "统一数字确实方便沟通，但两个数字作用不同。内部目标用来提早预警，对外承诺用来界定违约。",
+    "A single figure is simpler to communicate, but the two serve different purposes. The internal target gives early warning, and the promise defines a breach."
    ],
    [
-    "内部目标过严，应调低到对外的承诺",
-    "The internal target is too strict, so lower it to the promise",
-    "两者定成一样，便没有缓冲，第一次发现问题就是违约。首两个月达标，也说明目标做得到。",
-    "If the two were equal there would be no buffer, and the first sign of trouble would be a breach. The first two months also show that the target is achievable."
+    "不妥，对客户的承诺应当高于团队内部目标",
+    "Unwise, because the customer promise should be higher than the internal target",
+    "两者的关系说反了。承诺若高于内部目标，团队达到自己的目标时，也可能已经对客户违约。",
+    "This reverses the relationship. If the promise were higher, the team could meet its own target and still be in breach with customers."
    ]
   ],
   "refs": [
@@ -272,9 +272,9 @@
   "en": "An e-learning company buys an AI essay grading service. The agreement covers only availability and response time. After the provider replaced the model, grading errors rose noticeably, yet every monthly service report still shows all targets met. What does the agreement MOST need in addition?",
   "opts": [
    [
-    "评分准确度的量度方法和换模型前的通知",
+    "评分准确度的测量方法和换模型前的通知",
     "A way to measure grading accuracy and notice before model changes",
-    "客户买的是可靠的评分，协议却只量度系统快不快、开不开。约定准确度和更换通知，才能及早发现质量下降，并在换模型前重新测试。",
+    "客户买的是可靠的评分，协议却只衡量系统快不快、开不开。约定准确度和更换通知，才能及早发现质量下降，并在换模型前重新测试。",
     "The customer is paying for reliable grades, but the agreement measures only speed and uptime. Agreeing on accuracy and change notice lets the company spot falling quality and retest before a new model takes over."
    ],
    [

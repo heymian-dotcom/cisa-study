@@ -43,8 +43,8 @@
   "en": "Someone stuck a fake QR code on a parking payment machine. A driver scanned it, the browser showed a secure connection, and only after paying did the driver learn it was a scam. Why did the secure connection not protect the driver?",
   "opts": [
    [
-    "证书只证明域名归属，不判断对方是否诚实",
-    "A certificate shows who controls a domain, not whether that party is honest",
+    "证书只说明域名相符，不判断对方是否诚实",
+    "A certificate shows that the domain matches, not that the other party is honest",
     "骗子为自己注册的域名申请证书，名称、有效期和信任链都能通过检查，浏览器自然没有警告。查询撤销状态也没有用，因为这张证书是正常签发的。",
     "The scammer obtained a certificate for a domain that the scammer registered. The name, dates and chain all pass, so the browser has nothing to warn about. A revocation check would not help either, because the certificate was properly issued."
    ],
@@ -87,8 +87,8 @@
    [
     "每天下载一次证书撤销列表",
     "Downloading the revocation list once a day",
-    "撤销列表适合不能随时联网的系统，但每天只更新一次，最多会落后将近一天。",
-    "A list suits systems that are not always online. With one update a day, the information could be nearly a day old."
+    "撤销列表同样能查到撤销信息，但每天只下载一次，手上的资料最多会落后将近一天。",
+    "A list also shows which certificates have been revoked. With one download a day, though, the information could be nearly a day old."
    ],
    [
     "使用时核对证书的有效期",
@@ -228,7 +228,7 @@
    [
     "由内部 CA 签发，并统一分发根证书",
     "Issue them from an internal CA and distribute its root centrally",
-    "电脑由工厂管理，根证书可以一次推送到全部设备。公共 CA 要核实申请人控制某个公开域名，这些内部名称无法核实，因此不会获签发。",
+    "电脑由工厂管理，根证书可以一次推送到全部设备。公共 CA 要先核实申请人控制某个公开域名，对这些内部名称做不到，所以不会签发证书。",
     "The mill manages the computers, so the root certificate can be pushed to all of them at once. A public CA must verify control of a public domain. These internal names cannot be verified, so it would not issue for them."
    ],
    [
@@ -259,13 +259,13 @@
   "o": "e",
   "d": 6,
   "l": 3,
-  "zh": "一名货运经纪否认下过一份电子订单，称电脑当时中了恶意程序，签名由程序擅自产生。签名已验证通过。哪项证据最能回应这个说法？",
+  "zh": "一名货运经纪人否认下过一份电子订单，称电脑当时中了恶意程序，签名由程序擅自产生。签名已验证通过。哪项证据最能回应这个说法？",
   "en": "A freight broker denies placing an electronic order, claiming that malware on the computer generated the signature. The signature verifies. Which evidence BEST addresses this claim?",
   "opts": [
    [
-    "下单时有人按下签名令牌实体键的记录",
+    "下单时有人按下签名令牌确认键的记录",
     "The signing token's record that its approval button was pressed for that order",
-    "争议在于签名由人还是由程序产生。恶意程序可以调用电脑上的密钥，却按不到令牌上的实体键，所以这份记录直接针对经纪的说法。证书有效只说明私钥当时可以使用。",
+    "争议在于签名由人还是由程序产生。恶意程序可以调用电脑上的密钥，却按不到令牌上的确认键，所以这份记录直接针对经纪人的说法。证书有效只说明私钥当时可以使用。",
     "The dispute is whether a person or a program produced the signature. Malware can call a key stored on a computer but cannot press a button on a token, so this record speaks directly to the claim. A valid certificate shows only that the key could be used at the time."
    ],
    [
@@ -277,7 +277,7 @@
    [
     "订单与签署时哈希值一致的核对报告",
     "A report confirming that the order matches the hash made at signing",
-    "哈希值一致说明内容没有改动。经纪质疑的是谁签署，不是内容有没有被改。",
+    "哈希值一致说明内容没有改动。经纪人质疑的是谁签署，不是内容有没有被改。",
     "A matching hash shows that the content is unchanged. The broker is questioning who signed, not whether the content was altered."
    ],
    [

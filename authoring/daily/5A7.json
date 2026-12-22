@@ -3,7 +3,7 @@
   "o": "b",
   "d": 1,
   "l": 1,
-  "zh": "医师公会为执业医生办理电子签名证书。职员核对执照和身份证件后批准申请，再由另一系统签发证书。这名职员履行的是哪个角色？",
+  "zh": "医师协会为执业医生办理电子签名证书。职员核对执照和身份证件后批准申请，再由另一系统签发证书。这名职员履行的是哪个角色？",
   "en": "A medical association arranges e-signature certificates for doctors. A clerk checks each license and identity document and approves the request, and a separate system then issues the certificate. Which role does the clerk perform?",
   "opts": [
    [
@@ -80,15 +80,15 @@
   "en": "A hospital is assessing a cloud appointment service. The vendor says its system must be secure because a well-known CA issued its website certificate. How should the auditor regard this claim?",
   "opts": [
    [
-    "不能接受，证书只能证明域名归属",
-    "Unacceptable, because a certificate vouches only for the domain",
-    "CA 在签发前核实申请人控制这个域名，没有检查系统怎样保护病人资料。证书有效只支持连接加密和名称相符，系统安全要靠独立报告和测试来判断。",
-    "Before issuing, the CA verified control of the domain. It did not examine how the system protects patient data. A valid certificate supports only an encrypted connection and a matching name. System security has to be judged from independent reports and tests."
+    "不能接受，证书证明的只是网站身份",
+    "Unacceptable, because a certificate confirms only the site's identity",
+    "CA 在签发前核实申请人控制这个域名，有时也核实机构名称，但不会检查系统怎样保护病人资料。知名 CA 只让这个身份更可信，系统安全要靠独立报告和测试来判断。",
+    "Before issuing, a CA verifies control of the domain and sometimes the organization's name. It does not examine how the system protects patient data. A well-known CA only makes that identity more credible. System security has to be judged from independent reports and tests."
    ],
    [
     "不能接受，医院必须自行签发证书",
     "Unacceptable, because the hospital must issue the certificate itself",
-    "对外网站使用公共 CA 的证书完全正常。改由医院签发，也不会令对方的系统更安全。",
+    "对外网站使用公共 CA 的证书完全正常。改由医院签发，也不会使对方的系统更安全。",
     "A public CA's certificate is perfectly normal for a public site. Having the hospital issue it would not make the vendor's system any safer."
    ],
    [
@@ -210,7 +210,7 @@
    [
     "查询中断时，CA 会暂停签发新的证书",
     "During an outage, the CA would stop issuing new certificates",
-    "状态查询与签发是两项服务。查询服务中断，不会令 CA 停止签发。",
+    "状态查询与签发是两项服务。查询服务中断，不会使 CA 停止签发。",
     "Status checking and issuance are separate services. An outage in one does not make the CA stop issuing."
    ]
   ],
@@ -259,7 +259,7 @@
   "o": "d",
   "d": 4,
   "l": 3,
-  "zh": "渡轮公司的售票服务器被入侵，私钥可能外泄。团队重装服务器，沿用原来的密钥对取得新证书，并撤销旧证书。最严重的问题是什么？",
+  "zh": "轮渡公司的售票服务器被入侵，私钥可能外泄。团队重装服务器，沿用原来的密钥对取得新证书，并撤销旧证书。最严重的问题是什么？",
   "en": "A ferry company's ticketing server was breached, and its private key may have been exposed. The team rebuilt the server, obtained a new certificate for the existing key pair and revoked the old certificate. What is the MOST serious problem?",
   "opts": [
    [
@@ -283,7 +283,7 @@
    [
     "服务器重装后没有更换网站域名",
     "The site kept its domain name after the server was rebuilt",
-    "域名没有失守。更换域名会令乘客混淆，也解决不了私钥外泄。",
+    "域名没有失守。更换域名会使乘客混淆，也解决不了私钥外泄。",
     "The domain was not compromised. A new name would confuse passengers and would not fix the exposed key."
    ]
   ],
@@ -356,7 +356,7 @@
    [
     "缩短证书有效期，并加强监测",
     "Shorten certificate validity and step up monitoring",
-    "两项措施平时都有益处，但攻击者仍握有根私钥，签发的证书照样会通过验证。",
+    "两项措施平时都有益处，但攻击者手里仍有根私钥，签发的证书照样会通过验证。",
     "Both are worthwhile in normal times. The attacker still holds the root key, however, and certificates made with it would keep verifying."
    ]
   ],
@@ -421,7 +421,7 @@
     "File dates depend on the computer clock, are easily changed and come from a party to the dispute, so they carry little weight."
    ],
    [
-    "合同文件目前的 SHA-256 哈希值",
+    "合同文件现时的 SHA-256 哈希值",
     "The current SHA-256 hash value of the contract file",
     "哈希值可用来确认内容有没有改动，不包含任何关于签署时间的信息。",
     "A hash value helps to confirm that content is unchanged. It holds no information about when the file was signed."

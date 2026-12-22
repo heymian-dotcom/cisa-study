@@ -56,8 +56,8 @@
   {
    "zh": "主备集群与双活集群",
    "en": "Active-passive or active-active",
-   "caseZh": "主备集群有一台平时待命，切换时服务会短暂中断。双活集群几台同时工作，中断更短，但其余节点必须有余量接下全部流量。",
-   "caseEn": "In an active-passive cluster, one machine stands by and service pauses briefly at failover. In an active-active cluster all machines work, so the pause is shorter, but the remaining nodes must have room to carry the full load.",
+   "caseZh": "两台服务器平时各用 40% 的能力，一起处理请求。一台停了，另一台升到 80%，仍撑得住，这是双活。如果第二台平时只开机等候，故障后才开始工作，这是主备，切换期间客户暂时用不到服务。",
+   "caseEn": "Two servers each run at 40% of capacity and process requests together. If one stops, the other rises to 80% and still copes. That is active-active. If the second server only waits and begins work after a failure, that is active-passive, and customers are without service while the switch takes place.",
    "refs": [
     "NIST_CP"
    ]
@@ -74,8 +74,8 @@
   {
    "zh": "可用区、地区与供应商故障",
    "en": "Zone, region or supplier failure",
-   "caseZh": "系统部署在同一地区的两个可用区，一个机房停电时仍可服务。若整个地区的云服务中断，或云商的登录服务全球故障，这种部署就保护不了。",
-   "caseEn": "A system spread over two zones in one region keeps running when one facility loses power. That design does not help if the whole region goes down or the provider’s login service fails worldwide.",
+   "caseZh": "系统部署在同一地区的三个机房。整个地区的网络中断时，三个机房都连不上，要由另一地区的系统接手。若是云服务商的登录服务在全球故障，换到哪个地区都进不去，要另备登录方式或供应商。",
+   "caseEn": "A system runs in three facilities in one region. If the network of the whole region fails, none of the three can be reached and a system in another region must take over. If the provider’s login service fails worldwide, no region can be entered, and another way to log in or another supplier is needed.",
    "refs": [
     "CLOUD",
     "NIST_CP"
@@ -171,7 +171,7 @@
   {
    "frontEn": "Diverse routing",
    "frontZh": "多样路由",
-   "backZh": "把通信流量分到物理上分开的线缆或管道，避免一处损坏令全部线路中断。",
+   "backZh": "把通信流量分到物理上分开的线缆或管道，避免一处损坏使全部线路中断。",
    "backEn": "Splitting traffic over physically separate cables or conduits so that damage in one place does not cut every link."
   },
   {

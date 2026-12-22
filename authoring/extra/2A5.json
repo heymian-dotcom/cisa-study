@@ -81,7 +81,7 @@
  "en": "A supermarket chain rates the likelihood and impact of each risk from 1 to 5 and multiplies the two. The IT head reports that a risk scoring 20 will cost twice as much as one scoring 10. What should the auditor point out?",
  "opts": [
   [
-   "分数可以排先后，但没有量度损失金额",
+   "分数可以排先后，但没有衡量损失金额",
    "Scores can rank risks but do not measure the money lost",
    "1 至 5 分只是由低到高的等级，4 分的影响不等于 2 分的两倍，相乘之后仍是等级。要说明损失相差多少，需要用金额估算，例如年度预期损失。",
    "Ratings from 1 to 5 are ordered levels. An impact of 4 is not twice an impact of 2, and multiplying levels still gives levels. Comparing losses calls for money estimates such as annual loss expectancy."

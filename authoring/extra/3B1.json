@@ -19,9 +19,9 @@
     "Integration testing covers data passed between modules. Most of these errors lie inside individual programs and have nothing to do with interfaces."
    ],
    [
-    "系统测试开始太早，环境还没有备妥",
+    "系统测试开始太早，环境还没有准备好",
     "System testing began too early, before the environment was ready",
-    "环境没有备妥会造成连接失败、设置不符等问题，不会令程序的公式算错。",
+    "环境没有准备好会造成连接失败、设置不符等问题，不会使程序的公式算错。",
     "An unready environment causes failed connections or wrong settings. It does not make a formula inside a program calculate incorrectly."
    ],
    [
@@ -166,13 +166,13 @@
    [
     "结果不能接受，应降低负荷重做直到通过",
     "Unacceptable, because the test should be repeated at a lower load until it passes",
-    "降低负荷就变成了负载测试，而那一项已经达标，重做得不到新的资料。",
+    "降低负荷就变成了负载测试，而那一项已经达标，重做得不到新的信息。",
     "At a lower load this becomes a load test, which has already met its target. Repeating it would add no information."
    ],
    [
     "结果没有意义，应改用多年销售数据重做",
     "Inconclusive, because it should be repeated with years of sales data",
-    "大量数据的影响由容量测试回答，可以另外安排，但不会令这次压力测试失去意义。",
+    "大量数据的影响由容量测试回答，可以另外安排，但不会使这次压力测试失去意义。",
     "The effect of large data volumes belongs to volume testing, which can be arranged separately. It does not make this stress test meaningless."
    ]
   ],
@@ -184,13 +184,13 @@
   "o": "b",
   "d": 4,
   "l": 2,
-  "zh": "客运公司修改程序，以解决长者票没有打折的缺陷。团队随后重跑 500 个原有的回归用例，全部通过，便发布新版。长者票仍然没有打折。发布前漏做了什么？",
+  "zh": "客运公司修改程序，以解决老年票没有打折的缺陷。团队随后重跑 500 个原有的回归用例，全部通过，便发布新版。老年票仍然没有打折。发布前漏做了什么？",
   "en": "A bus company changed a program to fix a defect that left senior tickets without their discount. The team reran its 500 existing regression cases, all passed, and the new version was released. Senior tickets still get no discount. What was missed before release?",
   "opts": [
    [
     "确认测试",
     "Confirmation testing",
-    "确认测试重做当初失败的那个用例，看缺陷是否真的消除。原有的回归用例以前就能通过，说明它们没有涵盖长者票，全部通过也证明不了修复有效。",
+    "确认测试重做当初失败的那个用例，看缺陷是否真的消除。原有的回归用例以前就能通过，说明它们没有涵盖老年票，全部通过也证明不了修复有效。",
     "Confirmation testing repeats the case that failed to see whether the defect is really gone. The existing regression cases passed even before the fix, so they never covered senior tickets, and passing them again proves nothing about the repair."
    ],
    [
@@ -226,7 +226,7 @@
    [
     "改用能保留格式和对应关系的脱敏方法",
     "Use a masking method that keeps formats and links intact",
-    "问题出在脱敏的方法。同一个编号每次都换成同一个格式正确的假编号，记录就能对上，也不会泄露资料。只有确实无法替代时才考虑真实数据，这里还没有到那一步。",
+    "问题出在脱敏的方法。同一个编号每次都换成同一个格式正确的假编号，记录就能对上，也不会泄露信息。只有确实无法替代时才考虑真实数据，这里还没有到那一步。",
     "The fault lies in the masking method. If each number is always replaced by the same false number in the right format, records match and nothing is exposed. Real data is for cases with no substitute, which has not been shown here."
    ],
    [
@@ -238,7 +238,7 @@
    [
     "提供真实数据，并与外包团队签保密协议",
     "Provide the real data and sign a confidentiality agreement with the team",
-    "保密协议在泄露后有助于追究责任，不能降低学员资料在测试环境外泄的可能。",
+    "保密协议在泄露后有助于追究责任，不能降低学员信息在测试环境外泄的可能。",
     "A confidentiality agreement helps to assign liability after a leak. It does not make a leak from the test environment less likely."
    ],
    [
@@ -275,7 +275,7 @@
    [
     "把理赔步骤的 19 个缺陷改列为严重再处理",
     "Relabel the 19 claims defects as serious and handle them that way",
-    "分级应反映单个缺陷的后果。为了达到某个结果而改级别，会令标准失去作用。",
+    "分级应反映单个缺陷的后果。为了达到某个结果而改级别，会使标准失去作用。",
     "A grade should reflect the effect of the individual defect. Changing grades to reach a desired outcome undermines the criteria."
    ],
    [

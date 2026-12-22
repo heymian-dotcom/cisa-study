@@ -76,32 +76,32 @@
   "o": "b",
   "d": 2,
   "l": 2,
-  "zh": "外部评估人员想判断航空公司审计项目的督导有没有真正发挥作用。查看哪项证据最合适？",
-  "en": "An external assessor wants to judge whether supervision of audit engagements at an airline really works. Which evidence would be MOST useful?",
+  "zh": "航空公司审计部下个月有四个项目同时开工，审计经理能用于督导的时间有限。哪个项目最需要密切督导？",
+  "en": "Four engagements at an airline’s audit function start next month, and the audit manager has limited time for supervision. Which one needs the CLOSEST supervision?",
   "opts": [
    [
-    "报告发出前提出并解决的复核意见",
-    "Review comments raised and resolved before the report was issued",
-    "复核意见显示经理看过内容，解决记录和日期显示问题在报告发出前已经改正。单有签名，看不出何时复核、复核了什么。",
-    "Comments show that the manager examined the content, and the resolutions and dates show that problems were fixed in time. A signature alone does not reveal what was reviewed or when."
+    "新审计师负责的网上支付系统审计",
+    "An audit of the online payment system led by a new auditor",
+    "新手容易看漏问题，支付系统出错又会直接造成损失，两项因素都集中在这个项目上。资深审计师做高风险项目同样要复核，但走错方向的机会较小。",
+    "A beginner is more likely to miss problems, and errors in a payment system cause direct losses. Both factors meet in this engagement. High-risk work led by a senior auditor also needs review, but it is less likely to go in the wrong direction."
    ],
    [
-    "每份底稿上都有项目经理的签名",
-    "The manager’s signature on every working paper",
-    "签名可以事后补上，也可能没有细看，不能证明督导及时而且有内容。",
-    "Signatures can be added later or without close reading, so they do not prove that supervision was timely or substantive."
+    "资深审计师负责的网上订票系统审计",
+    "An audit of the online booking system led by a senior auditor",
+    "订票系统风险较高，关键测试仍要在报告发出前复核。负责人经验丰富，不必像带新手那样步步跟进。",
+    "Booking is a high-risk area, so key tests still need review before the report. An experienced lead does not need the step-by-step attention a beginner does."
    ],
    [
-    "审计手册中列明的督导程序和职责",
-    "The supervision procedures and duties set out in the audit manual",
-    "手册说明督导应该怎样做，属于设计层面，不证明各项目有照着做。",
-    "The manual describes how supervision should work. It does not show that engagements followed it."
+    "新审计师负责的会议室预订系统审计",
+    "An audit of the meeting room system led by a new auditor",
+    "新手需要指导，但会议室预订出错影响很小，投入的督导时间可以少一些。",
+    "A beginner needs guidance, but an error in booking meeting rooms has little effect, so less supervision time is justified."
    ],
    [
-    "项目经理在每个项目登记的工时",
-    "The hours the manager recorded on each engagement",
-    "工时说明投入了多少时间，时间也可能用于会议或行政工作。",
-    "Hours show how much time was spent, which may have gone to meetings or administration."
+    "资深审计师负责的文具领用系统审计",
+    "An audit of the office supplies system led by a senior auditor",
+    "风险低，负责人又有经验，按一般要求复核即可，不应占用最多时间。",
+    "The risk is low and the lead is experienced. Normal review is enough, and this engagement should not take most of the manager’s time."
    ]
   ],
   "refs": [
@@ -427,7 +427,7 @@
    [
     "请厂内控制工程师代为测试，再写入审计报告",
     "Have the plant’s control engineers do the tests and put the results in the report",
-    "工程师懂技术，但测试的是自己负责的系统，结果欠缺客观性。",
+    "工程师懂技术，但测试的是自己负责的系统，结果缺乏客观性。",
     "The engineers have the knowledge, but they would be testing a system they run themselves, so the results lack objectivity."
    ]
   ],

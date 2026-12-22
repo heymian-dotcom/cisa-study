@@ -8,10 +8,10 @@
   "en": "A sports league had four security incidents this year. If multi-factor authentication had been in use on every system, which one would it MOST likely have prevented?",
   "opts": [
    [
-    "攻击者用别处泄露的密码打开球员档案",
-    "An attacker opened player files with a password leaked elsewhere",
-    "这起事件靠冒用账户得手，多一个验证因素，单凭密码就登录不了。其余三起都没有盗用登录资料，攻击的是人的信任、程序的写法和系统的承载能力。",
-    "This attacker succeeded by taking over an account, and a second factor would have made the password useless on its own. The other three did not rely on stolen logins. They exploited trust, a coding flaw and limited capacity."
+    "攻击者试中常用密码，打开了球员档案",
+    "An attacker tried common passwords until player files opened",
+    "这起事件靠猜中密码得手，多一个验证因素，单凭密码就登录不了。其余三起都不靠密码，攻击的是人的信任、程序的写法和系统的承载能力。",
+    "This attacker got in by guessing a password, and a second factor would have made the password useless on its own. The other three did not depend on a password. They exploited trust, a coding flaw and limited capacity."
    ],
    [
     "会计按冒充赞助商的邮件更改收款账户",
@@ -79,14 +79,14 @@
   "o": "c",
   "d": 3,
   "l": 2,
-  "zh": "博物馆闭馆的一个晚上，恶意程序由一台导览屏传到另外 47 台。当晚没有人使用导览屏或安装任何软件，导览屏也不能收邮件。哪项措施最能防止这种扩散？",
-  "en": "One night while a museum was closed, malicious code spread from one visitor information screen to 47 others. Nobody used the screens or installed anything that night, and they cannot receive email. Which measure would BEST prevent this kind of spread?",
+  "zh": "博物馆闭馆的一个晚上，恶意程序由一台导览屏传到另外 47 台。当晚没有人使用导览屏或安装任何软件，导览屏也不能收邮件。厂商已经停产，不再提供补丁。哪项措施最能防止再次扩散？",
+  "en": "One night while a museum was closed, malicious code spread from one visitor information screen to 47 others. Nobody used the screens or installed anything that night, and they cannot receive email. The model is discontinued, and no more patches will be issued. Which measure would BEST prevent another spread?",
   "opts": [
    [
-    "及时修补导览屏，并限制彼此的连接",
-    "Patching the screens promptly and limiting traffic between them",
-    "不需要人操作就能沿网络扩散，是蠕虫的特点。它利用系统漏洞和互通的网络传播，补上漏洞并限制连接，这两个条件便不再具备。备份只能帮助事后恢复。",
-    "Spreading across a network with no human action is the mark of a worm. A worm needs a vulnerability and an open connection, and patching with restricted traffic removes both. Backups only help afterward."
+    "只允许导览屏与内容服务器通信",
+    "Allowing the screens to communicate only with the content server",
+    "不需要人操作就能沿网络扩散，是蠕虫的特点。它靠系统漏洞和互通的网络传播。漏洞补不上，就要切断另一个条件，使导览屏彼此无法连接。备份只能帮助事后恢复。",
+    "Spreading across a network with no human action is the mark of a worm, which needs a vulnerability and an open connection. The first cannot be patched, so removing the second keeps it from moving between screens. Backups only help afterward."
    ],
    [
     "培训员工不要打开来历不明的附件",
@@ -103,7 +103,7 @@
    [
     "每天备份导览屏的内容和各项设置",
     "Backing up the content and settings of the screens every day",
-    "备份能让导览屏较快恢复，对阻止感染没有作用。漏洞仍在，恢复后还会再次中招。",
+    "备份能让导览屏较快恢复，对阻止感染没有作用。漏洞仍在，恢复后还会再次感染。",
     "Backups speed up recovery but do nothing to stop infection. With the vulnerability still there, restored screens would be infected again."
    ]
   ],
@@ -117,7 +117,7 @@
   "o": "d",
   "d": 4,
   "l": 3,
-  "zh": "网课公司的学员登录后，在另一个网站点开一张图片，账户里的收件地址随即被改。日志显示，修改请求由学员自己的浏览器发出，登录状态有效，格式也正确。哪项修正最直接？",
+  "zh": "网课公司的学员登录后，在另一个网站点开一张图片，账户里的收货地址随即被改。日志显示，修改请求由学员自己的浏览器发出，登录状态有效，格式也正确。哪项修正最直接？",
   "en": "While logged in to an e-learning company's site, learners clicked a picture on a different website, and the delivery address in their accounts changed at once. Logs show that each request came from the learner's own browser, with a valid session and in the correct format. Which fix is MOST direct?",
   "opts": [
    [
@@ -167,7 +167,7 @@
    [
     "安装之前，逐一核对更新的数字签名",
     "Check the digital signature of each update before installing it",
-    "核对签名能发现传送途中被改动或冒名的更新，应当保留。这次签名本来就是厂商用正式密钥签的。",
+    "核对签名能发现传输途中被改动或冒名的更新，应当保留。这次签名本来就是厂商用正式密钥签的。",
     "Checking signatures catches updates that are altered on the way or come from an impostor, and it should continue. This one was signed with the vendor's genuine key."
    ],
    [
@@ -193,32 +193,32 @@
   "o": "a",
   "d": 5,
   "l": 2,
-  "zh": "唱片公司的服务器被勒索软件加密，公司用备份在一天内恢复了全部文件。攻击者随后发来几首未发行歌曲，威胁公开其余部分。IT 主管说业务已恢复正常，可以结案。审计师的哪项意见最恰当？",
-  "en": "Ransomware encrypted a record label's servers, and the company restored every file from backup within a day. The attacker then sent several unreleased songs and threatened to publish the rest. The IT manager says business is back to normal and the case can be closed. Which view from the auditor is MOST appropriate?",
+  "zh": "攻击者以管理员身份在唱片公司的版税系统里停留了十天。系统没有停顿，文件没有被加密，完整的出口流量记录也显示没有数据外传。审计师应建议先查明什么？",
+  "en": "An attacker spent ten days inside a record label's royalty system with administrator rights. The system never stopped, no files were encrypted, and complete outbound traffic records show that no data left. What should the auditor recommend finding out FIRST?",
   "opts": [
    [
-    "数据已经外流，应继续评估影响和通知",
-    "Data has been stolen, so impact and notification need attention",
-    "备份解决了可用性问题。攻击者手上有真实的歌曲，说明机密性也已受损，备份收不回外流的数据，仍要查清外流范围、影响和通知义务。",
-    "Backups solved the availability problem. The attacker holds genuine songs, so confidentiality has been lost as well. Backups cannot bring that data back, and the extent, the impact and any duty to notify still have to be settled."
+    "版税比率和收款账户有没有被改动",
+    "Whether royalty rates and payee accounts were altered",
+    "可用性和机密性都没有受损的迹象，还没有排除的是完整性。管理员权限足以悄悄改动数据，错误的比率会带进每一期付款，应与已批准的合同和变更记录核对。",
+    "Nothing suggests a loss of availability or confidentiality, so integrity is what remains in doubt. Administrator rights are enough to change data quietly, and a wrong rate would carry into every payment. The data should be checked against approved contracts and change records."
    ],
    [
-    "文件已经全部恢复，可以同意结案",
-    "All files have been restored, so the case may be closed",
-    "如果只有文件被加密，恢复并补上漏洞后可以准备结案。这里已有数据外流的证据，风险还在。",
-    "If files had only been encrypted, the case could move toward closure after recovery and repairs. There is evidence of theft here, so the risk remains."
+    "备份能不能在规定时间内恢复系统",
+    "Whether backups can restore the system within the required time",
+    "恢复能力关系到可用性，应当定期测试。系统一直正常运行，眼前没有需要恢复的停顿。",
+    "The ability to restore concerns availability and should be tested regularly. The system kept running, so there is no outage to recover from at present."
    ],
    [
-    "备份可能不完整，应重新核对歌曲文件",
-    "The backup may be incomplete, so song files need rechecking",
-    "核对备份能确认内容没有缺失。这里的文件已全部恢复，眼前的威胁是公开，与缺失无关。",
-    "Rechecking confirms that nothing is missing. Every file has already been restored, and the threat now is publication, not loss."
+    "歌手的合同有没有被复制到外部",
+    "Whether artists' contracts were copied to an outside address",
+    "这关系到机密性，流量记录缺失时应当优先查。这里的记录完整，已显示没有数据外传。",
+    "This concerns confidentiality and would come first if traffic records were missing. Here they are complete and show that no data left."
    ],
    [
-    "应支付赎金，换取对方删除盗走的歌曲",
-    "A ransom should be paid so that the songs are deleted",
-    "付款后无法核实对方有没有删除，还可能违反制裁规定。是否付款由高级管理层决定，审计师不应主张。",
-    "Nobody could verify the deletion after payment, and paying may violate sanctions. The decision belongs to senior management, and an auditor should not press for it."
+    "服务器能不能承受大量的恶意请求",
+    "Whether the servers could withstand a flood of malicious requests",
+    "承载能力用来应对拒绝服务攻击。攻击者已经取得管理员权限，没有靠大量请求使系统瘫痪。",
+    "Capacity matters against a denial-of-service attack. This attacker already had administrator rights and did not try to overwhelm the system."
    ]
   ],
   "refs": [
@@ -231,17 +231,17 @@
   "o": "c",
   "d": 3,
   "l": 3,
-  "zh": "律师事务所一台服务器不断连接陌生地址，机上的防护软件和任务列表却显示一切正常。取证人员已保存内存，安全团队怀疑系统核心被改动。接下来哪种检查最可靠？",
+  "zh": "律师事务所一台服务器不断连接陌生地址，本机的防护软件和任务列表却显示一切正常。取证人员已保存内存，安全团队怀疑系统核心被改动。接下来哪种检查最可靠？",
   "en": "A server at a law firm keeps connecting to an unfamiliar address, yet its own protection software and task list show nothing wrong. Examiners have saved its memory, and the security team suspects that the core of the operating system was altered. Which check would be MOST reliable next?",
   "opts": [
    [
     "用可信的外部介质启动，再检查硬盘",
     "Start it from trusted outside media and examine the disk",
-    "隐藏工具包会改动系统，使机上的工具看不到恶意程序。从外部介质启动，就不必依靠可能受骗的系统来报告自己的状况。更新机上的软件后再扫描，仍受同一系统欺骗。",
+    "隐藏工具包会改动系统，使本机的工具看不到恶意程序。从外部介质启动，就不必依靠可能受骗的系统来报告自己的状况。更新本机的软件后再扫描，仍受同一系统欺骗。",
     "A rootkit alters the system so that tools running on it cannot see the malware. Starting from outside media means not relying on a deceived system to describe itself. An updated scan on the same system could still be fooled."
    ],
    [
-    "更新机上的防护软件，再作全面扫描",
+    "更新本机的防护软件，再做全面扫描",
     "Update its protection software and run a full scan",
     "更新后能识别更多已知恶意程序，适合一般感染。这里系统本身不可信，扫描结果也不可信。",
     "An update helps to recognize more known malware and suits ordinary infections. Here the system itself cannot be trusted, and neither can the scan."
@@ -307,8 +307,8 @@
   "o": "a",
   "d": 2,
   "l": 2,
-  "zh": "电影制片厂的所有电脑共用同一个本地管理员密码。攻击者骗取一名剪辑师的登录信息，在其电脑上得到这个密码，再接连登录 30 台电脑，最后找到未上映的影片。哪项改进最能阻止中间的扩散？",
-  "en": "All computers at a film studio share one local administrator password. An attacker tricked an editor out of a login, obtained this password on the editor's computer, logged in to 30 other computers with it and finally found an unreleased film. Which improvement would BEST stop the spread in the middle of this attack?",
+  "zh": "电影制片厂的所有电脑共用同一个本地管理员密码。攻击者骗取一名剪辑师的登录信息，在其电脑上得到这个密码，再用它登录另外 30 台电脑，每台都一次成功，最后找到未上映的影片。哪项改进最能阻止中间的扩散？",
+  "en": "All computers at a film studio share one local administrator password. An attacker tricked an editor out of a login, obtained this password on the editor's computer and used it to log in to 30 other computers, each at the first try. The attacker finally found an unreleased film. Which improvement would BEST stop the spread in the middle of this attack?",
   "opts": [
    [
     "每台电脑改用不同的本地管理员密码",
@@ -323,16 +323,16 @@
     "Training lowers the chance of entry, which is the first stage. It does not limit what an attacker does once inside."
    ],
    [
-    "对外传送大文件时，须经主管批准",
+    "对外发送大文件时，须经主管批准",
     "Require a manager's approval to send large files outside",
     "这项控制针对最后的外传。到那时，攻击者已走遍 30 台电脑并找到影片。",
     "This control addresses the final step of sending data out. By then the attacker has been through 30 computers and found the film."
    ],
    [
-    "从招聘广告中删去所用系统的介绍",
-    "Remove descriptions of the studio's systems from job ads",
-    "减少公开的资料会让侦察较难进行，但攻击者进入后，靠的是共用密码。",
-    "Publishing less makes reconnaissance harder. Once inside, though, the attacker relied on the shared password."
+    "连续三次登录失败，就锁定管理员账户",
+    "Lock an administrator account after three failed logins in a row",
+    "锁定能挡住反复猜测密码的暴力破解。攻击者拿着正确的密码，每台一次就登录成功，不会触发锁定。",
+    "Lockout stops brute force, which guesses again and again. This attacker held the correct password and got in at the first try, so lockout would never trigger."
    ]
   ],
   "refs": [

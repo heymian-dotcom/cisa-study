@@ -3,32 +3,32 @@
   "o": "a",
   "d": 1,
   "l": 1,
-  "zh": "审计师要核实一所职业学校向软件厂商购买了多少个许可证。哪项证据最可靠？",
-  "en": "An auditor needs to verify how many licenses a vocational school bought from a software vendor. Which evidence is MOST reliable?",
+  "zh": "职业学校规定，机房温度不得超过 27 度。审计师要核实上个月有没有超标。哪项证据最可靠？",
+  "en": "A vocational school requires its server room to stay at or below 27 degrees Celsius. An auditor needs to verify whether the limit was exceeded last month. Which evidence is MOST reliable?",
   "opts": [
    [
-    "厂商直接寄给审计师的确认函",
-    "A confirmation the vendor sends directly to the auditor",
-    "厂商独立于学校，回复又没有经过学校的手，来源和传递方式都可靠。合同扫描件虽然也来自外部，却由学校转交，可能被改动。",
-    "The vendor is independent of the school, and its reply does not pass through the school's hands. A scanned contract also comes from outside, but the school supplied it and could have altered it."
+    "监控系统自动写入、无法修改的读数",
+    "Readings logged automatically by a monitoring system and locked against editing",
+    "读数在当时自动产生，写入后又没有人能改动，来自控制良好的系统。登记表虽然也是当时留下的，但手工填写可能出错，事后也能补改。",
+    "The system recorded the readings at the time and nobody can change them, so they come from a well-controlled source. A register is also kept at the time, but manual entries can be wrong or altered later."
    ],
    [
-    "采购部门交来的合同扫描件",
-    "A scanned contract supplied by the purchasing department",
-    "合同是有用的书面证据，但经被审计方转交，又是扫描件，可靠性低于直接确认。",
-    "A contract is useful written evidence, but a scan passed on by the auditee is less reliable than direct confirmation."
+    "值班员每班填写、可以补改的登记表",
+    "A register that staff fill in each shift and can correct later",
+    "登记表能显示值班员有没有巡查，但手工填写可能抄错，事后又能补改，可靠性较低。",
+    "The register shows whether staff made their rounds, but manual entries may be wrong and can be changed later, so it is less reliable."
    ],
    [
-    "IT 主管维护的许可证电子表格",
-    "A license spreadsheet maintained by the IT manager",
-    "表格能显示学校自己的记录，但由内部人员编制，也容易修改。",
-    "The spreadsheet shows the school's own records, but it is prepared internally and is easy to change."
+    "设施主管根据读数整理的温度趋势图",
+    "A temperature trend chart the facilities manager prepared from the readings",
+    "趋势图方便看出变化，但经过主管整理，可能略去个别超标时段，要先与原始读数核对。",
+    "A chart makes changes easy to see, but the manager prepared it and may have left out brief peaks. It must first be compared with the original readings."
    ],
    [
-    "财务主管在会议上所作的说明",
-    "An explanation the finance manager gives in a meeting",
-    "口头说明可以提供线索，单独使用时证明力最弱。",
-    "An oral explanation offers leads but is the weakest evidence when used alone."
+    "值班员在访谈中对当月温度的回忆",
+    "What duty staff recall in interviews about the temperature that month",
+    "回忆可以提供线索，但上个月的读数很难记准，单独使用时证明力最弱。",
+    "Recollections can offer leads, but few people remember last month's readings accurately. Used alone, this is the weakest evidence."
    ]
   ],
   "refs": [
@@ -197,7 +197,7 @@
    [
     "按制度规定写流程记录，把差异当作个别情况",
     "Document the process as the policy states and treat this as a one-off",
-    "没有证据说明只是个别情况。按制度来写，会令后续测试建立在错误的理解上。",
+    "没有证据说明只是个别情况。按制度来写，会让后续测试建立在错误的理解上。",
     "Nothing shows that this is a one-off. Documenting the policy version would base later tests on a wrong understanding."
    ],
    [
@@ -231,7 +231,7 @@
     "To find omissions, start from the source data and see whether each item appears on the list. Starting from the list can never lead to the items it left out."
    ],
    [
-    "从清单抽取供应商，回到采购系统核对资料",
+    "从清单抽取供应商，回到采购系统核对内容",
     "Select suppliers on the list and check their details in the purchasing system",
     "这个方向测试清单内容是否真实和准确，抽到的都是已经列出的供应商。",
     "This direction tests whether the listed items are genuine and accurate. Every item selected is already on the list."
@@ -427,7 +427,7 @@
    [
     "略去这个事项，因为双方的说法无法核实",
     "Leave the matter out because neither account can be verified",
-    "没有可证明的演练，本身就是重要的恢复风险。略去会令读者以为没有问题。",
+    "没有可证明的演练，本身就是重要的恢复风险。略去会让读者以为没有问题。",
     "Having no provable recovery test is an important risk in itself. Leaving it out would suggest that all is well."
    ]
   ],

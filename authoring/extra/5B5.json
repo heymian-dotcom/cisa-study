@@ -149,7 +149,7 @@
   "o": "d",
   "d": 4,
   "l": 2,
-  "zh": "旅游保险公司 300 名客户的健康资料外泄。IT 主管认为人数不多，不必通知监管机构。响应计划没有写明由谁决定。这个问题应交由谁判断？",
+  "zh": "旅游保险公司 300 名客户的健康数据泄露。IT 主管认为人数不多，不必通知监管机构。响应计划没有写明由谁决定。这个问题应交由谁判断？",
   "en": "Health data on 300 customers of a travel insurer has leaked. The IT manager thinks the number is too small to notify the regulator. The response plan does not say who decides. Who should make this judgment?",
   "opts": [
    [
@@ -173,7 +173,7 @@
    [
     "评价响应过程的内部审计师",
     "The internal auditor reviewing the response",
-    "审计师可以指出计划的缺口，并检查通知是否及时。代管理层作决定会损害客观性。",
+    "审计师可以指出计划的缺口，并检查通知是否及时。代管理层作出决定会损害客观性。",
     "The auditor can point out the gap in the plan and check whether notices were timely. Deciding on management's behalf would impair objectivity."
    ]
   ],
@@ -186,7 +186,7 @@
   "o": "a",
   "d": 5,
   "l": 1,
-  "zh": "事件响应计划与灾难恢复计划，两者最主要的分别是什么？",
+  "zh": "事件响应计划与灾难恢复计划，两者最主要的区别是什么？",
   "en": "What is the MAIN difference between an incident response plan and a disaster recovery plan?",
   "opts": [
    [
@@ -260,7 +260,7 @@
   "o": "e",
   "d": 1,
   "l": 3,
-  "zh": "连锁超市的事件登记册全年只有六宗安全事件，每宗都处理妥当。审计师担心有些事件从未登记。哪项程序最能查出漏记的事件？",
+  "zh": "连锁超市的事件登记册全年只有六起安全事件，每起都处理妥当。审计师担心有些事件从未登记。哪项程序最能查出漏记的事件？",
   "en": "A supermarket chain's incident register shows only six security incidents for the year, all handled properly. The auditor worries that some incidents were never registered. Which procedure is MOST likely to reveal them?",
   "opts": [
    [
@@ -282,9 +282,9 @@
     "A confirmation makes managers accountable. They may be unaware of an incident or may not regard it as one."
    ],
    [
-    "把今年登记的数量与前两年作出比较",
+    "把今年登记的数量与前两年进行比较",
     "Compare this year's number of entries with the previous two years",
-    "数量比较可以提示异常，适合用来判断是否需要深入检查，不能指出漏记了哪一宗。",
+    "数量比较可以提示异常，适合用来判断是否需要深入检查，不能指出漏记了哪一起。",
     "A comparison may hint that something is odd and that a closer look is needed. It cannot identify which incident is missing."
    ]
   ],

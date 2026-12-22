@@ -22,7 +22,7 @@
     "设备的误拒率过高，员工要反复扫描",
     "Its false rejection rate is too high, so employees must scan repeatedly",
     "误拒会造成排队和不便，不会让没有扫描的人获准进入。",
-    "False rejection causes queues and inconvenience. It does not give entry to people who were never scanned."
+    "False rejection causes delays and inconvenience. It does not give entry to people who were never scanned."
    ],
    [
     "访客的虹膜资料没有预先登记到系统",
@@ -298,11 +298,11 @@
    [
     "气体外泄，浓度不足以把火扑灭",
     "The gas would leak out and become too thin to put out a fire",
-    "洁净气体要在密封的房间里达到并保持一定浓度才有效。线缆孔令气体流失，火可能重新燃起，应尽快用防火材料封堵。",
+    "洁净气体要在密封的房间里达到并保持一定浓度才有效。线缆孔使气体流失，火可能重新燃起，应尽快用防火材料封堵。",
     "Clean agent works only if a sealed room reaches and holds a certain concentration. Gas would escape through the openings and the fire could flare up again, so they should be sealed with fire-resistant material."
    ],
    [
-    "气体会导电，令通电的设备短路",
+    "气体会导电，使通电的设备短路",
     "The gas would conduct electricity and short-circuit live equipment",
     "洁净气体不导电，这正是它适合机房的原因。会造成短路的是水。",
     "Clean agent does not conduct electricity, which is why it suits computer rooms. Water is what causes short circuits."
@@ -316,7 +316,7 @@
    [
     "烟雾探测器会因通风而频繁误报",
     "Smoke detectors would raise frequent false alarms because of the airflow",
-    "气流通常会冲淡烟雾，令探测变慢，而不会引起误报。最直接受影响的仍是气体浓度。",
+    "气流通常会冲淡烟雾，使探测变慢，不会引起误报。最直接受影响的仍是气体浓度。",
     "Airflow tends to thin out smoke and slow detection rather than cause false alarms. The gas concentration is affected most directly."
    ]
   ],
@@ -338,7 +338,7 @@
     "Technicians who cannot hear the alarm cannot leave in time, which endangers them directly. Louder alarms and flashing lights are needed at once. The other findings affect how well the fire is suppressed and come next."
    ],
    [
-    "机房门底的缝隙令气体可能外泄",
+    "机房门底有缝隙，气体可能外泄",
     "A gap under the door could let some of the gas escape",
     "气体外泄会降低浓度，火可能灭不掉，应尽快密封，但不直接危及室内人员。",
     "Leakage lowers the concentration and the fire may not go out. The gap should be sealed soon but does not directly endanger people inside."
@@ -346,7 +346,7 @@
    [
     "两只气瓶的定期检查逾期一个月",
     "The regular check of two gas cylinders is a month overdue",
-    "逾期令气瓶状况不明，应尽快补做检查。短期逾期的影响较小。",
+    "逾期使气瓶状况不明，应尽快补做检查。短期逾期的影响较小。",
     "The condition of the cylinders is unknown until the check is made up. A short delay has limited effect."
    ],
    [

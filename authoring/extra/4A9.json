@@ -76,7 +76,7 @@
   "o": "b",
   "d": 2,
   "l": 2,
-  "zh": "水族馆一台服务器与日志平台断线五天，由周一零时到周五 24 时。服务器本机只保留最近三天的记录，恢复连线后随即补送。审计师要审阅该周的权限改动，应怎样看待这些记录？",
+  "zh": "水族馆一台服务器与日志平台断线五天，从周一零时到周五 24 时。服务器本机只保留最近三天的记录，恢复连接后立即补送。审计师要审阅该周的权限改动，应怎样看待这些记录？",
   "en": "A server at an aquarium lost its connection to the log platform for five days, from the start of Monday to the end of Friday. The server keeps only the latest three days locally and sent them as soon as the link returned. The auditor is reviewing access changes for that week. How should the records be regarded?",
   "opts": [
    [

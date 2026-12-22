@@ -39,7 +39,7 @@
   "o": "b",
   "d": 2,
   "l": 2,
-  "zh": "活动公司遗失一部公司平板。平板已启用全盘加密，但为方便轮班，解锁码写在背面的标签上。里面的客户资料面临多大风险？",
+  "zh": "活动策划公司遗失一部公司平板。平板已启用全盘加密，但为方便轮班，解锁码写在背面的标签上。里面的客户资料面临多大风险？",
   "en": "An event company loses one of its tablets. The tablet has full encryption, but the unlock code is written on a label on the back so that shifts can share it. How much risk is there to the customer data on it?",
   "opts": [
    [
@@ -209,7 +209,7 @@
    [
     "停用全部电梯，直到补丁和检验都完成",
     "Shut down all elevators until both patch and inspection are done",
-    "若漏洞正在被利用并威胁乘客，才需要停用。隔离已能降低风险，停用三个月会令大楼难以运作。",
+    "若漏洞正在被利用并威胁乘客，才需要停用。隔离已能降低风险，停用三个月会使大楼难以运作。",
     "A shutdown would be justified if the flaw were being exploited and endangering passengers. Isolation can reduce the risk, and three months without elevators would cripple the building."
    ]
   ],
@@ -259,14 +259,14 @@
   "o": "d",
   "d": 6,
   "l": 2,
-  "zh": "审计师扫描网络，发现 60 台没有登记的智能电视和语音音箱，都由各部门自行购买后接上内部网络。哪项控制最能防止这种情况继续发生？",
-  "en": "A network scan by the auditor finds 60 unregistered smart TVs and voice speakers. Departments bought them on their own and connected them to the internal network. Which control would BEST stop this from continuing?",
+  "zh": "审计师扫描网络，发现 60 台没有登记的智能电视和智能音箱，都由各部门自行购买后接上内部网络。哪项控制最能防止这种情况继续发生？",
+  "en": "A network scan by the auditor finds 60 unregistered smart TVs and smart speakers. Departments bought them on their own and connected them to the internal network. Which control would BEST stop this from continuing?",
   "opts": [
    [
-    "新设备须先登记并通过检查，网络才放行",
-    "Require registration and a security check before the network admits a device",
-    "问题在于谁都可以买来就接上。把登记和检查设为接入的条件，不合格的设备从一开始就进不来。每月扫描也能发现新设备，但那时它们已经在网络上运行。",
-    "The problem is that anyone can buy a device and plug it in. When registration and a check are conditions for access, unsuitable devices never get on. Monthly scans would find new ones too, but only after they are already running on the network."
+    "联网设备须先经安全审核并登记，才可采购",
+    "Require a security review and registration before any networked device is bought",
+    "问题在于各部门可以随意购买。采购前先审核密码和更新期限等要求，并登记负责人，不合格的设备就不会买进来，信息部也知道有哪些设备。每月扫描也能发现新设备，但那时已经买下并接上网络。",
+    "The problem is that departments can buy whatever they like. A review of passwords and update periods before purchase keeps unsuitable devices out, and registration tells IT what exists and who owns it. Monthly scans would find new devices too, but only after they have been bought and connected."
    ],
    [
     "每月扫描一次网络，把新设备补录进清单",

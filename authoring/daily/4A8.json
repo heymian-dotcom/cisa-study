@@ -44,7 +44,7 @@
   "opts": [
    [
     "修复两周后仍没有补做审阅",
-    "No follow-up review was done two weeks after the repair",
+    "Two weeks after the repair, the review is still outstanding",
     "紧急流程先放宽、后补齐，事后审阅是唯一能查出不当修改的关口。逾期没有做，这次变更便完全没有经过独立检查。",
     "The emergency route relaxes steps first and makes them up later. The review is the only point at which an improper change would be caught, and without it nobody independent has checked the repair."
    ],
@@ -76,13 +76,13 @@
   "o": "b",
   "d": 2,
   "l": 2,
-  "zh": "慈善机构只有两名程序员，由其自行把程序放进生产环境，短期内无法增聘。哪项补偿控制最有效？",
+  "zh": "慈善机构只有两名程序员，由其自行把程序放进生产环境，短期内无法增加人手。哪项补偿控制最有效？",
   "en": "A charity has only two programmers. They place their own programs in production, and no more staff can be hired soon. Which compensating control is MOST effective?",
   "opts": [
    [
     "由不参与开发的主管审阅系统生成的变更日志",
-    "Have a manager who does no development review the system change log",
-    "程序员无法改动的日志，加上独立的人审阅，可以发现未经批准的上线。它弥补了分工不足，又不需要增聘。",
+    "Have a manager outside development review the system-generated change log",
+    "程序员无法改动的日志，加上独立的人审阅，可以发现未经批准的上线。它弥补了分工不足，又不需要增加人手。",
     "A log the programmers cannot alter, reviewed by someone independent, exposes deployments without approval. It makes up for the missing separation without extra staff."
    ],
    [
@@ -241,7 +241,7 @@
    [
     "每年重新批准一次路由器的基线文件",
     "Annual reapproval of the router baseline document",
-    "更新文件可以令标准保持适用，却没有说明设备是否仍符合标准。",
+    "更新文件可以使标准保持适用，却没有说明设备是否仍符合标准。",
     "Updating the document keeps the standard relevant but does not show whether devices still meet it."
    ],
    [
@@ -278,7 +278,7 @@
    [
     "网络规则的基线从未获得批准",
     "The baseline for the network rule was never approved",
-    "基线有没有批准，影响的是治理是否恰当，不会令设置在三天后自动改变。",
+    "基线有没有批准，影响的是治理是否恰当，不会使设置在三天后自动改变。",
     "Whether a baseline was approved concerns governance. It does not make a setting change by itself three days later."
    ],
    [
@@ -297,8 +297,8 @@
   "o": "e",
   "d": 5,
   "l": 2,
-  "zh": "证券公司本周只能先修补一个系统的漏洞。各系统的情况如下，应先修补哪一个？",
-  "en": "A brokerage can patch only one system first this week. Based on the facts given for each, which one should it be?",
+  "zh": "证券公司本周只来得及修补一个系统的漏洞。根据各系统的情况，应先修补哪一个？",
+  "en": "A brokerage has time to patch only one system this week. Given the facts about each, which one should come FIRST?",
   "opts": [
    [
     "客户交易网站，评分 8.1，已有人利用",
@@ -340,7 +340,7 @@
    [
     "未修补的 3% 涉及哪些系统和漏洞",
     "Which systems and flaws make up the unpatched 3%",
-    "剩余风险来自没有修补的部分。若其中包括面向互联网又正被利用的系统，97% 也不能令人放心。",
+    "剩余风险来自没有修补的部分。若其中包括面向互联网又正被利用的系统，97% 也不能让人放心。",
     "Residual risk lies in what was not patched. If that includes an internet-facing system under attack, 97% offers no comfort."
    ],
    [
@@ -395,7 +395,7 @@
    [
     "立即停用整个文件系统，直到补丁发布为止",
     "Shut down the whole document system until the patch is released",
-    "这样能挡住攻击，却令业务停顿两周。只关闭有漏洞的功能，代价小得多。",
+    "这样能挡住攻击，却使业务停顿两周。只关闭有漏洞的功能，代价小得多。",
     "This would stop the attacks but halt work for two weeks. Closing only the affected feature costs far less."
    ]
   ],
@@ -413,7 +413,7 @@
    [
     "把电脑隔离，并为例外定下到期日和更换计划",
     "Isolate it and give the exception an end date and a replacement plan",
-    "接受风险之前应先把风险降到可行的低水平。隔离切断了从办公网攻入的途径，到期日令例外不会无限期延续。",
+    "接受风险之前应先把风险降到可行的低水平。隔离切断了从办公网攻入的途径，到期日使例外不会无限期延续。",
     "Risk should be reduced as far as practical before it is accepted. Isolation cuts the route from the office network, and an end date keeps the exception from running on forever."
    ],
    [

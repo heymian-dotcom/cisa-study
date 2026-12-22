@@ -246,8 +246,8 @@
     "This also tests a period but deals with areas such as security and availability. It suits an evaluation of data protection, not financial reporting."
    ],
    [
-    "SOC 3 公开概要报告",
-    "SOC 3 public summary report",
+    "SOC 3 报告",
+    "SOC 3 report",
     "SOC 3 是可以公开的概要，没有测试细节，只适合初步了解服务商。",
     "SOC 3 is a summary for general release without details of tests. It is suitable only for a first look at a provider."
    ]
@@ -304,7 +304,7 @@
     "展览公司没有做好报告要求客户执行的控制",
     "The company did not carry out controls the report expects of customers",
     "停用离职人员的账户通常由客户自己负责，会列为用户实体补充控制。服务商的控制再好，客户没有做到，保护仍然有缺口。",
-    "Disabling leavers' accounts is normally the customer's job and is listed among the complementary user entity controls. However good the vendor's controls, protection has a gap when the customer does not do its part."
+    "Disabling the accounts of departed employees is normally the customer's job and is listed among the complementary user entity controls. However good the vendor's controls, protection has a gap when the customer does not do its part."
    ],
    [
     "服务商的审计师只检查设计，没有测试运行",
@@ -371,7 +371,7 @@
   "o": "d",
   "d": 6,
   "l": 2,
-  "zh": "港口的软件维护商把夜间支援转包给一家境外公司，港口事后才知道对方能登录生产系统。合同中写入哪项要求，最能防止这种情况？",
+  "zh": "港口的软件维护商把夜间支持转包给一家境外公司，港口事后才知道对方能登录生产系统。合同中写入哪项要求，最能防止这种情况？",
   "en": "A port's software maintenance vendor subcontracted night support to a company abroad. The port learned only later that this company could log in to its live systems. Which contract requirement would BEST have prevented this?",
   "opts": [
    [

@@ -51,7 +51,7 @@
    [
     "增加开会次数，兼顾变更单和重大项目",
     "Meet more often to cover both change tickets and major projects",
-    "多开会可以腾出时间讨论项目，但高管仍在做日常审批，也容易令 IT 管理层推卸责任。",
+    "多开会可以腾出时间讨论项目，但高管仍在做日常审批，也容易让 IT 管理层推卸责任。",
     "More meetings make room for the projects. Executives would still be doing daily approvals, and IT management could avoid its own responsibility."
    ],
    [
@@ -111,7 +111,7 @@
   "o": "e",
   "d": 3,
   "l": 3,
-  "zh": "农业信贷公司用 AI 建议是否放贷，信贷员有权推翻。三个月处理了 6,000 宗申请，全部照建议决定，平均每宗只用 4 秒。最合理的判断是什么？",
+  "zh": "农业信贷公司用 AI 建议是否放贷，信贷员有权推翻。三个月处理了 6,000 份申请，全部照建议决定，平均每份只用 4 秒。最合理的判断是什么？",
   "en": "An agricultural lender uses AI to advise on loan decisions, and loan officers may override it. In three months they decided 6,000 applications, all as advised, in four seconds each on average. What is the MOST reasonable judgment?",
   "opts": [
    [
@@ -123,7 +123,7 @@
    [
     "模型的建议准确，信贷员没有理由要推翻",
     "The model’s advice is accurate, so officers had no reason to override it",
-    "没有人推翻，不等于建议正确。要比较贷款其后的表现和被拒客户的情况，才知道模型是否准确。",
+    "没有人推翻，不等于建议正确。要比较贷款后来的表现和被拒客户的情况，才知道模型是否准确。",
     "The absence of overrides does not prove that the advice was right. Accuracy would have to be shown by how loans performed and by a look at rejected customers."
    ],
    [
@@ -230,7 +230,7 @@
     "The risk depends on what a person can really do. The conflict arises from old and new access combined, and only the rights now in the system show that in full."
    ],
    [
-    "访谈各部门主管，了解下属目前的工作",
+    "访谈各部门主管，了解下属现时的工作",
     "Interview department managers about the work their staff now do",
     "主管知道下属的工作安排，却多半不知道调岗前的权限仍然有效，得到的只是预期分工。",
     "Managers know how work is assigned but are often unaware that earlier access is still active. They would describe the intended division of duties."
@@ -242,7 +242,7 @@
     "This identifies who changed jobs and narrows the search. A job description does not show whether access was removed from the system."
    ],
    [
-    "查阅调岗申请，确认每宗都有主管批准",
+    "查阅调岗申请，确认每份都有主管批准",
     "Check that a manager approved every request for a job change",
     "批准证明调岗合规，与原有权限有没有取消是两回事。",
     "Approval shows that the move was authorized. Whether earlier access was taken away is a separate matter."

@@ -4,14 +4,14 @@
   "o": "b",
   "d": 2,
   "l": 2,
-  "zh": "一个体育联盟的会员网站只开放网页端口，防火墙规则也刚经过复核。攻击者仍在网站搜索框输入数据库指令，读走了会员名单。防火墙为什么没有挡住？",
-  "en": "A sports league's member website exposes only the web port, and its firewall rules were recently reviewed. An attacker still typed database commands into the site's search box and read the member list. Why did the firewall not stop this?",
+  "zh": "一个体育联盟的会员网站前装有状态检测防火墙，只开放网页端口，规则也刚经过复核。攻击者仍在网站搜索框输入数据库指令，读走了会员名单。防火墙为什么没有挡住？",
+  "en": "A sports league's member website sits behind a stateful firewall that exposes only the web port, and the rules were recently reviewed. An attacker still typed database commands into the site's search box and read the member list. Why did the firewall not stop this?",
   "opts": [
    [
     "攻击写在请求内容里，防火墙只看连接",
     "The attack was in the request content, and the firewall sees only connections",
-    "请求的地址、端口和连接状态全都正常，一般网络防火墙没有理由拒绝。要由 WAF 读取请求内容，才能认出并拦下数据库指令。",
-    "The address, port and connection state were all normal, so an ordinary network firewall had no reason to refuse. It takes a WAF, which reads the request itself, to recognize and block database commands."
+    "请求的地址、端口和连接状态全都正常，这类防火墙没有理由拒绝。要由 WAF 读取请求内容，才能认出并拦下数据库指令。",
+    "The address, port and connection state were all normal, so a stateful firewall had no reason to refuse. It takes a WAF, which reads the request itself, to recognize and block database commands."
    ],
    [
     "网页端口没有关闭，让攻击有路可走",
@@ -81,7 +81,7 @@
   "d": 2,
   "l": 3,
   "zh": "出版社仍用包过滤路由器作边界防护。为了让员工上网时收到网站回应，规则准许互联网向内部大量端口发送数据包。改用哪类设备最能直接消除这个缺口？",
-  "en": "A publisher still uses a packet filtering router at its boundary. So that staff can receive replies from websites, the rules let the internet send packets to a wide range of internal ports. Which device would MOST directly close this gap?",
+  "en": "A publisher still uses a packet-filtering router at its boundary. So that staff can receive replies from websites, the rules let the internet send packets to a wide range of internal ports. Which device would MOST directly close this gap?",
   "opts": [
    [
     "状态检测防火墙",
@@ -154,33 +154,33 @@
   "f": "B",
   "o": "a",
   "d": 1,
-  "l": 2,
-  "zh": "一家渡轮公司的订票网站放在隔离区。防火墙规则准许这台网站服务器连到内部网络的所有主机和端口。审计师最应关注什么？",
-  "en": "A ferry company's booking website is in the DMZ. The firewall lets that web server connect to every host and port on the internal network. What should concern the auditor MOST?",
+  "l": 3,
+  "zh": "旅行社要经互联网向轮渡公司上传团体名单，内部的订票系统每小时读取一次。哪种安排最能减少外来攻击进入内部网络的机会？",
+  "en": "Travel agencies need to upload group lists over the internet to a ferry company, and its internal booking system reads them once an hour. Which arrangement BEST limits the chance that an outside attack reaches the internal network?",
   "opts": [
    [
-    "网站一旦失守，攻击者可直入内网",
-    "If the site is breached, the attacker can move straight inside",
-    "隔离区的作用，是让对外服务器失守时还有一道防火墙挡着。这条规则等于取消了那道防线，应只准连到所需数据库的指定端口。",
-    "A DMZ is meant to leave another firewall in the way when a public server falls. This rule removes that barrier. The server should reach only the database it needs, on the specified port."
+    "名单存放在隔离区，由订票系统主动来取",
+    "Hold the lists in the DMZ and let the booking system fetch them",
+    "上传服务器要接受外来连接，应放在隔离区。由订票系统主动来取，防火墙就不必准许隔离区连进内部网络，上传服务器失守后也没有现成的通道。若改为由隔离区推送，就要长期开着一条向内的路。",
+    "The upload server accepts outside connections, so it belongs in the DMZ. When the booking system fetches the files, the firewall never has to let the DMZ connect inward, and a breached upload server has no ready path. Pushing the files would keep such a path open."
    ],
    [
-    "互联网用户无需登录就能打开网站",
-    "Internet users can open the site without signing in",
-    "订票网站本来就要让公众访问，所以才放在隔离区。这符合设计，不是规则过宽造成的问题。",
-    "A booking site is supposed to be open to the public, which is why it sits in the DMZ. This is by design and does not result from the broad rule."
+    "名单存放在隔离区，收到后立即推送进内网",
+    "Hold the lists in the DMZ and push each one inside on arrival",
+    "放在隔离区是对的，但推送要准许上传服务器主动连进内部网络。服务器一旦失守，攻击者就能利用这条通道。",
+    "The DMZ is the right place, but pushing requires the upload server to open connections into the internal network. An attacker who takes over the server could use the same path."
    ],
    [
-    "内部员工可能经网站向外传送数据",
-    "Staff could send company data out through the site",
-    "那要看由内部网络连到隔离区和互联网的规则。这里过宽的是相反方向的连接。",
-    "That depends on rules for connections from the internal network to the DMZ and the internet. The overly broad rule here covers the opposite direction."
+    "上传服务器放在内部网络，只开放一个端口",
+    "Put the upload server on the internal network with one open port",
+    "只开一个端口能减少暴露，但外来连接会直接落在内部网络。服务器失守后，旁边的系统都在攻击范围内。",
+    "A single port reduces exposure, but outside connections would still land on the internal network. If the server were breached, the systems beside it would be within reach."
    ],
    [
-    "过多的内部连接会拖慢订票的速度",
-    "Too many internal connections could slow down bookings",
-    "性能可能受影响，但网站不会因为规则宽松就建立更多连接。安全后果比这个严重得多。",
-    "Performance matters, but the site does not open more connections just because a rule is broad. The security consequence is far more serious."
+    "为旅行社开通 VPN，直接写入订票系统",
+    "Give the agencies VPN accounts that write to the booking system",
+    "VPN 能加密线路并核实账户，却把许多外部公司的电脑带进内部网络。其中一台中毒，就可能波及订票系统。",
+    "A VPN encrypts the line and checks the account, but it brings many outside companies' computers onto the internal network. One infected machine could affect the booking system."
    ]
   ],
   "refs": [

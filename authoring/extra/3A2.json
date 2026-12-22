@@ -112,29 +112,29 @@
   "d": 3,
   "l": 3,
   "zh": "茶饮公司向银行借款更换点单系统，贷款两年内须用项目收益还清，公司没有其他资金来源。甲方案一年半收回投资，净现值 80 万元。乙方案三年半收回，净现值 210 万元。应选哪个？",
-  "en": "A tea shop company is borrowing from a bank to replace its ordering system. The loan must be repaid from project returns within two years, and the company has no other source of cash. Plan A pays back in 1.5 years with an NPV of $0.8 million. Plan B pays back in 3.5 years with an NPV of $2.1 million. Which should it choose?",
+  "en": "A tea shop company is borrowing from a bank to replace its ordering system. The loan must be repaid from project returns within two years, and the company has no other source of cash. Plan X pays back in 1.5 years with an NPV of $0.8 million. Plan Y pays back in 3.5 years with an NPV of $2.1 million. Which should it choose?",
   "opts": [
    [
     "甲，因为能在贷款到期前收回资金",
-    "Plan A, because it recovers the cash before the loan is due",
+    "Plan X, because it recovers the cash before the loan is due",
     "资金充足时应选净现值较高的方案。这里还款期限是硬性条件，乙要三年半才收回投资，到第二年末无力还款，再高的净现值也等不到。甲符合期限，净现值也大于零。",
-    "With ample cash, the higher NPV would win. Here the repayment date is a hard limit. Plan B recovers its cost only after three and a half years, so the company would default before the value arrived. Plan A meets the date and still has a positive NPV."
+    "With ample cash, the higher NPV would win. Here the repayment date is a hard limit. Plan Y recovers its cost only after three and a half years, so the company would default before the value arrived. Plan X meets the date and still has a positive NPV."
    ],
    [
     "乙，因为净现值较高，创造更多价值",
-    "Plan B, because its higher NPV creates more value",
+    "Plan Y, because its higher NPV creates more value",
     "只比较价值时这个理由成立，但它假设公司撑得到收益出现。这里两年内要还清贷款，乙做不到。",
-    "This would be right if value were the only issue. It assumes the company survives until the benefits arrive, and Plan B cannot repay the loan within two years."
+    "This would be right if value were the only issue. It assumes the company survives until the benefits arrive, and Plan Y cannot repay the loan within two years."
    ],
    [
     "甲，因为回收期较短，创造更多价值",
-    "Plan A, because a shorter payback creates more value",
+    "Plan X, because a shorter payback creates more value",
     "选择对了，理由不对。回收期只说明多快收回钱，创造多少价值要看净现值，而乙的净现值更高。",
-    "The choice is right but the reason is wrong. Payback shows only how fast cash returns. Value is measured by NPV, and Plan B has the higher one."
+    "The choice is right but the reason is wrong. Payback shows only how fast cash returns. Value is measured by NPV, and Plan Y has the higher one."
    ],
    [
     "乙，因为回收期较长，收益更加持久",
-    "Plan B, because a longer payback means longer-lasting benefits",
+    "Plan Y, because a longer payback means longer-lasting benefits",
     "回收期长只表示收回投资较慢，并不说明收益会持续多久。",
     "A long payback means only that the outlay is recovered slowly. It says nothing about how long benefits will last."
    ]
@@ -201,7 +201,7 @@
    [
     "向更多供应商发出信息征询书",
     "Send a request for information to more vendors",
-    "信息征询书用来了解市场。集团已经清楚有哪些产品，目前不清楚的是自己要什么。",
+    "信息征询书用来了解市场。集团已经清楚有哪些产品，现时不清楚的是自己要什么。",
     "A request for information is for exploring the market. The group already knows the products. What it does not know is what it needs."
    ],
    [
@@ -279,7 +279,7 @@
    [
     "暂停项目，等两家公司的整合全部完成",
     "Suspend the project until the two companies are fully integrated",
-    "无限期暂停会继续产生人员和合同费用。现有资料已经足够开始重新比较，不必等整合结束。",
+    "无限期暂停会继续产生人员和合同费用。现有信息已经足够开始重新比较，不必等整合结束。",
     "An open-ended pause keeps running up staff and contract costs. There is enough information to start comparing the options without waiting for integration to end."
    ]
   ],

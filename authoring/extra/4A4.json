@@ -7,7 +7,7 @@
   "en": "A cinema sends a file of available seats to a ticketing website every ten minutes. For popular shows, the same seat is often sold to two customers. Which change would BEST prevent double selling?",
   "opts": [
    [
-    "顾客下单时经 API 即时锁定座位",
+    "顾客下单时经 API 实时锁定座位",
     "Lock the seat through an API when the customer orders",
     "问题在于两次传送之间网站看到的是旧数据。下单一刻向影院系统请求并得到明确回应，先到的顾客锁定座位，后来的就会被拒绝。",
     "Between transfers the website works from old data. A request to the cinema system at the moment of ordering gives a definite answer. The first customer gets the seat and the second is refused."
@@ -15,7 +15,7 @@
    [
     "把余座文件改为每五分钟传送一次",
     "Send the file of available seats every five minutes",
-    "间隔缩短会减少重复，但两次传送之间仍有空档，热门场次几秒内就能撞座。",
+    "间隔缩短会减少重复，但两次传送之间仍有空档，热门场次几秒内就可能重复售出。",
     "A shorter interval reduces duplicates but still leaves a gap between transfers. For a popular show, two buyers can collide within seconds."
    ],
    [
@@ -27,7 +27,7 @@
    [
     "在余座文件中附上记录数供其核对",
     "Attach a record count to the file of available seats",
-    "记录数能发现文件漏传，不能令十分钟前的余座资料变成最新。",
+    "记录数能发现文件漏传，不能使十分钟前的余座资料变成最新。",
     "A record count reveals an incomplete file. It does not bring seat information that is ten minutes old up to date."
    ]
   ],
@@ -88,13 +88,13 @@
    [
     "补助平台重发时，改用新的付款编号",
     "The benefits platform uses a new number when it resends",
-    "换成新编号会令重发看起来像另一笔付款，对方更无法认出重复。",
+    "换成新编号会使重发看起来像另一笔付款，对方更无法认出重复。",
     "A new number makes a resend look like a separate payment, so the receiver would have even less chance of spotting the repeat."
    ],
    [
     "补助平台取消重发，超时即列为失败",
     "The benefits platform stops resending and records timeouts as failures",
-    "超时可能已经付款，记为失败会令账目不符。真正没有付到的人也会漏领补助。",
+    "超时可能已经付款，记为失败会使账目不符。真正没有付到的人也会漏领补助。",
     "A payment may have gone through despite a timeout, so recording failure would be wrong. People who really were not paid would also miss out."
    ],
    [
@@ -154,7 +154,7 @@
    [
     "收款账号的散列总数",
     "Hash total of the payee account numbers",
-    "把账号当作数字相加，任何一个账号改动都会令合计不同。这个合计没有业务意义，专门用来发现编号出错。",
+    "把账号当作数字相加，任何一个账号改动都会使合计不同。这个合计没有业务意义，专门用来发现编号出错。",
     "Adding the account numbers together gives a sum that changes when any number changes. The sum has no business meaning and exists only to catch altered identifiers."
    ],
    [
@@ -184,32 +184,32 @@
   "o": "c",
   "d": 4,
   "l": 3,
-  "zh": "家政平台的顾客登录后，改动网址中的编号就能打开别人的发票。管理层随后为所有顾客启用了多因素认证，并宣布问题已经解决。审计师应怎样评价？",
-  "en": "Customers signed in to a home services platform could open other people's invoices by changing a number in the web address. Management then turned on multifactor authentication for all customers and declared the problem solved. How should the auditor assess this?",
+  "zh": "家政平台的旧版接口不检查调用者能看哪些发票。公司推出了会逐条检查的新版接口，手机应用也全部改用新版，但旧版仍可连接。管理层宣布问题已经解决。审计师应怎样评价？",
+  "en": "The old version of a home services platform's API never checked which invoices a caller was entitled to see. The company has released a new version that checks each one, and its mobile app now uses only the new version, but the old one still accepts connections. Management has declared the problem solved. How should the auditor assess this?",
   "opts": [
    [
-    "弱点仍在，因为系统仍不检查发票归谁",
-    "The weakness remains because invoice ownership is still unchecked",
-    "多因素认证加强的是确认来者是谁。原来的问题出在已确认身份的顾客身上，服务器没有核对这张发票是否属于该顾客，换编号照样能看。",
-    "Multifactor authentication strengthens proof of identity. The original problem involved customers whose identity was already known. The server never checks whether an invoice belongs to them, so changing the number still works."
+    "弱点仍在，因为旧版接口仍可直接调用",
+    "The weakness remains because the old version can still be called directly",
+    "手机应用不再使用旧版，不等于别人不能使用。有账户的人可以绕过应用，直接向旧版接口发出请求，照样取得别人的发票。停用旧版以后，检查才没有缺口。",
+    "The app no longer uses the old version, but others still can. Anyone with an account could go around the app, send requests straight to the old version and obtain other people's invoices. The gap closes only when the old version is retired."
    ],
    [
-    "弱点仍在，因为发票编号仍可以猜到",
-    "The weakness remains because invoice numbers can still be guessed",
-    "难猜的编号会增加尝试的难度，但编号一旦泄露仍能打开。根本缺口是没有核对权限。",
-    "Numbers that are hard to guess raise the effort needed, but a leaked number would still open the invoice. The root gap is the missing access check."
+    "弱点仍在，因为新版接口未经外部测试",
+    "The weakness remains because outsiders have not tested the new version",
+    "请外部人员测试新版能增加把握，值得安排。现有事实已经指出一个不检查权限的入口，不必等测试才知道弱点仍在。",
+    "Outside testing of the new version would add assurance and is worth arranging. The facts already show an entry point with no check, so no test is needed to know that the weakness remains."
    ],
    [
-    "弱点已消除，因为冒用账户已很困难",
-    "The weakness is gone because accounts are now hard to misuse",
-    "账户被盗时，多因素认证才对症。这里顾客用的是自己的账户，没有冒用。",
-    "Multifactor authentication is the right answer to stolen accounts. Here customers used their own accounts and impersonated nobody."
+    "弱点已消除，因为手机应用只使用新版",
+    "The weakness is gone because the mobile app uses only the new version",
+    "这只说明正常使用时会经过检查。有意越权的人不必使用公司的应用，旧版入口仍然开着。",
+    "This shows only that normal use passes through the check. Someone looking for a way around it does not need the company's app, and the old entry point is still open."
    ],
    [
-    "弱点已消除，但要抽查认证有没有启用",
-    "The weakness is gone, but confirm that authentication is active",
-    "核实控制已启用是好习惯，但这项控制针对另一种风险，启用了也解决不了越权查看。",
-    "Confirming that a control is active is good practice. This control addresses a different risk, so even when active it does not stop the unauthorized viewing."
+    "弱点已消除，但应保留旧版作为备用",
+    "The weakness is gone, but the old version should be kept as a fallback",
+    "备用方案有其价值，但应由同样会检查权限的版本承担。留着不检查权限的入口，就等于留着原来的弱点。",
+    "A fallback has its value, but it should be a version that also checks access. Keeping an entry point without the check keeps the original weakness."
    ]
   ],
   "refs": [

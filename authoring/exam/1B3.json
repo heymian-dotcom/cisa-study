@@ -21,7 +21,7 @@
    ],
    [
     "实验室主任签署的上季度权限复核表",
-    "Last quarter’s access review form, signed by the lab director",
+    "Last quarter's access review form, signed by the lab director",
     "这份表适合证明上季度做过复核。其后权限可能已经改变，资料也由被审计方提供。",
     "The form supports the point that a review took place last quarter. Rights may have changed since then, and the auditee supplied it."
    ],
@@ -42,7 +42,7 @@
   "d": 2,
   "l": 2,
   "zh": "电视台播出控制室的门禁记录显示，每次开门都有授权员工刷卡。审计师怀疑有人跟随同事进入而不刷卡。哪项程序最能查明？",
-  "en": "Badge records for a broadcaster’s transmission control room show an authorized badge for every door opening. The auditor suspects that some people follow colleagues in without using a badge. Which procedure would BEST reveal this?",
+  "en": "Badge records for a broadcaster's transmission control room show an authorized badge for every door opening. The auditor suspects that some people follow colleagues in without using a badge. Which procedure would BEST reveal this?",
   "opts": [
    [
     "交班时不作预告，到入口现场观察",
@@ -64,7 +64,7 @@
    ],
    [
     "访谈保安主管，了解控制室进入规定",
-    "Interview the security manager about the room’s entry rules",
+    "Interview the security manager about the room's entry rules",
     "访谈适合了解规定怎样写。主管未必知道有人违规，也可能只说制度上的做法。",
     "An interview is useful for learning the rules. The manager may not know about violations or may describe only what the rules require."
    ]
@@ -95,13 +95,13 @@
    ],
    [
     "从清单抽取巡检，检查有没有主管签名",
-    "Select inspections from the list and check for a supervisor’s signature",
+    "Select inspections from the list and check for a supervisor's signature",
     "起点正确，但签名只说明主管看过表格。主管没有到场，也可能照样签字。",
     "The starting point is right, but a signature shows only that a supervisor saw the form. It could be signed without anyone visiting the site."
    ],
    [
     "比较今年与去年的巡检总数，查问差异",
-    "Compare this year’s total with last year’s and ask about any difference",
+    "Compare this year's total with last year's and ask about any difference",
     "趋势分析可以提示异常。若每年都有虚报，两年的总数可以十分接近。",
     "Trend analysis can point to anomalies. If inspections are overstated every year, the two totals may be very close."
    ]
@@ -116,7 +116,7 @@
   "d": 6,
   "l": 2,
   "zh": "证券交易所的云端工单系统采用协调世界时（UTC），记录某变更于 14:25 获批。服务器采用当地时间，比 UTC 快 8 小时，记录该变更当天 22:10 部署。两项记录说明什么？",
-  "en": "A stock exchange’s cloud ticketing system uses UTC and shows a change approved at 14:25. Its server uses local time, eight hours ahead of UTC, and shows the change deployed at 22:10 that day. What do the two records show?",
+  "en": "A stock exchange's cloud ticketing system uses UTC and shows a change approved at 14:25. Its server uses local time, eight hours ahead of UTC, and shows the change deployed at 22:10 that day. What do the two records show?",
   "opts": [
    [
     "变更在获批前 15 分钟已经部署",
@@ -133,7 +133,7 @@
    [
     "变更在获批后 7 小时 45 分部署",
     "The change was deployed 7 hours 45 minutes after approval",
-    "这是把 14:25 和 22:10 直接相减，没有理会两个系统使用不同的时间。",
+    "这是把 14:25 和 22:10 直接相减，没有考虑两个系统使用不同的时间。",
     "This subtracts 14:25 from 22:10 directly and ignores the fact that the two systems use different clocks."
    ],
    [
@@ -153,13 +153,13 @@
   "d": 3,
   "l": 2,
   "zh": "审计师首次审计酒庄的出口订单流程，手上的流程图是三年前画的。决定测试哪些控制之前，哪种做法最能弄清流程和控制设计？",
-  "en": "An auditor is reviewing a winery’s export order process for the first time, and the only flowchart is three years old. Before deciding which controls to test, what would BEST establish how the process and its controls are designed?",
+  "en": "An auditor is reviewing a winery's export order process for the first time, and the only flowchart is three years old. Before deciding which controls to test, what would BEST establish how the process and its controls are designed?",
   "opts": [
    [
     "跟踪一张订单，由接单一直查到收款",
     "Follow one order from receipt through to payment",
     "穿行测试沿途询问、观察和检查文件，可以看到现在的步骤和控制点。只听经理说明，容易停留在制度上的做法。",
-    "A walk-through combines asking, watching and inspecting along the way, so it reveals today’s steps and control points. A manager’s account alone tends to describe what the policy says."
+    "A walk-through combines asking, watching and inspecting along the way, so it reveals today's steps and control points. A manager's account alone tends to describe what the policy says."
    ],
    [
     "抽取 60 张订单，逐一检查信用审批",
@@ -177,7 +177,7 @@
     "请出口经理签字，确认旧流程图仍适用",
     "Have the export manager sign off the old flowchart as still valid",
     "签字只代表经理的看法。三年间系统和分工可能改变，经理未必留意每个细节。",
-    "A signature conveys only the manager’s opinion. Systems and duties may have changed in three years, and the manager may not know every detail."
+    "A signature conveys only the manager's opinion. Systems and duties may have changed in three years, and the manager may not know every detail."
    ]
   ],
   "refs": [
@@ -213,8 +213,8 @@
    ],
    [
     "通知没有 IT 主管签字，欠缺管理层确认",
-    "The messages lack a manager’s signature and have not been confirmed",
-    "签字能说明主管看过通知，不会令通知变成恢复能力的证明。",
+    "The messages lack a manager's signature and have not been confirmed",
+    "签字能说明主管看过通知，不会让通知变成恢复能力的证明。",
     "A signature would show that the manager had seen the messages. It would not turn them into proof that data can be restored."
    ]
   ],
@@ -228,7 +228,7 @@
   "d": 1,
   "l": 3,
   "zh": "外卖平台的审计师发函给支付机构，核对它欠平台的余额。支付机构把回函寄给平台财务部，财务人员转来一份 PDF。审计师最应怎样做？",
-  "en": "An auditor at a food delivery platform writes to a payment processor to confirm the balance it owes. The processor replies to the platform’s finance team, which forwards a PDF to the auditor. What should the auditor do?",
+  "en": "An auditor at a food delivery platform writes to a payment processor to confirm the balance it owes. The processor replies to the platform's finance team, which forwards a PDF to the auditor. What should the auditor do?",
   "opts": [
    [
     "请支付机构把答复直接发给审计师",
@@ -238,19 +238,19 @@
    ],
    [
     "计算 PDF 的哈希值并存入工作底稿",
-    "Compute the PDF’s hash and keep it in the working papers",
+    "Compute the PDF's hash and keep it in the working papers",
     "哈希值能证明文件收到后没有变过，但无法说明它在财务人员手上时有没有被改。",
     "A hash can prove that the file has not changed since it was received. It says nothing about what happened while finance had it."
    ],
    [
     "把 PDF 的金额与应收明细账核对",
     "Agree the amount in the PDF to the receivables ledger",
-    "这是取得可靠答复后的步骤。目前两份资料都来自平台，互相一致也不代表真实。",
+    "这是取得可靠答复后的步骤。目前两份文件都来自平台，互相一致也不代表真实。",
     "This step follows once a reliable reply is in hand. Both items now come from the platform, so agreement between them proves little."
    ],
    [
     "请财务总监书面保证 PDF 没有改动",
-    "Obtain the finance director’s written assurance that the PDF is unaltered",
+    "Obtain the finance director's written assurance that the PDF is unaltered",
     "书面声明可以作补充，但作出保证的正是被审计的一方，不能代替独立来源。",
     "A written statement can add support, but it comes from the party being audited and cannot replace an independent source."
    ]
@@ -269,7 +269,7 @@
   "opts": [
    [
     "检查报告的查询条件，弄清遗漏的原因",
-    "Check the report’s query settings to find out why accounts are missing",
+    "Check the report's query settings to find out why accounts are missing",
     "已知应该列出的账户没有出现，报告很可能不完整。先找出条件哪里出错，才能取得可以依赖的清单。",
     "Accounts that should appear do not, so the report is probably incomplete. Finding the faulty condition comes first, because only then can a dependable list be produced."
    ],
@@ -288,7 +288,7 @@
    [
     "记录 IT 违反停用规定，写入审计发现",
     "Record a finding that IT broke the rule on disabling accounts",
-    "这可能是最终结果之一。总体有多少账户、规定怎样写都未弄清，现在下结论太早。",
+    "这可能是最终结果之一。总体有多少账户，规定怎样写，都还没有弄清，现在下结论太早。",
     "This may turn out to be one of the results. The full population and the exact rule are still unknown, so the conclusion is premature."
    ]
   ],
@@ -312,7 +312,7 @@
    ],
    [
     "“你们都会在 15 分钟内上报，对吗？”",
-    "“You always report within 15 minutes, don’t you?”",
+    "“You always report within 15 minutes, don't you?”",
     "这个问题带有预期答案，对方多半会说“对”，听不到真实情况。",
     "This question contains the expected answer. Most people would simply agree, and the auditor would not hear what really happens."
    ],
@@ -339,17 +339,17 @@
   "d": 1,
   "l": 2,
   "zh": "出版社 3 月把版税数据文件交给审计师，审计师当时计算并登记了哈希值。6 月，版税部门质疑审计师手上的文件已被改动。哪种做法最能解决争议？",
-  "en": "In March, a publisher gave the auditor a file of royalty data, and the auditor computed and recorded its hash. In June, the royalty department claims that the auditor’s copy has been altered. What would BEST settle the matter?",
+  "en": "In March, a publisher gave the auditor a file of royalty data, and the auditor computed and recorded its hash. In June, the royalty department claims that the auditor's copy has been altered. What would BEST settle the matter?",
   "opts": [
    [
     "重新计算文件哈希值，与登记值比较",
-    "Recompute the file’s hash and compare it with the recorded value",
+    "Recompute the file's hash and compare it with the recorded value",
     "内容改动一个字，哈希值就会完全不同。两次结果相同，足以证明文件自 3 月收到后没有变过。",
     "If a single character changes, the hash is completely different. Matching values show that the file has not changed since it was received in March."
    ],
    [
     "查看文件属性，核对大小和修改日期",
-    "Check the file’s size and modified date in its properties",
+    "Check the file's size and modified date in its properties",
     "这些属性可以作初步线索，但很容易被改，内容改动后大小也可能不变。",
     "These properties may give a first clue. They are easily altered, and the size can stay the same after the content changes."
    ],
@@ -360,8 +360,8 @@
     "The system may have had legitimate corrections since March. A difference would not show that the earlier file was altered."
    ],
    [
-    "请 IT 部门确认，没有他人登录过电脑",
-    "Have IT confirm that nobody else logged in to the auditor’s computer",
+    "请 IT 部门确认，没有别人登录过该电脑",
+    "Have IT confirm that nobody else logged in to the auditor's computer",
     "登录记录说明谁用过电脑，不能证明文件内容有没有改变，也排除不了审计师自己误改。",
     "Login records show who used the computer. They do not prove whether the content changed, and the auditor could have altered it by mistake."
    ]

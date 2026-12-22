@@ -1,10 +1,295 @@
 [
-{"o": "a", "d": 2, "l": 1, "zh": "满分为 100 分的考试成绩表接受了 145 分。启用哪一类规则可以直接挡住这个错误？", "en": "A table of exam scores, where the maximum is 100, accepted a score of 145. Which type of rule would have blocked this error directly?", "opts": [["域完整性", "Domain integrity", "域完整性规定每个字段的类型和允许范围。成绩限定在 0 到 100，数据库就会拒绝 145。其他规则都不看数值是否合理。", "Domain integrity defines the type and allowed range of each field. With scores limited to 0 through 100, the database would reject 145. The other rules do not look at whether a value is reasonable."], ["实体完整性", "Entity integrity", "实体完整性保证主键不重复、不为空，例如同一个考生编号不能出现两次。", "Entity integrity keeps primary keys unique and filled in, so that one candidate number cannot appear twice."], ["参照完整性", "Referential integrity", "参照完整性保证成绩所指向的考生确实存在，不检查分数高低。", "Referential integrity makes sure that the candidate a score refers to exists. It does not check the size of the score."], ["事务原子性", "Transaction atomicity", "原子性保证一笔业务的各个步骤全部完成或全部撤销，错误的分数同样会完整存入。", "Atomicity ensures that all steps of a transaction are completed or undone. A wrong score would still be stored in full."]], "refs": ["COBIT"]},
-{"o": "a", "d": 2, "l": 2, "zh": "船舶配件公司的采购员清理旧供应商时，删掉了一家仍有 60 张未完成采购单的供应商，数据库没有阻止。哪项措施最能防止再次发生？", "en": "While clearing out old suppliers, a buyer at a ship parts company deleted one that still had 60 open purchase orders, and the database allowed it. Which measure would BEST prevent a recurrence?", "opts": [["启用外键规则，禁止删除仍被引用的供应商", "Enforce the foreign key so that a referenced supplier cannot be deleted", "采购单里的供应商编号必须指向存在的供应商。启用外键后，不论由谁删除，数据库都会拒绝，比限制操作人员更可靠。", "The supplier number on an order must point to a supplier that exists. With the foreign key enforced, the database refuses the deletion no matter who tries it, which is more reliable than limiting who may delete."], ["把供应商编号设为主键，禁止编号重复或为空", "Make the supplier number the primary key so that it is unique and filled in", "主键防止两家供应商共用编号或漏填编号，不会阻止整条记录被删除。", "A primary key prevents duplicate or missing numbers. It does not stop a whole record from being deleted."], ["把删除供应商的权限只留给数据库管理员", "Leave the right to delete suppliers to the database administrator only", "减少可以删除的人能降低机会，但管理员同样可能不知道还有未完成的采购单。清理业务数据也不是其职责。", "Fewer people could make the mistake, but the administrator may also be unaware of the open orders. Clearing business data is not the administrator's job either."], ["把删除步骤放进事务，操作出错时自动回滚", "Put the deletion in a transaction that rolls back on an error", "回滚处理的是中途失败。这次删除顺利完成，数据库没有把它当作错误。", "A rollback deals with failure partway through. This deletion completed normally, and the database did not regard it as an error."]], "refs": ["COBIT"]},
-{"o": "b", "d": 3, "l": 3, "zh": "支付平台在资金互转进行期间编制余额总表，合计少了 3 万元。几分钟后重新编制，合计恢复正确，每笔互转也都完整入账。哪一项没有得到保证？", "en": "A payment platform produced a report of total balances while transfers between accounts were in progress, and the total was $30,000 short. Run again a few minutes later, the total was right, and every transfer had been fully posted. What was not maintained?", "opts": [["隔离性，报表读到了尚未完成的转账", "Isolation, because the report read unfinished transfers", "转账已扣减一方、还没有增加另一方时，报表读走了中间状态。同时进行的事务应互不可见。各笔转账最后都完整，说明原子性没有问题。", "The report read balances after one side was reduced and before the other was increased. Transactions running at the same time should not see each other's unfinished work. Every transfer ended complete, so atomicity held."], ["原子性，有转账只完成了扣款的一步", "Atomicity, because some transfers only made the deduction", "若原子性失效，少掉的钱会一直少下去。重新编制后合计正确，可见转账都已完成。", "If atomicity had failed, the money would still be missing. The second report was right, so the transfers were completed."], ["持久性，已提交的转账在系统中丢失", "Durability, because committed transfers were lost", "持久性失效表现为已提交的数据消失，例如断电后订单不见。这里没有数据丢失。", "A durability failure means that committed data disappears, for example after a power cut. No data was lost here."], ["实体完整性，有账户使用了重复编号", "Entity integrity, because some accounts shared a number", "账户编号重复会令余额归错人，而且不会在几分钟后自行恢复。", "Duplicate account numbers would assign balances to the wrong person and would not correct themselves in a few minutes."]], "refs": ["COBIT"]},
-{"o": "c", "d": 4, "l": 3, "zh": "家具网店的商品表存有现行售价，订单明细又存了成交时的单价。一名开发人员认为单价重复，建议删去订单里的单价，改为从商品表读取。审计师最适当的看法是什么？", "en": "An online furniture store keeps current prices in its product table and also stores the unit price at the time of sale in each order line. A developer calls this repetition and proposes deleting the price from order lines and reading it from the product table. Which view is MOST appropriate for the auditor?", "opts": [["应保留，成交价与现行售价是两项不同的事实", "Keep it, because sale price and current price are different facts", "规范化要求每项事实只存一处。商品调价后，旧订单的成交价不应跟着变，否则退款和收入都会算错。这里看似重复，其实各记各的。", "Normalization stores each fact once. When a product is repriced, the price on past orders must not change, or refunds and revenue would be wrong. The fields look alike but record different things."], ["应保留，从商品表读取会令订单查询变慢", "Keep it, because reading from the product table would slow order queries", "查询速度是保留冗余的常见理由，但在这里只是次要好处。真正的问题是历史价格会丢失。", "Speed is a common reason to keep repetition, but here it is a side benefit. The real issue is that past prices would be lost."], ["应删去，同一价格存两处容易互相矛盾", "Delete it, because one price in two places invites contradiction", "同一项事实存两处才会有这个风险。成交价与现价不同是正常情况，不算矛盾。", "That risk applies when the same fact is stored twice. A sale price that differs from the current one is normal and not a contradiction."], ["应删去，历史价格只适合存放在分析库", "Delete it, because past prices belong only in an analysis database", "分析库的数据来自交易库。交易库没有记下成交价，分析库也无从取得。", "An analysis database is loaded from the transaction database. If the sale price is not recorded there, it cannot be loaded."]], "refs": ["COBIT", "SDLC"]},
-{"o": "d", "d": 1, "l": 2, "zh": "集团财务总监直接要求数据库管理员开通员工体检数据的查询权限。这些数据由人力资源部负责。管理员应怎样处理？", "en": "A group finance director directly asks the database administrator for query access to employee medical examination data, which the human resources department owns. What should the administrator do?", "opts": [["把申请转交人力资源部的数据负责人决定", "Pass the request to the data owner in human resources for a decision", "谁能查看由数据所有者按工作需要决定，申请人的职位再高也不能代替。管理员收到批准后才设置权限。", "The data owner decides on the basis of business need, and the rank of the requester does not replace that decision. The administrator sets the access only after approval."], ["按财务总监的职位级别直接开通查询权限", "Grant the access on the strength of the director's position", "职位高不等于有工作需要，也不等于有权批准别的部门的数据。", "Seniority does not show a business need, nor does it give authority over another department's data."], ["只开通查询而不给予修改，因此无须批准", "Grant query access without approval, since no data can be changed", "只读能防止数据被改动，但体检数据的主要风险是泄露，查看同样需要批准。", "Read-only access prevents changes, but the main risk with medical data is disclosure, so viewing also needs approval."], ["判断财务工作用不到这些数据，直接拒绝", "Judge that finance does not need the data and refuse", "结论也许合理，但是否有需要不由管理员判断。直接拒绝与直接批准一样越了权。", "The conclusion may be sensible, but judging the need is not the administrator's role. Refusing alone oversteps authority just as approving alone would."]], "refs": ["COBIT", "PRIVACY"]},
-{"o": "d", "d": 5, "l": 3, "zh": "一家租车公司的应用程序用一个服务账户连接数据库。五名支持人员知道密码，常用这个账户在查询工具中修改租约。五人原本都获准查询和修正租约。审计师最应关注什么？", "en": "A car rental application connects to its database through one service account. Five support staff know the password and often use the account in a query tool to change rental contracts. All five are authorized to view and correct contracts. What should concern the auditor MOST?", "opts": [["直接修改与应用交易混在一起，也查不到个人", "Direct changes look like application activity and cannot be traced to a person", "日志里全是同一个服务账户，分不清哪些改动经过应用控制，也不知道是谁动手。即使五人都有权修正，责任仍无法追究。应更换密码，并使用个人账户。", "The log shows only the service account, so nobody can tell which changes passed through application controls or who made the others. Even with authorized staff, accountability is lost. Change the password and use personal accounts."], ["五人可以看到原本没有获准查看的租约资料", "The five can view contract data they were not cleared to see", "五人本来就获准查询租约，这里没有多出新的查看范围。", "All five are already authorized to view the contracts, so no additional exposure arises here."], ["一个账户同时供多人连接，会拖慢应用程序", "Several people on one account at a time will slow the application", "连接数量可能影响性能，但这属于容量问题，重要性低于无法追查的修改。", "The number of connections may affect performance, but that is a capacity matter and less important than untraceable changes."], ["服务账户的密码没有像个人密码那样定期更换", "The service account password is not changed as often as personal ones", "定期更换有帮助，但新密码若仍由五人共用，问题照样存在。", "Regular changes help, but if the five staff still share the new password, the problem remains."]], "refs": ["COBIT", "ISO27001", "ITAF1205"]},
-{"o": "d", "d": 5, "l": 2, "zh": "税率参数设错，令 400 张已过账发票的税额有误，应用程序没有更正功能，只能用脚本直接修改数据库。执行之前，哪项控制最重要？", "en": "A wrong tax rate setting has produced incorrect tax on 400 posted invoices. The application has no function to correct them, so a script must change the database directly. Which control is MOST important before it runs?", "opts": [["数据所有者批准，并由另一人复核脚本", "Approval by the data owner and script review by another person", "脚本绕过了应用内的审批和校验，要在执行前补上同等的把关。批准确认该不该改，复核确认改得对不对。备份只能在改错之后帮助恢复。", "The script goes around the application's approvals and checks, so equivalent safeguards are needed beforehand. Approval confirms that the change is right to make, and review confirms that it is made correctly. A backup helps only after a mistake."], ["为财务人员开通发票表的临时修改权限", "Temporary write access to the invoice table for finance staff", "让业务人员直接改表，会增加出错和越权的机会，也没有解决由谁复核。", "Letting business staff edit tables directly raises the chance of errors and misuse, and still leaves nobody to review the work."], ["执行前备份发票表，并安排在夜间运行", "A backup of the invoice table and a time slot at night", "备份和避开高峰都是应有的准备，但不能说明修改获得授权，也不能发现脚本写错。", "A backup and a quiet time slot are sensible preparation. They do not show that the change is authorized or reveal errors in the script."], ["由数据库管理员在执行后通知财务部门", "Notice from the database administrator to finance after the run", "事后通知太迟。若金额改错，财务报表可能已经受到影响。", "Notice after the fact is too late. If the amounts were changed wrongly, financial reports may already be affected."]], "refs": ["COBIT", "SDLC"]},
-{"o": "c", "d": 6, "l": 2, "zh": "马术俱乐部租用云端虚拟服务器，并自行在上面安装数据库软件。经理认为数据库在云端，补丁会由云服务商处理。审计师应怎样说明责任？", "en": "An equestrian club rents virtual servers in the cloud and installs the database software on them itself. The manager assumes that the cloud provider handles patching because the database is in the cloud. How should the auditor explain the responsibility?", "opts": [["数据库软件和操作系统的补丁都由俱乐部负责", "The club must patch both the database software and the operating system", "这里租用的是虚拟服务器，没有购买托管数据库服务。云服务商只管机房和底层硬件，服务器内的操作系统和自行安装的软件由客户维护。", "The club rents virtual servers and has not bought a managed database service. The provider looks after the site and the underlying hardware. The customer maintains the operating system inside the server and the software it installed."], ["云服务商负责两者的补丁，俱乐部负责账户权限", "The provider patches both, and the club manages account rights", "这是使用托管数据库服务时常见的分工。自行安装的数据库不在云服务商的维护范围内。", "This is the usual division for a managed database service. A database the customer installs is outside the provider's maintenance."], ["云服务商负责数据库软件，俱乐部负责操作系统", "The provider patches the database, and the club patches the operating system", "数据库软件由俱乐部自行安装，云服务商甚至不知道装了什么版本。", "The club installed the database software, and the provider may not even know which version is in use."], ["俱乐部负责数据库软件，云服务商负责操作系统", "The club patches the database, and the provider patches the operating system", "数据库部分说对了。租用虚拟服务器时，操作系统也由客户管理，云服务商只负责其下的硬件和虚拟化平台。", "The part about the database is right. With a rented virtual server, the customer also manages the operating system, and the provider looks after only the hardware and virtualization beneath it."]], "refs": ["CLOUD"]}
+ {
+  "o": "a",
+  "d": 2,
+  "l": 1,
+  "zh": "满分为 100 分的考试成绩表接受了 145 分。启用哪一类规则可以直接挡住这个错误？",
+  "en": "A table of exam scores, where the maximum is 100, accepted a score of 145. Which type of rule would have blocked this error directly?",
+  "opts": [
+   [
+    "域完整性",
+    "Domain integrity",
+    "域完整性规定每个字段的类型和允许范围。成绩限定在 0 到 100，数据库就会拒绝 145。其他规则都不看数值是否合理。",
+    "Domain integrity defines the type and allowed range of each field. With scores limited to 0 through 100, the database would reject 145. The other rules do not look at whether a value is reasonable."
+   ],
+   [
+    "实体完整性",
+    "Entity integrity",
+    "实体完整性保证主键不重复、不为空，例如同一个考生编号不能出现两次。",
+    "Entity integrity keeps primary keys unique and filled in, so that one candidate number cannot appear twice."
+   ],
+   [
+    "参照完整性",
+    "Referential integrity",
+    "参照完整性保证成绩所指向的考生确实存在，不检查分数高低。",
+    "Referential integrity makes sure that the candidate a score refers to exists. It does not check the size of the score."
+   ],
+   [
+    "事务原子性",
+    "Transaction atomicity",
+    "原子性保证一笔业务的各个步骤全部完成或全部撤销，错误的分数同样会完整存入。",
+    "Atomicity ensures that all steps of a transaction are completed or undone. A wrong score would still be stored in full."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 2,
+  "l": 2,
+  "zh": "船舶配件公司的采购员清理旧供应商时，删掉了一家仍有 60 张未完成采购单的供应商，数据库没有阻止。哪项措施最能防止再次发生？",
+  "en": "While clearing out old suppliers, a buyer at a ship parts company deleted one that still had 60 open purchase orders, and the database allowed it. Which measure would BEST prevent a recurrence?",
+  "opts": [
+   [
+    "启用外键规则，禁止删除仍被引用的供应商",
+    "Enforce the foreign key so that a referenced supplier cannot be deleted",
+    "采购单里的供应商编号必须指向存在的供应商。启用外键后，不论由谁删除，数据库都会拒绝，比限制操作人员更可靠。",
+    "The supplier number on an order must point to a supplier that exists. With the foreign key enforced, the database refuses the deletion no matter who tries it, which is more reliable than limiting who may delete."
+   ],
+   [
+    "把供应商编号设为主键，禁止编号重复或为空",
+    "Make the supplier number the primary key so that it is unique and filled in",
+    "主键防止两家供应商共用编号或漏填编号，不会阻止整条记录被删除。",
+    "A primary key prevents duplicate or missing numbers. It does not stop a whole record from being deleted."
+   ],
+   [
+    "把删除供应商的权限只留给数据库管理员",
+    "Leave the right to delete suppliers to the database administrator only",
+    "减少可以删除的人能降低误删的可能，但管理员同样可能不知道还有未完成的采购单。清理业务数据也不是其职责。",
+    "Fewer people could make the mistake, but the administrator may also be unaware of the open orders. Clearing business data is not the administrator's job either."
+   ],
+   [
+    "把删除步骤放进事务，操作出错时自动回滚",
+    "Put the deletion in a transaction that rolls back on an error",
+    "回滚处理的是中途失败。这次删除顺利完成，数据库没有把它当作错误。",
+    "A rollback deals with failure partway through. This deletion completed normally, and the database did not regard it as an error."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 3,
+  "l": 3,
+  "zh": "支付平台在资金互转进行期间编制余额总表，合计少了 3 万元。几分钟后重新编制，合计恢复正确，每笔互转也都完整入账。哪一项没有得到保证？",
+  "en": "A payment platform produced a report of total balances while transfers between accounts were in progress, and the total was $30,000 short. Run again a few minutes later, the total was right, and every transfer had been fully posted. What was not maintained?",
+  "opts": [
+   [
+    "隔离性，报表读到了尚未完成的转账",
+    "Isolation, because the report read unfinished transfers",
+    "转账已扣减一方、还没有增加另一方时，报表读走了中间状态。同时进行的事务应互不可见。各笔转账最后都完整，说明原子性没有问题。",
+    "The report read balances after one side was reduced and before the other was increased. Transactions running at the same time should not see each other's unfinished work. Every transfer ended complete, so atomicity held."
+   ],
+   [
+    "原子性，有转账只完成了扣款的一步",
+    "Atomicity, because some transfers only made the deduction",
+    "若原子性失效，少掉的钱会一直少下去。重新编制后合计正确，可见转账都已完成。",
+    "If atomicity had failed, the money would still be missing. The second report was right, so the transfers were completed."
+   ],
+   [
+    "持久性，已提交的转账在系统中丢失",
+    "Durability, because committed transfers were lost",
+    "持久性失效表现为已提交的数据消失，例如断电后订单不见。这里没有数据丢失。",
+    "A durability failure means that committed data disappears, for example after a power cut. No data was lost here."
+   ],
+   [
+    "实体完整性，有账户使用了重复编号",
+    "Entity integrity, because some accounts shared a number",
+    "账户编号重复会使余额归错人，而且不会在几分钟后自行恢复。",
+    "Duplicate account numbers would assign balances to the wrong person and would not correct themselves in a few minutes."
+   ]
+  ],
+  "refs": [
+   "COBIT"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 3,
+  "zh": "家具网店的商品表存有现行售价，订单明细又存了成交时的单价。一名开发人员认为单价重复，建议删去订单里的单价，改为从商品表读取。审计师最适当的看法是什么？",
+  "en": "An online furniture store keeps current prices in its product table and also stores the unit price at the time of sale in each order line. A developer calls this repetition and proposes deleting the price from order lines and reading it from the product table. Which view is MOST appropriate for the auditor?",
+  "opts": [
+   [
+    "应保留，成交价与现行售价是两项不同的事实",
+    "Keep it, because sale price and current price are different facts",
+    "规范化要求每项事实只存一处。商品调价后，旧订单的成交价不应跟着变，否则退款和收入都会算错。这里看似重复，其实各记各的。",
+    "Normalization stores each fact once. When a product is repriced, the price on past orders must not change, or refunds and revenue would be wrong. The fields look alike but record different things."
+   ],
+   [
+    "应保留，从商品表读取会使订单查询变慢",
+    "Keep it, because reading from the product table would slow order queries",
+    "查询速度是保留冗余的常见理由，但在这里只是次要好处。真正的问题是历史价格会丢失。",
+    "Speed is a common reason to keep repetition, but here it is a side benefit. The real issue is that past prices would be lost."
+   ],
+   [
+    "应删去，同一价格存两处容易互相矛盾",
+    "Delete it, because one price in two places invites contradiction",
+    "同一项事实存两处才会有这个风险。成交价与现价不同是正常情况，不算矛盾。",
+    "That risk applies when the same fact is stored twice. A sale price that differs from the current one is normal and not a contradiction."
+   ],
+   [
+    "应删去，历史价格只适合存放在分析库",
+    "Delete it, because past prices belong only in an analysis database",
+    "分析库的数据来自交易库。交易库没有记下成交价，分析库也无从取得。",
+    "An analysis database is loaded from the transaction database. If the sale price is not recorded there, it cannot be loaded."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "SDLC"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 1,
+  "l": 2,
+  "zh": "集团财务总监直接要求数据库管理员开通员工体检数据的查询权限。这些数据由人力资源部负责。管理员应怎样处理？",
+  "en": "A group finance director directly asks the database administrator for query access to employee medical examination data, which the human resources department owns. What should the administrator do?",
+  "opts": [
+   [
+    "把申请转交人力资源部的数据负责人决定",
+    "Pass the request to the data owner in human resources for a decision",
+    "谁能查看由数据所有者按工作需要决定，申请人的职位再高也不能代替。管理员收到批准后才设置权限。",
+    "The data owner decides on the basis of business need, and the rank of the requester does not replace that decision. The administrator sets the access only after approval."
+   ],
+   [
+    "按财务总监的职位级别直接开通查询权限",
+    "Grant the access on the strength of the director's position",
+    "职位高不等于有工作需要，也不等于有权批准别的部门的数据。",
+    "Seniority does not show a business need, nor does it give authority over another department's data."
+   ],
+   [
+    "只开通查询而不给予修改，因此无须批准",
+    "Grant query access without approval, since no data can be changed",
+    "只读能防止数据被改动，但体检数据的主要风险是泄露，查看同样需要批准。",
+    "Read-only access prevents changes, but the main risk with medical data is disclosure, so viewing also needs approval."
+   ],
+   [
+    "判断财务工作用不到这些数据，直接拒绝",
+    "Judge that finance does not need the data and refuse",
+    "结论也许合理，但是否有需要不由管理员判断。直接拒绝与直接批准一样越了权。",
+    "The conclusion may be sensible, but judging the need is not the administrator's role. Refusing alone oversteps authority just as approving alone would."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "PRIVACY"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 3,
+  "zh": "一家租车公司的应用程序用一个服务账户连接数据库。五名支持人员知道密码，常用这个账户在查询工具中修改租约。五人原本都获准查询和修正租约。审计师最应关注什么？",
+  "en": "A car rental application connects to its database through one service account. Five support staff know the password and often use the account in a query tool to change rental contracts. All five are authorized to view and correct contracts. What should concern the auditor MOST?",
+  "opts": [
+   [
+    "直接修改与应用交易混在一起，也查不到个人",
+    "Direct changes look like application activity and cannot be traced to a person",
+    "日志里全是同一个服务账户，分不清哪些改动经过应用控制，也不知道是谁动手。即使五人都有权修正，责任仍无法追究。应更换密码，并使用个人账户。",
+    "The log shows only the service account, so nobody can tell which changes passed through application controls or who made the others. Even with authorized staff, accountability is lost. Change the password and use personal accounts."
+   ],
+   [
+    "五人可以看到原本没有获准查看的租约信息",
+    "The five can view contract data they were not cleared to see",
+    "五人本来就获准查询租约，这里没有多出新的查看范围。",
+    "All five are already authorized to view the contracts, so no additional exposure arises here."
+   ],
+   [
+    "一个账户同时供多人连接，会拖慢应用程序",
+    "Several people on one account at a time will slow the application",
+    "连接数量可能影响性能，但这属于容量问题，重要性低于无法追查的修改。",
+    "The number of connections may affect performance, but that is a capacity matter and less important than untraceable changes."
+   ],
+   [
+    "服务账户的密码没有像个人密码那样定期更换",
+    "The service account password is not changed as often as personal ones",
+    "定期更换有帮助，但新密码若仍由五人共用，问题照样存在。",
+    "Regular changes help, but if the five staff still share the new password, the problem remains."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "ISO27001",
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 2,
+  "zh": "税率参数设错，导致 400 张已过账发票的税额有误，应用程序没有更正功能，只能用脚本直接修改数据库。执行之前，哪项控制最重要？",
+  "en": "A wrong tax rate setting has produced incorrect tax on 400 posted invoices. The application has no function to correct them, so a script must change the database directly. Which control is MOST important before it runs?",
+  "opts": [
+   [
+    "数据所有者批准，并由另一人复核脚本",
+    "Approval by the data owner and script review by another person",
+    "脚本绕过了应用内的审批和校验，要在执行前补上同等的把关。批准确认该不该改，复核确认改得对不对。备份只能在改错之后帮助恢复。",
+    "The script goes around the application's approvals and checks, so equivalent safeguards are needed beforehand. Approval confirms that the change is right to make, and review confirms that it is made correctly. A backup helps only after a mistake."
+   ],
+   [
+    "为财务人员开通发票表的临时修改权限",
+    "Temporary write access to the invoice table for finance staff",
+    "让业务人员直接改表，会增加出错和越权的风险，也没有解决由谁复核。",
+    "Letting business staff edit tables directly raises the chance of errors and misuse, and still leaves nobody to review the work."
+   ],
+   [
+    "执行前备份发票表，并安排在夜间运行",
+    "A backup of the invoice table and a time slot at night",
+    "备份和避开高峰都是应有的准备，但不能说明修改获得授权，也不能发现脚本写错。",
+    "A backup and a quiet time slot are sensible preparation. They do not show that the change is authorized or reveal errors in the script."
+   ],
+   [
+    "由数据库管理员在执行后通知财务部门",
+    "Notice from the database administrator to finance after the run",
+    "事后通知太迟。若金额改错，财务报表可能已经受到影响。",
+    "Notice after the fact is too late. If the amounts were changed wrongly, financial reports may already be affected."
+   ]
+  ],
+  "refs": [
+   "COBIT",
+   "SDLC"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 6,
+  "l": 2,
+  "zh": "马术俱乐部租用云端虚拟服务器，并自行在上面安装数据库软件。经理认为数据库在云端，补丁会由云服务商处理。审计师应怎样说明责任？",
+  "en": "An equestrian club rents virtual servers in the cloud and installs the database software on them itself. The manager assumes that the cloud provider handles patching because the database is in the cloud. How should the auditor explain the responsibility?",
+  "opts": [
+   [
+    "数据库软件和操作系统的补丁都由俱乐部负责",
+    "The club must patch both the database software and the operating system",
+    "这里租用的是虚拟服务器，没有购买托管数据库服务。云服务商只管机房和底层硬件，服务器内的操作系统和自行安装的软件由客户维护。",
+    "The club rents virtual servers and has not bought a managed database service. The provider looks after the site and the underlying hardware. The customer maintains the operating system inside the server and the software it installed."
+   ],
+   [
+    "云服务商负责两者的补丁，俱乐部负责账户权限",
+    "The provider patches both, and the club manages account rights",
+    "这是使用托管数据库服务时常见的分工。自行安装的数据库不在云服务商的维护范围内。",
+    "This is the usual division for a managed database service. A database the customer installs is outside the provider's maintenance."
+   ],
+   [
+    "云服务商负责数据库软件，俱乐部负责操作系统",
+    "The provider patches the database, and the club patches the operating system",
+    "数据库软件由俱乐部自行安装，云服务商甚至不知道装了什么版本。",
+    "The club installed the database software, and the provider may not even know which version is in use."
+   ],
+   [
+    "俱乐部负责数据库软件，云服务商负责操作系统",
+    "The club patches the database, and the provider patches the operating system",
+    "数据库部分说对了。租用虚拟服务器时，操作系统也由客户管理，云服务商只负责其下的硬件和虚拟化平台。",
+    "The part about the database is right. With a rented virtual server, the customer also manages the operating system, and the provider looks after only the hardware and virtualization beneath it."
+   ]
+  ],
+  "refs": [
+   "CLOUD"
+  ]
+ }
 ]

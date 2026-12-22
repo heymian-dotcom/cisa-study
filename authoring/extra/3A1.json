@@ -123,7 +123,7 @@
    [
     "实际成本与计划价值",
     "Actual cost with planned value",
-    "这个比较只说明花钱比计划快还是慢。工作没做完也会令支出偏低，容易误当成进展顺利。",
+    "这个比较只说明花钱比计划快还是慢。工作没做完也会使支出偏低，容易误当成进展顺利。",
     "This shows only whether spending is faster or slower than planned. Unfinished work also lowers spending and can be mistaken for good progress."
    ],
    [
@@ -148,7 +148,7 @@
   "d": 4,
   "l": 3,
   "zh": "报业集团的内容平台项目做到第九个月，计划价值 300 万元，挣值 180 万元，实际成本 210 万元。财务总监认为省下了 90 万元，想调给其他项目。审计师最应指出什么？",
-  "en": "In month nine of a newspaper group's content platform project, planned value is $3.0 million, earned value is $1.8 million and actual cost is $2.1 million. The finance director sees savings of $900,000 and wants to move the money to another project. What is MOST important for the auditor to point out?",
+  "en": "In month nine of a newspaper group's content platform project, planned value is $3.0 million, earned value is $1.8 million and actual cost is $2.1 million. The CFO sees savings of $900,000 and wants to move the money to another project. What is MOST important for the auditor to point out?",
   "opts": [
    [
     "花得少是因为工作没做完，已完成部分还超支",
@@ -238,7 +238,7 @@
    [
     "变更提交时说明业务上的理由",
     "Stating the business reason when the change was submitted",
-    "理由不足会影响该不该批准，应在审批时发现，不会令报告继续使用旧的计划。",
+    "理由不足会影响该不该批准，应在审批时发现，不会使报告继续使用旧的计划。",
     "A weak reason affects whether the change deserves approval. It would not cause reports to keep using the old plan."
    ],
    [
@@ -269,7 +269,7 @@
    [
     "可以负责，但要把对账控制移出审计范围",
     "Acceptable, if the reconciliation is left out of the audit scope",
-    "审计师没有设计这项控制，不需要回避。移出范围反而会令一个已知的风险得不到检查。",
+    "审计师没有设计这项控制，不需要回避。移出范围反而会使一个已知的风险得不到检查。",
     "The auditor did not design this control and has no need to avoid it. Leaving it out would mean that a known risk goes unchecked."
    ],
    [

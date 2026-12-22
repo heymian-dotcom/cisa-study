@@ -5,17 +5,17 @@
 "opts":[
 ["先在一个省分公司全面启用","Start the full system in one regional unit","试点把影响限制在一个省，又能用真实业务验证整套系统。并行切换的价值在于比较两边的结果，这里无法比较，只会多出一倍工作。","A pilot confines problems to one region and still proves the whole system with real business. Parallel running earns its cost by comparing results, and here the results cannot be compared."],
 ["各省新旧系统同时出账两个月","Run both systems in every region for two months","并行切换通常风险最低，但要靠比较结果来发现错误。两边账单无法比较，双倍的工作换不来保证。","Parallel changeover usually carries the lowest risk, but it finds errors by comparing results. When bills cannot be compared, doubling the work gives no assurance."],
-["按计费、出账、收款逐个启用","Introduce rating, invoicing and collection one at a time","分阶段切换适合可以独立运行的模块。这三个模块必须一起上线，拆开会令出账流程中断。","Phased changeover suits modules that can run on their own. These three must go live together, so splitting them would break the billing process."],
+["按计费、出账、收款逐个启用","Introduce rating, invoicing and collection one at a time","分阶段切换适合可以独立运行的模块。这三个模块必须一起上线，拆开会使出账流程中断。","Phased changeover suits modules that can run on their own. These three must go live together, so splitting them would break the billing process."],
 ["各省在月初同一时刻停旧启新","Switch every region over at the start of a month","直接切换最快，适合影响较小的系统。计费一旦出错会同时波及全部客户，退路也最少。","Abrupt changeover is the fastest and suits systems with little impact. A billing error would hit every customer at once, with few ways back."]
 ],"refs":["SDLC"]},
 {"f":"A","o":"c","d":2,"l":2,
-"zh":"律师事务所完成案件系统转换，记录数和未收账款总额都与旧系统相符。上线后却发现，原来“中止”的案件全部显示为“已结案”。上线前做哪项测试最可能发现这个错误？",
-"en":"A law firm converts its case system, and the record count and total unpaid fees both agree with the old system. After go-live, cases that had been suspended all appear as closed. Which test before go-live would MOST likely have caught this error?",
+"zh":"律师事务所转换案件系统，记录数和未收账款总额都与旧系统相符。审计师从旧系统抽取 60 个案件逐项核对，发现 4 个的承办律师不对，都来自同一个分所。上线前最应建议什么？",
+"en":"A law firm converts its case system, and the record count and total unpaid fees agree with the old system. The auditor samples 60 cases from the old system, compares every field and finds the wrong lawyer on 4 of them, all from one branch office. What should the auditor recommend before go-live?",
 "opts":[
-["从旧系统抽取案件，逐项核对字段","Sampling cases from the old system and comparing each field","状态代码被映射错了，案件一件不少，金额也没有变，所以总数类的核对全部相符。只有把同一案件的字段内容逐项比较，才看得出状态不对。","The status code was mapped incorrectly. No case was lost and no amount changed, so every total agreed. Only comparing the fields of the same case in both systems shows that the status is wrong."],
-["按年份重新点算两边的案件数量","Counting cases by year in both systems again","按年份点算可以找出漏转或重复的案件。这里案件齐全，每年的数量都会相符。","Counts by year can locate missing or duplicated cases. Here every case is present, so each year would agree."],
-["按律师重新加总两边的未收账款","Adding up unpaid fees by lawyer in both systems again","分组加总能发现金额错位。状态改变不影响账款，结果仍然相符。","Totals by group can reveal misplaced amounts. A change in status does not affect fees, so the figures would still agree."],
-["逐条检查例外报告中的拒绝记录","Reviewing every rejected record in the exception report","例外报告只列出不能载入的记录。这些案件都顺利载入，不会出现在报告里。","The exception report lists only records that failed to load. These cases loaded without a problem and would not appear in it."]
+["查明该分所的出错规则，更正后全面重核","Trace the faulty rule for that branch and recheck its cases","四个错误集中在同一分所，多半是同一条转换规则出错，没有抽到的案件也会受影响。找出规则，更正后重核该分所的全部案件，才能确认错误已经清除。","Four errors from one branch point to a single faulty conversion rule, which would affect cases outside the sample too. Finding the rule, correcting it and rechecking every case from that branch confirms that the errors are gone."],
+["更正这 4 个案件，然后按原定日期上线","Correct the 4 cases and go live on the planned date","样本用来推断整体。60 个中有 4 个出错，没有抽到的案件很可能也有同样的错误，只改样本会把它们留在新系统里。","A sample is used to judge the whole. With 4 of 60 wrong, cases that were not selected probably contain the same error. Fixing only the sample would leave them in the new system."],
+["接受转换结果，因为总数和金额都已相符","Accept the result, because the count and amount both agree","总数和金额相符，说明案件没有遗漏，账款没有改变。承办律师填错，不会影响这两个数字。","Agreement shows that no cases were lost and no amounts changed. A wrong lawyer affects neither figure."],
+["改从新系统再抽 60 个案件，追查来源","Select another 60 cases from the new system and trace them back","这个方向适合找出没有来源的案件。样本已经指出错误集中在哪里，应先查原因，再抽一批仍说不清哪条规则有错。","This direction is useful for finding cases without a source. The sample already shows where the errors cluster, so the cause should be traced first. Another sample would not explain which rule is wrong."]
 ],"refs":["ITAF1205","SDLC"]},
 {"f":"A","o":"a","d":4,"l":2,
 "zh":"酒店集团把会员系统原样迁到云端，服务器的数量和规格都照旧，全天运行。半年后，云费用比原机房还高，而深夜几乎没有会员使用。最合理的解释是什么？",
@@ -36,12 +36,12 @@
 ["新系统与清洗后文件的总数相符","Agreement between the new system and the cleansed file totals","两边相符说明清洗后的数据完整载入。清洗时已经造成的错误，会原样带进新系统。","Agreement shows that the cleansed data was fully loaded. Errors made during cleansing would be carried into the new system unchanged."]
 ],"refs":["ITAF1205","SDLC"]},
 {"f":"B","o":"d","d":5,"l":3,
-"zh":"渡轮公司在午夜更换票务系统，首班船早上 6 时开始检票。恢复旧系统需要两个半小时。计划规定对账在 4 时半完成，5 时最后决定是否退回。这个计划最大的弱点是什么？",
+"zh":"轮渡公司在午夜更换票务系统，首班船早上 6 时开始检票。恢复旧系统需要两个半小时。计划规定对账在 4 时半完成，5 时最后决定是否退回。这个计划最大的弱点是什么？",
 "en":"A ferry company will replace its ticketing system at midnight. Boarding for the first sailing starts at 6:00 a.m., and restoring the old system takes two and a half hours. The plan has reconciliation finishing at 4:30 a.m. and a final decision on whether to go back at 5:00 a.m. What is the GREATEST weakness in the plan?",
 "opts":[
-["作出决定时已来不及恢复旧系统","The decision comes too late to restore the old system","5 时决定退回，要到 7 时半才能恢复，那时首班船早已开始检票。最晚应在 3 时半决定，对账也要相应提前。退路赶不及使用，就起不到作用。","A decision at 5:00 a.m. means the old system is back at 7:30 a.m., well after boarding begins. The deadline should be 3:30 a.m. at the latest, with reconciliation finished before then. A way back that arrives too late gives no protection."],
+["作出决定时已来不及恢复旧系统","The decision comes too late to restore the old system","5 时决定退回，要到 7 时半才能恢复，那时首班船早已开始检票。最晚应在 3 时半决定，对账也要相应提前。退路来不及使用，就起不到作用。","A decision at 5:00 a.m. means the old system is back at 7:30 a.m., well after boarding begins. The deadline should be 3:30 a.m. at the latest, with reconciliation finished before then. A way back that arrives too late gives no protection."],
 ["没有安排新旧系统同时出票","No parallel run of the two ticketing systems is planned","并行切换较稳妥，但两个系统同时售卖同一批座位会互相冲突。退回方案可行时，直接切换可以接受。","Parallel running is safer in general, but two systems selling the same seats would conflict. With a workable fallback, an abrupt changeover is acceptable."],
-["对账与最后决定之间只隔半小时","Only half an hour separates reconciliation from the decision","半小时可以用来评估差异。若把间隔拉长，最后决定只会更晚，退回更赶不及。","Half an hour can be enough to assess differences. A longer gap would push the decision even later and make going back less feasible."],
+["对账与最后决定之间只隔半小时","Only half an hour separates reconciliation from the decision","半小时可以用来评估差异。若把间隔拉长，最后决定只会更晚，退回更来不及。","Half an hour can be enough to assess differences. A longer gap would push the decision even later and make going back less feasible."],
 ["切换工作安排在人手较少的深夜","The cutover takes place at night, when fewer staff are available","深夜没有乘客，对业务影响最小，是常见的安排。支持人员可以预先增派。","No passengers travel at night, so the impact is smallest and the timing is common. Extra support staff can be scheduled in advance."]
 ],"refs":["SDLC","ITSM"]},
 {"f":"C","o":"d","d":6,"l":3,
@@ -58,7 +58,7 @@
 "en":"A property management company starts converting its rent receipts at 8:00 p.m. and finishes at 10:00 p.m. Reconciliation shows 45 more records in the old system, and the exception report lists no rejections. All 45 were entered at around 9:00 that evening. What is the root cause?",
 "opts":[
 ["转换开始前没有停止旧系统录入","Entry into the old system was not stopped before conversion","转换期间旧系统仍在增加记录，复制出来的数据便落后于来源，对账不会相符。应先冻结数据，再开始转换，之后的收款另行补录。","The old system kept gaining records while data was being copied, so the copy fell behind the source and could never agree. Data should be frozen first, with later receipts entered afterward."],
-["字段映射把部分收款归错了类别","Field mapping put some receipts in the wrong category","映射错误会令字段内容不对，记录仍会载入，总数不会因此减少。","A mapping error makes field contents wrong. The records still load, so the count would not fall."],
+["字段映射把部分收款归错了类别","Field mapping put some receipts in the wrong category","映射错误会使字段内容不对，记录仍会载入，总数不会因此减少。","A mapping error makes field contents wrong. The records still load, so the count would not fall."],
 ["清洗规则把部分收款当作重复删除","Cleansing rules deleted some receipts as duplicates","清洗删除的记录会分布在不同时间，不会恰好全部集中在转换进行的时段。","Records removed by cleansing would come from many dates. They would not all fall within the hours of the conversion."],
 ["被拒绝的收款没有写入例外报告","Rejected receipts were left out of the exception report","例外报告漏记也会造成差额，但录入时间集中在转换期间，更符合旧系统没有冻结。","A gap in the exception report could also cause a difference, but entry times bunched within the conversion point to an old system that was never frozen."]
 ],"refs":["SDLC","ITAF1205"]},

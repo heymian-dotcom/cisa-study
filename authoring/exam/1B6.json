@@ -4,20 +4,20 @@
   "o": "b",
   "d": 2,
   "l": 2,
-  "zh": "博物馆的内部审计部门检查一个已完成的门票系统审计项目，留意到四种情况。哪一种最能说明项目督导没有发挥作用？",
+  "zh": "博物馆的内部审计部门检查一个已完成的门票系统审计项目，发现四种情况。哪一种最能说明项目督导没有发挥作用？",
   "en": "The internal audit function of a museum looks back at a completed audit of the ticketing system and notes four facts. Which one BEST shows that supervision of the engagement did not work?",
   "opts": [
    [
-    "报告发出一周后，经理才提出复核意见",
-    "The manager raised review comments a week after the report was issued",
-    "督导要在报告发出前纠正错误。意见来得再详细，读者已经收到未经复核的结论。",
-    "Supervision has to correct errors before the report goes out. However thorough the comments were, readers had already received conclusions nobody had reviewed."
+    "经理亲自做了关键测试，并自行复核签字",
+    "The manager performed the key tests and then reviewed them alone",
+    "督导要由另一位有经验的人检查工作。执行和复核都是同一个人，错误很难被发现，签字也只是确认自己的看法。新手的底稿收到许多意见，反而说明有人认真看过。",
+    "Supervision means that a second experienced person checks the work. When one person both performs and reviews it, errors are unlikely to surface, and the sign-off only confirms that person’s own view. Many comments on a new auditor’s papers show that someone did read them closely."
    ],
    [
     "一名新审计师的底稿收到三十条复核意见",
     "A new auditor’s working papers drew thirty review comments",
-    "意见多，说明经理认真看过底稿。新手需要较密切的督导，只要意见在报告前解决，就是督导在起作用。",
-    "Many comments show that the manager read the papers closely. New staff need closer supervision, and it works if the points are settled before the report."
+    "意见多，说明经理认真看过底稿。只要意见在报告发出前得到处理，就是督导在起作用。",
+    "Many comments show that the manager read the papers closely. If the points are settled before the report goes out, supervision is doing its job."
    ],
    [
     "复核只留下电子签署，没有手写签名",
@@ -57,7 +57,7 @@
     "Checking one another’s work helps with everyday improvement. All three belong to the function, so the view is not independent of it."
    ],
    [
-    "由集团财务总监按照准则评审审计部门",
+    "由集团财务总监按照准则评价审计部门",
     "A review of the function by the group finance director",
     "财务总监在审计部门以外，但仍属同一机构，而且自己的部门也会被审计。",
     "The finance director is outside the function but inside the organization, and the finance department is itself subject to audit."
@@ -103,7 +103,7 @@
    [
     "先安排其他审计，等模型技术成熟再说",
     "Schedule other audits until model technology has matured",
-    "推迟项目会令模型风险无人检查，团队在等待期间也没有学到新技能。",
+    "推迟项目会使模型风险无人检查，团队在等待期间也没有学到新技能。",
     "Postponing leaves the risk of the models unexamined, and the team learns nothing while it waits."
    ]
   ],
@@ -116,7 +116,7 @@
   "o": "d",
   "d": 4,
   "l": 3,
-  "zh": "证券交易所内部审计的满意度连续三年接近满分，审计发现很少。监管机构其后按交易所自己的政策检查，在同一批部门找到多项已存在三年以上的重大问题。最合理的解释是什么？",
+  "zh": "证券交易所内部审计的满意度连续三年接近满分，审计发现很少。监管机构后来按交易所自己的政策检查，在同一批部门找到多项已存在三年以上的重大问题。最合理的解释是什么？",
   "en": "Audited units at a stock exchange have given internal audit near-perfect satisfaction scores for three years, and audits reported few findings. A regulator then applied the exchange’s own policies and found major problems in the same units that had existed for more than three years. What is the MOST reasonable explanation?",
   "opts": [
    [
@@ -134,7 +134,7 @@
    [
     "监管机构采用了比审计更严的标准",
     "The regulator used stricter criteria than the auditors did",
-    "标准不同确实会令结果不同。这次监管机构用的是交易所自己的政策，标准没有提高。",
+    "标准不同确实会使结果不同。这次监管机构用的是交易所自己的政策，标准没有提高。",
     "Different criteria can produce different results. Here the regulator used the exchange’s own policies, so the bar was no higher."
    ],
    [
@@ -314,7 +314,7 @@
     "The statement is no longer true, and keeping it would mislead those who rely on the reports. The committee oversees audit quality and should know what went wrong and what it affects."
    ],
    [
-    "继续使用，待改进计划完成后再检讨",
+    "继续使用，待改进计划完成后再考虑",
     "Keep using it and review it once the improvement plan is complete",
     "有改进计划不等于已经符合准则。完成改进并重新评估后，才可以再用这句话。",
     "Having a plan is not the same as conforming. The wording may return after the improvements are made and assessed."
@@ -326,7 +326,7 @@
     "A date does not tell readers what the assessment found, so the report would still make a false claim."
    ],
    [
-    "只在受评估点名的项目报告中删去声明",
+    "只在被评估点名的项目报告中删去声明",
     "Remove it only from reports on the engagements named in the assessment",
     "评估针对整个审计职能，不只是被抽中的几个项目。其他报告同样不能声称完全符合。",
     "The assessment covers the function as a whole, not just the engagements sampled. Other reports cannot claim full conformance either."
@@ -352,7 +352,7 @@
     "Finding the gaps comes first. It shows who has to learn what and where hiring or an expert is needed. The other choices spend resources without knowing the gap."
    ],
    [
-    "安排全体审计师修读同一门云安全课程",
+    "安排全体审计师参加同一门云安全课程",
     "Enroll every auditor in the same course on cloud security",
     "云安全可能正是需要的课程，但未必每人都需要，也没有顾及 AI 方面的缺口。",
     "Cloud security may be a skill the team needs. Not everyone may need it, and the choice ignores any gap in AI."

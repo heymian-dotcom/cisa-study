@@ -4,7 +4,7 @@
   "o": "a",
   "d": 1,
   "l": 2,
-  "zh": "电视台的董事会已批准把节目库迁到云端，并定下预算和风险上限。首席信息官请董事会在两家云服务商中选定一家。董事会最应怎样回应？",
+  "zh": "电视台的董事会已批准把节目库迁到云端，并确定了预算和风险上限。首席信息官请董事会在两家云服务商中选定一家。董事会最应怎样回应？",
   "en": "The board of a broadcaster has approved moving the program archive to the cloud and has set a budget and a risk limit. The chief information officer now asks the board to pick one of two cloud providers. How should the board respond?",
   "opts": [
    [
@@ -41,7 +41,7 @@
   "o": "c",
   "d": 4,
   "l": 2,
-  "zh": "渡轮公司的战略有五项业务目标。审计师发现，每个 IT 项目都能追溯到其中一项，但“两年内让乘客用手机改签”没有对应的项目。这最能说明什么？",
+  "zh": "轮渡公司的战略有五项业务目标。审计师发现，每个 IT 项目都能追溯到其中一项，但“两年内让乘客用手机改签”没有对应的项目。这最能说明什么？",
   "en": "A ferry company’s strategy has five business goals. The auditor finds that every IT project traces to one of them, but nothing supports the goal of “letting passengers change tickets by phone within two years.” What does this BEST indicate?",
   "opts": [
    [
@@ -84,13 +84,13 @@
    [
     "被监督的人可以在清单中略去发布",
     "The person being monitored can leave releases off the list",
-    "补偿控制要靠独立可靠的资料。清单由发布人员提供，略去的发布合伙人永远看不到。改用系统直接产生的日志，这个弱点便可消除。",
+    "补偿控制要靠独立可靠的记录。清单由发布人员提供，略去的发布合伙人永远看不到。改用系统直接产生的日志，这个弱点就能消除。",
     "A compensating control needs independent, reliable information. The partner never sees a release that its author omits. A log taken directly from the system would remove the weakness."
    ],
    [
     "合伙人未必看得懂程序改动的细节",
     "The partner may not understand the technical details of the changes",
-    "合伙人可以比对改动与已批准的请求，不必看懂程序代码。资料若不完整，专家也查不出来。",
+    "合伙人可以比对改动与已批准的请求，不必看懂程序代码。清单若不完整，专家也查不出来。",
     "The partner can compare releases with approved requests without reading code. If the list is incomplete, even an expert would miss the problem."
    ],
    [
@@ -115,12 +115,12 @@
   "o": "b",
   "d": 3,
   "l": 2,
-  "zh": "电信运营商的责任分配表显示，客户资料的准确性由三位部门主管共同承担最终责任，数据小组负责日常更正。最主要的问题是什么？",
+  "zh": "电信运营商的责任分配表显示，客户数据的准确性由三位部门主管共同承担最终责任，数据小组负责日常更正。最主要的问题是什么？",
   "en": "The responsibility chart of a telecom operator makes three department heads jointly accountable for the accuracy of customer data, while a data team is responsible for daily corrections. What is the MAIN problem?",
   "opts": [
    [
-    "资料出错时，难以确定由谁作出交代",
-    "When data is wrong, it is unclear who has to answer for it",
+    "数据出错时，难以确定由谁作出交代",
+    "When data are wrong, it is unclear who has to answer for it",
     "最终责任每项只应由一人承担。三人共同承担，出错时容易互相推让，也没有人有权拍板。",
     "Each activity should have one accountable person. With three, each can point to the others when something goes wrong, and nobody has the final say."
    ],
@@ -131,15 +131,15 @@
     "An accountable person need not do the work. It can be delegated, though the duty to answer for the result cannot."
    ],
    [
-    "数据小组不应获分配任何更正资料的工作",
+    "不应把任何更正数据的工作分给数据小组",
     "The data team should not have been given any correction work",
-    "由熟悉资料的小组负责执行很合理。负责执行的人也可以有好几个。",
+    "由熟悉数据的小组负责执行很合理。负责执行的人也可以有好几个。",
     "It makes sense for a team that knows the data to do the work. Several people may be responsible for carrying it out."
    ],
    [
-    "资料准确性的最终责任应由内部审计承担",
+    "数据准确性的最终责任应由内部审计承担",
     "Internal audit should be accountable for the accuracy of the data",
-    "内部审计可以独立检查资料是否准确，但不能承担业务责任，否则难以客观评价。",
+    "内部审计可以独立检查数据是否准确，但不能承担业务责任，否则难以客观评价。",
     "Internal audit can check accuracy independently. It cannot take on a business responsibility and still assess it objectively."
    ]
   ],
@@ -174,7 +174,7 @@
     "Allocating resources among major projects belongs to the steering committee and does not need the board."
    ],
    [
-    "缴费项目延误一个月，应否缩小首期范围",
+    "缴费项目延误一个月，要不要缩小首期范围",
     "Whether to reduce the first phase of a payment project that is a month late",
     "监督重大项目的进度并处理偏差，也由指导委员会负责。影响战略时，才需要上报。",
     "Overseeing major projects and dealing with delays is also the steering committee’s job. It would go higher only if strategy were affected."
@@ -189,7 +189,7 @@
   "o": "e",
   "d": 3,
   "l": 2,
-  "zh": "在线教育公司用 AI 监考。模型更新后，300 名考生被误判作弊。考试部和 IT 部都说自己无权停用模型，考生也找不到人申诉。上线前最欠缺哪项安排？",
+  "zh": "在线教育公司用 AI 监考。模型更新后，300 名考生被误判作弊。考试部和 IT 部都说自己无权停用模型，考生也找不到人申诉。上线前最缺少哪项安排？",
   "en": "An e-learning company uses AI to supervise exams. After a model update, 300 candidates are wrongly flagged for cheating. The exam and IT departments each say that they have no authority to switch the model off, and candidates find nobody to appeal to. What was MOST lacking before launch?",
   "opts": [
    [
@@ -199,7 +199,7 @@
     "Any model makes mistakes, so governance must ensure that someone can stop it and put things right. Two departments passing the matter on, and no route of appeal, show that this was missing."
    ],
    [
-    "在合同订明误判的损失由供应商赔偿",
+    "在合同中写明误判的损失由供应商赔偿",
     "Agreeing in the contract that the vendor pays for losses from wrong results",
     "赔偿条款可以减少财务损失，但不能停止误判，也不能替考生恢复成绩。公司仍要承担责任。",
     "Such a term may reduce the financial loss. It neither stops the errors nor restores a candidate’s result, and the company remains accountable."
@@ -213,7 +213,7 @@
    [
     "要求模型在上线测试中没有任何误判",
     "Requiring that the model make no errors at all in testing before launch",
-    "上线测试能降低误判率，零误判却不现实。问题也是在其后的更新中才出现。",
+    "上线测试能降低误判率，零误判却不现实。问题也是在后来的更新中才出现。",
     "Testing can lower the error rate, but a rate of zero is unrealistic. The problem also arose from a later update."
    ]
   ],
@@ -312,7 +312,7 @@
     "A lack of segregation does not always mean that the risk is uncontrolled. Whether a compensating control exists and works decides how serious the matter is."
    ],
    [
-    "建议增聘一名专责发布程序的人员",
+    "建议增聘一名专门负责发布程序的人员",
     "Recommend hiring someone to handle releases",
     "增聘人手可能是最后的建议。现有控制还没有查清，不能确定这笔开支是否值得。",
     "Hiring may end up as the recommendation. Until existing controls are understood, there is no telling whether the cost is justified."
@@ -320,7 +320,7 @@
    [
     "要求立即撤销该工程师的发布权限",
     "Demand that the engineer’s release rights be removed at once",
-    "怎样调整权限由管理层决定。突然撤销，也可能令紧急修正无法发布。",
+    "怎样调整权限由管理层决定。突然撤销，也可能使紧急修正无法发布。",
     "Management decides on changes to access rights. Sudden removal might also block urgent fixes."
    ],
    [

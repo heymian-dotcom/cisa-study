@@ -42,7 +42,7 @@
   "o": "b",
   "d": 3,
   "l": 2,
-  "zh": "电信运营商的计费、库存和人事系统都被发现有校验规则遭删除，而且没有留下审批记录。最可能的共同原因是什么？",
+  "zh": "电信运营商的计费、库存和人事系统都有校验规则被删除，而且没有留下审批记录。最可能的共同原因是什么？",
   "en": "Validation rules have been removed from a telecom operator's billing, inventory and HR systems, with no record of approval. What is the MOST likely common cause?",
   "opts": [
    [
@@ -80,14 +80,14 @@
   "o": "d",
   "d": 6,
   "l": 3,
-  "zh": "审计师建议物业公司的停车收费系统增加自动核对，年成本 12 万元。管理层指出，预计损失每年只有 3 万元，也没有法规要求，提议改为每月人工核对，年成本 5 千元，损失可降到 1 万元。审计师最应怎样回应？",
+  "zh": "审计师建议物业公司的停车收费系统增加自动核对，年成本 12 万元。管理层指出，预计损失每年只有 3 万元，也没有法规要求，提议改为每月人工核对，年成本 5000 元，损失可降到 1 万元。审计师最应怎样回应？",
   "en": "An auditor recommends adding automated matching to a property manager's parking fee system at $120,000 a year. Management notes that expected losses are only $30,000 a year and that no regulation requires it. It proposes a monthly manual check costing $5,000 a year that would cut losses to $10,000. How should the auditor respond?",
   "opts": [
    [
     "人工核对合理，剩余风险由管理层决定接受",
     "The manual check is reasonable, with management deciding on the remaining risk",
     "人工方案每年净省 3 − 1 − 0.5 = 1.5 万元，自动方案的花费是预计损失的四倍。控制成本不应超过所减少的损失，剩下的 1 万元是否接受由管理层决定。",
-    "The manual check saves 30,000 − 10,000 − 5,000 = $15,000 a year, while the automated one costs four times the expected loss. A control should not cost more than it saves, and management decides whether to accept the remaining $10,000."
+    "The manual check saves $30,000 − $10,000 − $5,000 = $15,000 a year, while the automated one costs four times the expected loss. A control should not cost more than it saves, and management decides whether to accept the remaining $10,000."
    ],
    [
     "仍应采用自动核对，因为它比人工更可靠",
@@ -118,32 +118,32 @@
   "o": "d",
   "d": 2,
   "l": 3,
-  "zh": "建筑设计所只有一名系统管理员，开设账户和授予权限都由其完成，短期内无法加人。哪项措施最能补偿这个弱点？",
-  "en": "An architecture practice has one system administrator who both creates accounts and grants access, and it cannot hire anyone soon. Which measure would BEST compensate for this weakness?",
+  "zh": "建筑设计所只有一名开发人员，程序由其编写，也由其上线。上线平台自动列出每次改动，开发人员改不了清单。一名合伙人次日逐项与已批准的申请核对，审计师测试后确认全年没有漏做。应怎样评价职责没有分离的问题？",
+  "en": "An architecture practice has only one developer, who both writes programs and puts them into production. The release platform lists every change automatically, and the developer cannot edit the list. The next day a partner matches each item to an approved request, and the auditor's tests confirm that no change was missed all year. How should the auditor evaluate the lack of segregation?",
   "opts": [
    [
-    "由合伙人每周查阅管理员无法改动的日志",
-    "Each week a partner reviews logs that the administrator cannot alter",
-    "补偿要同时做到两点，复核人独立，所看的资料可信。日志不受管理员控制，越权操作才藏不住。由管理员导出的报告可能已被删改。",
-    "Compensation needs an independent reviewer and trustworthy information. Because the administrator cannot change these logs, improper actions stay visible. A report exported by the administrator could have been edited."
+    "补偿成立，按降低后的风险评级并说明情况",
+    "The review compensates, so rate the gap on the reduced risk and explain it",
+    "合伙人不参与开发，清单由平台产生而且改不了，全年又逐项核对，同一风险确实降低了。职责没有分离仍是事实，要记录下来，再按余下的风险评级。",
+    "The partner has no part in development, the platform's list cannot be edited and every change was matched all year, so the same risk is lower. The duties are still not separated, so the gap is recorded and rated on the risk that remains."
    ],
    [
-    "由合伙人每周查阅管理员导出的操作报告",
-    "Each week a partner reviews an activity report exported by the administrator",
-    "复核人是独立的，但报告经过管理员的手，可以先删掉不当操作再交出。",
-    "The reviewer is independent, but the report passes through the administrator, who could remove improper actions first."
+    "补偿不成立，因为次日核对不能代替事前分离",
+    "The review does not compensate, because it takes place after the release",
+    "补偿性控制可以在事后发现问题，关键是能否把同一风险降到可接受的程度。这里每项改动隔天就有人核对，未经批准的改动藏不住。",
+    "A compensating control may be detective, as long as it brings the same risk down to an acceptable level. Here every change is checked the next day, so an unapproved one cannot stay hidden."
    ],
    [
-    "由管理员每周自查账户并提交书面确认",
-    "Each week the administrator checks all accounts and confirms in writing",
-    "自查可以找出无心的疏漏，但仍是同一人检查自己，权力集中的问题没有改变。",
-    "A self-check may catch honest slips, but one person is still checking their own work and the concentration of power remains."
+    "补偿成立，因此不必再记录职责没有分离",
+    "The review compensates, so the lack of segregation need not be recorded",
+    "补偿性控制降低了风险，没有消除弱点。合伙人一旦停止核对，风险就会回来，管理层要知道自己依赖的是什么。",
+    "A compensating control lowers the risk but does not remove the weakness. If the partner stops checking, the risk returns, so management needs to know what it is relying on."
    ],
    [
-    "由管理员每月更换密码并启用双重验证",
-    "Each month the administrator changes the password and uses two-factor login",
-    "这能防止外人盗用管理员账户，挡不住管理员本人滥用权限。",
-    "This protects the account from outsiders and does nothing about misuse by the administrator."
+    "补偿不成立，应按重大缺陷上报直到增加人手",
+    "The review does not compensate, so report a major deficiency until staff are added",
+    "完全没有人独立核对时，这样评级才合理。这里已证实核对全年有效，忽略它会高估风险，也可能让公司白白增聘人手。",
+    "This rating would fit if nobody checked the changes independently. Here the review is shown to have worked all year. Ignoring it overstates the risk and could lead to needless hiring."
    ]
   ],
   "refs": [

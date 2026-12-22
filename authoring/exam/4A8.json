@@ -22,7 +22,7 @@
    [
     "请信息部门为缺少的 17 项补开变更工单",
     "Ask IT to create change tickets for the 17 missing items",
-    "未查清就补单，会令未经授权的改动看起来合规，也破坏了证据。确认属于漏登后，管理层才应补记。",
+    "未查清就补单，会让未经授权的改动看起来合规，也破坏了证据。确认属于漏登后，管理层才应补记。",
     "Adding tickets before the facts are known would make unauthorized changes look proper and spoil the evidence. Management may complete the records once an omission is confirmed."
    ],
    [
@@ -60,7 +60,7 @@
    [
     "展厅温控主机：已与网络隔离，更换预算未批",
     "Gallery climate controller: isolated, replacement budget not yet approved",
-    "预算没有着落会延长例外，应提醒管理层。隔离已经大幅减少了被攻击的机会。",
+    "预算没有着落会延长例外，应提醒管理层。隔离已经大幅降低了被攻击的可能。",
     "A missing budget may prolong the exception and should be raised with management. Isolation has already cut the chance of attack substantially."
    ],
    [
@@ -218,7 +218,7 @@
    [
     "服务器设置没有逐台由业务部门批准",
     "Settings were not approved server by server by the business",
-    "技术设置统一批准一份基线就够了。逐台审批成本很高，也不会令旧协议被发现。",
+    "技术设置统一批准一份基线就够了。逐台审批成本很高，也发现不了旧协议的问题。",
     "Approving one baseline for technical settings is enough. Approval server by server is costly and would not bring the old protocol to light."
    ]
   ],
@@ -270,7 +270,7 @@
   "o": "e",
   "d": 6,
   "l": 3,
-  "zh": "电信运营商的客服电脑装有安全软件，厂商每天多次推送更新，全部 6,000 台同时自动安装。管理层担心某次更新出错会令全部电脑停用。哪项做法最能兼顾安全和稳定？",
+  "zh": "电信运营商的客服电脑装有安全软件，厂商每天多次推送更新，全部 6,000 台同时自动安装。管理层担心某次更新出错会使全部电脑停用。哪项做法最能兼顾安全和稳定？",
   "en": "A telecom operator's customer service computers run security software. The vendor pushes updates several times a day, and all 6,000 computers install them automatically at the same time. Management fears that one faulty update could disable every computer. Which approach BEST balances security and stability?",
   "opts": [
    [

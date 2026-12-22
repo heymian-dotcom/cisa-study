@@ -4,14 +4,14 @@
   "o": "a",
   "d": 2,
   "l": 2,
-  "zh": "税务机关的一名审核员有权查阅报税表。为了在家加班，审核员把 300 份报税表用邮件发到私人邮箱。哪项控制最能当场拦下这封邮件？",
-  "en": "An examiner at a tax agency is authorized to read tax returns. To work at home, the examiner emails 300 of them to a personal mailbox. Which control would MOST directly have stopped this email?",
+  "zh": "税务机关的一名审核员有权查阅报税表。离职前几天，审核员在办公室把 300 份报税表上传到个人网盘。哪项控制最能当场拦下这次上传？",
+  "en": "An examiner at a tax agency is authorized to read tax returns. A few days before leaving the job, the examiner uploads 300 of them from the office to a personal cloud drive. Which control would MOST directly have stopped this upload?",
   "opts": [
    [
-    "按内容检查外发邮件的 DLP",
-    "DLP that inspects the content of outgoing email",
-    "审核员本来就能看这些报税表，所以问题在数据要去哪里。DLP 在邮件离开时检查内容，发现大量报税资料发往私人邮箱，就能拦下。",
-    "The examiner may read these returns, so the issue is where the data is going. DLP checks content as the email leaves and can stop a large batch of tax data bound for a personal mailbox."
+    "检查外发内容的 DLP",
+    "DLP that inspects outgoing content",
+    "审核员本来就能看这些报税表，所以问题在数据要去哪里。DLP 在数据离开时检查内容，发现大量报税资料送往个人网盘，就能拦下。限定查阅范围管不到这一步。",
+    "The examiner may read these returns, so the issue is where the data is going. DLP checks content as it leaves and can stop a large batch of tax data bound for a personal drive. Limits on viewing do not reach that step."
    ],
    [
     "按职责限定查阅范围的访问控制",
@@ -22,14 +22,14 @@
    [
     "保护报税表数据库的透明加密",
     "Transparent encryption of the tax return database",
-    "它防止数据库文件或备份被偷。获授权的人查阅时，系统会自动解密，邮件里已是明文。",
-    "This protects against theft of database files or backups. The system decrypts automatically for an authorized reader, so the email already holds plaintext."
+    "它防止数据库文件或备份被偷。获授权的人查阅时，系统会自动解密，导出的文件已是明文。",
+    "This protects against theft of database files or backups. The system decrypts automatically for an authorized reader, so the exported files are already plaintext."
    ],
    [
-    "登录邮件系统时的多因素认证",
-    "Multifactor authentication at email sign-in",
-    "它防止别人冒用账户登录。这封邮件由审核员本人发出，认证会顺利通过。",
-    "This keeps someone else from using the account. The examiner sent the email in person, so authentication would succeed."
+    "登录办公电脑时的多因素认证",
+    "Multifactor authentication at computer sign-in",
+    "它防止别人冒用账户登录。这次上传由审核员本人操作，认证会顺利通过。",
+    "This keeps someone else from using the account. The examiner did the uploading in person, so authentication would succeed."
    ]
   ],
   "refs": [
@@ -78,32 +78,32 @@
   "o": "a",
   "d": 1,
   "l": 2,
-  "zh": "一个体育联盟的 DLP 管理员两年来按各部门的口头要求增改规则。现在有 60 条规则没有人说得出用途。审计师最应提出哪项建议？",
-  "en": "For two years the DLP administrator at a sports league has added and changed rules on verbal requests from departments. Nobody can now explain the purpose of 60 rules. What should the auditor recommend ABOVE ALL?",
+  "zh": "一个体育联盟的 DLP 管理员两年来按各部门的口头要求增改规则。现在有 60 条规则没有人说得出用途。审计师最应建议怎样处理这 60 条规则？",
+  "en": "For two years the DLP administrator at a sports league has added and changed rules on verbal requests from departments. Nobody can now explain the purpose of 60 rules. What is the BEST recommendation for these 60 rules?",
   "opts": [
    [
-    "规则增改由数据所有者批准并留下记录",
-    "Have data owners approve and document rule changes",
-    "保护什么、准许发给谁，是数据所有者的决定，管理员只负责执行。有了批准和记录，每条规则才能追溯到业务要求，日后也能复核。",
-    "Data owners decide what to protect and who may receive it, and the administrator carries that out. With approval and a record, each rule can be traced to a business need and reviewed later."
+    "由数据所有者逐条确认，再经变更流程保留或删除",
+    "Have data owners review each one, then keep or retire it through change control",
+    "保护什么、准许发给谁，是数据所有者的决定。逐条确认能找回业务依据，变更流程则留下批准和记录，去留都有理由。由管理员补写用途，只能说明规则在做什么。",
+    "Data owners decide what to protect and who may receive it. Their review restores the business basis, and change control leaves an approval and a record either way. A purpose written by the administrator would only describe what a rule does."
    ],
    [
-    "由管理员每年把全部规则重新编写一次",
-    "Have the administrator rewrite all rules every year",
-    "定期检讨规则有益，但仍由管理员自行判断，业务依据依然缺失，一年后又会出现同样情况。",
-    "Regular review is worthwhile, but the administrator would still be deciding alone. The business basis would still be missing, and the same problem would return within a year."
+    "先全部停用，有部门反映问题时再逐条恢复",
+    "Disable them all now and restore any rule a department complains about",
+    "规则拦住正常业务时才会有人反映。保护没有了，各部门不会察觉，敏感数据可能就此外流。",
+    "Departments complain when a rule blocks their work. They would not notice that protection has gone, and sensitive data could leave unseen."
    ],
    [
-    "立即删除全部没有人说得出用途的规则",
-    "Delete at once every rule that nobody can explain",
-    "清理应在确认用途之后进行。贸然删除，可能把仍在保护敏感数据的规则一起去掉。",
-    "Cleanup should follow a check of what each rule does. Hasty deletion could remove rules that still protect sensitive data."
+    "由管理员查看规则内容，逐条补写用途说明",
+    "Have the administrator read each rule and write down its purpose",
+    "补写说明能改善文档，但管理员只能推测当初的原因，不能替业务决定这些限制现在还需不需要。",
+    "This improves the documentation, but the administrator can only guess at the original reason and cannot decide for the business whether the restriction is still needed."
    ],
    [
-    "把规则的审批工作交给 DLP 厂商负责",
-    "Hand approval of the rules to the DLP vendor",
-    "厂商熟悉工具怎样设定，却不知道联盟哪些数据敏感、可以发给谁，也不承担数据责任。",
-    "The vendor knows how to configure the tool but not which of the league's data is sensitive or who may receive it, and it does not answer for the data."
+    "全部保留，今后新增或更改规则时才须审批",
+    "Keep them all and require approval only for future changes",
+    "今后要求审批是对的，能防止情况恶化。现有 60 条规则仍没有依据，可能误拦业务，也可能放行不当外传。",
+    "Requiring approval from now on is right and stops the problem from growing. The 60 existing rules would still have no basis, and they may block valid work or allow improper transfers."
    ]
   ],
   "refs": [
@@ -192,7 +192,7 @@
   "o": "d",
   "d": 5,
   "l": 3,
-  "zh": "证券交易所的 DLP 报表显示，市场监察部半年来没有一宗告警，其他部门每月约有 40 宗。管理层据此认为该部门最守规矩。审计师应怎样回应？",
+  "zh": "证券交易所的 DLP 报表显示，市场监察部半年来没有一条告警，其他部门每月约有 40 条。管理层据此认为该部门最守规矩。审计师应怎样回应？",
   "en": "A stock exchange's DLP report shows no alerts from the market surveillance department in six months. Other departments average about 40 a month. Management concludes that this department follows the rules best. How should the auditor respond?",
   "opts": [
    [
@@ -217,7 +217,7 @@
     "建议放宽其他部门的规则，使告警降到相近",
     "Recommend loosening other departments' rules to even out alerts",
     "各部门数据不同，告警数目不必相近。没有查明误报比例就放宽，会放过真正的外传。",
-    "Departments handle different data, so alert counts need not match. Loosening rules without knowing the false positive rate would let real leaks through."
+    "Departments handle different data, so alert counts need not match. Loosening rules without knowing how many alerts are false would let real leaks through."
    ]
   ],
   "refs": [
@@ -229,31 +229,31 @@
   "o": "c",
   "d": 5,
   "l": 2,
-  "zh": "水务局的 DLP 每月产生 900 宗告警，其中误报占 80%。每宗告警平均要花 10 分钟核查。每月有多少工时花在误报上？",
+  "zh": "水务局的 DLP 每月产生 900 条告警，其中误报占 80%。每条告警平均要花 10 分钟核查。每月有多少工时花在误报上？",
   "en": "A water authority's DLP produces 900 alerts a month, and 80% of them are false positives. Each alert takes 10 minutes to review on average. How many hours a month are spent on false positives?",
   "opts": [
    [
     "120 小时",
     "120 hours",
-    "900 × 80% = 720 宗误报，720 × 10 ÷ 60 = 120 小时。这个数字能说明调校规则可以省下多少人力，好用来跟进真正的外传。",
+    "900 × 80% = 720 条误报，720 × 10 ÷ 60 = 120 小时。这个数字能说明调校规则可以省下多少人力，好用来跟进真正的外传。",
     "900 × 80% = 720 false positives, and 720 × 10 ÷ 60 = 120 hours. The figure shows how much effort better tuning could free up for following real leaks."
    ],
    [
     "150 小时",
     "150 hours",
-    "这是核查全部 900 宗告警的时间，包括 180 宗属实的告警，没有乘以误报比例。",
+    "这是核查全部 900 条告警的时间，包括 180 条属实的告警，没有乘以误报比例。",
     "This is the time for all 900 alerts, including the 180 genuine ones. The false positive share was not applied."
    ],
    [
     "30 小时",
     "30 hours",
-    "这是核查 180 宗属实告警的时间，把误报与属实的比例弄反了。",
+    "这是核查 180 条属实告警的时间，把误报与属实的比例弄反了。",
     "This is the time for the 180 genuine alerts, which mixes up the false positive share with the genuine share."
    ],
    [
     "720 小时",
     "720 hours",
-    "720 是误报的宗数。还要乘以 10 分钟，再除以 60，才得到小时。",
+    "720 是误报的条数。还要乘以 10 分钟，再除以 60，才得到小时。",
     "The number 720 is the count of false positives. It still has to be multiplied by 10 minutes and divided by 60 to give hours."
    ]
   ],

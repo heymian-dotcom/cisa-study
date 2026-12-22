@@ -43,7 +43,7 @@
   "en": "A university used waterfall to build a student services app. At the start, student representatives could not say clearly what they wanted. When it was first shown ten months later, students found half the functions useless, although the program matched the approved specification. What is the root cause?",
   "opts": [
    [
-    "所选方法令用户反馈来得太晚",
+    "所选方法使用户反馈来得太晚",
     "The method chosen brought user feedback too late",
     "需求本来就不清楚，瀑布式却要到后期才让用户看到成品。用迭代或原型的方式，几周内就能发现哪些功能没有用。",
     "Requirements were unclear from the start, yet waterfall shows users the product only near the end. Iterations or a prototype would have exposed the useless functions within weeks."
@@ -76,7 +76,7 @@
   "d": 2,
   "l": 2,
   "zh": "物业公司用可点击的原型与租户确认了报修页面，租户代表已签字同意页面和流程。项目组接下来最应做什么？",
-  "en": "A property company used a clickable prototype to settle its repair request screens with tenants, whose representatives have signed off on the screens and steps. What should the project team do next?",
+  "en": "A property company used a clickable prototype to settle its repair request screens with tenants, whose representatives have signed off on the screens and steps. What should the project team do NEXT?",
   "opts": [
    [
     "把确认的内容写入正式需求",
@@ -135,7 +135,7 @@
    [
     "员工没有接受足够的使用培训",
     "Staff were not given enough training to use it",
-    "培训不足可能存在，但员工已使用半年，影响小于资料没有保护。",
+    "培训不足可能存在，但员工已使用半年，影响小于数据没有保护。",
     "Training may have been thin, but staff have used it for six months. The effect is smaller than that of unprotected data."
    ]
   ],
@@ -147,32 +147,32 @@
   "o": "c",
   "d": 3,
   "l": 2,
-  "zh": "电信公司的敏捷团队没有签字的测试报告。审计师要确认每项功能完成前都经过同事复核和测试，哪项证据最合适？",
-  "en": "An agile team at a telecom company has no signed test reports. The auditor needs to confirm that every function was peer reviewed and tested before being marked complete. Which evidence is MOST suitable?",
+  "zh": "电信公司的敏捷团队规定，功能要经同事复核并通过全部测试，才能标为完成。审计师抽查一项已完成的功能，系统记录显示测试全部通过，复核人却就是编写者本人。应怎样判断？",
+  "en": "An agile team at a telecom company may mark a function as done only after a colleague has reviewed it and all tests have passed. The auditor samples one completed function. System records show that the tests passed but that the reviewer was also the author. What should the auditor conclude?",
   "opts": [
    [
-    "系统中的复核和测试记录",
-    "Review and test records kept in the team's system",
-    "敏捷项目可以用系统记录证明控制已执行。记录显示谁在何时复核、测试是否通过，并能与每项功能对应。",
-    "Agile projects can prove their controls with system records. These show who reviewed the work and when, whether tests passed, and which function each entry belongs to."
+    "这项功能没有达到完成的定义，应扩大抽查",
+    "The function does not meet the definition of done, and more items should be sampled",
+    "完成的定义要求同事复核，自己复核自己的代码不算。一项不符还不能说明整体情况，所以要多抽几项，看是个别疏漏，还是系统允许编写者自行复核。",
+    "The definition calls for review by a colleague, and authors reviewing their own code does not count. One exception does not describe the whole, so more items are needed to show whether this is a lapse or whether the system lets authors review themselves."
    ],
    [
-    "冲刺回顾会上的成员说明",
-    "What members said in the sprint retrospective",
-    "回顾会讨论怎样改进工作。口头说明不能证明某项功能确实做过复核。",
-    "The retrospective is about improving how the team works. Spoken comments do not prove that a given function was reviewed."
+    "这项功能已达到完成的定义，因为测试都通过",
+    "The function meets the definition of done, because every test passed",
+    "通过测试只满足其中一个条件。测试查不出的问题，例如难以维护的写法或漏掉的权限检查，要靠另一人复核。",
+    "Passing the tests satisfies only one of the conditions. Problems that tests miss, such as code that is hard to maintain or a missing permission check, depend on a second person's review."
    ],
    [
-    "显示剩余工作量的进度图",
-    "A chart of the work remaining in the sprint",
-    "进度图说明还剩多少工作，可用来判断能否按时完成，看不出质量检查有没有做。",
-    "The chart shows how much work is left and helps to judge timing. It says nothing about whether quality checks took place."
+    "系统记录不能作为证据，应改查签字的报告",
+    "System records are not valid evidence, and signed reports should be examined instead",
+    "正是系统记录显示了谁在何时复核，问题才会暴露。换成一份签字的报告，未必看得出复核人就是编写者。",
+    "The system record shows who did the review and when, which is how the problem came to light. A signed report might never have revealed that reviewer and author were the same person."
    ],
    [
-    "团队公布的完成条件清单",
-    "The team's published list of completion conditions",
-    "清单只说明规定要做复核和测试，属于设计。有没有照做，还要看实际记录。",
-    "The list shows that review and testing are required, which is design. Whether they happened has to be seen in actual records."
+    "团队的复核已全部失效，应报告重大缺陷",
+    "The team's reviews have failed entirely, and a major deficiency should be reported",
+    "只看了一项，推断不出其他功能也没有独立复核。先弄清范围和原因，才能评定严重程度。",
+    "One item is not enough to infer that no function was independently reviewed. The extent and the cause must be known before the severity can be rated."
    ]
   ],
   "refs": [
@@ -185,7 +185,7 @@
   "d": 3,
   "l": 3,
   "zh": "外卖平台的操作日志功能已在待办列表停留八个冲刺，每次都让位给新的促销功能。开发团队认为按业务价值排序没有错。审计师最应建议什么？",
-  "en": "At a food delivery platform, an activity logging item has sat in the backlog for eight sprints, giving way each time to new promotions. The team says ordering by business value is correct. What should the auditor recommend MOST?",
+  "en": "At a food delivery platform, an activity logging item has sat in the backlog for eight sprints, giving way each time to new promotions. The team says ordering by business value is correct. What is the auditor's BEST recommendation?",
   "opts": [
    [
     "排序时计入风险，延后要由业务方接受",
@@ -315,7 +315,7 @@
     "“Advanced technology” does not say what is to be prevented or when the requirement is satisfied."
    ],
    [
-    "账户保护措施应当令考生感到放心",
+    "账户保护措施应当让考生感到放心",
     "Account protection should make candidates feel at ease",
     "用户感受可以用问卷了解，但不能指导程序怎样设计和测试。",
     "Feelings can be explored through a survey, but they do not tell anyone how to design or test the program."
@@ -329,32 +329,32 @@
   "o": "d",
   "d": 5,
   "l": 3,
-  "zh": "物流软件公司的流水线会扫描每次提交的代码。审计发现，过去 20 次发布中，有 14 次由开发组长手动忽略高危结果后放行，理由栏空白。最合适的改进建议是什么？",
-  "en": "A logistics software company's pipeline scans every code submission. An audit finds that in 14 of the last 20 releases, the lead developer manually ignored high-severity findings and let the release proceed, leaving the reason blank. Which improvement is MOST appropriate?",
+  "zh": "物流软件公司的流水线遇到高危扫描结果就停止发布。安全人员已核实，某个组件的一项高危结果属于误报，但它使每次发布都被挡住。怎样处理最合适？",
+  "en": "A logistics software company's pipeline stops a release whenever a scan reports a high-severity finding. Security staff have confirmed that one such finding in a component is a false alarm, yet it blocks every release. What is the MOST appropriate way to handle it?",
   "opts": [
    [
-    "例外须由独立的有权人员批准并设期限",
-    "Require independent, time-limited approval of exceptions",
-    "高危结果应默认阻止发布。确有需要时，由开发以外的有权人员批准，写明理由和修复期限，紧急发布仍有出路，例外也受到控制。",
-    "High-severity findings should stop a release by default. When there is a real need, someone authorized outside the team approves it with a reason and a deadline, so urgent releases remain possible and exceptions stay controlled."
+    "只豁免这一项，记录依据并定期重新核对",
+    "Exempt this one finding, record the basis and recheck it periodically",
+    "已核实的误报可以豁免，但范围要限于这一项，并留下核实的依据。组件或扫描规则更新后，原来的判断可能不再成立，所以要定期重查。其他高危结果仍会停止发布。",
+    "A confirmed false alarm may be exempted, but only for this one item and with the evidence on file. An update to the component or the scan rules can overturn the judgment, so it needs rechecking. Other high-severity findings still stop a release."
    ],
    [
-    "取消忽略功能，有高危结果便不能发布",
-    "Remove the option to release with high-severity findings",
-    "完全没有例外看似严格，但扫描会有误报，紧急修复也可能被挡住，团队反而会想办法绕过流水线。",
-    "A ban on exceptions looks strict, but scans produce false alarms and urgent fixes could be blocked. Teams would then look for ways around the pipeline."
+    "关闭整条扫描规则，避免以后再出现误报",
+    "Turn off the whole scan rule so that no more false alarms appear",
+    "关闭规则能消除这项误报，也会放过同一规则日后发现的真正漏洞。一项结果有误，不表示整条规则没有用。",
+    "Turning off the rule removes this false alarm, but it also lets through real vulnerabilities the same rule would find later. One wrong result does not make the rule useless."
    ],
    [
-    "保留现状，在上线后每季度统一修复漏洞",
-    "Leave it as is and fix vulnerabilities together each quarter",
-    "漏洞在上线后最长要暴露三个月，提早发现问题的好处也就没有了。",
-    "Vulnerabilities would be exposed for up to three months, which gives away the benefit of finding them early."
+    "由开发组长每次手动放行，理由填写误报",
+    "Have the lead developer release manually each time, giving false alarm as the reason",
+    "手动放行能解一时之急，却让受关卡约束的人反复自行决定。习惯以后，真正的高危结果也可能被顺手放过。",
+    "Manual release helps in the short term, but it leaves repeated decisions to the person the gate is meant to restrain. Once it becomes a habit, a real high-severity finding may be waved through as well."
    ],
    [
-    "提高扫描频率，在每次提交时扫描两遍",
-    "Scan more often by running two scans per submission",
-    "扫描已经找到问题，缺少的是对结果的处理。再扫一遍只会重复相同的结果。",
-    "The scan already finds the problems. What is missing is action on the results, and a second pass would only repeat them."
+    "把高危结果改为只作提示，不再停止发布",
+    "Turn high-severity findings into warnings that no longer stop a release",
+    "只作提示适合影响轻微的结果。为一项误报这样改，所有高危结果都失去拦截作用，等于放弃了整道关卡。",
+    "Warnings suit findings of minor effect. Making this change for one false alarm would mean that no high-severity finding stops a release, which gives up the gate altogether."
    ]
   ],
   "refs": [
@@ -390,7 +390,7 @@
    [
     "门店的服务器处理速度过于缓慢",
     "Servers in the stores were running too slowly",
-    "速度慢会令结果来得迟，不会令预测由准确变成不准确。",
+    "速度慢会使结果来得迟，不会使预测由准确变成不准确。",
     "A slow server delays the results. It does not turn accurate predictions into inaccurate ones."
    ]
   ],

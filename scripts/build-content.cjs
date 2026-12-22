@@ -3,7 +3,10 @@
 // to the content, then run scripts/release.cjs.
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),dir=path.join(root,'authoring'),out=path.join(root,'content');
-const load=f=>JSON.parse(fs.readFileSync(path.join(dir,f),'utf8'));
+// English text uses one kind of apostrophe.
+const plain=v=>typeof v==='string'?/[\u3400-\u9fff]/.test(v)?v:v.replace(/[\u2018\u2019]/g,"'"):Array.isArray(v)?v.map(plain):
+  v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,plain(x)])):v;
+const load=f=>plain(JSON.parse(fs.readFileSync(path.join(dir,f),'utf8')));
 const has=f=>fs.existsSync(path.join(dir,f));
 const allowMissing=process.argv.includes('--partial');
 const S=load('syllabus.json');

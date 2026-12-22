@@ -91,7 +91,7 @@
    [
     "进度超前，可以先调一名审计师去其他项目",
     "Progress is ahead, so move one auditor to another project",
-    "这是只比较两个百分比的结论，假设每个步骤所用时间相同。调走人手会令高风险测试更难完成。",
+    "这是只比较两个百分比的结论，假设每个步骤所用时间相同。调走人手会让高风险测试更难完成。",
     "This compares only the two percentages and assumes every step takes equal time. Losing an auditor would make the high-risk tests even harder to finish."
    ],
    [
@@ -118,13 +118,13 @@
   "d": 6,
   "l": 2,
   "zh": "审计师测试造船厂的图纸审批。底稿第一页记录两项例外，最后的结论却是没有例外，中间没有任何说明。复核人最应要求补充什么？",
-  "en": "A workpaper on drawing approvals at a shipyard lists two exceptions on its first page but concludes that there were none, with nothing in between to explain it. What should the reviewer ask for?",
+  "en": "A working paper on drawing approvals at a shipyard lists two exceptions on its first page but concludes that there were none, with nothing in between to explain it. What should the reviewer ask for?",
   "opts": [
    [
     "两项例外怎样排除，依据是什么",
     "How the two exceptions were cleared and on what evidence",
     "底稿要让没有参与的审计师看懂结论从何而来。例外可能有合理解释，但必须写明理由和证据，否则像是把问题抹掉了。",
-    "A workpaper must let an uninvolved auditor see how the conclusion was reached. The exceptions may have a good explanation, but without the reason and evidence it looks as if they were simply erased."
+    "A working paper must let an uninvolved auditor see how the conclusion was reached. The exceptions may have a good explanation, but without the reason and evidence it looks as if they were simply erased."
    ],
    [
     "审计师对结论正确的书面声明",
@@ -161,7 +161,7 @@
    [
     "抽取文件，核对实际权限与研发团队名单",
     "Select files and compare actual access with the research team list",
-    "目标问的是谁能看到文件，这一步直接比较实际权限与应有权限。政策、密码和培训都有帮助，但全部做好，仍可能有外人获授权。",
+    "目标问的是谁能看到文件，这一步直接比较实际权限与应有权限。政策、密码和培训都有帮助，但全部做好，仍可能有团队以外的人获得权限。",
     "The objective asks who can see the files, and this step compares actual access with intended access. Policy, passwords and training all help, yet outsiders could still hold access even if those were perfect."
    ],
    [
@@ -179,7 +179,7 @@
    [
     "抽取研发人员，确认都已完成保密培训",
     "Select researchers and confirm they completed confidentiality training",
-    "培训影响获授权的人怎样处理文件，不能说明研发团队以外有没有人能查看。",
+    "培训影响有权限的人怎样处理文件，不能说明研发团队以外有没有人能查看。",
     "Training affects how authorized people handle the files. It does not show whether anyone outside the team can view them."
    ]
   ],
@@ -231,32 +231,32 @@
   "o": "c",
   "d": 5,
   "l": 3,
-  "zh": "审计太阳能公司的电站远程登录控制时，范围只有两个电站。审计师发现，承包商的一个共用账户可以登录全部六个电站。最适当的做法是什么？",
-  "en": "An audit of remote login controls at a solar company covers only two sites. The auditor finds that one shared contractor account can log in to all six. What is the MOST appropriate action?",
+  "zh": "审计太阳能公司的电站远程登录控制时，范围只有两个电站。审计师发现，承包商的一个共用账户可以登录全部六个电站，并已通知负责人。审计组长最应向审计管理层提出什么建议？",
+  "en": "An audit of remote login controls at a solar company covers only two sites. The auditor finds that one shared contractor account can log in to all six and has alerted the responsible manager. What should the audit lead recommend to audit management?",
   "opts": [
    [
-    "请审计管理层批准把其余四站纳入范围",
-    "Ask audit management to approve adding the other four sites to the scope",
-    "同一个账户、同一个目标，风险显然超出两站，扩大范围有充分理由。但这会改变工时和方案，要先由审计管理层批准。",
-    "The account and the objective are the same, and the risk clearly goes beyond two sites, so a wider scope is justified. It changes hours and the audit program, so audit management must approve it first."
+    "针对这个账户，把其余四站纳入本次范围",
+    "Extend this audit to the other four sites for this account",
+    "账户相同，审计目标也相同，风险又已超出原来两站，针对它扩大范围最快得出结论，增加的工时也有限。扩大到全部安全控制，会拖慢审计并偏离目标。",
+    "The account and the objective are the same, and the risk already reaches beyond the two sites. Extending the work for this account gives an answer soonest and adds few hours. Covering every security control would slow the audit and drift from its objective."
    ],
    [
-    "先自行测试其余四站，完成后再补办批准",
-    "Test the other four sites now and obtain approval afterward",
-    "方向有道理，但审计师无权自行扩大范围，未经安排登录其他电站也可能影响运行。",
-    "The direction makes sense, but an auditor cannot widen the scope alone, and unplanned access to other sites could disrupt operations."
+    "把本次范围扩大到六站的全部安全控制",
+    "Extend this audit to all security controls at the six sites",
+    "有迹象显示整体安全薄弱时，可以建议另做全面审计。目前只查出一个账户的问题，这样扩大会占用大量工时，原定结论也要推迟。",
+    "A full security audit could be proposed if there were signs of wider weakness. So far one account is the problem, and this would take many more hours and delay the planned conclusion."
    ],
    [
-    "只报告范围内的两站，其余留到明年处理",
-    "Report on the two sites and leave the others until next year",
-    "已知同一账户能进入其余四站，却等到明年才处理，会让已发现的风险长期存在。",
-    "The auditor already knows the account reaches the other four sites. Waiting a year would leave a known risk in place."
+    "改为检查其余四站，不再检查原定两站",
+    "Examine the other four sites in place of the two planned",
+    "其余四站确实要查，但放弃原定两站，就回答不了已批准的审计目标，这个账户在两站的使用情况也没有人查。",
+    "The other four sites do need attention. Dropping the two planned ones would leave the approved objective unanswered and the account's use there unexamined."
    ],
    [
-    "改为检查承包商合同，停止测试电站登录",
-    "Switch to reviewing the contractor's contract and stop testing site logins",
-    "合同有助于了解承包商应有的权限，但放下登录测试，就不能回答原定目标。",
-    "The contract helps show what access the contractor should have. Abandoning the login tests would leave the original objective unanswered."
+    "维持两站的范围，明年再审计其余四站",
+    "Keep the two-site scope and audit the other four next year",
+    "风险较低的问题可以留到下次规划。这里已经知道账户能进入其余四站，等到明年，已发现的风险会长期没有人查清。",
+    "A lower risk could wait for the next plan. Here the account is already known to reach the other four sites, and waiting a year would leave a known risk unexamined."
    ]
   ],
   "refs": [
@@ -281,8 +281,8 @@
    [
     "核对离职名单与账户停用日期",
     "Comparing the leaver list with account closure dates",
-    "两份资料逐一比对，结果只有及时或不及时，步骤清楚，适合新人。",
-    "This matches two records line by line, and each account is either on time or late. The steps are clear and suit new staff."
+    "两份名单逐一比对，结果只有及时或不及时，步骤清楚，适合新人。",
+    "This matches two lists line by line, and each account is either on time or late. The steps are clear and suit new staff."
    ],
    [
     "统计变更单上缺少签名的数目",
@@ -307,13 +307,13 @@
   "o": "c",
   "d": 4,
   "l": 3,
-  "zh": "审计酒店集团是否按时删除住客资料时，隐私主管拒绝提供住客档案。哪种替代办法既能保护隐私，又足以支持审计结论？",
+  "zh": "审计酒店集团是否按时删除住客信息时，隐私主管拒绝提供住客档案。哪种替代办法既能保护隐私，又足以支持审计结论？",
   "en": "In an audit of whether a hotel group deletes guest data on time, the privacy manager refuses to hand over guest records. Which alternative BEST protects privacy while still supporting the audit conclusion?",
   "opts": [
    [
     "由审计师自行提取住客编号、退房日和删除日",
     "The auditor extracts only guest numbers, checkout dates and deletion dates",
-    "判断是否按时删除，只需要日期，不需要姓名和联系方式。由审计师直接提取，资料也没有经过被审计方挑选。",
+    "判断是否按时删除，只需要日期，不需要姓名和联系方式。由审计师直接提取，数据也没有经过被审计方挑选。",
     "Dates alone show whether deletion was on time, so names and contact details are not needed. Because the auditor extracts the data directly, the auditee has not filtered it."
    ],
    [
@@ -325,11 +325,11 @@
    [
     "由审计师取得完整档案，再在审计部遮盖姓名",
     "The auditor obtains full records and masks the names in the audit department",
-    "证据充分，但审计部仍收到了全部个人资料，没有解决对方的顾虑，也超出审计所需。",
+    "证据充分，但审计部仍收到了全部个人信息，没有解决对方的顾虑，也超出审计所需。",
     "The evidence would be sufficient, but audit would still receive all the personal data. That ignores the manager's concern and takes more than the audit needs."
    ],
    [
-    "由隐私主管签署声明，确认资料都已按时删除",
+    "由隐私主管签署声明，确认信息都已按时删除",
     "The privacy manager signs a statement that data was deleted on time",
     "书面声明不涉及隐私，但只是被审计方的说法，不能代替对删除记录的检查。",
     "A written statement raises no privacy issue, but it is only the auditee's word and cannot replace checking the deletion records."
@@ -346,11 +346,11 @@
   "d": 6,
   "l": 2,
   "zh": "证券交易所的审计组写好报告后才复核底稿，发现漏做一项日志测试，而原始日志已按期清除。哪项改变最能避免类似情况？",
-  "en": "A stock exchange's audit team reviewed its workpapers only after drafting the report. It found that a log test had been missed, and the original logs had since been deleted on schedule. Which change would BEST prevent this?",
+  "en": "A stock exchange's audit team reviewed its working papers only after drafting the report. It found that a log test had been missed, and the original logs had since been deleted on schedule. Which change would BEST prevent this?",
   "opts": [
    [
     "在现场工作期间分阶段复核底稿",
-    "Review workpapers in stages while fieldwork is under way",
+    "Review working papers in stages while fieldwork is under way",
     "督导应贯穿全程。边做边复核，发现漏做时日志还在，可以立即补测。报告前多加一位复核人，发现得仍然太晚。",
     "Supervision should run through the whole audit. Reviewing as work proceeds would reveal the gap while the logs still exist. A second reviewer just before issue would still find it too late."
    ],
@@ -361,7 +361,7 @@
     "Another reviewer makes it more likely that a gap is found, but the timing is unchanged and the logs would already be gone."
    ],
    [
-    "要求审计师完工时签署完整声明",
+    "要求审计师完工时签署底稿完整性声明",
     "Require auditors to sign a completeness statement at the end",
     "声明可以加强责任感，但审计师往往不知道自己漏了什么，签名不能代替别人检查。",
     "A statement may sharpen accountability, but auditors often do not know what they missed. A signature cannot replace a review by someone else."

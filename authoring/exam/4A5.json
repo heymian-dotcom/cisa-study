@@ -1,6 +1,6 @@
 [
 {"f":"T","o":"b","d":2,"l":2,
-"zh":"水务局一张自建表格的公式出错，令公布的水价算错。各部门还有数百张自建表格在使用。管理层想避免重演，又不希望拖慢业务。审计师最应建议什么？",
+"zh":"水务局一张自建表格的公式出错，使公布的水价算错。各部门还有数百张自建表格在使用。管理层想避免重演，又不希望拖慢业务。审计师最应建议什么？",
 "en":"A formula error in a user-built spreadsheet caused a water authority to publish the wrong rates. Departments use hundreds of other spreadsheets they built themselves. Management wants to prevent a repeat without slowing the business down. What should the auditor recommend?",
 "opts":[
 ["登记自建工具，再按风险配置控制","Register user-built tools and set controls according to risk","先知道有哪些工具，再把锁定、测试和复核集中在影响收费、报表和敏感数据的几张上。既能防止重大错误，也不妨碍低风险的日常使用。","Knowing which tools exist lets locking, testing and review go to the few that affect rates, financial reports or sensitive data. This prevents serious errors without hindering everyday low-risk use."],
@@ -14,7 +14,7 @@
 "opts":[
 ["表中的数据与来源系统是否一致","Whether the spreadsheet data matches the source system","用同样的数据重算得到同样结果，说明公式没有出错。剩下最可能的是数据本身，例如用了旧文件或漏了一个频道，所以要回到来源系统核对。","The same data gives the same result, so the formulas are working. The data itself is now the likeliest cause, such as an old file or a missing channel, and that calls for a comparison with the source system."],
 ["合计公式的引用范围是否完整","Whether the total formula covers every row it should","范围不完整属于逻辑错误，独立重算全部数据时会得出不同的总数。","An incomplete range is a logic error. An independent recalculation of all the data would have produced a different total."],
-["公式中有没有写死过时的数字","Whether an outdated number has been typed into a formula","写死的数字同样会令重算结果与表格不同。两者一致，便不是首要怀疑。","A typed-in number would also make the recalculation differ from the spreadsheet. Since they agree, it is not the main suspect."],
+["公式中有没有写死过时的数字","Whether an outdated number has been typed into a formula","写死的数字同样会使重算结果与表格不同。两者一致，便不是首要怀疑。","A typed-in number would also make the recalculation differ from the spreadsheet. Since they agree, it is not the main suspect."],
 ["表格有没有经过主管复核签字","Whether a supervisor has reviewed and signed the spreadsheet","复核记录说明控制有没有执行，可以稍后测试，但解释不了差额从哪里来。","A review record shows whether the control was performed and can be tested later. It does not explain where the difference comes from."]
 ],"refs":["ITAF1205"]},
 {"f":"A","o":"d","d":5,"l":3,
@@ -27,13 +27,13 @@
 ["IT 部门维护的资产清单和许可记录","The IT department's asset inventory and license records","影子 IT 没有经过申报，本来就不在清单里，但清单可以用来比对发现的结果。","Shadow IT was never declared, so it is missing from these records. They are useful for comparison once something is found."]
 ],"refs":["NIST_CSF"]},
 {"f":"A","o":"d","d":6,"l":2,
-"zh":"律师事务所的员工把客户合同贴进个人账户的 AI 聊天工具，取得摘要后删除了对话，因此认为不必上报。审计师应怎样判断？",
-"en":"An employee of a law firm pasted a client contract into an AI chat tool under a personal account, got a summary and then deleted the conversation. The employee therefore sees no need to report it. What is the BEST assessment?",
+"zh":"律师事务所的员工把客户的诉讼材料上传到个人账户的 AI 工具，整理出事件时间表后删除了对话，因此认为不必上报。审计师应怎样判断？",
+"en":"An employee of a law firm uploaded a client's litigation papers to an AI tool under a personal account, had it draw up a timeline of events and then deleted the conversation. The employee therefore sees no need to report it. What is the BEST assessment?",
 "opts":[
-["应上报，服务商仍可能保留合同内容","Report it, because the provider may still hold the contract text","删除对话只移除员工看到的记录。数据已离开事务所的控制，服务商会不会保留或用于训练，要看条款。上报后才能评估影响，并决定要不要通知客户。","Deleting a chat removes only what the employee can see. The data has left the firm's control, and the provider may keep it or use it for training, depending on its terms. Reporting allows the impact to be assessed, including whether to inform the client."],
-["应上报，因为 AI 写的摘要可能有错漏","Report it, because the AI summary may contain mistakes","摘要出错会影响工作质量，应由人核对，但这件事的主要问题是客户数据外流。","Mistakes in the summary affect work quality and call for human checking. The main issue here is client data leaving the firm."],
+["应上报，服务商仍可能保留客户材料","Report it, because the provider may still hold the client's papers","删除对话只移除员工看到的记录。数据已离开事务所的控制，服务商会不会保留或用于训练，要看条款。上报后才能评估影响，并决定要不要通知客户。","Deleting a chat removes only what the employee can see. The data has left the firm's control, and the provider may keep it or use it for training, depending on its terms. Reporting allows the impact to be assessed, including whether to inform the client."],
+["应上报，因为 AI 整理的时间表可能有错漏","Report it, because the AI timeline may contain mistakes","时间表出错会影响办案质量，应由人核对，但这件事的主要问题是客户数据外流。","Mistakes in the timeline affect the quality of legal work and call for human checking. The main issue here is client data leaving the firm."],
 ["不必上报，对话删除后数据已经收回","No report, because deleting the chat recovered the data","个人账户的删除按钮不能保证服务商同时清除副本，事务所也无从核实。","A delete button in a personal account does not guarantee that the provider erased its copies, and the firm cannot verify it."],
-["不必上报，因为没有对外公开合同","No report, because the contract was never made public","没有公开不等于没有泄露。未经批准把客户资料交给第三方，已经超出授权。","Not being public does not mean that nothing was disclosed. Passing client information to a third party without approval already exceeds authority."]
+["不必上报，因为没有对外公开材料","No report, because the papers were never made public","没有公开不等于没有泄露。未经批准把客户资料交给第三方，已经超出授权。","Not being public does not mean that nothing was disclosed. Passing client information to a third party without approval already exceeds authority."]
 ],"refs":["AI_GOV","PRIVACY"]},
 {"f":"B","o":"a","d":1,"l":2,
 "zh":"出版社的 IT 部门提供经批准的低代码平台。编辑部一名员工在平台上做了计算稿费的应用，并按规定登记。审计师应怎样看待这个应用？",

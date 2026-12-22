@@ -81,11 +81,11 @@
    [
     "接入第二家支付服务，故障时切换",
     "Add a second payment service to switch to on failure",
-    "整体约 96.8%，几乎全被支付服务拖低。第二家若同样是 97%，这一环可升到约 99.9%，整体约 99.7%。虽然是外部服务，公司仍可以通过增加后备来改善。",
+    "整体约 96.8%，几乎全被支付服务拖低。第二家若同样是 97%，这一环可升到约 99.9%，整体约 99.7%。虽然是外部服务，公司仍可以通过增加备用服务来改善。",
     "Overall availability is about 96.8%, held down almost entirely by payment. A second provider that is also available 97% of the time lifts that link to about 99.9% and the whole to about 99.7%. The service is external, but the company can still add an alternative."
    ],
    [
-    "增设一台后备数据库，故障时切换",
+    "增设一台备用数据库，故障时切换",
     "Add a standby database to switch to on failure",
     "数据库已有 99.9%，再提高也受支付服务限制，整体只能升到约 96.9%。",
     "The database is already at 99.9%. Any gain is still limited by payment, and the whole would rise only to about 96.9%."
@@ -93,7 +93,7 @@
    [
     "增设一台应用服务器，分担请求",
     "Add an application server to share the requests",
-    "能提高处理能力，也为应用这一环提供后备，但它不是最弱的一环，整体几乎不变。",
+    "能提高处理能力，也为应用这一环提供备用机，但它不是最弱的一环，整体几乎不变。",
     "This adds capacity and a backup for the application link. That link is not the weakest, so the whole hardly changes."
    ],
    [
@@ -111,23 +111,23 @@
   "o": "b",
   "d": 2,
   "l": 1,
-  "zh": "数据库已实时同步到另一台后备服务器，为什么仍要保留备份？",
+  "zh": "数据库已实时同步到另一台备用服务器，为什么仍要保留备份？",
   "en": "A database is copied in real time to a standby server. Why are backups still needed?",
   "opts": [
    [
-    "误删或损坏的数据会同步到后备",
+    "误删或损坏的数据会同步到备用机",
     "Deleted or corrupted data is copied to the standby too",
-    "同步令两台保持一致，错误也会立即带过去。只有保存着较早时点的备份，才能找回误删之前的内容。后备服务器解决的是设备故障。",
+    "同步使两台保持一致，错误也会立即带过去。只有保存着较早时点的备份，才能找回误删之前的内容。备用服务器解决的是设备故障。",
     "Synchronization keeps both copies identical, so mistakes travel across at once. Only a backup from an earlier point can bring back what was there before. The standby deals with equipment failure."
    ],
    [
-    "后备服务器不能在故障时接手",
+    "备用服务器不能在故障时接手",
     "A standby server cannot take over after a failure",
-    "后备服务器正是为接手而设，前提是切换经过测试。这不是保留备份的理由。",
+    "备用服务器正是为接手而设，前提是切换经过测试。这不是保留备份的理由。",
     "Taking over is precisely what a standby is for, provided the switchover has been tested. It is not a reason for keeping backups."
    ],
    [
-    "同步会令数据库的响应时间变长",
+    "同步会使数据库的响应时间变长",
     "Synchronization makes the database respond more slowly",
     "同步可能带来少许延迟，属于性能问题，做备份并不能解决。",
     "Synchronization may add a slight delay. That is a performance matter, and backups do nothing about it."
@@ -135,7 +135,7 @@
    [
     "备份能提高数据库的平均故障间隔",
     "Backups increase the database's time between failures",
-    "故障间隔取决于设备质量和维护。备份帮助恢复数据，不会令设备少出故障。",
+    "故障间隔取决于设备质量和维护。备份帮助恢复数据，不会使设备少出故障。",
     "Time between failures depends on equipment quality and maintenance. Backups help to restore data and do not make failures rarer."
    ]
   ],
@@ -147,8 +147,8 @@
   "o": "c",
   "d": 3,
   "l": 2,
-  "zh": "连锁影印店过去三年的存储用量每年增长 15%，容量团队据此申请购买一倍的存储。审计师从业务部门得知，明年会关闭四成门店。最应建议什么？",
-  "en": "Storage use at a chain of copy shops has grown 15% a year for three years, and on that basis the capacity team has asked to buy double the storage. The auditor learns from the business side that 40% of the shops will close next year. What is the BEST recommendation?",
+  "zh": "连锁影印店过去三年的存储用量每年增长 15%，容量团队据此申请把存储扩大一倍。审计师从业务部门得知，明年会关闭四成门店。最应建议什么？",
+  "en": "Storage use at a chain of copy shops has grown 15% a year for three years, and on that basis the capacity team has asked to double the storage. The auditor learns from the business side that 40% of the shops will close next year. What is the BEST recommendation?",
   "opts": [
    [
     "把关店计划计入预测，再决定采购量",
@@ -159,7 +159,7 @@
    [
     "按历史增长批准采购，以免日后不足",
     "Approve the purchase on past growth to avoid a shortfall",
-    "趋势适合业务稳定时使用。已知业务会收缩仍照趋势购买，会令资金闲置在用不着的设备上。",
+    "趋势适合业务稳定时使用。已知业务会收缩仍照趋势购买，会使资金闲置在用不着的设备上。",
     "Trends work when the business is stable. Buying on trend with a known contraction ahead would tie up money in equipment nobody needs."
    ],
    [
@@ -171,7 +171,7 @@
    [
     "把预警线调高，把采购推迟到关店后",
     "Raise the warning level and defer buying until after closures",
-    "调高预警线只会令警报更迟出现，没有回答将来需要多少容量。",
+    "调高预警线只会使警报更迟出现，没有回答将来需要多少容量。",
     "A higher warning level only delays the alert. It does not answer how much capacity will be needed."
    ]
   ],
@@ -281,7 +281,7 @@
    [
     "换用更高速的磁盘和带宽更大的网络",
     "Install faster disks and a network with more bandwidth",
-    "磁盘和网络都很空闲，不是限制速度的资源，提升它们不会令排版变快。",
+    "磁盘和网络都很空闲，不是限制速度的资源，提升它们不会使排版变快。",
     "Disk and network are nearly idle and are not what limits speed. Upgrading them would not make layout any faster."
    ]
   ],

@@ -60,7 +60,7 @@
    [
     "规定每个团队最多可以保留工单两小时",
     "Limit each team to holding the ticket for two hours",
-    "时限会令转手更快，却没有人对整体结果负责，工单仍可能在各团队之间循环。",
+    "时限会使转手更快，却没有人对整体结果负责，工单仍可能在各团队之间循环。",
     "A time limit speeds up the handoffs, but nobody answers for the overall result and the ticket can still go around in circles."
    ],
    [
@@ -129,13 +129,13 @@
    [
     "维持原定的级别，按登记的先后次序处理",
     "Keep the original level and handle tickets in the order logged",
-    "按次序处理适合同一级别的工单。月初定级时付款还远，现在沿用旧级别会令付款落空。",
+    "按次序处理适合同一级别的工单。月初定级时付款还远，现在沿用旧级别会使付款落空。",
     "Order of arrival works among tickets of equal rank. The level was set when payment was weeks away, and keeping it now would cause the payment to be missed."
    ],
    [
     "关闭原工单，另开一张最高级的新工单",
     "Close the original ticket and open a new one at the top level",
-    "故障没有解决便关闭，会令记录显示它已恢复，也丢失了拖延二十多天的线索。直接调整原工单即可。",
+    "故障没有解决便关闭，会使记录显示它已恢复，也丢失了拖延二十多天的线索。直接调整原工单即可。",
     "Closing an unresolved fault makes the record look as if service was restored and hides a delay of more than three weeks. The original ticket can simply be updated."
    ],
    [

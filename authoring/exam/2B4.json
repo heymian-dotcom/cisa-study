@@ -4,7 +4,7 @@
   "o": "a",
   "d": 1,
   "l": 2,
-  "zh": "渡轮公司的 IT 经理称质量保证运作良好，并出示每个售票系统版本的测试报告和缺陷清单。审计师应怎样看待这些证据？",
+  "zh": "轮渡公司的 IT 经理称质量保证做得很好，并出示售票系统每个版本的测试报告和缺陷清单。审计师应怎样看待这些证据？",
   "en": "The IT manager of a ferry company says quality assurance is working well and presents test reports and defect lists for every ticketing release. How should the auditor interpret this evidence?",
   "opts": [
    [
@@ -42,32 +42,32 @@
   "o": "d",
   "d": 6,
   "l": 3,
-  "zh": "外卖平台规定，所有版本都必须经流水线的质量关卡才能上线。审计师想确认没有版本绕过流水线，哪项程序最有效？",
-  "en": "A food delivery platform requires every release to pass the quality gates in its pipeline. An auditor wants to confirm that no release bypassed the pipeline. Which procedure is MOST effective?",
+  "zh": "外卖平台规定，所有版本都必须经流水线的质量关卡才能上线。审计师把 140 次生产部署与流水线记录逐一核对，发现 3 次没有对应记录。下一步最应做什么？",
+  "en": "A food delivery platform requires every release to pass the quality gates in its pipeline. An auditor compares 140 production deployments with the pipeline records and finds three with no matching run. What should the auditor do NEXT?",
   "opts": [
    [
-    "以生产环境的部署记录逐一核对流水线记录",
-    "Match each deployment recorded in production to a pipeline run",
-    "从生产环境出发，才会看到没有经过流水线的版本。凡是在生产中出现却找不到流水线记录的，就是绕过关卡的上线。",
-    "Starting from production reveals releases that never went through the pipeline. Any deployment without a matching pipeline run bypassed the gates."
+    "查明这三次怎样上线，例外有没有获批",
+    "Find out how the three went live and whether exceptions were approved",
+    "没有对应记录，可能是绕过了流水线，也可能是经批准的紧急发布，或者只是记录遗漏。逐次查明怎样上线、由谁批准，才能判断关卡有没有被绕过，以及问题有多严重。",
+    "A missing run may mean that the pipeline was bypassed, but it could also be an approved emergency release or a gap in the records. Tracing how each one went live and who approved it shows whether the gates were bypassed and how serious that is."
    ],
    [
-    "抽查流水线记录，看各项关卡是否都已通过",
-    "Sample pipeline runs and check that every gate was passed",
-    "这能说明进入流水线的版本受到检查。绕过流水线的版本不在这份记录里，抽多少都找不到。",
-    "This shows that releases inside the pipeline were checked. Releases that bypassed it are absent from these records, however large the sample."
+    "报告关卡已经失效，建议停用整条流水线",
+    "Report that the gates have failed and recommend shutting down the pipeline",
+    "原因还没有查明，结论下得太早。另外 137 次都经过流水线，停用它反而会失去有效的自动检查。",
+    "The cause is still unknown, so the conclusion is premature. The other 137 releases did go through the pipeline, and shutting it down would remove automated checks that work."
    ],
    [
-    "查看流水线设置，确认各项关卡处于启用状态",
-    "Inspect the pipeline settings to confirm the gates are switched on",
-    "设置只能说明关卡现在有没有启用，不能说明过去的上线是否都走了这条路。",
-    "Settings show whether the gates are active now. They do not show whether past releases actually took this route."
+    "当作个别情况处理，因为绝大多数都有记录",
+    "Treat them as isolated cases, because nearly all releases have a run",
+    "比例小不代表影响小。规定要求全部版本都经过关卡，一次绕过就可能带入未经测试的程序，每次例外都要有解释。",
+    "A small share does not mean a small effect. The rule covers every release, and a single bypass can bring in untested code, so each exception needs an explanation."
    ],
    [
-    "取得发布经理关于全部版本合规的书面确认",
-    "Obtain the release manager's written confirmation for all releases",
-    "书面确认属于管理层声明，可以补充其他证据，但可靠性低于审计师亲自核对系统记录。",
-    "A written confirmation is a management representation. It can supplement other evidence but is weaker than the auditor's own comparison of system records."
+    "再抽一批流水线记录，核对关卡是否都通过",
+    "Sample more pipeline runs to check that every gate was passed",
+    "流水线记录能说明进入流水线的版本受过检查。这三次根本不在其中，再抽多少也查不出它们怎样上线。",
+    "Pipeline records show that releases inside the pipeline were checked. These three are not among them, so a larger sample cannot reveal how they went live."
    ]
   ],
   "refs": [
@@ -136,7 +136,7 @@
    [
     "两年的数据太少，看不出费用变化的趋势",
     "Two years of data are too few to show a trend in cost",
-    "更多数据能令估计更稳妥。由 90 万元降到 10 万元已是明显变化，真正要问的是变化从何而来。",
+    "更多数据能使估计更稳妥。由 90 万元降到 10 万元已是明显变化，真正要问的是变化从何而来。",
     "More data would make the estimate firmer. A fall from $900,000 to $100,000 is already clear, and the real question is what caused it."
    ],
    [
@@ -157,7 +157,7 @@
   "d": 2,
   "l": 2,
   "zh": "制药实验室的质量保证主管认为，样品系统有严重缺陷，应暂缓明天的上线。项目经理不同意，坚持如期进行。质量保证主管最应怎样做？",
-  "en": "The quality assurance manager at a pharmaceutical laboratory believes that a sample system has a serious defect and that tomorrow's launch should be postponed. The project manager disagrees and insists on the date. What should the quality assurance manager do?",
+  "en": "The quality assurance manager at a pharmaceutical laboratory believes that a sample system has a serious defect and that tomorrow's launch should be postponed. The project manager disagrees and insists on the date. What is the BEST course of action for the quality assurance manager?",
   "opts": [
    [
     "把发现和建议上报项目以外的管理层决定",
@@ -180,7 +180,7 @@
    [
     "与项目经理商量，把缺陷等级降低后上线",
     "Agree with the project manager on a lower rating and launch",
-    "等级应当反映缺陷的实际影响。为了赶上日期而改低等级，会令管理层得到错误的信息。",
+    "等级应当反映缺陷的实际影响。为了赶上日期而改低等级，会使管理层得到错误的信息。",
     "A rating should reflect the actual effect of the defect. Lowering it to meet a date gives management false information."
    ]
   ],
@@ -198,7 +198,7 @@
   "en": "A metro operator's software team has a defect target, develops and tests to its standards and compares defect counts with the target every month. The counts have exceeded it for two years. The reports are filed, and neither the standards nor the training has changed. Which step of the quality cycle is missing?",
   "opts": [
    [
-    "改进，没有找出原因并调整做法",
+    "处置，没有找出原因并调整做法",
     "Act: causes are not found, and practice does not change",
     "目标、执行和比较都有，唯独没有根据结果采取行动。不分析原因，也不修改标准或培训，同样的偏差就会每月重现。",
     "Targets, execution and comparison are all in place, but nothing is done with the results. Without finding causes and changing standards or training, the same deviation returns each month."
@@ -212,7 +212,7 @@
    [
     "实施，没有按既定标准开发和测试",
     "Do: development and testing do not follow the standards",
-    "实施是照标准工作。现有资料显示团队照做，数字仍然超标，反而说明标准本身可能要改。",
+    "实施是照标准工作。从情况看，团队已经照做，数字仍然超标，反而说明标准本身可能要改。",
     "This step is working to the standard. The team does so and still misses the target, which suggests that the standards themselves may need to change."
    ],
    [

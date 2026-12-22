@@ -3,7 +3,7 @@
   "o": "a",
   "d": 4,
   "l": 1,
-  "zh": "出版社要把稿件系统搬到云端。团队不想重写程序，但希望云服务商代管数据库，以减少备份和打补丁的工作。哪种迁移方式最符合？",
+  "zh": "出版社要把稿件系统搬到云端。团队不想重写程序，但希望云服务商代管数据库，以减少备份和打补丁的工作。哪种迁移方式最合适？",
   "en": "A publisher is moving its manuscript system to the cloud. The team does not want to rewrite the program but would like the cloud provider to manage the database, cutting its own backup and patching work. Which migration approach fits BEST?",
   "opts": [
    [
@@ -49,22 +49,22 @@
     "Rehosting carries old vulnerabilities and outdated settings along. The customer still maintains the operating system inside a virtual machine, so without that job the weaknesses stay open."
    ],
    [
-    "云服务商的硬件可能不够新",
-    "The provider's hardware may not be new enough",
-    "硬件由云服务商负责更新，也可以在合同中约定性能，与补丁责任不清相比风险较低。",
-    "The provider keeps hardware current, and performance can be set by contract. This is a smaller risk than unclear patching duties."
+    "云服务商打补丁的时间可能影响播出",
+    "The provider's patching times may disrupt broadcasts",
+    "这个担心以云服务商会打补丁为前提。原样迁移到虚拟机后，操作系统的补丁仍由客户安装，时间也由客户自己安排。",
+    "This assumes that the provider does the patching. After a move to virtual machines, the customer still patches the operating system and chooses when to do it."
    ],
    [
-    "六周的迁移比同行花费更久",
-    "Six weeks is longer than peers usually take",
-    "迁移已经完成，时间长短影响的是项目效率，不影响现在的安全状况。",
-    "The move is finished. Its length affects project efficiency and not the present state of security."
+    "合同没有写明云服务商多久打一次补丁",
+    "The contract does not say how often the provider will patch",
+    "云服务商只负责底层的硬件和虚拟化平台。合同即使写明周期，也不会包括客户虚拟机里的操作系统。",
+    "The provider looks after the underlying hardware and virtualization platform. Even a stated schedule would not cover the operating systems inside the customer's virtual machines."
    ],
    [
-    "员工不习惯云端的管理界面",
-    "Staff are unused to the cloud management screens",
-    "不熟悉界面会减慢工作，可以通过培训解决，但不会填补补丁责任的空缺。",
-    "Unfamiliar screens slow people down and training can help, but that does not fill the gap in patching."
+    "原来的补丁记录没有移交给云服务商",
+    "Past patching records were not handed over to the provider",
+    "云服务商不负责这些操作系统，拿到记录也不会替客户打补丁。记录应留给公司内部接手的人。",
+    "The provider is not responsible for these operating systems and would not patch them even with the records. The records belong with whoever takes over the work inside the company."
    ]
   ],
   "refs": [
@@ -115,9 +115,9 @@
   "en": "A freight forwarder's old system has 40,000 customers, and 9% lack a tax number, without which the new system cannot issue invoices. The go-live date is hard to move, so the project manager suggests converting now and filling the gaps later. What should the auditor recommend?",
   "opts": [
    [
-    "转换前先补齐仍有业务往来的客户",
+    "转换前先为仍有往来的客户补齐税号",
     "Fill the gaps for active customers before conversion",
-    "缺少税号会令上线后无法开票。先处理仍有往来的客户，工作量可以控制，日期也不必更改。停用客户可由数据负责人决定归档或稍后处理。",
+    "缺少税号会使上线后无法开票。先处理仍有往来的客户，工作量可以控制，日期也不必更改。停用客户可由数据负责人决定归档或稍后处理。",
     "Missing tax numbers would stop invoicing after go-live. Handling active customers first keeps the work manageable and the date intact. The data owner can decide to archive inactive ones or treat them later."
    ],
    [
@@ -262,7 +262,7 @@
    [
     "两边的计算基础不同，结果无法比较",
     "The two use different bases, so results cannot be compared",
-    "并行切换的价值在于用旧结果核对新结果。计算方法已经改变，金额必然不同，看不出是规则所致还是程序出错，应改用独立计算的个案来验证。",
+    "并行切换的价值在于用旧结果核对新结果。计算方法已经改变，金额必然不同，看不出是规则所致还是程序出错，应改用独立计算的案例来验证。",
     "Parallel running is useful because old results check the new ones. With a new method the amounts must differ, and no one can tell a rule from an error. Independently calculated cases would verify it better."
    ],
    [
@@ -292,7 +292,7 @@
   "o": "d",
   "d": 5,
   "l": 2,
-  "zh": "机场更换行李系统的当晚，对账到凌晨仍有差异。三名主管为应否恢复旧系统争论了两小时，最后已来不及退回。事前最应做好什么？",
+  "zh": "机场更换行李系统的当晚，对账到凌晨仍有差异。三名主管为要不要恢复旧系统争论了两小时，最后已来不及退回。事前最应做好什么？",
   "en": "On the night an airport replaced its baggage system, the reconciliation still showed differences well after midnight. Three managers argued for two hours about restoring the old system, until it was too late to go back. What should have been settled beforehand?",
   "opts": [
    [
@@ -310,7 +310,7 @@
    [
     "与供应商签订更长期的支持合同",
     "A longer support contract with the vendor",
-    "供应商支持能帮助解决故障，应否退回仍要由机场自己决定。",
+    "供应商支持能帮助解决故障，是否退回仍要由机场自己决定。",
     "Vendor support helps to fix faults. Whether to go back is still for the airport to decide."
    ],
    [
@@ -328,7 +328,7 @@
   "o": "d",
   "d": 5,
   "l": 3,
-  "zh": "连锁超市凌晨直接切换到新收银系统，早上八点开门。十一点发现部分促销价计算有误，此时已有 9,000 笔新交易。项目组打算用昨晚的备份恢复旧系统。最大的风险是什么？",
+  "zh": "连锁超市凌晨直接切换到新收银系统，早上 8 时开门。11 时发现部分促销价计算有误，此时已有 9,000 笔新交易。项目组打算用昨晚的备份恢复旧系统。最大的风险是什么？",
   "en": "A supermarket chain switched abruptly to a new checkout system overnight and opened at 8 a.m. At 11 a.m. it finds that some promotional prices are wrong, with 9,000 new transactions already recorded. The team plans to restore the old system from last night's backup. What is the GREATEST risk?",
   "opts": [
    [
@@ -425,7 +425,7 @@
    [
     "每晚把旧系统的新报销单转入新系统",
     "Move new claims from the old system to the new every night",
-    "这会令两个系统长期并存，每晚转换也会带来新的差错。",
+    "这会使两个系统长期并存，每晚转换也会带来新的差错。",
     "This keeps two systems alive indefinitely, and a nightly transfer brings errors of its own."
    ]
   ],

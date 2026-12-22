@@ -80,7 +80,7 @@
   "o": "d",
   "d": 5,
   "l": 2,
-  "zh": "税务机关凌晨发布新版后，查询功能反复出错。团队争论了三小时应否退回旧版，结果错过发布窗口。退回步骤写得清楚，也演练过。发布计划最缺少什么？",
+  "zh": "税务机关凌晨发布新版后，查询功能反复出错。团队为要不要退回旧版争论了三小时，结果错过发布窗口。退回步骤写得清楚，也演练过。发布计划最缺少什么？",
   "en": "After a tax agency released a new version overnight, its inquiry function failed repeatedly. The team argued for three hours about whether to roll back and missed the release window. The rollback steps were clear and had been rehearsed. What was the release plan MOST lacking?",
   "opts": [
    [
@@ -96,7 +96,7 @@
     "This comes first when steps are vague or untested. Here the steps were clear, and the time was lost in arguing over whether to use them."
    ],
    [
-    "更长的发布窗口和后备人手",
+    "更长的发布窗口和后备人员",
     "A longer release window and additional standby staff",
     "窗口再长，没有判断标准，争论也会继续。延长窗口还会增加系统停用的时间。",
     "However long the window, the argument would continue without criteria. A longer window would also mean more downtime."
@@ -118,7 +118,7 @@
   "o": "d",
   "d": 4,
   "l": 3,
-  "zh": "电信运营商用蓝绿部署发布新版充值系统，旧版一直运作正常。上线两小时后发现错误，团队在三分钟内把流量切回旧环境，部分客户的余额却仍然不对。最可能的原因是什么？",
+  "zh": "电信运营商用蓝绿部署发布新版充值系统，旧版一直运行正常。上线两小时后发现错误，团队在三分钟内把流量切回旧环境，部分客户的余额却仍然不对。最可能的原因是什么？",
   "en": "A telecom operator uses blue-green deployment to release a new top-up system. The old version had always worked properly. Errors are found two hours after launch, and the team switches traffic back within three minutes, yet some customer balances are still wrong. What is the MOST likely cause?",
   "opts": [
    [
@@ -136,7 +136,7 @@
    [
     "旧环境没有打上与新环境相同的安全补丁",
     "The old environment lacked the security patches of the new one",
-    "两套环境的补丁应当一致，否则切回后会有安全隐患。它不会令已经算好的余额变成错误。",
+    "两套环境的补丁应当一致，否则切回后会有安全隐患。它不会使已经算好的余额变成错误。",
     "Both environments should have the same patches, or switching back creates a security exposure. That does not turn correct balances into wrong ones."
    ],
    [

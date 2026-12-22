@@ -9,13 +9,13 @@
    [
     "变更管理",
     "Change management",
-    "变更管理回答该不该改，影响评估是批准的依据。评估时会查配置记录，但配置管理只提供资料，不作决定。",
+    "变更管理回答该不该改，影响评估是批准的依据。评估时会查配置记录，但配置管理只提供信息，不作决定。",
     "Change management answers whether a change should be made, and the impact assessment supports that approval. Configuration records are consulted along the way, but configuration management supplies information and does not decide."
    ],
    [
     "配置管理",
     "Configuration management",
-    "配置管理记录有哪些组成部分、各是什么版本、彼此怎样关联，是评估影响时的资料来源。",
+    "配置管理记录有哪些组成部分、各是什么版本、彼此怎样关联，是评估影响时的信息来源。",
     "Configuration management records the parts, their versions and how they relate. It is a source of information for the impact assessment."
    ],
    [
@@ -45,7 +45,7 @@
    [
     "开通限时的只读权限，并记录全部操作",
     "Grant time-limited, read-only access and log all activity",
-    "调查只需要看日志和设置，不需要修改。只读令开发人员无法自行改动生产，限时和记录又防止权限留下来变成常态。修复仍按正常流程由他人部署。",
+    "调查只需要看日志和设置，不需要修改。只读权限使开发人员无法自行改动生产，限时和记录又防止临时权限变成常态。修复仍按正常流程由他人部署。",
     "Investigation requires viewing logs and settings, not changing them. Read-only access keeps the developer from altering production, and the time limit and log keep it from becoming permanent. The repair still goes through normal deployment by someone else."
    ],
    [
@@ -57,7 +57,7 @@
    [
     "使用运维人员的账户，并由其在旁监督",
     "Use the operator's account while the operator watches",
-    "有人监督比没有好，但共用账户令日志无法区分是谁操作，也把运维的修改权限一并交了出去。",
+    "有人监督比没有好，但共用账户使日志无法区分是谁操作，也把运维的修改权限一并交了出去。",
     "Supervision is better than none. A shared account, however, makes the log unable to show who acted and hands over the operator's change rights as well."
    ],
    [
@@ -162,7 +162,7 @@
    [
     "金丝雀发布",
     "Canary release",
-    "先让少数分店试用，适合担心新版影响面太大的情形，但会令分店之间版本不同。",
+    "先让少数分店试用，适合担心新版影响面太大的情形，但会使分店之间版本不同。",
     "Letting a few branches go first suits a version whose effects are uncertain. It would leave branches on different versions."
    ],
    [
@@ -241,7 +241,7 @@
    [
     "按供应商的通知更新一家公司的联系电话",
     "Updating a supplier's phone number after being notified",
-    "这是主数据维护，要核实来源，但只影响一条记录，不改变系统怎样运作。",
+    "这是主数据维护，要核实来源，但只影响一条记录，不改变系统怎样运行。",
     "This is master data maintenance. The source should be verified, but it affects a single record and not how the system works."
    ],
    [

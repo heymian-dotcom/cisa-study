@@ -79,8 +79,8 @@
   {
    "zh": "靠培训还是靠流程和技术",
    "en": "Training or a process and technical control",
-   "caseZh": "会计已受过培训，仍有一次按假邮件改了账户，因为系统允许一人修改并付款。应把修改和批准分给两人，并回拨原有号码核实，再加一次培训补不上这个缺口。",
-   "caseEn": "A trained accountant still changed an account because of a fake email, since the system lets one person change it and pay. Split the change and the approval between two people and call back on the number already on file. Another course will not close that gap.",
+   "caseZh": "会计已受过培训，仍有一次按假邮件改了账户，因为系统允许一人修改并付款。应在系统里把修改和批准分给两人，再加一次培训补不上这个缺口。",
+   "caseEn": "A trained accountant still changed an account because of a fake email, since the system lets one person change it and pay. The system should require one person to make the change and another to approve it. Another course will not close that gap.",
    "refs": [
     "COSO_IC",
     "ISO27001"

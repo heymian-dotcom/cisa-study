@@ -22,7 +22,7 @@
    [
     "记录只有号码没有姓名，因此不是个人数据",
     "The records show numbers without names, so they are not personal data",
-    "运营商和许多机构都能凭电话号码查到本人，间接识别也算识别。删去姓名并没有令数据变成匿名。",
+    "运营商和许多机构都能凭电话号码查到本人，间接识别也算识别。删去姓名并没有使数据变成匿名。",
     "The operator and many others can trace a phone number to its user, and indirect identification counts. Leaving out names does not make data anonymous."
    ],
    [
@@ -53,7 +53,7 @@
    [
     "核实学员的身份，然后直接交付副本",
     "Verify the learner's identity and send the copy directly",
-    "核实身份是答复请求的必要步骤，但应由控制者负责或明确授权。服务商也可能不知道哪些内容需要遮盖。",
+    "核实身份是答复请求的必要步骤，但应由控制者负责或明确授权。服务商也可能不知道哪些内容需要遮蔽。",
     "An identity check is part of answering a request, but the controller must do it or authorize it. The provider may not know which details need to be withheld."
    ],
    [
@@ -117,7 +117,7 @@
   "o": "c",
   "d": 3,
   "l": 2,
-  "zh": "酒庄网店必须核实买家已经成年，目前会长期保存买家的身份证照片。审计师提出哪项建议，最能减少隐私风险，又不影响核实年龄？",
+  "zh": "酒庄网店必须核实买家已经成年，现时会长期保存买家的身份证照片。审计师提出哪项建议，最能减少隐私风险，又不影响核实年龄？",
   "en": "A winery's online shop must verify that buyers are adults and currently keeps photos of their identity cards indefinitely. Which recommendation would reduce privacy risk MOST while still allowing age checks?",
   "opts": [
    [
@@ -265,35 +265,35 @@
  },
  {
   "f": "C",
-  "o": "d",
+  "o": "a",
   "d": 1,
-  "l": 3,
-  "zh": "制药实验室的病人数据存放在本国的云端。云服务商最近改由海外支持团队远程查看数据，协助排除故障，没有把数据复制出境。审计师最应提出什么？",
-  "en": "A pharmaceutical laboratory keeps patient data in a cloud located in its own country. The provider now has an overseas support team view the data remotely to solve faults, without copying it abroad. What should the auditor raise?",
+  "l": 2,
+  "zh": "制药实验室把病人数据存放在本国的云端，由服务商按指示处理。服务商最近让海外支持团队远程查看数据，协助排除故障，这可能构成跨境传输。最终应由谁确保这项安排合法？",
+  "en": "A pharmaceutical laboratory keeps patient data in a cloud in its own country, where a provider processes it on the laboratory's instructions. The provider now lets an overseas support team view the data remotely to fix faults, which may count as a cross-border transfer. Who is ultimately responsible for making sure this arrangement is lawful?",
   "opts": [
    [
-    "远程查看可能属于跨境传输，要确认法律条件",
-    "Remote viewing may be a cross-border transfer, so legal conditions need checking",
-    "让境外人员看到个人数据，在许多法律中也可能视为跨境传输。实验室是控制者，要确认是否有合法安排。数据存放地点没有变，不等于没有出境问题。",
-    "Under many laws, letting staff abroad see personal data may count as a transfer. The laboratory is the controller and must confirm that a lawful arrangement exists. An unchanged storage location does not settle the question."
+    "实验室，因为它决定数据的用途和方式",
+    "The laboratory, because it decides why and how the data is used",
+    "实验室是控制者，对病人和监管机构负责。它要确认跨境查看有没有法律依据，并在合同中约束服务商。服务商也有自己的义务，但它只是按指示处理数据，不能代替控制者承担最终责任。",
+    "The laboratory is the controller and answers to patients and regulators. It must confirm the legal basis for viewing from abroad and bind the provider by contract. The provider has duties of its own, but it processes data on instructions and cannot take over the final responsibility."
    ],
    [
-    "数据仍存放在本国境内，所以没有传输问题",
-    "Data is still stored in the country, so no transfer issue arises",
-    "存放地点确实是首先要看的因素。查看权限也会使境外人员取得数据内容，不能只看服务器在哪里。",
-    "Storage location is indeed the first thing to look at. Viewing rights also give people abroad access to the content, so the server's location is not the whole answer."
+    "云服务商，因为海外团队由它负责安排",
+    "The cloud provider, because it arranged the overseas team",
+    "服务商应事先告知并遵守合同和法律。它安排自己的人手，并没有决定数据的用途，所以仍是处理者。",
+    "The provider should give notice beforehand and comply with the contract and the law. Arranging its own staff does not decide why the data is used, so it remains a processor."
    ],
    [
-    "服务商更换支持团队，因此已经成为控制者",
-    "By changing its support team, the provider has become the controller",
-    "处理者安排自己的人手，不等于决定数据的用途。只有自行决定用途和方式时，服务商才承担控制者责任。",
-    "Arranging its own staff does not mean that a processor decides the purpose. It takes on controller duties only when it sets purpose and means itself."
+    "海外支持团队，因为数据由它直接查看",
+    "The overseas support team, because it views the data directly",
+    "实际接触数据的人要保密，并只在需要时查看。这是操作上的义务，团队无权决定这项安排是否成立。",
+    "People who handle the data must keep it confidential and view it only when needed. Those are working duties, and the team has no say in whether the arrangement stands."
    ],
    [
-    "海外团队负责查看，所以应由其答复病人",
-    "The overseas team views the data, so it should answer patients",
-    "实际接触数据的人要遵守保密要求。答复病人和监管机构的责任仍属于控制者，也就是实验室。",
-    "People who handle the data must keep it confidential. Answering patients and regulators remains the duty of the controller, which is the laboratory."
+    "监管机构，因为跨境传输要受它的监管",
+    "The regulator, because it oversees cross-border transfers",
+    "监管机构制定规则、处理投诉，有些情况还要审批。申请和举证仍由控制者去做，合法与否的责任不会转给监管机构。",
+    "A regulator sets rules, handles complaints and in some cases gives approval. The controller still has to apply and show compliance, so the responsibility does not pass to the regulator."
    ]
   ],
   "refs": [
