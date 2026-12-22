@@ -312,7 +312,7 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; 
 }
 .kp { display: grid; gap: 8px; margin-top: 10px; }
 .kp-item { display: flex; gap: 12px; padding: 12px 14px; border-radius: 11px; background: var(--card-2); border: 1px solid var(--line-2); }
-.kp-item .n { font-family: var(--mono); font-weight: 700; color: var(--primary); font-size: 13px; padding-top: 2px; }
+.kp-item .n { flex: none; font-family: var(--mono); font-weight: 700; color: var(--primary); font-size: 13px; padding-top: 2px; }
 .kp-item .en { display: block; margin-top: 2px; }
 .tips li { margin: 6px 0; }
 .lesson-actions { position: sticky; bottom: 16px; z-index: 5; margin-top: 28px; padding: 10px; border-radius: 14px; background: color-mix(in srgb, var(--card) 90%, transparent); backdrop-filter: blur(10px); border: 1px solid var(--line); box-shadow: var(--shadow-lg); }
@@ -2131,6 +2131,7 @@ window.__CISA_BOOT__ = function () {
             <a class="btn sm" href="${StudyGuide.path(partObj.part,'calc')}">计算练习</a>
             <a class="btn sm" href="${StudyTopical.path(partObj.part)}">新技术专题</a>
             <button class="btn sm" data-open-library="">准则与框架</button>
+            <a class="btn sm" href="#/learn/exam">报考指南</a>
           </div>
         </div>
 

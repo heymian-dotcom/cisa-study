@@ -234,7 +234,7 @@ window.StudyPathView=(()=>{
         <h2>${C.esc(d.title)}</h2>
         <p>${C.esc(d.sub)}</p>
         <div class="row"><a class="btn primary" id="route-now" href="${d.href}">${d.button} ${C.IC.arrowR}</a>
-          <a class="btn" href="#/learn/exam">报名与考试指南</a></div>
+          <a class="btn" href="#/learn/exam">报考指南</a></div>
         <hr class="sep">
         <p>${placed}</p>
         ${history?`<div class="route-mode" role="group" aria-label="选择学习方式">
@@ -393,7 +393,7 @@ window.StudyPathView=(()=>{
     const lang=C.state.settings.lang,en=lang==='en',say=(zh,e)=>en?e:zh;
     const both=v=>StudyReader.pair(C,lang,...v);
     const official=url=>`<a class="source" href="${C.esc(url)}" target="_blank" rel="noopener noreferrer">${say('来源','Source')} ↗</a>`;
-    el.innerHTML=page(C,{lang,title:both(['报名与考试指南','Applying for and taking the exam']),
+    el.innerHTML=page(C,{lang,title:both(['报考指南','Applying for and taking the exam']),
       crumb:`<a href="${home}">${say('学习路线','Learning route')}</a> / <b>${say('考试指南','Exam guide')}</b>`,
       links:G.exam.map(g=>['guide-'+g.id,en?g.title[1]:g.title[0]]),
       action:`<a class="btn" href="#/plan">${say('设定考期','Set exam date')}</a>${C.studyReturnLink?.()||''}`,

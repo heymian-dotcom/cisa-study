@@ -198,6 +198,6 @@ test('A beginner can follow the route to the end without a loop or a dead day',(
   assert.ok(day>70&&day<300,'days '+day);
   assert.equal(counts.read,TOPICS.length);
   assert.equal(counts.primer,8);
-  assert.equal(counts.paper,2);
+  assert.equal(counts.paper,Exam.goal);
   assert.equal(Object.values(OBJECTIVES).every(u=>u.base.some(q=>C.state.qStats[q]?.attempts)),true);
 });

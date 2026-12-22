@@ -148,6 +148,7 @@ window.StudyCoach = (() => {
           <a href="${StudyGuide.path(part,'ja')}" class="btn sm">日文用语</a>
           <a href="${StudyGuide.path(part,'calc')}" class="btn sm">计算练习</a>
           <a href="${StudyTopical.path(part)}" class="btn sm">新技术专题</a>
+          <a href="#/learn/exam" class="btn sm">报考指南</a>
         </div>
         ${method()}
       </section>
