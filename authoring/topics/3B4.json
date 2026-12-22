@@ -1,0 +1,177 @@
+{
+ "id": "3B4",
+ "objectives": [
+  {
+   "en": "Time the review and tell it apart from project closeout",
+   "zh": "把握审阅时间，并与项目收尾区分",
+   "tip": "项目收尾在交付后不久进行，了结移交、合同和未决事项。实施后审阅要等系统稳定、效益有数据可量时才做。",
+   "tipEn": "Closeout happens soon after delivery and settles handover, contracts and open items. The post-implementation review waits until the system is stable and benefits can be measured."
+  },
+  {
+   "en": "Compare actual results with the approved business case",
+   "zh": "把实际结果与已批准的业务论证比较",
+   "tip": "比较的起点是业务论证和经批准的变更。成本和效益要用同一口径计量。上线前没有留下基准数据，上线后就很难证明效益。",
+   "tipEn": "Start from the business case and its approved changes, and measure costs and benefits on the same basis. Without baseline data from before go-live, benefits are hard to prove afterward."
+  },
+  {
+   "en": "Evaluate how controls operate in production",
+   "zh": "评价控制在生产环境中的运行",
+   "tip": "测试通过只说明上线前可行。审阅时要用生产数据和真实权限再查，并确认上线期间的临时权限已经撤销。",
+   "tipEn": "Passing tests shows only that the system worked before go-live. Check again with production data and real access rights, and confirm that temporary go-live access has been removed."
+  },
+  {
+   "en": "Find the causes of gaps, report independently and follow up",
+   "zh": "查明差距原因，独立报告并跟进",
+   "tip": "先分清差距来自系统、使用方式还是外部环境，再提建议。审计师报告差距和原因，是否追加投入或停用由管理层决定。",
+   "tipEn": "Establish whether a gap comes from the system, the way it is used or outside conditions before recommending anything. The auditor reports gaps and causes. Management decides whether to invest more or retire the system."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "项目收尾还是实施后审阅",
+   "en": "Project closeout or post-implementation review",
+   "caseZh": "系统上线两周，项目经理整理文档、结清外包合同并移交运维，这是项目收尾。半年后，业务负责人用运行数据核对差错率和节省的费用，这是实施后审阅。",
+   "caseEn": "Two weeks after go-live, the project manager files the documents, settles the contractor’s contract and hands over to operations. That is closeout. Six months later, the business owner uses operating data to check error rates and savings. That is the post-implementation review.",
+   "refs": [
+    "SDLC",
+    "COBIT"
+   ]
+  },
+  {
+   "zh": "现在审阅还是再等一等",
+   "en": "Review now or wait",
+   "caseZh": "上线第三周，员工还在适应，缺陷每天都有，这时计算效益得不到可靠结论。两年后才审阅，项目成员已经分散，资料难找，也太迟。年结功能要走完一次年结再评价。",
+   "caseEn": "In week three, staff are still learning and defects appear daily, so any benefit figure is unreliable. After two years, the team has scattered and records are hard to find. Year-end functions should be judged after one full year-end close.",
+   "refs": [
+    "SDLC"
+   ]
+  },
+  {
+   "zh": "用哪个基准比较",
+   "en": "Which baseline to use",
+   "caseZh": "业务论证批准 900 万元。指导委员会后来批准增加移动端，预算改为 1,000 万元。评价成本时用 1,000 万元比较，并说明原来的 900 万元和变更理由。没有批准的超支不能改变基准。",
+   "caseEn": "The business case approved 9 million yuan. The steering committee later approved a mobile module and raised the budget to 10 million. Compare costs with 10 million, and disclose the original 9 million and the reason for the change. Unapproved overspending does not move the baseline.",
+   "refs": [
+    "COBIT",
+    "ITAF1008"
+   ]
+  },
+  {
+   "zh": "系统能用还是效益实现",
+   "en": "A working system or realized benefits",
+   "caseZh": "新仓储系统功能齐全，故障很少，说明系统能用。拣货差错率只由 4% 降到 2%，没有达到承诺的 1%，说明效益没有完全实现。两项结论要分开报告。",
+   "caseEn": "The new warehouse system has every function and rarely fails, so it works. Picking errors fell from 4% to 2%, short of the promised 1%, so the benefits were only partly realized. Report the two conclusions separately.",
+   "refs": [
+    "COBIT"
+   ]
+  },
+  {
+   "zh": "问题出在需求、测试还是培训",
+   "en": "Requirements, testing or training",
+   "caseZh": "上线后大量申请增加功能，多半是需求没有收集完整。系统算错运费，多半是测试不足。同一个功能反复被用错，先看培训和界面设计。",
+   "caseEn": "A flood of requests for new functions after go-live usually means requirements were incomplete. Freight charges calculated incorrectly usually point to weak testing. If users keep misusing the same function, look first at training and screen design.",
+   "refs": [
+    "SDLC"
+   ]
+  },
+  {
+   "zh": "系统造成的差距还是外部变化",
+   "en": "A gap caused by the system or by outside change",
+   "caseZh": "每年净节省比预计少 60 万元。同期订单量少了两成，而每张订单的处理成本已经降到目标。差距主要来自业务量，不能据此说系统失败。若订单量不变而单位成本没有下降，才应从系统和使用方式找原因。",
+   "caseEn": "Net savings are 600,000 yuan a year below plan. Order volume fell by one-fifth over the same period, while the cost of handling each order reached its target. The gap comes mainly from volume, so the system cannot be called a failure. If volume had held steady and unit cost had not fallen, the cause would lie in the system or the way it is used.",
+   "refs": [
+    "ITAF1204",
+    "COBIT"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "COBIT 2019 BAI07（变更验收与移交管理）· ITAF 1003（审计师客观性）",
+  "content": "### 上线以后还要回头看\n一家物流公司换了新的仓储管理系统。上线当天能登录、能出货，只说明系统交付了。公司当初批准项目，是因为**业务论证**（Business case）承诺拣货差错率由 4% 降到 1%，每年净节省 300 万元。**实施后审阅**（Post-implementation review, PIR）在系统运行一段时间后核对四件事：目标有没有达到，成本和效益是否与承诺相符，控制有没有真正运行，下一个项目可以吸取什么经验。\n\n它容易与另外两项工作混淆。\n\n| 工作 | 时间 | 回答的问题 | 由谁负责 |\n|---|---|---|---|\n| **用户验收测试**（UAT） | 上线前 | 系统是否符合业务需求，能否上线 | 业务用户 |\n| **项目收尾**（Project closeout） | 交付后不久 | 文档、合同、账目和未决问题是否已移交或了结 | 项目经理 |\n| **实施后审阅** | 系统稳定、有数据可量之后 | 目标和效益是否实现，控制是否有效 | 业务负责人或指导委员会发起 |\n\n### 选对时间\n做得太早，员工还在适应，缺陷还在修复，数据不能代表正常水平。做得太迟，项目成员已经分散，资料难找，别的变化也混进了效益数字。许多机构定在上线后六个月到一年。有些功能一年只用一次，例如年结，就要等它走完一次。\n\n也可以分两次做。上线后几周先查缺陷和权限，效益留到第二次再量。时间、负责人和衡量指标应在项目规划时定好。\n\n> 旧系统的差错率要在停用前记录下来。没有这个基准，上线后就无法证明差错减少了多少。\n\n### 拿什么比较\n先取得业务论证，再取得后来经批准的变更，然后用同一口径计量实际结果。\n\n| 指标 | 批准的目标 | 八个月后的实际 | 解读 |\n|---|---|---|---|\n| 投资 | 900 万元，后批准改为 1,000 万元 | 1,080 万元 | 比批准预算超出 8% |\n| 每年净节省 | 300 万元 | 240 万元，按实际月份推算 | 少两成 |\n| 回收期 | 900 ÷ 300 = 3 年 | 1,080 ÷ 240 = 4.5 年 | 多 1.5 年 |\n| 拣货差错率 | 由 4% 降到 1% | 2% | 有改善，未达标 |\n\n差距只是线索，还要查原因。原因可能在系统，例如功能缺失或速度太慢。可能在使用方式，例如旧系统没有停用，员工仍用表格另记一套。也可能在外部，例如订单量减少。看单位成本，也就是处理每张订单的花费，可以排除业务量变化的影响。\n\n成本要算全。只看开发费用会低估，许可证、云资源、维护和培训都要计入**总拥有成本**（Total cost of ownership, TCO）。\n\n### 在生产环境中再查控制\n上线前的测试用的是测试数据和测试账户。审阅时改用生产环境的证据：\n\n- **权限**：上线期间给项目组和供应商的临时权限有没有撤销，职责分离是否按设计设置。\n- **处理**：输入校验、自动计算和接口对账，在真实数据下是否照常运行。\n- **缺陷与变更**：未修复的缺陷有没有负责人和期限。大量新功能申请多半说明需求不完整，计算错误多半说明测试不足，反复误用则先看培训。\n- **AI 功能**：系统若用模型预测补货，要拿真实结果核对准确度，看它有没有随时间下降，并查看员工推翻建议的比例。\n\n### 审计师怎样做\n1. 先看管理层有没有做过自己的审阅，方法和数据是否可靠。\n2. 核对目标、变更批准和效益数据的来源，不能只采用项目组的总结。\n3. 抽查关键控制在生产环境中的运行。\n4. 访谈用户并查看服务台记录，了解有没有人绕开系统。\n5. 分析差距的原因，向业务负责人和治理层报告。\n6. 跟进行动计划，每项行动都要有负责人和完成日期。\n\n参与过设计或开发的审计师不宜审阅同一系统，应事先说明，由其他人承担。敏捷项目每轮迭代都有回顾，整个项目仍要对照业务论证审阅一次。中途取消的项目也值得审阅，可以看出立项和监督哪里不足。差距怎样处理由管理层决定，例如追加投入或停用系统。",
+  "contentEn": "### Look back after go-live\nA logistics company replaces its warehouse management system. On day one, people can sign in and ship goods. That shows only that the system was delivered. The company approved the project because the **business case** promised to cut picking errors from 4% to 1% and save a net 3 million yuan a year. A **post-implementation review (PIR)** takes place after the system has run for a while and checks four things: whether the objectives were met, whether costs and benefits match what was promised, whether controls really operate, and what the next project can learn.\n\nIt is easily confused with two other activities.\n\n| Activity | Timing | Question answered | Responsible |\n|---|---|---|---|\n| **User acceptance testing (UAT)** | Before go-live | Does the system meet business requirements, and can it go live? | Business users |\n| **Project closeout** | Soon after delivery | Have documents, contracts, accounts and open issues been handed over or settled? | Project manager |\n| **Post-implementation review** | Once the system is stable and data can be measured | Were objectives and benefits achieved, and are controls effective? | Started by the business owner or steering committee |\n\n### Choose the right time\nIf the review comes too early, staff are still learning, defects are still being fixed and the data does not show normal performance. If it comes too late, the project team has scattered, records are hard to find and other changes have crept into the benefit figures. Many organizations schedule it six months to a year after go-live. Some functions, such as the year-end close, are used once a year, so wait until they have run once.\n\nThe review can also be done in two passes. Check defects and access a few weeks after go-live, and measure benefits in the second pass. The timing, the person responsible and the measures should be set during project planning.\n\n> Record the old system’s error rate before it is retired. Without that baseline, no one can show how much errors have fallen.\n\n### What to compare\nObtain the business case first, then the changes approved later, and measure actual results on the same basis.\n\n| Measure | Approved target | Actual after eight months | Reading |\n|---|---|---|---|\n| Investment | 9 million yuan, later approved at 10 million | 10.8 million | 8% over the approved budget |\n| Net savings per year | 3 million | 2.4 million, projected from actual months | One-fifth short |\n| Payback period | 9 ÷ 3 = 3 years | 10.8 ÷ 2.4 = 4.5 years | 1.5 years longer |\n| Picking error rate | From 4% to 1% | 2% | Better, but short of the target |\n\nA gap is only a lead, and its cause has to be found. The cause may lie in the system, such as a missing function or slow response. It may lie in how the system is used, such as an old system that was never switched off or staff who still keep their own spreadsheets. It may also lie outside, such as fewer orders. Looking at unit cost, the amount spent to handle each order, removes the effect of volume.\n\nCount the full cost. Development cost alone understates it. Licenses, cloud resources, maintenance and training all belong in the **total cost of ownership (TCO)**.\n\n### Check controls again in production\nTesting before go-live used test data and test accounts. The review relies on evidence from production:\n\n- **Access**: Was the temporary access given to the project team and vendors removed, and is segregation of duties set up as designed?\n- **Processing**: Do input validation, automated calculations and interface reconciliations still work with real data?\n- **Defects and changes**: Does each open defect have an owner and a due date? Many requests for new functions usually mean incomplete requirements. Wrong calculations usually mean weak testing. For repeated misuse, look at training first.\n- **AI features**: If a model predicts restocking needs, compare its predictions with real outcomes, see whether accuracy is slipping over time and look at how often staff override it.\n\n### What the auditor does\n1. Find out whether management has done its own review and whether its method and data are reliable.\n2. Trace objectives, change approvals and benefit data to their sources instead of relying on the project team’s summary.\n3. Test how key controls operate in production.\n4. Interview users and read help desk records to learn whether anyone is working around the system.\n5. Analyze the causes of gaps and report to the business owner and those charged with governance.\n6. Follow up on the action plan, in which every action needs an owner and a due date.\n\nAn auditor who helped design or build the system should not review it. The auditor should disclose this in advance so that someone else takes the work. Agile projects hold a retrospective after each iteration, but the project as a whole still needs one review against the business case. Canceled projects are worth reviewing too, because they show where approval and oversight fell short. Management decides what to do about a gap, such as investing more or retiring the system.",
+  "keyPoints": [
+   {
+    "zh": "实施后审阅核对目标、成本效益、控制和经验教训，不只看系统能不能用。",
+    "en": "A post-implementation review covers objectives, costs and benefits, controls and lessons learned, not just whether the system works."
+   },
+   {
+    "zh": "项目收尾在交付后不久做，实施后审阅在系统稳定、有数据可量之后做。",
+    "en": "Closeout comes soon after delivery. The review comes once the system is stable and data can be measured."
+   },
+   {
+    "zh": "比较对象是业务论证和经批准的变更。未经批准的超支不能改变基准。",
+    "en": "Compare with the business case and its approved changes. Unapproved overspending does not move the baseline."
+   },
+   {
+    "zh": "基准数据要在旧系统停用前留下，否则无法证明效益。",
+    "en": "Capture baseline data before the old system is retired. Otherwise benefits cannot be proved."
+   },
+   {
+    "zh": "控制要用生产环境的证据再查，临时权限是上线后常见的遗留问题。",
+    "en": "Check controls again with production evidence. Leftover temporary access is a common problem after go-live."
+   },
+   {
+    "zh": "审计师要独立于被审阅的系统。差距怎样处理由管理层决定。",
+    "en": "The auditor must be independent of the system under review. Management decides how to deal with gaps."
+   }
+  ],
+  "examTips": [
+   "题目问实施后审阅的主要目的，选“确定目标和预期效益是否实现”。检查合同付款、归档文件属于项目收尾。",
+   "审阅效益时，最先要取得的是业务论证。没有它，就没有比较的标准。",
+   "看到审计师参与过开发，先想到独立性。应向审计管理层说明并另派人员，不能只靠“保持客观”。",
+   "系统刚上线、缺陷很多，就要求衡量投资回报，答案通常是等系统稳定、数据足够后再评价。"
+  ],
+  "examTipsEn": [
+   "If asked for the primary purpose of the review, choose determining whether objectives and expected benefits were achieved. Settling contracts and filing documents belong to closeout.",
+   "When reviewing benefits, get the business case first. Without it, there is nothing to compare against.",
+   "If the auditor took part in development, think of independence first. Tell audit management and assign someone else. Promising to stay objective is not enough.",
+   "If return on investment is requested right after a go-live full of defects, the answer is usually to wait until the system is stable and there is enough data."
+  ],
+  "mnemonic": "上线前问“能不能用”，收尾时问“交没交完”，半年后问“值不值得”。",
+  "mnemonicEn": "Before go-live, ask whether it works. At closeout, ask whether everything was handed over. Six months later, ask whether it was worth it."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Post-implementation review (PIR)",
+   "frontZh": "实施后审阅",
+   "backZh": "系统稳定运行后，核对目标、成本、效益和控制是否达到预期，并总结经验。",
+   "backEn": "A review held once a system runs steadily, to check whether objectives, costs, benefits and controls met expectations and to capture lessons."
+  },
+  {
+   "frontEn": "Project closeout",
+   "frontZh": "项目收尾",
+   "backZh": "交付后不久进行，移交文档和运维责任，结清合同和未决事项。",
+   "backEn": "Work done soon after delivery to hand over documents and operating responsibility and to settle contracts and open items."
+  },
+  {
+   "frontEn": "Benefits realization",
+   "frontZh": "效益实现",
+   "backZh": "把业务论证承诺的效益转成可衡量的指标，并在上线后核对是否真正取得。",
+   "backEn": "Turning the benefits promised in the business case into measures and checking after go-live whether they were actually obtained."
+  },
+  {
+   "frontEn": "Baseline",
+   "frontZh": "基准",
+   "backZh": "改变之前记录的数值或经批准的计划，用来与实际结果比较。",
+   "backEn": "A value recorded before a change, or an approved plan, against which actual results are compared."
+  },
+  {
+   "frontEn": "Payback period",
+   "frontZh": "回收期",
+   "backZh": "投资额除以每年净效益，得出收回投资所需的年数。每年效益相近时才适合这样算。",
+   "backEn": "The investment divided by the annual net benefit, giving the years needed to recover it. The formula suits benefits that are similar each year."
+  },
+  {
+   "frontEn": "Total cost of ownership (TCO)",
+   "frontZh": "总拥有成本",
+   "backZh": "系统整个使用期内的全部成本，包括采购、开发、许可证、云资源、维护、培训和退役。",
+   "backEn": "All costs over the life of a system, including purchase, development, licenses, cloud resources, maintenance, training and retirement."
+  },
+  {
+   "frontEn": "Lessons learned",
+   "frontZh": "经验教训",
+   "backZh": "记录项目中做得好和做得不好的地方，供以后的项目改进。",
+   "backEn": "A record of what went well and what did not, used to improve later projects."
+  }
+ ]
+}

@@ -2,7 +2,7 @@ window.installTraining = function(C) {
   'use strict';
   const { esc } = C;
   const { pct } = StudyCoach;
-  const draftKey = 'cia_exam_v2';
+  const draftKey = 'cisa_exam_v2';
   const tab = Date.now()+'-'+Math.random();
   const $ = id => document.getElementById(id);
   const jumpTop = () => window.scrollTo(0,0);
@@ -16,7 +16,7 @@ window.installTraining = function(C) {
     status: 'first', // Prefer unseen items from distinct decisions.
     diff: 0,         // 0 | 1 | 2 | 3
     count: 7,
-    mockPart: StudyCoach.focus(C),
+    mockPart: 0,
     mockVariant: 'T',
   };
 
@@ -79,7 +79,7 @@ window.installTraining = function(C) {
     // A custom set can span the entire reusable pool.
     if(ids.length<n&&previous.length)ids=make(C,model,part,n);
     if(!ids.length){C.toast('目前未有可用的练习题。');return;}
-    return startPractice(ids,(part?'Part '+part:'综合')+(transfer?' · 隔日换题':n===7?' · 每组七题':' · 计划练习'),{subject:part,transfer});
+    return startPractice(ids,StudyBoard.byPart(part)+(transfer?' · 隔日换题':n===7?' · 每组七题':' · 计划练习'),{subject:part,transfer});
   }
   // ---------- Question pool filter ----------
   function filterQuestions(cfg) {
@@ -110,7 +110,7 @@ window.installTraining = function(C) {
     const drafts=StudyRounds.list(C),held=drafts.flatMap(s=>s.qids);
     setup.tab='practice';
     if(step==='mix'){
-      const open=drafts.find(s=>s.title==='综合练习'&&s.subject===(C.state.settings.focusPart||0));
+      const open=drafts.find(s=>s.title==='综合练习'&&s.subject===0);
       if(open&&(activeSession=StudyRounds.resume(C,open.id)))return;
       const info=StudyPath.build(C),ids=StudyPath.mixSet(C,info,held);
       if(ids.length)return startPractice(ids,'综合练习',{subject:info.focus,skipRerender:true});
@@ -141,7 +141,7 @@ window.installTraining = function(C) {
     };
     if(!StudyRounds.claim(C,s))return;
     activeSession=s;
-    if (!skipRerender) window.CIA.rerender();
+    if (!skipRerender) window.CISA.rerender();
     scrollTopFast();
   }
 
@@ -162,10 +162,9 @@ window.installTraining = function(C) {
     el.innerHTML = `
       <div class="fade-in stack training-page">
         <div class="board-title">
-          <div><span class="eyebrow">${practice?'每组 7 题 · 作答后看解析':'交卷后查看解析 · 每科三套独立卷'}</span>
+          <div><span class="eyebrow">${practice?'每组 7 题 · 作答后看解析':'交卷后查看解析 · 三套独立整卷'}</span>
             <h1>${practice?'刷题':'限时模考'}</h1></div>
-          ${practice?StudyBoard.selector(setup.part):`<div class="part-switch exam-switch" role="group" aria-label="模考科目">
-            ${C.PARTS.map(p=>`<button type="button" data-mpart="${p.part}" aria-pressed="${p.part===setup.mockPart}">Part ${p.part}</button>`).join('')}</div>`}
+          ${practice?StudyBoard.selector(setup.part):''}
         </div>
         ${practice ? `
           ${StudyRounds.links(C)}
@@ -175,15 +174,15 @@ window.installTraining = function(C) {
               <button class="btn sm" id="f-lang">${StudyBoard.icon('globe',17)} ${langName}</button>
             </div>
             <div class="workbook-filters">
-              <label class="field">模块 (Section)
+              <label class="field">模块
                 <select id="f-sec">
                   <option value="">全部模块</option>
-                  ${secs.map(s => `<option value="${s.id}" ${setup.section === s.id ? 'selected' : ''}>${s.id} ${esc(s.titleZh)} (${s.weight}%)</option>`).join('')}
+                  ${secs.map(s => `<option value="${s.id}" ${setup.section === s.id ? 'selected' : ''}>${s.id} ${esc(s.titleZh)}（约 ${s.weight}%）</option>`).join('')}
                 </select>
               </label>
-              <label class="field">知识点 (Topic)
+              <label class="field">考点
                 <select id="f-top">
-                  <option value="">全部知识点</option>
+                  <option value="">全部考点</option>
                   ${tops.map(t => `<option value="${t.id}" ${setup.topic === t.id ? 'selected' : ''}>${t.id} ${esc(t.titleZh)}</option>`).join('')}
                 </select>
               </label>
@@ -198,9 +197,9 @@ window.installTraining = function(C) {
               <label class="field">难度筛选
                 <select id="f-diff">
                   <option value="0" ${setup.diff === 0 ? 'selected' : ''}>全部难度</option>
-                  <option value="1" ${setup.diff === 1 ? 'selected' : ''}>基础记忆 (Level 1)</option>
-                  <option value="2" ${setup.diff === 2 ? 'selected' : ''}>实务应用 (Level 2)</option>
-                  <option value="3" ${setup.diff === 3 ? 'selected' : ''}>综合分析 (Level 3)</option>
+                  <option value="1" ${setup.diff === 1 ? 'selected' : ''}>基础理解</option>
+                  <option value="2" ${setup.diff === 2 ? 'selected' : ''}>情境应用</option>
+                  <option value="3" ${setup.diff === 3 ? 'selected' : ''}>综合判断</option>
                 </select>
               </label>
               <label class="field">本次题量
@@ -247,7 +246,7 @@ window.installTraining = function(C) {
           ? `${setup.topic} ${C.TOPIC_MAP[setup.topic].titleZh}`
           : setup.section
             ? `${setup.section} ${C.SECTION_MAP[setup.section].titleZh}`
-            : setup.part ? `Part ${setup.part} 专项刷题` : '三科自选练习';
+            : setup.part ? `领域 ${setup.part} 专项练习` : '五域自选练习';
         startPractice(picked, lbl);
       };
     } else {
@@ -301,7 +300,7 @@ window.installTraining = function(C) {
 
         <div class="card qcard">
           <div class="qmeta">
-            <span class="tag p${q.part}">Part ${q.part} · ${q.topicId}</span>
+            <span class="tag p${q.part}">领域 ${q.part} · ${q.topicId}</span>
             <span class="badge diff-${q.difficulty}">${diffNames[q.difficulty] || '应用'}</span>
             <span class="mono">${q.id}</span>
             <span style="margin-left:auto" class="row">
@@ -358,7 +357,7 @@ window.installTraining = function(C) {
       const idx = Number(b.dataset.opt);
       s.answers[s.idx] = idx;
       C.recordAnswer(q.id, order[idx], {uncertain: !!s.doubts[s.idx], fresh:s.fresh[s.idx], session:s.id, spent:s.spent[s.idx]});
-      window.CIA.updateNavBadges();
+      window.CISA.updateNavBadges();
       renderPracticeSession(el);
       StudyWorkbook.showFeedback(el);
     });
@@ -404,7 +403,7 @@ window.installTraining = function(C) {
     });
   }
   function preferredMode(part) {
-    return ['T',...Exam.forms].find(mode => !C.state.mockHistory.some(m => m.part === part && m.mode === mode && m.detail)) || 'quick';
+    return ['T',...Exam.forms].find(mode => !C.state.mockHistory.some(m => m.mode === mode && m.detail)) || 'quick';
   }
 
   function renderPaperPicker() {
@@ -415,14 +414,14 @@ window.installTraining = function(C) {
     const info = {
       T:'每个考点抽查一次，找出需要先读的精讲。',
       sprint:'每组 25 题。试用单一语言，检查答题速度和准确性。',
-      quick:'按权重从基础题组卷，练习时间分配。',
-      A:'独立新题。建议完成基础训练后再考。',
+      quick:'按领域比例从练习题组卷，练习时间分配。',
+      A:'独立新题。建议学完全部模块后再考。',
       B:'题目与 A 卷分开，建议复盘补弱后再考。',
       C:'第三套独立卷，留给考前最后一次完整自测。'
     };
     return `<section class="card paper-select">
         <div class="line-title">
-          <h2>Part ${part} · ${esc(p.titleZh)}</h2>
+          <h2>CISA 模拟考试</h2>
           <span class="mode-tag">整卷 ${p.questions} 题 · ${p.minutes} 分钟</span>
         </div>
         <div class="paper-options">${['T','sprint','quick',...Exam.forms].map(k => {
@@ -438,23 +437,16 @@ window.installTraining = function(C) {
         ${paper.full && paper.fresh.length < paper.size ? '<p class="warning">这套卷已有看过的题，本次不计入首次全卷目标。</p>' : ''}
         <div class="row between exam-start">
           <button class="btn" id="choose-lang" aria-label="选择模考语言，当前${ExamRoom.name(C)}">${StudyBoard.icon('globe')} <span>${ExamRoom.name(C)}</span></button>
-          <button class="btn primary lg" id="start-mock">${C.IC.clock} 开始 Part ${part} ${Exam.modeName[mode]}</button>
+          <button class="btn primary lg" id="start-mock">${C.IC.clock} 开始${Exam.modeName[mode]}</button>
         </div>
         ${ExamRoom.blueprint(C,p,mode,paper,info[mode])}
         ${ExamRoom.notice()}
-        ${mode==='sprint'?StudyCoach.trialPanel(C,part):''}
+        ${mode==='sprint'?StudyCoach.trialPanel(C):''}
         ${StudyCoach.method()}
       </section>
-      <section class="card"><h3>最近自测</h3>${StudyCoach.history(C,6,part)}</section>`;
+      <section class="card"><h3>最近自测</h3>${StudyCoach.history(C,6)}</section>`;
   }
   function bindPaperPicker(el) {
-    el.querySelectorAll('[data-mpart]').forEach(b => b.onclick = () => {
-      setup.mockPart = Number(b.dataset.mpart);
-      C.state.settings.examPart=setup.mockPart;
-      C.touchSettings();C.saveState();C.updateNavBadges();
-      setup.mockVariant = preferredMode(setup.mockPart);
-      renderSetup(el);
-    });
     el.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
       setup.mockVariant = b.dataset.mode;
       renderSetup(el);
@@ -499,12 +491,12 @@ window.installTraining = function(C) {
     if (!p || !Object.hasOwn(Exam.modeName,mode) || !Array.isArray(d?.qids) ||
         !Array.isArray(d.fresh) || !Array.isArray(d.orders) ||
         ![d.answers,d.flags,d.doubts,d.spent].every(x=>x && typeof x==='object')) return false;
-    const size=mode==='archive' && [p.questions,p.questions/5].includes(d.qids.length)?d.qids.length:Exam.paperSize(p,mode);
+    const size=Exam.paperSize(p,mode);
     const ids=new Set(d.qids);
     if (d.qids.length!==size || ids.size!==size || !d.fresh.every(id=>ids.has(id)) ||
         new Set(d.fresh).size!==d.fresh.length) return false;
-    return d.qids.every((id,i) => typeof id === 'string' && C.Q_MAP[id]?.part===part &&
-      ((Exam.isPractice(mode)||mode==='archive') ? !C.Q_MAP[id].form : C.Q_MAP[id].form===mode) &&
+    return d.qids.every((id,i) => typeof id === 'string' && Object.hasOwn(C.Q_MAP,id) &&
+      (Exam.isPractice(mode) ? !C.Q_MAP[id].form : C.Q_MAP[id].form===mode) &&
       Exam.isOrder(d.orders[i]) && (d.spent[i] == null || (Number.isFinite(d.spent[i]) && d.spent[i]>=0)) &&
       (d.answers[i] == null || [0,1,2,3].includes(d.answers[i])));
   }
@@ -515,7 +507,7 @@ window.installTraining = function(C) {
       if (s.kind !== 'mock' || s.finished || !Object.hasOwn(Exam.modeName, s.mode) ||
           !validDetail(s,s.part,s.mode) || !Number.isInteger(s.idx) || !s.qids[s.idx] ||
           !Number.isFinite(s.checkpoint) || typeof s.id!=='string' ||
-          !Number.isFinite(s.startedAt) || !Number.isFinite(s.leftSec) || s.totalSec !== s.qids.length * 72 ||
+          !Number.isFinite(s.startedAt) || !Number.isFinite(s.leftSec) || s.totalSec !== s.qids.length * Exam.PACE ||
           !Array.isArray(s.fresh) || s.startedAt <= C.state.meta.resetAt || C.state.mockHistory.some(r => r.id === s.id)) {
         removeDraft(); return false;
       }
@@ -525,7 +517,7 @@ window.installTraining = function(C) {
       delete s.warned;
       activeSession = s;
       saveDraft(s);
-      setup.tab = 'mock'; setup.mockPart = s.part; setup.mockVariant = s.mode==='archive'?preferredMode(s.part):s.mode;
+      setup.tab = 'mock'; setup.mockPart = s.part; setup.mockVariant = s.mode;
       runTimer();
       return true;
     } catch { removeDraft(); return false; }
@@ -567,10 +559,6 @@ window.installTraining = function(C) {
   function startMock(part,mode) {
     if (hasActiveExam()) return;
     if (restoreExam()) { C.rerender(); return; }
-    if(C.state.settings.examPart!==part){
-      C.state.settings.examPart=part;
-      C.touchSettings();C.saveState();
-    }
     const {qids, fresh, totalSec} = Exam.paper(C,part,mode);
     const now = Date.now();
     activeSession = {
@@ -712,7 +700,7 @@ window.installTraining = function(C) {
     const rows=Exam.paceRows(r);
     if(!rows.length) return '';
     const last=rows.at(-1);
-    const behind=rows.find(row=>row.delta>=72);
+    const behind=rows.find(row=>row.delta>=Exam.PACE);
     const advice=behind ? `到首次答完 ${behind.n} 题时，比平均节奏慢了 ${C.fmtTime(behind.delta)}。卡住时先标记，做完有把握的题再回看。`:
       r.unanswered ? '交卷时仍有空题。可从答题卡跳到下一道未答题，答错不会倒扣。' :
       '各检查点均在平均进度附近或之前。可以把余下时间留给标记题和没把握的题。';
@@ -725,19 +713,19 @@ window.installTraining = function(C) {
               <td class="${delta>0?'pace-late':''}">${delta===0?'持平':(delta>0?'慢 ':'快 ')+C.fmtTime(Math.abs(delta))}</td>
             </tr>`).join('')}</tbody>
         </table>
-        <p class="faint">按首次选答案的顺序，每题预算 72 秒，改答不会重复计数。${r.unanswered ? '最后一次新作答后' : '全部题目首次作答后'}至交卷用时 ${C.fmtTime(r.secSpent-last.elapsed)}，包括离开页面的时间。</p>
-        <div class="row"><a class="btn sm" href="#/practice?mode=mock&part=${r.part}&paper=sprint">练习 25 题 · 30 分钟</a>
+        <p class="faint">按首次选答案的顺序，每题预算 ${Exam.PACE} 秒，改答不会重复计数。${r.unanswered ? '最后一次新作答后' : '全部题目首次作答后'}至交卷用时 ${C.fmtTime(r.secSpent-last.elapsed)}，包括离开页面的时间。</p>
+        <div class="row"><a class="btn sm" href="#/practice?mode=mock&paper=sprint">练习 25 题 · 40 分钟</a>
         <button id="pace-slow" class="btn sm" type="button">看超时题</button></div>
       </section>`;
   }
 
   function goalSummary(r,g) {
     if(!g)return '';
-    const missing=Object.entries(g.bySection).filter(([,v])=>v.gap)
-      .map(([id,v])=>id+' 至少补 '+v.gap+' 题');
+    const missing=Object.entries(g.byDomain).filter(([,v])=>v.gap)
+      .map(([id,v])=>'领域 '+id+' 至少补 '+v.gap+' 题');
     return `<div class="goal-summary">
       <b>有把握答对 ${g.confident} 题 · 全卷目标 ${g.overall} 题</b>
-      <div>${g.gap?`兼顾全卷 80% 和各模块 70%，至少还要多答对 <b>${g.gap} 题</b>。`:'全卷及各模块的正确率都达到练习目标。'}
+      <div>${g.gap?`兼顾全卷 80% 和各领域 70%，至少还要多答对 <b>${g.gap} 题</b>。`:'全卷及各领域的正确率都达到练习目标。'}
         ${missing.length?missing.join('，')+'。':''}${r.unanswered?`另需答完全部题目，本次漏答 ${r.unanswered} 题。`:''}</div>
       ${r.freshTotal!==r.total?'<small>含已见题，本场只供复习，不计入首次达标套数。</small>':''}
     </div>`;
@@ -755,7 +743,7 @@ window.installTraining = function(C) {
     const filters = {
       needs:['待巩固', x => !x.correct || x.doubt], wrong:['错题',x => !x.correct && x.chosen>=0],
       skipped:['未答',x => x.chosen < 0], unsure:['猜对', x => x.doubt && x.correct],
-      flagged:['标记',x => x.flag], slow:['超过 72 秒',x => x.sec>72], all:['全部',() => true],
+      flagged:['标记',x => x.flag], slow:['超过 '+Exam.PACE+' 秒',x => x.sec>Exam.PACE], all:['全部',() => true],
     };
     const weak = items.filter(filters.needs[1]);
     const targets = [...new Set(weak.map(x => x.q.topicId))];
@@ -765,15 +753,16 @@ window.installTraining = function(C) {
     const region=items.filter(x=>!s.reviewSection || x.q.sectionId===s.reviewSection);
     const visible = region.filter(filters[s.reviewFilter][1]);
     const lost = sec => weak.filter(it => it.q.sectionId === sec.id).length;
-    const gap = sec => goal?.bySection[sec.id].gap || 0;
-    const order = p.sections.slice().sort((a,b) => gap(b)-gap(a) || lost(b)-lost(a));
+    const gap = d => goal?.byDomain[d.part].gap || 0;
+    const loss = d => d.sections.reduce((n,sec)=>n+lost(sec),0);
+    const order = C.PARTS.slice().sort((a,b) => gap(b)-gap(a) || loss(b)-loss(a));
     const fresh = Number(r.freshTotal);
-    const next = Exam.forms.find(k=>!C.state.mockHistory.some(m=>m.part===p.part && m.mode===k && m.detail)) || 'quick';
+    const next = Exam.forms.find(k=>!C.state.mockHistory.some(m=>m.mode===k && m.detail)) || 'quick';
     const heading = !full ? '本场只作诊断和练习' : fresh !== r.total ? '含已见题 · 仅作重练参考' :
       ready ? '达到本卷自测目标' : '尚未达到本卷自测目标';
     el.innerHTML = `<div class="stack report">
       <section class="card">
-        <div class="row between"><div class="eyebrow">PART ${p.part} · ${Exam.modeName[r.mode]}${r.mode==='archive'&&r.archiveForm?' '+esc(r.archiveForm):''} · ${esc(r.date)}</div>
+        <div class="row between"><div class="eyebrow">${Exam.modeName[r.mode]} · ${esc(r.date)}</div>
           <button class="btn sm" id="mr-back">返回题库</button>
         </div>
         <div class="result-main">
@@ -784,37 +773,38 @@ window.installTraining = function(C) {
           <div>新题答对<b>${+r.freshRight} / ${fresh}</b></div>
           <div>猜对<b>${+r.doubts} 题</b></div>
           <div>扣除猜对后<b>${pct(r.correct-r.doubts,r.total)}</b></div>
-          <div>超过 72 秒<b>${items.filter(filters.slow[1]).length} 题</b></div>
+          <div>超过 ${Exam.PACE} 秒<b>${items.filter(filters.slow[1]).length} 题</b></div>
         </div>
         ${goalSummary(r,goal)}
         <p class="muted">${weak.length ? `${targets.length} 个考点需要巩固。建议先看解析、记录错因，再用不同的题目验证。` : '本场没有错题或猜对题。可换一套卷，检查能否迁移到新情境。'} 正确率不换算成官方分数。</p>
         <div class="row">
           ${weak.length ? `<button class="btn primary" id="mr-drill">同考点换题练</button><button class="btn" id="mr-redo">重做待巩固题</button>` : ''}
           ${StudyPathView.after(C,s)}
-          <a class="btn" href="#/practice?mode=mock&part=${p.part}&paper=${next}">选择下一场</a>
+          <a class="btn" href="#/practice?mode=mock&paper=${next}">选择下一场</a>
         </div>
         ${StudyCoach.method()}
       </section>
       <section class="card">
-        <h2>模块表现</h2>
-        ${order.map(sec => {
+        <h2>领域与模块表现</h2>
+        ${order.map(d => `<div class="domain-result"><h3><span class="tag p${d.part}">领域 ${d.part}</span> ${esc(d.titleZh)} · ${d.weight}%
+          ${gap(d)?`<span class="badge amber">距 70% 还差 ${gap(d)} 题</span>`:''}</h3>
+        ${d.sections.map(sec => {
           const a = r.bySection[sec.id];
           const topics = [...new Set(weak.filter(x=>x.q.sectionId === sec.id).map(x => x.q.topicId))];
           return `<div class="breakdown">
-            <div class="row between"><b>${sec.id} ${esc(sec.titleZh)} · ${sec.weight}%</b><b>${+a.correct} / ${+a.total} · ${pct(a.correct,a.total)}</b></div>
+            <div class="row between"><b>${sec.id} ${esc(sec.titleZh)}</b><b>${+a.correct} / ${+a.total} · ${pct(a.correct,a.total)}</b></div>
             <div class="bar thin"><i style="width:${pct(a.correct,a.total)}"></i></div>
             <div class="row"><small>扣除猜对后 ${pct(a.correct-a.uncertain,a.total)} · 猜对 ${+a.uncertain} · 用时 ${C.fmtTime(a.sec)}</small>
-              ${gap(sec)?`<span class="badge amber">距 70% 还差 ${gap(sec)} 题</span>`:''}
             </div>
             <div class="row section-actions">
               <button data-rsection="${sec.id}" class="btn sm">${topics.length?`复盘 ${lost(sec)} 题`:'复盘本模块'}</button>
               ${topics.length?`<button data-rdrill="${sec.id}" class="btn sm">本模块换题练</button>`:''}
               ${topics.map(t=>`<a href="#/learn/${t}" class="btn sm" title="${esc(C.TOPIC_MAP[t].titleZh)}">${t} 精讲</a>`).join('')}
             </div></div>`;
-        }).join('')}
+        }).join('')}</div>`).join('')}
       </section>
       ${pacing(r)}
-      ${r.mode==='sprint'?`<section class="card">${StudyCoach.trialPanel(C,p.part)}</section>`:''}
+      ${r.mode==='sprint'?`<section class="card">${StudyCoach.trialPanel(C)}</section>`:''}
       <section class="card">
         <div class="row between" id="report-filters">
           <h2>逐题复盘${s.reviewSection?' · '+s.reviewSection:''}</h2>
@@ -893,7 +883,7 @@ window.installTraining = function(C) {
 
   function renderPractice(el,params) {
     if (!hasActiveExam() && params.toString()) {
-      const part = [1,2,3].includes(+params.get('part')) ? +params.get('part') : StudyCoach.focus(C);
+      const part = C.PARTS.some(p=>p.part===+params.get('part')) ? +params.get('part') : StudyCoach.focus(C);
       const mode = params.get('mode');
       const tid = params.get('topic'), sid = params.get('section');
       const reportId = params.get('report');
@@ -920,8 +910,8 @@ window.installTraining = function(C) {
           setup.tab='mock'; setup.mockPart=r.part;
         } else C.toast('此记录没有可复盘的答题明细');
       } else if (mode === 'mock') {
-        setup.tab='mock'; setup.mockPart=part;
-        setup.mockVariant=params.get('paper')!=='archive'&&Object.hasOwn(Exam.modeName,params.get('paper')) ? params.get('paper') : preferredMode(part);
+        setup.tab='mock'; setup.mockPart=0;
+        setup.mockVariant=Object.hasOwn(Exam.modeName,params.get('paper')) ? params.get('paper') : preferredMode(0);
       } else if (mode==='point') {
         const key=params.get('key');
         const group=Object.hasOwn(C.DECISIONS,key)&&C.DECISIONS[key];
@@ -943,11 +933,11 @@ window.installTraining = function(C) {
         const id=params.get('item');
         const unit=Object.hasOwn(C.OBJECTIVES,id) && C.OBJECTIVES[id].part===part ? C.OBJECTIVES[id] : null;
         const items=Objectives.drill(C,part,unit?[id]:[],unit?(params.get('n')==='7'?7:3):10);
-        if(items.length) return startPractice(items,unit?`${id} · 细项练习`:`Part ${part} · 补弱与查漏`);
-        C.toast('这个细项暂无练习题');
+        if(items.length) return startPractice(items,unit?`${id} · 要点练习`:`领域 ${part} · 补弱与查漏`);
+        C.toast('这个要点暂无练习题');
       } else if (mode==='cause') {
         const key=Number(params.get('reason'));
-        const items=StudyCoach.reasonItems(C,part,key);
+        const items=StudyCoach.reasonItems(C,scope,key);
         if (items.length && reasons[key]) {
           const {ids}=StudyWorkbook.remedy(C,items,Math.min(7,items.length*3));
           return startPractice(ids.length ? ids : C.shuffle(items.map(q=>q.id)).slice(0,10),reasons[key]+' · 针对练习');
@@ -955,25 +945,25 @@ window.installTraining = function(C) {
       } else if (mode === 'daily') {
         const remaining=C.state.settings.dailyGoalQ-(C.state.activity[C.todayStr()]?.q||0);
         const size=remaining>0 ? Math.min(remaining,15) : 10;
-        return startPractice(Exam.drill(C,part,[],size),`Part ${part} · 每日练习`);
+        return startPractice(Exam.drill(C,part,[],size),`领域 ${part} · 每日练习`);
       } else if (mode === 'lessonSet') {
         const ids=(params.get('target')||'').split(',').filter(id=>C.TOPIC_MAP[id]?.part===part);
         const items=Exam.lessonSet(C,part,ids,C.state.settings.dailyGoalQ);
-        if(items.length) return startPractice(items,`Part ${part} · ${ids.join(' / ')} 配套练习`);
+        if(items.length) return startPractice(items,`${ids.join(' / ')} · 配套练习`);
         C.toast('没有匹配的学习计划，请回到计划选择考点');
       } else if (mode==='contrast'){
         const row=StudyGuide.pairs[Number(params.get('pair'))-1];
         const pool=row?StudyGuide.contrastPool(C,part,row):[];
         if(pool.length){
           setup.tab='practice';
-          return startPractice(StudyWorkbook.choose(C,pool,7),`Part ${part} · 易混考点${C.state.settings.lang==='en'?' · '+row.name[1]:' · '+row.name[0]}`);
+          return startPractice(StudyWorkbook.choose(C,pool,7),`领域 ${part} · 易混考点${C.state.settings.lang==='en'?' · '+row.name[1]:' · '+row.name[0]}`);
         }
         C.toast('找不到相关练习，请重新选择对照情境。');
       } else if (mode === 'drill') {
         const target = params.get('target');
         const tids=(target||'').split(',').filter(t=>C.TOPIC_MAP[t]?.part===part);
         const ids = Exam.drill(C,part,tids);
-        return startPractice(ids,`Part ${part} · 针对练习`);
+        return startPractice(ids,`领域 ${part} · 针对练习`);
       } else if (Object.hasOwn(C.TOPIC_MAP,tid)) {
         const t=C.TOPIC_MAP[tid];
         setup.tab='practice'; setup.part=t.part; setup.section=t.sectionId; setup.topic=tid;
@@ -993,7 +983,7 @@ window.installTraining = function(C) {
   }
   // Global keyboard handler for Practice / Mock
   document.addEventListener('keydown', e => {
-    const route=window.CIA.getRouteKey?.();
+    const route=window.CISA.getRouteKey?.();
     if (route!=='practice' && route!=='review') return;
     if (document.getElementById('modal-bg')) return;
     if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;

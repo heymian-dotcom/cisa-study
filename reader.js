@@ -81,13 +81,13 @@ window.StudyReader = (() => {
     const {lesson,part,id}=t, english=lang==='en', done=!!lessonsDone[id];
     const local=(zh,en)=>english?en:zh;
     const {body,links}=article(C,lesson,lang);
-    const refs=C.renderLessonReferences(lesson.standardsRef,lang);
+    const refs=StudyLibrary.lesson(C,t,lang);
     const {esc,IC}=C;
     const sec=C.SECTION_MAP[t.sectionId],stats=C.getTopicStats(id);
-    const syllabus=local('考纲细项与练习','Syllabus and practice');
+    const syllabus=local('学习要点与练习','Learning points and practice');
     const takeaways=local('核心要点','Key takeaways');
     const tips=local('答题提示','Exam tips');
-    const index=[['reading-top',local('本节情境','Opening example')],...links,
+    const index=[['reading-top',local('开头','Top')],...links,
       ['takeaways',takeaways],['reading-tips',tips],['reading-scope',syllabus]];
     if(refs.sectionHtml)index.push(['lesson-ref-sec',local('准则与框架','Standards and frameworks')]);
     const jump=local('跳到段落','Jump to section');
@@ -113,14 +113,14 @@ window.StudyReader = (() => {
       </aside>
       <div class="reading-main">
         <header tabindex="-1" id="reading-top">
-          <div class="crumb"><a href="#/learn?part=${part}">Part ${part}</a> / ${sec.id} ${esc(local(sec.titleZh,sec.titleEn))} (${sec.weight}%) / <b>${id}</b></div>
+          <div class="crumb"><a href="#/learn?part=${part}">${local('领域','Domain')} ${part}</a> / ${sec.id} ${esc(local(sec.titleZh,sec.titleEn))} / <b>${id}</b></div>
           <h1>${pair(C,lang,t.titleZh,t.titleEn)}</h1>
           <div class="reading-meta">
             <span>${esc(status)}</span>
             <button type="button" data-reading="reading-scope">${syllabus} · ${t.objectiveIds.length} ${IC.arrowR}</button>
           </div>
           <aside class="mnemonic">
-            <b>${local('情境判断','Apply the rule')}</b>
+            <b>${local('记住这一句','Remember this')}</b>
             <div>${pair(C,lang,lesson.mnemonic,lesson.mnemonicEn)}</div>
           </aside>
           ${StudyGuide.links(t)}

@@ -1,4 +1,4 @@
-// Retrieval practice for the three CIA parts. Separate the decision tested,
+// Retrieval practice across the five CISA domains. Separate the decision tested,
 // its primary syllabus item and the individual question a learner has seen.
 (function(root){
   'use strict';
@@ -11,7 +11,7 @@
   const unseen=(C,id)=>!C.state.exposed[id]&&!C.state.qStats[id]?.attempts&&!C.state.qStats[id]?.lastAt;
   function analyze(C,today=C.todayStr()){
     const st=C.state;
-    const parts=make([0,1,2,3]), sections=make(Object.keys(C.SECTION_MAP));
+    const parts=make([0,...C.PARTS.map(p=>p.part)]), sections=make(Object.keys(C.SECTION_MAP));
     const topics=make(Object.keys(C.TOPIC_MAP)), units=make(Object.keys(C.OBJECTIVES));
     const decisions=make(Object.keys(C.DECISIONS)),items={},events=[],activeDays={},recent=new Set();
     const reminders={},due=[],pending={},checks=[];
@@ -114,29 +114,18 @@
     return {today,parts,sections,topics,units,decisions,items,recent,queue,waiting,checks,pending,activeDays};
   }
 
-  function active(C,today){
-    const routes=C.state.plan?.routes;
-    const open=C.PARTS.filter(p=>{
-      const r=routes?.[p.part];
-      return !r?.done&&(!r?.exam||r.exam>today);
-    });
-    const notDone=C.PARTS.filter(p=>!routes?.[p.part]?.done);
-    return open.length?open:notDone.length?notDone:C.PARTS;
-  }
-  // One place per active part, then distribute remaining slots by paper
-  // length, recent difficulties, urgency and the observed cumulative mix.
-  function split(C,m,n=SIZE,today=m.today){
-    const available=active(C,today);
+  // One place per domain, then distribute the remaining slots by exam
+  // weight, recent difficulties and the observed cumulative mix.
+  function split(C,m,n=SIZE){
+    const available=C.PARTS;
     const sum=available.reduce((x,p)=>x+p.questions,0);
     const mixed=available.reduce((x,p)=>x+m.parts[p.part].mixed,0);
     const rows=available.map(p=>{
-      const k=p.part,t=m.parts[k],exam=C.state.plan?.routes?.[k]?.exam;
-      const days=exam?(Date.parse(exam)-Date.parse(today))/86400000:Infinity;
-      const urgency=days<=4?2.3:days<=14?1.8:days<=30?1.45:1;
+      const k=p.part,t=m.parts[k];
       const gap=1-t.topics/p.topicIds.length;
       const risk=(t.first-t.confident+t.delayed-t.retained+1)/(t.first+t.delayed+3);
       const due=Math.min(1,t.due/14),backlog=Math.max(-.45,Math.min(.45,mixed*p.questions/sum-t.mixed));
-      return {part:k,n:n>=available.length?1:0,weight:p.questions*urgency*(1+gap*.5+risk*.65+due*.55),backlog};
+      return {part:k,n:n>=available.length?1:0,weight:p.questions*(1+gap*.5+risk*.65+due*.55),backlog};
     });
     const total=rows.reduce((x,r)=>x+r.weight,0);
     const score=r=>r.weight*n/total+r.backlog-r.n;
@@ -201,7 +190,8 @@
     // new targets. In a two-place allocation, rotate a second new target
     // every fifth round, staggered by part. Otherwise that place is free
     // for delayed recall or an independent scenario after a mistake.
-    const target=n===2 ? 1+Number(serial%5===0) : Math.ceil(.55*n);
+    // A single place goes to a due question every third round.
+    const target=n===1 ? Number(serial%3!==2) : n===2 ? 1+Number(serial%5===0) : Math.ceil(.55*n);
     const breadth=needCoverage?Math.min(fresh.length,n,target):0;
     const minFresh=needCoverage?breadth:n>=5?(due.length>n*2?1:2):Number(serial%3===0);
     // Alternate ordinary recall and a new scenario after an error. Do not
@@ -219,7 +209,7 @@
       const weights={};
       for(const sec of p.sections){
         const h=m.sections[sec.id];
-        const deficit=(state.covered+out.length+1)*sec.weight/100-h.covered-(sectionCount[sec.id]||0);
+        const deficit=(state.covered+out.length+1)*sec.weight/p.weight-h.covered-(sectionCount[sec.id]||0);
         const risk=(h.first-h.confident+h.delayed-h.retained+1)/(h.first+h.delayed+3);
         weights[sec.id]=Math.min(4,Math.max(-4,deficit))+1.5*risk+Math.min(.8,h.weak/8);
       }
@@ -268,7 +258,7 @@
     return out;
   }
   function practiceLink(part=0){return '#/practice?mode=seven&part='+part;}
-  const api={SIZE,analyze,split,active,session,variant,reserve,transfer,practiceLink};
+  const api={SIZE,analyze,split,session,variant,reserve,transfer,practiceLink};
   if(typeof module!=='undefined')module.exports=api;
   else root.StudySeven=api;
 })(globalThis);

@@ -18,9 +18,9 @@ const tagged=before.replace(/(<(?:script|link)\b[^>]*?\b(?:src|href)="\.\/)([^"?
   });
 // Include inline HTML, layout and storage code in the version reported to an
 // open page. The stamp itself is normalized to avoid a circular digest.
-const stamp=/<meta name="cia-build" content="[^"]+" \/>/;
+const stamp=/<meta name="cisa-build" content="[^"]+" \/>/;
 if(!stamp.test(tagged))throw Error('Missing HTML build stamp');
-const mark=id=>'<meta name="cia-build" content="'+id+'" />';
+const mark=id=>'<meta name="cisa-build" content="'+id+'" />';
 const build=digest(tagged.replace(stamp,mark('development'))).toString('hex').slice(0,16);
 const html=tagged.replace(stamp,mark(build));
 if(html!==before){
@@ -38,7 +38,7 @@ const template=worker
   .replace(/^const ASSETS = .*;$/m, 'const ASSETS = '+ JSON.stringify(integrity)+';')
   .replace(/^const REVISION = .*;$/m, "const REVISION = 'development';");
 const hash=createHash('sha256').update(template);
-if (!files.includes('exam.js') || !files.includes('bank/reinforcement.js')) throw Error('Incomplete offline shell');
+if (!files.includes('exam.js') || !files.includes('content/bank-5.js')) throw Error('Incomplete offline shell');
 const id=hash.digest('hex').slice(0,16);
 const output=template.replace("const REVISION = 'development';","const REVISION = '"+id+"';");
 if (check) {

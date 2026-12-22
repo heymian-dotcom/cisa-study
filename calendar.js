@@ -11,41 +11,21 @@
   const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
   const add=P.addDay;
   const weekdays=n=>[[],[6],[3,6],[1,3,6],[1,3,5,6],[1,2,3,4,5],[1,2,3,4,5,6],[1,2,3,4,5,6,7]][clamp(n,1,7)].slice();
-  function scope(C){
-    return [1,2,3].includes(+C.state.plan?.scope)?+C.state.plan.scope:0;
+  // There is one exam, so there is one plan. It is stored under key 0.
+  function config(C,k=0,today=C.todayStr()){
+    const old=C.state.plan||{},custom=old.routes?.[0];
+    const p={start:old.startDate||today,exam:'',minutes:45,days:weekdays(6),goal:0,done:false,weeks:20,updated:0,...custom};
+    return {...p,part:0,end:p.exam||add(p.start,p.weeks*7),preset:!custom};
   }
-  function config(C,k=scope(C),today=C.todayStr()){
-    const old=C.state.plan||{},custom=old.routes?.[k];
-    const from=old.startDate||today;
-    const common=old.routes?.[0]||(k&&scope(C)===0&&!old.routes&&
-      (C.state.meta?.planAt||old.examDate&&span(from,old.examDate)!==84)?config(C,0,today):null);
-    const v1=scope(C)===k&&!custom&&(C.state.meta?.planAt||old.examDate&&span(from,old.examDate)!==84);
-    const inherited=k&&common?{...common,exam:'',done:false,updated:0}:{};
-    const legacy=v1?{exam:old.examDate||'',goal:C.state.settings?.dailyGoalQ||0,days:weekdays(old.daysPerWeek||5),
-      minutes:clamp(Math.ceil((C.state.settings?.dailyGoalQ||14)*107/60),5,600)}:{};
-    const p={start:from,exam:'',minutes:25,days:weekdays(6),goal:0,done:false,weeks:16,updated:0,...inherited,...legacy,...custom};
-    const end=p.exam||(!custom&&common?.exam&&!v1?common.exam:add(p.start,p.weeks*7));
-    return {...p,part:k,end,preset:!custom&&!v1&&!common};
-  }
-  function set(C,k,value,primary=true){
+  function set(C,k,value){
     const st=C.state,plan=st.plan;
-    // Materialize a prior single-scope v1 schedule before switching away.
-    const was=scope(C);
-    if(was!==k&&!plan.routes?.[was]){
-      (plan.routes||={})[was]=P.plans({[was]:{...config(C,was),updated:Date.now()}})[was];
-    }
-    const p=P.plans({[k]:{...config(C,k),...value,updated:Date.now()}})[k];
+    const p=P.plans({0:{...config(C),...value,updated:Date.now()}})[0];
     if(!p)return;
-    (plan.routes||={})[k]=p;
-    if(primary||scope(C)===k){
-      Object.assign(plan,{scope:String(k||'all'),examDate:p.exam||add(p.start,p.weeks*7),
-        startDate:p.start,daysPerWeek:p.days.length,hoursPerDay:p.minutes/60});
-      if(primary)st.settings.focusPart=k;
-      st.settings.dailyGoalQ=p.goal||time(C,k,p).goal;
-      C.touchSettings();
-    }
-    C.touchPlan();
-    C.saveState();
+    (plan.routes||={})[0]=p;
+    Object.assign(plan,{examDate:p.exam||add(p.start,p.weeks*7),
+      startDate:p.start,daysPerWeek:p.days.length,hoursPerDay:p.minutes/60});
+    st.settings.dailyGoalQ=p.goal||time(C,0,p).goal;
+    C.touchSettings();C.touchPlan();C.saveState();
     return p;
   }
   // Estimate from up to 100 recent timed answers. Exclude skipped items and
@@ -53,17 +33,17 @@
   function time(C,k,p){
     const values=[];
     for(const r of C.state.mockHistory||[]){
-      if(k&&r.part!==k||!r.detail||r.mode==='archive')continue;
+      if(!r.detail)continue;
       const {answers,spent}=r.detail;
       for(const i of Object.keys(answers||{})){
         const t=spent?.[i];
-        if(t>0&&Number.isFinite(t))values.push(clamp(t,15,240));
+        if(t>0&&Number.isFinite(t))values.push(clamp(t,15,300));
         if(values.length>=100)break;
       }
       if(values.length>=100)break;
     }
     const observed=values.length>=7;
-    const pace=observed?clamp(values.reduce((n,t)=>n+t,0)/values.length,35,120):72;
+    const pace=observed?clamp(values.reduce((n,t)=>n+t,0)/values.length,35,150):E.PACE;
     const each=pace+35,seconds=each*Seven.SIZE;
     const rounds=Math.floor(p.minutes*60/seconds);
     const auto=rounds?rounds*Seven.SIZE:Math.max(1,Math.floor(p.minutes*60/each));
@@ -75,9 +55,9 @@
     const reports=(C.state.mockHistory||[]).filter(r=>r.part===p.part&&E.forms.includes(r.mode)&&r.detail);
     const first=E.forms.map(f=>reports.filter(r=>r.mode===f).at(-1));
     // Preparing to sit a part again needs papers taken since the last sitting.
-    const route=C.state.plan?.routes?.[p.part],since=!route?.done&&route?.retake?.date||'';
+    const route=C.state.plan?.routes?.[0],since=!route?.done&&route?.retake?.date||'';
     const eligible=first.filter(r=>E.reached(p,r)&&(!since||r.date>since)).length;
-    const unseen=E.forms.filter((f,i)=>!first[i]&&!C.QUESTIONS.some(q=>q.form===f&&q.part===p.part&&
+    const unseen=E.forms.filter((f,i)=>!first[i]&&!C.QUESTIONS.some(q=>q.form===f&&
       (C.state.exposed[q.id]||C.state.qStats[q.id]?.attempts||C.state.qStats[q.id]?.lastAt)));
     return {first,eligible,unseen,reports};
   }
@@ -126,16 +106,16 @@
     return {slots,post,past,missing};
   }
 
-  function build(C,m,k=scope(C)){
-    const today=m.today,plan=config(C,k,today),pace=time(C,k,plan);
-    const all=C.PARTS.map(p=>{
+  function build(C,m){
+    const k=0,today=m.today,plan=config(C,k,today),pace=time(C,k,plan);
+    const all=C.EXAMS.map(p=>{
       const cfg=config(C,p.part,today),part=p.part;
       const missing=E.assignments(C,part,p.topicIds).reduce((n,row)=>n+row.needed,0);
       return {part,cfg,missing,end:cfg.end,...evidence(C,p)};
     });
     const exams=all.filter(x=>x.cfg.exam&&!x.cfg.done);
     const blocked=new Set(exams.map(x=>x.end));
-    const relevant=all.filter(x=>!k||x.part===k);
+    const relevant=all;
     const active=relevant.filter(x=>!x.cfg.done&&x.end>today);
     const end=active.length?active.map(x=>x.end).sort().at(-1):plan.end;
     const dates=[],first=plan.start>today?plan.start:today;
@@ -160,7 +140,7 @@
     }
     const week=Array.from({length:7},(_,i)=>task(add(today,i)));
     const now=week[0];
-    const studied=k?m.activeDays[today]?.[k]?.q||0:C.state.activity?.[today]?.q||0;
+    const studied=C.state.activity?.[today]?.q||0;
     const days=dates.map(task);
     const capacity=days.reduce((n,v)=>n+v.goal,0);
     const left=Math.max(0,capacity-Math.min(studied,now.goal));
@@ -187,7 +167,7 @@
     }
     return rows;
   }
-  const api={config,set,scope,time,evidence,build,weekday,weekdays,span,weeks};
+  const api={config,set,time,evidence,build,weekday,weekdays,span,weeks};
   if(node)module.exports=api;
   else root.StudyCalendar=api;
 })(globalThis);

@@ -1,0 +1,8 @@
+[
+{"id":"itaf","titleZh":"ISACA 审计准则","titleEn":"ISACA audit standards","zh":"ITAF 是 ISACA 的 IT 审计框架，准则部分对持证人员有约束力。2026 年 2 月发布第 5 版，更新了用语和例子。这里按准则编号整理学习要点。","en":"ITAF is ISACA's IT audit framework, and its standards are mandatory for certified professionals. The 5th edition, released in February 2026, updates terms and examples. These notes are arranged by standard number.",
+ "keys":["ISACA_ETHICS","ITAF1001","ITAF1002","ITAF1003","ITAF1004","ITAF1005","ITAF1006","ITAF1007","ITAF1008","ITAF1201","ITAF1202","ITAF1203","ITAF1204","ITAF1205","ITAF1206","ITAF1207","ITAF1401","ITAF1402"]},
+{"id":"gov","titleZh":"治理、风险与管理","titleEn":"Governance, risk and management","zh":"用来判断“该由谁决定、怎样算管得好”的框架。","en":"Frameworks for judging who should decide and what good management looks like.",
+ "keys":["COBIT","COSO_IC","RISK_FRAMEWORKS","PRIVACY","EA","ITSM","CMMI","SDLC","AI_GOV"]},
+{"id":"sec","titleZh":"安全与韧性","titleEn":"Security and resilience","zh":"安全、连续性和外包服务的标准与做法。","en":"Standards and practices for security, continuity and outsourced services.",
+ "keys":["ISO27001","NIST_CSF","ZERO_TRUST","CLOUD","CRYPTO","OWASP","PCI_DSS","SOC_REPORTS","SANITIZE","ISO22301","NIST_CP","NIST_IR","FORENSICS"]}
+]

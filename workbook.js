@@ -46,17 +46,17 @@ window.StudyWorkbook=(()=>{
         <p>${sub}</p>
         <div class="row">${ready?`<button class="btn" id="daily-transfer">练 ${Math.min(7,ready)} 题</button>`:''}
           <a href="#decisions" id="show-decisions">按判断点练习 ${StudyBoard.arrow()}</a>
-          ${ready?'':`<a href="${Objectives.href(k||StudyCoach.focus(C))}">考纲细项 ${StudyBoard.arrow()}</a>`}</div>
+          ${ready?'':`<a href="${Objectives.href(k||StudyCoach.focus(C))}">学习要点 ${StudyBoard.arrow()}</a>`}</div>
       </section></div>`;
   }
   function catalogue(C,k,m){
     const count=widths(C,k).reduce((n,p)=>n+p.topicIds.reduce((a,t)=>a+C.TOPIC_MAP[t].decisionIds.length,0),0);
     return `<section class="card focus-catalogue" id="decisions">
       <div class="line-title"><h2>按判断点练习</h2><span class="badge">${count} 个判断点</span></div>
-      <p>围绕同一项判断集中练，优先出未见的题。判断点按解题思路划分，考纲细项可独立查看。</p>
+      <p>围绕同一项判断集中练，优先出未见的题。判断点按解题思路划分，学习要点可独立查看。</p>
       <div class="point-controls">
         <label class="field"><span>搜寻判断点</span>
-          <input id="point-search" type="search" placeholder="例如，抽样、sampling 或 2A1" autocomplete="off" maxlength="110"></label>
+          <input id="point-search" type="search" placeholder="例如，抽样、sampling 或 4B3" autocomplete="off" maxlength="110"></label>
         <label class="field"><span>范围</span>
           <select id="point-section"><option value="">全部模块</option>
           ${widths(C,k).flatMap(p=>p.sections).map(s=>`<option value="${s.id}">${s.id} · ${C.esc(s.titleZh)}</option>`).join('')}</select></label>

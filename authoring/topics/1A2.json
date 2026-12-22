@@ -1,0 +1,178 @@
+{
+ "id": "1A2",
+ "objectives": [
+  {
+   "en": "Match the type of work to the assurance needed",
+   "zh": "按所需的保证程度选择工作类型",
+   "tip": "要正面意见和较高把握，做审计。只要有限保证，做审阅。委托方指定步骤、自己判断结果，做商定程序。",
+   "tipEn": "Choose an audit when users need a positive opinion with a high level of confidence, and a review when limited assurance is enough. Choose agreed-upon procedures when the client specifies the steps and draws its own conclusions."
+  },
+  {
+   "en": "Classify audits by the question they answer",
+   "zh": "按审计问题区分审计类型",
+   "tip": "问有没有遵守规定，是合规审计。问报表是否公允，是财务审计。问流程做得好不好，是运营审计。几方面一起回答，是综合审计。",
+   "tipEn": "Whether rules were followed is a compliance audit. Whether the statements are fair is a financial audit. How well a process works is an operational audit. An integrated audit answers several of these together."
+  },
+  {
+   "en": "Select and read service organization reports",
+   "zh": "选用并阅读服务商控制报告",
+   "tip": "影响财务报告的外包服务看 SOC 1，安全和可用性等看 SOC 2。要知道控制在一段时间内有没有运行，必须看 Type 2。",
+   "tipEn": "Use SOC 1 for outsourced services that affect financial reporting and SOC 2 for matters such as security and availability. Only a Type 2 report shows whether controls operated over a period."
+  },
+  {
+   "en": "Use control self-assessment appropriately",
+   "zh": "恰当运用控制自我评估",
+   "tip": "自我评估由业务部门完成，审计师负责引导。结果可以帮助找出风险，不能代替独立审计。",
+   "tipEn": "Business staff perform the self-assessment and the auditor facilitates. The results help locate risk but do not replace an independent audit."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "审计、审阅还是商定程序",
+   "en": "Audit, review or agreed-upon procedures",
+   "caseZh": "董事会要一份关于全年访问控制是否有效的意见，应做审计。买方只要求核对 50 个账户的停用日期并列出结果，不需要意见，应做商定程序。",
+   "caseEn": "A board that wants an opinion on whether access controls were effective all year needs an audit. A buyer that wants 50 account closure dates checked and the results listed, with no opinion, needs agreed-upon procedures.",
+   "refs": [
+    "ITAF1401",
+    "ITAF1005"
+   ]
+  },
+  {
+   "zh": "合规审计还是运营审计",
+   "en": "Compliance or operational audit",
+   "caseZh": "检查客服中心保存通话录音的期限是否符合法规，是合规审计。检查客服中心能否用现有人手及时处理来电，是运营审计。",
+   "caseEn": "Checking whether a call center keeps recordings for the period the law requires is a compliance audit. Checking whether it handles calls promptly with its current staff is an operational audit.",
+   "refs": [
+    "ITAF1008",
+    "ITAF1203"
+   ]
+  },
+  {
+   "zh": "综合审计还是单独的 IS 审计",
+   "en": "Integrated audit or stand-alone IS audit",
+   "caseZh": "管理层想知道贷款流程整体有没有失控，涉及利息收入、审批效率和系统权限，适合综合审计。只想知道数据库服务器配置是否安全，做 IS 审计就够。",
+   "caseEn": "Management wants to know whether the lending process as a whole is under control, including interest income, approval efficiency and system access. That suits an integrated audit. If the only question is whether database servers are securely configured, an IS audit is enough.",
+   "refs": [
+    "ITAF1203"
+   ]
+  },
+  {
+   "zh": "SOC 1、SOC 2 还是 SOC 3",
+   "en": "SOC 1, SOC 2 or SOC 3",
+   "caseZh": "公司外包薪资计算，财务报表审计师要看 SOC 1。公司把客户资料放在云平台，关心安全和保密，要看 SOC 2。服务商放在官网供公众下载的是 SOC 3。",
+   "caseEn": "When payroll processing is outsourced, the financial statement auditor needs a SOC 1 report. A company that stores customer data on a cloud platform and cares about security and confidentiality needs SOC 2. The version a provider posts for the public is SOC 3.",
+   "refs": [
+    "SOC_REPORTS"
+   ]
+  },
+  {
+   "zh": "Type 1 还是 Type 2",
+   "en": "Type 1 or Type 2",
+   "caseZh": "Type 1 报告说明 6 月 30 日当天控制设计适当。审计师若要依赖 1 月至 12 月的控制，需要覆盖这段期间的 Type 2 报告。",
+   "caseEn": "A Type 1 report says that controls were suitably designed on June 30. An auditor who wants to rely on controls from January to December needs a Type 2 report covering that period.",
+   "refs": [
+    "SOC_REPORTS",
+    "ITAF1205"
+   ]
+  },
+  {
+   "zh": "自我评估还是独立审计",
+   "en": "Self-assessment or independent audit",
+   "caseZh": "仓库主管和员工开研讨会，自己找出盘点流程的弱点，审计师主持讨论，这是控制自我评估。审计委员会需要独立结论时，仍要由审计师取证测试。",
+   "caseEn": "In a workshop led by an auditor, warehouse staff identify weaknesses in their own stock counts. That is control self-assessment. When the audit committee needs an independent conclusion, auditors still have to gather evidence and test.",
+   "refs": [
+    "ITAF1002",
+    "COSO_IC"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "ITAF 1203（审计项目规划）· ITAF 1401（报告）· SOC 报告 · COSO 内部控制框架",
+  "content": "### 先看需要多大把握\n**保证**（Assurance）是审计师取证后，让使用报告的人对结论更有把握。把握越大，要做的工作越多。以人力资源系统的账户管理为例，同一个对象可以做四种不同的工作。\n\n| 工作 | 做法 | 结果 |\n|---|---|---|\n| **审计**，又称检查（Examination） | 系统地取证和测试控制 | **合理保证**，正面说明控制是否有效 |\n| **审阅**（Review） | 以询问和分析为主，工作较少 | **有限保证**，说明有没有注意到重大问题 |\n| **商定程序**（Agreed-upon procedures） | 只做委托方指定的步骤 | 只列事实，不给意见 |\n| **评估**（Assessment） | 对照框架或目标找差距 | 差距、评级或改进建议，一般不提供正式保证 |\n\n合理保证是较高的把握，仍有可能漏掉错误。日常工作中“审阅”“评估”用得很随意，所以开工前要与使用者确认需要哪种结论。\n\n### 再看要回答什么问题\n- **合规审计**检查有没有遵守法律、合同或政策。例如，处理银行卡的系统是否符合支付卡行业数据安全标准（PCI DSS）。\n- **财务审计**检查财务报表是否公允。\n- **运营审计**检查流程的效果和效率。例如，服务台能否按时解决故障。\n- **信息系统审计**检查系统及其控制能否保护资产、保持数据完整，并支持业务目标。\n- **综合审计**（Integrated audit）由财务、运营和 IS 审计师共同检查一个流程，给出一个整体结论。\n- **专项审计**针对特定对象或目的，例如第三方服务、舞弊调查和 AI 系统。\n\n由谁来做也影响结果的用途。内部审计师为本组织服务。客户可以按合同审计供应商。独立第三方可以出具供多方使用的报告或认证证书。\n\n以贷款流程为例。财务审计师核对利息收入，运营审计师查看审批时间，IS 审计师检查利息公式和谁能修改利率。分开做时，“有五人能修改利率”只是一条技术发现。合在一起，就能说明它对利息收入有多大影响。\n\nAI 系统没有固定的审计类型。以筛选简历的模型为例，问它有没有违反反歧视法，是合规审计。问它推荐的人是否合适，是运营审计。两者都要检查训练数据、公平性测试、人工复核和模型变更记录。\n\n### 服务商的 SOC 报告\n公司使用云端薪资服务，服务商很难让每个客户都上门审计。常见做法是由独立会计师检查一次，出具 **SOC 报告**（System and Organization Controls，系统与组织控制报告），供客户使用。\n\n| 报告 | 检查什么 | 主要读者 |\n|---|---|---|\n| **SOC 1** | 会影响客户财务报告的控制 | 客户及其财务报表审计师 |\n| **SOC 2** | 安全，以及按需要加入的可用性、处理完整性、保密性和隐私 | 了解该服务的客户等特定读者 |\n| **SOC 3** | 与 SOC 2 相同的主题，只有概要 | 公众 |\n\nSOC 1 和 SOC 2 又分两种。**Type 1** 只说明某一天的控制设计是否适当。**Type 2** 还测试控制在一段期间内有没有有效运行，并列出测试结果。审计师要依赖控制，通常需要 Type 2。\n\n收到报告后，按以下次序阅读。\n\n1. 范围有没有包括本公司使用的服务。\n2. 期间能否覆盖本次审计期。\n3. 审计师意见有没有保留，测试发现了哪些例外。\n4. 报告要求客户自己执行的控制，本公司有没有做到。例如，客户要自行删除离职员工的账户。\n5. 有没有把分包商排除在外。例如，薪资软件运行在另一家公司的机房，报告却没有检查机房。\n\n> 服务商报告没有例外，不等于本公司安全。客户没有停用离职账户，服务商控制再好也挡不住。\n\n### 控制自我评估\n**控制自我评估**（Control self-assessment, CSA）由业务部门评价自己的风险和控制，常用研讨会或问卷。最了解流程的人参与，可以较早发现问题，也更愿意改进。\n\n审计师担任引导者，讲解方法并提出问题。评估和整改由业务部门负责。员工评价自己的工作，难免看漏或说得过好，所以结果可以用来确定审计重点，不能代替独立审计。",
+  "contentEn": "### Start with how much confidence is needed\n**Assurance** means that an auditor gathers evidence so that people who use the report can place more confidence in a conclusion. More confidence takes more work. Consider account management in a human resources system. The same subject can be examined through four kinds of work.\n\n| Work | Approach | Result |\n|---|---|---|\n| **Audit**, also called an examination | Systematic evidence gathering and control testing | **Reasonable assurance**, with a positive statement on whether controls are effective |\n| **Review** | Mostly inquiry and analysis, with less work | **Limited assurance**, stating whether anything significant came to attention |\n| **Agreed-upon procedures** | Only the steps the client specified | Facts only, no opinion |\n| **Assessment** | Comparison with a framework or target to find gaps | Gaps, ratings or suggestions, usually without formal assurance |\n\nReasonable assurance is a high level of confidence, but errors can still be missed. In everyday use, review and assessment are loose terms. Confirm with the users what kind of conclusion they need before starting.\n\n### Then ask what question the audit answers\n- **Compliance audits** check whether laws, contracts or policies were followed. An example is whether a card processing system meets the Payment Card Industry Data Security Standard (PCI DSS).\n- **Financial audits** check whether financial statements are fairly presented.\n- **Operational audits** check how effective and efficient a process is. An example is whether the service desk resolves faults on time.\n- **IS audits** check whether systems and their controls protect assets, maintain data integrity and support business objectives.\n- **Integrated audits** bring financial, operational and IS auditors together to examine one process and reach one overall conclusion.\n- **Specialized audits** address a particular subject or purpose, such as third-party services, fraud investigations and AI systems.\n\nWho does the work also affects how the results can be used. Internal auditors serve their own organization. Customers may audit a supplier if the contract allows it. Independent third parties can issue reports or certificates that many users rely on.\n\nTake a lending process. The financial auditor checks interest income, the operational auditor looks at approval times, and the IS auditor examines the interest formula and who can change rates. Working separately, the IS auditor can report only a technical finding that five people can change rates. Working together, the team can show how much that matters to interest income.\n\nThere is no fixed audit type for AI systems. Take a model that screens resumes. Asking whether it breaks antidiscrimination law makes it a compliance audit. Asking whether it recommends suitable people makes it an operational audit. Both need to examine training data, fairness tests, human review and model change records.\n\n### SOC reports from service providers\nWhen companies use a cloud payroll service, the provider can hardly let every customer come in and audit it. The usual answer is for an independent accountant to examine it once and issue a **SOC report** (System and Organization Controls) for customers to use.\n\n| Report | What it examines | Main readers |\n|---|---|---|\n| **SOC 1** | Controls that affect customers' financial reporting | Customers and their financial statement auditors |\n| **SOC 2** | Security, plus availability, processing integrity, confidentiality and privacy as needed | Specified readers who know the service, such as customers |\n| **SOC 3** | The same subjects as SOC 2, in summary only | The public |\n\nSOC 1 and SOC 2 each come in two types. **Type 1** says only whether controls were suitably designed on a given date. **Type 2** also tests whether they operated effectively over a period and lists the results. An auditor who wants to rely on the controls usually needs Type 2.\n\nRead a report in this order.\n\n1. Does the scope include the services the company uses?\n2. Does the period cover the audit period?\n3. Is the auditor's opinion qualified, and what exceptions did testing find?\n4. Has the company performed the controls the report expects of customers? For example, customers must remove leavers' accounts themselves.\n5. Are any subcontractors left out? For example, the payroll software may run in another company's data center that the report did not examine.\n\n> A provider's report with no exceptions does not make the company secure. If the customer fails to disable leavers' accounts, even excellent provider controls will not stop their use.\n\n### Control self-assessment\nIn **control self-assessment (CSA)**, business units evaluate their own risks and controls, often through workshops or questionnaires. The people who know the process best take part, so problems surface earlier and staff are more willing to fix them.\n\nThe auditor acts as a facilitator who explains the method and asks questions. The business unit owns the assessment and the corrective action. People judging their own work may overlook problems or rate themselves too kindly. The results can therefore help focus audits, but they cannot replace an independent audit.",
+  "keyPoints": [
+   {
+    "zh": "审计提供合理保证，审阅提供有限保证，商定程序只报告事实。",
+    "en": "An audit gives reasonable assurance, a review gives limited assurance, and agreed-upon procedures report facts only."
+   },
+   {
+    "zh": "合规审计看有没有守规定，运营审计看做得好不好。",
+    "en": "Compliance audits ask whether rules were followed. Operational audits ask how well things work."
+   },
+   {
+    "zh": "综合审计由不同专长的审计师共同检查一个流程，得出一个整体结论。",
+    "en": "In an integrated audit, auditors with different skills examine one process together and reach one overall conclusion."
+   },
+   {
+    "zh": "SOC 1 针对财务报告，SOC 2 针对安全等方面，SOC 3 是可以公开的概要。",
+    "en": "SOC 1 addresses financial reporting, SOC 2 addresses security and related areas, and SOC 3 is a summary that can be made public."
+   },
+   {
+    "zh": "Type 1 只看某一天的设计，Type 2 还看一段期间的运行。",
+    "en": "Type 1 looks only at design on one date. Type 2 also covers operation over a period."
+   },
+   {
+    "zh": "自我评估由业务部门负责，审计师引导，结果不能代替独立审计。",
+    "en": "The business unit owns the self-assessment and the auditor facilitates. The results do not replace an independent audit."
+   }
+  ],
+  "examTips": [
+   "要确认服务商的安全控制全年有效，应选 SOC 2 Type 2。看到 Type 1，就要想到它没有测试控制在一段期间内的运行。",
+   "场景涉及外包薪资、贷款核算等影响财务报表的服务，优先选 SOC 1。涉及云存储的安全和保密，选 SOC 2。",
+   "问控制自我评估中审计师的角色，答案是引导者。由审计师打分或负责整改的说法都不对。",
+   "问综合审计的主要好处，答案应落在从业务角度全面看待风险，不要选节省审计费用。"
+  ],
+  "examTipsEn": [
+   "To confirm that a provider's security controls worked all year, choose SOC 2 Type 2. A Type 1 report has not tested operation over a period.",
+   "For outsourced services that feed the financial statements, such as payroll or loan accounting, prefer SOC 1. For the security and confidentiality of cloud storage, choose SOC 2.",
+   "If asked about the auditor's role in control self-assessment, the answer is facilitator. The auditor does not assign the ratings or own the corrective action.",
+   "The main benefit of an integrated audit is a full view of risk from the business perspective, not lower audit cost."
+  ],
+  "mnemonic": "6 月 30 日拍一张照片，是 Type 1。从 1 月录像到 12 月，是 Type 2。影响工资入账看 SOC 1，担心资料外泄看 SOC 2，官网公开下载的是 SOC 3。",
+  "mnemonicEn": "A photo taken on June 30 is Type 1. A video from January to December is Type 2. For payroll entries in the books, read SOC 1. For fears of a data leak, read SOC 2. The one anyone can download is SOC 3."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Reasonable assurance",
+   "frontZh": "合理保证",
+   "backZh": "较高但不绝对的把握。审计取得充分、适当的证据后才能提供。",
+   "backEn": "A high but not absolute level of confidence, which an audit can give only after obtaining sufficient, appropriate evidence."
+  },
+  {
+   "frontEn": "Agreed-upon procedures",
+   "frontZh": "商定程序",
+   "backZh": "只执行委托方指定的步骤并报告事实，由使用者自己下结论。",
+   "backEn": "Performing only the steps the client specified and reporting the facts, leaving users to draw their own conclusions."
+  },
+  {
+   "frontEn": "Integrated audit",
+   "frontZh": "综合审计",
+   "backZh": "财务、运营和 IS 审计师共同检查一个流程，从整体说明风险。",
+   "backEn": "Financial, operational and IS auditors examining one process together to explain its overall risk."
+  },
+  {
+   "frontEn": "SOC 1 report",
+   "frontZh": "SOC 1 报告",
+   "backZh": "针对服务商控制的报告，所涉及的控制与客户的财务报告有关。",
+   "backEn": "A report on a service provider's controls that are relevant to its customers' financial reporting."
+  },
+  {
+   "frontEn": "SOC 2 report",
+   "frontZh": "SOC 2 报告",
+   "backZh": "说明服务商在安全方面的控制，可按需要加入可用性、处理完整性、保密性和隐私。",
+   "backEn": "A report on a service provider's security controls, with availability, processing integrity, confidentiality and privacy added as needed."
+  },
+  {
+   "frontEn": "Type 2 report",
+   "frontZh": "Type 2 报告",
+   "backZh": "说明控制在一段期间内的设计和运行是否有效，并列出测试与结果。",
+   "backEn": "A report on whether controls were suitably designed and operated effectively over a period, including the tests and results."
+  },
+  {
+   "frontEn": "Control self-assessment (CSA)",
+   "frontZh": "控制自我评估（CSA）",
+   "backZh": "业务部门在引导下评价自己的风险和控制，并负责改进。",
+   "backEn": "A process in which business units, with facilitation, evaluate their own risks and controls and own the improvements."
+  }
+ ]
+}

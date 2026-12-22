@@ -1,0 +1,173 @@
+{
+ "id": "5B1",
+ "objectives": [
+  {
+   "en": "Tell awareness, training and education apart",
+   "zh": "区分意识、培训与教育",
+   "tip": "要让所有人注意到风险，用意识活动。要让某个岗位学会做法，用培训。要培养能独立判断的专业人员，用教育。",
+   "tipEn": "Use awareness to make everyone notice a risk, training to teach a role how to do something, and education to develop specialists who can judge for themselves."
+  },
+  {
+   "en": "Design the program around risk and roles",
+   "zh": "按风险和岗位设计计划",
+   "tip": "先从事件和风险评估找出要改变的行为，再决定谁学什么。新员工要在取得系统访问权之前完成基本内容。",
+   "tipEn": "Start with the behavior that incidents and risk assessments show must change, then decide who learns what. New hires complete the basics before they receive system access."
+  },
+  {
+   "en": "Evaluate phishing exercises and reporting channels",
+   "zh": "评价钓鱼演练与报告渠道",
+   "tip": "演练要经管理层批准，难度相近才可以比较。除了点击率，还要看有多少人报告、多快报告。",
+   "tipEn": "Exercises need management approval and comparable difficulty before results are compared. Look at how many people reported and how fast, as well as how many clicked."
+  },
+  {
+   "en": "Judge whether the program works",
+   "zh": "判断安全意识计划是否有效",
+   "tip": "完成率说明有没有参加，行为指标说明有没有用。结论要靠演练、观察和实际事件支持。",
+   "tipEn": "Completion rates show attendance. Behavior shows results. Support the conclusion with exercises, observation and actual incidents."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "意识、培训还是教育",
+   "en": "Awareness, training or education",
+   "caseZh": "在走廊贴出“看到可疑邮件请报告”，是意识活动。让会计反复练习怎样核实改账请求，是培训。送安全分析员读专业课程，是教育。",
+   "caseEn": "A hallway poster asking staff to report suspicious email is awareness. Having accountants practice how to verify a bank account change is training. Sending a security analyst to a professional course is education.",
+   "refs": [
+    "ISO27001",
+    "NIST_CSF"
+   ]
+  },
+  {
+   "zh": "全员内容还是岗位内容",
+   "en": "General or role-based content",
+   "caseZh": "全公司都看同一套密码课件，开发人员却不断把密钥写进代码。问题出在岗位内容缺失，应为开发人员增加安全编码培训，全员课件加长也没有用。",
+   "caseEn": "Everyone takes the same password course, yet developers keep writing keys into source code. What is missing is role-based content. Developers need secure coding training, and a longer general course will not help.",
+   "refs": [
+    "ISO27001",
+    "SDLC"
+   ]
+  },
+  {
+   "zh": "完成率还是行为改变",
+   "en": "Completion or changed behavior",
+   "caseZh": "培训完成率达到 99%，但尾随进入机房的次数没有减少。管理层可以说人人都上了课，还不能说计划有效。",
+   "caseEn": "Completion reaches 99%, yet people still follow others into the server room as often as before. Management can say everyone took the course. It cannot yet say the program works.",
+   "refs": [
+    "ITAF1205",
+    "NIST_CSF"
+   ]
+  },
+  {
+   "zh": "两次演练能不能比较",
+   "en": "Whether two exercises can be compared",
+   "caseZh": "第一次演练模仿公司报销通知，点击率 15%。第二次用错字很多的中奖邮件，点击率 8%。邮件难度不同，不能据此说员工进步了。",
+   "caseEn": "The first exercise imitated an expense notice and 15% clicked. The second used a prize email full of typos and 8% clicked. The difficulty differed, so the drop does not prove improvement.",
+   "refs": [
+    "ITAF1205"
+   ]
+  },
+  {
+   "zh": "惩罚还是辅导",
+   "en": "Punish or coach",
+   "caseZh": "员工点击演练链接后马上收到提示和简短练习，下次更愿意报告。若公开点名并扣奖金，员工真的出错时可能隐瞒，安全团队会更晚知道。",
+   "caseEn": "An employee who clicks gets an immediate tip and a short exercise, and is more willing to report next time. Public naming and a pay cut may lead people to hide a real mistake, so the security team learns of it later.",
+   "refs": [
+    "NIST_CSF",
+    "ISO27001"
+   ]
+  },
+  {
+   "zh": "靠培训还是靠流程和技术",
+   "en": "Training or a process and technical control",
+   "caseZh": "会计已受过培训，仍有一次按假邮件改了账户，因为系统允许一人修改并付款。应把修改和批准分给两人，并回拨原有号码核实，再加一次培训补不上这个缺口。",
+   "caseEn": "A trained accountant still changed an account because of a fake email, since the system lets one person change it and pay. Split the change and the approval between two people and call back on the number already on file. Another course will not close that gap.",
+   "refs": [
+    "COSO_IC",
+    "ISO27001"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "NIST SP 800-50 Rev. 1（安全与隐私学习计划）· ISO/IEC 27001:2022 附录 A 6.3、6.8 · ITAF 1205（证据）",
+  "content": "### 为什么要培养安全意识\n一家 800 人的物流公司，会计收到邮件，“供应商”通知收款账户已更改，请尽快按新账户付款。邮件没有携带病毒，防护软件不会报警。会计起了疑心，拨打原来登记的电话核实，发现是诈骗，随即报告安全团队。损失就这样避免了。\n\n**安全意识计划**（Security Awareness Program）的目的是改变行为，让员工认得风险，知道怎样做、向谁报告。它能减少人为失误，不能代替其他控制。修改收款账户仍要两人经手，账户登录仍要多因素认证。\n\n### 意识、培训与教育\n| 层次 | 目的 | 对象 | 例子 |\n|---|---|---|---|\n| **意识**（Awareness） | 注意到风险，知道报告渠道 | 全体人员 | 短片、海报、登录提示 |\n| **培训**（Training） | 学会岗位需要的做法 | 特定岗位 | 会计练习核实改账请求 |\n| **教育**（Education） | 理解原理，能独立判断 | 安全专业人员 | 专业课程和认证 |\n\n### 按风险和岗位设计\n设计从风险开始。先查看过去的事件、演练结果和风险评估，找出最需要改变的行为，再按岗位安排内容。\n\n- **全体人员**：识别可疑邮件和来电，保护密码，报告可疑情况。\n- **财务人员**：核实付款变更，防范冒充高管的指令。\n- **系统管理员**：日常工作用普通账户，管理操作才用高权限账户。\n- **开发人员**：安全编码，不把密钥写进代码。\n- **管理层和董事会**：了解自己常是攻击目标，并带头遵守规定。\n- **外包人员**：按能接触的系统和数据，接受同样的要求。\n\n新员工要在取得访问权之前完成基本内容，并确认已阅读政策。调岗时按新岗位补训。之后定期更新，例如支付卡行业标准（PCI DSS）要求至少每 12 个月一次。威胁有变化时要及时补充。\n\nAI 能模仿高管的声音和视频，所以“听得出是老板”已不足以批准付款，要用已登记的号码回拨。员工使用公共 AI 工具时，也要知道哪些数据不能输入。\n\n分工要写清楚。高级管理层提供支持和资源，安全部门负责内容，人力资源部门安排入职培训并保存记录，部门主管督促下属完成。\n\n规定太难执行，员工就会绕开。例如发送加密文件要做十个步骤，大家便改用个人邮箱。这时应简化工具和流程，重复讲课解决不了。\n\n### 钓鱼演练怎样解读\n**钓鱼演练**是经管理层批准，向员工发送模拟的诈骗邮件，看谁会点击、谁会报告。物流公司做了两次。\n\n| 指标 | 第一次 | 第二次 |\n|---|---|---|\n| 发出邮件 | 800 封 | 800 封 |\n| 点击链接 | 120 人（15%） | 64 人（8%） |\n| 报告可疑 | 200 人（25%） | 360 人（45%） |\n| 首次报告用时 | 40 分钟 | 6 分钟 |\n\n点击率由 15% 降到 8%，要先确认两封邮件的难度相近，才能算进步。报告率和首次报告用时同样重要。只要有一人及早报告，安全团队就能从其他邮箱删除同一封邮件。\n\n点击的员工应马上得到提示和简短练习。公开点名会让人害怕，真的出错时反而隐瞒。有人反复点击，就由主管辅导，必要时收紧其访问权限。\n\n### 审计师怎样检查\n1. 看计划是否依据风险制定，有没有管理层支持和预算。\n2. 用人事名单和外包人员名单核对培训记录，找出遗漏的人。\n3. 抽查高风险岗位的内容，看是否贴合实际工作。\n4. 比较一段时间的报告率、违规次数和由人为失误引起的事件。\n5. 查看结果有没有用来修改内容或加强控制。\n\n> 完成率 100% 只说明人人参加过，测验合格只说明当时记得。员工报告的可疑情况增加，也可能是更愿意报告，不要直接当成安全变差。",
+  "contentEn": "### Why build security awareness\nAn accountant at a logistics company with 800 staff receives an email in which a “supplier” says its bank account has changed and asks for prompt payment to the new one. The email carries no virus, so no security software raises an alert. The accountant is suspicious, calls the phone number already on file, learns that it is a scam and reports it to the security team. That is how the loss was avoided.\n\nThe purpose of a **security awareness program** is to change behavior, so that staff recognize risks and know what to do and whom to tell. It reduces human error but does not replace other controls. A bank account change still needs two people, and logins still need multi-factor authentication.\n\n### Awareness, training and education\n| Level | Purpose | Audience | Example |\n|---|---|---|---|\n| **Awareness** | Notice a risk and know where to report it | Everyone | Short videos, posters, login reminders |\n| **Training** | Learn how to do what the role requires | Specific roles | Accountants practice verifying account changes |\n| **Education** | Understand principles and judge independently | Security professionals | Professional courses and certifications |\n\n### Design around risk and roles\nDesign starts with risk. Review past incidents, exercise results and risk assessments to find the behavior that most needs to change, and then plan content by role.\n\n- **All staff**: recognize suspicious emails and calls, protect passwords and report anything unusual.\n- **Finance**: verify payment changes and guard against orders from fake executives.\n- **System administrators**: use an ordinary account for daily work and the privileged account only for administration.\n- **Developers**: write secure code and keep keys out of it.\n- **Management and the board**: know that they are frequent targets, and set the example.\n- **Contractors**: meet the same requirements, based on the systems and data they can reach.\n\nNew hires should complete the basics and acknowledge the policies before they receive access. People who change jobs need training for the new role. Refresh the content regularly after that. The payment card standard (PCI DSS), for example, calls for training at least every 12 months. Add to it promptly when threats change.\n\nAI can imitate an executive's voice and video, so recognizing the boss's voice is no longer enough to approve a payment. Call back on a number already on file. Staff who use public AI tools also need to know which data must not be entered.\n\nResponsibilities should be clear. Senior management provides support and resources, the security team owns the content, human resources arranges onboarding and keeps records, and department heads see that their people complete it.\n\nWhen a rule is too hard to follow, people work around it. If sending an encrypted file takes ten steps, they will switch to personal email. The answer is a simpler tool or process, not another lecture.\n\n### Reading a phishing exercise\nIn a **phishing exercise**, staff are sent simulated scam emails, with management's approval, to see who clicks and who reports. The logistics company ran two.\n\n| Measure | First | Second |\n|---|---|---|\n| Emails sent | 800 | 800 |\n| Clicked the link | 120 people (15%) | 64 people (8%) |\n| Reported it | 200 people (25%) | 360 people (45%) |\n| Time to first report | 40 minutes | 6 minutes |\n\nThe click rate fell from 15% to 8%, but that counts as progress only if the two emails were about equally hard to spot. The report rate and the time to the first report matter just as much. One early report lets the security team remove the same email from every other mailbox.\n\nPeople who click should get a tip and a short exercise at once. Naming them in public creates fear, and they may then hide a real mistake. Someone who clicks repeatedly should be coached by a manager and, if necessary, given narrower access.\n\n### What the auditor checks\n1. See whether the program is based on risk and has management support and a budget.\n2. Compare training records with the personnel and contractor lists to find people who were missed.\n3. Sample the content for high-risk roles and see whether it fits the actual work.\n4. Compare the report rate, policy violations and incidents caused by human error over time.\n5. See whether results were used to revise the content or strengthen controls.\n\n> A completion rate of 100% shows only that everyone took part, and a passed quiz shows only that they remembered at the time. More reports of suspicious activity may mean that staff are more willing to speak up, so do not read the increase as weaker security.",
+  "keyPoints": [
+   {
+    "zh": "意识让人注意风险，培训教会岗位做法，教育培养专业判断。",
+    "en": "Awareness makes people notice risk, training teaches the skills of a role, and education develops professional judgment."
+   },
+   {
+    "zh": "内容从风险出发，按岗位区分，外包人员和管理层也要包括在内。",
+    "en": "Content starts from risk and differs by role. Contractors and management are included."
+   },
+   {
+    "zh": "新员工先完成基本培训，再取得系统访问权。",
+    "en": "New hires complete basic training before they receive system access."
+   },
+   {
+    "zh": "演练结果要同时看点击率、报告率和首次报告用时，难度相近才能比较。",
+    "en": "Read the click rate, report rate and time to first report together, and compare only exercises of similar difficulty."
+   },
+   {
+    "zh": "完成率证明参加，行为和事件数据才能证明效果。",
+    "en": "Completion proves attendance. Behavior and incident data prove results."
+   },
+   {
+    "zh": "培训不能弥补缺失的流程或技术控制，例如一人就能改账并付款。",
+    "en": "Training cannot make up for a missing process or technical control, such as one person being able to change an account and pay."
+   }
+  ],
+  "examTips": [
+   "问计划是否有效的最佳证据，选行为变化，例如报告率上升、同类失误减少。完成率和签到表只证明参加。",
+   "问设计计划首先做什么，选找出风险和各岗位的需要。选购课件平台、制作海报都在后面。",
+   "报告的可疑事件突然增加，先查原因。它常常说明员工更愿意报告，不能马上断定攻击变多。",
+   "情境里的流程允许一人完成高风险操作时，优先选职责分离或核实程序，再培训只能作为补充。"
+  ],
+  "examTipsEn": [
+   "For the best evidence that a program works, choose changed behavior, such as more reports or fewer repeated mistakes. Completion rates and sign-in sheets prove only attendance.",
+   "For the first step in designing a program, choose identifying the risks and the needs of each role. Buying a course platform or making posters comes later.",
+   "If reports of suspicious events suddenly rise, find out why first. It often means staff are more willing to report, so do not conclude at once that attacks have increased.",
+   "When a process lets one person complete a high-risk action, prefer segregation of duties or a verification step. More training is only a supplement."
+  ],
+  "mnemonic": "海报提醒大家“小心假邮件”，是意识。会计亲手练一遍回拨核实，是培训。分析员读课程弄懂骗局原理，是教育。",
+  "mnemonicEn": "A poster that says “watch out for fake emails” is awareness. An accountant practicing the call-back is training. An analyst studying how scams work is education."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Security awareness",
+   "frontZh": "安全意识",
+   "backZh": "让全体人员注意到安全风险，知道基本做法和报告渠道。重点是引起注意和改变习惯。",
+   "backEn": "Making everyone notice security risks and know the basic response and where to report. The aim is attention and habit."
+  },
+  {
+   "frontEn": "Role-based training",
+   "frontZh": "岗位培训",
+   "backZh": "按岗位面对的风险和职责教授具体做法，例如财务核实改账、开发人员学习安全编码。",
+   "backEn": "Teaching specific skills according to the risks and duties of a role, such as verifying account changes in finance or secure coding for developers."
+  },
+  {
+   "frontEn": "Phishing exercise",
+   "frontZh": "钓鱼演练",
+   "backZh": "经管理层批准，向员工发送模拟诈骗邮件，观察点击和报告情况，用来改进培训和控制。",
+   "backEn": "Sending simulated scam emails with management approval to observe clicks and reports, and using the results to improve training and controls."
+  },
+  {
+   "frontEn": "Report rate",
+   "frontZh": "报告率",
+   "backZh": "收到可疑邮件的人中，主动向安全团队报告的比例。它反映员工会不会采取正确行动。",
+   "backEn": "The share of recipients who report a suspicious email to the security team. It shows whether people take the right action."
+  },
+  {
+   "frontEn": "Time to first report",
+   "frontZh": "首次报告用时",
+   "backZh": "从邮件发出到第一名员工报告所经过的时间。越短，安全团队越能及早删除其他邮箱里的同一封邮件。",
+   "backEn": "The time from sending an email to the first report. The shorter it is, the sooner the security team can remove the email from other mailboxes."
+  },
+  {
+   "frontEn": "Call-back verification",
+   "frontZh": "回拨核实",
+   "backZh": "收到改账或付款指令后，用已登记的电话号码联系对方确认，不使用来信提供的号码。",
+   "backEn": "Confirming an account change or payment order by calling a number already on file, not one given in the message."
+  }
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "id": "4A1",
+ "objectives": [
+  {
+   "en": "Identify the hardware and software layers a transaction passes through",
+   "zh": "识别一笔业务经过的硬件和软件层",
+   "tip": "先画出业务从终端到存储经过的组件，再逐层看由谁管理。能操作下层的人，可以绕过上层应用里的控制。",
+   "tipEn": "Trace the transaction from the user’s device to storage and see who manages each layer. Anyone with access to a lower layer can get around controls in the application above it."
+  },
+  {
+   "en": "Explain what the parts of a server do",
+   "zh": "说明服务器各部分的作用",
+   "tip": "内存断电后清空，存储设备断电后仍保留数据。固件最先运行，操作系统管理资源和账户，应用处理业务，三者都要更新。",
+   "tipEn": "Memory is empty after a power loss, and storage keeps its data. Firmware runs first, the operating system manages resources and accounts, and applications handle the business. All three need updates."
+  },
+  {
+   "en": "Explain what network devices and services do",
+   "zh": "说明网络设备和网络服务的作用",
+   "tip": "交换机连接同一网络内的设备，路由器连接不同网络，防火墙按规则放行。DNS 查地址，DHCP 分配地址。",
+   "tipEn": "A switch connects devices within a network, a router connects different networks, and a firewall allows traffic by rule. DNS looks up addresses. DHCP hands them out."
+  },
+  {
+   "en": "Evaluate system parameters and the use of utility programs",
+   "zh": "评价系统参数和实用程序的使用",
+   "tip": "要知道系统实际怎样运行，就读取配置参数，再与安全基线比较。能绕过应用的实用程序要限制使用、事先批准并留下日志。",
+   "tipEn": "To learn how a system really behaves, read its configuration parameters and compare them with the security baseline. Restrict utilities that bypass the application, approve their use in advance and log it."
+  },
+  {
+   "en": "Evaluate hardware maintenance and error monitoring",
+   "zh": "评价硬件维护和错误监控",
+   "tip": "用实际维护记录对照厂商建议的周期，再看硬件错误报告有没有重复出现却无人跟进的问题。",
+   "tipEn": "Compare actual maintenance records with the vendor’s recommended schedule, then look in the hardware error reports for repeated problems that no one followed up."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "内存还是存储",
+   "en": "Memory or storage",
+   "caseZh": "收银机突然断电，未保存的订单丢失，因为数据还在内存里。报废的复印机断电已久，硬盘里仍有扫描过的合同，因为存储设备断电后保留数据。",
+   "caseEn": "A cash register loses power and an unsaved order disappears because it was still in memory. A discarded copier has been unplugged for months, yet its drive still holds scanned contracts because storage keeps data without power.",
+   "refs": [
+    "SANITIZE"
+   ]
+  },
+  {
+   "zh": "经应用处理还是用实用程序",
+   "en": "Through the application or by utility program",
+   "caseZh": "员工在订单系统里改数量，系统会校验并留下记录。运维人员用磁盘编辑工具直接修改订单文件，既没有校验，应用也没有记录。后一种做法只应用于紧急修复，并要事先批准、留下日志。",
+   "caseEn": "When an employee changes a quantity in the order system, the system validates and records it. When an operator edits the order file directly with a disk editing tool, nothing is validated and the application keeps no record. The second route is only for emergency repair and needs prior approval and logging.",
+   "refs": [
+    "ISO27001",
+    "COBIT"
+   ]
+  },
+  {
+   "zh": "看参数还是看政策",
+   "en": "System parameters or written policy",
+   "caseZh": "政策规定密码至少十二位。审计师读取服务器的参数，发现最短长度设为八位。政策说明公司的要求，参数说明系统实际执行什么，结论应以参数为准。",
+   "caseEn": "Policy requires passwords of at least twelve characters. The auditor reads the server’s parameters and finds the minimum set to eight. The policy shows what the company wants, and the parameter shows what the system enforces. The conclusion rests on the parameter.",
+   "refs": [
+    "ITAF1205",
+    "ISO27001"
+   ]
+  },
+  {
+   "zh": "交换机、路由器还是防火墙",
+   "en": "Switch, router or firewall",
+   "caseZh": "同一楼层的电脑互相传文件，经过交换机。分公司访问总部网络，要经过路由器选路。只允许财务电脑连接付款服务器，由防火墙规则执行。",
+   "caseEn": "Computers on one floor exchange files through a switch. A branch reaches the head office network through a router. A rule that lets only finance computers connect to the payment server is enforced by a firewall.",
+   "refs": [
+    "NIST_CSF"
+   ]
+  },
+  {
+   "zh": "DNS 还是 DHCP",
+   "en": "DNS or DHCP",
+   "caseZh": "输入网址打不开，直接输入 IP 地址却能打开，问题多半在 DNS。新电脑接上网线后没有地址，问题多半在 DHCP。",
+   "caseEn": "If a site fails to open by name but opens by IP address, the problem is probably DNS. If a new computer is plugged in and gets no address, the problem is probably DHCP.",
+   "refs": [
+    "NIST_CSF"
+   ]
+  },
+  {
+   "zh": "预防性维护还是故障监控",
+   "en": "Preventive maintenance or error monitoring",
+   "caseZh": "厂商建议每季度清洁和检查一次磁带库，按期完成属于预防性维护。磁盘错误报告连续三周记录同一硬盘读取失败，应立即跟进，这是故障监控的作用。",
+   "caseEn": "The vendor recommends servicing the tape library every quarter, and doing so on schedule is preventive maintenance. When the disk error report shows read failures on the same drive for three weeks, prompt follow-up is needed. That is what error monitoring is for.",
+   "refs": [
+    "COBIT",
+    "ITSM"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "COBIT 2019 DSS01（运营管理）· ISO/IEC 27001:2022 附录 A 8.18（特权实用程序的使用）",
+  "content": "### 跟着一笔订单走一遍\n顾客在手机上打开网店，按下“提交订单”。这个请求会依次经过下面的组件，每一个都可能出错，也都要有人管理。\n\n| 组件 | 做什么 | 出问题时的表现 |\n|---|---|---|\n| **域名系统**（DNS） | 把网址翻译成服务器的 IP 地址 | 网址打不开，服务器其实正常 |\n| **路由器**（Router） | 在不同网络之间转送数据 | 整个机房或分店连不上外面 |\n| **防火墙**（Firewall） | 按规则放行或拦截流量 | 正常业务被拦，或不该开放的入口开着 |\n| **Web 服务器** | 接收浏览器的请求，返回网页 | 页面报错 |\n| **应用服务器** | 执行业务规则，例如计算折扣 | 页面能开，价格算错 |\n| **数据库服务器** | 保存和查询订单 | 订单查不到或写不进去 |\n| **存储设备** | 长期保存数据和文件 | 空间写满，业务停顿 |\n\n### 一台服务器分几层\n- **硬件**：处理器（CPU）负责运算。内存（RAM）存放正在处理的数据，断电就消失。硬盘等存储设备断电后仍保留数据。图形处理器（GPU）能同时做大量相似的运算，AI 模型常靠它训练和运行。\n- **固件**（Firmware）：写在设备里的基础程序，开机时最先运行。它也会有漏洞，需要更新。\n- **操作系统**（Operating system）：分配处理器和内存，管理文件、账户和日志。它的核心部分叫内核。\n- **应用系统**：处理订单、库存等业务，通常借助数据库保存数据。\n\n多台服务器可以共用存储。**网络附加存储**（NAS）像一个共享文件夹。**存储区域网络**（SAN）用专用的高速网络，让每台服务器像使用本地硬盘一样使用它。共用存储便于管理，一旦损坏，影响的系统也更多。\n\n下层可以绕过上层。网店规定退款要经理批准，但拥有操作系统管理员权限的人能直接修改底层文件，应用里的批准就管不到。所以评价一个应用时，还要看它下面几层由谁管理。\n\n### 一台机器当几台用\n**虚拟机**（Virtual machine）是用软件模拟出来的服务器。虚拟机管理程序（Hypervisor）把一台物理服务器分成多台，每台有自己的操作系统。**容器**（Container）只打包应用和它需要的文件，与其他容器共用主机的内核，所以更轻、启动更快。云服务商按用量出租的，主要就是这些资源。\n\n**边缘计算**（Edge computing）把一部分处理放在靠近数据来源的地方，例如在门店的小型服务器上分析摄像头画面。这样反应快，也少占网络。代价是设备分散在各处，更难保管、更新和监控。\n\n### 网络怎样把数据送到\n网络设备有两种地址。**MAC 地址**属于网络接口，用来在本地传送。**IP 地址**由所在网络分配，用来跨网络寻找目标。**交换机**（Switch）按 MAC 地址把数据送到同一局域网（LAN）内的设备。路由器按 IP 地址选路，把局域网与分店或互联网连接起来。跨地区的网络叫广域网（WAN）。\n\n新设备接入时，**DHCP** 服务自动分给它一个 IP 地址。DHCP 本身不核实对方是谁，陌生电脑插上会议室的网口也可能取得地址，所以还要有网络接入控制，先核实设备再放行。\n\n**OSI 模型**把网络通信分成七层，用来说明各部分的分工。第一层是线路和信号。交换机主要在第二层工作，看 MAC 地址。路由器在第三层工作，看 IP 地址。网页和邮件属于第七层，也就是应用层。排查故障时可以由下往上判断：线路通不通，地址对不对，应用有没有回应。互联网实际使用的是 **TCP/IP** 协议，分层的道理相同。\n\n> 网络图可能已经过时。要用扫描结果或设备配置与它核对。图上没有的设备，往往也没有人打补丁。\n\n### 审计师查什么\n1. **组件是否清楚**：核对网络图、资产清单与实际环境，确认每个组件都有负责人。\n2. **系统参数**：直接读取操作系统配置，例如密码规则、日志开关和默认账户，再与安全基线（公司规定的标准设置）比较。政策说明应该怎样，参数说明实际怎样。\n3. **实用程序**（Utility program）：有些工具能直接修改文件或数据，不经过应用的校验。应限制使用人，事先批准，留下日志，并由其他人复核。\n4. **硬件维护**：用维护记录对照厂商建议的周期，看有没有漏做，有没有安排在业务高峰。\n5. **硬件错误报告**：看内存、硬盘的错误有没有反复出现。反复出现的小错误常是设备将要损坏的先兆。",
+  "contentEn": "### Follow one order\nA customer opens an online store on a phone and taps Place Order. The request passes through the components below in turn. Any of them can fail, and each needs someone in charge.\n\n| Component | What it does | What a failure looks like |\n|---|---|---|\n| **Domain Name System (DNS)** | Translates a web address into the server’s IP address | The site will not open by name although the server is fine |\n| **Router** | Passes data between different networks | A whole data center or store cannot reach the outside |\n| **Firewall** | Allows or blocks traffic by rule | Valid business is blocked, or an entry point is open that should not be |\n| **Web server** | Receives requests and returns pages | The page shows an error |\n| **Application server** | Runs business rules such as calculating discounts | The page opens but the price is wrong |\n| **Database server** | Stores and looks up orders | Orders cannot be found or saved |\n| **Storage device** | Keeps data and files for the long term | Space runs out and business stops |\n\n### The layers of a server\n- **Hardware**: The processor (CPU) does the calculations. Memory (RAM) holds data being worked on and loses it when power is cut. Storage such as a hard drive keeps data without power. A graphics processing unit (GPU) performs many similar calculations at once, which is why AI models are often trained and run on GPUs.\n- **Firmware**: This is basic software written into the device, and it runs first at startup. It can have vulnerabilities and needs updates too.\n- **Operating system**: It allocates processor time and memory and manages files, accounts and logs. Its core is called the kernel.\n- **Application**: It handles business such as orders and inventory and usually relies on a database to store data.\n\nSeveral servers can share storage. **Network-attached storage (NAS)** works like a shared folder. A **storage area network (SAN)** uses a dedicated high-speed network so that each server can use the storage as if it were a local drive. Shared storage is easier to manage, but a failure affects more systems.\n\nA lower layer can bypass the one above it. The store requires a manager to approve refunds, but someone with administrator rights to the operating system can change the underlying files directly, and the approval in the application never comes into play. When evaluating an application, also find out who manages the layers beneath it.\n\n### One machine doing the work of several\nA **virtual machine** is a server simulated in software. A hypervisor divides one physical server into several, each with its own operating system. A **container** packages only an application and the files it needs and shares the host’s kernel with other containers, so it is lighter and starts faster. These are the main resources that cloud providers rent out by usage.\n\n**Edge computing** puts some of the processing close to where data is produced, such as a small server in a store that analyzes camera images. It responds quickly and uses less network capacity. The cost is that devices are spread out and harder to secure, update and monitor.\n\n### How a network delivers data\nNetwork devices have two kinds of addresses. A **MAC address** belongs to the network interface and is used for local delivery. An **IP address** is assigned by the network the device is on and is used to find a destination across networks. A **switch** uses MAC addresses to deliver data to devices on the same local area network (LAN). A router uses IP addresses to choose a path and connects the LAN to other stores or the internet. A network that spans regions is a wide area network (WAN).\n\nWhen a new device connects, the **DHCP** service automatically gives it an IP address. DHCP by itself does not verify who is asking, so an unknown laptop plugged into a meeting room port may get an address too. That is why network access control is also needed to verify a device before letting it in.\n\nThe **OSI model** divides network communication into seven layers to show which part does what. Layer 1 is the line and the signal. Switches work mainly at layer 2 and look at MAC addresses. Routers work at layer 3 and look at IP addresses. Web pages and email belong to layer 7, the application layer. When troubleshooting, work from the bottom up: whether the line is up, whether the address is right, and whether the application responds. The internet actually runs on the **TCP/IP** protocols, which follow the same idea of layers.\n\n> A network diagram may be out of date. Check it against scan results or device configurations. A device missing from the diagram is often one that nobody patches.\n\n### What the auditor checks\n1. **Known components**: Compare network diagrams and the asset inventory with the real environment, and confirm that every component has an owner.\n2. **System parameters**: Read the operating system’s configuration directly, including password rules, logging settings and default accounts, and compare it with the security baseline, the company’s standard settings. Policy says how things should be. Parameters show how they are.\n3. **Utility programs**: Some tools can change files or data directly without the application’s validation. Limit who can use them, require prior approval, log each use and have someone else review the log.\n4. **Hardware maintenance**: Compare maintenance records with the vendor’s recommended schedule. Look for missed work and for work scheduled during peak business hours.\n5. **Hardware error reports**: See whether memory or disk errors keep recurring. Small repeated errors are often an early sign that a device is about to fail.",
+  "keyPoints": [
+   {
+    "zh": "内存断电后数据消失，存储设备断电后数据仍在。",
+    "en": "Memory loses its data when power is cut. Storage keeps it."
+   },
+   {
+    "zh": "操作系统权限和实用程序可以绕过应用控制，评价应用时要一起看。",
+    "en": "Operating system rights and utility programs can bypass application controls, so evaluate them together with the application."
+   },
+   {
+    "zh": "虚拟机各有操作系统，容器共用主机内核。",
+    "en": "Virtual machines each have an operating system. Containers share the host’s kernel."
+   },
+   {
+    "zh": "交换机在同一网络内传送，路由器连接不同网络，防火墙按规则放行。",
+    "en": "Switches deliver within a network, routers connect networks and firewalls allow traffic by rule."
+   },
+   {
+    "zh": "系统参数显示控制的实际设置，比政策文件更能说明系统怎样运行。",
+    "en": "System parameters show the actual control settings and say more about how a system runs than policy documents do."
+   },
+   {
+    "zh": "维护记录要与厂商建议的周期比较，反复出现的硬件错误要跟进。",
+    "en": "Compare maintenance records with the vendor’s schedule, and follow up recurring hardware errors."
+   }
+  ],
+  "examTips": [
+   "要确认操作系统的安全设置，最好的证据是直接取得的系统参数。访谈管理员和阅读政策都较弱。",
+   "看到能直接改数据的实用程序，主要风险是绕过应用控制且不留痕迹。答案通常是限制使用并记录和复核。",
+   "问硬件维护是否充分，选“把维护记录与厂商计划比较”，不要选“询问用户有没有故障”。",
+   "会议室网口能自动取得 IP 地址，方便来自 DHCP，风险来自缺少接入控制。关闭 DHCP 不等于验证身份。"
+  ],
+  "examTipsEn": [
+   "The best evidence of operating system security settings is the system parameters obtained directly. Interviews with administrators and written policies are weaker.",
+   "When a utility can change data directly, the main risk is that it bypasses application controls without a trace. The answer is usually to restrict its use and to log and review it.",
+   "If asked whether hardware maintenance is adequate, choose comparing maintenance records with the vendor’s schedule, not asking users about failures.",
+   "When a meeting room port hands out an IP address, DHCP provides the convenience and missing access control creates the risk. Turning off DHCP does not verify anyone’s identity."
+  ],
+  "mnemonic": "找楼里的同事走交换机，去别的城市走路由器，进门查证件的是防火墙。问地址找 DNS，领地址找 DHCP。",
+  "mnemonicEn": "A switch reaches a colleague in the same building, a router reaches another city, and a firewall checks passes at the door. Ask DNS for an address. Get your own from DHCP."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Operating system",
+   "frontZh": "操作系统",
+   "backZh": "管理处理器、内存、文件、账户和日志，并为应用系统提供运行环境的软件。",
+   "backEn": "Software that manages the processor, memory, files, accounts and logs and provides the environment in which applications run."
+  },
+  {
+   "frontEn": "Firmware",
+   "frontZh": "固件",
+   "backZh": "写在硬件设备里的基础程序，开机时最先运行，也需要更新。",
+   "backEn": "Basic software written into a hardware device. It runs first at startup and also needs updates."
+  },
+  {
+   "frontEn": "Hypervisor",
+   "frontZh": "虚拟机管理程序",
+   "backZh": "把一台物理服务器分成多台虚拟机，并为它们分配资源的软件。",
+   "backEn": "Software that divides one physical server into several virtual machines and allocates resources to them."
+  },
+  {
+   "frontEn": "OSI model",
+   "frontZh": "OSI 模型",
+   "backZh": "把网络通信分成七层的参考模型，用来说明各层分工和定位故障。",
+   "backEn": "A reference model that divides network communication into seven layers, used to explain what each part does and to locate faults."
+  },
+  {
+   "frontEn": "Router and switch",
+   "frontZh": "路由器与交换机",
+   "backZh": "交换机按 MAC 地址在同一局域网内传送数据。路由器按 IP 地址在不同网络之间选路。",
+   "backEn": "A switch uses MAC addresses to deliver data within a local network. A router uses IP addresses to choose paths between networks."
+  },
+  {
+   "frontEn": "Utility program",
+   "frontZh": "实用程序",
+   "backZh": "用于维护文件、数据或系统的工具。部分工具可绕过应用控制，使用时要批准并留下日志。",
+   "backEn": "A tool for maintaining files, data or systems. Some can bypass application controls, so their use must be approved and logged."
+  },
+  {
+   "frontEn": "Preventive maintenance",
+   "frontZh": "预防性维护",
+   "backZh": "在故障发生前按计划检查、清洁或更换部件，以降低停机的可能。",
+   "backEn": "Inspecting, cleaning or replacing parts on a schedule before they fail, to reduce the chance of downtime."
+  }
+ ]
+}

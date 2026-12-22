@@ -1,16 +1,16 @@
-<!-- CIA study app icon (source of icon-512.png, icon-192.png and apple-touch-icon.png).
+<!-- CISA study app icon (source of icon-512.png, icon-192.png and apple-touch-icon.png).
      Letters are Inter Display ExtraBold outlines (SIL Open Font License 1.1) converted to paths,
-     so no font is needed to render it. Gold bars stand for the three exam parts.
-     Keep the lettering and bars inside a circle of radius 205 around the centre so that Android
-     maskable cropping never clips them. Regenerate the PNGs with: node scripts/make-icons.cjs -->
+     so no font is needed to render it. The five gold bars stand for the five exam domains.
+     Everything stays inside a circle of radius 205 around the centre, which Android maskable
+     cropping never clips. Regenerate the PNGs with: node scripts/make-icons.cjs -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
 <defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f9486"/><stop offset="1" stop-color="#054a45"/></linearGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a6fd0"/><stop offset="1" stop-color="#13295e"/></linearGradient>
 <radialGradient id="glow" cx="0.28" cy="0.2" r="0.75"><stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
-<filter id="lift" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#00302c" flood-opacity="0.38"/></filter>
+<filter id="lift" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#0a1838" flood-opacity="0.38"/></filter>
 </defs>
 <rect width="512" height="512" fill="url(#bg)"/>
 <rect width="512" height="512" fill="url(#glow)"/>
-<g filter="url(#lift)" transform="translate(80.43 304.00)"><path d="M75.25 2.35C110.92 2.35 136.79 -19.5 141.2 -53.01H105.73C102.59 -37.53 91.52 -28.42 75.84 -28.42C53.3 -28.42 40.57 -45.17 40.57 -72.9C40.57 -100.73 53.4 -117.58 75.84 -117.58C91.52 -117.58 102.69 -108.37 105.63 -92.79H141.2C136.89 -126.3 110.92 -148.35 75.25 -148.35C35.18 -148.35 5.1 -120.62 5.1 -72.9C5.1 -25.57 35.18 2.35 75.25 2.35Z" fill="#ffffff"/><path d="M189.88 -146H154.6V0H189.88Z" fill="#ffffff"/><path d="M198.97 0H237.29L246.2 -28.12H298.04L306.66 0H346.05L295.59 -146H249.14ZM255.02 -55.66 257.67 -64.18C262.76 -80.45 267.47 -96.42 272.46 -114.35C277.36 -96.42 282.07 -80.45 286.87 -64.18L289.51 -55.66Z" fill="#ffffff"/></g>
-<rect x="85.5" y="338.0" width="103.0" height="18" rx="9" fill="#f4c24f"/><rect x="204.5" y="338.0" width="103.0" height="18" rx="9" fill="#f4c24f"/><rect x="323.5" y="338.0" width="103.0" height="18" rx="9" fill="#f4c24f"/>
+<g filter="url(#lift)" transform="translate(78.79 292)" fill="#ffffff"><path d="M56.25 1.76Q41.24 1.76 29.41 -4.94Q17.58 -11.65 10.69 -24.24Q3.81 -36.84 3.81 -54.49Q3.81 -72.29 10.69 -84.92Q17.58 -97.56 29.41 -104.22Q41.24 -110.89 56.25 -110.89Q69.58 -110.89 80.13 -105.73Q90.67 -100.56 97.3 -91.22Q103.93 -81.88 105.54 -69.36H78.96Q77.27 -78.15 71.37 -83.02Q65.48 -87.89 56.69 -87.89Q44.09 -87.89 37.21 -78.99Q30.32 -70.09 30.32 -54.49Q30.32 -38.96 37.17 -30.1Q44.02 -21.24 56.69 -21.24Q65.48 -21.24 71.37 -26.07Q77.27 -30.91 79.03 -39.62H105.54Q103.86 -27.1 97.23 -17.8Q90.6 -8.5 80.09 -3.37Q69.58 1.76 56.25 1.76Z"/><path d="M141.03 -109.13V0H114.66V-109.13Z"/><path d="M197.02 1.76Q175.2 1.76 163.33 -8.09Q151.47 -17.94 151.47 -36.04H176.59Q176.88 -28.2 182.34 -23.8Q187.8 -19.41 197.24 -19.41Q205.59 -19.41 210.68 -22.67Q215.77 -25.93 215.77 -31.27Q215.77 -35.89 211.34 -38.82Q206.91 -41.75 197.02 -43.8L185.82 -46.07Q153.59 -52.66 153.59 -76.9Q153.59 -87.01 158.98 -94.67Q164.36 -102.32 174.03 -106.6Q183.69 -110.89 196.51 -110.89Q216.14 -110.89 227.49 -101.4Q238.85 -91.92 239.36 -75.15H214.97Q214.38 -81.88 209.55 -85.8Q204.71 -89.72 196.88 -89.72Q189.41 -89.72 184.68 -86.5Q179.96 -83.28 179.96 -78.15Q179.96 -73.68 184.1 -70.97Q188.24 -68.26 197.61 -66.36L207.21 -64.45Q225.37 -60.86 233.61 -53.36Q241.85 -45.85 241.85 -33.18Q241.85 -16.7 229.98 -7.47Q218.12 1.76 197.02 1.76Z"/><path d="M245.62 0 283.12 -109.13H317.84L355.56 0H326.12L319.67 -21.02H280.92L274.26 0ZM287.52 -41.6H313.3L311.32 -47.97Q308.61 -57.13 305.94 -66.28Q303.26 -75.44 300.55 -85.47Q297.77 -75.44 295.06 -66.28Q292.35 -57.13 289.49 -47.97Z"/></g>
+<rect x="106.0" y="332" width="52" height="17" rx="8.5" fill="#ffd166"/><rect x="168.0" y="332" width="52" height="17" rx="8.5" fill="#ffd166"/><rect x="230.0" y="332" width="52" height="17" rx="8.5" fill="#ffd166"/><rect x="292.0" y="332" width="52" height="17" rx="8.5" fill="#ffd166"/><rect x="354.0" y="332" width="52" height="17" rx="8.5" fill="#ffd166"/>
 </svg>

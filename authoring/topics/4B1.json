@@ -1,0 +1,186 @@
+{
+ "id": "4B1",
+ "objectives": [
+  {
+   "en": "Explain the purpose and steps of a business impact analysis",
+   "zh": "说明业务影响分析的目的与步骤",
+   "tip": "业务影响分析先假定业务已经停下来，再看损失怎样随时间增加。它是制定恢复策略和各项计划的依据，要先做。",
+   "tipEn": "A business impact analysis assumes that a process has already stopped and looks at how the damage grows over time. Recovery strategy and plans are built on it, so it comes first."
+  },
+  {
+   "en": "Set and check MTD, RTO and RPO",
+   "zh": "确定并核对 MTD、RTO 与 RPO",
+   "tip": "RTO 从中断时刻往后算，管多久恢复。RPO 从中断时刻往回算，管最多丢多久的数据。RTO 加上补录和核对的时间，不能超过 MTD。",
+   "tipEn": "RTO counts forward from the interruption and limits recovery time. RPO counts backward and limits data loss. RTO plus the time to re-enter and check data must not exceed the MTD."
+  },
+  {
+   "en": "Rank processes and trace their dependencies",
+   "zh": "为业务流程排序并查清依赖关系",
+   "tip": "按业务影响排定恢复次序，再查每个流程依赖什么。被依赖的系统要先恢复，它的 RTO 不能比依赖它的流程更长。",
+   "tipEn": "Rank processes by business impact and then find out what each one depends on. A system that others depend on must come back first, so its RTO cannot be longer than theirs."
+  },
+  {
+   "en": "Weigh the cost of downtime against the cost of recovery",
+   "zh": "比较停机损失与恢复成本",
+   "tip": "恢复越快，投入越高。先排除不能满足 MTD 的方案，再选停机损失与恢复成本合计较低的方案。",
+   "tipEn": "Faster recovery costs more. Rule out options that cannot meet the MTD, then choose one with a low total of downtime loss and recovery cost."
+  },
+  {
+   "en": "Evaluate whether a BIA is reliable, approved and current",
+   "zh": "评价业务影响分析是否可靠、获批并保持更新",
+   "tip": "影响由业务负责人提供，IT 说明系统依赖和恢复能力，高级管理层协调并批准。业务或系统有重大变化时要更新。",
+   "tipEn": "Business owners supply the impact, IT explains dependencies and recovery capability, and senior management reconciles and approves. Update the analysis after major changes to the business or its systems."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "业务影响分析还是风险评估",
+   "en": "Business impact analysis or risk assessment",
+   "caseZh": "工作组估计洪水每十年发生一次，并检查机房的防水措施，这是风险评估。工作组计算派单停顿 4 小时和 8 小时各损失多少，不问停顿原因，这是业务影响分析。",
+   "caseEn": "Estimating that a flood occurs once in ten years and checking flood protection is risk assessment. Calculating what is lost when dispatch stops for four or eight hours, whatever the reason, is business impact analysis.",
+   "refs": [
+    "ISO22301",
+    "NIST_CP"
+   ]
+  },
+  {
+   "zh": "限制恢复时间，还是限制数据丢失",
+   "en": "Limiting recovery time or data loss",
+   "caseZh": "系统 16:00 故障，21:00 恢复，用了 5 小时，要与 RTO 比较。最近一次备份在 02:00，丢失 14 小时的数据，要与 RPO 比较。",
+   "caseEn": "A system fails at 16:00 and is restored at 21:00. Those five hours are compared with the RTO. The latest backup was at 02:00, so 14 hours of data are lost, and that is compared with the RPO.",
+   "refs": [
+    "NIST_CP",
+    "ISO22301"
+   ]
+  },
+  {
+   "zh": "业务的极限，还是恢复的目标",
+   "en": "Business limit or recovery target",
+   "caseZh": "业务最多能停 8 小时，这是 MTD。IT 把 RTO 也定为 8 小时，看似吻合，但系统恢复后还要两小时补录订单，业务实际停 10 小时，已经超过极限。",
+   "caseEn": "The business can stop for at most eight hours, which is the MTD. IT also sets the RTO at eight hours. That seems to fit, but two more hours are needed to re-enter orders, so the business is down for ten hours and the limit is broken.",
+   "refs": [
+    "NIST_CP",
+    "ISO22301"
+   ]
+  },
+  {
+   "zh": "谁提供影响，谁最后决定",
+   "en": "Who supplies the impact and who decides",
+   "caseZh": "每个部门都把自己的系统列为最高级。IT 不应自行排序，也不应全部照收。应由高级管理层根据各业务负责人提供的影响数据，协调并批准优先次序。",
+   "caseEn": "Every department ranks its own system at the top. IT should neither set the order alone nor accept every claim. Senior management reconciles and approves the priorities, using impact data from the business owners.",
+   "refs": [
+    "ISO22301",
+    "COBIT"
+   ]
+  },
+  {
+   "zh": "系统本身重要，还是被别人依赖",
+   "en": "Important in itself or depended on by others",
+   "caseZh": "统一登录服务不直接带来收入，部门把它列为普通等级，RTO 24 小时。派单系统的 RTO 是 5 小时，员工却要先登录才能派单。登录服务应更早恢复。",
+   "caseEn": "The single sign-on service earns no revenue, so it was ranked as ordinary with an RTO of 24 hours. Dispatch has an RTO of five hours, but staff cannot dispatch until they log in. Sign-on must come back earlier.",
+   "refs": [
+    "NIST_CP",
+    "ISO22301"
+   ]
+  },
+  {
+   "zh": "恢复得最快，还是总成本合理",
+   "en": "Fastest recovery or reasonable total cost",
+   "caseZh": "内部培训系统停三天，损失约 1 万元。为它建实时备用系统，每年要花 80 万元。投入远超避免的损失，应选较慢、较便宜的恢复方式。",
+   "caseEn": "Three days without the internal training system would cost about 10,000 yuan. A real-time standby would cost 800,000 yuan a year. That is far more than the loss avoided, so a slower and cheaper way to recover is the right choice.",
+   "refs": [
+    "ISO22301",
+    "RISK_FRAMEWORKS"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "ISO 22301:2019 第 8.2 条 · ISO/TS 22317:2021 · NIST SP 800-34 Rev. 1 · COBIT 2019 DSS04",
+  "content": "### 先问业务停了会怎样\n**业务影响分析**（Business Impact Analysis, BIA）找出哪些业务最重要，停顿后损失怎样随时间增加，以及恢复需要哪些资源。备份、备用机房和恢复计划都要以它为依据。没有做 BIA 就购买备用设备，钱很可能花错地方。\n\n它常与**风险评估**混淆。两者都要做，结果互相补充。\n\n| 比较 | 业务影响分析 | 风险评估 |\n|---|---|---|\n| 要回答的问题 | 业务停了损失多大，能停多久 | 什么会造成停顿，可能性多大 |\n| 对原因的处理 | 假定已经停顿，不论原因 | 逐项分析威胁和弱点 |\n| 主要结果 | 恢复次序、时间目标、所需资源 | 风险等级和应对措施 |\n\n### 怎样做\n下面以一家快递公司的派单系统为例。\n\n1. 取得高级管理层支持，确定范围。\n2. 列出业务流程和负责人。\n3. 用问卷、访谈和研讨会收集影响，包括收入、法律责任、客户、声誉和人身安全。\n4. 查清每个流程依赖的系统、数据、人员、场地和供应商。\n5. 确定可以停多久、可以丢多少数据，排出恢复次序。\n6. 由高级管理层审阅批准，并定期更新。\n\n派单部门提供了以下估计。\n\n| 停顿时间 | 累计损失 | 其他影响 |\n|---|---|---|\n| 1 小时 | 1 万元 | 少量投诉 |\n| 4 小时 | 8 万元 | 当日达快件延误 |\n| 8 小时 | 40 万元 | 大客户合同开始违约 |\n| 24 小时 | 200 万元 | 客户大量流失 |\n\n超过 8 小时，后果就无法接受。旺季的损失会更高，所以要按最繁忙的时段分析。\n\n### 几个时间目标\n- **最长可容忍停机时间**（Maximum Tolerable Downtime, MTD）是业务能承受的极限，本例是 8 小时。ISO 22301 使用相近的名称 MTPD。\n- **恢复时间目标**（Recovery Time Objective, RTO）是计划在中断后多久恢复系统，本例定为 5 小时。\n- **恢复点目标**（Recovery Point Objective, RPO）是最多可以丢失多长时间的数据，本例是 1 小时。\n- **服务交付目标**（Service Delivery Objective, SDO）是使用替代方式期间要维持的服务水平，例如平日派单量的 60%。\n- **最大可容忍中断**（Maximum Tolerable Outage, MTO）在 ISACA 用语中，指最多能靠替代方式运行多久，例如 5 天。\n\n系统恢复后，员工还要补录和核对数据，这段时间称为**工作恢复时间**（Work Recovery Time, WRT）。假设需要 2 小时，那么 5 + 2 = 7 小时，没有超过 8 小时的 MTD。\n\n再看数据。每天 02:00 备份一次，系统在 16:00 故障，就会丢失 14 小时的数据，达不到 1 小时的 RPO。备份或复制至少要每小时一次。\n\n> 遭受勒索软件攻击时，多个系统会同时停顿，恢复前还要确认备份和环境没有被感染。按单台设备故障估算的恢复时间，往往过于乐观。\n\n### 排序和依赖\n有的机构按人工能代替多久，把流程分为关键（Critical）、重要（Vital）、敏感（Sensitive）和非敏感（Nonsensitive）四级。人工完全无法代替的，级别最高。\n\n排序后还要看依赖。员工要先通过统一登录才能派单，登录服务就必须比派单系统更早恢复。依赖也包括云服务商、网络和外部 AI 接口。供应商承诺 12 小时恢复，公司内部却写 5 小时，目标就无法实现。\n\n### 花多少钱才合理\n停得越久，损失越大。要求恢复得越快，投入越高。要找合计较低、又能满足时间要求的方案。\n\n| 方案 | 恢复时间 | 每年投入 | 预计每年停机损失 | 合计 |\n|---|---|---|---|---|\n| 实时运行的双套系统 | 几分钟 | 300 万元 | 5 万元 | 305 万元 |\n| 预先装好的备用系统 | 4 小时 | 90 万元 | 30 万元 | 120 万元 |\n| 故障后才购置设备 | 48 小时 | 20 万元 | 260 万元 | 280 万元 |\n\n第三个方案超过 MTD，先排除。余下两个之中，第二个合计较低，也能满足 5 小时的 RTO。\n\n### 审计师怎样检查\n1. 确认 BIA 覆盖全部重要业务，由高级管理层批准，日期没有过期。\n2. 访谈业务负责人，核对损失估计有没有数据支持。\n3. 重算 RTO 加 WRT 是否在 MTD 之内，备份频率能否达到 RPO。\n4. 对照系统架构和供应商清单，找出遗漏的依赖。\n5. 把目标与演练的实际结果比较。达不到时报告差距，由管理层决定增加投入，或正式接受风险。",
+  "contentEn": "### Ask first what happens if the business stops\nA **business impact analysis (BIA)** identifies which processes matter most, how losses grow over time when they stop, and what resources recovery needs. Backups, standby sites and recovery plans are all based on it. Buying standby equipment without a BIA is likely to put the money in the wrong place.\n\nIt is often confused with **risk assessment**. An organization needs both, and the results complement each other.\n\n| Comparison | Business impact analysis | Risk assessment |\n|---|---|---|\n| Question answered | How much is lost if the business stops, and how long can it stop? | What could cause a stoppage, and how likely is it? |\n| Treatment of causes | Assumes the stoppage has happened, whatever the cause | Examines threats and vulnerabilities one by one |\n| Main results | Recovery order, time objectives, resources needed | Risk ratings and responses |\n\n### How it is done\nThe dispatch system of a courier company serves as the example.\n\n1. Obtain senior management support and set the scope.\n2. List the business processes and their owners.\n3. Use questionnaires, interviews and workshops to collect the impact on revenue, legal liability, customers, reputation and human safety.\n4. Find out which systems, data, people, premises and suppliers each process depends on.\n5. Determine how long each process can stop and how much data it can lose, then set the recovery order.\n6. Have senior management review and approve the result, and update it regularly.\n\nThe dispatch department provided these estimates.\n\n| Time stopped | Total loss | Other effects |\n|---|---|---|\n| 1 hour | 10,000 yuan | A few complaints |\n| 4 hours | 80,000 yuan | Same-day parcels delayed |\n| 8 hours | 400,000 yuan | Contracts with major customers start to be breached |\n| 24 hours | 2 million yuan | Large numbers of customers leave |\n\nBeyond eight hours the consequences are unacceptable. Losses are higher in peak season, so the analysis should be based on the busiest period.\n\n### The time objectives\n- **Maximum tolerable downtime (MTD)** is the limit the business can bear, eight hours here. ISO 22301 uses a similar term, MTPD.\n- **Recovery time objective (RTO)** is how soon after an interruption the system is planned to be back, set at five hours here.\n- **Recovery point objective (RPO)** is the longest period of data that may be lost, one hour here.\n- **Service delivery objective (SDO)** is the level of service to be kept up while working in an alternate mode, for example 60% of normal dispatch volume.\n- **Maximum tolerable outage (MTO)**, as ISACA uses the term, is how long the organization can keep running in that alternate mode, for example five days.\n\nAfter the system is back, staff still have to re-enter and check data. This is called **work recovery time (WRT)**. If it takes two hours, 5 + 2 = 7 hours, which stays within the MTD of eight.\n\nNow look at the data. With one backup a day at 02:00 and a failure at 16:00, 14 hours of data are lost, which misses the RPO of one hour. Backup or replication has to run at least hourly.\n\n> A ransomware attack can stop many systems at once, and backups and the environment must be confirmed clean before anything is restored. Recovery times estimated for the failure of a single machine are often too optimistic.\n\n### Ranking and dependencies\nSome organizations sort processes into four classes, critical, vital, sensitive and nonsensitive, according to how long manual work can replace them. Processes that manual work cannot replace at all are in the highest class.\n\nAfter ranking, look at dependencies. If staff must pass through single sign-on before they can dispatch, the sign-on service has to come back before the dispatch system. Dependencies also include cloud providers, networks and outside AI interfaces. If a supplier promises recovery in 12 hours while the company's own target is five, the target cannot be met.\n\n### How much spending is reasonable\nThe longer the stoppage, the larger the loss. The faster the required recovery, the higher the spending. The aim is an option with a low combined cost that still meets the time requirement.\n\n| Option | Recovery time | Yearly spending | Expected yearly downtime loss | Total |\n|---|---|---|---|---|\n| Two systems running in real time | A few minutes | 3,000,000 yuan | 50,000 yuan | 3,050,000 yuan |\n| Standby system installed in advance | 4 hours | 900,000 yuan | 300,000 yuan | 1,200,000 yuan |\n| Equipment bought after the failure | 48 hours | 200,000 yuan | 2,600,000 yuan | 2,800,000 yuan |\n\nThe third option exceeds the MTD and is ruled out first. Of the other two, the second has the lower total and also meets the five-hour RTO.\n\n### What the auditor checks\n1. Confirm that the BIA covers all important processes, has senior management approval and is not out of date.\n2. Interview business owners and check whether data supports the loss estimates.\n3. Recalculate whether RTO plus WRT fits within the MTD, and whether backup frequency can meet the RPO.\n4. Compare with the system architecture and the supplier list to find missing dependencies.\n5. Compare the objectives with actual results from exercises. Where they are not met, report the gap so that management can decide whether to spend more or formally accept the risk.",
+  "keyPoints": [
+   {
+    "zh": "业务影响分析看停顿的后果，风险评估看停顿的原因和可能性。",
+    "en": "A BIA looks at the consequences of a stoppage. Risk assessment looks at causes and likelihood."
+   },
+   {
+    "zh": "RTO 管恢复时间，RPO 管数据丢失，两者分别确定。",
+    "en": "RTO governs recovery time and RPO governs data loss. Each is set separately."
+   },
+   {
+    "zh": "系统恢复时间加上补录和核对的时间，不能超过 MTD。",
+    "en": "System recovery time plus the time to re-enter and check data must not exceed the MTD."
+   },
+   {
+    "zh": "业务负责人提供影响，IT 提供依赖和能力，高级管理层批准次序。",
+    "en": "Business owners supply impact, IT supplies dependencies and capability, and senior management approves the order."
+   },
+   {
+    "zh": "被多个流程依赖的共用服务，要比这些流程更早恢复。",
+    "en": "A shared service that several processes depend on must be restored before them."
+   },
+   {
+    "zh": "合适的方案先要满足 MTD，再看停机损失与恢复投入的合计。",
+    "en": "A suitable option first has to meet the MTD. Then compare the total of downtime loss and recovery spending."
+   }
+  ],
+  "examTips": [
+   "题目问制定业务连续性计划或恢复策略之前首先做什么，通常选业务影响分析。选备用场地要等到它完成之后。",
+   "看到“最多可以丢失多少数据”，选 RPO，再联想到备份频率。看到“多快恢复”，选 RTO，再联想到备用设备和场地。",
+   "判断系统关键程度时，最佳信息来源是业务流程负责人。IT 熟悉技术，却不能代替业务部门估计损失。",
+   "RTO 越短，说明能容忍的停机越少，恢复方案越贵。不要把数值小误认为要求低。"
+  ],
+  "examTipsEn": [
+   "When asked what comes FIRST before a continuity plan or recovery strategy, the answer is usually the business impact analysis. Choosing a standby site comes later.",
+   "How much data may be lost points to RPO and backup frequency. How soon to recover points to RTO and to standby equipment and sites.",
+   "The BEST source on how critical a system is will be the business process owner. IT knows the technology but cannot estimate losses for the business.",
+   "A shorter RTO means less tolerance for downtime and a more expensive recovery solution. Do not mistake a small number for a low requirement."
+  ],
+  "mnemonic": "站在故障时刻，往回看丢了多少数据，是 RPO。往后看多久能恢复，是 RTO。",
+  "mnemonicEn": "Stand at the moment of failure. Look back to see how much data is lost, and that is the RPO. Look ahead to see how long recovery takes, and that is the RTO."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Business impact analysis (BIA)",
+   "frontZh": "业务影响分析",
+   "backZh": "找出重要业务、停顿的后果随时间怎样变化，以及恢复所需的资源和次序。",
+   "backEn": "Identifying important processes, how the effects of a stoppage change over time, and the resources and order needed for recovery."
+  },
+  {
+   "frontEn": "Recovery time objective (RTO)",
+   "frontZh": "恢复时间目标",
+   "backZh": "中断后计划恢复系统或流程的时间，必须短于业务能承受的极限。",
+   "backEn": "The planned time for restoring a system or process after an interruption. It must be shorter than the limit the business can bear."
+  },
+  {
+   "frontEn": "Recovery point objective (RPO)",
+   "frontZh": "恢复点目标",
+   "backZh": "可以接受的最大数据丢失量，用时间表示，从中断时刻往回计算。它决定备份或复制的频率。",
+   "backEn": "The largest acceptable loss of data, expressed as time counted back from the interruption. It determines how often to back up or replicate."
+  },
+  {
+   "frontEn": "Maximum tolerable downtime (MTD)",
+   "frontZh": "最长可容忍停机时间",
+   "backZh": "业务停顿到后果无法接受之前的最长时间，包括系统恢复和补录数据的时间。",
+   "backEn": "The longest a process can be down before the consequences become unacceptable, including time to restore systems and re-enter data."
+  },
+  {
+   "frontEn": "Work recovery time (WRT)",
+   "frontZh": "工作恢复时间",
+   "backZh": "系统恢复之后，补录、核对数据并让业务回到正常所需的时间。",
+   "backEn": "The time needed after systems are restored to re-enter and check data and return the business to normal."
+  },
+  {
+   "frontEn": "Service delivery objective (SDO)",
+   "frontZh": "服务交付目标",
+   "backZh": "使用替代方式期间必须维持的服务水平，直到恢复正常为止。",
+   "backEn": "The level of service that must be maintained in an alternate mode until normal operation resumes."
+  },
+  {
+   "frontEn": "Maximum tolerable outage (MTO)",
+   "frontZh": "最大可容忍中断",
+   "backZh": "在 ISACA 用语中，指机构最多能靠替代方式运行多久。",
+   "backEn": "As ISACA uses the term, the longest an organization can keep operating in an alternate mode."
+  }
+ ]
+}

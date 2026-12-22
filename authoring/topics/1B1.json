@@ -1,0 +1,179 @@
+{
+ "id": "1B1",
+ "objectives": [
+  {
+   "en": "Define objectives, scope and an audit program",
+   "zh": "确定审计目标、范围与审计方案",
+   "tip": "目标说明要得出什么结论，范围说明查哪些系统和期间，审计方案列出要做的测试。先定目标，再定范围，最后写方案。",
+   "tipEn": "The objective states what conclusion is needed. The scope states which systems and period are covered. The audit program lists the tests. Set the objective first, then the scope, then write the program."
+  },
+  {
+   "en": "Assign staff and monitor audit progress",
+   "zh": "安排人员并监控审计进度",
+   "tip": "看进度要同时看用掉的工时和完成的步骤。落后时先查原因，再按风险重排工作，不能悄悄取消高风险测试。",
+   "tipEn": "Judge progress by hours used and steps completed together. When work falls behind, find the cause first and then reprioritize by risk. Never quietly drop high-risk tests."
+  },
+  {
+   "en": "Respond to scope limitations and changes",
+   "zh": "处理范围受限与范围变更",
+   "tip": "拿不到资料时，先了解原因并寻找替代办法，再逐级上报。最后仍拿不到，要在报告中说明对结论的影响。",
+   "tipEn": "When information is refused, learn why and look for another way to get it, then escalate step by step. If it is still unavailable, state the effect on the conclusion in the report."
+  },
+  {
+   "en": "Supervise the work and keep adequate working papers",
+   "zh": "督导审计工作并保存合格的工作底稿",
+   "tip": "督导贯穿全程，不能等到报告写完才看。工作底稿要让没有参与的有经验审计师看得懂，并能得出相同结论。",
+   "tipEn": "Supervision runs through the whole audit and cannot wait until the report is written. Working papers should let an experienced auditor who was not involved follow the work and reach the same conclusion."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "审计目标还是审计范围",
+   "en": "Audit objective or audit scope",
+   "caseZh": "“评价离职员工的远程访问是否及时停用”说明要得出什么结论，是目标。“香港办公室的 VPN 和云邮箱，1 月至 6 月”划定查哪里和哪段时间，是范围。",
+   "caseEn": "“Evaluate whether leavers' remote access is disabled on time” states the conclusion needed, so it is an objective. “The Hong Kong office's VPN and cloud email, January to June” marks out where and when, so it is the scope.",
+   "refs": [
+    "ITAF1203"
+   ]
+  },
+  {
+   "zh": "审计方案还是项目计划",
+   "en": "Audit program or project plan",
+   "caseZh": "“取得离职名单，抽取 40 人，逐一核对停用时间”是测试步骤，写在审计方案里。“第 2 周由一名审计师完成抽样，预算 30 小时”是人员和时间，写在项目计划里。",
+   "caseEn": "“Obtain the leaver list, select 40 people and check each disabling time” is a set of test steps and belongs in the audit program. “One auditor finishes sampling in week 2, budget 30 hours” is about people and time and belongs in the project plan.",
+   "refs": [
+    "ITAF1203",
+    "ITAF1204"
+   ]
+  },
+  {
+   "zh": "进度落后时怎样处理",
+   "en": "What to do when the audit falls behind",
+   "caseZh": "预算已用 60%，步骤只完成 40%。审计组长先查明是数据迟交还是估计不足，再把余下时间留给高风险测试，并请审计管理层批准延期或加人。把没有做的测试标成完成，绝对不行。",
+   "caseEn": "The team has used 60% of the budget and completed 40% of the steps. The lead first finds out whether data arrived late or the estimate was too low, then keeps the remaining time for high-risk tests and asks audit management to approve more time or staff. Marking undone tests as complete is never acceptable.",
+   "refs": [
+    "ITAF1203",
+    "ITAF1204"
+   ]
+  },
+  {
+   "zh": "被拒绝查阅时怎样处理",
+   "en": "What to do when access is refused",
+   "caseZh": "数据库主管以隐私为由拒绝提供客户表。审计师先问清顾虑，提出查看遮盖了姓名的数据或在现场查看。仍被拒绝，才上报审计管理层，必要时报告审计委员会，并在报告中说明限制。",
+   "caseEn": "A database manager refuses to provide a customer table, citing privacy. The auditor first asks about the concern and offers to view masked data or look on site. Only if that fails does the matter go to audit management, and to the audit committee if necessary, with the limitation stated in the report.",
+   "refs": [
+    "ITAF1001",
+    "ITAF1401"
+   ]
+  },
+  {
+   "zh": "范围外的新问题要不要查",
+   "en": "Whether to pursue an issue outside the scope",
+   "caseZh": "审计备份时，审计师偶然发现防火墙管理员共用密码。应先记录并评估风险，再由审计管理层决定扩大范围还是另立项目。风险紧急时，应及时通知负责人。",
+   "caseEn": "While auditing backups, an auditor notices that firewall administrators share a password. The auditor records it and assesses the risk, and audit management decides whether to extend the scope or open a separate audit. If the risk is urgent, the responsible manager should be told promptly.",
+   "refs": [
+    "ITAF1203",
+    "ITAF1204"
+   ]
+  },
+  {
+   "zh": "工作底稿是否足够",
+   "en": "Whether working papers are sufficient",
+   "caseZh": "底稿只写“已测试，没有问题”，复核人无法判断做了什么，不合格。底稿写明样本来源、测试步骤、每个例外、结论、编制人和日期，另一位审计师可以重做，才算合格。",
+   "caseEn": "A working paper that says only “tested, no issues” leaves the reviewer guessing and is not adequate. One that records the source of the sample, the steps, each exception, the conclusion, the preparer and the date can be repeated by another auditor and is adequate.",
+   "refs": [
+    "ITAF1204",
+    "ITAF1205"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "ITAF 1203（审计项目规划）· ITAF 1204（执行与督导）",
+  "content": "### 一次审计就是一个项目\n一次审计有开始和结束日期、预算和交付物，所以要按项目来管理。工作大致分三段。**规划**阶段决定查什么和怎样查，**现场工作**阶段取证和测试，**报告**阶段沟通结论。\n\n下面的例子是一次远程访问审计。员工在外工作时，通过 **VPN** 连接公司网络。VPN 会在互联网上建立一条加密通道，让外人看不到传送的内容。员工离职后若账户仍然有效，就可以继续进入公司网络。\n\n| 要写清的内容 | 回答的问题 | 例子 |\n|---|---|---|\n| **审计目标** | 要得出什么结论 | 离职员工的远程访问是否及时停用 |\n| **审计范围** | 查哪些系统、地点和期间 | 香港办公室的 VPN 和云邮箱，1 月至 6 月 |\n| **评价标准**（Criteria） | 用什么来衡量 | 公司政策要求离职当天停用 |\n| **审计方案**（Audit program） | 做哪些测试 | 取得离职名单，抽样，核对停用时间 |\n| **项目计划** | 谁在何时完成，用多少工时 | 第 2 周完成抽样，30 小时 |\n\n表中次序也是规划的次序。目标没有定，就不知道哪些系统应列入范围。审计方案在现场工作前要由审计管理层批准，情况变化时可以修改，但要再经批准并记录原因。\n\n### 安排人员和时间\n- 按技能和风险派人。高风险、需要较多判断的测试交给有经验的审计师。\n- 留意先后关系。没有取得日志，就不能测试日志。应提早发出资料清单。\n- 开**启动会议**，与被审计方确认目标、范围、联系人、时间和资料提交日期。\n\n每周比较计划与实际，只看工时会误判。假设预算 300 小时，已用 180 小时，即 60%，但步骤只完成 40%。照这个速度，总工时是 180 ÷ 40% = 450 小时，超出预算 150 小时。\n\n发现落后时，按以下次序处理。\n\n1. 查明原因，例如资料迟交、步骤估计不足或发现了新问题。\n2. 按风险重排余下工作，保留高风险测试。\n3. 把影响告诉审计管理层，请其批准延期、加人或缩小范围。\n4. 通知被审计方，并把决定写进工作底稿。\n\n### 范围受限与范围变更\n被审计方拒绝提供资料，叫**范围受限**（Scope limitation）。先问清原因，再提出替代办法，例如只读账户、遮盖姓名的数据或现场查看。仍然不行，就由审计管理层依据审计章程与对方上级交涉，必要时报告审计委员会。最后仍拿不到，报告要写明哪些内容没有查，以及它对结论的影响。\n\n现场工作中也会遇到范围以外的问题。先记录并评估风险，再请审计管理层决定扩大范围，还是另外安排审计。审计师不应自行扩大范围，也不应装作没有看见。\n\n### 督导与工作底稿\n**督导**（Supervision）从派工开始，到签发报告为止。负责人事前说明要求，工作期间查看进展并解答疑问，报告发出前复核底稿。复核人不能是底稿的编制人。边做边复核，可以在还能补做测试时发现遗漏。\n\n**工作底稿**（Working papers）记录测试目的、资料来源、步骤、结果、例外、结论，以及编制人、复核人和日期。没有参与的有经验审计师不必询问编制人，也能看懂并得出相同结论，底稿才算合格。\n\n底稿由审计职能保管，常含有漏洞和个人资料，要限制访问并加密。保存期限按法律和政策执行。外部人士要求查阅时，先由审计管理层批准，必要时咨询法务。\n\n### 新的工作方式\n**敏捷审计**（Agile auditing）把一次审计分成几轮，每轮通常两三周。团队先查风险最高的部分，每轮结束就与被审计方讨论结果，再决定下一轮查什么。它适合变化快的对象，例如正在进行的云迁移。证据、复核和底稿的要求不变。\n\nAI 工具可以帮忙整理访谈记录或起草方案。输入的资料要符合保密要求，产出要由审计师核对，督导也要覆盖这部分工作。\n\n> 省时间可以靠自动取数、提早索取资料和减少低风险测试，不能靠省略复核和记录。",
+  "contentEn": "### Each audit is a project\nAn audit has start and end dates, a budget and deliverables, so it should be managed as a project. The work falls into three broad phases. **Planning** decides what to examine and how. **Fieldwork** gathers evidence and performs tests. **Reporting** communicates the conclusions.\n\nThe example here is an audit of remote access. Employees working outside the office connect to the company network through a **VPN**, which creates an encrypted tunnel over the internet so that outsiders cannot read what is sent. If a leaver's account stays active, that person can keep getting into the network.\n\n| What to define | Question answered | Example |\n|---|---|---|\n| **Audit objective** | What conclusion is needed? | Whether leavers' remote access is disabled on time |\n| **Audit scope** | Which systems, places and period? | Hong Kong office's VPN and cloud email, January to June |\n| **Criteria** | What is performance measured against? | Company policy requires access to be disabled on the last day |\n| **Audit program** | Which tests will be done? | Obtain the leaver list, select a sample, check disabling times |\n| **Project plan** | Who finishes what, when, and in how many hours? | Sampling done in week 2, 30 hours |\n\nThe order of the table is also the order of planning. Until the objective is set, nobody can say which systems belong in scope. Audit management approves the audit program before fieldwork. It may be changed as circumstances change, but the change needs approval and a recorded reason.\n\n### Assign people and time\n- Match people to skill and risk. Give high-risk tests that need more judgment to experienced auditors.\n- Watch the dependencies. Logs cannot be tested until they have been received, so send the information request early.\n- Hold an **opening meeting** with the auditee to confirm the objective, scope, contacts, timing and due dates for information.\n\nCompare plan and actual every week. Hours alone can mislead. Suppose the budget is 300 hours and 180, or 60%, have been used, but only 40% of the steps are complete. At that pace the total will be 180 ÷ 40% = 450 hours, which is 150 over budget.\n\nWhen work falls behind, respond in this order.\n\n1. Find the cause, such as late information, underestimated steps or a newly discovered problem.\n2. Reprioritize the remaining work by risk and keep the high-risk tests.\n3. Explain the effect to audit management and ask it to approve more time, more staff or a smaller scope.\n4. Inform the auditee and record the decision in the working papers.\n\n### Scope limitations and changes\nA **scope limitation** arises when the auditee refuses to provide information. Ask why, then offer another way, such as a read-only account, data with names masked or viewing on site. If that fails, audit management takes it up with the person's superiors on the strength of the audit charter, and goes to the audit committee if necessary. If the information never arrives, the report must state what was not examined and how that affects the conclusion.\n\nFieldwork can also turn up problems outside the scope. Record the issue and assess its risk, then ask audit management whether to extend the scope or schedule another audit. The auditor should neither widen the scope alone nor pretend not to have noticed.\n\n### Supervision and working papers\n**Supervision** runs from the assignment of work until the report is issued. The person in charge explains what is required beforehand, checks progress and answers questions along the way, and reviews the working papers before the report goes out. The reviewer must not be the person who prepared them. Reviewing as the work proceeds reveals omissions while there is still time to do more testing.\n\n**Working papers** record the purpose of each test, the sources, steps, results, exceptions and conclusion, together with the preparer, reviewer and dates. They are adequate when an experienced auditor who was not involved can follow them and reach the same conclusion without asking the preparer.\n\nThe audit function keeps the working papers. They often describe vulnerabilities or hold personal data, so restrict access and encrypt them. Retention follows the law and policy. If outsiders ask to see them, audit management must approve first and consult legal counsel where needed.\n\n### Newer ways of working\n**Agile auditing** splits an audit into several rounds, often two or three weeks each. The team starts with the highest risk, discusses results with the auditee at the end of each round and then decides what to examine next. It suits subjects that change quickly, such as a cloud migration in progress. The requirements for evidence, review and working papers stay the same.\n\nAI tools can help organize interview notes or draft an audit program. The data entered must meet confidentiality requirements, an auditor must check the output, and supervision must cover this work as well.\n\n> Save time by extracting data automatically, requesting information early and cutting low-risk tests, never by skipping review or documentation.",
+  "keyPoints": [
+   {
+    "zh": "次序是目标、范围、评价标准、审计方案，然后安排人员和时间。",
+    "en": "The order is objective, scope, criteria and audit program, followed by people and time."
+   },
+   {
+    "zh": "审计方案写做哪些测试，项目计划写谁在何时完成。",
+    "en": "The audit program says which tests to do. The project plan says who will finish them and when."
+   },
+   {
+    "zh": "比较已用工时与已完成步骤，才能看出是否落后。",
+    "en": "Compare hours used with steps completed to see whether the audit is behind."
+   },
+   {
+    "zh": "范围受限时，先找替代办法，再逐级上报，最后在报告中披露。",
+    "en": "For a scope limitation, look for another way, escalate step by step and finally disclose it in the report."
+   },
+   {
+    "zh": "督导贯穿全程，复核人不能是底稿的编制人。",
+    "en": "Supervision runs throughout, and the reviewer must not be the preparer."
+   },
+   {
+    "zh": "合格的底稿能让有经验的审计师不必询问编制人就看懂，并得出相同结论。",
+    "en": "Adequate working papers let an experienced auditor follow the work and reach the same conclusion without asking the preparer."
+   }
+  ],
+  "examTips": [
+   "被拒绝查阅资料时，首先应了解原因并尝试解决。直接发出保留意见或中止审计都太早。",
+   "时间不够时，优先完成高风险部分。平均削减每项测试或只做容易的步骤，都不符合风险导向。",
+   "问工作底稿的主要作用，答案通常是支持审计结论。方便下次审计和培训新人只是附带好处。",
+   "审计目标决定测试程序。场景中先写好测试步骤、后补目标，次序就错了。"
+  ],
+  "examTipsEn": [
+   "When access is refused, first find out why and try to resolve it. Issuing a qualified opinion or ending the audit at once is premature.",
+   "When time runs short, finish the high-risk areas first. Cutting every test equally or doing only the easy steps ignores risk.",
+   "If asked for the main purpose of working papers, the answer is usually to support the audit conclusions. Helping the next audit or training new staff is a side benefit.",
+   "Audit objectives drive the procedures. A scenario in which the test steps are written first and the objective added later has the order wrong."
+  ],
+  "mnemonic": "“离职账户有没有及时停用”是目标，“VPN，1 月至 6 月”是范围，“抽 40 人核对时间”是审计方案，“第 2 周，30 小时”是项目计划。",
+  "mnemonicEn": "“Were leavers' accounts disabled on time?” is the objective. “VPN, January to June” is the scope. “Check times for 40 people” is the audit program. “Week 2, 30 hours” is the project plan."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Audit objective",
+   "frontZh": "审计目标",
+   "backZh": "说明这次审计要得出什么结论，范围和测试都由它决定。",
+   "backEn": "What the audit needs to conclude. It determines the scope and the tests."
+  },
+  {
+   "frontEn": "Audit scope",
+   "frontZh": "审计范围",
+   "backZh": "说明审计覆盖哪些系统、地点、流程和期间。",
+   "backEn": "The systems, locations, processes and period that the audit covers."
+  },
+  {
+   "frontEn": "Audit program",
+   "frontZh": "审计方案",
+   "backZh": "为达到审计目标而列出的测试步骤，现场工作前须经审计管理层批准。",
+   "backEn": "The test steps needed to meet the audit objectives, approved by audit management before fieldwork."
+  },
+  {
+   "frontEn": "Scope limitation",
+   "frontZh": "范围受限",
+   "backZh": "审计师因故不能取得资料或执行计划的测试，可能影响结论。",
+   "backEn": "A situation in which the auditor cannot obtain information or perform planned tests, which may affect the conclusion."
+  },
+  {
+   "frontEn": "Working papers",
+   "frontZh": "工作底稿",
+   "backZh": "记录审计目的、步骤、证据、例外和结论的文件，用来支持审计报告。",
+   "backEn": "The record of an audit's purpose, steps, evidence, exceptions and conclusions, which supports the report."
+  },
+  {
+   "frontEn": "Supervision",
+   "frontZh": "督导",
+   "backZh": "由负责人在审计全程指导、检查和复核工作，确保结论有依据。",
+   "backEn": "Direction, checking and review of the work throughout the audit, so that conclusions are supported."
+  },
+  {
+   "frontEn": "Agile auditing",
+   "frontZh": "敏捷审计",
+   "backZh": "把审计分成短周期，先查风险最高的部分，并持续沟通结果和调整重点。",
+   "backEn": "Splitting an audit into short cycles that start with the highest risk, share results continually and adjust priorities."
+  }
+ ]
+}

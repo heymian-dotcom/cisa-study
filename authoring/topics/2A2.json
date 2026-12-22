@@ -1,0 +1,183 @@
+{
+ "id": "2A2",
+ "objectives": [
+  {
+   "en": "Distinguish governance from management",
+   "zh": "区分治理与管理",
+   "tip": "治理决定方向、风险限度并监督结果，由董事会负责。管理按既定方向规划、建设和运行，由高管带领。",
+   "tipEn": "Governance sets direction and risk limits and oversees results. It belongs to the board. Management plans, builds and runs within that direction and is led by executives."
+  },
+  {
+   "en": "Identify the roles of the board, committees and executives",
+   "zh": "识别董事会、委员会与高管的职责",
+   "tip": "战略委员会在董事会层面就 IT 方向提建议。指导委员会在管理层面排优先级、分配资源并监督重大项目。",
+   "tipEn": "The strategy committee advises on IT direction at board level. The steering committee sets priorities, allocates resources and oversees major projects at management level."
+  },
+  {
+   "en": "Evaluate the alignment of IT strategy with business goals",
+   "zh": "评价 IT 战略与业务目标是否一致",
+   "tip": "每个重大 IT 项目都应能追溯到一项业务目标，并由业务部门参与决定。追溯不到，就要问为什么还在花钱。",
+   "tipEn": "Every major IT project should trace to a business goal and be decided with the business. If it does not, ask why money is still being spent on it."
+  },
+  {
+   "en": "Assess segregation of duties and reporting lines",
+   "zh": "评估职责分离与汇报关系",
+   "tip": "不要让同一个人既能做出错误或舞弊，又能掩盖它。确实分不开时，由独立人员检查日志或核对结果。",
+   "tipEn": "No one should be able both to make an error or commit fraud and to conceal it. Where duties cannot be separated, have someone independent review logs or reconcile results."
+  },
+  {
+   "en": "Evaluate the governance of AI and other new technology",
+   "zh": "评价 AI 等新技术的治理",
+   "tip": "业务负责人对 AI 作出的业务决定负最终责任。上线前要有获批的用途、风险评估和人工监督安排。",
+   "tipEn": "The business owner is accountable for the business decisions an AI system makes. Before launch there should be an approved purpose, a risk assessment and arrangements for human oversight."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "治理还是管理",
+   "en": "Governance or management",
+   "caseZh": "董事会决定两年内把小企业贷款搬到网上，并规定坏账率上限，这是治理。首席信息官（CIO）选择开发团队、安排上线日期，这是管理。董事会若去挑选数据库产品，就越过了自己的职责。",
+   "caseEn": "The board decides to move small-business lending online within two years and sets a ceiling on bad loans. That is governance. The chief information officer (CIO) picks the development team and the launch date. That is management. A board that chooses the database product has stepped outside its role.",
+   "refs": [
+    "COBIT"
+   ]
+  },
+  {
+   "zh": "战略委员会还是指导委员会",
+   "en": "Strategy committee or steering committee",
+   "caseZh": "要判断未来五年是否应以数字渠道为重点，由战略委员会向董事会提建议。要决定今年先做贷款系统还是柜台系统，由业务和 IT 高管组成的指导委员会决定。",
+   "caseEn": "Whether digital channels should be the focus for the next five years is a matter on which the strategy committee advises the board. Whether to build the loan system or the branch system first this year is decided by the steering committee, made up of business and IT executives.",
+   "refs": [
+    "COBIT"
+   ]
+  },
+  {
+   "zh": "承担后果还是负责执行",
+   "en": "Accountable or responsible",
+   "caseZh": "贷款评分模型误拒了一批合格客户。数据团队负责修正模型，批准使用该模型的贷款业务主管对结果承担最终责任。把责任推给算法或供应商都不成立。",
+   "caseEn": "A credit scoring model wrongly rejects a group of good customers. The data team is responsible for correcting the model. The head of lending, who approved its use, is accountable for the outcome. Neither the algorithm nor the vendor can take the blame.",
+   "refs": [
+    "COBIT",
+    "AI_GOV"
+   ]
+  },
+  {
+   "zh": "项目按时还是符合战略",
+   "en": "On schedule or on strategy",
+   "caseZh": "IT 部门按时完成了 12 个项目，但其中 7 个对应不到任何业务目标。审计师应关注这些项目怎样获批，因为按时完成不能证明钱花在了正确的地方。",
+   "caseEn": "IT completed 12 projects on time, but 7 of them match no business goal. The auditor should look at how they were approved, because finishing on time does not show that the money went to the right place.",
+   "refs": [
+    "COBIT",
+    "ITAF1201"
+   ]
+  },
+  {
+   "zh": "先分离，还是用补偿控制",
+   "en": "Separate duties or compensate",
+   "caseZh": "大银行应由不同的人编写程序和发布到生产环境。只有三名 IT 人员的公司分不开，可以让财务经理每周独立查看发布日志。日志若能被发布者修改，这项补偿控制就没有用。",
+   "caseEn": "In a large bank, different people should write programs and release them to production. A company with three IT staff cannot manage that, so the finance manager independently reviews the release log every week. If the person making the release can edit the log, this compensating control is worthless.",
+   "refs": [
+    "COBIT"
+   ]
+  },
+  {
+   "zh": "安全主管向谁汇报",
+   "en": "Where the security head reports",
+   "caseZh": "首席信息安全官（CISO）向 CIO 汇报。CIO 为赶上线日期，要求删去一项安全风险报告。让 CISO 能直接向高级管理层或风险委员会报告，风险才不会在中途被压下。",
+   "caseEn": "The chief information security officer (CISO) reports to the CIO, who wants a security risk left out of a report in order to meet a launch date. If the CISO can go directly to senior management or the risk committee, risks are not held back along the way.",
+   "refs": [
+    "COBIT",
+    "ISO27001"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "COBIT · ITAF 1201（规划中的风险评估）",
+  "content": "### 治理定方向，管理去实现\n一家银行想在手机上向小企业放贷。有些问题只能由董事会回答：为什么要做，能承受多大风险，怎样才算成功。这些属于 **IT 治理**（IT governance）。选什么平台、怎样开发、每天怎样运行，属于 **IT 管理**（IT management）。\n\nCOBIT 是 ISACA 的 IT 治理框架。它把治理工作概括为评估、指导和监督（Evaluate, Direct and Monitor, EDM）。董事会评估各种方案，定出方向，再监督结果。管理工作分为四个领域：规划与组织、建设与实施、交付与支持、监控与评价。IT 治理最终由董事会负责，因为 IT 的成败直接影响业务。\n\n### 谁做什么决定\n| 角色 | 职责 | 银行的例子 |\n|---|---|---|\n| **董事会** | 批准方向和风险限度，监督结果 | 批准线上放贷战略 |\n| **IT 战略委员会** | 属于董事会层面，就 IT 方向提建议 | 分析线上放贷是否支持业务战略 |\n| **IT 指导委员会** | 由业务和 IT 高管组成，排优先级、分配资源、监督重大项目 | 决定先做贷款系统，延后柜台系统 |\n| **首席信息官**（CIO） | 执行 IT 战略，管理 IT 部门 | 组织开发和采购 |\n| **首席信息安全官**（CISO） | 管理信息安全风险 | 提出客户资料的保护要求 |\n| **业务负责人** | 决定系统用途和权限，对业务结果负责 | 贷款主管决定谁能批准贷款 |\n\n区分两种责任很有用。**负责执行**（Responsible）的人动手完成工作，可以有好几个。**承担最终责任**（Accountable）的人要对结果作出交代，每项工作只应有一个。\n\nIT 部门也有集中、分散和混合几种结构。集中便于统一标准和节省成本，分散更贴近业务，但容易重复建设。没有哪一种永远最好，要看业务需要。\n\n### 让 IT 战略跟着业务走\n**战略一致**（Strategic alignment）是指 IT 投资支持业务目标。检查时顺着一条线往下追：\n\n1. 业务目标：两年内，四成小企业贷款在线上完成。\n2. IT 目标：客户能用手机提交申请，十分钟内得到初步结果。\n3. 项目：线上申请系统、信用评分模型、电子签名。\n4. 指标：线上贷款占比、处理时间、坏账率。\n\n项目向上找不到业务目标，可能是浪费。业务目标向下找不到项目，可能无法实现。长期战略通常看三到五年，再分解为年度计划和预算，并在业务变化时调整。业务部门没有参与制定 IT 战略，是值得关注的信号。\n\n### 设计能互相制约的组织\n**职责分离**（Segregation of Duties, SoD）把一件事的关键步骤交给不同的人，使一个人无法既做错事又掩盖它。常见的冲突有：\n\n- 编写程序的人，又能自行把程序发布到生产环境。\n- 分配系统权限的人，又负责检查权限日志。\n- 数据库管理员，又负责录入或批准业务交易。\n\n规模小的公司未必分得开，这时需要**补偿控制**（Compensating control），例如由独立主管查看日志、核对总数，或安排强制休假，让别人接手工作时发现异常。采用 DevOps（开发与运维合作，频繁发布小改动）的团队，会用工具自动发布程序。只要改动必须经另一人批准，发布权限受到限制，工具也能实现分离。\n\n汇报关系同样重要。CISO 向 CIO 汇报时，安全可能让位于进度和预算，所以需要一条直达高级管理层的渠道。内部审计应向审计委员会报告，不能隶属于 CIO。\n\n### AI 也要有人负责\n银行用 AI 模型判断能否放贷，责任不会转到算法身上。治理安排至少要回答：谁批准这种用途，风险由谁评估，模型出错时谁能停用，客户怎样要求人工复核。机构还应有一份 AI 使用清单，否则管理层不知道哪些部门正在自行使用外部工具。\n\n> 审计师的检查顺序：先读业务战略，再看 IT 战略、委员会章程和会议记录，然后抽查项目能否追溯到业务目标。检查职责分离时，要看系统里的实际权限，岗位说明书只能说明本来打算怎样分工。",
+  "contentEn": "### Governance sets direction and management delivers\nA bank wants to lend to small businesses through a mobile app. Some questions only the board can answer. Why do it, how much risk is acceptable and what would count as success? These belong to **IT governance**. Which platform to choose, how to develop it and how to run it from day to day belong to **IT management**.\n\nCOBIT is ISACA’s framework for governing IT. It sums up governance as Evaluate, Direct and Monitor (EDM). The board evaluates the choices, sets direction and then monitors results. Management work falls into four areas, which cover planning and organizing, building and implementing, delivering and supporting, and monitoring and assessing. The board is ultimately accountable for IT governance because the success or failure of IT directly affects the business.\n\n### Who decides what\n| Role | Duties | Example at the bank |\n|---|---|---|\n| **Board of directors** | Approves direction and risk limits and oversees results | Approves the online lending strategy |\n| **IT strategy committee** | Works at board level and advises on IT direction | Considers whether online lending supports the business strategy |\n| **IT steering committee** | Business and IT executives who set priorities, allocate resources and oversee major projects | Puts the loan system first and postpones the branch system |\n| **Chief information officer (CIO)** | Carries out the IT strategy and runs the IT department | Organizes development and purchasing |\n| **Chief information security officer (CISO)** | Manages information security risk | Sets requirements for protecting customer data |\n| **Business owner** | Decides how a system is used and who has access, and answers for business results | The head of lending decides who may approve loans |\n\nIt helps to separate two kinds of responsibility. Those who are **responsible** do the work, and there may be several of them. The person who is **accountable** answers for the result, and each activity should have only one.\n\nAn IT department can be centralized, decentralized or a mix of the two. Centralizing makes common standards and savings easier. Decentralizing keeps IT closer to the business but often leads to duplicate systems. Neither is always best, and the choice depends on what the business needs.\n\n### Keep IT strategy tied to the business\n**Strategic alignment** means that IT investment supports business goals. To check it, follow one line from top to bottom:\n\n1. Business goal: complete 40% of small-business loans online within two years.\n2. IT goal: let customers apply on a mobile phone and get an initial answer within ten minutes.\n3. Projects: an online application system, a credit scoring model and electronic signatures.\n4. Measures: share of loans made online, processing time and bad loan rate.\n\nA project that leads up to no business goal may be a waste. A business goal that leads down to no project may never be reached. Long-term strategy usually looks three to five years ahead, is broken down into annual plans and budgets and is adjusted as the business changes. If the business took no part in setting the IT strategy, the auditor should take note.\n\n### Design an organization with checks built in\n**Segregation of duties (SoD)** gives the key steps of an activity to different people, so that nobody can both do wrong and conceal it. These are common conflicts:\n\n- The person who writes a program can also release it to production alone.\n- The person who grants system access also reviews the access logs.\n- The database administrator also enters or approves business transactions.\n\nA small company may be unable to separate them all. It then needs a **compensating control**, such as an independent supervisor who reviews logs or reconciles totals, or mandatory leave, which lets a stand-in notice anything unusual. Under DevOps, developers and operations staff work together and release small changes often, using a tool that does it automatically. The tool can still separate duties if every change needs another person’s approval and release rights are restricted.\n\nReporting lines matter as well. When the CISO reports to the CIO, security may give way to deadlines and budgets, so there should be a direct channel to senior management. Internal audit should report to the audit committee and must not sit under the CIO.\n\n### Someone must answer for AI\nWhen a bank uses an AI model to decide on loans, responsibility does not pass to the algorithm. Governance has to settle at least who approves this use, who assesses the risk, who can switch the model off when it goes wrong and how a customer can ask for a human review. The organization also needs an inventory of its AI uses. Without one, management does not know which departments have started using outside tools by themselves.\n\n> The auditor works in this order. Read the business strategy, then the IT strategy, committee charters and minutes, and then test whether selected projects trace to business goals. For segregation of duties, look at actual access rights in the systems. Job descriptions only show how the work was meant to be divided.",
+  "keyPoints": [
+   {
+    "zh": "治理由董事会负责，定方向、设风险限度并监督结果。管理层负责规划、建设和运行。",
+    "en": "The board governs by setting direction and risk limits and overseeing results. Management plans, builds and runs."
+   },
+   {
+    "zh": "战略委员会向董事会提建议，指导委员会排优先级并监督重大项目。",
+    "en": "The strategy committee advises the board. The steering committee sets priorities and oversees major projects."
+   },
+   {
+    "zh": "重大 IT 项目要能追溯到业务目标，业务部门要参与决定。",
+    "en": "Major IT projects should trace to business goals, with the business taking part in the decision."
+   },
+   {
+    "zh": "一个人不应既能做错事又能掩盖它。分不开时，用独立检查作补偿。",
+    "en": "No one should be able both to do wrong and to conceal it. Where duties cannot be split, compensate with independent review."
+   },
+   {
+    "zh": "CISO 需要直达高级管理层的渠道，内部审计不能隶属于 CIO。",
+    "en": "The CISO needs a direct channel to senior management, and internal audit must not sit under the CIO."
+   },
+   {
+    "zh": "AI 作出的业务决定，仍由批准其用途的业务负责人承担最终责任。",
+    "en": "The business owner who approved the use of AI remains accountable for the decisions it makes."
+   }
+  ],
+  "examTips": [
+   "问谁对 IT 治理承担最终责任，答案是董事会。CIO、指导委员会和审计师都不是。",
+   "问审计 IT 战略首先看什么，选业务战略或业务目标。没有它，就无法判断 IT 计划是否一致。",
+   "指导委员会若全由 IT 人员组成，要警惕。没有业务代表，优先级就难以反映业务需要。",
+   "发现职责没有分离，下一步先查有没有补偿控制，再判断风险。直接要求增聘人员往往太快。"
+  ],
+  "examTipsEn": [
+   "The board is ultimately accountable for IT governance. The CIO, the steering committee and the auditor are not.",
+   "When auditing IT strategy, look FIRST at the business strategy or goals. Without them, alignment cannot be judged.",
+   "Be wary of a steering committee made up only of IT staff. Without business members, priorities are unlikely to reflect business needs.",
+   "After finding a lack of segregation, look next for compensating controls and then judge the risk. Demanding more staff at once is usually too hasty."
+  ],
+  "mnemonic": "董事会决定要不要在网上放贷，战略委员会替它想清楚，指导委员会排哪个系统先做，CIO 把系统做出来。",
+  "mnemonicEn": "The board decides whether to lend online, the strategy committee helps it think the matter through, the steering committee picks which system comes first and the CIO gets it built."
+ },
+ "flashcards": [
+  {
+   "frontEn": "IT governance",
+   "frontZh": "IT 治理",
+   "backZh": "由董事会负责，使 IT 支持业务目标、创造价值并把风险控制在限度内的决策和监督安排。",
+   "backEn": "The board’s arrangements for decisions and oversight that make IT support business goals, deliver value and stay within risk limits."
+  },
+  {
+   "frontEn": "IT strategy committee",
+   "frontZh": "IT 战略委员会",
+   "backZh": "董事会层面的委员会，就 IT 方向及其与业务战略的一致性向董事会提建议。",
+   "backEn": "A board-level committee that advises the board on IT direction and its alignment with business strategy."
+  },
+  {
+   "frontEn": "IT steering committee",
+   "frontZh": "IT 指导委员会",
+   "backZh": "由业务和 IT 高管组成，负责排定项目优先级、分配资源和监督重大项目。",
+   "backEn": "A committee of business and IT executives that ranks projects, allocates resources and oversees major projects."
+  },
+  {
+   "frontEn": "Strategic alignment",
+   "frontZh": "战略一致",
+   "backZh": "IT 的目标、投资和项目支持机构的业务目标。",
+   "backEn": "IT goals, investments and projects that support the goals of the business."
+  },
+  {
+   "frontEn": "Segregation of duties (SoD)",
+   "frontZh": "职责分离",
+   "backZh": "把关键步骤交给不同的人，防止一个人既出错或舞弊，又能掩盖。",
+   "backEn": "Giving key steps to different people so that no one can both make an error or commit fraud and conceal it."
+  },
+  {
+   "frontEn": "Compensating control",
+   "frontZh": "补偿控制",
+   "backZh": "理想的控制无法实施时，用来把风险降到可接受水平的替代控制。",
+   "backEn": "An alternative control that brings risk down to an acceptable level when the preferred one cannot be used."
+  },
+  {
+   "frontEn": "Accountability",
+   "frontZh": "最终责任",
+   "backZh": "对结果作出交代的责任。工作可以分派给别人，这种责任不能。",
+   "backEn": "The duty to answer for a result. The work can be delegated, but this duty cannot."
+  }
+ ]
+}

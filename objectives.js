@@ -1,55 +1,39 @@
-// The IDs match section, task and lower-case item in the 2025 CIA syllabi.
-// A question has at most one primary item. Broad items stay at task level.
+// Every topic is split into learning points. The split is this app's own. The
+// official outline stops at the topic, so the lower-case letters are not ISACA
+// numbering. A question has one main learning point and one decision.
 (function(root){
   'use strict';
-  function index(topics,questions,definitions){
+  function index(topics,questions){
     const units={};
-    for (const t of topics) {
-      t.objectiveIds=t.scope.map((en,i)=>{
+    for(const t of topics){
+      t.objectiveIds=t.objectives.map((o,i)=>{
         const id=t.id+String.fromCharCode(97+i);
-        const spec=definitions[id];
-        if (!spec || !spec[0] || !spec[1]) throw Error('考纲细项缺失 '+id);
-        const [zh,tip,relative,tipEn]=spec;
-        const base=[],timed=[];
-        for (const suffix of relative.split(' ').filter(Boolean)){
-          const q=questions[t.id+'-'+suffix];
-          if(!q || q.topicId!==t.id || q.objectiveId) throw Error('考纲与题目不对应 '+id+' '+suffix);
-          q.objectiveId=id;
-          (q.form?timed:base).push(q.id);
-        }
-        units[id]={id,topic:t.id,part:t.part,section:t.sectionId,en,zh,tip,tipEn,base,timed};
+        units[id]={id,topic:t.id,part:t.part,section:t.sectionId,...o,base:[],timed:[]};
         return id;
       });
     }
-    for (const q of Object.values(questions)) if(q.supplement) {
+    for(const q of Object.values(questions)){
       const unit=units[q.objectiveId];
-      if(!unit || unit.topic!==q.topicId || q.form) throw Error('补充题归类错误 '+q.id);
-      unit.base.push(q.id);
+      if(!unit||unit.topic!==q.topicId)throw Error('学习要点归类错误 '+q.id);
+      (q.form?unit.timed:unit.base).push(q.id);
     }
     return units;
   }
-  // A decision can span related syllabus items. Only practice IDs may be drawn
+  // A decision can span related learning points. Only practice IDs may be drawn
   // for a new case, even when the error came from a diagnostic or full paper.
-  function classify(topics,questions,definitions){
+  function classify(topics,questions){
     const groups={};
-    for (const t of topics) {
-      t.decisionIds=definitions[t.id].map(([label,list,related,zh,en,labelEn],i)=>{
-        const id=t.id+'.'+(i+1);
-        const base=[];
-        for(const suffix of list.split(' ').filter(Boolean)){
-          const q=questions[t.id+'-'+suffix];
-          if(!q || q.topicId!==t.id || q.decisionId) throw Error('判断练习归类错误 '+id+' '+suffix);
-          q.decisionId=id;
-          q.concept=label;
-          q.conceptEn=labelEn;
-          if(!q.form)base.push(q.id);
-        }
-        const more=related.split(' ').filter(Boolean).map(k=>k==='I'?'Domain I':k);
-        groups[id]={id,label,labelEn,topic:t.id,base,more,zh,en};
-        return id;
-      });
+    for(const t of topics)t.decisionIds=t.decisions.map((d,i)=>{
+      const id=t.id+'.'+(i+1);
+      groups[id]={id,label:d.zh,labelEn:d.en,topic:t.id,base:[],more:d.refs||[],zh:d.caseZh,en:d.caseEn};
+      return id;
+    });
+    for(const q of Object.values(questions)){
+      const g=groups[q.decisionId];
+      if(!g||g.topic!==q.topicId)throw Error('判断点归类错误 '+q.id);
+      q.concept=g.label;q.conceptEn=g.labelEn;
+      if(!q.form)g.base.push(q.id);
     }
-    for (const q of Object.values(questions)) if(!q.decisionId) throw Error('未归类 '+q.id);
     return groups;
   }
   function measure(C,u){
@@ -135,42 +119,14 @@
   }
   const href=(part,id='')=>'#/learn/checklist?part='+part+(id?'&item='+id:'');
   const practice=(part,id='')=>'#/practice?mode=coverage&part='+part+(id?'&item='+id:'');
-  // References attached to a question differ from optional background reading
-  // for a comparison case. A number in a calculation is never a citation.
-  function resources(db,questions) {
-    const labels={
-      'Domain I':'GIAS · 领域一', 'Domain III':'GIAS · 领域三',
-      ...Object.fromEntries(Object.entries(db.standards).map(([k])=>[k,'GIAS '+k])),
-      ...Object.fromEntries(Object.values(db.frameworks).map(f=>[f.id,f.badge]))
-    };
-    const byRef=Object.create(null);
-    for(const k of Object.keys(labels))byRef[k]=[];
-    const supplements=new Map();
-    for(const [key,ids] of Object.entries(db.additionalReadings || {})){
-      for(const id of ids){
-        if(!supplements.has(id))supplements.set(id,[]);
-        supplements.get(id).push(key);
-      }
-    }
+  // References attached to a question, and the practice questions behind each.
+  function resources(db,questions){
+    const labels=Object.fromEntries(Object.entries(db.items).map(([k,x])=>[k,x.badge]));
+    const byRef=Object.fromEntries(Object.keys(labels).map(k=>[k,[]]));
     for(const q of questions){
-      const tagged=String(q.ref||'');
-      const links=new Set(supplements.get(q.id));
-      for(const [re,id] of [
-        [/Domain I\b/,'Domain I'],[/Domain III\b/,'Domain III'],[/\bIPPF\b|Topical Requirements/,'IPPF_2024'],
-        [/Glossary/,'GLOSSARY'],[/Three Lines/,'THREE_LINES'],[/Fraud triangle|\bACFE\b/,'ACFE_FRAUD'],
-        [/COSO(?! ERM)/,'COSO_IC'],[/COSO ERM/,'COSO_ERM'],[/ISO 31000/,'ISO_31000'],[/COBIT/,'COBIT']
-      ])if(re.test(tagged))links.add(id);
-      for(const m of tagged.matchAll(/\b(\d{1,2}\.\d+)\b/g))links.add(m[1]);
-      if(!tagged) {
-        const text=[q.stemZh,q.stemEn,q.explanationZh].join(' ');
-        for(const m of text.matchAll(/(?:准则|\bGIAS|\bStandards?)\s*(\d{1,2}\.\d+)\b/gi)){
-          if(Object.hasOwn(db.standards,m[1]))links.add(m[1]);
-        }
-      }
-      q.readings=[...links];
-      if(tagged&&!links.size)throw Error('未找到参考资料 '+q.id);
-      for(const key of links){
-        if(!Object.hasOwn(labels,key))throw Error('参考资料编号无效 '+q.id);
+      q.readings||=[];
+      for(const key of q.readings){
+        if(!Object.hasOwn(labels,key))throw Error('参考资料编号无效 '+q.id+' '+key);
         if(!q.form)byRef[key].push(q.id);
       }
     }
@@ -186,9 +142,7 @@
     return C.shuffle(list).sort((a,b)=>rank(a)-rank(b)||
       (C.state.qStats[a]?.lastAt||0)-(C.state.qStats[b]?.lastAt||0)).slice(0,n);
   }
-  function refTitle(index,key,lang){
-    return lang==='en' && (key==='Domain I'||key==='Domain III')?'GIAS · '+key:index.labels[key];
-  }
+  const refTitle=(index,key)=>index.labels[key];
   function refButtons(C,keys) {
     return keys?.length?`<div class="reading-links">${keys.map(key=>
       `<button type="button" class="ref-jump-chip" data-quick-ref="${C.esc(key)}">${C.esc(refTitle(C.REF_INDEX,key,C.state.settings.lang))}</button>`).join('')}</div>`:'';
@@ -219,33 +173,15 @@
       </details>
     </div>`;
   }
-  // The three official 2025 editions break pages at different item letters.
-  // IDs sort in print order (each task number in these syllabi is one digit).
-  const pageStarts={
-    1:{en:'1A1 1A5 1B1 1B5 1C3 1D1',hk:'1A1 1A4 1A6 1A8 1B3 1B4h 1C1 1C4a 1C8 1D3c',cn:'1A1 1A6 1B1 1B5 1C3 1D1'},
-    2:{en:'2A1 2A3d 2A6 2B3 2B7',hk:'2A1 2A3 2A4 2A6 2B1 2B4 2B6a 2C1',cn:'2A1 2A4 2A6 2B3 2B7'},
-    3:{en:'3A1 3A4 3B3 3C3c 3D4c',hk:'3A1 3A3 3A4e 3B2 3C1d 3C3d 3D3 3D5 3D8',cn:'3A1 3A4 3C1 3D2 3D6c'}
-  };
-  function syllabusPages(id){
-    if(!/^[123][A-D][1-9][a-z]?$/.test(id))return [];
-    const part=id[0],base='https://www.theiia.org/globalassets/site/certifications/';
-    return [['hk','繁體','zh-Hant'],['cn','简体','zh-Hans'],['en','English','en']].map(([edition,name,lang])=>{
-      const page=pageStarts[part][edition].split(' ').filter(first=>first<=id).length;
-      const url=base+(edition==='en'
-        ?'certified-internal-auditor/cia-exam-why-how-and-what-is-changing/cia-part-'+part+'-syllabus.pdf'
-        :'certifications/cia/cia-part-'+part+'-syllabus-'+(edition==='hk'?'cht':'chs')+'.pdf');
-      return {edition,page,name,lang,href:url+'#page='+page};
-    });
-  }
+  const OUTLINE='https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline';
   function syllabusLinks(id,mode,inline=false){
-    const en=mode==='en',pages=syllabusPages(id);
-    if(!pages.length)return '';
+    const en=mode==='en',tid=/^\d[AB]\d+/.exec(id)?.[0],t=window.CISA?.TOPIC_MAP[tid];
+    if(!t)return '';
+    const text=en?`${id} belongs to the official topic “${t.titleEn}”. The letters a to e are this app's own breakdown.`:
+      `${id} 属于官方考点「${t.titleEn}」。编号末尾的字母是本站拆分的学习要点，不是 ISACA 编号。`;
     const tag=inline?'div':'details',title=inline?'strong':'summary';
-    return `<${tag} class="skill-tip syllabus-source">
-      <${title}>${en?'IIA exam syllabus':'IIA 考纲原文'} · ${id}</${title}>
-      <div class="reading-links">${pages.map(s=>`<a class="btn sm" href="${s.href}" target="_blank" rel="noopener noreferrer" lang="${s.lang}" data-script="fixed">${s.name} · p. ${s.page} ↗</a>`).join('')}</div>
-      <span class="faint">${en?'Online PDF. If the viewer opens at the cover, use the page shown above.':'联网打开 PDF。如停在封面，可按上方页码查阅。'}</span>
-    </${tag}>`;
+    return `<${tag} class="skill-tip syllabus-source"><${title}>${en?'ISACA exam content outline':'ISACA 考纲对应位置'}</${title}>
+      <p>${text}</p><a class="btn sm" href="${OUTLINE}" target="_blank" rel="noopener noreferrer">${en?'Official outline':'官方考纲'} ↗</a></${tag}>`;
   }
   function studyRule(C,u){
     const lang=C.state.settings.lang;
@@ -270,10 +206,10 @@
         ${additional.length?`<div class="ref-item"><span>${en?'Further reading':'延伸阅读'}</span>${refButtons(C,additional)}</div>`:''}
       </details>
       ${StudyMethods.render(C,q,StudyGuide)}
-      ${u?StudyTerms.note(u.id):''}
+      ${StudyTerms.note(C,q.topicId)}
       ${syllabusLinks(u?.id||q.topicId,mode)}
       ${StudyNotebook.note(C,q.id)}
-      ${u?`<a class="btn sm" href="${href(u.part,u.id)}">${en?'View syllabus item and practice':'查看细项与练习'}</a>`:''}
+      ${u?`<a class="btn sm" href="${href(u.part,u.id)}">${en?'View learning point and practice':'查看学习要点与练习'}</a>`:''}
     </div>`;
   }
 
@@ -281,7 +217,7 @@
     const {lang}=C.state.settings, en=lang==='en';
     const english={weak:'Review',new:'New',working:'In progress',strong:'Two correct first attempts'};
     return `<div class="scope">
-      <h2>${en?'Syllabus and practice':'考纲细项与练习'}</h2>
+      <h2>${en?'Learning points and practice':'学习要点与练习'}</h2>
       ${syllabusLinks(t.id,lang)}
       <ul>${t.objectiveIds.map(id=>{
         const u=C.OBJECTIVES[id],r=measure(C,u);
@@ -296,7 +232,7 @@
   function home(C,part){
     const m=overview(C,part);
     return `<div class="coverage-overview">
-      <div class="row between"><b>考纲细项 · 已练 ${m.attempted} / ${m.total}</b><span>${m.weak} 项待复习</span></div>
+      <div class="row between"><b>学习要点 · 已练 ${m.attempted} / ${m.total}</b><span>${m.weak} 项待复习</span></div>
       <div class="bar thin"><i style="width:${100*m.attempted/m.total}%"></i></div>
       <div class="row"><a class="btn sm" href="${href(part)}">逐项检查</a>
         <a class="btn sm" href="${practice(part)}">补弱与查漏 · 10 题</a></div>
@@ -306,19 +242,19 @@
     const {esc}=C;
     const selected=params.get('item');
     const item=Object.hasOwn(C.OBJECTIVES,selected)?C.OBJECTIVES[selected]:null;
-    const part=item?.part || ([1,2,3].includes(+params.get('part'))?+params.get('part'):StudyCoach.focus(C));
+    const part=item?.part || (C.PARTS.some(p=>p.part===+params.get('part'))?+params.get('part'):StudyCoach.focus(C));
     const p=C.PART_MAP[part],list=rows(C,part),m=overview(C,part);
     el.innerHTML=`<div class="checklist stack">
       ${C.studyReturnLink?.() || ''}
       <div class="page-head">
         <div>
-          <span class="eyebrow">CIA · ${esc(p.titleZh)}</span>
-          <h1>考纲细项检查</h1>
-          <p>先独立做题，再展开判断要点。题号按 2025 考纲的模块、考点及细项编排。建议先练 3 题，余下的留作隔日检验。也可以直接做一组 7 题。</p>
+          <span class="eyebrow">领域 ${part} · ${esc(p.titleZh)}</span>
+          <h1>学习要点检查</h1>
+          <p>每个考点拆成 3 至 5 个学习要点。先独立做题，再展开判断要点。建议先练 3 题，余下的留作隔日检验。</p>
         </div>
         <a class="btn primary" href="${practice(part)}">补弱与查漏 · 10 题</a>
       </div>
-      <div class="seg">${C.PARTS.map(p=>`<a class="btn sm ${p.part===part?'primary':''}" href="${href(p.part)}">Part ${p.part}</a>`).join('')}</div>
+      <div class="seg">${C.PARTS.map(p=>`<a class="btn sm ${p.part===part?'primary':''}" href="${href(p.part)}">领域 ${p.part}</a>`).join('')}</div>
       <section class="card">
         <div class="row between">
           <h2>已练 ${m.attempted} / ${m.total} 项</h2>
@@ -326,16 +262,16 @@
         </div>
         <div class="bar thin"><i style="width:${100*m.attempted/m.total}%"></i></div>
         <details class="method"><summary>进度和配题方法</summary>
-          <p>每道题最多归入一个主要细项。覆盖率按已回答过至少一道对应基础题的细项计算，综合题只计入所属考点。每个细项的练习优先选新题，不会提前使用模拟卷。</p>
-          <p>最近答错、未答或没把握的题（含计时题）会使该细项标记为待复习。最近一次失误之后，有两道不同基础题首次见到就有把握答对，且没有待复习问题，才显示「两题首次答对」。旧版未记录的首次表现不推算。</p>
+          <p>每道题归入一个主要学习要点。覆盖率按已回答过至少一道练习题的要点计算。练习优先选新题，不会提前使用模拟卷。</p>
+          <p>最近答错、未答或没把握的题（含计时题）会使该要点标记为待复习。最近一次失误之后，有两道不同基础题首次见到就有把握答对，且没有待复习问题，才显示「两题首次答对」。</p>
           <p>练完并不代表一定掌握。已无新题时，先尝试用自己的话讲解，隔日复练，再用独立模拟卷检验。</p>
-          <a class="btn sm" href="https://www.theiia.org/globalassets/site/certifications/certifications/cia/cia-part-${part}-syllabus-cht.pdf" target="_blank" rel="noopener noreferrer">IIA 官方考纲 · 繁体 PDF ↗</a>
+          <a class="btn sm" href="${OUTLINE}" target="_blank" rel="noopener noreferrer">ISACA 官方考纲 ↗</a>
         </details>
         <div class="row filters">
-          <input type="search" id="skill-search" placeholder="编号、中文或英文，例如 1A1a" aria-label="搜索考纲细项" value="${esc(item?.id||'')}">
+          <input type="search" id="skill-search" placeholder="编号、中文或英文，例如 1B2c" aria-label="搜索学习要点" value="${esc(item?.id||'')}">
           <select id="skill-section" aria-label="筛选模块">
             <option value="">全部模块</option>
-            ${p.sections.map(s=>`<option value="${s.id}">${s.id} · ${esc(s.titleZh)}（${s.weight}%）</option>`).join('')}
+            ${p.sections.map(s=>`<option value="${s.id}">${s.id} · ${esc(s.titleZh)}（约 ${s.weight}%）</option>`).join('')}
           </select>
           <select id="skill-status" aria-label="筛选进度">
             <option value="">全部进度</option>
@@ -355,7 +291,7 @@
       const status=get('status').value,section=get('section').value;
       const filtered=list.filter(({u,status:key})=>{
         if(status && status!==key || section && u.section!==section) return false;
-        const title=C.TOPIC_MAP[u.topic].titleZh;
+        const title=C.TOPIC_MAP[u.topic].titleZh+' '+C.TOPIC_MAP[u.topic].titleEn;
         const hay=[u.id,u.zh,u.en,u.tip,u.tipEn,title,StudyTerms.words(u.id)].join(' ').toLowerCase();
         return tokens.every(t=>hay.includes(t));
       });
@@ -374,14 +310,14 @@
               <a class="btn sm" data-practise-skill href="${practice(part,u.id)}">${unseen?'练此项':'重练'} · ${Math.min(u.base.length,3)} 题</a>
               <a class="btn sm" data-seven-skill href="${practice(part,u.id)}&amp;n=7">练 ${Math.min(u.base.length,7)} 题</a></div>
           </div>
-        </article>`).join('')||'<p class="muted">没有匹配项，请更换科目或清除筛选。</p>';
+        </article>`).join('')||'<p class="muted">没有匹配项，请更换领域或清除筛选。</p>';
     }
     get('search').oninput=update;
     get('status').onchange=get('section').onchange=update;
     get('clear').onclick=()=>{get('status').value=get('section').value=get('search').value='';update();};
     update();
   }
-  const api={index,classify,measure,overview,rows,drill,remedy,href,practice,resources,related,refTitle,syllabusPages,syllabusLinks,why,explain,feedback,lesson,home,render};
+  const api={index,classify,measure,overview,rows,drill,remedy,href,practice,resources,related,refTitle,syllabusLinks,why,explain,feedback,lesson,home,render};
   if(typeof module!=='undefined')module.exports=api;
   else root.Objectives=api;
 })(globalThis);

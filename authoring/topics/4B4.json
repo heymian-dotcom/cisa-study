@@ -1,0 +1,184 @@
+{
+ "id": "4B4",
+ "objectives": [
+  {
+   "en": "Separate business continuity from emergency response and disaster recovery",
+   "zh": "分清业务连续、应急响应与灾难恢复",
+   "tip": "应急计划先保人命，业务连续性计划让关键业务继续做，灾难恢复计划把 IT 系统恢复起来。",
+   "tipEn": "Emergency plans protect lives first. The business continuity plan keeps critical work going. The disaster recovery plan brings IT systems back."
+  },
+  {
+   "en": "Put the steps of continuity planning in the right order",
+   "zh": "排好业务连续性规划的次序",
+   "tip": "先有管理层支持、政策和范围，再做业务影响分析，然后定策略、写计划、培训演练。没有分析就写计划，次序就错了。",
+   "tipEn": "Management support, policy and scope come first, then the business impact analysis, then strategy, plan writing, training and exercises. Writing a plan without the analysis is out of order."
+  },
+  {
+   "en": "Assign ownership and authority to activate the plan",
+   "zh": "明确计划的责任人与启动权限",
+   "tip": "高级管理层承担最终责任，业务部门写自己的恢复步骤，协调人负责推动。启动条件和有权启动的人要事先写明。",
+   "tipEn": "Senior management is ultimately accountable, business units write their own recovery steps and a coordinator drives the work. State in advance the activation criteria and who may activate."
+  },
+  {
+   "en": "Choose an exercise type that fits the objective and the risk",
+   "zh": "按目的和风险选择演练方式",
+   "tip": "先桌面推演，再局部实做，最后全面演练。检验越真实，证据越有力，对业务的干扰也越大。",
+   "tipEn": "Start on paper, move to a partial live exercise and finish with a full one. The more realistic the exercise, the stronger the evidence and the greater the disruption."
+  },
+  {
+   "en": "Assess whether the plan is current and usable",
+   "zh": "评价计划是否最新、可用",
+   "tip": "业务、系统、人员或供应商有重大变化，就要更新计划，不必等到年度复核。计划要有一份断网时也拿得到。",
+   "tipEn": "Update the plan when the business, systems, people or suppliers change significantly, without waiting for the annual review. One copy must be reachable when the network is down."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "业务连续性计划与灾难恢复计划",
+   "en": "Business continuity or disaster recovery plan",
+   "caseZh": "订单系统停了。仓库改用纸质单据继续发货，写在业务连续性计划里。IT 团队在备用站点重建订单系统，写在灾难恢复计划里。前者由业务部门主导，后者由 IT 部门主导。",
+   "caseEn": "The order system is down. Shipping goods with paper forms belongs in the business continuity plan and is led by the business. Rebuilding the system at the alternate site belongs in the disaster recovery plan and is led by IT.",
+   "refs": [
+    "ISO22301",
+    "NIST_CP"
+   ]
+  },
+  {
+   "zh": "规划步骤的先后",
+   "en": "The order of planning steps",
+   "caseZh": "公司刚批准了业务连续性政策，项目组打算马上签备用办公室合同。此时还不知道哪些业务关键、最多能停多久，应先完成业务影响分析，再选策略。",
+   "caseEn": "A company has just approved its continuity policy and the team wants to sign for alternate office space. It does not yet know which processes are critical or how long they can stop, so the business impact analysis comes before the strategy.",
+   "refs": [
+    "ISO22301"
+   ]
+  },
+  {
+   "zh": "最终负责、编写与启动",
+   "en": "Who is accountable, who writes, who activates",
+   "caseZh": "IT 部门独自写完全公司的计划，仓储部从未看过。高级管理层应承担最终责任，仓储部应写自己的手工流程，预先指定的危机负责人才有权宣布启动。",
+   "caseEn": "IT wrote the whole company’s plan alone and the warehouse has never seen it. Senior management should be accountable, the warehouse should write its own manual procedures and only the designated crisis leader should be able to activate the plan.",
+   "refs": [
+    "ISO22301",
+    "COBIT"
+   ]
+  },
+  {
+   "zh": "保护人员与恢复业务",
+   "en": "Protecting people or restoring business",
+   "caseZh": "办公楼起火，有人提议先搬走服务器。第一步是疏散并清点人员。确认人员安全后，才评估损失、决定是否启动计划，并由指定发言人对外说明。",
+   "caseEn": "An office building is on fire and someone suggests saving the servers. The first step is to evacuate and account for people. Damage assessment, the activation decision and statements by the designated spokesperson come afterward.",
+   "refs": [
+    "ISO22301"
+   ]
+  },
+  {
+   "zh": "桌面推演、局部演练与全面演练",
+   "en": "Tabletop, partial or full exercise",
+   "caseZh": "计划刚写好，先召集各部门坐下来按情境逐步讨论，找出明显漏洞。第一次就停掉真实业务做全面演练，可能自己造成一次中断。",
+   "caseEn": "For a newly written plan, bring departments together to talk through a scenario and find the obvious gaps. Stopping real operations for a full exercise the first time could cause the very disruption the plan is meant to handle.",
+   "refs": [
+    "ISO22301",
+    "NIST_CP"
+   ]
+  },
+  {
+   "zh": "定期复核与变更触发的更新",
+   "en": "Scheduled review or change-driven update",
+   "caseZh": "连续性计划上个月刚完成年度复核。本月公司关闭了备用办公室，并换了主要配送商。若等到明年才改，这段时间启动计划就会落空，所以重大变更要立即触发更新。",
+   "caseEn": "The continuity plan passed its annual review last month. This month the company closes its alternate office and changes its main delivery partner. Waiting for next year’s review would leave a plan that fails when activated, so a major change must trigger an update at once.",
+   "refs": [
+    "ISO22301",
+    "NIST_CP"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "ISO 22301（业务连续性管理体系）· COBIT 2019 DSS04（业务连续性）· NIST SP 800-34",
+  "content": "### 一次事故，三种计划\n一家物流公司的订单系统早上被勒索软件加密。以下三件事由不同的计划处理：\n\n- **应急响应计划**处理眼前的危险。火灾时疏散人员，网络攻击时隔离受感染的电脑。\n- **业务连续性计划**（Business continuity plan, BCP）让关键业务继续做。仓库改用纸质单据，先发药品和生鲜。\n- **灾难恢复计划**（Disaster recovery plan, DRP）恢复 IT 系统和数据。它支持业务连续性计划，由 IT 部门执行。\n\n业务连续性计划还要覆盖没有 IT 故障的情况，例如疫情、台风、大楼封闭或主要供应商倒闭。\n\n### 按次序建立计划\n1. 高级管理层批准政策、范围和资源，指定协调人。\n2. 做风险评估和**业务影响分析**（BIA），找出关键业务、依赖关系和最长可停时间。\n3. 选择连续性策略，例如手工处理、远程办公、备用场地或后备供应商，由管理层按成本和风险批准。\n4. 各业务部门写出自己的步骤。\n5. 培训有关人员，进行演练。\n6. 按演练结果和业务变化持续更新。\n\n没有做业务影响分析就写计划，等于猜哪项业务重要。保险可以补偿损失，但不能让业务恢复运作，只能作为补充。\n\n### 计划里要写什么\n关键是写清谁在什么条件下做什么。启动条件要能直接判断，例如“订单系统预计停机超过 4 小时”。有权启动的人和替代人都要写明。下表是物流公司的例子。\n\n| 阶段 | 要做的事 | 负责人 |\n|---|---|---|\n| **立即应对** | 保护人员，隔离受影响系统 | 应急小组 |\n| **评估与启动** | 估计停机时间，对照条件决定是否启动 | 危机负责人 |\n| **对外沟通** | 用统一口径通知客户、监管机构和媒体 | 指定发言人 |\n| **维持业务** | 用连续编号的纸质单据发货，先处理药品和生鲜 | 仓储部 |\n| **恢复系统** | 按优先次序恢复系统和数据 | IT 恢复小组 |\n| **回到正常** | 补录纸质单据，与库存核对，总结经验 | 业务部门与 IT |\n\n手工处理期间，控制也不能停。单据要编号，大额发货仍要两人批准，恢复后逐张补录和核对，否则容易出现漏单、重复发货和舞弊。\n\n**联络树**（Call tree）写明谁通知谁，每人都有替代联系人。勒索事件中，公司邮箱和内部电话可能都不能用，所以要有另一种联络方式，并在离线处保存计划副本。\n\n> 人员安全永远排在第一位。确认人员安全之前，不处理设备、数据和业务。\n\n### 演练由浅入深\n| 方式 | 怎样做 | 能证明什么 | 对业务的影响 |\n|---|---|---|---|\n| **桌面推演**（Tabletop exercise），也称纸面测试 | 负责人围坐，按情境逐步讨论 | 职责和步骤有没有漏洞 | 几乎没有 |\n| **局部演练**（Preparedness test） | 实际做一部分，例如一个仓库用纸质单据半天 | 该部分资源和步骤能否运作 | 有限 |\n| **全面演练**（Full operational test） | 接近真实地启动整个计划 | 各部门能否配合并达到时间目标 | 大，要事先批准 |\n\n每次演练都要有目标、记录和改进项。发现问题不算失败。发现后没有人跟进，才是控制缺陷。\n\n### 审计师怎样检查\n1. 确认业务影响分析是最新的，计划覆盖了所有关键业务。\n2. 访谈执行人员，看他们是否知道自己的任务。抽打联络树上的几个电话。\n3. 查看演练记录，比较实际时间与目标，跟进未完成的改进项。\n4. 核对近期的业务、系统、人员和供应商变化有没有写进计划。\n5. 了解关键供应商的连续性安排。供应商停了，自己的计划也可能落空。",
+  "contentEn": "### One incident, three plans\nOne morning, ransomware encrypts the order system of a logistics company. Three different plans deal with what follows:\n\n- The **emergency response plan** handles the immediate danger. In a fire it evacuates people. In a cyberattack it isolates infected computers.\n- The **business continuity plan (BCP)** keeps critical work going. The warehouse switches to paper forms and ships medicine and fresh food first.\n- The **disaster recovery plan (DRP)** restores IT systems and data. It supports the BCP and is carried out by IT.\n\nThe BCP must also cover disruptions with no IT failure, such as an epidemic, a typhoon, a closed building or the collapse of a major supplier.\n\n### Build the plan in the right order\n1. Senior management approves the policy, scope and resources and names a coordinator.\n2. A risk assessment and **business impact analysis (BIA)** identify critical processes, dependencies and the longest tolerable outage.\n3. Continuity strategies are selected, such as manual processing, remote work, alternate premises or backup suppliers. Management approves them by weighing cost against risk.\n4. Each business unit writes its own procedures.\n5. The people involved are trained and the plan is exercised.\n6. The plan is kept up to date as exercises and business changes require.\n\nWriting a plan without a BIA means guessing which processes matter. Insurance can compensate for a loss, but it does not get the business running again, so it is only a supplement.\n\n### What the plan must say\nThe plan must make clear who does what, and under which conditions. Activation criteria should be easy to judge, for example “the order system is expected to be down for more than 4 hours.” Name the person who can activate the plan, and a deputy. The table shows the logistics company’s plan.\n\n| Stage | What happens | Who is responsible |\n|---|---|---|\n| **Immediate response** | Protect people and isolate affected systems | Emergency team |\n| **Assessment and activation** | Estimate the outage and decide on activation against the criteria | Crisis leader |\n| **External communication** | Give customers, regulators and the media one consistent message | Designated spokesperson |\n| **Keeping work going** | Ship with prenumbered paper forms, medicine and fresh food first | Warehouse |\n| **System recovery** | Restore systems and data in order of priority | IT recovery team |\n| **Return to normal** | Enter the paper forms, reconcile with inventory and record lessons learned | Business units and IT |\n\nControls must continue during manual processing. Forms are numbered, large shipments still need two approvals, and every form is entered and reconciled afterward. Otherwise orders are missed or shipped twice, and fraud becomes easier.\n\nA **call tree** states who notifies whom, with a deputy for each person. In a ransomware attack, company email and internal phones may both be down. The company needs another way to communicate and an offline copy of the plan.\n\n> Human safety always comes first. Equipment, data and business operations wait until people are safe.\n\n### Exercise in stages\n| Type | How it is done | What it shows | Effect on business |\n|---|---|---|---|\n| **Tabletop exercise**, also called a paper test | Those responsible sit down and talk through a scenario | Gaps in roles and steps | Almost none |\n| **Preparedness test** | Part of the plan is carried out, for example one warehouse uses paper forms for half a day | Whether the resources and steps for that part work | Limited |\n| **Full operational test** | The entire plan is activated under near-real conditions | Whether departments work together and meet time targets | Large, so prior approval is needed |\n\nEvery exercise needs objectives, a record and a list of improvements. Finding problems does not make an exercise a failure. Leaving them without follow-up is a control deficiency.\n\n### What the IS auditor checks\n1. Confirm that the BIA is current and that the plan covers every critical process.\n2. Interview those who would carry out the plan to see whether they know their tasks. Dial a few numbers from the call tree.\n3. Review exercise records, compare actual times with targets and follow up on open improvements.\n4. Check that recent changes in the business, systems, people and suppliers are reflected in the plan.\n5. Learn what continuity arrangements key suppliers have. If a supplier stops, the organization’s own plan may fail as well.",
+  "keyPoints": [
+   {
+    "zh": "业务连续性计划维持关键业务，灾难恢复计划恢复 IT 系统，后者支持前者。",
+    "en": "The BCP keeps critical business going. The DRP restores IT systems in support of it."
+   },
+   {
+    "zh": "规划次序是政策与范围、业务影响分析、策略、编写计划、培训演练、维护。",
+    "en": "The planning order is policy and scope, BIA, strategy, plan writing, training and exercises, then maintenance."
+   },
+   {
+    "zh": "高级管理层承担最终责任，业务部门写自己的步骤，启动权限事先指定。",
+    "en": "Senior management is ultimately accountable, business units write their own steps and activation authority is assigned in advance."
+   },
+   {
+    "zh": "任何情境下，人员安全都先于设备、数据和业务。",
+    "en": "In every scenario, human safety comes before equipment, data and business operations."
+   },
+   {
+    "zh": "手工处理期间仍要保留编号、批准和事后核对等控制。",
+    "en": "Numbering, approval and later reconciliation must continue during manual processing."
+   },
+   {
+    "zh": "业务、系统、人员或供应商有重大变化，就要更新计划并重新演练受影响的部分。",
+    "en": "A major change in the business, systems, people or suppliers calls for an update and a new exercise of the affected part."
+   }
+  ],
+  "examTips": [
+   "选项里有“疏散人员”或“确认人员安全”，而情境是火灾、水灾等实体危险，通常先选它。",
+   "问制定计划的第一步，先看情境走到哪里。还没有管理层支持和范围，就先取得支持。已经有了，下一步是业务影响分析。",
+   "问计划有没有效的最佳证据，选演练结果。计划写得完整、管理层已签字，都不能证明能执行。",
+   "审计师的角色是评价计划和观察演练。由审计师编写计划或指挥恢复，会损害独立性。"
+  ],
+  "examTipsEn": [
+   "If the scenario is a physical danger such as fire or flood and an option concerns evacuating people or confirming their safety, that option usually comes first.",
+   "For the first step in planning, see how far the scenario has gone. Without management support and scope, obtain them. If they exist, the next step is the BIA.",
+   "For the best evidence that a plan is effective, choose exercise results. A complete document or a management signature does not prove that it can be carried out.",
+   "The auditor evaluates the plan and observes exercises. Writing the plan or directing the recovery would impair independence."
+  ],
+  "mnemonic": "系统停了，仓库拿纸单照样发货，这是业务连续。IT 把系统救回来，这是灾难恢复。起火先救人，这是应急响应。",
+  "mnemonicEn": "The system is down and the warehouse ships with paper forms. That is business continuity. IT brings the system back. That is disaster recovery. Getting people out of a fire first is emergency response."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Business continuity plan (BCP)",
+   "frontZh": "业务连续性计划",
+   "backZh": "说明中断期间怎样维持关键业务并回到正常的书面安排，由业务部门参与编写并执行。",
+   "backEn": "A documented arrangement for keeping critical business going during a disruption and returning to normal, written and carried out with the business units."
+  },
+  {
+   "frontEn": "Activation criteria",
+   "frontZh": "启动条件",
+   "backZh": "事先写明的判断标准，达到时由指定的人宣布启动计划，例如预计停机超过 4 小时。",
+   "backEn": "Standards set in advance that tell the designated person when to activate the plan, such as an expected outage of more than 4 hours."
+  },
+  {
+   "frontEn": "Call tree",
+   "frontZh": "联络树",
+   "backZh": "事故发生时谁通知谁的联系安排，包括替代联系人。人员变动后要立即更新，并定期实测。",
+   "backEn": "An arrangement showing who notifies whom in an incident, with deputies. It must be updated when staff change and tested regularly."
+  },
+  {
+   "frontEn": "Tabletop exercise",
+   "frontZh": "桌面推演",
+   "backZh": "负责人按假设情境逐步讨论应对办法。成本低，适合检验新计划的职责和步骤。",
+   "backEn": "Those responsible talk through their response to a scenario. It costs little and suits checking the roles and steps in a new plan."
+  },
+  {
+   "frontEn": "Full operational test",
+   "frontZh": "全面演练",
+   "backZh": "在接近真实的条件下启动整个计划。证据最有力，对业务的风险也最大。",
+   "backEn": "Activating the entire plan under near-real conditions. It gives the strongest evidence and carries the greatest risk to operations."
+  },
+  {
+   "frontEn": "Crisis communication",
+   "frontZh": "危机沟通",
+   "backZh": "由指定发言人向员工、客户、监管机构和媒体发布一致的信息，避免各说各话。",
+   "backEn": "Consistent information given to staff, customers, regulators and the media by a designated spokesperson."
+  },
+  {
+   "frontEn": "Business continuity coordinator",
+   "frontZh": "业务连续性协调人",
+   "backZh": "推动规划、演练和更新工作的人。最终责任仍在高级管理层。",
+   "backEn": "The person who drives planning, exercises and updates. Ultimate accountability stays with senior management."
+  }
+ ]
+}

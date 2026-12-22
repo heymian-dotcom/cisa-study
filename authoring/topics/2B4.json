@@ -1,0 +1,179 @@
+{
+ "id": "2B4",
+ "objectives": [
+  {
+   "en": "Distinguish quality assurance, quality control and audit",
+   "zh": "区分质量保证、质量控制和内部审计",
+   "tip": "看做事的方法有没有照标准执行，是质量保证。看这个成品有没有缺陷，是质量控制。独立评价两者是否有效，是审计。",
+   "tipEn": "Checking that work follows the standard method is quality assurance. Checking a given product for defects is quality control. Independently evaluating whether both are effective is audit."
+  },
+  {
+   "en": "Evaluate the quality management system",
+   "zh": "评价质量管理体系",
+   "tip": "先有质量政策和标准，才谈得上检查。发现缺陷后，除了修好它，还要消除原因，防止再次发生。",
+   "tipEn": "Policy and standards must exist before anyone can check against them. When a defect is found, fix it and also remove its cause so that it does not return."
+  },
+  {
+   "en": "Use cost and maturity data to improve processes",
+   "zh": "用成本和成熟度数据改进流程",
+   "tip": "缺陷发现得越晚，改正通常越贵。成熟度目标按业务需要和风险来定，不必每个流程都做到最高级。",
+   "tipEn": "The later a defect is found, the more it usually costs to fix. Set the target maturity level by business need and risk. Not every process has to reach the top."
+  },
+  {
+   "en": "Evaluate quality gates in automated delivery",
+   "zh": "评价自动化交付中的质量关卡",
+   "tip": "关卡要在流水线中强制执行，开发人员不能自行放宽。需求是否正确，仍要由人判断。",
+   "tipEn": "Gates must be enforced in the pipeline, and developers must not be able to relax them. Whether the requirement itself is right still takes human judgment."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "质量保证与质量控制",
+   "en": "Quality assurance or quality control",
+   "caseZh": "质量人员抽查十个项目，看是否都按标准做了代码审查，这是质量保证。测试人员运行新版理赔系统，发现赔付金额算错，这是质量控制。",
+   "caseEn": "Quality staff review ten projects to see whether each did the code reviews the standard requires. That is quality assurance. A tester runs the new claims system and finds a wrong payout. That is quality control.",
+   "refs": [
+    "SDLC",
+    "COBIT"
+   ]
+  },
+  {
+   "zh": "质量保证向谁报告",
+   "en": "Who quality assurance reports to",
+   "caseZh": "质量保证人员向项目经理汇报，而项目经理的奖金取决于按时上线，严重问题就可能被压下来。改为向项目以外的管理层汇报，才能如实提出暂缓上线。",
+   "caseEn": "If quality assurance staff report to a project manager whose bonus depends on the launch date, serious problems may be played down. Reporting to management outside the project lets them recommend a delay openly.",
+   "refs": [
+    "COBIT",
+    "ITAF1002"
+   ]
+  },
+  {
+   "zh": "改正缺陷与纠正措施",
+   "en": "Correction or corrective action",
+   "caseZh": "系统把一批保单的到期日算错，团队当晚改正数据，这是改正缺陷。随后查明程序没有处理闰年，于是修改程序并把闰年加入测试标准，这是纠正措施。",
+   "caseEn": "A system calculates the wrong expiry date for a batch of policies, and the team fixes the data that night. That is correction. The team then learns that the program ignores leap years, changes the code and adds leap years to the test standard. That is corrective action.",
+   "refs": [
+    "ITSM",
+    "CMMI"
+   ]
+  },
+  {
+   "zh": "质量成本花在哪里",
+   "en": "Where to spend on quality",
+   "caseZh": "公司每年花 70 万元处理上线后的故障和赔偿，只花 10 万元做培训和设计评审。把预防费用加倍，若能使事故费用降到 30 万元，总成本反而下降。",
+   "caseEn": "A company spends $700,000 a year on failures and compensation after release and only $100,000 on training and design reviews. If doubling prevention cuts failure costs to $300,000, the total cost falls.",
+   "refs": [
+    "CMMI",
+    "SDLC"
+   ]
+  },
+  {
+   "zh": "流程处于哪个成熟度",
+   "en": "Which maturity level a process has reached",
+   "caseZh": "各项目组都有计划和跟踪，但做法各不相同，属于已管理级。公司制定统一流程，各组按需要裁剪使用，才到已定义级。能用统计数据预测缺陷数量，是量化管理级。",
+   "caseEn": "Every project team plans and tracks its work, each in its own way: the Managed level. Once the company sets a common process that teams tailor to their needs, it reaches Defined. Predicting defect counts from statistics marks Quantitatively Managed.",
+   "refs": [
+    "CMMI"
+   ]
+  },
+  {
+   "zh": "自动关卡与人工复核",
+   "en": "Automated gate or human review",
+   "caseZh": "流水线发现程序有高危漏洞，自动停止发布，适合用自动关卡。新规则拒赔某类客户是否公平，扫描工具判断不了，要由懂业务的人复核。",
+   "caseEn": "A pipeline that detects a critical vulnerability and stops the release is a good use of an automated gate. No scanner can judge whether a new rule that denies claims from one group of customers is fair. That takes a reviewer who knows the business.",
+   "refs": [
+    "SDLC",
+    "AI_GOV"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "ISO 9001 · CMMI · COBIT · ITAF 1002（组织独立性）",
+  "content": "### 质量保证、质量控制和审计\n质量是指系统满足已确定的需求和用户的实际需要。以一家保险公司的理赔系统团队为例，有三种工作容易混淆：\n\n| 工作 | 关注什么 | 例子 | 由谁负责 |\n|---|---|---|---|\n| **质量保证**（Quality Assurance, QA） | 做事的过程，重在预防 | 检查每个项目是否都按标准做代码审查 | 独立于项目的质量人员 |\n| **质量控制**（Quality Control, QC） | 做出来的产品，重在发现缺陷 | 测试新版本的赔付金额是否正确 | 测试人员和复核人员 |\n| **内部审计** | 上述安排是否有效 | 评价质量保证有没有覆盖高风险项目 | 独立于管理层的审计师 |\n\n质量保证属于管理层的工作，但不能由赶工期的项目经理说了算，否则发现的问题可能被压下来。质量保证应能直接向项目以外的管理层报告。编写程序的人也不能单独批准自己的程序。\n\n审计师可以参考质量保证的结果，但要先评价其工作质量。审计师若亲自设计或执行质量保证，日后就不能客观地审计这一部分。\n\n### 质量管理体系怎样运转\n**质量管理体系**（Quality Management System, QMS）由政策、标准、流程、职责和记录组成。ISO 9001 规定了这种体系的要求。通过认证，说明认证范围内的体系符合要求，不能保证每个版本都没有缺陷。体系按 **PDCA** 循环不断改进：\n\n1. **策划**（Plan）：定出目标和标准，例如上线后的严重缺陷每季度不超过两个。\n2. **实施**（Do）：按标准开发、审查和测试。\n3. **检查**（Check）：把缺陷数据与目标比较。\n4. **改进**（Act）：找出偏差的原因，修改标准或培训。\n\n发现缺陷后有两步。**改正**（Correction）是把这一个错误修好。**纠正措施**（Corrective action）是消除根本原因，防止同样的错误再次发生。只做第一步，同类缺陷会反复出现。\n\n### 用成本数据决定改进方向\n质量成本分为四类。下面是理赔系统团队一年的假设数字：\n\n| 类别 | 包括什么 | 改进前 | 改进后 |\n|---|---|---|---|\n| **预防** | 培训、标准、设计评审 | 10 万元 | 20 万元 |\n| **评估** | 测试、代码审查 | 20 万元 | 20 万元 |\n| **内部失败** | 上线前的返工 | 20 万元 | 20 万元 |\n| **外部失败** | 上线后的故障、赔偿和投诉 | 70 万元 | 30 万元 |\n| **合计** | 四类相加 | 120 万元 | 90 万元 |\n\n预防多花 10 万元，外部失败少了 40 万元，总成本下降 30 万元。缺陷发现得越晚，要返工的环节越多。在需求阶段写错一条赔付规则，改几行文字就够了。上线后才发现，就要改程序、重新测试、更正已付金额，还要向客户解释。\n\n**六西格玛**（Six Sigma）用统计方法减少流程的波动和缺陷，步骤是定义、测量、分析、改进和控制（DMAIC）。\n\n### 看懂流程成熟度\n**能力成熟度模型集成**（CMMI）把组织的成熟度由低到高分为五级：\n\n- **初始级**：工作靠个人努力，结果难以预测。\n- **已管理级**：每个项目都有计划和跟踪，但各项目做法不同。\n- **已定义级**：全公司有统一流程，各项目按需要裁剪。\n- **量化管理级**：用统计数据控制流程，结果可以预测。\n- **优化级**：根据数据持续改进，并预防缺陷。\n\n级别越高，投入越大。目标级别应按业务需要和风险来定，评估则要有执行证据支持，只有写好的流程文件还不够。\n\n### 自动化交付中的质量关卡\n现在很多团队用流水线（Pipeline）交付程序。开发人员提交代码后，系统按设定的步骤自动构建、测试和部署。**质量关卡**（Quality gate）是进入下一步前必须满足的条件，例如测试全部通过、没有高危漏洞、由另一人审查。把开发、安全和运营结合起来的做法称为 **DevSecOps**，它把安全检查也放进流水线。自动关卡执行一致，并留下记录，但判断不了需求本身对不对。\n\n> 用人工智能（AI）工具写的代码，也要通过同样的关卡。若测试也由同一工具编写，代码和测试可能带着同一个误解，所以关键规则要由人对照需求复核。\n\n审计师先确认质量标准已获批准，再抽查发布记录，看关卡有没有真正执行。接着检查谁能修改或跳过关卡，例外由谁批准。最后看重复出现的缺陷有没有查明根因，纠正措施有没有效果。",
+  "contentEn": "### Quality assurance, quality control and audit\nQuality means that a system meets its stated requirements and the real needs of its users. Take the team behind an insurer's claims system. Three kinds of work are easily confused:\n\n| Work | Focus | Example | Responsible |\n|---|---|---|---|\n| **Quality assurance (QA)** | The process, with prevention in mind | Checks that every project does the code reviews the standard requires | Quality staff independent of the project |\n| **Quality control (QC)** | The product, to find defects | Tests whether a new version calculates payouts correctly | Testers and reviewers |\n| **Internal audit** | Whether these arrangements work | Evaluates whether QA covers the high-risk projects | Auditors independent of management |\n\nQuality assurance is a management function, but a project manager racing a deadline must not have the final say over it, or problems may be played down. QA should be able to report directly to management outside the project. Likewise, no programmer should be the only person approving their own program.\n\nAuditors may use QA results after evaluating how well that work was done. If an auditor designs or performs QA, that area can no longer be audited objectively by the same person.\n\n### How a quality management system works\nA **quality management system (QMS)** consists of policy, standards, processes, responsibilities and records. ISO 9001 sets requirements for such a system. Certification shows that the system within the certified scope meets those requirements. It does not promise that every release is free of defects. The system keeps improving through the **PDCA** cycle:\n\n1. **Plan:** set objectives and standards, such as no more than two serious defects per quarter after release.\n2. **Do:** develop, review and test to the standard.\n3. **Check:** compare defect data with the objective.\n4. **Act:** find the cause of any deviation and change the standard or the training.\n\nA defect calls for two steps. **Correction** repairs this one error. **Corrective action** removes the root cause so that the same error does not happen again. If the team stops after the first step, similar defects keep coming back.\n\n### Let cost data guide improvement\nThe cost of quality falls into four categories. Here are hypothetical figures for one year in the claims system team:\n\n| Category | What it includes | Before | After |\n|---|---|---|---|\n| **Prevention** | Training, standards, design reviews | $100,000 | $200,000 |\n| **Appraisal** | Testing, code reviews | $200,000 | $200,000 |\n| **Internal failure** | Rework before release | $200,000 | $200,000 |\n| **External failure** | Outages, compensation and complaints after release | $700,000 | $300,000 |\n| **Total** | All four categories | $1,200,000 | $900,000 |\n\nSpending $100,000 more on prevention cut external failure costs by $400,000 and the total by $300,000. The later a defect is found, the more steps must be redone. A payout rule written wrongly in the requirements can be fixed by editing a few lines of text. Found after release, it means changing the program, testing again, correcting payments already made and explaining it to customers.\n\n**Six Sigma** uses statistics to reduce variation and defects in a process. Its steps are define, measure, analyze, improve and control (DMAIC).\n\n### Read process maturity correctly\n**Capability Maturity Model Integration (CMMI)** ranks an organization's maturity in five levels, from lowest to highest:\n\n- **Initial:** work depends on individual effort, and results are hard to predict.\n- **Managed:** each project is planned and tracked, but projects work in different ways.\n- **Defined:** the company has a common process that projects tailor to their needs.\n- **Quantitatively Managed:** statistics control the process, and results are predictable.\n- **Optimizing:** data drives continuous improvement and defect prevention.\n\nHigher levels cost more to reach. Set the target by business need and risk, and base the assessment on evidence of what people do. Written procedures alone are not enough.\n\n### Quality gates in automated delivery\nMany teams now deliver software through a pipeline. After a developer submits code, the system builds, tests and deploys it automatically in set steps. A **quality gate** is a condition that must be met before the next step, such as all tests passed, no critical vulnerabilities and a review by a second person. **DevSecOps**, which combines development, security and operations, places security checks in the pipeline as well. Automated gates apply the same rule every time and leave a record, but they cannot tell whether the requirement itself is right.\n\n> Code written with artificial intelligence (AI) tools has to pass the same gates. If the same tool also wrote the tests, code and tests may share one misunderstanding, so a person should check critical rules against the requirements.\n\nThe auditor first confirms that quality standards were approved, then samples release records to see whether the gates were really applied. Next comes the question of who can change or bypass a gate and who approves exceptions. Finally, the auditor looks at recurring defects to see whether the root cause was found and whether the corrective action worked.",
+  "keyPoints": [
+   {
+    "zh": "质量保证面向过程，重在预防。质量控制面向产品，重在发现缺陷。",
+    "en": "Quality assurance looks at the process and aims to prevent. Quality control looks at the product and aims to detect defects."
+   },
+   {
+    "zh": "质量保证要独立于受项目进度考核的人，但它不能代替内部审计。",
+    "en": "Quality assurance must be independent of those judged on project deadlines, but it does not replace internal audit."
+   },
+   {
+    "zh": "改正只修好一个错误，纠正措施要消除根本原因。",
+    "en": "Correction repairs one error. Corrective action removes the root cause."
+   },
+   {
+    "zh": "增加预防投入，往往能减少上线后代价更高的失败。",
+    "en": "Spending more on prevention often reduces the costlier failures after release."
+   },
+   {
+    "zh": "各项目做法不同是已管理级，全公司有统一流程才是已定义级。",
+    "en": "Projects working in their own ways are at the Managed level. A common company-wide process marks the Defined level."
+   },
+   {
+    "zh": "自动关卡要防止被擅自修改或跳过，例外要经批准并留下记录。",
+    "en": "Protect automated gates from unauthorized change or bypass, and require approval and a record for exceptions."
+   }
+  ],
+  "examTips": [
+   "题目说“检查团队有没有遵守开发标准”，选质量保证。题目说“在交付前找出产品缺陷”，选质量控制。",
+   "质量保证人员向项目经理汇报，“最”应关注的是独立性不足。人数少或工具旧都是次要问题。",
+   "同类缺陷反复出现，最合适的做法是分析根本原因。增加测试只能更早发现，不能防止产生。",
+   "取得 ISO 9001 认证或较高的成熟度，不代表某个系统没有错误。审计师仍要取得该系统的测试证据。"
+  ],
+  "examTipsEn": [
+   "Checking whether a team follows development standards points to quality assurance. Finding defects in a product before delivery points to quality control.",
+   "When quality assurance staff report to the project manager, the GREATEST concern is lack of independence. A small team or old tools matter less.",
+   "When similar defects keep recurring, root cause analysis is the best response. More testing finds them sooner but does not stop them from arising.",
+   "ISO 9001 certification or a high maturity level does not mean a given system is free of errors. The auditor still needs test evidence for that system."
+  ],
+  "mnemonic": "检查厨师有没有照菜谱做，是质量保证。上菜前尝一口，是质量控制。倒掉这盘太咸的菜，是改正。改掉写错盐量的菜谱，是纠正措施。",
+  "mnemonicEn": "Checking that cooks follow the recipe is quality assurance. Tasting the dish before it leaves the kitchen is quality control. Throwing out one salty dish is correction. Fixing the wrong amount of salt in the recipe is corrective action."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Quality assurance (QA)",
+   "frontZh": "质量保证",
+   "backZh": "有计划地确认流程和标准得到遵守，使产品有把握满足要求。重在预防。",
+   "backEn": "Planned activity that confirms processes and standards are followed, giving confidence that products will meet requirements. It focuses on prevention."
+  },
+  {
+   "frontEn": "Quality control (QC)",
+   "frontZh": "质量控制",
+   "backZh": "通过测试和复核，检查具体产品是否符合要求，并找出缺陷。",
+   "backEn": "Checking a specific product against requirements through testing and review, in order to find defects."
+  },
+  {
+   "frontEn": "PDCA cycle",
+   "frontZh": "PDCA 循环",
+   "backZh": "策划、实施、检查、改进四步循环，用于持续改进流程。",
+   "backEn": "Plan, do, check and act, a four-step cycle for continuous process improvement."
+  },
+  {
+   "frontEn": "Corrective action",
+   "frontZh": "纠正措施",
+   "backZh": "消除问题的根本原因，防止同样的问题再次发生。",
+   "backEn": "Action that removes the root cause of a problem so that it does not happen again."
+  },
+  {
+   "frontEn": "CMMI Defined level",
+   "frontZh": "CMMI 已定义级",
+   "backZh": "组织建立统一的标准流程，各项目按需要裁剪使用。",
+   "backEn": "The level at which the organization has a standard process that each project tailors to its needs."
+  },
+  {
+   "frontEn": "Quality gate",
+   "frontZh": "质量关卡",
+   "backZh": "进入下一阶段前必须满足的条件，例如测试通过并经另一人审查。",
+   "backEn": "A condition that must be met before moving to the next stage, such as passed tests and review by a second person."
+  },
+  {
+   "frontEn": "External failure cost",
+   "frontZh": "外部失败成本",
+   "backZh": "产品交付后因缺陷产生的费用，例如故障处理、赔偿和投诉。",
+   "backEn": "Costs caused by defects after delivery, such as outages, compensation and complaints."
+  }
+ ]
+}

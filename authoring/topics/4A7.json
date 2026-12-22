@@ -1,0 +1,177 @@
+{
+ "id": "4A7",
+ "objectives": [
+  {
+   "en": "Tell events, incidents, service requests and problems apart",
+   "zh": "区分事态、事件、服务请求与问题",
+   "tip": "服务意外中断或变差，是事件。用户提出的正常需求，是服务请求。事件背后的原因，是问题。系统状态的变化只是事态，多数不用处理。",
+   "tipEn": "An unplanned interruption or drop in service quality is an incident. A routine user need is a service request. The cause behind incidents is a problem. An event is only a change of state, and most events need no action."
+  },
+  {
+   "en": "Evaluate how incidents are logged, prioritized, escalated and closed",
+   "zh": "评价事件的登记、定级、升级与关闭",
+   "tip": "每起事件都要登记。优先级由影响和紧急程度决定，与来电者的职位无关。用户确认服务恢复后才关闭。",
+   "tipEn": "Every incident is logged. Impact and urgency set the priority, and the rank of the caller does not. A ticket is closed after the user confirms that service is back."
+  },
+  {
+   "en": "Evaluate whether problem management removes root causes",
+   "zh": "评价问题管理能否消除根本原因",
+   "tip": "同类事件反复出现，说明问题管理没有起作用。变通办法只能恢复服务，永久修复要经过变更管理。",
+   "tipEn": "Repeated incidents of the same kind show that problem management is not working. A workaround only restores service. A permanent fix goes through change management."
+  },
+  {
+   "en": "Use records and metrics to judge both processes",
+   "zh": "用记录和指标判断两个流程的效果",
+   "tip": "平均恢复时间衡量事件管理，重复事件比例衡量问题管理。使用指标之前，先核实事件清单是否完整。",
+   "tipEn": "Mean time to restore measures incident management, and the share of repeat incidents measures problem management. Confirm that the incident list is complete before relying on either figure."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "恢复服务还是消除原因",
+   "en": "Restoring service or removing the cause",
+   "caseZh": "订单系统停止响应，工程师重启后恢复，这是事件管理。同一故障一个月出现三次，团队查出程序没有释放内存并修改代码，这是问题管理。",
+   "caseEn": "Restarting an order system that has stopped responding is incident management. When the same failure occurs three times in a month and the team traces it to a program that never releases memory, that is problem management.",
+   "refs": [
+    "ITSM",
+    "COBIT"
+   ]
+  },
+  {
+   "zh": "事态、事件还是服务请求",
+   "en": "Event, incident or service request",
+   "caseZh": "监控显示夜间备份完成，是事态。员工申请安装已批准的软件，是服务请求。文件服务器突然打不开，是事件，要登记并尽快恢复。",
+   "caseEn": "A monitoring message that the nightly backup finished is an event. An employee asking for approved software is making a service request. A file server that suddenly cannot be reached is an incident, to be logged and resolved quickly.",
+   "refs": [
+    "ITSM"
+   ]
+  },
+  {
+   "zh": "优先级由什么决定",
+   "en": "What sets the priority",
+   "caseZh": "总经理的打印机坏了，旁边有备用机。同一时间，仓库的扫描系统停了，货车无法出车。仓库的影响和紧急程度都更高，应先处理。",
+   "caseEn": "The general manager's printer fails, but a spare stands next to it. At the same time the warehouse scanning system stops and trucks cannot leave. The warehouse has greater impact and urgency, so it comes first.",
+   "refs": [
+    "ITSM"
+   ]
+  },
+  {
+   "zh": "职能升级还是层级升级",
+   "en": "Functional or hierarchical escalation",
+   "caseZh": "服务台不会处理数据库错误，转给数据库团队，是职能升级。预计无法在承诺时间内恢复，通知 IT 总监并请其调动资源，是层级升级。",
+   "caseEn": "Passing a database error from the service desk to the database team is functional escalation. Telling the IT director that the restoration target will be missed, and asking for resources, is hierarchical escalation.",
+   "refs": [
+    "ITSM"
+   ]
+  },
+  {
+   "zh": "可以关闭事件，还是可以关闭问题",
+   "en": "Closing the incident or closing the problem",
+   "caseZh": "重启后用户确认可以下单，事件可以关闭。程序缺陷还在，问题要继续开着，直到修复经变更流程上线，并确认故障不再出现。",
+   "caseEn": "Once users confirm after a restart that they can place orders, the incident can be closed. The program defect remains, so the problem stays open until a fix goes live through change management and the failure is shown to be gone.",
+   "refs": [
+    "ITSM",
+    "COBIT"
+   ]
+  },
+  {
+   "zh": "指标说明了哪个流程",
+   "en": "Which process a metric speaks for",
+   "caseZh": "平均恢复时间由 90 分钟降到 40 分钟，同一故障却每周重现。事件管理有改善，问题管理没有效果。若很多故障没有登记，两个结论都不可靠。",
+   "caseEn": "Mean time to restore falls from 90 to 40 minutes, yet the same failure returns every week. Incident management has improved and problem management has not. If many failures were never logged, neither conclusion is reliable.",
+   "refs": [
+    "ITSM",
+    "ITAF1205"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "COBIT 2019 DSS02、DSS03 · ITIL（事件管理、问题管理）· ISO/IEC 20000-1",
+  "content": "### 先给消息分类\n一家零售商的网上订单系统在 9:10 停止响应，顾客无法付款。服务台接到电话，工程师重启服务器，9:50 恢复。下面一直用这个例子。\n\n监控工具和用户每天送来大量消息，处理之前要先分类。\n\n- **事态**（Event）是系统状态的变化，例如备份完成、磁盘用到 80%。多数只需记录。\n- **事件**（Incident）是服务意外中断或质量下降，例如订单系统停止响应。\n- **服务请求**（Service Request）是用户的正常需求，例如申请键盘、重置密码。按既定步骤办理，不算故障。\n\n### 事件管理：尽快恢复服务\n**服务台**（Service Desk）是用户报告故障和提出请求的统一入口。一起事件通常经过五步。\n\n1. **登记**。记下编号、时间、报告人和现象。口头解决而不登记，重复故障就看不出来。\n2. **定优先级**。看**影响**（多少用户和业务受损）和**紧急程度**（损失扩大得多快）。\n3. **处理和升级**。**职能升级**是转给更专业的技术团队。**层级升级**是通知更高级的管理者，以便调动资源或作出决定。\n4. **恢复**。可以先用**变通办法**（Workaround），例如重启服务器。这时原因可能还不清楚。\n5. **关闭**。用户确认服务恢复，记录补齐，才可以关闭。\n\n| 优先级 | 很紧急 | 不太紧急 |\n|---|---|---|\n| **影响大** | 1 级：订单系统停止，全体顾客无法付款 | 2 级：月底才用的结算报表出错 |\n| **影响小** | 2 级：一名收银员营业时无法登录 | 3 级：一台打印机故障，旁边有备用机 |\n\n来电者的职位不决定优先级。1 级事件通常按**重大事件**（Major Incident）处理，由专人统一指挥，并定时向管理层和用户通报进展。系统由云服务商运行时，本单位仍要登记事件，并跟踪供应商的处理进度和原因报告。\n\n### 问题管理：消除原因\n订单系统当月停了三次，每次都靠重启恢复。三张事件工单都已关闭，原因却还在。**问题**（Problem）是一起或多起事件背后的原因，也包括将来可能引起事件的原因。\n\n| 比较 | 事件管理 | 问题管理 |\n|---|---|---|\n| 目标 | 尽快恢复服务 | 找出并消除根本原因 |\n| 时间压力 | 以分钟或小时计 | 可以调查数天或数周 |\n| 典型动作 | 重启、切换到备用设备 | 分析原因、提出变更 |\n| 有效的表现 | 停机时间缩短 | 重复事件减少 |\n\n**根本原因分析**（Root Cause Analysis, RCA）常用连续追问的方法。系统停止，因为内存用尽。内存是程序运行时的临时工作空间。内存用尽，因为程序用完内存后没有释放。没有释放，因为上次更新改错了代码。上线前没有发现，因为测试只运行了十分钟。查到这一步，才知道既要改代码，也要延长测试。\n\n原因已经查明、但还没有永久修复的问题，称为**已知错误**（Known Error）。把它和变通办法写进知识库，服务台下次很快就能处理。永久修复要提出变更申请，经批准和测试后上线。确认故障不再出现，问题才可以关闭。\n\n问题管理也可以主动做。例如分析事件趋势，或根据供应商公布的缺陷，在故障发生前修复。\n\n### 审计师怎样检查\n1. 了解流程、角色和定级规则。\n2. 核实事件清单是否完整。用监控告警和停机记录与工单比较，找出没有登记的故障。\n3. 抽查工单，看定级、升级和处理时间是否符合规定，关闭前有没有用户确认。\n4. 按系统和原因归类，找出重复事件，再看有没有建立问题记录。\n5. 查看长期未解决的问题有没有负责人、期限和管理层跟进。\n\n指标要分开解读。三次停机是 40、30 和 50 分钟，**平均恢复时间**（MTTR）就是 120 ÷ 3 = 40 分钟。它变短，只说明恢复得快。重复事件减少，才说明问题管理有效。\n\n> 怀疑故障由入侵或勒索软件引起时，要立即转入安全事件响应流程并保留证据，不能只求尽快重启。有些工具会用机器学习归并告警并自动修复，审计师要看自动动作是否经过授权、留有记录，漏报和误判怎样被发现。",
+  "contentEn": "### Sort the messages first\nAt 9:10 an online retailer's order system stops responding and customers cannot pay. The service desk takes the calls, an engineer restarts the server, and service is back at 9:50. This example runs through the whole lesson.\n\nMonitoring tools and users send in a large number of messages every day. They have to be sorted before anyone acts on them.\n\n- An **event** is a change in the state of a system, such as a completed backup or a disk reaching 80% full. Most events only need to be recorded.\n- An **incident** is an unplanned interruption or a drop in service quality, such as the order system no longer responding.\n- A **service request** is a routine user need, such as a new keyboard or a password reset. It follows a set procedure and is not a failure.\n\n### Incident management: restore service quickly\nThe **service desk** is the single point where users report trouble and make requests. An incident usually passes through five steps.\n\n1. **Log it.** Record a number, the time, who reported it and what was seen. If staff fix things informally without a record, nobody can spot repeated failures.\n2. **Set the priority.** Consider **impact** (how many users and how much business are affected) and **urgency** (how fast the damage grows).\n3. **Work on it and escalate.** **Functional escalation** passes the incident to a more specialized team. **Hierarchical escalation** informs more senior managers so that they can release resources or make a decision.\n4. **Restore service.** A **workaround**, such as restarting the server, is acceptable. The cause may still be unknown at this point.\n5. **Close it.** Close the ticket only after the user confirms that service is back and the record is complete.\n\n| Priority | Very urgent | Less urgent |\n|---|---|---|\n| **High impact** | Level 1: the order system is down and no customer can pay | Level 2: an error in a closing report needed only at month-end |\n| **Low impact** | Level 2: one cashier cannot log in during opening hours | Level 3: one printer is broken, with a spare beside it |\n\nThe rank of the caller does not set the priority. A level 1 case is normally handled as a **major incident**, with one person in command and regular updates to management and users. When a cloud provider runs the system, the organization still logs the incident itself and follows the provider's progress and its report on the cause.\n\n### Problem management: remove the cause\nThe order system stopped three times that month, and a restart fixed it each time. All three incident tickets are closed, but the cause is still there. A **problem** is the cause behind one or more incidents, including a cause that could lead to incidents in the future.\n\n| Comparison | Incident management | Problem management |\n|---|---|---|\n| Goal | Restore service as soon as possible | Find and remove the root cause |\n| Time pressure | Minutes or hours | Days or weeks may be needed |\n| Typical actions | Restart, switch to spare equipment | Analyze the cause, propose a change |\n| Sign that it works | Shorter outages | Fewer repeat incidents |\n\n**Root cause analysis (RCA)** often works by asking why again and again. The system stopped because it ran out of memory, the temporary workspace programs use while running. Memory ran out because the program did not release what it had used. It did not release it because the last update introduced a coding error. Nobody noticed before go-live because the test ran for only ten minutes. Only now is it clear that the code must be fixed and the test must run longer.\n\nA problem whose cause has been analyzed but not yet permanently fixed is a **known error**. Recording it with its workaround in a knowledge base lets the service desk deal with the next occurrence quickly. The permanent fix needs a change request and goes live after approval and testing. The problem is closed once the failure is confirmed to be gone.\n\nProblem management can also be proactive. The team can study incident trends, or act on a defect announced by a vendor, before anything fails.\n\n### What the auditor checks\n1. Learn the process, the roles and the rules for setting priority.\n2. Confirm that the incident list is complete. Compare monitoring alerts and downtime records with tickets to find failures that were never logged.\n3. Sample tickets. Check whether priority, escalation and handling time followed the rules and whether users confirmed closure.\n4. Group incidents by system and cause to find repeats, then see whether problem records were opened.\n5. Look at problems that have been open for a long time. Each should have an owner, a due date and management follow-up.\n\nRead each metric for what it measures. Outages of 40, 30 and 50 minutes give a **mean time to restore (MTTR)** of 120 ÷ 3 = 40 minutes. A shorter MTTR shows only that recovery is fast. Fewer repeat incidents show that problem management works.\n\n> If an intrusion or ransomware may be behind a failure, switch at once to the security incident response process and preserve the evidence. A quick restart is not enough. Some tools use machine learning to group alerts and carry out repairs automatically. The auditor checks that automated actions are authorized and logged, and how missed or wrong alerts come to light.",
+  "keyPoints": [
+   {
+    "zh": "事件管理的目标是尽快恢复服务，问题管理的目标是消除根本原因。",
+    "en": "Incident management aims to restore service quickly. Problem management aims to remove the root cause."
+   },
+   {
+    "zh": "优先级由影响和紧急程度共同决定，来电者的职位不算理由。",
+    "en": "Impact and urgency together set the priority. The rank of the caller is not a reason."
+   },
+   {
+    "zh": "职能升级找更专业的技术团队，层级升级找更高级的管理者。",
+    "en": "Functional escalation goes to a more specialized team. Hierarchical escalation goes to more senior management."
+   },
+   {
+    "zh": "变通办法可以让事件关闭，不能让问题关闭。",
+    "en": "A workaround can allow an incident to be closed, but not the problem."
+   },
+   {
+    "zh": "同类事件反复出现而没有问题记录，是问题管理失效的直接迹象。",
+    "en": "Repeated incidents without a problem record are a direct sign that problem management has failed."
+   },
+   {
+    "zh": "检查指标前，先用监控和停机记录核实事件是否都已登记。",
+    "en": "Before reading metrics, use monitoring and downtime records to confirm that all incidents were logged."
+   }
+  ],
+  "examTips": [
+   "看到“反复发生”“每次重启后恢复”，答案通常落在问题管理或根本原因分析，不在加快响应。",
+   "服务正在中断时，首先要做的是恢复服务。根本原因分析放在恢复之后。",
+   "修复程序缺陷必须走变更流程。让工程师直接改生产环境，解决了故障，却绕过了控制。",
+   "事件数量突然下降，不一定是好消息。先查登记是否完整，再判断服务有没有改善。"
+  ],
+  "examTipsEn": [
+   "Phrases such as keeps recurring, or restarted each time, usually point to problem management or root cause analysis rather than faster response.",
+   "While service is down, the FIRST job is to restore it. Root cause analysis comes afterward.",
+   "Fixing a program defect goes through change management. Letting an engineer edit production directly cures the failure but bypasses a control.",
+   "A sudden drop in incidents is not always good news. Check that logging is complete before concluding that service has improved."
+  ],
+  "mnemonic": "水管漏水，先拿桶接住，是事件管理。找出裂缝并换掉水管，是问题管理。",
+  "mnemonicEn": "Putting a bucket under a leaking pipe is incident management. Finding the crack and replacing the pipe is problem management."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Incident",
+   "frontZh": "事件",
+   "backZh": "服务意外中断，或服务质量下降。处理目标是尽快恢复。",
+   "backEn": "An unplanned interruption to a service or a drop in its quality. The aim is to restore it quickly."
+  },
+  {
+   "frontEn": "Problem",
+   "frontZh": "问题",
+   "backZh": "一起或多起事件背后的原因，或可能引起事件的原因。处理目标是消除原因。",
+   "backEn": "The cause, or potential cause, of one or more incidents. The aim is to remove it."
+  },
+  {
+   "frontEn": "Known error",
+   "frontZh": "已知错误",
+   "backZh": "原因已经分析清楚、但还没有永久修复的问题，通常附有变通办法。",
+   "backEn": "A problem that has been analyzed but not permanently fixed, usually recorded with a workaround."
+  },
+  {
+   "frontEn": "Workaround",
+   "frontZh": "变通办法",
+   "backZh": "在没有永久修复之前，减轻或消除影响的临时做法，例如重启服务。",
+   "backEn": "A temporary way to reduce or remove the impact until a permanent fix exists, such as restarting a service."
+  },
+  {
+   "frontEn": "Hierarchical escalation",
+   "frontZh": "层级升级",
+   "backZh": "把事件通知更高级的管理者，以取得资源、授权或决定。",
+   "backEn": "Informing more senior management about an incident to obtain resources, authority or a decision."
+  },
+  {
+   "frontEn": "Major incident",
+   "frontZh": "重大事件",
+   "backZh": "影响严重、需要专人统一指挥和专门沟通安排的事件。",
+   "backEn": "An incident with severe impact that needs one person in command and its own communication arrangements."
+  },
+  {
+   "frontEn": "Mean time to restore (MTTR)",
+   "frontZh": "平均恢复时间",
+   "backZh": "停机总时长除以停机次数。它反映恢复速度，不反映原因有没有消除。",
+   "backEn": "Total downtime divided by the number of outages. It shows how fast service returns, not whether the cause was removed."
+  }
+ ]
+}

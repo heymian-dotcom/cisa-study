@@ -2,18 +2,18 @@
 <html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="utf-8" />
-<meta name="cia-build" content="2815721109d7f90c" />
+<meta name="cisa-build" content="2815721109d7f90c" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#f3f7f6" />
-<title>CIA 备考通 · 三科双语学习与模拟考试</title>
-<meta name="description" content="国际注册内部审计师 (CIA) 三科备考。中英对照，七题练习、考纲精讲、九套独立模考、间隔复习及个别学习计划。" />
+<meta name="theme-color" content="#f4f6fb" />
+<title>CISA 备考通</title>
+<meta name="description" content="国际信息系统审计师（CISA）备考工具。中英对照的考点精讲、七题练习、独立模拟卷、间隔复习和学习计划。" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<meta name="apple-mobile-web-app-title" content="CIA 备考通" />
+<meta name="apple-mobile-web-app-title" content="CISA 备考通" />
 <style>
 html, html[data-theme="light"] {
   --bg: hsl(40 33% 97%);
@@ -38,6 +38,8 @@ html, html[data-theme="light"] {
   --p1: hsl(174 62% 30%);
   --p2: hsl(212 62% 42%);
   --p3: hsl(26 78% 46%);
+  --p4: hsl(26 88% 32%);
+  --p5: hsl(344 60% 41%);
   --shadow-sm: 0 1px 2px hsl(30 20% 20% / .06), 0 1px 1px hsl(30 20% 20% / .04);
   --shadow: 0 1px 2px hsl(30 20% 20% / .05), 0 6px 18px -6px hsl(30 25% 20% / .12);
   --shadow-lg: 0 2px 4px hsl(30 20% 20% / .05), 0 18px 40px -12px hsl(30 25% 20% / .22);
@@ -71,6 +73,8 @@ html[data-theme="dark"] {
   --p1: hsl(170 52% 48%);
   --p2: hsl(212 70% 64%);
   --p3: hsl(28 85% 60%);
+  --p4: hsl(28 100% 76%);
+  --p5: hsl(346 100% 83%);
   --shadow-sm: 0 1px 2px hsl(0 0% 0% / .3);
   --shadow: 0 1px 2px hsl(0 0% 0% / .3), 0 8px 24px -10px hsl(0 0% 0% / .5);
   --shadow-lg: 0 2px 6px hsl(0 0% 0% / .35), 0 24px 48px -16px hsl(0 0% 0% / .6);
@@ -213,6 +217,8 @@ h3 { font-size: 16px; font-weight: 650; }
 .tag.p1 { color: var(--p1); background: color-mix(in srgb, var(--p1) 12%, transparent); }
 .tag.p2 { color: var(--p2); background: color-mix(in srgb, var(--p2) 12%, transparent); }
 .tag.p3 { color: var(--p3); background: color-mix(in srgb, var(--p3) 12%, transparent); }
+.tag.p4 { color: var(--p4); background: color-mix(in srgb, var(--p4) 12%, transparent); }
+.tag.p5 { color: var(--p5); background: color-mix(in srgb, var(--p5) 12%, transparent); }
 
 input[type="date"], input[type="number"], select, input[type="text"], input[type="search"] {
   font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line);
@@ -523,10 +529,6 @@ body:has(#modal-bg){overflow:hidden;}
 .sync-hint.bad { background: var(--bad-soft); color: var(--bad); }
 .search-input { width: 100%; max-width: 300px; }
 .opt.dim { opacity: .68; }
-.gias-dom { padding: 12px 14px; border-radius: 12px; background: var(--card-2); border: 1px solid var(--line-2); margin-bottom: 10px; }
-.gias-dom h4 { font-size: 14.5px; color: var(--primary); margin-bottom: 6px; }
-.gias-dom ul { margin: 4px 0 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); }
-.gias-dom li { margin: 3px 0; }
 .fc-face { overflow-y: auto; }
 .diff-1 { background: var(--ok-soft); color: var(--ok); }
 .diff-2 { background: var(--amber-soft); color: var(--amber); }
@@ -543,13 +545,13 @@ select, input[type="text"], input[type="search"], input[type="password"], input[
 .fc-face.back .back-zh { margin-top: auto; }
 .fc-face.back .back-en { margin-bottom: auto; }
 .modal.wide { max-width: 860px; width: 100%; min-width: 0; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; }
-.gias-controls { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line-2); flex: none; min-width: 0; max-width: 100%; }
-.gias-search-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; min-width: 0; }
-.gias-search-row input { flex: 1; min-width: 0; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card-2); color: var(--ink); font-size: 14px; }
-.gias-search-row input:focus { outline: 2px solid color-mix(in srgb, var(--primary) 35%, transparent); border-color: var(--primary); }
-.gias-filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; max-width: 100%; }
-.gias-meta-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-3); }
-.gias-meta-btns { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.library-controls { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line-2); flex: none; min-width: 0; max-width: 100%; }
+.library-search-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; min-width: 0; }
+.library-search-row input { flex: 1; min-width: 0; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card-2); color: var(--ink); font-size: 14px; }
+.library-search-row input:focus { outline: 2px solid color-mix(in srgb, var(--primary) 35%, transparent); border-color: var(--primary); }
+.library-filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; max-width: 100%; }
+.library-meta-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-3); }
+.library-tools { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 .ref-dom-hdr { margin: 14px 0 8px; padding: 12px 14px; border-radius: 12px; background: var(--primary-soft); border: 1px solid color-mix(in srgb, var(--primary) 24%, var(--line)); }
 .ref-dom-hdr:first-child { margin-top: 0; }
 .ref-dom-hdr h4 { margin: 0 0 4px; font-size: 15px; color: var(--primary); }
@@ -606,9 +608,6 @@ select, input[type="text"], input[type="search"], input[type="password"], input[
 .ref-jump-chip.prin { color: var(--ok); }
 .ref-jump-chip.prin:hover { background: var(--ok-soft); border-color: color-mix(in srgb, var(--ok) 45%, var(--line)); }
 .ref-cit-line { margin: 6px 0 12px; padding: 8px 11px; border-radius: 8px; background: var(--bg-2); font-family: var(--mono); font-size: 12px; color: var(--ink-2); line-height: 1.5; overflow-wrap: anywhere; }
-.gias-official-box { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--line-2); font-size: 12.5px; color: var(--ink-2); line-height: 1.65; }
-.gias-official-box a { color: var(--primary); text-decoration: underline; overflow-wrap: anywhere; }
-.gias-official-box ul { margin: 6px 0 0; padding-left: 18px; }
 .fw-sub-hdr { font-size: 13px; font-weight: 700; color: var(--ink); margin: 11px 0 6px; }
 .fw-sub-hdr:first-child { margin-top: 0; }
 .fw-sub-hdr small { font-weight: 500; color: var(--ink-2); margin-left: 6px; display: inline-block; }
@@ -619,18 +618,17 @@ select, input[type="text"], input[type="search"], input[type="password"], input[
 @media (max-width: 860px) {
   .exam-bar { top: calc(66px + env(safe-area-inset-top)); }
   .lesson-actions { position: static; margin-top: 20px; box-shadow: var(--shadow-sm); }
-  input[type="text"], input[type="search"], input[type="password"], input[type="date"], input[type="number"], select, .sync-pass-row input, .gias-search-row input { font-size: 16px; }
+  input[type="text"], input[type="search"], input[type="password"], input[type="date"], input[type="number"], select, .sync-pass-row input, .library-search-row input { font-size: 16px; }
 }
 @media (max-width: 640px) {
   .modal-bg { padding: 8px; }
   .modal.wide { max-height: 92vh; padding: 13px 12px; border-radius: 14px; }
   .modal.wide h3 { font-size: 15.5px; margin-bottom: 2px; }
-  .gias-controls { gap: 6px; margin-top: 8px; padding-bottom: 8px; }
-  .gias-search-row input { padding: 7px 10px; }
-  .gias-filters { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; scrollbar-width: none; }
-  .gias-filters::-webkit-scrollbar { display: none; }
-  .gias-filters .chip { flex: none; white-space: nowrap; }
-  .gias-meta-bar .gias-hint-long { display: none; }
+  .library-controls { gap: 6px; margin-top: 8px; padding-bottom: 8px; }
+  .library-search-row input { padding: 7px 10px; }
+  .library-filters { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; scrollbar-width: none; }
+  .library-filters::-webkit-scrollbar { display: none; }
+  .library-filters .chip { flex: none; white-space: nowrap; }
   .std-card > summary { padding: 10px 11px; gap: 7px; }
   .std-body { padding: 11px 11px 13px; }
 }
@@ -640,7 +638,7 @@ select, input[type="text"], input[type="search"], input[type="password"], input[
 // Do not normalize progress against an incomplete question bank after a
 // first-load network interruption. An installed version is cached as a unit.
 window.addEventListener('error',function(event){
-  if (event.target?.matches?.('script[src],link[rel="stylesheet"]')) window.ciaAssetError=true;
+  if (event.target?.matches?.('script[src],link[rel="stylesheet"]')) window.cisaAssetError=true;
 },true);
 </script>
 <link rel="stylesheet" href="./exam.css?v=22f247bdc418cbf2" integrity="sha256-IvJHvcQYy/Ik7Mm9sBsLQqsPpjpq2z7bs6VpKwRDcs4=">
@@ -651,12 +649,12 @@ window.addEventListener('error',function(event){
 <a class="skip-nav" href="#view">跳到主要内容</a>
 <header class="site-head" id="mob-top">
   <div class="top-inner">
-    <a href="#/home" class="study-brand" aria-label="CIA 备考通 · 今日练习">CIA 备考通</a>
+    <a href="#/home" class="study-brand" aria-label="CISA 备考通 · 今日练习">CISA 备考通</a>
     <nav id="side-nav" aria-label="主导航"></nav>
     <div class="head-tools">
       <a class="book-link" href="#/learn" aria-label="教材与考纲">教材</a>
-      <button class="desk-control" id="btn-gias" title="全球内部审计准则速查">准则</button>
-      <button class="mob-control" id="mob-gias" title="全球内部审计准则速查">准则</button>
+      <button class="desk-control" id="btn-library" title="准则与框架资料库">准则</button>
+      <button class="mob-control" id="mob-library" title="准则与框架资料库">准则</button>
       <button class="desk-control" id="btn-lang" title="语言与繁简">双语</button>
       <button class="mob-control" id="mob-lang" title="语言与繁简">双语</button>
       <button class="desk-control" id="btn-theme" title="切换明暗主题">主题</button>
@@ -672,14 +670,14 @@ window.addEventListener('error',function(event){
     <div id="storage-status" role="alert" hidden></div>
     <div class="wrap" id="view" tabindex="-1">
       <div class="card" style="text-align:center;padding:42px 24px;margin-top:24px">
-        <div class="brand-mark" style="margin:0 auto 14px">CIA</div>
-        <h2 style="margin-bottom:6px">正在加载 CIA 2025 全科考纲与题库…</h2>
-        <p class="faint" style="margin:0;font-size:13.5px">Part 1–3 · 62 节双语精讲 · 分科诊断与九套限时模拟</p>
+        <div class="brand-mark" style="margin:0 auto 14px">CISA</div>
+        <h2 style="margin-bottom:6px">正在加载 CISA 考纲与题库</h2>
+        <p class="faint" style="margin:0;font-size:13.5px">五个领域 · 60 节双语精讲 · 三套 150 题模拟卷</p>
         <p class="faint" style="margin:16px auto 0;max-width:460px;font-size:12.5px;line-height:1.6">若画面一直停在此处，说明当前预览器（如 iPhone/iPad「档案」快速查看）禁用了脚本。请部署为网页后用 Safari 打开并「添加到主屏幕」，或使用电脑浏览器打开。</p>
       </div>
     </div>
     <footer class="app-info">
-      <span>CIA 备考通 · 2025 考纲</span>
+      <span>CISA 备考通 · 2024 年 8 月考纲</span>
       <button id="offline-state" type="button" data-status="checking" role="status">正在检查离线版</button>
     </footer>
   </main>
@@ -689,56 +687,53 @@ window.addEventListener('error',function(event){
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="modal-root"></div>
 
-<script src="./content/lessons.js?v=c4ed2575f97169f9" integrity="sha256-xO0ldflxafkCpQLG2Ffkx86GUFXQnbrKbbOqeyJFlT4="></script>
-<script src="./content/foundation.js?v=9873eaa967b354d2" integrity="sha256-mHPqqWezVNKXpXJ9Yr0awhAj8J3MpHu9d/Ymiskb7bU="></script>
-<script src="./content/cases.js?v=3e9e35c120d56601" integrity="sha256-Pp41wSDVZgFbJftTczaqzdz073yHkcJQzc068i2bQEk="></script>
-<script src="./content/applied.js?v=d1d7a0bea56c4b52" integrity="sha256-0degvqVsS1IvBIjcckiiLjoClz4iSeERxG9GKLA6jKk="></script>
-<script src="./content/explanations.js?v=738f7e3c326172ea" integrity="sha256-c49+PDJhcupg5j45QvWihmaNoCLHJNI1RsH/mSPidGU="></script>
-<script src="./content/methods.js?v=176360a55eb8aab8" integrity="sha256-F2NgpV64qrgy2ZQKNTSQRfoDR29ohPuPOCfCHE0JJTg="></script>
-<script src="./content/decisions.js?v=1ce6dff9eae93983" integrity="sha256-HObf+erpOYN9ifgb4nj+H5AUj8bsDNnVBztQ7nBZAAc="></script>
-<script src="./content/flashcards.js?v=f8fe421e2426a56d" integrity="sha256-+P5CHiQmpW1nJRfnW8DIi6vAn4OEox7ZGxNbY0dmTP4="></script>
-<script src="./content/standards.js?v=f20dc1c12849b612" integrity="sha256-8g3BwShJthJFxtS+0KjupBtheFPy+/JT0l9hUA21EOc="></script>
-<script src="./content/skills.js?v=69e52576f65427ff" integrity="sha256-aeUldvZUJ//7EUzWbYujKkGhrG/gtPFgiebeVEYF4jk="></script>
-<script src="./content/path.js?v=96d4e7d7860c2b67" integrity="sha256-ltTn14YMK2d6Qa4fBYlTn1aLPu/F6Dz2o0aUB/zaFLk="></script>
-<script src="./vendor/opencc.js?v=95b04abf136d9c28" integrity="sha256-lbBKvxNtnCgmN3O7fTV+rIC3lU0QHv0jxNCcc309N54="></script>
-<script src="./language.js?v=8b6fd793f15e7586" integrity="sha256-i2/Xk/FedYY7u0LgehJX6DtGe2zivY2fUDzzzvWfga0="></script>
-<script src="./terms.js?v=305e6375cc95d6f5" integrity="sha256-MF5jdcyV1vVS2FwQtSG+aJJnelY3irM5osMKZoa3c/k="></script>
-<script src="./exam.js?v=d774cb3e62cb82d8" integrity="sha256-13TLPmLLgtgIyJihf/WW8IX1WEOYTJvFus4mVKlH0FM="></script>
-<script src="./progress.js?v=63b3dbb3d3db567a" integrity="sha256-Y7Pbs9PbVnpWy7Q9iiOMqqg2svnIZX+xOxTfhJ04dKY="></script>
-<script src="./notebook.js?v=2755de46384bd4f7" integrity="sha256-J1XeRjhL1PdK2PVnknSsy8ajAhV5p93ttBlX5pWB4DE="></script>
-<script src="./rounds.js?v=c371ac72ab6cfefa" integrity="sha256-w3Gscqts/vrqrW7Qhkv+8q4rtGDBD+FXVDchQASQaa0="></script>
-<script src="./adaptive.js?v=1cbd2da0f8457e5a" integrity="sha256-HL0toPhFflpMMmWaJW7eWJp2ZgDrQkaCVlITBBKf0cI="></script>
-<script src="./calendar.js?v=7bd6c8e69d018410" integrity="sha256-e9bI5p0BhBA/Tz120Nz+ZjJzXOFAtsLi+pLbjqPPKs4="></script>
-<script src="./path.js?v=5f256a0288d3de43" integrity="sha256-XyVqAojT3kPpb5MmKOnQfSNtcVZSSjmx+N+UrCXrkTY="></script>
-<script src="./reader.js?v=3f38a52dcfc6d7f9" integrity="sha256-PzilLc/G1/lI9RbN3s8AyoxU0idymiM3dDQg4mmkE9s="></script>
-<script src="./objectives.js?v=a69a653c62b3d04d" integrity="sha256-ppplPGKz0E2zOk1UTxQkyxangk4b4rd7BlKZ6eKiVyQ="></script>
-<script>window.CIA_BANK = [];</script>
-<script src="./bank/diagnosis.js?v=fad15e8f65db53a6" integrity="sha256-+tFej2XbU6YlwJ8bfqkFvSLGOsQPdZBA0dXOB+RSLlI="></script>
-<script src="./bank/reinforcement.js?v=c25ffcdab82c56c6" integrity="sha256-wl/82rgsVsb7tYK+ncdNO2Ope1+hqZGqDyxEStF8CcM="></script>
-<script src="./bank/part1.js?v=e57b790378603f8f" integrity="sha256-5Xt5A3hgP4+R7UkkOrk2Vy7E6W38dhadMJ7tfUoAfnA="></script>
-<script src="./bank/part2.js?v=ba7b36773f8d6f07" integrity="sha256-uns2dz+NbwdTCxe5eV83r6S58+nqgpwnAilYnK8PL3Q="></script>
-<script src="./bank/part3.js?v=2059023b843a08f6" integrity="sha256-IFkCO4Q6CPaBcuWOIZCif5ubljYNO1jBVZECln/ofQA="></script>
-<script src="./topical.js?v=fa80a1358b3aeff3" integrity="sha256-+oChNYs67/MS36aHDDYMitNsIf1bCrkRXdNdKUfKuG8="></script>
-<script src="./guide.js?v=f6d5a50850318189" integrity="sha256-9tWlCFAxgYlgsbDnG2vA9sWM0hx3CUw8Ta3oa4wRd28="></script>
-<script src="./coach.js?v=2d541aaae6348fa8" integrity="sha256-LVQaquY0j6jYC1l4eT7VDiu5d61Gr1Fg9wdf9q5Sz5Q="></script>
-<script src="./board.js?v=9dc5136ef153d34c" integrity="sha256-ncUTbvFT00wD5w1hRAjsgaQlobd08eDM5XOYzNmGGAM="></script>
-<script src="./path-view.js?v=11cf319ceff0994d" integrity="sha256-Ec8xnO/wmU3/18Ed8KZupkZy/9apB8/LH4h2pjXebt4="></script>
-<script src="./plan-view.js?v=9dc1e2206497bf0d" integrity="sha256-ncHiIGSXvw25cuZSXG4PsspQk2d0XYZ+cixDbSe4hvE="></script>
-<script src="./calculator.js?v=b7ebe1d8984767a4" integrity="sha256-t+vh2JhHZ6S2TAltL9wI6gwVrirpQKqJj/dV+eK1Y10="></script>
-<script src="./exam-room.js?v=632c89f0d51c151f" integrity="sha256-YyyJ8NUcFR+2hubpMRuCPI1rJdolQd2D4eNuaxkvUWE="></script>
-<script src="./review.js?v=26bab9e9205ce475" integrity="sha256-Jrq56SBc5HVGR4S5kIN7GKKv8kBpzM8w1HDWK9BkgAQ="></script>
-<script src="./workbook.js?v=100d37ec6a243d9b" integrity="sha256-EA037GokPZuGKe8682TBzGBySIWj9qb/VPIg7dpIFcI="></script>
-<script src="./training.js?v=833d3c1c2fc51058" integrity="sha256-gz08HC/FEFgwHILzvsiGa1psYriaPR9NdBoSJlgxrFs="></script>
+<script src="./content/lessons.js"></script>
+<script src="./content/bank-1.js"></script>
+<script src="./content/bank-2.js"></script>
+<script src="./content/bank-3.js"></script>
+<script src="./content/bank-4.js"></script>
+<script src="./content/bank-5.js"></script>
+<script src="./content/library.js"></script>
+<script src="./content/methods.js"></script>
+<script src="./content/guide.js"></script>
+<script src="./content/terms.js"></script>
+<script src="./content/path.js"></script>
+<script src="./vendor/opencc.js"></script>
+<script src="./cloud.js"></script>
+<script src="./language.js"></script>
+<script src="./terms.js"></script>
+<script src="./exam.js"></script>
+<script src="./progress.js"></script>
+<script src="./notebook.js"></script>
+<script src="./rounds.js"></script>
+<script src="./adaptive.js"></script>
+<script src="./calendar.js"></script>
+<script src="./path.js"></script>
+<script src="./reader.js"></script>
+<script src="./objectives.js"></script>
+<script src="./library.js"></script>
+<script src="./methods.js"></script>
+<script src="./topical.js"></script>
+<script src="./guide.js"></script>
+<script src="./coach.js"></script>
+<script src="./board.js"></script>
+<script src="./path-view.js"></script>
+<script src="./plan-view.js"></script>
+<script src="./calculator.js"></script>
+<script src="./exam-room.js"></script>
+<script src="./review.js"></script>
+<script src="./workbook.js"></script>
+<script src="./training.js"></script>
 <script>
-window.__CIA_BOOT__ = function () {
+window.__CISA_BOOT__ = function () {
 /* ============================================================================
-   CIA Study App — Core: Data Index, Storage, SM-2 SRS, Markdown, Icons, UI
+   CISA Study App — Core: Data Index, Storage, SM-2 SRS, Markdown, Icons, UI
    ============================================================================ */
 (() => {
   'use strict';
 
-  const DATA = window.__CIA_DATA__;
-  const STORAGE_KEY = 'cia_study_app_v1';
+  const DATA = window.__CISA_DATA__;
+  const STORAGE_KEY = 'cisa_study_app_v1';
   const LETTERS = ['A', 'B', 'C', 'D'];
 
   // ---------- Utility helpers ----------
@@ -818,14 +813,15 @@ window.__CIA_BOOT__ = function () {
       }
     }
   }
-  const testBank = Exam.parseBank(window.CIA_BANK);
-  window.CIA_BANK = null;
-  for (const q of DATA.questions.concat(DATA.cases,DATA.applied,testBank)) {
+  // The whole exam, as part 0. Papers, the plan and the route use it.
+  const EXAM = { part: 0, titleZh: '全部五个领域', titleEn: 'All five domains', questions: DATA.syllabus.questions,
+    minutes: DATA.syllabus.minutes, weight: 100, sections: SECTIONS, topicIds: TOPICS.map(t => t.id), questionIds: [], cardIds: [] };
+  PART_MAP[0] = EXAM;
+  for (const q of DATA.questions) {
     const t = TOPIC_MAP[q.topicId];
     if (!t) continue;
     q.part = t.part;
     q.sectionId = t.sectionId;
-    q.whyWrongEn=window.CIA_REASON_EN[q.id];
     QUESTIONS.push(q);
     Q_MAP[q.id] = q;
     if (q.form) {
@@ -835,10 +831,11 @@ window.__CIA_BOOT__ = function () {
     t.questionIds.push(q.id);
     SECTION_MAP[t.sectionId].questionIds.push(q.id);
     PART_MAP[t.part].questionIds.push(q.id);
+    EXAM.questionIds.push(q.id);
   }
-  const OBJECTIVES=Objectives.index(TOPICS,Q_MAP,window.CIA_OBJECTIVES);
-  const DECISIONS=Objectives.classify(TOPICS,Q_MAP,window.CIA_DECISIONS);
-  const REF_INDEX=Objectives.resources(window.__CIA_STANDARDS_REF__,QUESTIONS);
+  const OBJECTIVES=Objectives.index(TOPICS,Q_MAP);
+  const DECISIONS=Objectives.classify(TOPICS,Q_MAP);
+  const REF_INDEX=Objectives.resources(window.__CISA_LIBRARY__,QUESTIONS);
   for (const c of DATA.flashcards) {
     const t = TOPIC_MAP[c.topicId];
     if (!t) continue;
@@ -849,15 +846,17 @@ window.__CIA_BOOT__ = function () {
     t.cardIds.push(c.id);
     SECTION_MAP[t.sectionId].cardIds.push(c.id);
     PART_MAP[t.part].cardIds.push(c.id);
+    EXAM.cardIds.push(c.id);
   }
 
   // Reading marks cover the lessons and the background primers.
   const READING={...TOPIC_MAP,...Object.fromEntries(StudyPath.PRIMERS.map(id=>[id,true]))};
 
   // ---------- Persistent State & Multi-Device Sync Meta ----------
-  const SYNC_STORAGE_KEY = 'cia_study_sync_v1';
+  const SYNC_STORAGE_KEY = 'cisa_study_sync_v1';
   const defaultState = () => ({
     version: 1,
+    app: 'cisa',
     meta: {
       updatedAt: 0,
       settingsAt: 0,
@@ -872,12 +871,11 @@ window.__CIA_BOOT__ = function () {
     settings: {
       theme: 'auto',      // 'auto' | 'light' | 'dark'
       lang: 'bilingual',  // 'bilingual' | 'zh' | 'en'
-      focusPart: 0,       // 0 = all, 1/2/3
+      focusPart: 0,       // 0 = all domains, or 1 to 5
       dailyGoalQ: 15,
     },
     plan: {
-      scope: 'all',       // 'all' | '1' | '2' | '3'
-      examDate: todayStr(84), // 12 weeks from today
+      examDate: todayStr(140), // 20 weeks from today
       daysPerWeek: 5,
       hoursPerDay: 2,
       startDate: todayStr(0),
@@ -953,16 +951,14 @@ window.__CIA_BOOT__ = function () {
       },
       settings: {
         lang:validLang, theme:validTheme,
-        focusPart:[1,2,3].includes(Number(s.settings?.focusPart)) ? Number(s.settings.focusPart) : 0,
+        focusPart:PART_MAP[Number(s.settings?.focusPart)] ? Number(s.settings.focusPart) : 0,
         dailyGoalQ:whole(s.settings?.dailyGoalQ) || base.settings.dailyGoalQ,
         ...(['normal','large','xl'].includes(s.settings?.scale)?{scale:s.settings.scale}:{}),
         ...(s.settings?.path==='fast'?{path:'fast'}:{}),
-        ...(['zh','en','bilingual','outline','follow'].includes(s.settings?.examLang)?{examLang:s.settings.examLang}:{}),
-        ...(['cn','hk','outline'].includes(s.settings?.examScript)?{examScript:s.settings.examScript}:{}),
-        ...([1,2,3].includes(s.settings?.examPart)?{examPart:s.settings.examPart}:{}),
+        ...(['zh','en','bilingual','follow'].includes(s.settings?.examLang)?{examLang:s.settings.examLang}:{}),
+        ...(['cn','hk'].includes(s.settings?.examScript)?{examScript:s.settings.examScript}:{}),
       },
       plan: {
-        scope: ['1','2','3'].includes(String(s.plan?.scope)) ? String(s.plan.scope) : 'all',
         examDate: validDay(s.plan?.examDate) ? s.plan.examDate : base.plan.examDate,
         daysPerWeek: clamp(whole(s.plan?.daysPerWeek) || base.plan.daysPerWeek,1,7),
         hoursPerDay: Number.isFinite(s.plan?.hoursPerDay) ? s.plan.hoursPerDay : base.plan.hoursPerDay,
@@ -997,13 +993,13 @@ window.__CIA_BOOT__ = function () {
     }
   }
   function warnIfUnsaved(){
-    if(blocked)StudyNotebook.warn(window.CIA,'未能识别本机原档，已暂停写入和同步。请先下载原档，再导入备份。',blocked);
-    else if(unsaved)StudyNotebook.warn(window.CIA,'未能储存本机进度。请在关闭前导出备份，检查浏览器储存空间。');
-    else StudyNotebook.warn(window.CIA,'');
+    if(blocked)StudyNotebook.warn(window.CISA,'未能识别本机原档，已暂停写入和同步。请先下载原档，再导入备份。',blocked);
+    else if(unsaved)StudyNotebook.warn(window.CISA,'未能储存本机进度。请在关闭前导出备份，检查浏览器储存空间。');
+    else StudyNotebook.warn(window.CISA,'');
   }
   function acceptBackup(next){
     const old=STATE;
-    if(blocked)StudyNotebook.download('cia-unread-'+todayStr(),blocked);
+    if(blocked)StudyNotebook.download('cisa-unread-'+todayStr(),blocked);
     const previous=blocked;
     blocked='';
     STATE=normalizeState(next);
@@ -1060,7 +1056,7 @@ window.__CIA_BOOT__ = function () {
       warnIfUnsaved();
       return false;
     }
-    if (!silent && !window.CIA?.hasActiveExam?.()) scheduleCloudSync();
+    if (!silent && !window.CISA?.hasActiveExam?.()) scheduleCloudSync();
     return true;
   }
 
@@ -1077,7 +1073,7 @@ window.__CIA_BOOT__ = function () {
     stored=e.newValue;
     STATE = memFallback = unsaved&&!reset?mergeStates(STATE,incoming):incoming;
     localStateSeq++;
-    const C = window.CIA;
+    const C = window.CISA;
     if (!C?.getRouteKey) return;
     if (reset) C.clearStudySessions();
     applyLangButtons();
@@ -1091,8 +1087,8 @@ window.__CIA_BOOT__ = function () {
 
   function resetAllState() {
     if (syncDebounceTimer) { clearTimeout(syncDebounceTimer); syncDebounceTimer = null; }
-    if (window.CIA && typeof window.CIA.clearStudySessions === 'function') window.CIA.clearStudySessions();
-    else if (window.CIA && typeof window.CIA.clearExamTimer === 'function') window.CIA.clearExamTimer();
+    if (window.CISA && typeof window.CISA.clearStudySessions === 'function') window.CISA.clearStudySessions();
+    else if (window.CISA && typeof window.CISA.clearExamTimer === 'function') window.CISA.clearExamTimer();
     const fresh = defaultState();
     const now = Date.now();
     fresh.settings.theme = STATE.settings.theme;
@@ -1392,7 +1388,7 @@ window.__CIA_BOOT__ = function () {
     }
     document.documentElement.setAttribute('data-theme', t);
     const tc = document.querySelector('meta[name="theme-color"]');
-    if (tc) tc.setAttribute('content', t === 'dark' ? '#101c22' : '#f3f7f6');
+    if (tc) tc.setAttribute('content', t === 'dark' ? '#111827' : '#f4f6fb');
     document.documentElement.dataset.size=STATE.settings.scale||'normal';
     const label = t === 'dark' ? '浅色' : '深色';
     const b1 = document.getElementById('btn-theme');
@@ -1415,643 +1411,15 @@ window.__CIA_BOOT__ = function () {
     if (b2) b2.textContent = lbl;
   }
   function cycleLang() {
-    StudyLanguage.dialog(window.CIA);
+    StudyLanguage.dialog(window.CISA);
   }
 
-  const CHEV_SVG = '<svg class="std-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>';
-  const getRefDb = () => window.__CIA_STANDARDS_REF__ || { meta: {}, domains: [], principles: [], standards: {}, frameworks: {} };
-
-  const stdSortKey = id => {
-    const parts = String(id).split('.').map(Number);
-    return (parts[0] || 0) * 100 + (parts[1] || 0);
-  };
-
-  function parseStandardsRef(refStr) {
-    const db = getRefDb();
-    const STDS = db.standards || {};
-    const PRINS = db.principles || [];
-    const FWS = db.frameworks || {};
-    const allStdIds = Object.keys(STDS).sort((a, b) => stdSortKey(a) - stdSortKey(b));
-    const text = String(refStr || '');
-    const result = { hasDomainI: false, hasDomainIII: /\bDomain\s+III\b/i.test(text), standards: [], principles: [], frameworks: [] };
-    const stdSet = new Set();
-    const addStd = id => {
-      if (STDS[id] && !stdSet.has(id)) { stdSet.add(id); result.standards.push(id); }
-    };
-
-    if (/\bDomain\s+I\b(?!I|V)/i.test(text) || /Purpose of Internal Auditing/i.test(text)) {
-      result.hasDomainI = true;
-    }
-
-    let m;
-    const rangeRe = /(\d{1,2})\.(\d)\s*[–—-]\s*(\d{1,2})\.(\d)/g;
-    while ((m = rangeRe.exec(text)) !== null) {
-      const p1 = Number(m[1]), s1 = Number(m[2]), p2 = Number(m[3]), s2 = Number(m[4]);
-      if (p1 === p2) {
-        for (let sub = s1; sub <= s2; sub++) addStd(`${p1}.${sub}`);
-      } else {
-        for (const id of allStdIds) {
-          const [ip, is] = id.split('.').map(Number);
-          if ((ip > p1 || (ip === p1 && is >= s1)) && (ip < p2 || (ip === p2 && is <= s2))) addStd(id);
-        }
-      }
-    }
-    const singleRe = /\b(\d{1,2}\.\d)\b/g;
-    while ((m = singleRe.exec(text)) !== null) addStd(m[1]);
-    result.standards.sort((a, b) => stdSortKey(a) - stdSortKey(b));
-
-    const giasOnly = text
-      .replace(/COSO[^;]*/gi, '')
-      .replace(/ACFE[^;]*/gi, '')
-      .replace(/OECD[^;]*/gi, '')
-      .replace(/ISO[^;]*/gi, '')
-      .replace(/King[^;]*/gi, '');
-    const broadPSet = new Set();
-    const singlePSet = new Set();
-    const pRangeRe = /Principles?\s+(\d{1,2})\s*[–—-]\s*(\d{1,2})/gi;
-    while ((m = pRangeRe.exec(giasOnly)) !== null) {
-      for (let k = Number(m[1]); k <= Number(m[2]); k++) if (k >= 1 && k <= 15) broadPSet.add(k);
-    }
-    const pListRe = /Principles?\s+(\d{1,2})(?:\s*,\s*(\d{1,2}))+/gi;
-    while ((m = pListRe.exec(giasOnly)) !== null) {
-      (m[0].match(/\d{1,2}/g) || []).forEach(n => { const k = Number(n); if (k >= 1 && k <= 15) broadPSet.add(k); });
-    }
-    const pOneRe = /\bPrinciple\s+(\d{1,2})\b/gi;
-    while ((m = pOneRe.exec(giasOnly)) !== null) {
-      const k = Number(m[1]);
-      if (k >= 1 && k <= 15) singlePSet.add(k);
-    }
-    const finalP = new Set();
-    for (const pid of broadPSet) {
-      const pObj = PRINS.find(x => x.id === pid);
-      if (pObj && !pObj.standards.every(sid => stdSet.has(sid))) finalP.add(pid);
-    }
-    for (const pid of singlePSet) {
-      const pObj = PRINS.find(x => x.id === pid);
-      if (pObj && !pObj.standards.some(sid => stdSet.has(sid))) finalP.add(pid);
-    }
-    result.principles = Array.from(finalP).sort((a, b) => a - b);
-
-    const addFw = id => { if (FWS[id] && !result.frameworks.includes(id)) result.frameworks.push(id); };
-    if (/IPPF|Topical Requirements/i.test(text)) addFw('IPPF_2024');
-    if (/Glossary/i.test(text)) addFw('GLOSSARY');
-    if (/Three Lines/i.test(text)) addFw('THREE_LINES');
-    if (/COBIT/i.test(text)) addFw('COBIT');
-    if (/COSO\s*(?:2013|IC|Internal Control)/i.test(text)) addFw('COSO_IC');
-    if (/COSO\s*ERM/i.test(text)) addFw('COSO_ERM');
-    if (/ISO\s*31000/i.test(text)) addFw('ISO_31000');
-    if (/ACFE|Fraud Risk Management/i.test(text)) addFw('ACFE_FRAUD');
-    if (/G20\/OECD|King\s*IV|ISO\s*37000/i.test(text)) addFw('GOV_CODES');
-    return result;
-  }
-
-  function renderBiClause(zh, en, lang) {
-    if (lang === 'en') return `<div class="std-req-zh">${esc(en)}</div>`;
-    if (lang === 'zh') return `<div class="std-req-zh">${esc(zh)}</div>`;
-    return `<div class="std-req-zh">${esc(zh)}</div><div class="std-req-en">${esc(en)}</div>`;
-  }
-
-  function referenceDrill(key,lang){
-    const count=Math.min(7,REF_INDEX.byRef[key]?.length||0);
-    const C=window.CIA;
-    if(!count || C.hasActivePracticeOrMock?.() || C.getRouteKey?.()==='review')return '';
-    const label=lang==='en'?`Practice ${count} · ${Objectives.refTitle(REF_INDEX,key,lang)}`:`${REF_INDEX.labels[key]} · 练 ${count} 题`;
-    return `<a class="btn sm" data-reading-drill href="#/practice?mode=reference&amp;key=${encodeURIComponent(key)}">${esc(label)}</a>`;
-  }
-  function renderDomainICard({ open = true, lang = 'bilingual', refAttr = 'Domain I', showModalLink = false } = {}) {
-    const db = getRefDb();
-    const dom = (db.domains || []).find(d => d.id === 'I');
-    if (!dom || !dom.purpose) return '';
-    const p = dom.purpose;
-    return `
-      <details class="std-card" ${open ? 'open' : ''} data-ref-id="${esc(refAttr)}">
-        <summary>
-          <span class="std-code">Domain I</span>
-          <div class="std-titles">
-            <div class="std-title-zh">${esc(dom.titleZh)} <span class="std-ec-tag">必须载入章程</span></div>
-            <div class="std-title-en">${esc(dom.titleEn)}</div>
-          </div>
-          ${CHEV_SVG}
-        </summary>
-        <div class="std-body">
-          <div class="purpose-quote">
-            ${lang !== 'en' ? `<div class="zh">${esc(p.statementZh)}</div>` : ''}
-            ${lang !== 'zh' ? `<div class="${lang === 'en' ? 'zh' : 'en'}">${esc(p.statementEn)}</div>` : ''}
-          </div>
-          <div class="std-sec-lbl">${lang === 'en' ? esc(p.enhancesTitleEn) : esc(p.enhancesTitleZh)}</div>
-          <ol class="std-req-list">
-            ${p.enhancesZh.map((zh, i) => `<li><span class="num">${i + 1}.</span>${renderBiClause(zh, p.enhancesEn[i] || '', lang)}</li>`).join('')}
-          </ol>
-          <div class="std-ec-box">
-            <h5>${lang === 'en' ? esc(p.effectiveTitleEn) : esc(p.effectiveTitleZh)}</h5>
-            <ul>
-              ${p.effectiveZh.map((zh, i) => `<li>${renderBiClause(zh, p.effectiveEn[i] || '', lang)}</li>`).join('')}
-            </ul>
-          </div>
-          ${sourceLinks(dom,lang)}
-          ${referenceDrill('Domain I',lang)}
-          ${showModalLink ? `<div class="std-card-foot"><button type="button" class="btn sm ghost" data-open-gias="Domain I">在 GIAS 全库中查看</button></div>` : ''}
-        </div>
-      </details>
-    `;
-  }
-
-  function renderGovernanceCard({ open=false, lang='bilingual', showModalLink=false } = {}) {
-    const overview=getRefDb().domains.find(d=>d.id==='III')?.overview;
-    if(!overview)return '';
-    return `<details class="std-card" ${open?'open':''} data-ref-id="Domain III">
-      <summary><span class="std-code">Domain III</span>
-        <div class="std-titles">
-          ${lang==='en'?'':'<div class="std-title-zh">必要条件、分歧与外包问责</div>'}
-          ${lang==='zh'?'':'<div lang="en" class="std-title-en">Essential conditions, disagreements and outsourcing</div>'}
-        </div>${CHEV_SVG}
-      </summary>
-      <div class="std-body">
-        ${overview.map(section=>`<div class="fw-sub-hdr">${esc(lang==='en'?section.en:section.zh)}
-          ${lang==='bilingual'?`<small lang="en">${esc(section.en)}</small>`:''}
-          </div>
-          ${section.items.map(item=>`<div class="domain-rule">${renderBiClause(item.zh,item.en,lang)}</div>`).join('')}
-          ${sourceLinks(section,lang)}`).join('')}
-        ${referenceDrill('Domain III',lang)}
-        ${showModalLink?`<div class="std-card-foot"><button type="button" class="btn sm ghost" data-open-gias="Domain III">${lang==='en'?'Open GIAS library':'在 GIAS 全库中查看'}</button></div>`:''}
-      </div></details>`;
-  }
-
-  function sourceLinks(s, lang) {
-    if (!s.sourcePages) return '';
-    const labels = { hk: '繁體', cn: '简体', en: 'English' };
-    const links = (getRefDb().meta.officialLinks || []).filter(link => labels[link.edition] && s.sourcePages[link.edition]);
-    return `<div class="std-original">
-      <span>${lang === 'en' ? 'IIA · online PDF' : 'IIA 原文 · 联网 PDF'}</span>
-      ${links.map(({edition, url}) => {
-        const page = s.sourcePages[edition];
-        return `<a data-script="source" href="${esc(url)}#page=${page}" target="_blank" rel="noopener noreferrer">${labels[edition]} · p. ${page} ↗</a>`;
-      }).join('')}
-    </div>`;
-  }
-
-  function renderStandardCard(stdId, { open = false, lang = 'bilingual', showContext = false, showModalLink = false, refAttr = '' } = {}) {
-    const db = getRefDb();
-    const s = (db.standards || {})[stdId];
-    if (!s) return '';
-    const prin = (db.principles || []).find(p => p.id === s.principle);
-    const dom = (db.domains || []).find(d => d.id === s.domain);
-    const hasEC = !!(s.ecBoardZh && s.ecBoardZh.length);
-    const attr = refAttr || s.id;
-    return `
-      <details class="std-card" ${open ? 'open' : ''} data-ref-id="${esc(attr)}">
-        <summary>
-          <span class="std-code">Standard ${esc(s.id)}</span>
-          <div class="std-titles">
-            <div class="std-title-zh">${esc(s.titleZh)}${hasEC ? '<span class="std-ec-tag">含必要条件</span>' : ''}</div>
-            <div class="std-title-en">${esc(s.titleEn)}</div>
-          </div>
-          ${CHEV_SVG}
-        </summary>
-        <div class="std-body">
-          ${showContext && dom && prin ? `
-            <div class="std-ctx">
-              所属：${esc(dom.titleZh)}（Domain ${esc(dom.id)}） · ${esc(prin.titleZh)}（${esc(prin.titleEn)}）
-            </div>
-          ` : ''}
-          <div class="std-sec-lbl">${lang === 'en' ? 'STUDY SUMMARY' : '要求摘要（Study summary）'}</div>
-          <ol class="std-req-list">
-            ${(s.reqZh || []).map((zh, i) => `
-              <li>
-                <span class="num">${String(i + 1).padStart(2, '0')}</span>
-                ${renderBiClause(zh, (s.reqEn || [])[i] || '', lang)}
-              </li>
-            `).join('')}
-          </ol>
-          ${hasEC ? `
-            <div class="std-ec-box">
-              <h5>${lang === 'en' ? 'Essential Conditions — Board' : '必要条件 · 董事会（Board Essential Conditions）'}</h5>
-              <ul>
-                ${s.ecBoardZh.map((zh, i) => `<li>${renderBiClause(zh, (s.ecBoardEn || [])[i] || '', lang)}</li>`).join('')}
-              </ul>
-              ${(s.ecMgmtZh && s.ecMgmtZh.length) ? `
-                <div class="std-ec-sub">
-                  <h5>${lang === 'en' ? 'Essential Conditions — Senior Management' : '必要条件 · 高级管理层（Senior Management Essential Conditions）'}</h5>
-                  <ul>
-                    ${s.ecMgmtZh.map((zh, i) => `<li>${renderBiClause(zh, (s.ecMgmtEn || [])[i] || '', lang)}</li>`).join('')}
-                  </ul>
-                </div>
-              ` : ''}
-            </div>
-          ` : ''}
-          ${s.examNote ? `<div class="std-exam-note"><b>${lang === 'en' ? 'CIA exam tip' : '判题提示'}</b>${renderBiClause(s.examNote, s.examNoteEn, lang)}</div>` : ''}
-          ${sourceLinks(s, lang)}
-          ${referenceDrill(s.id,lang)}
-          ${showModalLink ? `<div class="std-card-foot"><button type="button" class="btn sm ghost" data-open-gias="${esc(s.id)}">在 GIAS 全库中查看</button></div>` : ''}
-        </div>
-      </details>
-    `;
-  }
-
-  function renderPrincipleGroupCard(pid, { open = true, lang = 'bilingual', showModalLink = false, excludeStds = null } = {}) {
-    const db = getRefDb();
-    const p = (db.principles || []).find(x => x.id === pid);
-    if (!p) return '';
-    const subIds = (p.standards || []).filter(sid => !excludeStds || !excludeStds.has(sid));
-    return `
-      <details class="std-card" ${open ? 'open' : ''} data-ref-id="P${p.id}">
-        <summary>
-          <span class="std-code prin">Principle ${p.id}</span>
-          <div class="std-titles">
-            <div class="std-title-zh">${esc(p.titleZh)} <span class="std-ec-tag">含 ${p.standards.length} 项准则</span></div>
-            <div class="std-title-en">${esc(p.titleEn)}</div>
-          </div>
-          ${CHEV_SVG}
-        </summary>
-        <div class="std-body">
-          <div class="std-sec-lbl">${lang === 'en' ? 'PRINCIPLE STATEMENT' : '原则核心陈述（Principle Statement）'}</div>
-          <div style="margin-bottom:10px">${renderBiClause(p.statementZh, p.statementEn, lang)}</div>
-          ${subIds.length ? `
-            <div class="std-sec-lbl">${lang === 'en' ? 'INCLUDED STANDARDS (CLICK TO EXPAND)' : `相关准则学习摘要（点击展开每项详情，共 ${subIds.length} 项）`}</div>
-            <div class="prin-sub-stds">
-              ${subIds.map(sid => renderStandardCard(sid, { open: false, lang, showContext: false, showModalLink, refAttr: `P${p.id}-${sid}` })).join('')}
-            </div>
-          ` : ''}
-        </div>
-      </details>
-    `;
-  }
-
-  function renderFrameworkCard(fwId, { open = false, lang = 'bilingual', showModalLink = false } = {}) {
-    const db = getRefDb();
-    const fw = (db.frameworks || {})[fwId];
-    if (!fw) return '';
-    return `
-      <details class="std-card" ${open ? 'open' : ''} data-ref-id="${esc(fw.id)}">
-        <summary>
-          <span class="std-code fw">${esc(fw.badge || fw.id)}</span>
-          <div class="std-titles">
-            <div class="std-title-zh">${esc(fw.titleZh)}</div>
-            <div class="std-title-en">${esc(fw.titleEn)}</div>
-          </div>
-          ${CHEV_SVG}
-        </summary>
-        <div class="std-body">
-          <div style="margin-bottom:10px">${renderBiClause(fw.summaryZh, fw.summaryEn, lang)}</div>
-          ${(fw.sections || []).map(sec => `
-            <div class="fw-sub-hdr">
-              ${lang === 'en' ? esc(sec.headingEn) : esc(sec.headingZh)}
-              ${lang === 'bilingual' ? `<small>${esc(sec.headingEn)}</small>` : ''}
-            </div>
-            <ol class="std-req-list">
-              ${(sec.items || []).map((it, i) => `
-                <li>
-                  <span class="num">${String(i + 1).padStart(2, '0')}</span>
-                  ${renderBiClause(it.zh, it.en, lang)}
-                </li>
-              `).join('')}
-            </ol>
-          `).join('')}
-          ${sourceLinks(fw,lang)}
-          ${fw.report?`<div class="std-original report-charts">
-            <span>${esc(fw.report.label)} · PDF</span>
-            ${fw.report.charts.map(ch=>`<a href="${esc(fw.report.url)}#page=${ch.page}" target="_blank" rel="noopener noreferrer">${esc(lang==='en'?ch.en:ch.zh)} · p. ${ch.page} ↗</a>`).join('')}
-          </div>`:''}
-          ${referenceDrill(fw.id,lang)}
-          ${fw.url?`<a class="btn sm" href="${esc(fw.url)}" target="_blank" rel="noopener noreferrer">ISACA · COBIT ↗</a>`:''}
-          ${showModalLink ? `<div class="std-card-foot"><button type="button" class="btn sm ghost" data-open-gias="${esc(fw.id)}">在准则与框架全库中查看</button></div>` : ''}
-        </div>
-      </details>
-    `;
-  }
-
-  function renderLessonReferences(refStr, lang) {
-    const parsed = parseStandardsRef(refStr);
-    const db = getRefDb();
-    const totalCount = +parsed.hasDomainI + +parsed.hasDomainIII + parsed.standards.length + parsed.principles.length + parsed.frameworks.length;
-    if (!totalCount) return { chipsHtml: '', sectionHtml: '', parsed };
-
-    const chips = [];
-    if (parsed.hasDomainI) chips.push({ id: 'Domain I', label: 'Domain I 目的', cls: '' });
-    if (parsed.hasDomainIII) chips.push({ id: 'Domain III', label: lang==='en'?'Domain III · Overview':'Domain III · 必要条件', cls: '' });
-    parsed.standards.forEach(sid => chips.push({ id: sid, label: `Standard ${sid}`, cls: '' }));
-    parsed.principles.forEach(pid => chips.push({ id: `P${pid}`, label: `Principle ${pid}`, cls: 'prin' }));
-    parsed.frameworks.forEach(fid => {
-      const fw = (db.frameworks || {})[fid];
-      chips.push({ id: fid, label: fw ? fw.badge : fid, cls: 'fw' });
-    });
-
-    const chipsHtml = `
-      <div class="ref-jump-chips" aria-label="点击跳转到对应准则摘要">
-        <span class="faint" style="font-size:12px">准则摘要</span>
-        ${chips.map(ch => `<button type="button" class="ref-jump-chip ${ch.cls}" data-jump-ref="${esc(ch.id)}">${esc(ch.label)}</button>`).join('')}
-      </div>
-    `;
-
-    const summaryParts = [];
-    if (parsed.hasDomainI) summaryParts.push('Domain I');
-    if (parsed.hasDomainIII) summaryParts.push('Domain III');
-    if (parsed.standards.length) summaryParts.push(`${parsed.standards.length} 项具体准则`);
-    if (parsed.principles.length) summaryParts.push(`${parsed.principles.length} 项原则集群`);
-    if (parsed.frameworks.length) summaryParts.push(`${parsed.frameworks.length} 项权威框架`);
-
-    const stdSet = new Set(parsed.standards);
-    const cardsHtml = [
-      parsed.hasDomainI ? renderDomainICard({ open: false, lang, showModalLink: true }) : '',
-      parsed.hasDomainIII ? renderGovernanceCard({ lang, showModalLink: true }) : '',
-      ...parsed.standards.map(sid => renderStandardCard(sid, { open: false, lang, showContext: true, showModalLink: true })),
-      ...parsed.principles.map(pid => renderPrincipleGroupCard(pid, { open: false, lang, showModalLink: true, excludeStds: stdSet })),
-      ...parsed.frameworks.map(fid => renderFrameworkCard(fid, { open: false, lang, showModalLink: true }))
-    ].join('');
-
-    const langBadgeMap = { bilingual: '中英对照', zh: '仅中文', en: 'English' };
-    const links = (db.meta && db.meta.officialLinks) || [];
-    const sectionHtml = `
-      <section class="card ref-section" id="lesson-ref-sec">
-        <div class="ref-section-hdr">
-          <div>
-            <span class="eyebrow">STUDY NOTES · 中英学习摘要</span>
-            <h2>相关准则与框架</h2>
-          </div>
-          <div class="gias-meta-btns">
-            <span class="badge">${esc(summaryParts.join(' · '))}</span>
-            <button type="button" class="btn sm ghost" id="ref-lang-btn" title="切换中英对照 / 仅中文 / 仅英文">${langBadgeMap[lang] || '中英对照'}</button>
-            <button type="button" class="btn sm ghost" id="ref-expand-all">全部展开</button>
-            <button type="button" class="btn sm ghost" id="ref-collapse-all">全部折叠</button>
-            <button type="button" class="btn sm" id="ref-open-gias">GIAS 全 52 准则</button>
-          </div>
-        </div>
-        <div class="ref-cit-line"><strong>本节索引 ·</strong>${esc(refStr)}</div>
-        <div id="lesson-ref-cards">${cardsHtml}</div>
-        ${links.length ? `
-          <div class="gias-official-box">
-            <strong>IIA 官方原版文件直达：</strong>
-            ${links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.labelZh)}</a>`).join(' · ')}
-          </div>
-        ` : ''}
-      </section>
-    `;
-
-    return { chipsHtml, sectionHtml, parsed };
-  }
-
-  // ---------- GIAS 2024 Full Searchable Quick-Reference Modal ----------
-  function openGiasModal(focusId) {
-    const db = getRefDb();
-    const targetId = typeof focusId === 'string' ? focusId.trim() : '';
-    let activeTab = 'all';
-    let query = '';
-    let modalLang = STATE.settings.lang || 'bilingual';
-
-    if (targetId) {
-      if (targetId === 'Domain I') activeTab = 'I';
-      else if (targetId === 'Domain III') activeTab = 'III';
-      else if (db.standards && db.standards[targetId]) activeTab = db.standards[targetId].domain;
-      else if (db.frameworks && db.frameworks[targetId]) activeTab = 'fw';
-      else if (/^P\d+$/.test(targetId)) {
-        const p = (db.principles || []).find(x => `P${x.id}` === targetId);
-        if (p) activeTab = p.domain;
-      }
-    }
-
-    const tabs = [
-      ['all', '全部 (52)'],
-      ['I', '领域 I 目的'],
-      ['II', '领域 II 道德 (13)'],
-      ['III', '领域 III 治理 (9)'],
-      ['IV', '领域 IV 管理 (16)'],
-      ['V', '领域 V 执行 (14)'],
-      ['fw', `术语与框架 (${Object.keys(db.frameworks || {}).length})`]
-    ];
-
-    const searchIndex = new Map();
-    const matchesQuery = (textParts, q) => {
-      if (!q) return true;
-      const key = textParts.filter(Boolean).join(' ');
-      if (!searchIndex.has(key)) searchIndex.set(key,StudyLanguage.query(key));
-      const hay = searchIndex.get(key);
-      return q.split(/\s+/).filter(Boolean).every(tok => hay.includes(tok));
-    };
-
-    const buildBodyHtml = () => {
-      const q = StudyLanguage.query(query);
-      const blocks = [];
-      let stdShown = 0;
-      let fwShown = 0;
-
-      // Domain I
-      if (activeTab === 'all' || activeTab === 'I') {
-        const d1 = (db.domains || []).find(d => d.id === 'I');
-        if (d1 && d1.purpose) {
-          const hay = [d1.titleZh, d1.titleEn, d1.summaryZh, d1.purpose.statementZh, d1.purpose.statementEn, ...d1.purpose.enhancesZh, ...d1.purpose.enhancesEn, ...d1.purpose.effectiveZh, ...d1.purpose.effectiveEn];
-          if (matchesQuery(hay, q)) {
-            blocks.push(renderDomainICard({ open: true, lang: modalLang, refAttr: 'Domain I' }));
-          }
-        }
-      }
-
-      // Domains II - V
-      for (const dom of (db.domains || []).filter(d => d.id !== 'I')) {
-        if (activeTab !== 'all' && activeTab !== dom.id) continue;
-        const domPrins = (db.principles || []).filter(p => p.domain === dom.id);
-        const domHtmlParts = [];
-        if(dom.overview && matchesQuery([dom.titleEn,dom.titleZh, ...dom.overview.flatMap(g=>[g.zh,g.en,...g.items.flatMap(t=>[t.zh,t.en])])],q)){
-          domHtmlParts.push(renderGovernanceCard({open:!!q||targetId==='Domain III',lang:modalLang}));
-        }
-        for (const p of domPrins) {
-          const pMatch = q && matchesQuery([`P${p.id}`, `Principle ${p.id}`, p.titleZh, p.titleEn, p.statementZh, p.statementEn], q);
-          const matchedStds = (p.standards || []).filter(sid => {
-            const s = (db.standards || {})[sid];
-            if (!s) return false;
-            if (!q || pMatch) return true;
-            return matchesQuery([
-              s.id, `Standard ${s.id}`, s.titleZh, s.titleEn,
-              ...(s.reqZh || []), ...(s.reqEn || []),
-              ...(s.ecBoardZh || []), ...(s.ecBoardEn || []),
-              ...(s.ecMgmtZh || []), ...(s.ecMgmtEn || []),
-              s.examNote, s.examNoteEn
-            ], q);
-          });
-          if (!matchedStds.length) continue;
-          stdShown += matchedStds.length;
-          domHtmlParts.push(`
-            <div class="ref-prin" data-ref-id="P${p.id}">
-              <div class="ref-prin-title">
-                <span>${esc(p.titleZh)}</span>
-                <span class="ref-prin-en">${esc(p.titleEn)}</span>
-              </div>
-              <div class="ref-prin-stmt">
-                ${modalLang !== 'en' ? `<div>${esc(p.statementZh)}</div>` : ''}
-                ${modalLang !== 'zh' ? `<div class="${modalLang === 'en' ? '' : 'en-line'}">${esc(p.statementEn)}</div>` : ''}
-              </div>
-            </div>
-            ${matchedStds.map(sid => renderStandardCard(sid, { open: !!q || sid === targetId, lang: modalLang, showContext: false })).join('')}
-          `);
-        }
-        if (domHtmlParts.length) {
-          blocks.push(`
-            <div class="ref-dom-hdr">
-              <h4>${esc(dom.titleZh)} · ${esc(dom.titleEn)}</h4>
-              <div class="ref-sub">
-                ${modalLang !== 'en' ? `<div>${esc(dom.summaryZh)}</div>` : ''}
-                ${modalLang !== 'zh' ? `<div style="margin-top:${modalLang === 'en' ? '0' : '3px'}">${esc(dom.summaryEn)}</div>` : ''}
-              </div>
-            </div>
-            ${domHtmlParts.join('')}
-          `);
-        }
-      }
-
-      // Glossary & Authoritative Frameworks
-      if (activeTab === 'fw' || (activeTab === 'all' && q)) {
-        const fwList = Object.values(db.frameworks || {}).filter(fw => {
-          if (!q) return true;
-          const parts = [fw.id, fw.badge, fw.titleZh, fw.titleEn, fw.summaryZh, fw.summaryEn];
-          (fw.sections || []).forEach(sec => {
-            parts.push(sec.headingZh, sec.headingEn);
-            (sec.items || []).forEach(it => parts.push(it.zh, it.en));
-          });
-          return matchesQuery(parts, q);
-        });
-        if (fwList.length) {
-          fwShown = fwList.length;
-          blocks.push(`
-            <div class="ref-dom-hdr">
-              <h4>核心官方术语与考纲权威框架（Glossary &amp; Authoritative Frameworks）</h4>
-              <div class="ref-sub">涵盖 IPPF 2024 专题要求、GIAS 术语表、IIA 三道防线模型、COSO 2013 内控 17 原则、COSO ERM 2017 20 原则、ISO 31000、COBIT、ACFE 舞弊树及 G20/OECD·King IV·ISO 37000 治理准则。</div>
-            </div>
-            ${fwList.map(fw => renderFrameworkCard(fw.id, { open: !!q || fw.id === targetId, lang: modalLang })).join('')}
-          `);
-        }
-      }
-
-      if (!blocks.length) {
-        blocks.push(`<div class="card" style="text-align:center;padding:28px"><p class="muted" style="margin:0">未找到匹配 “${esc(query)}” 的准则或框架条目，请尝试准则编号（如 7.1、15.2）或关键词（如 冷静期、EQA、COSO、fraud）。</p></div>`);
-      }
-
-      // Official reference links & high-yield numeric summary
-      if (!q && (activeTab === 'all' || activeTab === 'I' || activeTab === 'fw')) {
-        const links = (db.meta && db.meta.officialLinks) || [];
-        blocks.push(`
-          <div class="gias-official-box">
-            <strong>适用条件与 IIA 官方资料</strong>
-            <ul>
-              <li><strong>12 个月</strong>：过去 12 个月曾负责的活动，提供确认时推定客观性受损（2.2）。CAE 临时兼任非审计职责时，在任期间及其后 12 个月由独立第三方提供相关确认（7.1）。</li>
-              <li><strong>5 年 &amp; 在册 CIA</strong>：外部质量评估（EQA）周期至少每 5 年一次，全面外部评估或 SAIV 均可，团队至少须含 1 名有效 CIA（Standard 8.4）。</li>
-              <li><strong>专题要求（Topical Requirements）</strong>：按风险判断相关性。确认业务须遵守已生效的适用要求，保留逐项评估证据和排除理由。咨询业务建议参考。</li>
-              ${links.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.labelZh)}</a></li>`).join('')}
-            </ul>
-          </div>
-        `);
-      }
-
-      const countHtml = activeTab === 'fw'
-        ? `共显示 ${fwShown} 项权威框架与术语表`
-        : (activeTab === 'I'
-          ? 'Domain I 内部审计的目的'
-          : `显示 ${stdShown} 项准则${fwShown ? ` · ${fwShown} 项框架` : ''}<span class="gias-hint-long">（点击准则展开中英对照）</span>`);
-      return { html: blocks.join(''), countHtml };
-    };
-
-    const langLabels = { bilingual: '双语', zh: '中文', en: 'EN' };
-
-    openModal(`
-      <div class="row between">
-        <div style="min-width:0">
-          <span class="eyebrow">GIAS 2024 · 2025年1月9日生效 · 学习摘要</span>
-          <h3>全球内部审计准则 · 52 项</h3>
-          <a class="ref-sub" href="https://www.theiia.org/en/content/standards/complete-global-internal-audit-standards/" target="_blank" rel="noopener noreferrer">以 IIA 官方原文为准 · 查看中英文全文 ↗</a>
-        </div>
-        <div class="gias-meta-btns">
-          <button type="button" class="btn sm ghost" id="gias-lang-btn" title="切换弹窗语言显示">${langLabels[modalLang] || '双语'}</button>
-          <button type="button" class="btn sm" id="close-gias">关闭</button>
-        </div>
-      </div>
-      <div class="gias-controls">
-        <div class="gias-search-row">
-          <input type="text" id="gias-search" placeholder="搜索准则号（如 7.1 / 13.4 / 15.2）、中文关键词或英文术语…" value="" />
-          <button type="button" class="btn sm ghost" id="gias-clear" style="display:none">清空</button>
-        </div>
-        <div class="gias-filters" id="gias-tabs">
-          ${tabs.map(([k, lbl]) => `<button type="button" class="chip ${activeTab === k ? 'on' : ''}" data-gtab="${k}">${lbl}</button>`).join('')}
-        </div>
-        <div class="gias-meta-bar">
-          <span id="gias-count"></span>
-          <div class="gias-meta-btns">
-            <button type="button" class="btn sm ghost" id="gias-expand-all">全部展开</button>
-            <button type="button" class="btn sm ghost" id="gias-collapse-all">全部折叠</button>
-          </div>
-        </div>
-      </div>
-      <div class="modal-scroll" id="gias-scroll"></div>
-    `, { wide: true });
-
-    const scrollEl = document.getElementById('gias-scroll');
-    const countEl = document.getElementById('gias-count');
-    const searchEl = document.getElementById('gias-search');
-    const clearBtn = document.getElementById('gias-clear');
-    const langBtn = document.getElementById('gias-lang-btn');
-
-    const renderBody = (focusTarget) => {
-      const { html, countHtml } = buildBodyHtml();
-      scrollEl.innerHTML = html;
-      countEl.innerHTML = countHtml;
-      clearBtn.style.display = query ? '' : 'none';
-      if (focusTarget) {
-        const el = scrollEl.querySelector(`[data-ref-id="${CSS.escape(focusTarget)}"]`);
-        if (el) {
-          if (el.tagName === 'DETAILS') el.open = true;
-          el.classList.add('hl');
-          setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
-          setTimeout(() => el.classList.remove('hl'), 2200);
-        }
-      }
-    };
-
-    document.getElementById('close-gias').onclick = closeModal;
-    document.querySelectorAll('#gias-tabs [data-gtab]').forEach(btn => {
-      btn.onclick = () => {
-        activeTab = btn.dataset.gtab;
-        document.querySelectorAll('#gias-tabs [data-gtab]').forEach(b => b.classList.toggle('on', b.dataset.gtab === activeTab));
-        renderBody();
-        scrollEl.scrollTop = 0;
-      };
-    });
-    searchEl.oninput = () => {
-      query = searchEl.value;
-      renderBody();
-    };
-    clearBtn.onclick = () => {
-      query = '';
-      searchEl.value = '';
-      renderBody();
-      searchEl.focus();
-    };
-    langBtn.onclick = () => {
-      const order = ['bilingual', 'zh', 'en'];
-      modalLang = order[(order.indexOf(modalLang) + 1) % order.length];
-      langBtn.textContent = langLabels[modalLang] || '双语';
-      renderBody();
-    };
-    document.getElementById('gias-expand-all').onclick = () => {
-      scrollEl.querySelectorAll('details.std-card').forEach(d => { d.open = true; });
-    };
-    document.getElementById('gias-collapse-all').onclick = () => {
-      scrollEl.querySelectorAll('details.std-card').forEach(d => { d.open = false; });
-    };
-
-    renderBody(targetId);
-  }
-  document.addEventListener('click',event=>{
-    const target=event.target.closest?.('[data-quick-ref],[data-reading-drill]');
-    if(!target)return;
-    if(target.hasAttribute('data-reading-drill'))return closeModal();
-    const id=target.dataset.quickRef;
-    if(Object.hasOwn(REF_INDEX.labels,id) && !window.CIA.hasActiveExam?.())openGiasModal(id);
-  });
-
-  // ---------- Multi-Device Cloud Sync (GitHub Private Gist / Netlify Blobs) ----------
-  const SYNC_ENDPOINT = '/api/sync';
-  const GIST_FILE = 'cia-study-sync-v1.json';
-  const GIST_DESC = 'CIA 备考通 (2025 GIAS) · 学习进度同步存档';
+  // ---------- Multi-device sync: a secret GitHub Gist, or the account store on claude.ai ----------
+  const GIST_FILE = 'cisa-study-sync-v1.json';
+  const GIST_DESC = 'CISA 备考通 · 学习进度同步存档';
   const defaultSyncCfg = () => ({
     enabled: false,
-    provider: 'github', // 'github' | 'netlify'
+    provider: 'github', // 'github' | 'claude'
     token: '',
     gistId: '',
     keyId: '',
@@ -2063,14 +1431,14 @@ window.__CIA_BOOT__ = function () {
       const raw = localStorage.getItem(SYNC_STORAGE_KEY);
       if (!raw) return defaultSyncCfg();
       const parsed = JSON.parse(raw) || {};
-      const provider = parsed.provider || (parsed.token ? 'github' : parsed.keyId ? 'netlify' : 'github');
-      return { ...defaultSyncCfg(), ...parsed, provider };
+      return { ...defaultSyncCfg(), ...parsed, provider: 'github' };
     } catch {
       return defaultSyncCfg();
     }
   }
   let syncCfg = loadSyncCfg();
   function saveSyncCfg() {
+    if (syncCfg.provider !== 'github') return;
     try { localStorage.setItem(SYNC_STORAGE_KEY, JSON.stringify(syncCfg)); } catch {}
   }
 
@@ -2085,33 +1453,6 @@ window.__CIA_BOOT__ = function () {
     const s = String(val || '').trim();
     if (s.length <= 8) return '****';
     return `${s.slice(0, 4)}***${s.slice(-4)}`;
-  }
-
-  function generatePassphrase() {
-    const words = ['audit', 'gias', 'risk', 'coso', 'board', 'charter', 'fraud', 'scope', 'value', 'trust', 'ethic', 'plan'];
-    const arr = new Uint32Array(3);
-    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(arr);
-    else { arr[0] = Math.random() * 1e9; arr[1] = Math.random() * 1e9; arr[2] = Math.random() * 1e9; }
-    const w1 = words[arr[0] % words.length];
-    const w2 = words[arr[1] % words.length];
-    const num = String(1000 + (arr[2] % 9000));
-    return `${w1}-${w2}-${num}`;
-  }
-
-  async function deriveSyncKey(passphrase) {
-    const clean = String(passphrase || '').trim();
-    if (clean.length < 6) throw new Error('同步口令至少需要 6 个字符');
-    if (window.crypto && crypto.subtle) {
-      const enc = new TextEncoder();
-      const baseKey = await crypto.subtle.importKey('raw', enc.encode(clean), 'PBKDF2', false, ['deriveBits']);
-      const bits = await crypto.subtle.deriveBits(
-        { name: 'PBKDF2', salt: enc.encode('cia-study-sync-v1'), iterations: 100000, hash: 'SHA-256' },
-        baseKey,
-        256
-      );
-      return Array.from(new Uint8Array(bits)).map(b => b.toString(16).padStart(2, '0')).join('');
-    }
-    throw new Error('当前环境不支持 Web Crypto 加密，请在 HTTPS 网页中启用云同步');
   }
 
   function mergeTimestampSet(localMap, remoteMap, localTomb, remoteTomb) {
@@ -2454,36 +1795,10 @@ window.__CIA_BOOT__ = function () {
     }
   }
 
-  async function netlifyPull() {
-    const res = await fetchWithTimeout(SYNC_ENDPOINT, {
-      method: 'GET',
-      headers: { 'X-Sync-Key': syncCfg.keyId },
-      cache: 'no-store',
-    });
-    if (res.status === 404) {
-      const err = new Error('当前站点未检测到 Netlify 云同步函数（/api/sync），建议改用「GitHub Gist 同步」。');
-      err.code = 'UNAVAILABLE';
-      throw err;
-    }
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const payload = await res.json();
-    return payload && payload.exists && payload.data ? payload.data : null;
-  }
-
-  async function netlifyPush(merged) {
-    const res = await fetchWithTimeout(SYNC_ENDPOINT, {
-      method: 'POST',
-      headers: { 'X-Sync-Key': syncCfg.keyId, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ data: merged }),
-      cache: 'no-store',
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  }
-
   async function syncNow({ manual = false, forcePush = false } = {}) {
     if(blocked)return {ok:false,reason:'storage'};
     if (!hasSyncCreds()) return { ok: false, reason: 'disabled' };
-    if (window.CIA?.hasActiveExam?.()) return { ok:false, reason:'exam' };
+    if (window.CISA?.hasActiveExam?.()) return { ok:false, reason:'exam' };
     if (syncInFlight) {
       pendingSync = true;
       if (forcePush) pendingForcePush = true;
@@ -2510,7 +1825,7 @@ window.__CIA_BOOT__ = function () {
     updateSyncIndicators();
 
     try {
-      const remoteData = syncCfg.provider === 'github' ? await githubPull() : await netlifyPull();
+      const remoteData = syncCfg.provider === 'github' ? await githubPull() : await StudyCloud.pull();
       if (!hasSyncCreds()) return { ok: false, reason: 'disabled' };
 
       const seqAtMerge = localStateSeq;
@@ -2528,7 +1843,7 @@ window.__CIA_BOOT__ = function () {
       if (needsPush) {
         merged.meta.updatedAt = Math.max(merged.meta.updatedAt || 0, Date.now());
         if (syncCfg.provider === 'github') await githubPush(merged);
-        else await netlifyPush(merged);
+        else await StudyCloud.push(merged);
       }
       if (!hasSyncCreds()) return { ok: false, reason: 'disabled' };
 
@@ -2551,17 +1866,17 @@ window.__CIA_BOOT__ = function () {
       }
 
       if (pulledChanges) {
-        if (remoteResetApplied && window.CIA.clearStudySessions) {
-          window.CIA.clearStudySessions();
+        if (remoteResetApplied && window.CISA.clearStudySessions) {
+          window.CISA.clearStudySessions();
         }
         applyLangButtons();
-        window.CIA.updateNavBadges();
-        const busySession = window.CIA.hasActiveStudySession
-          ? window.CIA.hasActiveStudySession()
-          : (window.CIA.hasActiveExam && window.CIA.hasActiveExam());
+        window.CISA.updateNavBadges();
+        const busySession = window.CISA.hasActiveStudySession
+          ? window.CISA.hasActiveStudySession()
+          : (window.CISA.hasActiveExam && window.CISA.hasActiveExam());
         const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName);
         if ((!busySession || remoteResetApplied) && !typing) {
-          window.CIA.rerender({ preserveScroll: true });
+          window.CISA.rerender({ preserveScroll: true });
         }
       }
 
@@ -2626,20 +1941,20 @@ window.__CIA_BOOT__ = function () {
     return res;
   }
 
-  async function enableCloudSync(passphrase) {
-    const keyId = await deriveSyncKey(passphrase);
-    syncCfg = {
-      ...defaultSyncCfg(),
-      enabled: true,
-      provider: 'netlify',
-      keyId,
-      hint: maskSecret(passphrase),
-      lastSyncAt: 0,
-    };
-    saveSyncCfg();
-    syncDirty = true;
+  // On claude.ai progress follows the signed-in account without any setup.
+  async function enableAccountSync() {
+    if (!StudyCloud.hosted) return;
+    syncStatus = 'syncing'; syncMessage = '正在连接你的账户…'; updateSyncIndicators();
+    let ready = false;
+    try { ready = await StudyCloud.connect(); } catch {}
+    if (!ready) {
+      syncStatus = 'unavailable'; syncMessage = '未能连接账户存储，记录只保存在这个浏览器。'; updateSyncIndicators();
+      return;
+    }
+    syncCfg = { ...defaultSyncCfg(), enabled: true, provider: 'claude', keyId: 'account', hint: 'claude.ai 账户', lastSyncAt: 0 };
+    syncStatus = 'idle'; syncMessage = ''; syncDirty = true;
     updateSyncIndicators();
-    return syncNow({ manual: true });
+    return syncNow({ manual: false });
   }
 
   function disableCloudSync() {
@@ -2695,8 +2010,8 @@ window.__CIA_BOOT__ = function () {
   });
 
   // ---------- Export Global Namespace ----------
-  window.CIA = {
-    DATA, PARTS, SECTIONS, TOPICS, TOPIC_MAP, SECTION_MAP, PART_MAP, DECISIONS, REF_INDEX,
+  window.CISA = {
+    DATA, PARTS, EXAMS: [EXAM], EXAM, SECTIONS, TOPICS, TOPIC_MAP, SECTION_MAP, PART_MAP, DECISIONS, REF_INDEX,
     QUESTIONS, Q_MAP, CARDS, CARD_MAP, OBJECTIVES, LETTERS, IC,
     esc, todayStr, parseDate, diffDays, clamp, shuffle, fmtTime,
     get state() { return STATE; },
@@ -2706,9 +2021,8 @@ window.__CIA_BOOT__ = function () {
     sm2Preview, sm2Apply, recordAnswer,
     getDueWrongIds, getDueCardIds, getTopicStats, getSectionStats, getPartStats, getStreak,
     inlineMd, toast, openModal, closeModal,
-    applyTheme, toggleTheme, applyLangButtons, cycleLang, openGiasModal,
-    parseStandardsRef, renderLessonReferences,
-    mergeStates, generatePassphrase, enableGitHubSync, enableCloudSync, disableCloudSync, syncNow, getSyncInfo,
+    applyTheme, toggleTheme, applyLangButtons, cycleLang,
+    mergeStates, enableGitHubSync, enableAccountSync, disableCloudSync, syncNow, getSyncInfo,
     onSyncChange(fn) { syncListeners.add(fn); return () => syncListeners.delete(fn); },
     updateSyncIndicators,
     go(hash) { location.hash = hash; },
@@ -2719,11 +2033,11 @@ window.__CIA_BOOT__ = function () {
 
 
 /* ============================================================================
-   CIA Study App — Views: Home Dashboard & Syllabus / Topic Lesson Reader
+   CISA Study App — Views: Home Dashboard & Syllabus / Topic Lesson Reader
    ============================================================================ */
 (() => {
   'use strict';
-  const C = window.CIA;
+  const C = window.CISA;
   const { esc } = C;
 
   function renderHome(el){StudyBoard.home(C,el);}
@@ -2732,7 +2046,7 @@ window.__CIA_BOOT__ = function () {
   let learnState = { part: 1, search: '', filter: 'all' };
 
   function renderLearnIndex(el, params) {
-    if ([1,2,3].includes(+params.get('part')) && learnState.part!==+params.get('part')) {
+    if (+params.get('part') && C.PART_MAP[+params.get('part')] && learnState.part!==+params.get('part')) {
       learnState = {part:+params.get('part'),search:'',filter:'all'};
     }
     const partObj = C.PART_MAP[learnState.part] || C.PARTS[0];
@@ -2760,7 +2074,7 @@ window.__CIA_BOOT__ = function () {
             <div class="section-head">
               <span class="tag p${p.part}">${s.id}</span>
               <h3>${esc(s.titleZh)} <span class="en">${esc(s.titleEn)}</span></h3>
-              <span class="w">权重 ${s.weight}%</span>
+              <span class="w">约占 ${s.weight}%</span>
               <span class="faint mono" style="font-size:12.5px;margin-left:auto">
                 精讲 ${ss.lessonsDone}/${ss.lessonsTotal}${ss.acc !== null ? ` · 题库 ${Math.round(ss.acc * 100)}%` : ''}
               </span>
@@ -2796,18 +2110,18 @@ window.__CIA_BOOT__ = function () {
       <div class="fade-in">
         <div class="page-head">
           <div>
-            <span class="eyebrow">IIA 2025 官方考试大纲 · 全部 62 个主题</span>
-            <h1>大纲知识点精讲</h1>
-            <p>按 IIA 2025 考纲和 2024 全球内部审计准则整理，中英术语对照。</p>
+            <span class="eyebrow">ISACA 考试内容大纲 · 全部 ${C.TOPICS.length} 个考点</span>
+            <h1>考点精讲</h1>
+            <p>按 2024 年 8 月起生效的 CISA 考纲整理，中英对照。</p>
           </div>
           <div class="row">
             <a class="btn sm primary" href="${StudyPathView.home}">学习路线</a>
-            <a class="btn sm" href="${Objectives.href(partObj.part)}">考纲细项检查</a>
+            <a class="btn sm" href="${Objectives.href(partObj.part)}">学习要点检查</a>
             <a class="btn sm" href="${StudyGuide.path(partObj.part)}">易混考点对照</a>
-            <a class="btn sm" href="${StudyGuide.path(partObj.part,'terms')}">繁体考纲用词</a>
+            <a class="btn sm" href="${StudyGuide.path(partObj.part,'terms')}">两岸三地译名</a>
             <a class="btn sm" href="${StudyGuide.path(partObj.part,'calc')}">计算练习</a>
-            <a class="btn sm" href="${StudyTopical.path(partObj.part)}">专题要求</a>
-            <button class="btn sm" id="learn-gias">GIAS 准则速查</button>
+            <a class="btn sm" href="${StudyTopical.path(partObj.part)}">新技术专题</a>
+            <button class="btn sm" data-open-library="">准则与框架</button>
           </div>
         </div>
 
@@ -2816,10 +2130,10 @@ window.__CIA_BOOT__ = function () {
             <div class="seg" role="tablist" id="learn-part-tabs">
               ${C.PARTS.map(p => {
                 const ps = C.getPartStats(p.part);
-                return `<button class="${!qInit && learnState.part === p.part ? 'on' : ''}" data-part="${p.part}">Part ${p.part} ${esc(p.titleZh)} <span class="faint mono" style="margin-left:3px">${ps.lessonsDone}/${ps.lessonsTotal}</span></button>`;
+                return `<button class="${!qInit && learnState.part === p.part ? 'on' : ''}" data-part="${p.part}">${p.part} ${esc(p.titleZh)} <span class="faint mono" style="margin-left:3px">${ps.lessonsDone}/${ps.lessonsTotal}</span></button>`;
               }).join('')}
             </div>
-            <input type="text" class="search-input" id="learn-search" placeholder="搜索全科知识点 / 英文术语 / 准则号..." value="${esc(learnState.search)}" />
+            <input type="text" class="search-input" id="learn-search" placeholder="搜索考点、英文术语或准则号" value="${esc(learnState.search)}" />
           </div>
           <div class="row" style="margin-top:12px;gap:6px">
             ${[
@@ -2828,7 +2142,7 @@ window.__CIA_BOOT__ = function () {
               ['done', '已读'],
               ['weak', '正确率 < 75% (薄弱)'],
             ].map(([k, lbl]) => `<button class="chip ${learnState.filter === k ? 'on' : ''}" data-filter="${k}">${lbl}</button>`).join('')}
-            <span class="faint" id="learn-search-hint" style="font-size:13px;margin-left:6px">${qInit ? `正在跨全三科搜索 “${esc(qInit)}”` : ''}</span>
+            <span class="faint" id="learn-search-hint" style="font-size:13px;margin-left:6px">${qInit ? `正在搜索全部领域 “${esc(qInit)}”` : ''}</span>
           </div>
         </div>
 
@@ -2837,7 +2151,6 @@ window.__CIA_BOOT__ = function () {
       </div>
     `;
 
-    document.getElementById('learn-gias').onclick = C.openGiasModal;
     el.querySelectorAll('[data-part]').forEach(b => b.onclick = () => {
       learnState.part = Number(b.dataset.part);
       learnState.search = '';
@@ -2855,7 +2168,7 @@ window.__CIA_BOOT__ = function () {
       const listEl = document.getElementById('syllabus-list');
       if (listEl) listEl.innerHTML = buildListHtml();
       const hint = document.getElementById('learn-search-hint');
-      if (hint) hint.textContent = q ? `正在跨全三科搜索 “${q}”` : '';
+      if (hint) hint.textContent = q ? `正在搜索全部领域 “${q}”` : '';
       el.querySelectorAll('[data-part]').forEach(b => {
         b.classList.toggle('on', !q && Number(b.dataset.part) === learnState.part);
       });
@@ -2885,20 +2198,6 @@ window.__CIA_BOOT__ = function () {
     });
     const refLangBtn = document.getElementById('ref-lang-btn');
     if (refLangBtn) refLangBtn.onclick = C.cycleLang;
-    const refExp = document.getElementById('ref-expand-all');
-    if (refExp) refExp.onclick = () => {
-      el.querySelectorAll('#lesson-ref-cards details.std-card').forEach(d => { d.open = true; });
-    };
-    const refCol = document.getElementById('ref-collapse-all');
-    if (refCol) refCol.onclick = () => {
-      el.querySelectorAll('#lesson-ref-cards details.std-card').forEach(d => { d.open = false; });
-    };
-    const refOpenGias = document.getElementById('ref-open-gias');
-    if (refOpenGias) refOpenGias.onclick = () => C.openGiasModal();
-    el.querySelectorAll('[data-open-gias]').forEach(btn => {
-      btn.onclick = () => C.openGiasModal(btn.dataset.openGias);
-    });
-
     document.getElementById('finish-lesson').onclick = () => {
       if (!C.state.lessonsDone[t.id]) {
         C.state.lessonsDone[t.id] = Date.now();
@@ -2922,20 +2221,20 @@ window.__CIA_BOOT__ = function () {
     };
   }
 
-  window.CIA.renderHome = renderHome;
-  window.CIA.renderLearnIndex = renderLearnIndex;
-  window.CIA.renderLesson = renderLesson;
+  window.CISA.renderHome = renderHome;
+  window.CISA.renderLearnIndex = renderLearnIndex;
+  window.CISA.renderLesson = renderLesson;
 })();
 
 
-window.installTraining(window.CIA);
+window.installTraining(window.CISA);
 
 /* ============================================================================
-   CIA Study App — Views: Spaced Review, Flashcards + Glossary, Plan & Stats, Router
+   CISA Study App — Views: Spaced Review, Flashcards + Glossary, Plan & Stats, Router
    ============================================================================ */
 (() => {
   'use strict';
-  const C = window.CIA;
+  const C = window.CISA;
   const { esc } = C;
 
   // =========================================================================
@@ -3095,7 +2394,7 @@ window.installTraining(window.CIA);
         <div class="card">
           <div class="row between" style="margin-bottom:12px">
             <input type="search" class="search-input" id="gl-search" aria-label="搜索闪卡词条" placeholder="搜索英文术语 / 中文定义 / 主题号..." value="${esc(fcState.search)}" />
-            <a class="btn sm" href="${StudyGuide.path(fcState.part||StudyCoach.focus(C),'terms')}">繁体考纲用词</a>
+            <a class="btn sm" href="${StudyGuide.path(fcState.part||StudyCoach.focus(C),'terms')}">两岸三地译名</a>
             <span class="faint mono" id="gl-count" style="font-size:13px" role="status"></span>
           </div>
           <div class="tbl-wrap">
@@ -3115,7 +2414,7 @@ window.installTraining(window.CIA);
       <div class="fade-in stack">
         <div class="page-head">
           <div>
-            <span class="eyebrow">双语核心术语 · GIAS 准则记忆</span>
+            <span class="eyebrow">双语核心术语</span>
             <h1>闪卡记忆与术语词典</h1>
             <p>已掌握 <b class="mono">${masteredCount}/${totalInPart}</b> 张 · 今日到期 <b class="mono">${dueCount}</b> 张</p>
           </div>
@@ -3129,8 +2428,8 @@ window.installTraining(window.CIA);
           <div class="row between" style="gap:10px">
             <div class="row" style="gap:8px">
               <select id="fc-part">
-                <option value="0" ${fcState.part === 0 ? 'selected' : ''}>全部三科</option>
-                ${C.PARTS.map(p => `<option value="${p.part}" ${fcState.part === p.part ? 'selected' : ''}>Part ${p.part} ${esc(p.titleZh)}</option>`).join('')}
+                <option value="0" ${fcState.part === 0 ? 'selected' : ''}>全部领域</option>
+                ${C.PARTS.map(p => `<option value="${p.part}" ${fcState.part === p.part ? 'selected' : ''}>${p.part} ${esc(p.titleZh)}</option>`).join('')}
               </select>
               <select id="fc-topic">
                 <option value="">全部主题</option>
@@ -3194,7 +2493,7 @@ window.installTraining(window.CIA);
         else fcState.sessionDone++;
         fcState.idx++;
         fcState.flipped = false;
-        window.CIA.updateNavBadges();
+        window.CISA.updateNavBadges();
         renderCards(el, new URLSearchParams());
       });
       const rs = document.getElementById('fc-restart');
@@ -3244,7 +2543,7 @@ window.installTraining(window.CIA);
     if (e.code === 'Space') {
       e.preventDefault();
       fcState.flipped = !fcState.flipped;
-      window.CIA.rerender({ preserveScroll: true });
+      window.CISA.rerender({ preserveScroll: true });
     } else if (fcState.flipped && ['1', '2', '3', '4'].includes(e.key)) {
       document.querySelector(`[data-fcr="${Number(e.key) - 1}"]`)?.click();
     }
@@ -3262,7 +2561,7 @@ window.installTraining(window.CIA);
       <div class="fade-in stack">
         <div class="page-head">
           <div>
-            <span class="eyebrow">三科备考 · 个人安排</span>
+            <span class="eyebrow">个人安排</span>
             <h1>学习计划</h1>
             <p>路线告诉你先学什么，每日安排决定每天学多久。可以在学习报告导出和合并备份。</p>
           </div>
@@ -3311,7 +2610,7 @@ window.installTraining(window.CIA);
           <div class="card flat stat"><div class="k">累计作答次数</div><div class="v">${totalQ}</div></div>
           <div class="card flat stat"><div class="k">已练题数 / 末次正确率</div><div class="v">${totalUniqueQ}<small>${totalUniqueQ ? ` · ${Math.round(totalRightLast / totalUniqueQ * 100)}%` : ''}</small></div></div>
           <div class="card flat stat"><div class="k">已读精讲</div><div class="v">${totalLessons}<small>/ ${C.TOPICS.length}</small></div></div>
-          <div class="card flat stat"><div class="k">已练考纲细项</div><div class="v">${model.parts[0].objectives}<small>/ ${Object.keys(C.OBJECTIVES).length}</small></div></div>
+          <div class="card flat stat"><div class="k">已练学习要点</div><div class="v">${model.parts[0].objectives}<small>/ ${Object.keys(C.OBJECTIVES).length}</small></div></div>
         </div>
         ${StudyPlanView.measurements(C,model)}
         <div id="coach-detail"></div>
@@ -3326,7 +2625,7 @@ window.installTraining(window.CIA);
 
         <div class="card">
           <div class="row between" style="margin-bottom:10px">
-            <h3>全考纲 11 个模块的末次答题表现</h3>
+            <h3>10 个模块的末次答题表现</h3>
             <span class="faint" style="font-size:12.5px">基础题末次正确率 ≥ 75% 标绿，仅作复习参考</span>
           </div>
           <div>
@@ -3338,7 +2637,7 @@ window.installTraining(window.CIA);
                 <div class="sec-row">
                   <span class="tag p${s.part}">${s.id}</span>
                   <div class="nm">
-                    <b>${esc(s.titleZh)}</b> <span>(Part ${s.part} · 权重 ${s.weight}% · 精讲 ${ss.lessonsDone}/${ss.lessonsTotal})</span>
+                    <b>${esc(s.titleZh)}</b> <span>(领域 ${s.part} · 约占 ${s.weight}% · 精讲 ${ss.lessonsDone}/${ss.lessonsTotal})</span>
                     <div class="bar thin" style="margin-top:6px"><i style="width:${ss.acc === null ? 0 : pct}%;background:${barColor}"></i></div>
                   </div>
                   <div class="row between" style="font-size:13px">
@@ -3394,7 +2693,15 @@ window.installTraining(window.CIA);
         : (info.status === 'offline' || info.status === 'syncing') ? 'warn'
         : (info.status === 'unavailable' || info.status === 'error') ? 'bad' : '';
 
-      if (!info.enabled) {
+      if (StudyCloud.hosted) {
+        syncCardEl.innerHTML = `
+          <div class="row between"><h3>跨设备同步</h3><span class="badge ${bCls}">${bText}</span></div>
+          <p class="muted">学习记录保存在你的 claude.ai 账户里，用同一账户打开这个页面就能继续。只有你能读取。计时中的试卷只在原设备续答。</p>
+          <div class="row between"><span class="faint">上次同步：${esc(info.lastSyncLabel)}</span>
+            <button class="btn" id="sync-now-btn" ${info.enabled && info.status !== 'syncing' ? '' : 'disabled'}>立即同步</button></div>
+          ${info.message ? `<div class="sync-hint ${hintCls}">${esc(info.message)}</div>` : ''}`;
+        document.getElementById('sync-now-btn').onclick = () => C.syncNow({ manual: true });
+      } else if (!info.enabled) {
         syncCardEl.innerHTML = `
           <div class="row between" style="margin-bottom:8px">
             <div>
@@ -3405,7 +2712,7 @@ window.installTraining(window.CIA);
           </div>
           <p class="muted" style="font-size:14px;margin:6px 0 12px">默认只在本机储存。跨设备同步时，在每台个人设备上使用仅授予 <b>gist</b> 权限的 GitHub 令牌。联网时合并记录，断网可继续练习。正在计时的试卷只在原设备续答。</p>
           <div class="row" style="margin-bottom:10px">
-            <a class="btn sm" href="https://github.com/settings/tokens/new?scopes=gist&description=CIA-Study-Sync" target="_blank" rel="noopener">① 点此去 GitHub 生成同步令牌 (仅 gist) ↗</a>
+            <a class="btn sm" href="https://github.com/settings/tokens/new?scopes=gist&description=CISA-Study-Sync" target="_blank" rel="noopener">① 点此去 GitHub 生成同步令牌 (仅 gist) ↗</a>
           </div>
           <div class="sync-pass-row">
             <input type="password" id="sync-token-inp" autocomplete="off" spellcheck="false" placeholder="② 粘贴生成的 ghp_... 令牌" value="${esc(syncDraftVal)}" />
@@ -3433,7 +2740,7 @@ window.installTraining(window.CIA);
           }
         };
       } else {
-        const provName = info.provider === 'github' ? 'GitHub Secret Gist' : 'Netlify Blobs';
+        const provName = 'GitHub Secret Gist';
         syncCardEl.innerHTML = `
           <div class="row between" style="margin-bottom:8px">
             <div>
@@ -3466,8 +2773,8 @@ window.installTraining(window.CIA);
       }
     }
     renderSyncCard();
-    if (window.__ciaSyncUnsub) window.__ciaSyncUnsub();
-    window.__ciaSyncUnsub = C.onSyncChange(() => {
+    if (window.__cisaSyncUnsub) window.__cisaSyncUnsub();
+    window.__cisaSyncUnsub = C.onSyncChange(() => {
       if (syncCardEl && document.body.contains(syncCardEl)) {
         const active = document.activeElement;
         if (active && syncCardEl.contains(active) && active.tagName === 'INPUT') return;
@@ -3489,7 +2796,7 @@ window.installTraining(window.CIA);
       document.getElementById('r-yes').onclick = () => {
         C.resetAllState();
         C.closeModal();
-        window.CIA.updateNavBadges();
+        window.CISA.updateNavBadges();
         C.toast('已重置全部进度');
         renderStatsBody(el);
       };
@@ -3563,10 +2870,10 @@ window.installTraining(window.CIA);
         if(ids.length)return startSrsReview(ids,true);
         C.toast('今天到期的题已经做完。');
       }
-      if(params.has('part')&&[0,1,2,3].includes(+params.get('part'))){
+      if(params.has('part')&&C.PART_MAP[+params.get('part')]){
         Object.assign(revState,{part:+params.get('part'),tab:'due',query:'',status:'',reason:''});C.replaceHash('#/review');
       }
-      if ([1,2,3].includes(duePart)) {
+      if (duePart&&C.PART_MAP[duePart]) {
         Object.assign(revState,{part:duePart,tab:'due',query:'',status:'',reason:''});
         C.replaceHash('#/review');
         const ids = C.getDueWrongIds(duePart);
@@ -3583,7 +2890,7 @@ window.installTraining(window.CIA);
     }
   }
 
-  window.CIA.go = hash => {
+  window.CISA.go = hash => {
     const h = (hash && hash.startsWith('#/')) ? hash : '#/home';
     currentHash = h;
     try {
@@ -3593,14 +2900,14 @@ window.installTraining(window.CIA);
     }
     route(h);
   };
-  window.CIA.replaceHash = hash => {
+  window.CISA.replaceHash = hash => {
     const h = (hash && hash.startsWith('#/')) ? hash : '#/home';
     currentHash = h;
     try {
       if (location.hash !== h) history.replaceState(null, '', h);
     } catch {}
   };
-  window.CIA.clearStudySessions = () => {
+  window.CISA.clearStudySessions = () => {
     if (C.clearPracticeSession) C.clearPracticeSession();
     else if (C.clearExamTimer) C.clearExamTimer();
     review.clear();
@@ -3609,17 +2916,17 @@ window.installTraining(window.CIA);
     fcState.flipped = false;
     fcState.sessionDone = 0;
   };
-  window.CIA.studyReturnLink = () => {
+  window.CISA.studyReturnLink = () => {
     const link = C.practiceReturnLink?.();
     return `<div class="row return-study">
       ${revState.session?`<a class="btn sm" href="#/review">${C.IC.arrowL} 返回错题复习</a>`:''}
       ${link||''}</div>`;
   };
-  window.CIA.getHash = () => currentHash;
-  window.CIA.getRouteKey = () => currentRouteKey;
-  window.CIA.rerender = opts => route(currentHash, opts);
-  window.CIA.updateNavBadges = () => renderNav(currentRouteKey);
-  window.CIA.hasActiveStudySession = () => {
+  window.CISA.getHash = () => currentHash;
+  window.CISA.getRouteKey = () => currentRouteKey;
+  window.CISA.rerender = opts => route(currentHash, opts);
+  window.CISA.updateNavBadges = () => renderNav(currentRouteKey);
+  window.CISA.hasActiveStudySession = () => {
     if (document.getElementById('modal-bg')) return true;
     if (C.hasActiveExam && C.hasActiveExam()) return true;
     if (currentRouteKey === 'practice' && C.hasActivePracticeOrMock && C.hasActivePracticeOrMock()) return true;
@@ -3635,7 +2942,7 @@ window.installTraining(window.CIA);
     if (!a) return;
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
-    window.CIA.go(a.getAttribute('href'));
+    window.CISA.go(a.getAttribute('href'));
   });
 
   StudyBoard.shell(C);
@@ -3645,13 +2952,13 @@ window.installTraining(window.CIA);
   document.getElementById('mob-theme').onclick = C.toggleTheme;
   document.getElementById('btn-lang').onclick = C.cycleLang;
   document.getElementById('mob-lang').onclick = C.cycleLang;
-  document.getElementById('btn-gias').onclick = C.openGiasModal;
-  document.getElementById('mob-gias').onclick = C.openGiasModal;
+  document.getElementById('btn-library').onclick = () => StudyLibrary.open(C);
+  document.getElementById('mob-library').onclick = () => StudyLibrary.open(C);
   const onSyncClick = () => {
     if (C.hasActiveExam()) return;
     const info = C.getSyncInfo();
     if (!info.enabled) {
-      window.CIA.go('#/plan?tab=stats');
+      window.CISA.go('#/plan?tab=stats');
       setTimeout(() => {
         document.getElementById('cloud-sync-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }, 60);
@@ -3678,7 +2985,6 @@ window.installTraining(window.CIA);
     if (!location.hash) history.replaceState(null, '', currentHash);
   } catch {}
   C.warnIfUnsaved();
-  StudyNotebook.migrate(C);
   StudyNotebook.init(C);
   C.applyTheme();
   C.applyLangButtons();
@@ -3687,7 +2993,8 @@ window.installTraining(window.CIA);
   if (C.restoreExam()) C.replaceHash('#/practice');
   else if(currentHash==='#/practice')C.resumeOnReload();
   route(currentHash);
-  if (C.getSyncInfo().enabled) {
+  if (StudyCloud.hosted) C.enableAccountSync();
+  else if (C.getSyncInfo().enabled) {
     setTimeout(() => C.syncNow({ manual: false }), 500);
   }
 })();
@@ -3697,8 +3004,8 @@ window.installTraining(window.CIA);
 <script>
 (function () {
   try {
-    if (window.ciaAssetError) throw new Error('Incomplete study resources');
-    window.__CIA_BOOT__();
+    if (window.cisaAssetError) throw new Error('Incomplete study resources');
+    window.__CISA_BOOT__();
   } catch (err) {
     const v = document.getElementById('view');
     if (v) {
@@ -3706,7 +3013,7 @@ window.installTraining(window.CIA);
         '請連接網絡再試。毋須清除瀏覽器資料，清除資料會移除本機進度。</p><button class="btn primary" id="boot-retry">重新載入</button></div>';
       document.getElementById('boot-retry').onclick=()=>location.reload();
     }
-    console.error('[CIA Study App] Boot error:', err);
+    console.error('[CISA Study App] Boot error:', err);
   }
 })();
 </script>

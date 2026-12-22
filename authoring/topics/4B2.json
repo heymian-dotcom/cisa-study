@@ -1,0 +1,184 @@
+{
+ "id": "4B2",
+ "objectives": [
+  {
+   "en": "Judge whether a business service can stay within its tolerance for disruption",
+   "zh": "判断业务服务能否守住中断容忍度",
+   "tip": "先问哪项业务服务不能停、最多能停多久，再看技术。服务器在线，不等于客户能用到服务。",
+   "tipEn": "Ask which business service must not stop and for how long, and only then look at technology. A server being up does not mean customers can use the service."
+  },
+  {
+   "en": "Find single points of failure and common causes of failure",
+   "zh": "找出单点故障和共因故障",
+   "tip": "沿一笔交易逐个问“它停了谁接替”，再问“两份会不会因为同一原因一起停”。第二个问题常被漏掉。",
+   "tipEn": "Follow one transaction and ask what takes over if each part stops. Then ask whether one cause could stop both copies. The second question is often missed."
+  },
+  {
+   "en": "Match clustering and multisite designs to the disruption to be survived",
+   "zh": "按要承受的中断选择集群与多站点设计",
+   "tip": "集群应付单台故障，多可用区应付单个机房故障，多地区应付整个地区受灾。保护范围越大，成本和复杂度越高。",
+   "tipEn": "A cluster covers the loss of one machine, multiple zones cover the loss of one facility and multiple regions cover the loss of an area. The wider the protection, the higher the cost and complexity."
+  },
+  {
+   "en": "Evaluate the resilience of network links and third-party services",
+   "zh": "评价网络线路与第三方服务的韧性",
+   "tip": "线路要在物理上分开。合同上有两家供应商，不能证明走的是两条路。",
+   "tipEn": "Links must be physically separate. Having two suppliers on paper does not prove that there are two paths."
+  },
+  {
+   "en": "Obtain evidence that failover works",
+   "zh": "取得故障转移有效的证据",
+   "tip": "架构图说明设计，切换测试才说明能用。先看测试结果，再看图。",
+   "tipEn": "An architecture diagram shows the design. Only a failover test shows that it works."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "韧性与恢复",
+   "en": "Resilience or recovery",
+   "caseZh": "一台应用服务器故障，另一台立即接手，客户没有察觉，这是韧性。整个机房烧毁，团队按计划在备用站点重建系统，这是恢复。两者都需要，但解决的问题不同。",
+   "caseEn": "One application server fails, another takes over and customers notice nothing. That is resilience. The data center burns down and the team rebuilds systems at an alternate site under a plan. That is recovery. An organization needs both, for different problems.",
+   "refs": [
+    "ISO22301",
+    "NIST_CP"
+   ]
+  },
+  {
+   "zh": "单个部件故障与共因故障",
+   "en": "Single failure or common-cause failure",
+   "caseZh": "系统部署在两个机房，供电和线路各自独立，一边坏了，另一边可以接手。安全软件同时向两边推送一个有缺陷的更新，两边便一起停机。再加第三个机房也没有用，要错开更新时间，并先在少量机器上试装。",
+   "caseEn": "A system runs in two facilities with separate power and links, so either can take over from the other. Security software then sends a faulty update to both at once and both go down. A third facility would not help. Staggered updates, tried first on a few machines, would.",
+   "refs": [
+    "NIST_CP",
+    "ITSM"
+   ]
+  },
+  {
+   "zh": "主备集群与双活集群",
+   "en": "Active-passive or active-active",
+   "caseZh": "主备集群有一台平时待命，切换时服务会短暂中断。双活集群几台同时工作，中断更短，但其余节点必须有余量接下全部流量。",
+   "caseEn": "In an active-passive cluster, one machine stands by and service pauses briefly at failover. In an active-active cluster all machines work, so the pause is shorter, but the remaining nodes must have room to carry the full load.",
+   "refs": [
+    "NIST_CP"
+   ]
+  },
+  {
+   "zh": "备用路由与多样路由",
+   "en": "Alternative or diverse routing",
+   "caseZh": "光纤中断后改走移动网络，是备用路由，换的是介质或网络。从大楼两侧各进一条光纤，是多样路由，介质相同，路径分开。两条光纤若放在同一条管道里，就算不上多样路由。",
+   "caseEn": "Switching to the mobile network when fiber fails is alternative routing, which changes the medium or network. Bringing fiber in on opposite sides of the building is diverse routing, which keeps the medium and separates the paths. Two fibers in one conduit do not count as diverse.",
+   "refs": [
+    "NIST_CP"
+   ]
+  },
+  {
+   "zh": "可用区、地区与供应商故障",
+   "en": "Zone, region or supplier failure",
+   "caseZh": "系统部署在同一地区的两个可用区，一个机房停电时仍可服务。若整个地区的云服务中断，或云商的登录服务全球故障，这种部署就保护不了。",
+   "caseEn": "A system spread over two zones in one region keeps running when one facility loses power. That design does not help if the whole region goes down or the provider’s login service fails worldwide.",
+   "refs": [
+    "CLOUD",
+    "NIST_CP"
+   ]
+  },
+  {
+   "zh": "有设计与已验证",
+   "en": "Designed or proven",
+   "caseZh": "IT 部门出示集群架构图，说明系统会自动切换。审计师查到备用节点三年没有做过切换测试，配置也落后两个版本，因此不能认定自动切换有效。",
+   "caseEn": "IT shows a cluster diagram and says failover is automatic. The auditor learns that the standby node has not been tested in three years and runs a configuration two versions behind, so automatic failover cannot be relied on.",
+   "refs": [
+    "ITAF1205",
+    "NIST_CP"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "ISO 22301 · NIST SP 800-34 · COBIT 2019 DSS04（业务连续性）",
+  "content": "### 先看服务能不能撑住\n一家银行的网上转账，要靠电信线路、登录服务、应用服务器、数据库和外部支付网络一起工作。任何一环停了，客户都转不了账。\n\n**韧性**（Resilience）是指出现故障时，服务仍维持在可接受的水平，并能很快回到正常。**恢复**（Recovery）是指服务已经停了，再按计划重新建立，这由业务连续性计划和灾难恢复计划处理。\n\n**运营韧性**（Operational resilience）看的是整项业务服务，包括人员、流程、场地、技术和供应商。管理层先选出关键业务服务，再为每项服务定出**中断容忍度**（Tolerance for disruption），例如“转账最多停 2 小时”。它与业务影响分析中的最长可容忍停机时间相近，但针对的是客户用到的整项服务。然后画出服务依赖的全部资源，用严重但可能发生的情境，测试能不能守住这个上限。香港金管局对银行的运营韧性要求也采用这套思路。\n\n### 找出单点故障和共因故障\n**单点故障**（Single point of failure, SPOF）是指一个部件坏了，整项服务就停。查找方法是沿着一笔转账走一遍，逐个问：它停了，谁来接替？\n\n**冗余**（Redundancy）是多准备一份来接替。两份互相独立才有用。如果一个原因能让两份一起停，就叫**共因故障**（Common-cause failure），例如：\n\n- 两台服务器接在同一路电源上。\n- 两条专线来自不同电信商，却走同一条地下管道。\n- 两台服务器配置相同，同时装上同一个有缺陷的更新，一起停机。\n- 两套系统都要靠同一个登录服务才能进入。\n\n前两种要在物理上分开。第三种要错开更新时间，先在少量机器上试装。第四种要给登录服务本身准备后备。\n\n### 系统怎样接替\n**集群**（Cluster）是几台服务器合起来，对外像一台。它们定时互发“心跳”信号。收不到某台的信号，就由其他服务器接手，这叫**故障转移**（Failover）。\n\n| 做法 | 平时怎样运行 | 能承受什么 | 要留意什么 |\n|---|---|---|---|\n| **主备集群** | 一台工作，一台待命 | 单台故障 | 切换时有短暂中断，备机配置要同步 |\n| **双活集群** | 几台同时工作，由负载均衡器分配请求 | 单台故障 | 其余节点要有足够余量 |\n| **多可用区** | 同一地区的几个独立机房同时运行 | 单个机房故障 | 地区级故障仍会停机 |\n| **多地区** | 另一地区保留一套系统 | 整个地区受灾 | 成本高，远距离同步数据较慢 |\n\n双活的余量可以算出来。两台服务器各用 60% 的能力，一台停了，另一台要承担 120%，会过载停机。改为三台、每台仍用 60%，停一台后，其余两台各升到 90%，还撑得住。\n\n撑不住全部功能时，可以**降级运行**（Graceful degradation），即关掉次要功能，保住核心功能。例如反欺诈的 AI 模型连不上，转账改用固定规则筛查，可疑交易转人工处理。\n\n### 线路和供应商怎样分散\n- **备用路由**（Alternative routing）改用另一种介质或网络。光纤断了，改走微波或移动网络。\n- **多样路由**（Diverse routing）把流量分到物理上分开的线缆，例如从大楼两侧进线。\n- **最后一公里保护**（Last-mile circuit protection）为大楼到电信机房这一段准备第二种接入。\n- **长途网络多样性**（Long-haul network diversity）让跨城市的线路使用不同的骨干网络。\n\n供应商也会成为单点故障。多家机构同时依赖一家云服务商，它一停，大家一起停，这叫**集中风险**（Concentration risk）。\n\n> 云服务商负责基础设施的可用性。客户只把系统部署在一个可用区，或没有开启跨区切换，停机的后果由客户自己承担。\n\n### 审计师怎样检查\n1. 取得关键业务服务清单和中断容忍度，确认已由高级管理层或董事会批准。\n2. 沿一笔交易核对依赖图，包括供应商，找出没有接替者的部件。\n3. 核对冗余是否独立，例如查看线缆走向图和供电图。\n4. 查看最近的故障转移测试：切换用了多久，数据有没有丢，能不能切回来。有的机构在受控条件下故意关掉部件，验证服务能否撑住，这叫**混沌工程**（Chaos engineering）。\n5. 跟进测试发现的问题。暂时消除不了的单点故障，要由业务负责人正式接受风险。",
+  "contentEn": "### Start with whether the service can hold up\nAn online transfer at a bank needs telecom lines, a login service, application servers, a database and an external payment network to work together. If any of them stops, customers cannot move money.\n\n**Resilience** means that a service stays at an acceptable level when something fails and soon returns to normal. **Recovery** means that the service has already stopped and is rebuilt under a plan. Business continuity and disaster recovery plans deal with that.\n\n**Operational resilience** looks at the entire business service, including people, processes, premises, technology and suppliers. Management first selects its critical business services and sets a **tolerance for disruption** for each, such as “transfers may be down for no more than 2 hours.” This is close to the maximum tolerable downtime in a business impact analysis, but it applies to the whole service that customers use. Management then maps everything the service depends on and tests, using severe but plausible scenarios, whether the limit can be met. The Hong Kong Monetary Authority takes the same approach in its operational resilience requirements for banks.\n\n### Find single points of failure and common causes\nA **single point of failure (SPOF)** is a component whose loss stops the whole service. To find one, follow a transfer from start to finish and ask of each component what takes over if it stops.\n\n**Redundancy** means having a second one ready to take over. It works only if the two are independent. When one cause can stop both, it is a **common-cause failure**. Examples include:\n\n- Two servers draw power from the same circuit.\n- Two lines come from different carriers but share one underground conduit.\n- Two identically configured servers install the same faulty update and go down together.\n- Two systems can be reached only through the same login service.\n\nThe first two call for physical separation. The third calls for staggered updates that are tried on a few machines first. The fourth calls for a backup of the login service itself.\n\n### How systems take over\nA **cluster** is a group of servers that looks like one server to users. The members send each other regular “heartbeat” signals. When one goes silent, the others take over its work. This is called **failover**.\n\n| Design | Normal operation | What it survives | What to watch |\n|---|---|---|---|\n| **Active-passive cluster** | One server works, one stands by | Loss of one server | Brief outage at failover, and the standby configuration must stay in sync |\n| **Active-active cluster** | Several servers work at once, with a load balancer sharing out requests | Loss of one server | The remaining nodes need enough spare capacity |\n| **Multiple availability zones** | Independent facilities in one region run at the same time | Loss of one facility | A regional failure still causes an outage |\n| **Multiple regions** | A second system is kept in another region | Loss of a whole region | High cost, and data synchronizes more slowly over distance |\n\nSpare capacity in an active-active design can be calculated. If two servers each run at 60% and one stops, the other must carry 120%, overloads and fails as well. With three servers at 60% each, losing one raises the other two to 90%, which they can still handle.\n\nWhen a system cannot keep every function going, it can use **graceful degradation**, which means turning off minor functions to protect the essential ones. If the AI model that detects fraud cannot be reached, for example, transfers are screened with fixed rules and suspicious ones go to staff for review.\n\n### How to spread links and suppliers\n- **Alternative routing** switches to another medium or network. If fiber fails, traffic moves to microwave or the mobile network.\n- **Diverse routing** splits traffic over physically separate cables, for example by entering the building from two sides.\n- **Last-mile circuit protection** provides a second form of access between the building and the carrier’s facility.\n- **Long-haul network diversity** carries intercity traffic over different backbone networks.\n\nSuppliers can be single points of failure too. When many organizations rely on one cloud provider, they all stop when it stops. This is **concentration risk**.\n\n> The cloud provider is responsible for the availability of its infrastructure. A customer that deploys in only one zone, or never turns on failover between zones, bears the consequences of an outage.\n\n### What the IS auditor checks\n1. Obtain the list of critical business services and their tolerances, and confirm that senior management or the board approved them.\n2. Check the dependency map against one transaction, suppliers included, and identify components that nothing can replace.\n3. Confirm that redundant parts are independent, for example by reviewing cable route maps and power diagrams.\n4. Review the latest failover test. Look at how long the switch took, whether data was lost and whether operations could be switched back. Some organizations shut down components on purpose under controlled conditions to see whether the service holds up, a practice called **chaos engineering**.\n5. Follow up on problems found in testing. Where a single point of failure cannot be removed yet, the business owner must formally accept the risk.",
+  "keyPoints": [
+   {
+    "zh": "韧性让服务在故障中继续，恢复让已停的服务重新开始。",
+    "en": "Resilience keeps a service going through a failure. Recovery restarts a service that has stopped."
+   },
+   {
+    "zh": "中断容忍度按业务服务来定，由高级管理层或董事会批准，不由 IT 部门自行决定。",
+    "en": "Tolerance for disruption is set for a business service and approved by senior management or the board, not decided by IT alone."
+   },
+   {
+    "zh": "冗余的两份必须互相独立。共用电源、管道、更新或登录服务，就可能因同一原因一起停。",
+    "en": "Redundant parts must be independent. If they share power, a conduit, updates or a login service, one cause can stop them all."
+   },
+   {
+    "zh": "双活集群要预留余量，保证停掉一台后，其余节点接得住全部流量。",
+    "en": "An active-active cluster needs spare capacity so that the remaining nodes can carry the full load after losing one."
+   },
+   {
+    "zh": "备用路由换介质或网络，多样路由换物理路径。",
+    "en": "Alternative routing changes the medium or network. Diverse routing changes the physical path."
+   },
+   {
+    "zh": "架构图只能证明设计。故障转移测试的结果才能证明切换有效。",
+    "en": "A diagram proves only the design. The results of a failover test prove that failover works."
+   }
+  ],
+  "examTips": [
+   "情境写“两家电信商”或“两条线路”时，先看路径是否分开。没有证据证明物理路径独立，最大的问题就是两条线可能一起中断。",
+   "问“最能证明”自动切换有效的证据，选近期的切换测试结果，不选供应商说明或架构图。",
+   "冗余和故障转移防的是部件故障。误删数据或勒索软件加密会同步到另一台，仍要靠备份。",
+   "需要决定保护到什么程度时，先看业务要求和成本。多地区双活并非每个系统的最佳答案。"
+  ],
+  "examTipsEn": [
+   "When a scenario mentions two carriers or two lines, look first at whether the paths are separate. Without evidence of physical independence, the main concern is that both could be cut at once.",
+   "For the best evidence that automatic failover works, choose recent failover test results over a supplier statement or an architecture diagram.",
+   "Redundancy and failover protect against component failure. Accidental deletion and ransomware encryption spread to the other copy, so backups are still needed.",
+   "When deciding how much protection to buy, start with business requirements and cost. An active-active design across regions is not the best answer for every system."
+  ],
+  "mnemonic": "备胎和主胎扎在同一颗钉子上，就不算备胎。看到两份部件，先问它们会不会同时坏。",
+  "mnemonicEn": "A spare tire punctured by the same nail is no spare. When you see two of something, ask whether both could fail together."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Operational resilience",
+   "frontZh": "运营韧性",
+   "backZh": "机构在中断期间仍能提供关键业务服务的能力，范围包括人员、流程、场地、技术和供应商。",
+   "backEn": "The ability to keep delivering critical business services through disruption, covering people, processes, premises, technology and suppliers."
+  },
+  {
+   "frontEn": "Tolerance for disruption",
+   "frontZh": "中断容忍度",
+   "backZh": "一项关键业务服务最多可以承受的中断程度，常用时间表示，由管理层批准。",
+   "backEn": "The most disruption a critical business service can bear, often stated as time and approved by management."
+  },
+  {
+   "frontEn": "Common-cause failure",
+   "frontZh": "共因故障",
+   "backZh": "同一个原因让几份冗余部件一起失效，例如共用电源，或同时安装有缺陷的更新。",
+   "backEn": "One cause disables several redundant parts at once, such as shared power or a faulty update installed everywhere at the same time."
+  },
+  {
+   "frontEn": "Failover",
+   "frontZh": "故障转移",
+   "backZh": "主用部件失效时，由备用部件接手工作的过程，可以自动或手动进行。",
+   "backEn": "The process in which a standby component takes over when the primary one fails, either automatically or by hand."
+  },
+  {
+   "frontEn": "Active-active cluster",
+   "frontZh": "双活集群",
+   "backZh": "几个节点同时处理请求。一个节点停了，其余节点接下它的工作，所以要预留余量。",
+   "backEn": "Several nodes process requests at the same time. If one stops, the others absorb its work, so spare capacity is needed."
+  },
+  {
+   "frontEn": "Diverse routing",
+   "frontZh": "多样路由",
+   "backZh": "把通信流量分到物理上分开的线缆或管道，避免一处损坏令全部线路中断。",
+   "backEn": "Splitting traffic over physically separate cables or conduits so that damage in one place does not cut every link."
+  },
+  {
+   "frontEn": "Graceful degradation",
+   "frontZh": "降级运行",
+   "backZh": "资源不足或部件失效时，关掉次要功能，保住核心功能。",
+   "backEn": "Turning off minor functions to protect essential ones when resources run short or a component fails."
+  }
+ ]
+}

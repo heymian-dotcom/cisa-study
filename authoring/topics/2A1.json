@@ -1,0 +1,186 @@
+{
+ "id": "2A1",
+ "objectives": [
+  {
+   "en": "Identify the requirements that apply to the organization",
+   "zh": "识别机构适用的要求",
+   "tip": "适用哪些要求，要看业务在哪里做、客户在哪里、数据存在哪里、属于什么行业。只看公司注册地会漏掉很多。",
+   "tipEn": "Which requirements apply depends on where the business operates, where its customers and data are and what industry it is in. Looking only at the place of incorporation misses many of them."
+  },
+  {
+   "en": "Tell laws, contracts and voluntary standards apart",
+   "zh": "区分法律、合同与自愿标准",
+   "tip": "先问约束力从哪里来。法律由监管机构和法院强制执行，合同由签约方追究，自愿标准由机构自己选择采用。",
+   "tipEn": "Ask where the obligation comes from. Regulators and courts enforce law, the parties enforce contracts and organizations choose to adopt voluntary standards."
+  },
+  {
+   "en": "Evaluate the compliance management process",
+   "zh": "评价合规管理流程",
+   "tip": "好的流程能找出要求、指定负责人、落实控制、保留证据，并在规定改变时更新。缺少其中一环，今天合规不代表明天合规。",
+   "tipEn": "A sound process finds requirements, assigns owners, puts controls in place, keeps evidence and updates when rules change. If one link is missing, compliance today says little about tomorrow."
+  },
+  {
+   "en": "Assess obligations in outsourcing and cross-border business",
+   "zh": "评估外包与跨境业务的义务",
+   "tip": "工作可以外包，法律责任不能外包。数据离开原来的国家或地区前，先确认是否允许、要满足什么条件。",
+   "tipEn": "Work can be outsourced but legal responsibility cannot. Before data leave a jurisdiction, confirm that this is allowed and on what conditions."
+  },
+  {
+   "en": "Respond to new rules and suspected noncompliance",
+   "zh": "应对新规定与疑似违规",
+   "tip": "有新规定时，先判断是否适用，再做差距分析。怀疑违规时，先核实事实并请法律人员判断，再决定怎样报告。",
+   "tipEn": "For a new rule, determine first whether it applies and then analyze the gap. For suspected noncompliance, verify the facts and obtain legal advice before deciding how to report it."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "法律、合同还是自愿标准",
+   "en": "Law, contract or voluntary standard",
+   "caseZh": "一家网店没有遵守支付卡行业数据安全标准（PCI DSS），收单银行按合同罚款，甚至停止服务。它没有取得 ISO/IEC 27001 认证，则没有违反任何规定，除非客户合同或监管要求写明必须取得。",
+   "caseEn": "An online store fails to meet PCI DSS, and its acquiring bank charges penalties under the contract or ends the service. Having no ISO/IEC 27001 certificate breaks no rule, unless a customer contract or regulator requires one.",
+   "refs": [
+    "PCI_DSS",
+    "ISO27001"
+   ]
+  },
+  {
+   "zh": "看注册地还是看业务所及",
+   "en": "Place of incorporation or reach of the business",
+   "caseZh": "公司只在香港注册，网站却用欧元标价并向欧盟居民送货，欧盟的《通用数据保护条例》（GDPR）就可能适用。审计师应先确认客户和数据所在地，再看适用清单是否完整。",
+   "caseEn": "A company is incorporated only in Hong Kong, but its site quotes prices in euros and ships to residents of the EU, so the GDPR may apply. The auditor should establish where customers and data are before judging whether the list of requirements is complete.",
+   "refs": [
+    "PRIVACY",
+    "ITAF1008"
+   ]
+  },
+  {
+   "zh": "符合规定还是真正安全",
+   "en": "Compliant or secure",
+   "caseZh": "年度检查显示公司达到 PCI DSS 要求。检查只涵盖处理卡号的系统，员工薪酬系统仍有严重漏洞。合规证明只说明某个范围在某个时点达到最低要求，不能代替风险评估。",
+   "caseEn": "The annual assessment shows that the company meets PCI DSS. It covered only the systems that handle card data, and the payroll system still has serious vulnerabilities. Proof of compliance shows that a given scope met minimum requirements at one point in time. It does not replace a risk assessment.",
+   "refs": [
+    "PCI_DSS",
+    "RISK_FRAMEWORKS"
+   ]
+  },
+  {
+   "zh": "谁解释法律，谁检查流程",
+   "en": "Who interprets the law and who checks the process",
+   "caseZh": "业务部门不确定一条新规定是否涵盖自己的产品，应由法律顾问解释。审计师检查机构有没有取得法律意见、有没有落实控制，不替机构下法律结论。",
+   "caseEn": "A business unit is unsure whether a new rule covers its product. Legal counsel should interpret the rule. The auditor checks whether advice was obtained and controls were put in place and does not reach legal conclusions for the organization.",
+   "refs": [
+    "ITAF1008",
+    "ITAF1206"
+   ]
+  },
+  {
+   "zh": "外包了工作，还是外包了责任",
+   "en": "Work outsourced or responsibility outsourced",
+   "caseZh": "公司把客户资料交给云服务商保存，服务商发生泄露。监管机构仍会追究公司怎样选择和监督服务商。公司可以按合同向服务商追偿，但不能说此事与自己无关。",
+   "caseEn": "A company stores customer data with a cloud provider, and the provider suffers a breach. The regulator will still ask how the company selected and supervised the provider. The company may recover losses under the contract, but it cannot claim that the matter is not its concern.",
+   "refs": [
+    "PRIVACY",
+    "CLOUD"
+   ]
+  },
+  {
+   "zh": "先判断适用性还是先改系统",
+   "en": "Applicability first or system change first",
+   "caseZh": "监管机构公布了新的事件报告要求。合规团队应先确认公司是否属于受监管对象，再比较现有流程差在哪里，最后才改流程和系统。跳过前两步，可能花了钱却改错地方。",
+   "caseEn": "A regulator publishes new incident reporting rules. Compliance should first confirm whether the company is covered, then compare the current process with the rules and only then change processes and systems. Skipping the first two steps can mean paying for the wrong change.",
+   "refs": [
+    "ITAF1008",
+    "NIST_IR"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "ITAF 1008（标准）· ITAF 1207（不当行为与违法行为）",
+  "content": "### 先弄清约束力从哪里来\n一家香港服装网店把货卖到欧盟，用云服务保存客户资料，也接受信用卡付款。它要遵守的要求来自四个方面：\n\n| 来源 | 例子 | 为什么要遵守 | 没做到的后果 |\n|---|---|---|---|\n| **法律** | 欧盟《通用数据保护条例》（GDPR） | 由立法机构制定，必须遵守 | 罚款、诉讼，有些法律还规定刑事责任 |\n| **监管要求** | 银行监管机构对外包和科技风险的规定 | 保住牌照的条件 | 处分、限制业务 |\n| **合同与行业规则** | 支付卡行业数据安全标准（PCI DSS） | 与收单银行签了合同 | 违约罚款、失去收款资格 |\n| **自愿标准** | ISO/IEC 27001（信息安全管理体系）、COBIT | 机构自己选择 | 认证被撤销、失去客户信任 |\n\nPCI DSS 的运作方式最容易误解。它由卡组织设立的行业机构制定。收单银行替商户收取卡款，在商户合同中要求遵守。网店违反它，主要先承担合同责任。\n\n自愿标准也可能变成必须遵守的要求。客户在合同里写明供应商必须取得 ISO/IEC 27001 认证，网店签了字，就有了合同义务。\n\n### 适用范围看业务所及\n许多法律会管到境外的机构。网店没有在欧盟设公司，但向欧盟居民推销商品，仍可能受 GDPR 约束。它若还面向内地消费者，内地的《个人信息保护法》也可能适用。判断时要逐项查看：\n\n- 客户、员工和业务在哪些国家或地区。\n- 数据存在哪里，谁能从境外查看。有些地方要求某些数据留在境内，或先满足条件才能传出。\n- 所在行业和系统是否受特别监管。\n- 使用的软件、图片和数据有没有授权。安装数量超过许可，属于侵犯版权。\n\n香港《保护关键基础设施（电脑系统）条例》自 2026 年 1 月起生效，只约束被指定的运营者。被指定的机构至少每 12 个月做一次风险评估，每 24 个月接受一次独立审计。这类专门规定，普通网店不必遵守，电力或银行等机构却要认真核对。\n\n### 合规要靠持续运行的流程\n1. **识别**。建立要求清单，写明来源、适用业务、负责人和生效日期。\n2. **解释**。由法律顾问或合规部门判断是否适用、具体要求是什么。\n3. **差距分析**。把要求与现有控制逐条比较。\n4. **落实**。补上控制，指定负责人。一项控制可以满足几项要求，例如访问日志同时支持 GDPR 和 PCI DSS。\n5. **监督**。保留证据，定期检查，向管理层报告例外。\n6. **更新**。规定、业务或系统改变时，重新走一遍。\n\n规定确实会变。欧盟《人工智能法》按风险高低规定义务，2026 年的修订又把高风险系统的主要义务推迟到 2027 年 12 月或更晚。清单如果没有人更新，机构可能漏掉义务，也可能按旧日期安排工作。\n\n> 合规不等于安全。规定给出的是最低要求，而且检查只涵盖特定范围。机构仍要按自己的风险决定是否需要更强的控制。\n\n### 外包后责任仍在机构\n网店可以请云服务商保存客户资料，但选择谁、交出哪些数据、怎样监督，都由网店负责。合同要写明安全要求、审计权、泄露通知期限、分包限制和数据存放地点。服务商的独立审计报告可以作为证据，前提是报告涵盖网店使用的服务和期间。\n\n### 审计师怎样检查\n审计师先了解业务，再向法律和合规部门取得要求清单，用独立来源核对有没有遗漏。接着抽取重要要求，追查到控制、负责人和运行证据。最后看新规定出台后，机构有没有及时评估影响。\n\n条文含义不清时，请教法律顾问，审计师不自行下法律结论。发现疑似违规，先核实事实，再通知适当层级的管理层，并建议征询法律意见。涉事者若是管理层，应向更高层级或审计委员会报告。是否要向监管机构报告，由机构按法律决定。法律规定审计师有报告义务时，则须遵守。",
+  "contentEn": "### Find out where the obligation comes from\nA clothing store in Hong Kong sells online to the European Union, keeps customer data with a cloud provider and takes credit cards. The requirements it must meet have four sources:\n\n| Source | Example | Why it must be followed | What happens if it is not |\n|---|---|---|---|\n| **Law** | The EU General Data Protection Regulation (GDPR) | Enacted by a legislature and binding on all it covers | Fines, lawsuits and, under some laws, criminal liability |\n| **Regulatory requirement** | Bank regulators’ rules on outsourcing and technology risk | A condition of keeping the license | Sanctions and limits on business |\n| **Contract and industry rules** | The Payment Card Industry Data Security Standard (PCI DSS) | Agreed in a contract with the acquiring bank | Penalties and loss of the ability to take cards |\n| **Voluntary standard** | ISO/IEC 27001 (information security management systems), COBIT | Chosen by the organization | Loss of certification or customers’ trust |\n\nPCI DSS is the one most often misunderstood. An industry body founded by the card brands writes it. The acquiring bank, which collects card payments for the merchant, requires compliance in the merchant contract. A store that breaches it faces mainly contractual liability in the first instance.\n\nA voluntary standard can become an obligation. If a customer’s contract says that suppliers must hold ISO/IEC 27001 certification and the store signs, the store has a contractual duty.\n\n### Look at how far the business reaches\nMany laws apply to organizations abroad. The store has no company in the EU, but because it markets goods to people there it may still fall under the GDPR. If it also sells to consumers in mainland China, the Personal Information Protection Law there may apply as well. Go through these points one by one:\n\n- The countries or regions where customers, employees and operations are located.\n- Where data are stored and who can view them from abroad. Some places require certain data to stay in the country or set conditions for sending them out.\n- Whether the industry or the system is subject to special rules.\n- Whether software, images and data are licensed. Installing more copies than the license allows infringes copyright.\n\nHong Kong’s Protection of Critical Infrastructures (Computer Systems) Ordinance took effect in January 2026 and binds only operators that have been designated. A designated operator must carry out a risk assessment at least every 12 months and an independent audit at least every 24 months. An ordinary online store need not follow such specialized rules, but a power company or a bank should check carefully.\n\n### Compliance needs a process that keeps running\n1. **Identify.** Keep a register of requirements with their source, the business affected, an owner and the effective date.\n2. **Interpret.** Legal counsel or the compliance function decides whether a rule applies and what it demands.\n3. **Analyze the gap.** Compare each requirement with existing controls.\n4. **Implement.** Add missing controls and assign owners. One control can meet several requirements. Access logs, for example, support both GDPR and PCI DSS.\n5. **Monitor.** Keep evidence, check regularly and report exceptions to management.\n6. **Update.** Go through the steps again when rules, business or systems change.\n\nRules do change. The EU AI Act sets duties according to risk, and amendments made in 2026 postponed the main duties for high-risk systems to December 2027 or later. If nobody maintains the register, the organization either misses a duty or works to an outdated deadline.\n\n> Compliance is not the same as security. Rules set minimum requirements, and assessments cover only a defined scope. The organization still has to decide from its own risks whether stronger controls are needed.\n\n### Responsibility stays after outsourcing\nThe store may have a cloud provider hold its customer data, but it remains responsible for whom it chooses, which data it hands over and how it supervises the provider. The contract should cover security requirements, the right to audit, deadlines for breach notification, limits on subcontracting and the location of data. An independent audit report on the provider can serve as evidence if it covers the services the store uses and the relevant period.\n\n### What the auditor checks\nLearn the business first. Then obtain the register of requirements from legal and compliance and use independent sources to see whether anything is missing. Next, select important requirements and trace each to its controls, owner and evidence of operation. Finally, see whether the organization assessed the effect of new rules in good time.\n\nWhen the meaning of a rule is unclear, consult legal counsel. The auditor does not reach legal conclusions alone. For suspected noncompliance, verify the facts, tell management at the appropriate level and recommend legal advice. If management itself is involved, report to a higher level or the audit committee. The organization decides under the law whether to notify a regulator. If the law places a reporting duty on the auditor, the auditor must meet it.",
+  "keyPoints": [
+   {
+    "zh": "要求来自法律、监管规定、合同和自愿标准，约束力和后果各不相同。",
+    "en": "Requirements come from law, regulation, contracts and voluntary standards, and they differ in force and consequence."
+   },
+   {
+    "zh": "适用范围看客户、数据和业务所在地，不能只看公司注册地。",
+    "en": "What applies depends on where customers, data and operations are, not only on where the company is incorporated."
+   },
+   {
+    "zh": "有新规定时，先判断适用性，再做差距分析，然后落实控制。",
+    "en": "For a new rule, determine whether it applies, analyze the gap and then put controls in place."
+   },
+   {
+    "zh": "符合规定只代表达到最低要求，不能代替风险评估。",
+    "en": "Compliance means that minimum requirements are met. It does not replace a risk assessment."
+   },
+   {
+    "zh": "工作可以外包，对客户和监管机构的责任仍在机构。",
+    "en": "Work can be outsourced, but the organization stays answerable to customers and regulators."
+   },
+   {
+    "zh": "法律解释交给法律顾问，审计师评价合规流程和证据。",
+    "en": "Legal counsel interprets the law. The auditor evaluates the compliance process and its evidence."
+   }
+  ],
+  "examTips": [
+   "问新法规公布后首先做什么，选判断是否适用和评估影响，不要先选修改政策或购买工具。",
+   "问审计合规时首先取得什么，选适用要求的完整清单。没有清单，后面的测试就没有依据。",
+   "看到服务商违规，仍要先看机构自己的责任：有没有尽职调查、合同条款和持续监督。",
+   "法律要求与内部政策冲突时，以法律为准，并尽快修改政策。各地要求不同时，要取得法律意见。"
+  ],
+  "examTipsEn": [
+   "When a new regulation is published, the FIRST step is to determine whether it applies and assess the impact. Changing policy or buying tools comes later.",
+   "When auditing compliance, the FIRST thing to obtain is a complete list of applicable requirements. Without it, later tests have no criteria.",
+   "When a provider breaks the rules, look first at the organization’s own duties, which are due diligence, contract terms and ongoing oversight.",
+   "If law and internal policy conflict, the law prevails and the policy should be changed soon. If jurisdictions differ, obtain legal advice."
+  ],
+  "mnemonic": "欧盟客户带来 GDPR，银行合同带来 PCI DSS，与大客户签了合同，自愿的 ISO 认证也成了义务。",
+  "mnemonicEn": "Customers in the EU bring in the GDPR, the bank’s contract brings in PCI DSS, and a contract with a major client turns voluntary ISO certification into a duty."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Regulatory requirement",
+   "frontZh": "监管要求",
+   "backZh": "监管机构依法制定、受监管的机构必须遵守的规定。",
+   "backEn": "A rule set by a regulator under legal authority that regulated organizations must follow."
+  },
+  {
+   "frontEn": "PCI DSS",
+   "frontZh": "支付卡行业数据安全标准",
+   "backZh": "保护支付卡数据的行业标准，主要通过与收单银行等签订的合同产生约束力。",
+   "backEn": "An industry standard for protecting payment card data, binding mainly through contracts with acquiring banks and others."
+  },
+  {
+   "frontEn": "Compliance gap analysis",
+   "frontZh": "合规差距分析",
+   "backZh": "把适用要求与现有控制逐条比较，找出缺少或不足的部分。",
+   "backEn": "A comparison of each applicable requirement with existing controls to find what is missing or weak."
+  },
+  {
+   "frontEn": "Extraterritorial effect",
+   "frontZh": "域外效力",
+   "backZh": "一部法律对境外机构也有约束力，例如境外商家向当地居民销售商品时。",
+   "backEn": "The reach of a law to organizations abroad, for example when a foreign merchant sells to local residents."
+  },
+  {
+   "frontEn": "Data localization",
+   "frontZh": "数据本地化",
+   "backZh": "要求某些数据存放在境内，或限制其传往境外的规定。",
+   "backEn": "Rules that require certain data to be kept in the country or restrict sending them abroad."
+  },
+  {
+   "frontEn": "Compliance register",
+   "frontZh": "合规要求清单",
+   "backZh": "列出适用要求、来源、负责人、相关控制和生效日期的清单，要随变化更新。",
+   "backEn": "A list of applicable requirements with their source, owner, related controls and effective date, updated as things change."
+  },
+  {
+   "frontEn": "Right to audit",
+   "frontZh": "审计权",
+   "backZh": "合同条款，允许客户或其代表检查服务商的控制。",
+   "backEn": "A contract term that lets the customer or its representative examine the provider’s controls."
+  }
+ ]
+}

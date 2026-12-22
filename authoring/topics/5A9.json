@@ -1,0 +1,179 @@
+{
+ "id": "5A9",
+ "objectives": [
+  {
+   "en": "Set mobile device controls by ownership model",
+   "zh": "按设备归属设定管控方式",
+   "tip": "公司的设备可以管整台。员工自己的设备通常只管工作应用和公司数据，并要先取得员工书面同意。",
+   "tipEn": "The company can manage the whole of a device it owns. On an employee's own device it normally manages only work applications and company data, and it needs the employee's written consent first."
+  },
+  {
+   "en": "Protect company data on lost or departing devices",
+   "zh": "保护遗失或离职设备上的公司数据",
+   "tip": "事先启用的加密和锁屏密码是主要防线。远程擦除要等设备联网才生效，只能作补充。",
+   "tipEn": "Encryption and a screen lock set up in advance are the main defense. Remote wipe takes effect only when the device goes online, so it is a supplement."
+  },
+  {
+   "en": "Evaluate wireless authentication and encryption",
+   "zh": "评价无线网络的认证与加密",
+   "tip": "公司无线网络应让每个人用自己的身份接入，也就是 802.1X 企业模式。全体共用一个密码，既难追查，也难在有人离职时更换。",
+   "tipEn": "On a company wireless network each person should connect with an individual identity, which means 802.1X enterprise mode. One shared password is hard to trace to anyone and hard to change when someone leaves."
+  },
+  {
+   "en": "Control IoT devices from purchase to disposal",
+   "zh": "从采购到报废控制物联网设备",
+   "tip": "能打补丁就打补丁。不能打的，放进独立网段并限制通信，再定出淘汰日期。",
+   "tipEn": "Patch what can be patched. Put what cannot into a separate segment, restrict its traffic and set a retirement date."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "管整台设备还是只管公司数据",
+   "en": "Manage the whole device or only company data",
+   "caseZh": "送货员用公司配发的手机，可以整台管理和擦除。销售人员用自己的手机收邮件，只应管理工作应用。离职时清除公司邮件，私人照片保持不动。",
+   "caseEn": "Couriers carry company phones, which can be fully managed and wiped. Sales staff read email on their own phones, where only the work applications should be managed. When one leaves, company email is removed and personal photos stay untouched.",
+   "refs": [
+    "ISO27001",
+    "PRIVACY"
+   ]
+  },
+  {
+   "zh": "靠加密还是靠远程擦除",
+   "en": "Encryption or remote wipe",
+   "caseZh": "手机在地铁上被偷，小偷立即关机。公司发出擦除命令，手机一直没有联网，命令无法执行。数据仍受保护，是因为手机早已启用加密和六位以上的锁屏密码。",
+   "caseEn": "A phone is stolen on the subway and switched off at once. The company sends a wipe command, but the phone never goes online and the command never runs. The data is still protected because the phone already had encryption and a passcode of at least six digits.",
+   "refs": [
+    "ISO27001",
+    "NIST_CSF"
+   ]
+  },
+  {
+   "zh": "共用密码还是个人身份接入",
+   "en": "Shared password or individual identity",
+   "caseZh": "仓库 300 名员工共用一个无线密码，每月都有人离职。改用 802.1X 后，每人用自己的账户或证书连接，停用一个账户就能阻止一个人，日志也能显示是谁接入。",
+   "caseEn": "A warehouse has 300 workers on one wireless password, and someone leaves every month. With 802.1X each worker connects with an individual account or certificate. Disabling one account keeps out one person, and logs show who connected.",
+   "refs": [
+    "ISO27001",
+    "NIST_CSF"
+   ]
+  },
+  {
+   "zh": "非授权接入点还是仿冒热点",
+   "en": "Rogue access point or evil twin",
+   "caseZh": "员工嫌信号弱，自己把路由器插上公司网络，这是非授权接入点，要靠扫描和准入控制找出来。有人在咖啡店设立与公司同名的热点骗取密码，这是仿冒热点，要靠设备验证服务器证书来识破。",
+   "caseEn": "An employee annoyed by a weak signal plugs a personal router into the company network. That is a rogue access point, found by scanning and network access control. Someone in a coffee shop sets up a hotspot with the company's network name to collect passwords. That is an evil twin, exposed when devices verify the server's certificate.",
+   "refs": [
+    "ISO27001"
+   ]
+  },
+  {
+   "zh": "打补丁还是隔离",
+   "en": "Patch or isolate",
+   "caseZh": "冷库的温度控制器仍在使用，厂商已停止更新。换新设备要等半年预算。期间应把它放进独立网段，只准连接监控服务器，并由业务负责人书面接受剩余风险。",
+   "caseEn": "A cold storage temperature controller is still in use, but the manufacturer no longer updates it, and the budget for a replacement is six months away. Meanwhile, put it in a separate segment that can reach only the monitoring server, and have the business owner accept the residual risk in writing.",
+   "refs": [
+    "NIST_CSF",
+    "ISO27001"
+   ]
+  },
+  {
+   "zh": "采购前提出要求还是上线后补救",
+   "en": "Require before purchase or fix afterward",
+   "caseZh": "行政部门买了 80 个摄像头，安装后才发现密码写死在程序里，不能更改。若采购时就要求每台有独立密码，并写明更新支持期限，这批设备根本不会入选。",
+   "caseEn": "The facilities team bought 80 cameras and found after installation that the password is written into the software and cannot be changed. Had the purchase required a unique password per device and a stated update period, these cameras would never have been chosen.",
+   "refs": [
+    "ISO27001",
+    "NIST_CSF"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "NIST SP 800-124（移动设备）· IEEE 802.1X / WPA3 · ISO/IEC 27001 附录 A · ITAF 1205（证据）",
+  "content": "### 移动设备\n以一家快递公司为例。送货员用手机查看客户地址并拍照签收。手机容易遗失，常连接外面的无线网络，还可能装有来历不明的应用。先要弄清设备归谁。\n\n| 模式 | 设备归谁 | 优点 | 要解决的问题 |\n|---|---|---|---|\n| **自带设备（BYOD）** | 员工 | 公司少买设备，员工用惯了 | 公司控制有限，还要保护员工隐私 |\n| **公司拥有、允许私用（COPE）** | 公司 | 可管理整台设备 | 私用范围要写清楚，成本较高 |\n| **公司拥有、只限工作** | 公司 | 控制最强 | 员工往往要带两台手机 |\n\n**移动设备管理**（MDM）管整台设备，可强制加密和锁屏密码、限制应用、检查系统版本，并远程锁定或擦除。**移动应用管理**（MAM）只管工作应用和里面的数据，不碰私人内容，适合自带设备。同时管理手机、平板和电脑的平台叫**统一终端管理**（UEM）。\n\n允许自带设备之前，要有政策和员工签署的同意书，写明公司可以清除什么、调查时员工怎样配合、离职时怎样处理。**越狱**（Jailbreak）会去掉系统的安全限制，这类手机不应获准接入。\n\n> 远程擦除要等手机联网才会执行。小偷关机或屏蔽信号，命令就送不到。数据主要靠事先启用的加密和锁屏密码保护。遗失后应立即报告，并停用这台手机的登录权限。\n\n### 无线网络\n无线信号会穿过墙壁，停车场里的人也能收到。因此保护要靠认证和加密。\n\n| 标准 | 状况 | 处理 |\n|---|---|---|\n| **WEP 与早期 WPA** | 加密有已知漏洞，WEP 很快就能破解 | 停用 |\n| **WPA2** | 加密可用，但个人模式的弱密码可被离线猜出 | 用长密码，或改用企业模式 |\n| **WPA3** | 每猜一次密码都要与接入点互动，截取数据后不能离线猜 | 新网络优先采用 |\n\n**个人模式**让所有人共用一个密码。**企业模式**使用 **802.1X**，每人用自己的账户或证书登录，由认证服务器决定是否放行。隐藏网络名称和过滤设备地址（MAC）只能挡住不懂技术的人，因为名称可以被监听到，地址也可以伪造。\n\n- **非授权接入点**（Rogue access point）：有人私自把无线设备接上公司网络，外人可借此绕过防火墙。\n- **仿冒热点**（Evil twin）：攻击者设立同名热点，诱使设备连接并截取资料。设备应验证认证服务器的证书，在外使用公共网络时应连 VPN。\n\n访客网络要与内部网络分开。蓝牙不用时关闭，也不要接受陌生的配对请求。\n\n### 物联网设备\n**物联网**（IoT）设备是带有网络功能的物品，例如仓库的摄像头、门锁和冷库温度传感器。它们等于小型电脑，却常有几个弱点：出厂默认密码在网上就能查到，不少厂商很少发布更新，装不了安全软件，数量多而没人登记。攻击者可由它进入内部网络，或把大量设备组成**僵尸网络**（Botnet）去攻击别人。\n\n有些设备控制温度、机器或门锁，出错会伤人或损坏货物。扫描和补丁要先测试，并安排在停机时间进行，人身安全放在首位。\n\n按生命周期控制：\n1. **采购前**：要求每台设备有独立密码，并写明安全更新的支持期限和漏洞通报方式。英国已禁止消费类联网产品使用通用默认密码，欧盟《网络韧性法案》的主要要求从 2027 年 12 月起适用。\n2. **接入前**：登记设备和负责人，改掉默认密码，关闭不需要的服务。\n3. **运行中**：放进独立网段，只准连接必要的服务器，并监测异常流量。\n4. **无法更新时**：隔离是补偿控制，还要定出淘汰日期，由业务负责人接受剩余风险。\n5. **报废时**：清除数据和登录凭据，并取消它的网络权限。\n\n### 审计师怎样检查\n- 比较三份名单：MDM 登记的手机、正在收取公司邮件的手机、在职员工。只出现在邮件名单里的手机，就是没有受管理的设备。离职员工的手机仍在收邮件，说明离职处理有漏洞。\n- 抽查手机的加密、系统版本和越狱状态，再抽查遗失个案，看由报告到停用用了多久。\n- 带扫描工具走遍办公室和仓库，把收到的无线信号与批准的接入点清单比较。\n- 用网络扫描结果核对物联网登记册，并在取得同意后，抽查设备是否仍接受默认密码。\n- 测试访客网络和物联网网段能否连到内部系统。",
+  "contentEn": "### Mobile devices\nTake a courier company. Its couriers use phones to look up customer addresses and photograph deliveries. Phones are easily lost, often join outside wireless networks and may carry applications of doubtful origin. The first thing to establish is who owns the device.\n\n| Model | Who owns it | Advantage | Issues to resolve |\n|---|---|---|---|\n| **Bring your own device (BYOD)** | Employee | Fewer devices to buy, and staff know their phones | Limited company control, and employee privacy must be protected |\n| **Corporate-owned, personally enabled (COPE)** | Company | The whole device can be managed | Personal use must be clearly defined, and costs are higher |\n| **Corporate-owned, business only** | Company | Strongest control | Staff often have to carry two phones |\n\n**Mobile device management (MDM)** covers the whole device. It can enforce encryption and a screen lock, restrict applications, check the system version, and lock or wipe the phone remotely. **Mobile application management (MAM)** covers only work applications and their data. It leaves personal content alone, which suits BYOD. A platform that manages phones, tablets and computers together is called **unified endpoint management (UEM)**.\n\nBefore allowing BYOD, the company needs a policy and a consent form signed by each employee. They should state what the company may delete, how the employee will cooperate in an investigation and what happens on departure. **Jailbreaking** removes the system's security restrictions, and phones altered this way should not be allowed to connect.\n\n> Remote wipe runs only when the phone goes online. A thief who switches it off or blocks the signal keeps the command from arriving. The data depends mainly on encryption and a screen lock set up beforehand. A lost phone should be reported at once and its login access disabled.\n\n### Wireless networks\nWireless signals pass through walls, and someone in the parking lot can receive them. Protection therefore depends on authentication and encryption.\n\n| Standard | Condition | Action |\n|---|---|---|\n| **WEP and original WPA** | Encryption has known flaws, and WEP can be cracked quickly | Retire |\n| **WPA2** | Encryption is sound, but weak passwords in personal mode can be guessed offline | Use a long password or switch to enterprise mode |\n| **WPA3** | Every password guess requires contact with the access point, so captured data cannot be used for offline guessing | Prefer for new networks |\n\nIn **personal mode** everyone shares one password. **Enterprise mode** uses **802.1X**. Each person logs in with an individual account or certificate, and an authentication server decides whether to allow access. Hiding the network name and filtering device (MAC) addresses stop only people with no technical skill, because the name can be overheard and an address can be forged.\n\n- **Rogue access point**: someone connects a wireless device to the company network without approval, and outsiders can use it to get around the firewall.\n- **Evil twin**: an attacker sets up a hotspot with the same name to lure devices and capture data. Devices should verify the authentication server's certificate and use a VPN on public networks.\n\nGuest wireless should be separate from the internal network. Turn Bluetooth off when it is not needed, and refuse pairing requests from unknown devices.\n\n### IoT devices\n**Internet of Things (IoT)** devices are objects with a network connection, such as a warehouse's cameras, door locks and cold storage temperature sensors. They are in effect small computers with several common weaknesses. Factory default passwords can be found online, many manufacturers seldom issue updates, security software cannot be installed, and there are many devices that nobody has registered. An attacker can use one to enter the internal network or gather large numbers into a **botnet** to attack others.\n\nSome of these devices control temperature, machinery or doors, and a fault can injure people or spoil goods. Test scans and patches first and schedule them during downtime. Human safety comes first.\n\nControl them through their life cycle:\n1. **Before purchase**: require a unique password for each device, a stated period of security updates and a way to report vulnerabilities. The United Kingdom already bans universal default passwords on consumer connected products, and the main requirements of the EU Cyber Resilience Act apply from December 2027.\n2. **Before connection**: register the device and its owner, change the default password and turn off unneeded services.\n3. **In operation**: place it in a separate segment, allow connections only to necessary servers and monitor for unusual traffic.\n4. **When it cannot be updated**: isolation is a compensating control. Set a retirement date as well, and have the business owner accept the residual risk.\n5. **At disposal**: erase data and credentials and remove its network access.\n\n### What the auditor checks\n- Compare three lists: phones registered in MDM, phones receiving company email and current employees. A phone found only on the email list is unmanaged. If a former employee's phone still receives email, the leaver process has a gap.\n- Sample phones for encryption, system version and jailbreak status. Then sample loss cases to see how long it took from report to disabled access.\n- Walk through offices and the warehouse with a scanner and compare the wireless signals found with the list of approved access points.\n- Compare network scan results with the IoT register and, with permission, sample devices to see whether they still accept default passwords.\n- Test whether the guest and IoT segments can reach internal systems.",
+  "keyPoints": [
+   {
+    "zh": "公司设备用 MDM 管整台，员工自带设备用 MAM 只管工作应用和数据。",
+    "en": "Use MDM for the whole of a company device and MAM for only the work applications and data on an employee's own device."
+   },
+   {
+    "zh": "远程擦除要联网才有效，加密和锁屏密码才是遗失后的主要保护。",
+    "en": "Remote wipe needs a connection. Encryption and a screen lock are the main protection after a loss."
+   },
+   {
+    "zh": "企业无线网络用 802.1X 让每人用自己的身份接入，可单独停用，也可追查。",
+    "en": "Enterprise wireless uses 802.1X so that each person connects with an individual identity that can be disabled and traced."
+   },
+   {
+    "zh": "隐藏网络名称和过滤 MAC 地址很容易绕过，不能代替认证与加密。",
+    "en": "A hidden network name and MAC filtering are easily bypassed and cannot replace authentication and encryption."
+   },
+   {
+    "zh": "不能打补丁的物联网设备要隔离、监测并定出淘汰日期。",
+    "en": "IoT devices that cannot be patched must be isolated, monitored and given a retirement date."
+   },
+   {
+    "zh": "密码、更新期限等安全要求要写进采购条件。",
+    "en": "Security requirements such as passwords and update periods belong in the purchase conditions."
+   }
+  ],
+  "examTips": [
+   "问允许自带设备前最先要做什么，优先选制定政策并取得员工同意，购买管理工具在后面。",
+   "手机已遗失而题目问哪项措施最能保护数据，选事先启用的加密。远程擦除可能根本没有执行。",
+   "隐藏网络名称、过滤 MAC 地址常作为干扰答案。公司无线网络的较好答案通常是 WPA3 或 WPA2 企业模式配合 802.1X。",
+   "旧的工业设备不能停机打补丁时，先选网络隔离和限制访问。立即关停或强行打补丁可能影响安全和生产。"
+  ],
+  "examTipsEn": [
+   "If asked what must come first before allowing BYOD, choose setting a policy and obtaining employee consent. Buying a management tool comes later.",
+   "If a phone is already lost and the question is what best protects the data, choose encryption enabled beforehand. A remote wipe may never have run.",
+   "Hiding the network name and MAC filtering are common distractors. For a company wireless network the better answer is usually WPA3 or WPA2 enterprise mode with 802.1X.",
+   "When old industrial equipment cannot be stopped for patching, choose network isolation and restricted access first. Shutting it down or forcing a patch may endanger safety and production."
+  ],
+  "mnemonic": "非授权接入点是自己人在公司墙上开了一道门。仿冒热点是外人在街上搭了一扇假门，挂着公司的招牌。",
+  "mnemonicEn": "A rogue access point is a door an insider cuts in the company's own wall. An evil twin is a fake door an outsider puts up on the street under the company's sign."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Mobile device management (MDM)",
+   "frontZh": "移动设备管理（MDM）",
+   "backZh": "集中设定并检查整台移动设备的安全要求，可远程锁定或擦除。",
+   "backEn": "Sets and checks security requirements for entire mobile devices from one place, and can lock or wipe them remotely."
+  },
+  {
+   "frontEn": "Mobile application management (MAM)",
+   "frontZh": "移动应用管理（MAM）",
+   "backZh": "只控制工作应用及其数据，可单独清除公司数据而保留私人内容。",
+   "backEn": "Controls only work applications and their data, and can remove company data while leaving personal content in place."
+  },
+  {
+   "frontEn": "BYOD (bring your own device)",
+   "frontZh": "自带设备（BYOD）",
+   "backZh": "员工用自己的设备处理工作。需要政策、员工同意和对公司数据的隔离。",
+   "backEn": "Employees use their own devices for work. It requires a policy, employee consent and separation of company data."
+  },
+  {
+   "frontEn": "IEEE 802.1X",
+   "frontZh": "802.1X 接入认证",
+   "backZh": "设备接入有线或无线网络前，先由认证服务器核实个人或设备身份的标准。",
+   "backEn": "A standard under which an authentication server verifies a person or device before it can join a wired or wireless network."
+  },
+  {
+   "frontEn": "Rogue access point",
+   "frontZh": "非授权接入点",
+   "backZh": "没有经过批准就接上公司网络的无线接入点，可能让外人绕过边界控制。",
+   "backEn": "A wireless access point connected to the company network without approval, which may let outsiders bypass boundary controls."
+  },
+  {
+   "frontEn": "Evil twin",
+   "frontZh": "仿冒热点",
+   "backZh": "攻击者设立的同名无线热点，用来诱使用户连接并截取资料。",
+   "backEn": "A wireless hotspot an attacker sets up under a familiar name to lure users and capture data."
+  },
+  {
+   "frontEn": "Internet of Things (IoT)",
+   "frontZh": "物联网（IoT）",
+   "backZh": "带有网络连接的传感器、摄像头、门锁等物品。常见弱点是默认密码、缺少更新和没有登记。",
+   "backEn": "Objects with a network connection, such as sensors, cameras and door locks. Common weaknesses are default passwords, missing updates and no registration."
+  }
+ ]
+}

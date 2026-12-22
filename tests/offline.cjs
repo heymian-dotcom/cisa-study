@@ -8,8 +8,8 @@ const path=require('node:path');
 const source=fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8');
 const version=/const REVISION = '([^']+)'/.exec(source)[1];
 const files=JSON.parse(/const ASSETS = (.+);/.exec(source)[1]);
-const prefix='cia-study-pwa-v7-';
-const live=process.env.CIA_URL;
+const prefix='cisa-study-pwa-v1-';
+const live=process.env.CISA_URL;
 const cacheNames=p=>p.evaluate(()=>caches.keys());
 async function update(p){
   return p.evaluate(async()=>{
@@ -37,21 +37,21 @@ withSite(async (browser,site)=>{
     const trial=await browser.newContext({serviceWorkers:'block'});
     const tab=await trial.newPage();
     tab.setDefaultTimeout(7000);
-    const prior=JSON.stringify({version:1,bookmarks:{'1A4-Sc1':Date.now()}});
+    const prior=JSON.stringify({version:1,bookmarks:{'1A4-01':Date.now()}});
     await tab.addInitScript(data=>{
-      if(!localStorage.cia_study_app_v1)localStorage.cia_study_app_v1=data;
+      if(!localStorage.cisa_study_app_v1)localStorage.cisa_study_app_v1=data;
     },prior);
     for(const failure of ['block','corrupt']){
-      site[failure]='bank/reinforcement.js';
+      site[failure]='content/bank-3.js';
       await tab.goto(base);
       await tab.waitForSelector('#boot-retry');
-      assert.equal(await tab.evaluate(()=>!!window.CIA),false);
-      assert.equal(await tab.evaluate(()=>localStorage.cia_study_app_v1),prior);
+      assert.equal(await tab.evaluate(()=>!!window.CISA),false);
+      assert.equal(await tab.evaluate(()=>localStorage.cisa_study_app_v1),prior);
       site[failure]='';
     }
     await tab.locator('#boot-retry').click();
     await tab.waitForSelector('#coach');
-    assert.deepEqual(await tab.evaluate(()=>CIA.state.bookmarks),JSON.parse(prior).bookmarks);
+    assert.deepEqual(await tab.evaluate(()=>CISA.state.bookmarks),JSON.parse(prior).bookmarks);
     await trial.close();
     console.log('OK incomplete first load cannot overwrite progress, retry works after reconnection');
   }
@@ -60,12 +60,12 @@ withSite(async (browser,site)=>{
   p.setDefaultTimeout(30000);
   p.on('pageerror',e=>errors.push(e.message));
   await p.goto(base+'#/home');
-  await p.waitForFunction(()=>window.CIA?.OBJECTIVES && !!navigator.serviceWorker.controller);
-  await p.waitForFunction(()=>localStorage.cia_pwa_cached_v7==='1');
+  await p.waitForFunction(()=>window.CISA?.OBJECTIVES && !!navigator.serviceWorker.controller);
+  await p.waitForFunction(()=>localStorage.cisa_pwa_cached_v1==='1');
   await p.waitForSelector('#offline-state[data-status="ready"]');
   assert.equal(await p.locator('#offline-state').getAttribute('data-revision'),version);
   const build=/const UI_BUILD = '([^']+)'/.exec(source)[1];
-  assert.equal(await p.locator('meta[name="cia-build"]').getAttribute('content'),build);
+  assert.equal(await p.locator('meta[name="cisa-build"]').getAttribute('content'),build);
   assert.equal(await p.locator('#toast.show').count(),0);
   for(const width of [320,390,768,1366]){
     await p.setViewportSize({width,height:844});
@@ -73,7 +73,7 @@ withSite(async (browser,site)=>{
       const r=el.getBoundingClientRect();
       return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
     }),true);
-    await p.evaluate(()=>CIA.toast('已记录本题'));
+    await p.evaluate(()=>CISA.toast('已记录本题'));
     assert.ok(await p.locator('#toast').evaluate(el=>el.offsetHeight<65),'Toast must not cover the screen');
   }
   await p.setViewportSize({width:390,height:844});
@@ -86,29 +86,29 @@ withSite(async (browser,site)=>{
   },app);
   assert.deepEqual(cached,Object.keys(files).sort());
   console.log('OK all '+cached.length+' application files cached',version);
-  await p.evaluate(()=>CIA.recordAnswer('1A4-Sc1',CIA.Q_MAP['1A4-Sc1'].answer));
+  await p.evaluate(()=>CISA.recordAnswer('1A4-01',CISA.Q_MAP['1A4-01'].answer));
   if(!live){
     const drop=await p.evaluate(async name=>{
       const c=await caches.open(name);
-      const key=(await c.keys()).find(req=>req.url.includes('/bank/part2.js?'));
+      const key=(await c.keys()).find(req=>req.url.includes('/content/bank-2.js?'));
       return c.delete(key);
     },app);
     assert.ok(drop);
-    site.corrupt='bank/part2.js';
+    site.corrupt='content/bank-2.js';
     await p.locator('#offline-state').click();
     await p.waitForSelector('#offline-state[data-status=incomplete]');
     site.corrupt='';
     await p.locator('#offline-state').click();
     await p.waitForSelector('#offline-state[data-status=ready]');
     assert.equal(await p.evaluate(async name=>(await (await caches.open(name)).keys()).length,app),cached.length);
-    assert.equal(await p.evaluate(()=>CIA.state.qStats['1A4-Sc1'].attempts),1);
+    assert.equal(await p.evaluate(()=>CISA.state.qStats['1A4-01'].attempts),1);
     // A manual repair also checks for a new release. Finish that check
     // before simulating a different remote version.
     await p.waitForSelector('#offline-state[data-status="ready"]:not([aria-busy])');
     console.log('OK incomplete cache detected, failed repair kept progress, only verified replacement installed');
     for(const kind of ['block','corrupt']){
       site.revision='bad-'+kind;
-      site[kind]='bank/part2.js';
+      site[kind]='content/bank-2.js';
       const result=await update(p);
       site[kind]='';
       assert.equal(result,'redundant');
@@ -123,12 +123,12 @@ withSite(async (browser,site)=>{
   retry.hash='#/learn/checklist?part=2';
   await p.goto(retry.href);
   await p.waitForSelector('.skill-row');
-  assert.equal(await p.locator('.skill-row').count(),60);
-  assert.equal(await p.evaluate(()=>CIA.state.qStats['1A4-Sc1'].attempts),1);
+  assert.equal(await p.locator('.skill-row').count(),await p.evaluate(()=>CISA.PART_MAP[2].topicIds.reduce((n,t)=>n+CISA.TOPIC_MAP[t].objectiveIds.length,0)));
+  assert.equal(await p.evaluate(()=>CISA.state.qStats['1A4-01'].attempts),1);
   await p.locator('.skill-row [data-practise-skill]').first().click();
   await p.locator('[data-opt="1"]').click();
   assert.equal(await p.locator('.why-list li').count(),4);
-  await p.evaluate(()=>CIA.go('#/practice?mode=mock&part=2&paper=C'));
+  await p.evaluate(()=>CISA.go('#/practice?mode=mock&paper=C'));
   await p.locator('#start-mock').click();
   await p.locator('[data-mopt="1"]').click();
   await p.locator('#m-next').click();

@@ -1,0 +1,184 @@
+{
+ "id": "1B5",
+ "objectives": [
+  {
+   "en": "Develop a complete audit finding",
+   "zh": "写出完整的审计发现",
+   "tip": "一项发现要说清标准、现状、原因、影响和建议。建议要针对原因，只纠正表面现象，问题还会再出现。",
+   "tipEn": "A finding covers criteria, condition, cause, effect and recommendation. Aim the recommendation at the cause. Correcting only the symptom lets the problem come back."
+  },
+  {
+   "en": "Decide when and to whom to communicate",
+   "zh": "决定何时向谁沟通",
+   "tip": "一般发现先与流程负责人核实，再写入报告。正在造成损害的重大问题，核实后立即通知有权处理的管理层，不必等正式报告。",
+   "tipEn": "Confirm ordinary findings with the process owner before reporting them. Once verified, tell management with the authority to act about a serious problem that is causing harm right away, without waiting for the final report."
+  },
+  {
+   "en": "Prepare a report with a supported conclusion",
+   "zh": "编写有依据的审计报告",
+   "tip": "结论不能超出证据和审计范围。范围受到限制时，要在报告中说明限制和它对结论的影响。",
+   "tipEn": "A conclusion cannot go beyond the evidence and the scope. If the scope was limited, state the limitation and how it affects the conclusion."
+  },
+  {
+   "en": "Handle disagreement and risk acceptance",
+   "zh": "处理异议与风险接受",
+   "tip": "管理层拿出新证据，就重新评估发现。只有不同意见而没有新证据，就保留发现，并如实写入双方看法。",
+   "tipEn": "If management brings new evidence, reassess the finding. If it brings only a different opinion, keep the finding and report both positions fairly."
+  },
+  {
+   "en": "Follow up on corrective action",
+   "zh": "跟进整改情况",
+   "tip": "整改由管理层执行，审计师用证据验证。跟进时间按风险高低安排，高风险事项先查。",
+   "tipEn": "Management carries out corrective action and the auditor verifies it with evidence. Schedule follow-up by risk, with high-risk items first."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "写的是现状还是原因",
+   "en": "Condition or cause",
+   "caseZh": "四个季度中有三个没有做备份恢复测试，这是现状。没有人被指定负责排期，这是原因。只建议补做三次测试，明年还会漏做。建议指定负责人并设逾期提醒，才能解决原因。",
+   "caseEn": "No backup restoration test was done in three of four quarters. That is the condition. Nobody had been assigned to schedule the tests. That is the cause. Recommending three make-up tests leaves next year’s tests at risk, while assigning an owner and an overdue alert deals with the cause.",
+   "refs": [
+    "ITAF1401"
+   ]
+  },
+  {
+   "zh": "马上沟通还是等报告",
+   "en": "Tell management now or wait for the report",
+   "caseZh": "审计师核实后发现，客户资料正从一个公开的存储空间外流，应立即通知负责的管理层。若只是两份会议记录漏了签名，可以在审计结束会议上一并讨论。",
+   "caseEn": "The auditor verifies that customer data are leaking from a storage location open to the public. The responsible management should be told at once. Two sets of minutes without a signature can wait for the exit meeting.",
+   "refs": [
+    "ITAF1401"
+   ]
+  },
+  {
+   "zh": "问题严重还是证据不足",
+   "en": "Serious problems or insufficient evidence",
+   "caseZh": "审计师拿到充分证据，证明多数关键控制都失效，应给出否定意见。若系统日志已被删除，无法取得足够证据，影响又很广，就无法表示意见。",
+   "caseEn": "If sufficient evidence shows that most key controls failed, an adverse opinion is appropriate. If the system logs were deleted, enough evidence cannot be obtained and the effect is pervasive, the auditor disclaims an opinion.",
+   "refs": [
+    "ITAF1401",
+    "ITAF1205"
+   ]
+  },
+  {
+   "zh": "有新证据还是只有异议",
+   "en": "New evidence or mere disagreement",
+   "caseZh": "管理层认为测试其实做过，并交出带时间戳的记录，审计师应核实后修改发现。管理层只说问题不重要，审计师就保留发现，并在报告中写明管理层的意见。",
+   "caseEn": "Management says the tests were done and produces time-stamped records. The auditor should verify them and revise the finding. If management says only that the issue is unimportant, the finding stays and the report also states management’s view.",
+   "refs": [
+    "ITAF1401",
+    "ITAF1205"
+   ]
+  },
+  {
+   "zh": "谁决定接受风险",
+   "en": "Who decides to accept the risk",
+   "caseZh": "系统主管决定不修复一个高风险问题。审计师认为剩余风险超过机构能承受的水平，先与高级管理层讨论，仍不能解决就向审计委员会报告。审计师不能替机构接受风险，也不能自行下令修复。",
+   "caseEn": "A system manager decides not to fix a high-risk problem. The auditor believes the residual risk exceeds what the organization can bear, raises it with senior management and, if it remains unresolved, reports it to the audit committee. The auditor can neither accept the risk for the organization nor order the fix.",
+   "refs": [
+    "ITAF1402",
+    "RISK_FRAMEWORKS"
+   ]
+  },
+  {
+   "zh": "声称整改还是证实整改",
+   "en": "Reported fixed or verified fixed",
+   "caseZh": "管理层回复离职账户问题已经解决。审计师要取得整改日期之后的离职名单，再与系统账户状态比较，证明新控制确实在运行。只收到一封回复邮件，不能关闭该事项。",
+   "caseEn": "Management replies that the problem with leavers’ accounts is solved. The auditor needs a list of people who left after the fix date and compares it with account status to show that the new control is working. A reply by email is not enough to close the item.",
+   "refs": [
+    "ITAF1402",
+    "ITAF1205"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "ITAF 1401（报告）· ITAF 1402（跟进活动）",
+  "content": "### 审计发现要写清五件事\n**审计发现**（Audit finding）说明实际情况与应有情况之间的差距。一家物流公司规定，每季度要把备份数据恢复到测试环境一次，确认备份真的能用。审计师发现，过去四个季度只做了一次。\n\n| 要素 | 回答的问题 | 物流公司的例子 |\n|---|---|---|\n| **标准**（Criteria） | 应该怎样 | 政策要求每季度做一次恢复测试 |\n| **现状**（Condition） | 实际怎样 | 四个季度中有三个没有测试 |\n| **原因**（Cause） | 为什么会这样 | 没有指定负责人，逾期也没有提醒 |\n| **影响**（Effect） | 会带来什么后果 | 备份可能无法恢复，订单系统会长时间停摆 |\n| **建议**（Recommendation） | 怎样消除原因 | 指定负责人，把测试排入日程，逾期时通知 IT 经理 |\n\n写作用中性、可核对的句子。“四个季度中有三个没有测试”能够查证，“IT 部门不重视备份”只是评价。\n\n### 沟通按什么顺序进行\n1. **审计期间**。与流程负责人核实事实，让对方有机会补充证据。\n2. **审计结束会议**（Exit meeting）。讨论发现、风险和建议，澄清误解。\n3. **报告草稿**。管理层书面回复，写明整改措施、负责人和完成日期。\n4. **正式报告**。发给约定的收件人。\n5. **跟进**。验证整改有没有做到。\n\n> 已核实的重大问题若正在造成损害，立即通知负责的管理层，事后再写入报告。怀疑有舞弊时，要避开可能涉事的人，向有适当权限的更高层级报告。是否需要对外报告，应先征询法律意见。\n\n对象不同，内容也要调整。董事会和高级管理层需要总体结论、重大风险和需要由上层决定的事项，用业务语言写在开头的摘要里。系统主管需要具体的服务器、样本和配置，才能动手整改。例如对董事会说“订单系统可能停摆两天”，对系统主管再列出没有测试的备份作业。报告常含有漏洞细节，要限制发送范围，也不要把草稿放进未经批准的公开 AI 工具里润色。\n\n### 报告写什么，结论怎样下\n报告通常包括审计目标、范围、涵盖期间、执行的工作、发现、结论、建议、管理层回复和范围限制。发现按风险高低排列，让读者先看到最重要的问题。每项结论都要能在工作底稿中找到依据。没有查过的系统，不能写成“没有问题”。\n\n需要表达意见时，看两件事：证据够不够，问题影响有多广。\n\n| 意见 | 适用情形 |\n|---|---|\n| **无保留意见**（Unqualified） | 证据充分，没有重大问题 |\n| **保留意见**（Qualified） | 问题或范围限制重大，但只影响某一部分 |\n| **否定意见**（Adverse） | 证据充分，证明问题重大而且影响广泛 |\n| **无法表示意见**（Disclaimer） | 拿不到足够证据，可能的影响重大而且广泛 |\n\n### 管理层不同意怎么办\n先弄清分歧在哪里。对方提出新证据，就核实并重新评估，发现有误便修改。对方只是不认同风险高低，审计师就说明依据，保留发现，并把双方意见写进报告。为了维持关系而删掉有证据支持的发现，会损害客观性。\n\n建议由审计师提出，做什么、何时做由管理层决定。管理层也可以选择接受风险。审计师若认为剩余风险过高，先与高级管理层讨论，仍未解决就报告审计委员会或董事会。\n\n### 跟进要看证据\n**跟进**（Follow-up）用来确认管理层是否及时采取了适当行动。高风险事项先跟进，低风险事项可以等到下次审计时再查。物流公司回复“已经整改”后，审计师要查看整改后新做的恢复测试记录，并确认逾期提醒真的会发出。整改没有完成时，要更新风险评估，并向适当层级报告延误。审计师不替管理层实施整改，否则以后就要评价自己的工作。",
+  "contentEn": "### Cover five points in every finding\nAn **audit finding** explains the gap between what is and what should be. A logistics company requires backup data to be restored to a test environment once a quarter, to prove that the backups really work. The auditor finds that this was done only once in the past four quarters.\n\n| Element | Question answered | Example at the logistics company |\n|---|---|---|\n| **Criteria** | What should happen? | Policy requires a restoration test every quarter |\n| **Condition** | What actually happens? | No test in three of four quarters |\n| **Cause** | Why did it happen? | No one was assigned, and nothing flags an overdue test |\n| **Effect** | What could follow? | Backups may not restore, and the order system could be down for a long time |\n| **Recommendation** | How can the cause be removed? | Assign an owner, schedule the tests and notify the IT manager when one is overdue |\n\nUse neutral sentences that can be checked. “No test was done in three of four quarters” can be verified. “IT does not take backups seriously” is a judgment.\n\n### Follow a sensible order of communication\n1. **During fieldwork.** Confirm the facts with the process owner, who gets a chance to supply more evidence.\n2. **Exit meeting.** Discuss findings, risks and recommendations and clear up misunderstandings.\n3. **Draft report.** Management replies in writing with its action, the person responsible and a completion date.\n4. **Final report.** Issue it to the agreed recipients.\n5. **Follow-up.** Verify whether the corrective action was carried out.\n\n> If a verified serious problem is already causing harm, tell the responsible management immediately and include it in the report later. If fraud is suspected, bypass anyone who may be involved and report to a higher level with suitable authority. Seek legal advice on whether outside parties must be told.\n\nAdjust the content to the reader. The board and senior management need the overall conclusion, the major risks and the matters they have to decide, in business language and in a summary at the front. A system manager needs the specific servers, samples and settings in order to fix anything. Tell the board that the order system could be down for two days, and give the system manager the list of untested backup jobs. Reports often contain details of vulnerabilities, so limit their distribution and do not polish drafts in a public AI tool that has not been approved.\n\n### Write the report and reach a conclusion\nA report normally covers objectives, scope, period, work performed, findings, conclusion, recommendations, management’s response and any limits on scope. Present findings in order of risk so that readers see the most important ones first. Every conclusion must be traceable to the working papers. A system that was not examined cannot be described as having no problems.\n\nWhen an opinion is required, ask two questions. Is the evidence sufficient, and how widespread is the effect?\n\n| Opinion | When it applies |\n|---|---|\n| **Unqualified** | Evidence is sufficient and there is no material problem |\n| **Qualified** | A problem or scope limitation is material but confined to one part |\n| **Adverse** | Sufficient evidence shows that problems are material and widespread |\n| **Disclaimer** | Sufficient evidence cannot be obtained, and the possible effect is material and widespread |\n\n### When management disagrees\nFirst find out what the disagreement is about. If management offers new evidence, verify it, reassess the finding and correct it if it was wrong. If management simply rates the risk differently, explain the basis, keep the finding and report both views. Dropping a finding that the evidence supports in order to keep the peace damages objectivity.\n\nThe auditor recommends. Management decides what to do and when, and it may choose to accept the risk. If the auditor believes that the residual risk is too high, the matter goes first to senior management and then, if it is still unresolved, to the audit committee or the board.\n\n### Base follow-up on evidence\n**Follow-up** establishes whether management took suitable action in good time. High-risk items come first, and low-risk ones may wait until the next audit. When the logistics company reports that the matter is fixed, the auditor looks at the records of restoration tests done since then and confirms that the overdue alert really goes out. If the action is incomplete, update the risk assessment and report the delay to the appropriate level. The auditor does not carry out the fix for management, because that would later mean auditing the auditor’s own work.",
+  "keyPoints": [
+   {
+    "zh": "审计发现要写清标准、现状、原因、影响和建议，建议针对原因。",
+    "en": "A finding states criteria, condition, cause, effect and recommendation, and the recommendation targets the cause."
+   },
+   {
+    "zh": "已核实且正在造成损害的重大问题，应立即通知负责的管理层。",
+    "en": "Report a verified serious problem that is causing harm to the responsible management at once."
+   },
+   {
+    "zh": "证据充分但问题重大而广泛，用否定意见。证据不足且影响广泛，无法表示意见。",
+    "en": "Sufficient evidence of material, widespread problems leads to an adverse opinion. Insufficient evidence with a widespread effect leads to a disclaimer."
+   },
+   {
+    "zh": "有新证据就重新评估，只有异议就保留发现并写明双方意见。",
+    "en": "Reassess when there is new evidence. When there is only disagreement, keep the finding and state both views."
+   },
+   {
+    "zh": "管理层决定整改或接受风险。剩余风险过高时，审计师逐级上报。",
+    "en": "Management decides whether to fix or accept a risk. The auditor escalates step by step when the residual risk is too high."
+   },
+   {
+    "zh": "关闭整改事项要靠整改后的证据，不能只靠管理层回复。",
+    "en": "Closing an item takes evidence from after the fix, not just a reply from management."
+   }
+  ],
+  "examTips": [
+   "发现问题后的第一步，多半是与流程负责人核实事实。直接写入报告或直接找董事会，通常太早。",
+   "建议里若只写“补做”或“补签”，往往只处理了现状。更好的答案会改变责任、流程或系统设置。",
+   "问整改完成的最好证据，选审计师重新测试得到的结果，胜过管理层声明或更新后的程序文件。",
+   "管理层在报告发出前已经改正问题，发现仍应写入报告，并注明已整改。"
+  ],
+  "examTipsEn": [
+   "The FIRST step after spotting a problem is usually to confirm the facts with the process owner. Going straight to the report or the board is normally premature.",
+   "A recommendation that only makes up a missed step or signature treats the condition. The better answer changes responsibility, process or system settings.",
+   "For the BEST evidence that a fix is complete, prefer the result of the auditor’s own retest to a management statement or an updated procedure.",
+   "If management corrects a problem before the report is issued, the finding is still reported, with a note that it has been corrected."
+  ],
+  "mnemonic": "四个季度漏测三次是现状，没人负责是原因。补三次测试只抹平现状，指定负责人才堵住原因。",
+  "mnemonicEn": "Three missed tests are the condition, and the lack of an owner is the cause. Making up the tests tidies the condition. Naming an owner removes the cause."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Criteria",
+   "frontZh": "标准",
+   "backZh": "判断现状是否合格的依据，例如政策、法规、合同或公认的框架。",
+   "backEn": "The basis for judging the condition, such as policy, law, contract or a recognized framework."
+  },
+  {
+   "frontEn": "Root cause",
+   "frontZh": "根本原因",
+   "backZh": "使问题出现的深层因素。消除它，问题才不会重复出现。",
+   "backEn": "The underlying factor that produced the problem. Removing it keeps the problem from returning."
+  },
+  {
+   "frontEn": "Exit meeting",
+   "frontZh": "审计结束会议",
+   "backZh": "现场工作结束时与管理层讨论发现、风险和建议，确认事实无误的会议。",
+   "backEn": "A meeting at the end of fieldwork to discuss findings, risks and recommendations with management and confirm the facts."
+  },
+  {
+   "frontEn": "Qualified opinion",
+   "frontZh": "保留意见",
+   "backZh": "问题或范围限制重大，但影响只限于某一部分时表达的意见。",
+   "backEn": "An opinion used when a problem or scope limitation is material but its effect is confined to one part."
+  },
+  {
+   "frontEn": "Disclaimer of opinion",
+   "frontZh": "无法表示意见",
+   "backZh": "审计师拿不到充分证据，可能的影响重大而且广泛，因此不发表意见。",
+   "backEn": "The auditor gives no opinion because sufficient evidence is unavailable and the possible effect is material and widespread."
+  },
+  {
+   "frontEn": "Risk acceptance",
+   "frontZh": "风险接受",
+   "backZh": "有权限的管理层了解后果后，决定不采取进一步措施。审计师不能代为决定。",
+   "backEn": "A decision by management with the proper authority to take no further action, knowing the consequences. The auditor cannot make it."
+  },
+  {
+   "frontEn": "Follow-up activity",
+   "frontZh": "跟进活动",
+   "backZh": "审计师取得证据，确认管理层是否及时落实了适当的整改。",
+   "backEn": "Work by the auditor to obtain evidence that management took suitable corrective action in good time."
+  }
+ ]
+}

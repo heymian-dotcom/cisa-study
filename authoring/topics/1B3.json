@@ -1,0 +1,176 @@
+{
+ "id": "1B3",
+ "objectives": [
+  {
+   "en": "Judge the reliability of evidence",
+   "zh": "判断证据是否可靠",
+   "tip": "独立第三方直接给审计师的、审计师亲自取得的、来自良好控制环境的证据较可靠。单凭口头说明最弱。",
+   "tipEn": "Evidence is more reliable when an independent third party sends it straight to the auditor, when the auditor obtains it directly, or when it comes from a well-controlled system. An oral explanation alone is weakest."
+  },
+  {
+   "en": "Select a collection technique for the audit question",
+   "zh": "按审计问题选择取证方法",
+   "tip": "想了解流程就访谈，想知道当时怎样做就观察，想确认留下什么记录就检查，想证明控制有效就重新执行。",
+   "tipEn": "Interview to learn a process, observe to see how work is done at that moment, inspect to confirm what was recorded, and reperform to prove that a control works."
+  },
+  {
+   "en": "Validate evidence produced by systems",
+   "zh": "核实系统生成的证据",
+   "tip": "使用系统报告前，先核实它完整、准确。看清筛选条件，与源数据核对，并尽量亲眼看着报告生成。",
+   "tipEn": "Before using a system report, confirm that it is complete and accurate. Check the filters, compare it with source data and, where possible, watch it being generated."
+  },
+  {
+   "en": "Conclude on whether evidence is sufficient and appropriate",
+   "zh": "判断证据是否充分、适当",
+   "tip": "充分看数量，适当看相关性和可靠性。证据互相矛盾时要追加程序，不能只挑一边相信。",
+   "tipEn": "Sufficiency is about quantity. Appropriateness is about relevance and reliability. When evidence conflicts, perform more procedures instead of choosing a side."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "哪一项证据更可靠",
+   "en": "Which evidence is more reliable",
+   "caseZh": "要确认银行存款，银行直接回复审计师的函证，比财务部转来的对账单复印件可靠。要确认防火墙设置，审计师亲自查看的现行配置，比管理员口头说明可靠。",
+   "caseEn": "To confirm a bank balance, a reply sent by the bank straight to the auditor is more reliable than a photocopied statement passed on by the finance team. To confirm firewall settings, viewing the live configuration beats the administrator's oral explanation.",
+   "refs": [
+    "ITAF1205"
+   ]
+  },
+  {
+   "zh": "观察、检查还是重新执行",
+   "en": "Observe, inspect or reperform",
+   "caseZh": "观察员工核对访客证件，只能证明当时有做。检查全年访客登记表，可以看到留下的记录。用同一份资料再做一次对账，能证明对账是否得出正确结果。",
+   "caseEn": "Watching staff check visitor badges proves only that it was done at that moment. Inspecting the full-year visitor log shows what was recorded. Repeating a reconciliation with the same data shows whether it gives the right result.",
+   "refs": [
+    "ITAF1204",
+    "ITAF1205"
+   ]
+  },
+  {
+   "zh": "穿行测试能证明什么",
+   "en": "What a walk-through proves",
+   "caseZh": "审计师跟踪一张采购单，从申请、批准、下单一直到付款，确认自己理解了流程和控制设计。要证明批准控制全年有效，还要抽查更多采购单。",
+   "caseEn": "An auditor follows one purchase from request through approval and ordering to payment, which confirms an understanding of the process and control design. Proving that approvals worked all year takes a larger sample.",
+   "refs": [
+    "ITAF1204"
+   ]
+  },
+  {
+   "zh": "系统报告能不能直接用",
+   "en": "Whether a system report can be used as it is",
+   "caseZh": "人事系统有 120 名离职员工，IT 提供的停用账户报告只有 112 名。审计师先查出报告的筛选条件漏掉了 8 名合同工，补全后才开始测试。",
+   "caseEn": "The HR system shows 120 leavers, but the disabled account report from IT lists 112. The auditor first discovers that the report's filter left out eight contractors, and starts testing only after the list is complete.",
+   "refs": [
+    "ITAF1205"
+   ]
+  },
+  {
+   "zh": "数量不足还是质量不足",
+   "en": "Too little evidence or the wrong evidence",
+   "caseZh": "只看了 2 张变更单就判断全年情况，是不充分。看了 200 张测试环境的变更单来证明生产环境的控制，数量很多，但不相关，因此不适当。",
+   "caseEn": "Judging a full year from two change tickets is insufficient. Using 200 tickets from the test environment to support a conclusion about production offers plenty of evidence, but it is irrelevant and therefore not appropriate.",
+   "refs": [
+    "ITAF1205"
+   ]
+  },
+  {
+   "zh": "证据互相矛盾怎样处理",
+   "en": "What to do when evidence conflicts",
+   "caseZh": "主管说权限每季度复核一次，系统全年只有两次复核记录。审计师要询问原因，并从邮件或工单中寻找其余两次的记录。找不到，就按实际证据报告，不能只相信主管的说明。",
+   "caseEn": "A supervisor says access is reviewed every quarter, but the system shows only two reviews in the year. The auditor asks why and looks for the other two in emails or tickets. If nothing turns up, the finding follows the evidence, not the supervisor's word.",
+   "refs": [
+    "ITAF1205",
+    "ITAF1204"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "ITAF 1205（证据）· ITAF 1204（执行与督导）",
+  "content": "### 什么是好的证据\n**审计证据**是审计师用来支持结论的资料。好的证据要同时满足两点。\n\n- **充分**（Sufficient）看数量。只看两张变更单，说明不了全年情况。\n- **适当**（Appropriate）看质量，包括**相关**和**可靠**。要证明生产系统的控制有效，拿测试系统的截图，再多也没有用。\n\n可靠程度取决于证据从哪里来、怎样取得。下列证据通常较可靠。\n\n1. 由独立第三方直接提供给审计师。经被审计方转交，可靠性就会下降。\n2. 由审计师亲自观察、检查或计算取得。\n3. 来自控制良好的系统。人人都能修改的表格不可靠。\n4. 有书面或电子记录，胜过只有口头说明。\n5. 由有资格、了解情况的人提供。\n\n### 选择取证方法\n| 方法 | 做法 | 能说明什么 | 局限 |\n|---|---|---|---|\n| **询问** | 与员工和主管面谈 | 流程怎样运作，哪里可能有问题 | 单独使用证明力最弱 |\n| **观察** | 看员工操作 | 当时有没有做 | 被观察时会格外小心 |\n| **检查** | 查看文件、配置和日志 | 留下了什么记录 | 有签名不代表真的看过 |\n| **重新执行** | 审计师自己做一遍控制 | 控制能否得出正确结果 | 较费时 |\n| **重新计算** | 自己算一遍 | 数字对不对 | 原始数据错了，结果也错 |\n| **函证** | 直接向外部机构查询 | 外部是否确认同一事实 | 对方可能不回复 |\n| **分析程序** | 比较趋势和比率 | 哪里不寻常 | 只指出疑点，还要追查 |\n\n一项结论通常要用几种方法互相印证。检查离职账户时，先向 IT 询问流程，再检查停用记录，最后查看这些账户现在能否登录。要确认职责有没有分离，应观察实际操作并访谈员工，因为组织结构图只说明工作应当怎样分配。\n\n**穿行测试**（Walk-through）是挑一笔交易，从开始跟到结束，沿途询问、观察和检查文件。它帮助审计师确认流程和控制设计。只看一笔，不能证明控制全年都有执行。\n\n### 做好访谈\n访谈前先看制度和流程图。先问开放式问题，例如“员工离职后，账户怎样处理”，再用具体问题确认细节。要问实际操作的人，因为主管说的常常是制度上的做法。访谈后尽快整理记录，请对方确认，再用其他证据核实重要内容。\n\n### 核实系统生成的证据\n许多证据是系统报告，报告错了，测试就建立在错误的基础上。使用前要核实它**完整**和**准确**。\n\n- 查看筛选条件，例如日期范围、公司和员工类型。\n- 与源数据比较总数。人事系统有 120 名离职员工，报告只有 112 名，就要查明少了谁。\n- 从源数据抽几项到报告中找，可以测试有没有遗漏。从报告抽几项回到源数据核对，可以测试内容是否真实、准确。\n- 尽量亲眼看着报告生成。截图要显示系统名称、日期和查询条件。\n\n电子文件容易被改而不留痕迹。收到重要文件时，可以计算**哈希值**（Hash）。它是按文件内容算出的一串固定长度的字符，内容改动一个字，结果就会完全不同。日后再算一次，结果相同，就说明文件没有变过。\n\n### 时效与新技术\n有些证据很快消失。云端的**容器**是用来运行程序的临时环境，用完可能几分钟内就被删除。日志也可能只保留 30 天。规划时要问清保存期限，提早请对方保留或导出。\n\n远程审计中，请对方共享屏幕并现场操作，比收一张截图可靠。AI 工具写出的访谈摘要可能遗漏或编造内容，要回到录音或笔记核对。图片、录音和文件也可能是 AI 伪造的，重要资料要直接向来源确认。\n\n### 证据矛盾或不足\n主管说权限每季度复核，系统全年只有两次记录。审计师不能只选其中一个，要追加程序，例如询问原因、查找邮件和工单，再判断哪个来源更可靠，并记录处理过程。\n\n> 证据仍然不足时，不能勉强下结论。应说明哪些内容没有得到证实，以及对审计结论的影响。",
+  "contentEn": "### What makes good evidence\n**Audit evidence** is the information an auditor uses to support a conclusion. Good evidence meets two tests at once.\n\n- **Sufficient** refers to quantity. Two change tickets say little about a whole year.\n- **Appropriate** refers to quality, which means both **relevant** and **reliable**. Screenshots of a test system cannot show that controls work in production, however many there are.\n\nReliability depends on where evidence comes from and how it was obtained. The following kinds are usually more reliable.\n\n1. Evidence that an independent third party gives directly to the auditor. It loses reliability if it passes through the auditee.\n2. Evidence the auditor obtains by personally observing, inspecting or calculating.\n3. Evidence from a well-controlled system. A spreadsheet anyone can edit is not reliable.\n4. Written or electronic records, compared with oral explanations alone.\n5. Information from a person who is qualified and knows the facts.\n\n### Choose a collection technique\n| Technique | How it works | What it shows | Limitation |\n|---|---|---|---|\n| **Inquiry** | Talk with staff and managers | How the process works and where problems may lie | Weakest when used alone |\n| **Observation** | Watch staff at work | Whether it was done at that moment | People take extra care when watched |\n| **Inspection** | Examine documents, settings and logs | What was recorded | A signature does not prove a real review |\n| **Reperformance** | Carry out the control again | Whether the control gives the right result | Takes more time |\n| **Recalculation** | Work out the figures again | Whether the numbers are right | Wrong input gives a wrong result |\n| **Confirmation** | Ask an outside party directly | Whether the outside party confirms the same fact | The other party may not reply |\n| **Analytical procedures** | Compare trends and ratios | What looks unusual | Points to questions that need follow-up |\n\nOne conclusion usually rests on several techniques that support each other. For leavers' accounts, ask IT about the process, inspect the disabling records, and then check whether those accounts can still log in. To confirm that duties are separated, observe the actual work and interview staff, because an organization chart shows only how work is supposed to be divided.\n\nA **walk-through** takes one transaction and follows it from start to finish, asking, watching and inspecting documents along the way. It helps the auditor confirm the process and the design of its controls. A single transaction cannot prove that controls operated all year.\n\n### Conduct a good interview\nRead the policies and flowcharts beforehand. Begin with open questions, such as “What happens to an account when someone leaves?” and then use specific questions to confirm details. Talk to the people who do the work, because managers often describe what the policy says. Write up the notes soon afterward, ask the interviewee to confirm them, and verify important points with other evidence.\n\n### Validate evidence produced by systems\nMuch evidence comes as system reports. If a report is wrong, the tests built on it are wrong too. Confirm that it is **complete** and **accurate** before using it.\n\n- Check the filters, such as date range, company and employee type.\n- Compare totals with the source data. If the HR system has 120 leavers and the report shows 112, find out who is missing.\n- Trace a few items from the source data to the report to test for omissions. Trace a few items from the report back to the source to test whether the content is genuine and accurate.\n- Watch the report being generated where possible. A screenshot should show the system name, date and query settings.\n\nElectronic files are easy to change without leaving a trace. On receiving an important file, the auditor can compute its **hash**, a fixed-length string of characters calculated from the file's contents. If a single character changes, the result is completely different. If a later calculation gives the same result, the file has not changed.\n\n### Timing and new technology\nSome evidence disappears quickly. A cloud **container** is a temporary environment for running a program and may be deleted within minutes of use. Logs may be kept for only 30 days. Ask about retention periods during planning, and request early that evidence be preserved or exported.\n\nIn a remote audit, having the auditee share a screen and perform the steps live is more reliable than receiving a screenshot. An interview summary written by an AI tool may omit or invent content, so check it against the recording or notes. AI can also fake pictures, recordings and documents, so confirm important items directly with their source.\n\n### Conflicting or insufficient evidence\nA supervisor says access is reviewed every quarter, yet the system shows only two reviews in the year. The auditor cannot simply pick one version. Perform more procedures, such as asking why and searching emails and tickets, then judge which source is more reliable and record how the conflict was resolved.\n\n> If the evidence is still insufficient, do not force a conclusion. State what could not be confirmed and how it affects the audit conclusion.",
+  "keyPoints": [
+   {
+    "zh": "充分看数量，适当看相关性和可靠性。数量多弥补不了质量差。",
+    "en": "Sufficiency is quantity. Appropriateness is relevance and reliability. More evidence does not make up for poor quality."
+   },
+   {
+    "zh": "独立来源直接提供的证据和审计师亲自取得的证据较可靠。",
+    "en": "Evidence received directly from independent sources or obtained by the auditor personally is more reliable."
+   },
+   {
+    "zh": "询问只能提供线索，重要内容要用其他证据印证。",
+    "en": "Inquiry gives leads. Important points need support from other evidence."
+   },
+   {
+    "zh": "观察只说明当时的情况，穿行测试主要确认流程和控制设计。",
+    "en": "Observation shows only what happened at that moment. A walk-through mainly confirms the process and control design."
+   },
+   {
+    "zh": "使用系统报告前，先核实其完整和准确。",
+    "en": "Confirm that a system report is complete and accurate before using it."
+   },
+   {
+    "zh": "证据矛盾时追加程序，查明原因并记录处理过程。",
+    "en": "When evidence conflicts, perform more procedures, find the cause and record how it was resolved."
+   }
+  ],
+  "examTips": [
+   "比较证据可靠性时，先看来源是否独立，再看审计师是否直接取得。独立第三方直接寄来的函证，通常胜过被审计方提供的文件。",
+   "取得系统报告后，首先要做的往往是核实完整和准确，然后才抽样。",
+   "要确认控制能否得出正确结果，重新执行的证据最强。访谈主管只能知道控制据说怎样运作。",
+   "要了解流程或控制设计，选穿行测试。要证明控制全年有效，选抽样测试多笔交易。"
+  ],
+  "examTipsEn": [
+   "To compare reliability, ask first whether the source is independent and then whether the auditor obtained the evidence directly. A confirmation sent straight from a third party usually beats a document supplied by the auditee.",
+   "After receiving a system report, the first step is often to verify that it is complete and accurate. Sampling comes after that.",
+   "Reperformance gives the strongest evidence that a control produces the right result. Interviewing a manager reveals only how the control is said to work.",
+   "To understand a process or control design, choose a walk-through. To prove that a control worked all year, choose testing a sample of transactions."
+  ],
+  "mnemonic": "主管说有复核，只是线索。看到复核记录，是检查。亲手再复核一遍，是重新执行。系统名单先对总数，120 人变成 112 人就要追查。",
+  "mnemonicEn": "A supervisor who says reviews happen gives a lead. Seeing the review records is inspection. Doing the review again is reperformance. Check totals on a system list first, and ask questions when 120 people become 112."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Sufficient evidence",
+   "frontZh": "充分的证据",
+   "backZh": "数量足以支持审计结论的证据。风险越高，通常需要越多。",
+   "backEn": "Enough evidence to support the audit conclusion. Higher risk usually calls for more."
+  },
+  {
+   "frontEn": "Appropriate evidence",
+   "frontZh": "适当的证据",
+   "backZh": "与审计目标相关，而且来源和取得方式可靠的证据。",
+   "backEn": "Evidence that is relevant to the audit objective and reliable in its source and the way it was obtained."
+  },
+  {
+   "frontEn": "Reperformance",
+   "frontZh": "重新执行",
+   "backZh": "审计师独立再做一次控制，看能否得出同样的结果。",
+   "backEn": "The auditor independently carries out a control again to see whether it gives the same result."
+  },
+  {
+   "frontEn": "Walk-through",
+   "frontZh": "穿行测试",
+   "backZh": "从头到尾跟踪一笔交易，确认流程和控制设计。",
+   "backEn": "Following one transaction from start to finish to confirm the process and the design of its controls."
+  },
+  {
+   "frontEn": "Confirmation",
+   "frontZh": "函证",
+   "backZh": "审计师直接向独立第三方查询并取得答复，以核实某项事实。",
+   "backEn": "Asking an independent third party directly, and receiving its answer, to verify a fact."
+  },
+  {
+   "frontEn": "Completeness and accuracy of a report",
+   "frontZh": "报告的完整性与准确性",
+   "backZh": "报告没有漏掉应有的项目，内容也与源数据一致。用作证据前必须核实。",
+   "backEn": "The report leaves nothing out and agrees with the source data. Both must be verified before it is used as evidence."
+  },
+  {
+   "frontEn": "Hash value",
+   "frontZh": "哈希值",
+   "backZh": "按文件内容算出的固定长度字符串。前后两次结果相同，说明文件没有改动。",
+   "backEn": "A fixed-length string calculated from a file's contents. If two calculations match, the file has not changed."
+  }
+ ]
+}

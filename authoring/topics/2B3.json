@@ -1,0 +1,178 @@
+{
+ "id": "2B3",
+ "objectives": [
+  {
+   "en": "Derive IT measures from business goals",
+   "zh": "从业务目标推出 IT 指标",
+   "tip": "先定目标，再找关键条件，最后才选指标。结果有没有达到看 KGI，过程做得好不好看 KPI。",
+   "tipEn": "Set the goal, find the critical conditions, and only then choose measures. A KGI shows whether the result was achieved. A KPI shows how well the process is running."
+  },
+  {
+   "en": "Design measures that are clear and reliable",
+   "zh": "设计清楚可靠的指标",
+   "tip": "每个指标都要有公式、数据来源、所有者、目标和行动门槛。平均值达标时，还要看最差的个案。",
+   "tipEn": "Every measure needs a formula, a data source, an owner, a target and a threshold for action. When an average meets its target, look at the worst cases too."
+  },
+  {
+   "en": "Use the IT balanced scorecard and benchmarking",
+   "zh": "运用 IT 平衡计分卡和基准比较",
+   "tip": "计分卡从企业贡献、用户、运营和未来四个角度看 IT，不只看成本。和同业比较之前，先确认定义和规模相近。",
+   "tipEn": "The scorecard views IT from four angles, contribution, users, operations and the future, and not just cost. Before comparing with peers, confirm that definitions and scale are similar."
+  },
+  {
+   "en": "Evaluate performance reports and follow-up",
+   "zh": "评价绩效报告与后续行动",
+   "tip": "报告要对应读者需要作出的决定。审计师先用原始数据核对数字，再看超出门槛后有没有人行动。",
+   "tipEn": "A report should fit the decisions its readers have to make. The auditor first checks the figures against source data, then sees whether anyone acted once a threshold was crossed."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "KGI 与 KPI",
+   "en": "KGI or KPI",
+   "caseZh": "订票网站的目标是客户能顺利买到票。每月订票成功率说明目标达到没有，是 KGI。高峰前按时完成容量测试的比例说明准备工作做得好不好，是 KPI。",
+   "caseEn": "A ticketing site wants customers to be able to buy without trouble. The monthly booking success rate shows whether that goal was met, so it is a KGI. The share of capacity tests finished before peak dates shows how well preparation is going, so it is a KPI.",
+   "refs": [
+    "COBIT"
+   ]
+  },
+  {
+   "zh": "KPI 与 KRI",
+   "en": "KPI or KRI",
+   "caseZh": "本月按时安装的补丁占 96%，说明补丁流程的表现，是 KPI。已停止厂商支持的服务器由 4 台增加到 15 台，说明被入侵的可能性上升，是 KRI。",
+   "caseEn": "Installing 96% of patches on time this month describes how the patch process performed, so it is a KPI. A rise from 4 to 15 in servers no longer supported by their maker shows that a break-in is becoming more likely, so it is a KRI.",
+   "refs": [
+    "COBIT",
+    "RISK_FRAMEWORKS"
+   ]
+  },
+  {
+   "zh": "指标属于计分卡的哪个角度",
+   "en": "Which scorecard perspective a measure belongs to",
+   "caseZh": "新功能带来的收入属于企业贡献，客户满意度属于用户导向，变更失败率属于卓越运营，取得云技术认证的员工比例属于未来导向。四类都有，才看得出 IT 是否平衡发展。",
+   "caseEn": "Revenue from new features belongs to corporate contribution, customer satisfaction to user orientation, change failure rate to operational excellence and the share of staff with cloud certificates to future orientation. A balanced view needs all four.",
+   "refs": [
+    "COBIT"
+   ]
+  },
+  {
+   "zh": "基线、目标与同业基准",
+   "en": "Baseline, target or benchmark",
+   "caseZh": "去年平均 90 分钟恢复服务，这是基线。今年要求降到 45 分钟，这是目标。同业平均是 60 分钟，这是基准。今年做到 55 分钟，胜过同业，但没有达到自己的目标。",
+   "caseEn": "Service took 90 minutes on average to restore last year, which is the baseline. This year's requirement of 45 minutes is the target. The industry average of 60 minutes is the benchmark. A result of 55 minutes beats the industry but misses the company's own target.",
+   "refs": [
+    "COBIT",
+    "ITSM"
+   ]
+  },
+  {
+   "zh": "数字达标与服务良好",
+   "en": "Meeting the number or serving users well",
+   "caseZh": "报告显示平均 4 小时修复故障，符合目标。审计师重算后发现，九宗用了 1 小时，影响最大的一宗用了 31 小时。平均值没有算错，但掩盖了严重问题。",
+   "caseEn": "A report shows an average repair time of 4 hours, which meets the target. The auditor recalculates and finds nine incidents fixed in 1 hour and the most damaging one in 31 hours. The average is correct and still hides a serious problem.",
+   "refs": [
+    "ITAF1205",
+    "ITSM"
+   ]
+  },
+  {
+   "zh": "报告给谁看",
+   "en": "Who the report is for",
+   "caseZh": "董事会需要知道 IT 投资有没有带来预期价值，以及哪些重大风险需要决定。每台服务器的处理器用量应留给运营团队，放进董事会报告只会盖过重点。",
+   "caseEn": "The board needs to know whether IT investment is delivering the value expected and which major risks call for a decision. Processor use on each server is for the operations team. In a board report it only buries the main points.",
+   "refs": [
+    "COBIT",
+    "ITAF1401"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "COBIT · IT 平衡计分卡 · ITAF 1205（证据）",
+  "content": "### 从目标推出指标\n绩效监控帮助管理层判断 IT 有没有实现目标，并及早纠正偏差。指标要从目标推出来。如果因为工具里有现成数字就拿来汇报，报告再厚，也说明不了业务有没有得到帮助。\n\n以一家在线订票网站为例，目标是让客户随时能顺利买票。\n\n- **关键成功因素**（Critical Success Factor, CSF）是目标要实现必须做好的几件事，例如节假日高峰时系统不中断。\n- **关键目标指标**（Key Goal Indicator, KGI）衡量结果，事后才知道，例如每月订票成功率达到 99%。\n- **关键绩效指标**（Key Performance Indicator, KPI）衡量过程，能提早显示目标有没有希望达到，例如高峰前按时完成容量测试的比例。\n- **关键风险指标**（Key Risk Indicator, KRI）显示风险是否上升，例如已停止厂商支持的服务器数量。\n\nKGI 告诉管理层结果如何，属于滞后指标。KPI 和 KRI 较早发出信号，管理层还来得及行动。\n\n### 设计可靠的指标\n指标要先写清楚以下内容，才能开始收集数据：\n\n1. 定义和公式。例如，计算可用率时，计划内的停机算不算。\n2. 数据来源和负责人。数据最好由系统自动记录，少用人工填写。\n3. **基线**（Baseline），也就是目前的水平。\n4. 目标，以及触发行动的门槛。\n\n单个数字可能误导读者。假设本月有十宗故障，九宗各用 1 小时修复，一宗用了 31 小时。平均时间是（9 × 1 + 31）÷ 10 = 4 小时，刚好符合 4 小时的目标，但有一批客户 31 小时买不到票。报告应同时列出最长时间，或在目标时间内修复的比例，这里是 90%。\n\n指标还会改变员工的行为。只考核关闭工单的数量，员工可能没有解决问题就先关单。同时考核重新打开的比例，就能看出这种做法。\n\n### 用平衡计分卡看全貌\n只看成本和利润，看不到客户是否满意，也看不到员工有没有掌握新技术。**IT 平衡计分卡**（IT Balanced Scorecard）从四个角度衡量：\n\n| 角度 | 回答的问题 | 指标例子 |\n|---|---|---|\n| **企业贡献** | IT 给业务带来多少价值 | 新功能带来的收入 |\n| **用户导向** | 用户对服务是否满意 | 满意度、请求按时完成率 |\n| **卓越运营** | IT 流程是否稳定高效 | 上线后出问题的变更比例（变更失败率） |\n| **未来导向** | 是否为以后的需要做好准备 | 取得云技术认证的员工比例 |\n\n四个角度互相影响。员工学会自动化测试，变更失败就会减少，用户更满意，收入也随之增加。因此，设计计分卡之前要先弄清业务战略，并让业务部门参与。\n\n### 与什么比较才有意义\n结果可以和三样东西比较。与基线比较，知道有没有进步。与目标比较，知道是否满足自己的需要。与同业比较，称为**基准比较**（Benchmarking），知道自己处在什么位置，以及可以向谁学习。\n\n> 做基准比较前，先核对双方的定义、规模和业务性质。对方从系统报警开始计时，自己从客户投诉开始计时，两个恢复时间就不能直接比较。\n\n### 报告、行动与审计\n报告内容要配合读者。董事会需要看到 IT 投资的价值、重大风险和待决定的事项。IT 管理层需要看趋势和偏差。运营团队需要随时更新的明细。每一项偏差都应说明原因、行动、负责人和期限。\n\n一些工具会用人工智能（AI）自动写出报告摘要或标出异常。使用前要能从摘要追回原始数据，并由人核对重要结论。\n\n审计师通常按以下次序评价：\n\n1. 指标能不能追溯到业务目标，有没有重要目标没有指标。\n2. 从源系统直接取得数据，重新计算，并检查哪些记录被排除、由谁手工修改。\n3. 被考核的部门是否自己收集和报告数据。如果是，有没有别人独立核对。\n4. 超出门槛后，有没有上报、采取行动并确认效果。",
+  "contentEn": "### Derive measures from goals\nPerformance monitoring tells management whether IT is meeting its goals and lets it correct problems early. Measures have to come from those goals. If a figure is reported only because a tool happens to produce it, even a thick report says nothing about whether the business benefited.\n\nTake an online ticketing site whose goal is that customers can buy tickets at any time without trouble.\n\n- A **critical success factor (CSF)** is one of the few things that must go right for the goal to be met, such as no outage during holiday peaks.\n- A **key goal indicator (KGI)** measures the result and is known only afterward. One example is a monthly booking success rate of 99%.\n- A **key performance indicator (KPI)** measures the process and gives an early sign of whether the goal is within reach. One example is the share of capacity tests completed before peak dates.\n- A **key risk indicator (KRI)** shows whether risk is rising, such as the number of servers no longer supported by their maker.\n\nA KGI reports how things turned out, which makes it a lagging indicator. KPIs and KRIs signal earlier, while management still has time to act.\n\n### Design reliable measures\nBefore collecting any data, write down the following for each measure:\n\n1. The definition and formula, such as whether planned downtime counts when availability is calculated.\n2. The data source and the person responsible. Automatic system records are better than manual entry.\n3. The **baseline**, meaning the current level.\n4. The target and the threshold that triggers action.\n\nA single number can mislead. Suppose there were ten incidents this month. Nine took 1 hour each to fix and one took 31 hours. The average is (9 × 1 + 31) ÷ 10 = 4 hours, exactly on the 4-hour target, yet some customers could not buy tickets for 31 hours. The report should also give the longest time or the share fixed within the target, which here is 90%.\n\nMeasures change behavior as well. If staff are judged only on the number of tickets closed, they may close them before the problem is solved. Tracking the share of tickets reopened exposes this.\n\n### See the whole picture with a balanced scorecard\nCost and profit alone do not show whether customers are satisfied or whether staff are learning new technology. The **IT balanced scorecard** measures from four perspectives:\n\n| Perspective | Question answered | Example measure |\n|---|---|---|\n| **Corporate contribution** | How much value does IT bring to the business? | Revenue from new features |\n| **User orientation** | Are users satisfied with the service? | Satisfaction score, requests completed on time |\n| **Operational excellence** | Are IT processes stable and efficient? | Share of changes that cause problems (change failure rate) |\n| **Future orientation** | Is IT ready for later needs? | Share of staff with cloud certificates |\n\nThe perspectives influence one another. Once staff learn automated testing, fewer changes fail, users are happier and revenue grows. That is why the business strategy must be understood, and business departments involved, before the scorecard is designed.\n\n### Compare with something meaningful\nA result can be compared with three things. Comparison with the baseline shows progress. Comparison with the target shows whether your own needs are met. Comparison with peers, known as **benchmarking**, shows where you stand and whom you could learn from.\n\n> Before benchmarking, check that definitions, scale and type of business match. If the other company starts the clock at the system alarm and yours starts at the first customer complaint, the two recovery times cannot be compared directly.\n\n### Reporting, action and audit\nContent should fit the reader. The board needs to see the value of IT investment, major risks and matters awaiting a decision. IT management needs trends and deviations. Operations teams need constantly updated detail. Every deviation should come with a cause, an action, an owner and a date.\n\nSome tools use artificial intelligence (AI) to draft report summaries or flag anomalies. Before relying on them, make sure a summary can be traced back to the source data and that a person checks the important conclusions.\n\nAn auditor usually evaluates in this order:\n\n1. See whether measures trace to business goals and whether any important goal has no measure.\n2. Take data directly from the source system, recalculate, and check which records were excluded and who made manual changes.\n3. Find out whether the department being measured collects and reports its own data. If so, see whether someone else verifies it independently.\n4. Check that crossing a threshold led to escalation, action and confirmation of the effect.",
+  "keyPoints": [
+   {
+    "zh": "指标要从业务目标推出，再由关键成功因素找到该衡量什么。",
+    "en": "Measures come from business goals, with critical success factors showing what to measure."
+   },
+   {
+    "zh": "KGI 衡量结果，KPI 衡量过程，KRI 显示风险是否上升。",
+    "en": "A KGI measures the result, a KPI measures the process and a KRI shows whether risk is rising."
+   },
+   {
+    "zh": "指标没有清楚的定义和目标，就无法判断表现好坏。",
+    "en": "Without a clear definition and target, a measure cannot show whether performance is good or bad."
+   },
+   {
+    "zh": "平均值会掩盖个别严重的故障，要同时看分布或最差个案。",
+    "en": "Averages can hide a severe incident, so look at the distribution or the worst case too."
+   },
+   {
+    "zh": "IT 平衡计分卡涵盖企业贡献、用户导向、卓越运营和未来导向。",
+    "en": "The IT balanced scorecard covers corporate contribution, user orientation, operational excellence and future orientation."
+   },
+   {
+    "zh": "审计师要从源系统取数重算，并确认偏差引发了行动。",
+    "en": "Auditors recalculate from source system data and confirm that deviations led to action."
+   }
+  ],
+  "examTips": [
+   "建立 IT 平衡计分卡之前，“首先”要了解业务战略并定出目标。选指标和工具都在后面。",
+   "题目强调财务以外的衡量，或 IT 战略与业务的一致性，答案多半是平衡计分卡。",
+   "绩效报告全部达标，用户却不断投诉，先核对指标定义和数据来源，再决定要不要修改目标。",
+   "同业基准只说明相对位置。结果高于同业平均，不等于满足了本企业的需要。"
+  ],
+  "examTipsEn": [
+   "Before building an IT balanced scorecard, FIRST understand the business strategy and set goals. Choosing measures and tools comes later.",
+   "When a question stresses measures beyond finance, or alignment of IT with the business, the answer is most likely the balanced scorecard.",
+   "If every measure is on target and users still complain, check the definitions and data sources before deciding whether to change the targets.",
+   "A benchmark shows only relative position. A result above the industry average does not mean the enterprise's own needs are met."
+  ],
+  "mnemonic": "减肥时，体重降了多少是 KGI，每周运动几次是 KPI，血压一直上升是 KRI。体重每月只称一次，运动次数每周都能调整。",
+  "mnemonicEn": "On a diet, the weight you lost is the KGI, workouts per week are the KPI and climbing blood pressure is the KRI. You weigh yourself once a month, but you can adjust your workouts every week."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Critical success factor (CSF)",
+   "frontZh": "关键成功因素",
+   "backZh": "目标要实现就必须做好的少数条件或活动。",
+   "backEn": "One of the few conditions or activities that must go right for a goal to be achieved."
+  },
+  {
+   "frontEn": "Key goal indicator (KGI)",
+   "frontZh": "关键目标指标",
+   "backZh": "事后衡量目标是否达到的指标，属于滞后指标。",
+   "backEn": "A measure, known after the fact, of whether a goal was achieved. It is a lagging indicator."
+  },
+  {
+   "frontEn": "Key performance indicator (KPI)",
+   "frontZh": "关键绩效指标",
+   "backZh": "衡量流程表现的指标，用来提早判断目标能否达到。",
+   "backEn": "A measure of how well a process is performing, used to judge early whether the goal is likely to be met."
+  },
+  {
+   "frontEn": "Key risk indicator (KRI)",
+   "frontZh": "关键风险指标",
+   "backZh": "显示风险正在上升或接近容忍度的指标，用于提早预警。",
+   "backEn": "A measure showing that risk is rising or nearing tolerance, used as an early warning."
+  },
+  {
+   "frontEn": "IT balanced scorecard",
+   "frontZh": "IT 平衡计分卡",
+   "backZh": "从企业贡献、用户导向、卓越运营和未来导向四个角度衡量 IT 的工具。",
+   "backEn": "A tool that measures IT from four perspectives: corporate contribution, user orientation, operational excellence and future orientation."
+  },
+  {
+   "frontEn": "Benchmarking",
+   "frontZh": "基准比较",
+   "backZh": "用一致的定义，把自身表现与同业或最佳做法比较，找出差距。",
+   "backEn": "Comparing your own performance with peers or best practice, on consistent definitions, to find gaps."
+  },
+  {
+   "frontEn": "Baseline",
+   "frontZh": "基线",
+   "backZh": "采取改进措施之前的表现水平，用来衡量以后有没有进步。",
+   "backEn": "The level of performance before an improvement is made, used to measure later progress."
+  }
+ ]
+}

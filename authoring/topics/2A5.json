@@ -1,0 +1,180 @@
+{
+ "id": "2A5",
+ "objectives": [
+  {
+   "en": "Set the context for IT risk within enterprise risk management",
+   "zh": "在企业风险管理中确定 IT 风险的背景",
+   "tip": "风险偏好由董事会批准，说明愿意承担多少风险。容忍度是单个目标上可以接受的偏离。承受能力是企业撑得住的上限。",
+   "tipEn": "The board approves risk appetite, which states how much risk the enterprise is willing to take. Tolerance is the acceptable deviation on one objective. Capacity is the most the enterprise can survive."
+  },
+  {
+   "en": "Identify and analyze IT risk",
+   "zh": "识别和分析 IT 风险",
+   "tip": "先列出资产、威胁和漏洞，再估计可能性和影响。年度预期损失等于单次预期损失乘以年发生率。",
+   "tipEn": "List assets, threats and vulnerabilities first, then estimate likelihood and impact. Annual loss expectancy equals single loss expectancy times the annual rate of occurrence."
+  },
+  {
+   "en": "Select a risk response and evaluate residual risk",
+   "zh": "选择风险应对并评价剩余风险",
+   "tip": "控制成本应低于它减少的损失。应对之后仍高于偏好的风险，要继续处理，或由有授权的人正式接受。",
+   "tipEn": "A control should cost less than the loss it prevents. Risk that still exceeds appetite after treatment needs more treatment or formal acceptance by someone with the authority."
+  },
+  {
+   "en": "Evaluate risk monitoring and accountability",
+   "zh": "评价风险监控与责任分工",
+   "tip": "业务管理者拥有风险，风险部门提供方法并提出质疑，内部审计独立评价。审计师不替管理层选择应对。",
+   "tipEn": "Business management owns the risk, the risk function supplies methods and challenge, and internal audit gives an independent view. Auditors do not choose responses for management."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "偏好、容忍度与承受能力",
+   "en": "Appetite, tolerance and capacity",
+   "caseZh": "董事会声明不接受客户数据外泄，这是风险偏好。订单系统中断后的目标是 1 小时内恢复，最迟不超过 2 小时，这是容忍度。现金只够支撑停业 10 天，这是承受能力。",
+   "caseEn": "A board statement that customer data leaks are unacceptable expresses risk appetite. A target of restoring the order system within one hour, and never later than two, sets tolerance. Cash reserves that would last through ten days of closure mark capacity.",
+   "refs": [
+    "RISK_FRAMEWORKS",
+    "COBIT"
+   ]
+  },
+  {
+   "zh": "威胁、漏洞与影响",
+   "en": "Threat, vulnerability and impact",
+   "caseZh": "勒索软件团伙是威胁，没有打补丁的服务器是漏洞，网店停止接单是影响。公司赶不走团伙，但可以补上漏洞，也可以用备份缩短停机。",
+   "caseEn": "A ransomware gang is the threat, an unpatched server is the vulnerability and a web shop that cannot take orders is the impact. The company cannot remove the gang, but it can patch the server and shorten the outage with backups.",
+   "refs": [
+    "RISK_FRAMEWORKS",
+    "NIST_CSF"
+   ]
+  },
+  {
+   "zh": "定性分析还是定量分析",
+   "en": "Qualitative or quantitative analysis",
+   "caseZh": "新业务没有历史数据，要在一周内排出二十项风险的先后，用高、中、低评分较合适。要向财务总监证明每年 5 万元的备份费用划算，就要用金额计算。",
+   "caseEn": "With no history for a new business line and a week to rank twenty risks, high, medium and low ratings fit well. Showing the CFO that a backup service costing $50,000 a year pays for itself calls for monetary figures.",
+   "refs": [
+    "RISK_FRAMEWORKS",
+    "ITAF1201"
+   ]
+  },
+  {
+   "zh": "降低、转移、规避还是接受",
+   "en": "Mitigate, transfer, avoid or accept",
+   "caseZh": "给服务器加装防护是降低，购买网络保险是转移，停止保存银行卡号是规避。查明风险很低后由负责人签字保留，是接受。",
+   "caseEn": "Adding server protection mitigates risk, buying cyber insurance transfers it and no longer storing card numbers avoids it. Finding the risk to be low and having the owner sign off on keeping it is acceptance.",
+   "refs": [
+    "RISK_FRAMEWORKS",
+    "COBIT"
+   ]
+  },
+  {
+   "zh": "固有风险与剩余风险",
+   "en": "Inherent and residual risk",
+   "caseZh": "远程访问的固有风险评为高。登录加上手机验证码后，剩余风险降为中。公司对这类风险的偏好是低，所以现在还不能结案。",
+   "caseEn": "Remote access has a high inherent risk. Once a phone code is added to the login, residual risk drops to medium. The company's appetite for this type of risk is low, so the item cannot be closed yet.",
+   "refs": [
+    "RISK_FRAMEWORKS",
+    "ITAF1201"
+   ]
+  },
+  {
+   "zh": "谁拥有风险，谁提供支持",
+   "en": "Who owns the risk and who supports",
+   "caseZh": "订单系统的风险由电商业务主管拥有，因为该主管对收入负责，也有权动用资源。风险经理提供评分方法，IT 实施控制，审计师评价这套安排是否有效。",
+   "caseEn": "The head of e-commerce owns the risk in the order system, being answerable for the revenue and able to commit resources. The risk manager supplies the scoring method, IT implements controls and the auditor evaluates whether the arrangement works.",
+   "refs": [
+    "COBIT",
+    "ITAF1002"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "ISO 31000 · COSO ERM · COBIT · ITAF 1201（规划中的风险评估）",
+  "content": "### 从业务目标出发\n企业风险管理（Enterprise Risk Management, ERM）用同一套方法管理全公司的风险。财务、法律、供应链和 IT 的风险按相同尺度评分，管理层才能比较，并决定先处理哪一项。因此，IT 风险要用业务后果来表达。“服务器有高危漏洞”很难让业务主管作决定，“订单系统可能停一天，少收 40 万元”就可以。\n\n评分之前，要先知道企业能接受多少风险。\n\n- **风险偏好**（Risk appetite）是为实现目标愿意承担的风险，由董事会批准。例如，可以接受新功能偶尔出现短时故障，不接受客户数据外泄。\n- **风险容忍度**（Risk tolerance）是单个目标上可以接受的偏离。例如，系统中断时的目标是 1 小时内恢复，最迟不超过 2 小时。\n- **风险承受能力**（Risk capacity）是企业撑得住的上限。例如，现金只够支撑停业 10 天。偏好必须定在这个上限之内。\n\n### 识别风险\n以一家网店的订单系统为例。系统和其中的客户数据是**资产**。勒索软件团伙会锁住系统再索要赎金，是**威胁**，也就是可能造成损害的来源。厂商发布了修补程序（补丁），服务器却没有安装，这是**漏洞**，也就是可以被利用的弱点。团伙利用漏洞锁住系统，网店停止接单，这就是**影响**。企业很难消除威胁，能做的是减少漏洞和影响。\n\n识别时也要覆盖较新的来源。供应商被入侵，可能牵连本公司。人工智能（AI）模型可能给出有偏见的结果，也可能在市场变化后越来越不准。员工还可能把客户资料贴进公开的 AI 工具。\n\n识别结果记入**风险登记册**（Risk register）。每项风险都要写明情景、所有者、评分、应对措施和期限。\n\n### 分析和评价风险\n**定性分析**用高、中、低评分，速度快，但依赖判断。**定量分析**用金额表示，便于比较成本，但需要可靠的数据。定量分析常计算年度预期损失：\n\n| 项目 | 算法 | 订单系统遭勒索软件攻击 |\n|---|---|---|\n| **单次预期损失**（SLE） | 资产价值 × 受损比例 | 200 万元 × 30% = 60 万元 |\n| **年发生率**（ARO） | 预计每年发生几次 | 五年一次，即 0.2 |\n| **年度预期损失**（ALE） | SLE × ARO | 60 万元 × 0.2 = 12 万元 |\n\n离线备份平时不连接网络，攻击者锁不到它，系统可以较快恢复。假设它每年花费 5 万元，可把受损比例降到 10%。新的 ALE 是 200 万元 × 10% × 0.2 = 4 万元。每年少损失 8 万元，扣除费用还省 3 万元，这项控制划算。人身安全、法律责任和声誉很难折成金额，不能只看 ALE 作决定。\n\n### 选择应对，再看剩余风险\n没有任何控制时的风险是**固有风险**（Inherent risk）。采取应对措施后留下的是**剩余风险**（Residual risk）。应对有四种：\n\n1. **降低**：增加控制，例如安装补丁和离线备份。\n2. **转移**（也称分担）：由别人承担部分损失，例如购买网络保险。保险赔钱，但企业仍要对客户和监管机构负责。\n3. **规避**：停止产生风险的活动，例如不再保存银行卡号。\n4. **接受**：知道风险有多大，决定保留它，并作记录。\n\n应对之后，把剩余风险与风险偏好比较。仍然过高，就要继续处理，或按授权级别上报审批。\n\n> 没有处理的风险，不能自动当作已接受。接受风险需要有授权的风险所有者了解情况后作出决定，并定期重新评估。\n\n### 监控、分工与审计\n**关键风险指标**（Key Risk Indicator, KRI）用来提早发现风险上升。逾期未装的高危补丁由 5 个增加到 40 个，就是警讯。\n\n业务和 IT 管理者拥有并处理风险。风险管理部门提供方法、提出质疑并汇总结果。内部审计独立评价整套安排，不替管理层设定偏好或选择应对。这种分工称为**三线模型**（Three Lines Model）。审计师通常按以下次序检查：\n\n1. 查看风险偏好有没有经董事会批准，IT 风险有没有纳入全公司的风险汇总。\n2. 用资产清单、项目清单和事件记录核对风险登记册是否完整。\n3. 抽查评分依据，再核实应对措施确实已经落实。\n4. 检查超出偏好的剩余风险由谁批准，指标超限后有没有人行动。",
+  "contentEn": "### Start from business objectives\nEnterprise risk management (ERM) applies one method to risk across the whole company. When finance, legal, supply chain and IT risks are scored on the same scale, management can compare them and decide which to handle first. IT risk therefore has to be stated as a business consequence. \"The server has a critical vulnerability\" gives a business manager little to act on. \"The order system could be down for a day and cost $400,000 in sales\" does.\n\nBefore scoring anything, the enterprise needs to know how much risk it can accept.\n\n- **Risk appetite** is the amount of risk it is willing to take to reach its objectives, as approved by the board. It may accept an occasional brief failure in a new feature but no leak of customer data.\n- **Risk tolerance** is the acceptable deviation on a single objective. After an outage, the target might be to restore service within one hour and in no case later than two.\n- **Risk capacity** is the most the enterprise can withstand. Its cash might last through only ten days of closure. Appetite must be set within that limit.\n\n### Identify the risk\nTake the order system of a web shop. The system and its customer data are the **assets**. A ransomware gang, which locks systems and demands payment, is the **threat**, meaning a possible source of harm. A server that never received the vendor's fix, or patch, is the **vulnerability**, meaning a weakness that can be exploited. When the gang uses that weakness to lock the system and the shop stops taking orders, that is the **impact**. The enterprise can rarely remove the threat. It can reduce vulnerabilities and impact.\n\nNewer sources of risk belong in this step too. A breach at a vendor can spread to the company. An artificial intelligence (AI) model may produce biased results or grow less accurate as the market changes. Employees may paste customer data into a public AI tool.\n\nThe results go into a **risk register**. Each entry records the scenario, owner, score, response and due date.\n\n### Analyze and evaluate the risk\n**Qualitative analysis** uses ratings such as high, medium and low. It is quick but rests on judgment. **Quantitative analysis** uses money, which makes costs easy to compare but requires reliable data. A common quantitative measure is annual loss expectancy:\n\n| Item | Formula | Ransomware attack on the order system |\n|---|---|---|\n| **Single loss expectancy** (SLE) | Asset value × share of value lost | $2,000,000 × 30% = $600,000 |\n| **Annual rate of occurrence** (ARO) | Expected number of times a year | Once in five years, or 0.2 |\n| **Annual loss expectancy** (ALE) | SLE × ARO | $600,000 × 0.2 = $120,000 |\n\nOffline backups are normally disconnected from the network, so attackers cannot lock them and the system can be restored sooner. Suppose they cost $50,000 a year and cut the share of value lost to 10%. The new ALE is $2,000,000 × 10% × 0.2 = $40,000. Expected losses fall by $80,000 a year, which leaves a saving of $30,000 after the cost, so the control is worthwhile. Human safety, legal liability and reputation are hard to express in money, so ALE should never be the only basis for a decision.\n\n### Choose a response, then look at what remains\n**Inherent risk** is the risk before any controls. **Residual risk** is what remains after the response. There are four responses:\n\n1. **Mitigate:** add controls, such as patches and offline backups.\n2. **Transfer** (or share): have someone else bear part of the loss, for example through cyber insurance. The insurer pays money, but the enterprise still answers to its customers and regulators.\n3. **Avoid:** stop the activity that creates the risk, for example by no longer storing card numbers.\n4. **Accept:** understand the size of the risk, decide to keep it and record the decision.\n\nAfter the response, compare residual risk with risk appetite. If it is still too high, treat it further or escalate it for approval at the authorized level.\n\n> A risk that nobody has treated has not been accepted by default. Acceptance is an informed decision by a risk owner with the authority to make it, and it has to be reassessed periodically.\n\n### Monitoring, roles and audit\nA **key risk indicator (KRI)** gives early notice that a risk is rising. A jump in overdue critical patches from 5 to 40 is a warning.\n\nBusiness and IT managers own and treat the risk. The risk management function supplies the method, challenges the scores and consolidates the results. Internal audit evaluates the whole arrangement independently and does not set appetite or select responses for management. This division of roles is known as the **Three Lines Model**. An auditor usually works in this order:\n\n1. See whether the board approved the risk appetite and whether IT risk is included in the enterprise-wide view.\n2. Check the risk register for completeness against the asset inventory, project list and incident records.\n3. Test the basis for a sample of scores, then confirm that the responses are really in place.\n4. Check who approved residual risk above appetite and whether anyone acted when an indicator crossed its limit.",
+  "keyPoints": [
+   {
+    "zh": "IT 风险要写成业务后果，才能与其他风险放在一起比较。",
+    "en": "State IT risk as a business consequence so that it can be compared with other risks."
+   },
+   {
+    "zh": "风险偏好由董事会批准，必须定在企业的承受能力之内。",
+    "en": "The board approves risk appetite, which must stay within the enterprise's risk capacity."
+   },
+   {
+    "zh": "威胁利用漏洞造成影响。企业主要通过减少漏洞和影响来降低风险。",
+    "en": "A threat exploits a vulnerability and causes an impact. Enterprises lower risk mainly by reducing vulnerabilities and impact."
+   },
+   {
+    "zh": "SLE 等于资产价值乘以受损比例，ALE 等于 SLE 乘以 ARO。",
+    "en": "SLE is asset value times the share of value lost. ALE is SLE times ARO."
+   },
+   {
+    "zh": "应对之后的剩余风险要与风险偏好比较，超出部分由有授权的人决定。",
+    "en": "Compare residual risk with appetite after treatment. Anything above it needs a decision from someone with the authority."
+   },
+   {
+    "zh": "风险由业务所有者承担，内部审计只评价，不替管理层决定。",
+    "en": "The business owner carries the risk. Internal audit evaluates and does not decide for management."
+   }
+  ],
+  "examTips": [
+   "问谁有权接受风险，选业务或流程的所有者，以及有授权的高级管理层。安全经理和审计师都不能代为接受。",
+   "买了保险或外包，只分担了财务损失。选项若说责任也一并转移，就是错的。",
+   "制定应对措施前，先识别资产并评估风险。没有评估就直接选控制，次序错了。",
+   "比较控制是否划算，用减少的年度预期损失减去每年的控制费用。常见错误是忘记乘以年发生率。"
+  ],
+  "examTipsEn": [
+   "When asked who may accept a risk, choose the business or process owner or senior management with the authority. Neither the security manager nor the auditor can accept it for them.",
+   "Insurance and outsourcing share the financial loss. An option claiming that accountability moves as well is wrong.",
+   "Identify assets and assess the risk before planning responses. Choosing controls without an assessment gets the order wrong.",
+   "To see whether a control pays, subtract its annual cost from the reduction in ALE. A common mistake is forgetting to multiply by the annual rate of occurrence."
+  ],
+  "mnemonic": "门没锁是漏洞，小偷是威胁，丢货是影响。装锁是降低，买保险是转移，关掉这家店是规避，老板看清楚后签字保留是接受。",
+  "mnemonicEn": "The unlocked door is the vulnerability, the thief is the threat and the missing stock is the impact. A lock mitigates, insurance transfers, closing the store avoids, and an owner who understands the risk and signs for it accepts."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Risk appetite",
+   "frontZh": "风险偏好",
+   "backZh": "企业为实现目标愿意承担的风险种类和数量，由董事会批准。",
+   "backEn": "The types and amount of risk an enterprise is willing to take in pursuit of its objectives, approved by the board."
+  },
+  {
+   "frontEn": "Risk tolerance",
+   "frontZh": "风险容忍度",
+   "backZh": "围绕单个目标可以接受的偏离范围，通常用可衡量的界限表示。",
+   "backEn": "The acceptable range of deviation around a single objective, usually expressed as a measurable limit."
+  },
+  {
+   "frontEn": "Vulnerability",
+   "frontZh": "漏洞（弱点）",
+   "backZh": "资产或控制中可以被威胁利用的弱点，例如没有打补丁的服务器。",
+   "backEn": "A weakness in an asset or control that a threat can exploit, such as an unpatched server."
+  },
+  {
+   "frontEn": "Annual loss expectancy (ALE)",
+   "frontZh": "年度预期损失",
+   "backZh": "单次预期损失乘以年发生率，用来估计一项风险每年平均造成多少损失。",
+   "backEn": "Single loss expectancy times the annual rate of occurrence. It estimates the average yearly loss from a risk."
+  },
+  {
+   "frontEn": "Residual risk",
+   "frontZh": "剩余风险",
+   "backZh": "采取控制和其他应对措施后仍然存在的风险，要与风险偏好比较。",
+   "backEn": "The risk that remains after controls and other responses, to be compared with risk appetite."
+  },
+  {
+   "frontEn": "Risk register",
+   "frontZh": "风险登记册",
+   "backZh": "集中记录风险情景、所有者、评分、应对措施和期限的清单，要持续更新。",
+   "backEn": "A central record of risk scenarios, owners, scores, responses and due dates that is kept up to date."
+  },
+  {
+   "frontEn": "Risk owner",
+   "frontZh": "风险所有者",
+   "backZh": "对某项风险负责，并有权决定如何应对和动用资源的管理者。",
+   "backEn": "The manager accountable for a risk, with the authority to decide the response and commit resources."
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "id": "5B3",
+ "objectives": [
+  {
+   "en": "Choose a security test by the question it answers",
+   "zh": "按要回答的问题选择安全测试",
+   "tip": "想知道有哪些已知弱点，用漏洞扫描。想知道弱点能否被利用、后果多大，用渗透测试。想知道防守团队能否发现，用红队演练。",
+   "tipEn": "Use vulnerability scanning to list known weaknesses, penetration testing to see whether they can be exploited and with what effect, and a red team exercise to see whether defenders notice."
+  },
+  {
+   "en": "Place security tests in the development process",
+   "zh": "在开发流程中安排安全测试",
+   "tip": "静态测试看代码，动态测试看运行中的程序，组件分析看用了哪些开源组件。三者各有盲点，不能互相代替。",
+   "tipEn": "Static testing looks at code, dynamic testing at the running program, and composition analysis at open-source components. Each has blind spots, so none replaces another."
+  },
+  {
+   "en": "Control authorization, scope and safety of testing",
+   "zh": "控制测试的授权、范围与安全",
+   "tip": "没有书面授权就不能开始。范围、时间、方法、联络人和停止条件要在测试前写清楚。",
+   "tipEn": "No written authorization, no test. Scope, timing, methods, contacts and stop conditions are set down beforehand."
+  },
+  {
+   "en": "Interpret results and confirm remediation",
+   "zh": "解读测试结果并确认整改",
+   "tip": "工具报告的漏洞先核实真假，再按业务风险排序，修复后要复测。工单关闭不等于漏洞消失。",
+   "tipEn": "Verify what the tool reports, rank it by business risk and retest after the fix. A closed ticket does not mean the vulnerability is gone."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "漏洞扫描、渗透测试还是红队演练",
+   "en": "Vulnerability scan, penetration test or red team",
+   "caseZh": "每月检查 500 台服务器有没有漏装补丁，用漏洞扫描。想知道攻击者能否经会员网站拿到付款数据，用渗透测试。想知道监控团队多久才察觉入侵，用红队演练。",
+   "caseEn": "To check 500 servers for missing patches every month, scan for vulnerabilities. To learn whether an attacker could reach payment data through the member website, run a penetration test. To learn how long the monitoring team takes to notice an intruder, run a red team exercise.",
+   "refs": [
+    "NIST_CSF",
+    "ISO27001"
+   ]
+  },
+  {
+   "zh": "黑盒、灰盒还是白盒",
+   "en": "Black box, gray box or white box",
+   "caseZh": "只给测试员公司名称，是黑盒，最像外部攻击者。给一个普通会员账户，是灰盒。提供源代码和网络图，是白盒，同样的时间里检查得最彻底。",
+   "caseEn": "Giving testers only the company name is black box testing, which is closest to an outside attacker. Giving them an ordinary member account is gray box. Giving them source code and network diagrams is white box, which covers the most in the same time.",
+   "refs": [
+    "ISO27001",
+    "OWASP"
+   ]
+  },
+  {
+   "zh": "公开测试还是隐蔽测试",
+   "en": "Announced or covert testing",
+   "caseZh": "目的是找出系统漏洞，可以事先通知运维团队，减少误会。目的是检验监控和响应，就只让少数管理者知情，否则团队会提前戒备，结果失真。",
+   "caseEn": "If the aim is to find system weaknesses, tell the operations team in advance to avoid confusion. If the aim is to test monitoring and response, inform only a few managers. Otherwise the team will be on guard and the result will not be realistic.",
+   "refs": [
+    "NIST_IR",
+    "NIST_CSF"
+   ]
+  },
+  {
+   "zh": "静态测试、动态测试还是组件分析",
+   "en": "Static, dynamic or composition analysis",
+   "caseZh": "开发人员刚提交代码，要找出直接拼接数据库命令的写法，用静态测试。网站已在测试环境运行，要查登录和设置问题，用动态测试。要查用了哪个有漏洞的开源组件，用组件分析。",
+   "caseEn": "To catch database commands built by pasting in user input as soon as code is submitted, use static testing. To find login and configuration problems in a site running in the test environment, use dynamic testing. To see which open-source component has a known flaw, use composition analysis.",
+   "refs": [
+    "OWASP",
+    "SDLC"
+   ]
+  },
+  {
+   "zh": "可以开始测试还是先补授权",
+   "en": "Ready to test or authorization still missing",
+   "caseZh": "IT 主管口头同意渗透测试，系统却放在第三方托管机房。测试团队应先取得书面批准，并确认托管方的测试规定，再发出第一个扫描请求。",
+   "caseEn": "The IT manager agrees verbally to a penetration test, but the system sits in a third party’s data center. The team should first obtain written approval and confirm the provider’s testing rules, and only then send the first scan.",
+   "refs": [
+    "ISO27001",
+    "CLOUD"
+   ]
+  },
+  {
+   "zh": "工具报告、已核实还是已修复",
+   "en": "Reported, verified or fixed",
+   "caseZh": "扫描报告 40 项高危漏洞，核实后 32 项属实。整改团队关闭了全部 32 张工单，复扫仍发现 4 项。能够确认修复的只有 28 项。",
+   "caseEn": "A scan reports 40 high-severity vulnerabilities, and 32 prove to be real. The team closes all 32 tickets, but a rescan still finds 4. Only 28 can be called fixed.",
+   "refs": [
+    "ITAF1205",
+    "ITAF1402"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "NIST SP 800-115（安全测试技术指南）· ISO/IEC 27001:2022 附录 A 8.8、8.29、8.34 · OWASP",
+  "content": "### 三种测试回答三个问题\n一家网上票务公司有 500 台服务器，准备推出新的会员网站。管理层想知道系统够不够安全。先要弄清楚想问什么。\n\n| 方法 | 回答的问题 | 怎样做 | 局限 |\n|---|---|---|---|\n| **漏洞扫描**（Vulnerability Scanning） | 有哪些已知弱点 | 工具逐台检查，与漏洞库比对 | 有误报，不证明能否被利用 |\n| **渗透测试**（Penetration Testing） | 弱点能否被利用，后果多大 | 测试员获得授权后模拟攻击，把几个弱点串起来 | 只反映当时和范围内的情况 |\n| **红队演练**（Red Teaming） | 防守团队能否发现并应对 | 围绕一个目标隐蔽攻击，只有少数人知情 | 费用高，不求找齐所有漏洞 |\n\n漏洞扫描的原理并不复杂。工具先找出在线设备和开放的端口。端口是系统对外提供服务的窗口。然后识别窗口后面的软件和版本，与公开漏洞库比对。**未登录扫描**只能从外面看。**登录扫描**用专门账户进入系统，能看到实际安装的补丁，结果更准确。这个账户权限较大，密码要妥善保管。\n\n另有**配置审查**，把系统设置与安全基线比较。社会工程测试则检验员工会不会上当。\n\n### 测试软件与 AI 应用\n会员网站由公司自己开发。**DevSecOps** 把安全检查放进自动化的开发流程，缺陷越早发现，修复越便宜。\n\n| 方法 | 检查什么 | 何时做 | 容易找到 |\n|---|---|---|---|\n| **静态测试**（SAST） | 源代码，不运行程序 | 提交代码时 | 危险的写法，例如直接拼接数据库命令 |\n| **组件分析**（SCA） | 所用的开源组件 | 构建程序时 | 含已知漏洞的旧版本 |\n| **动态测试**（DAST） | 运行中的程序，从外面发送请求 | 测试环境 | 登录、会话和服务器设置问题 |\n| **模糊测试**（Fuzzing） | 运行中的程序，发送大量异常输入 | 测试环境 | 程序崩溃和内存错误 |\n\n自动工具不懂业务规则。会员把网址中的订单号 1001 改成 1002，就看到别人的订单，这类**越权访问**往往要靠人工测试找出。\n\nAI 应用要用刻意设计的提问来测试，看它会不会泄露数据或执行越权操作。同一个问题可能得到不同回答，所以要重复多次。更换模型后要重新测试。\n\n### 先授权，再测试\n渗透测试使用的手法与真正的攻击相同。没有授权，好意也可能违法，还可能弄停生产系统。开始前要签订**测试规则**（Rules of Engagement），至少写明以下内容。\n\n- **批准**：系统所有者和管理层书面同意。系统在云端或由第三方托管，还要符合对方的测试规定。\n- **范围**：可以测试和不可以触碰的系统。\n- **时间和方法**：避开业务高峰，说明能否做拒绝服务或社会工程测试。\n- **联络和停止条件**：系统出现异常时，由谁叫停。\n- **数据和报告**：取得的数据怎样保护和删除。发现严重漏洞要立即通知，不必等到正式报告。\n\n测试员事先知道多少，也要定好。**黑盒**几乎不提供资料，最像外部攻击者。**灰盒**提供普通账户。**白盒**提供源代码和网络图，检查最彻底。\n\n### 解读结果与整改\n扫描会员网站后，工具列出 40 项高危漏洞。人工核实发现 8 项是**误报**（False Positive），32 项属实。整改团队关闭了 32 张工单，复扫仍发现 4 项。真正修复的是 32 − 4 = 28 项，比例是 28 ÷ 32 = 87.5%。\n\n**漏报**（False Negative）更危险，漏洞存在，工具却没有发现。原因可能是漏洞库太旧、没有登录扫描，或系统不在范围内。没有发现漏洞，不等于系统安全。\n\n通用漏洞评分系统（CVSS）给出的是漏洞的技术严重程度。安排整改次序时，还要看系统是否对外开放、有没有人正在利用该漏洞、里面存放什么数据。\n\n### 审计师怎样检查\n1. 比较资产清单与扫描范围。500 台服务器只扫描了 460 台，覆盖率是 92%，要查清其余 40 台。\n2. 查看授权文件和测试范围，确认关键系统没有被排除。\n3. 评价测试人员的能力和独立性。开发人员检查自己的程序有用，但不能代替独立测试。\n4. 看测试是否定期进行，重大变更后有没有再测。例如 PCI DSS 要求渗透测试至少每 12 个月一次，重大变更后也要做。\n5. 抽取高危漏洞，追到整改和复测记录。暂不修复的，要有风险所有者的批准和期限。\n\n> 渗透测试报告写着“未能入侵”，只说明这次测试在约定范围和时间内没有成功，不能证明整个系统安全。",
+  "contentEn": "### Three tests for three questions\nAn online ticketing company with 500 servers is about to launch a new member website. Management wants to know whether it is secure enough. The first step is to be clear about the question.\n\n| Method | Question answered | How it works | Limits |\n|---|---|---|---|\n| **Vulnerability scanning** | Which known weaknesses exist? | A tool checks each machine against a vulnerability database | Produces false positives and does not prove that a weakness can be exploited |\n| **Penetration testing** | Can weaknesses be exploited, and with what effect? | Authorized testers simulate an attack and link several weaknesses together | Reflects only that time and scope |\n| **Red teaming** | Can the defenders notice and respond? | A covert attack on one objective, known to only a few people | Expensive and not meant to find every vulnerability |\n\nScanning works in a simple way. The tool first finds the devices that are online and their open ports, the windows through which a system offers services. It then identifies the software and version behind each window and looks them up in a public vulnerability database. An **unauthenticated scan** sees only the outside. An **authenticated scan** logs in with a dedicated account and can see which patches are actually installed, so it is more accurate. That account is powerful, and its password needs careful protection.\n\nA **configuration review** compares system settings with the security baseline. Social engineering tests show whether staff can be fooled.\n\n### Testing software and AI applications\nThe company builds the member website itself. **DevSecOps** puts security checks into the automated development process, because defects cost less to fix when found early.\n\n| Method | What it examines | When | What it finds well |\n|---|---|---|---|\n| **Static testing (SAST)** | Source code, without running it | When code is submitted | Dangerous patterns, such as pasting input into database commands |\n| **Composition analysis (SCA)** | Open-source components in use | When the program is built | Old versions with known vulnerabilities |\n| **Dynamic testing (DAST)** | The running program, by sending requests from outside | In the test environment | Login, session and server configuration problems |\n| **Fuzzing** | The running program, by sending large amounts of abnormal input | In the test environment | Crashes and memory errors |\n\nAutomated tools do not understand business rules. If a member changes order number 1001 to 1002 in the web address and sees someone else's order, access control has failed. It usually takes manual testing to find this kind of **unauthorized access**.\n\nAI applications are tested with prompts designed to make them leak data or take actions beyond their authority. The same question may get different answers, so repeat each test several times. Test again after the model is replaced.\n\n### Authorize first, then test\nA penetration test uses the same methods as a real attack. Without authorization, even well-meant testing may be illegal, and it can bring down production systems. **Rules of engagement** are signed before the start and cover at least the following.\n\n- **Approval**: written consent from the system owner and management. If the system is in the cloud or hosted by a third party, that party's testing rules apply too.\n- **Scope**: the systems that may be tested and those that must not be touched.\n- **Timing and methods**: business peaks to avoid, and whether denial-of-service or social engineering tests are allowed.\n- **Contacts and stop conditions**: who can call a halt if a system misbehaves.\n- **Data and reporting**: how captured data is protected and deleted. Serious vulnerabilities are reported at once, not held for the final report.\n\nDecide as well how much the testers will know. In **black box** testing they get almost nothing, which is closest to an outside attacker. In **gray box** testing they get an ordinary account. In **white box** testing they get source code and network diagrams, which allows the most thorough check.\n\n### Reading results and fixing problems\nAfter scanning the member website, the tool lists 40 high-severity vulnerabilities. Manual checks show that 8 are **false positives** and 32 are real. The team closes 32 tickets, but a rescan still finds 4. The number actually fixed is 32 − 4 = 28, or 28 ÷ 32 = 87.5%.\n\nA **false negative** is more dangerous, because the vulnerability exists and the tool misses it. The vulnerability database may be out of date, the scan may not have logged in, or the system may have been out of scope. Finding no vulnerabilities does not mean that the system is secure.\n\nThe Common Vulnerability Scoring System (CVSS) rates how severe a vulnerability is in technical terms. To decide what to fix first, also consider whether the system faces the internet, whether attackers are already exploiting the flaw and what data the system holds.\n\n### What the auditor checks\n1. Compare the asset inventory with the scan scope. If 460 of 500 servers were scanned, coverage is 92%, and the other 40 must be explained.\n2. Review the authorization and scope, and confirm that no critical system was left out.\n3. Assess the testers' competence and independence. Developers' checks of their own code are useful but do not replace independent testing.\n4. See whether tests are done regularly and repeated after significant changes. PCI DSS, for example, requires penetration testing at least every 12 months and after significant changes.\n5. Trace high-severity vulnerabilities to the fix and the retest. Any that remain unfixed need the risk owner's approval and a deadline.\n\n> A penetration test report that says “no intrusion achieved” means only that this test did not succeed within the agreed scope and time. It does not prove that the whole system is secure.",
+  "keyPoints": [
+   {
+    "zh": "扫描列出已知弱点，渗透测试证明能否利用，红队演练检验防守团队。",
+    "en": "Scanning lists known weaknesses, penetration testing proves whether they can be exploited, and red teaming tests the defenders."
+   },
+   {
+    "zh": "登录扫描能看到实际安装的补丁，结果比未登录扫描准确。",
+    "en": "An authenticated scan sees the patches actually installed and is more accurate than an unauthenticated one."
+   },
+   {
+    "zh": "静态测试、动态测试和组件分析各看一面，业务规则的漏洞往往靠人工发现。",
+    "en": "Static, dynamic and composition testing each see one side. Flaws in business rules usually need manual testing."
+   },
+   {
+    "zh": "渗透测试前要有书面授权和测试规则，第三方托管的系统还要符合对方规定。",
+    "en": "Written authorization and rules of engagement come before a penetration test. Systems hosted by a third party must also follow its rules."
+   },
+   {
+    "zh": "CVSS 说明技术严重程度，整改次序还要看暴露程度和业务影响。",
+    "en": "CVSS shows technical severity. The order of fixes also depends on exposure and business impact."
+   },
+   {
+    "zh": "漏洞经过复测确认，才算修复。",
+    "en": "A vulnerability counts as fixed only after a retest confirms it."
+   }
+  ],
+  "examTips": [
+   "问渗透测试开始前最重要的事，选取得管理层或系统所有者的书面授权。选工具、备份和排日程都排在其后。",
+   "题目只想定期、低成本地找出漏装的补丁，选漏洞扫描。渗透测试费用高，也不追求覆盖每台设备。",
+   "误报浪费人力，漏报留下风险。问哪种结果最令人担心，通常选漏报。",
+   "工具发现漏洞后的第一步是核实是否属实并评估影响。直接打补丁或直接上报都太早。"
+  ],
+  "examTipsEn": [
+   "The most important step before a penetration test is written authorization from management or the system owner. Choosing tools, backing up and scheduling come later.",
+   "If the need is a regular, low-cost check for missing patches, choose vulnerability scanning. A penetration test costs more and does not aim to cover every device.",
+   "False positives waste effort, while false negatives leave risk in place. When asked which is of greatest concern, false negatives are usually the answer.",
+   "Once a tool finds a vulnerability, first verify that it is real and assess the impact. Patching or escalating at once is premature."
+  ],
+  "mnemonic": "漏洞扫描像绕着大楼走一圈，记下哪些窗没关好。渗透测试是真的从那扇窗爬进去，看能走到哪里。红队演练还要看保安有没有发现。",
+  "mnemonicEn": "A vulnerability scan is like walking around a building and noting which windows are not shut. A penetration test climbs in through one of them to see how far it leads. A red team exercise also checks whether the guards notice."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Vulnerability scanning",
+   "frontZh": "漏洞扫描",
+   "backZh": "用工具识别系统的软件版本和设置，与漏洞库比对，列出已知弱点。不证明能否被利用。",
+   "backEn": "Using a tool to identify software versions and settings, compare them with a vulnerability database and list known weaknesses. It does not prove they can be exploited."
+  },
+  {
+   "frontEn": "Penetration testing",
+   "frontZh": "渗透测试",
+   "backZh": "经授权模拟攻击，证明弱点能否被利用以及后果有多大。结论限于约定的范围和时间。",
+   "backEn": "An authorized simulated attack that shows whether weaknesses can be exploited and with what effect. Its conclusions are limited to the agreed scope and time."
+  },
+  {
+   "frontEn": "Red team exercise",
+   "frontZh": "红队演练",
+   "backZh": "在少数人知情下，围绕一个目标隐蔽攻击，检验组织能否发现并应对。",
+   "backEn": "A covert attack on a chosen objective, known to only a few people, to test whether the organization can detect and respond."
+  },
+  {
+   "frontEn": "Rules of engagement",
+   "frontZh": "测试规则",
+   "backZh": "测试前签订的文件，写明批准、范围、时间、方法、联络人、停止条件和数据处理。",
+   "backEn": "A document signed before testing that sets out approval, scope, timing, methods, contacts, stop conditions and data handling."
+  },
+  {
+   "frontEn": "Authenticated scan",
+   "frontZh": "登录扫描",
+   "backZh": "用专门账户登录系统后扫描，能看到实际安装的补丁和设置，误报和漏报较少。",
+   "backEn": "A scan that logs in with a dedicated account and sees installed patches and settings, giving fewer false positives and false negatives."
+  },
+  {
+   "frontEn": "SAST and DAST",
+   "frontZh": "静态测试与动态测试",
+   "backZh": "静态测试检查源代码，不运行程序。动态测试从外面向运行中的程序发送请求。",
+   "backEn": "Static testing examines source code without running it. Dynamic testing sends requests from outside to the running program."
+  },
+  {
+   "frontEn": "False negative",
+   "frontZh": "漏报",
+   "backZh": "漏洞或攻击确实存在，工具却没有报告。它会让管理层误以为安全。",
+   "backEn": "A real vulnerability or attack that the tool fails to report. It gives management a false sense of security."
+  }
+ ]
+}

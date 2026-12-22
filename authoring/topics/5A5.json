@@ -1,0 +1,176 @@
+{
+ "id": "5A5",
+ "objectives": [
+  {
+   "en": "Identify sensitive data and the routes by which it can leave",
+   "zh": "找出敏感数据和外流渠道",
+   "tip": "先由数据所有者确定哪些数据要保护、谁可以发给谁，再选工具。没有分类，DLP 不知道该拦什么。",
+   "tipEn": "Data owners first decide what needs protection and who may send it to whom. Tools come after that. Without classification, DLP does not know what to stop."
+  },
+  {
+   "en": "Place DLP where the data can be seen",
+   "zh": "把 DLP 放在看得见数据的位置",
+   "tip": "想管 U 盘、打印和粘贴，用终端 DLP。想管公司出口的邮件和上传，用网络 DLP。想找放错地方的文件，用存储扫描。",
+   "tipEn": "Use endpoint DLP for USB drives, printing and pasting. Use network DLP for email and uploads leaving the company. Use storage scanning to find files kept in the wrong place."
+  },
+  {
+   "en": "Choose detection methods and tune the rules",
+   "zh": "选择识别方法并调校规则",
+   "tip": "数据有固定格式用模式匹配，有现成名单用精确匹配。规则放宽，误报减少，漏报增加。",
+   "tipEn": "Use pattern matching for data with a fixed format and exact matching when a reference list exists. Loosening a rule cuts false positives and raises false negatives."
+  },
+  {
+   "en": "Respond to alerts while respecting business needs and privacy",
+   "zh": "兼顾业务与隐私处理告警",
+   "tip": "新规则先监测，准确后再阻断高风险外传。监控员工要有合法依据、事先告知，并限制谁能看告警内容。",
+   "tipEn": "Run new rules in monitoring mode first and block high-risk transfers once they prove accurate. Monitoring staff requires a legal basis, prior notice and limits on who can read alert content."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "先定规则还是先装工具",
+   "en": "Rules first or tool first",
+   "caseZh": "一家公司买了 DLP，却没有说明哪些数据属于机密。IT 只好按猜测设规则，业务部门天天投诉。应先由数据所有者完成分类和允许流向，再把这些要求写成规则。",
+   "caseEn": "A company bought DLP without defining which data is confidential. IT guessed at the rules, and business units complained daily. Data owners should first classify data and define permitted flows, and those decisions should then be written into rules.",
+   "refs": [
+    "ISO27001",
+    "COBIT"
+   ]
+  },
+  {
+   "zh": "DLP 部署在哪里",
+   "en": "Where to deploy DLP",
+   "caseZh": "员工在家用公司笔记本把文件复制到 U 盘。数据没有经过公司网络，网络 DLP 看不到。只有笔记本上的终端 DLP 能提醒或阻止。",
+   "caseEn": "An employee at home copies a file from a company laptop to a USB drive. The data never crosses the company network, so network DLP sees nothing. Only endpoint DLP on the laptop can warn or stop the copy.",
+   "refs": [
+    "ISO27001",
+    "NIST_CSF"
+   ]
+  },
+  {
+   "zh": "用哪种方法识别数据",
+   "en": "How to recognize the data",
+   "caseZh": "按“连续 9 位数字”查找会员号，订单号和电话也会命中。改用真实会员号的精确匹配后，告警大幅减少。设计图没有固定格式，要用文件指纹。",
+   "caseEn": "A rule that looks for any nine digits to find member numbers also hits order numbers and phone numbers. Exact matching against real member numbers cuts the alerts sharply. Design drawings have no fixed format and need document fingerprinting.",
+   "refs": [
+    "ISO27001"
+   ]
+  },
+  {
+   "zh": "监测、提醒还是阻断",
+   "en": "Monitor, warn or block",
+   "caseZh": "DLP 上线第一天就阻断所有命中，正常的理赔文件也发不出去。较稳妥的做法是先记录一段时间，修正规则，再对大量客户资料外传实行阻断，其余先提醒员工。",
+   "caseEn": "A DLP system that blocks every match on day one also stops legitimate claim files. It is safer to record for a while, correct the rules, block bulk transfers of customer data and, at first, simply warn staff about the rest.",
+   "refs": [
+    "NIST_CSF"
+   ]
+  },
+  {
+   "zh": "怎样解读误报和漏报",
+   "en": "Reading false positives and false negatives",
+   "caseZh": "一个月有 200 宗告警，核查后只有 40 宗属实，误报占八成。告警降到零也不代表没有外传，可能是规则太松。审计师要用测试文件确认 DLP 能识别。",
+   "caseEn": "Of 200 alerts in a month, 40 prove genuine, so 80% are false positives. Zero alerts would not prove that nothing leaked, because the rules may be too loose. The auditor uses test files to confirm that DLP detects them.",
+   "refs": [
+    "ITAF1205"
+   ]
+  },
+  {
+   "zh": "监控员工到什么程度",
+   "en": "How far to monitor employees",
+   "caseZh": "信息安全部想录下全体员工的屏幕，以防资料外传。更合适的做法是先由法务和人力资源确认依据，告知员工监控的目的和范围，并只检查涉及敏感数据的外传。",
+   "caseEn": "Information security wants to record every employee's screen to prevent leaks. A better course is to have legal and human resources confirm the basis, tell employees the purpose and scope, and inspect only transfers that involve sensitive data.",
+   "refs": [
+    "PRIVACY"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "ISO/IEC 27001 附录 A（数据防泄漏）· GDPR 与 OECD 隐私原则 · ITAF 1205（证据）",
+  "content": "### 数据从哪里流出去\n**数据防泄漏**（Data Loss Prevention, DLP）识别敏感数据，并在它要离开受控范围时记录、提醒或阻止。\n\n以一家保险公司为例。理赔员想在家加班，把含有 2,000 名客户身份证号码的表格发到私人邮箱。理赔员本来就有权看这份表格，访问控制不会阻拦。DLP 检查的是数据要去哪里。\n\n数据有三种状态，每一种都有外流的可能：\n- **存储中**（At rest）：文件服务器、数据库、云盘上的文件。\n- **传输中**（In motion）：邮件、网页上传、即时通信。\n- **使用中**（In use）：复制到 U 盘、打印、粘贴到网页。\n\n外流可能出于疏忽，例如填错收件人。也可能出于故意，例如离职前复制客户名单。勒索团伙也常在加密前先把数据偷走，再威胁公开。\n\n### 先定规则，再选识别方法\nDLP 不会自行判断哪些数据重要。先由数据所有者确定分类和允许的流向，例如客户资料只可发给签了约的再保险公司。再扫描各处，查明这些数据实际放在哪里。最后把要求写成规则。\n\n| 识别方法 | 原理 | 长处与弱点 |\n|---|---|---|\n| **模式匹配** | 按格式查找，例如 16 位卡号，并验证最后一位校验码 | 上手快，误报多 |\n| **精确数据匹配** | 先把真实客户记录算成指纹（哈希值），再逐一比对 | 误报少，名单要定期更新 |\n| **文件指纹** | 认出已登记文件的全部或部分内容 | 适合合同和设计图，内容大改后认不出 |\n| **机器学习分类** | 从样本学习某类文件的特征 | 可识别没有固定格式的文件，要持续测试和调校 |\n\n### 放在哪里才看得见\n| 部署位置 | 能看到 | 看不到 |\n|---|---|---|\n| **网络** | 经过公司出口的邮件和网页流量 | 没有解密的流量，在外直接上网的电脑 |\n| **终端** | U 盘、打印、粘贴和浏览器上传 | 没有安装代理的设备 |\n| **存储扫描** | 放错位置或权限过宽的敏感文件 | 正在发生的外传 |\n| **云端** | 已接入的云应用里的共享和下载 | 员工私自使用的云应用 |\n\n网页流量大多已加密。网络 DLP 要由出口代理先解密检查，再重新加密送出。为保护隐私，员工个人的网上银行和医疗网站通常不作解密。云端部分常由**云访问安全代理**（CASB）完成，它在用户与云应用之间执行公司规则。\n\n员工把客户资料或源代码粘贴到公共的生成式 AI 工具，也属于外传。公司要先规定哪些工具可用、哪类数据不可输入，再用浏览器或终端 DLP 执行。\n\n文件必须发给外部时，可用**信息权限管理**（IRM）规定谁能打开、能否打印，并可在事后收回权限。\n\n> 有权限的人仍可用手机拍下屏幕，加密压缩的文件也可能检查不了。DLP 只能降低风险，要与最小权限、加密和员工培训一起用。\n\n### 从监测到阻断\n一开始就阻断，会把正常业务也拦下。通常先只记录，修正规则后改为提醒员工并要求填写理由，最后才阻断准确度高、后果严重的外传。例外要有业务理由、数据所有者批准和到期日。\n\n假设一个月有 500 宗告警，核查后 50 宗属实，450 宗是**误报**，占 90%。处理人员疲于应付，真正的外传反而容易漏看。放宽规则能减少误报，却会增加**漏报**，也就是有外传而没有告警。漏报不会出现在告警清单里，要用测试文件才能发现。\n\n核实是真正的外泄后，就转入事件响应流程，由法务判断要不要通知监管机构和受影响的客户。\n\n监控员工通信涉及隐私。实施前由法务确认当地法律，向员工说明目的和范围，只收集必要内容。\n\n### 审计师怎样检查\n1. 核对规则是否对应数据分类和法规要求，并查明由谁批准和修改。\n2. 列出全部外流渠道，与 DLP 实际覆盖的渠道和设备比较，找出缺口。\n3. 取得同意后，用虚构的客户资料试发邮件、上传网页、复制到 U 盘，看 DLP 有没有反应。\n4. 抽查告警：是否按时处理，结论有没有依据，严重事件有没有上报。\n5. 查看谁能阅读告警内容。告警本身含有敏感数据，也要限制访问。",
+  "contentEn": "### Where data leaves\n**Data loss prevention (DLP)** recognizes sensitive data and records, warns or stops when it is about to leave controlled territory.\n\nTake an insurance company. A claims handler wants to work at home and emails a spreadsheet with 2,000 customers' ID numbers to a personal account. The handler is entitled to see the spreadsheet, so access control does not stop the email. DLP looks at where the data is going.\n\nData exists in three states, and it can leak from each:\n- **At rest**: files on file servers, in databases and on cloud drives.\n- **In motion**: email, web uploads and instant messages.\n- **In use**: copying to a USB drive, printing or pasting into a web page.\n\nA leak may be careless, such as a mistyped recipient. It may be deliberate, such as copying a client list before resigning. Ransomware gangs also often steal data before encrypting it and then threaten to publish it.\n\n### Set the rules, then choose how to recognize data\nDLP cannot decide for itself which data matters. Data owners first set the classification and the permitted flows. Customer data, for example, may go only to a contracted reinsurer. The company then scans its systems to learn where such data is actually kept. Only then are the requirements written as rules.\n\n| Detection method | How it works | Strengths and weaknesses |\n|---|---|---|\n| **Pattern matching** | Searches for a format, such as a 16-digit card number, and verifies the final check digit | Quick to start, many false positives |\n| **Exact data matching** | Turns real customer records into fingerprints (hash values) and compares content with them | Few false positives, but the list needs regular updates |\n| **Document fingerprinting** | Recognizes all or part of a registered file | Good for contracts and drawings, but fails after heavy rewriting |\n| **Machine learning classification** | Learns the traits of a type of file from samples | Handles files with no fixed format, but needs ongoing testing and tuning |\n\n### Where DLP can see\n| Location | What it sees | What it misses |\n|---|---|---|\n| **Network** | Email and web traffic passing through the company gateway | Traffic that is not decrypted, and computers connecting directly from outside |\n| **Endpoint** | USB drives, printing, pasting and browser uploads | Devices without the agent |\n| **Storage scanning** | Sensitive files in the wrong place or with overly broad access | A transfer in progress |\n| **Cloud** | Sharing and downloads in connected cloud applications | Cloud applications staff use without approval |\n\nMost web traffic is encrypted. For network DLP to work, a gateway proxy has to decrypt the traffic, inspect it and encrypt it again before sending it on. For privacy, employees' personal banking and medical sites are normally left encrypted. Cloud coverage often comes from a **cloud access security broker (CASB)**, which applies company rules between users and cloud applications.\n\nPasting customer data or source code into a public generative AI tool is also a leak. The company should first state which tools are allowed and which data may not be entered, and then enforce that through browser or endpoint DLP.\n\nWhen a file must go outside, **information rights management (IRM)** can define who may open or print it and can withdraw access later.\n\n> A person with access can still photograph the screen, and an encrypted archive may be impossible to inspect. DLP only reduces the risk. Use it together with least privilege, encryption and staff training.\n\n### From monitoring to blocking\nBlocking from the first day stops legitimate business as well. The usual path is to record only, correct the rules, then warn staff and ask for a reason, and finally block transfers that are identified reliably and would do serious harm. Exceptions need a business reason, the data owner's approval and an expiry date.\n\nSuppose a month brings 500 alerts. Review shows that 50 are genuine and 450, or 90%, are **false positives**. Analysts become overwhelmed and may overlook a real leak. Loosening the rules reduces false positives but increases **false negatives**, which are leaks that raise no alert. False negatives never appear in the alert list, so it takes test files to find them.\n\nOnce a leak is confirmed, it moves into the incident response process, and legal decides whether regulators and affected customers must be notified.\n\nMonitoring staff communications raises privacy issues. Before starting, have legal confirm local law, tell employees the purpose and scope, and collect only what is necessary.\n\n### What the auditor checks\n1. Confirm that the rules reflect data classification and legal requirements, and find out who approves and changes them.\n2. List every route by which data can leave and compare it with the channels and devices DLP actually covers, to find gaps.\n3. With permission, use fictitious customer data to send an email, upload to a website and copy to a USB drive, and see whether DLP reacts.\n4. Sample alerts to confirm that they were handled on time, that conclusions were supported and that serious cases were escalated.\n5. See who can read alert content. The alerts themselves contain sensitive data, so access to them must be restricted too.",
+  "keyPoints": [
+   {
+    "zh": "DLP 看的是数据要去哪里，能管住本来就有权查看数据的人。",
+    "en": "DLP looks at where data is going, so it can restrain people who are entitled to view it."
+   },
+   {
+    "zh": "数据所有者先定分类和允许流向，工具只负责执行。",
+    "en": "Data owners first set classification and permitted flows. The tool only enforces them."
+   },
+   {
+    "zh": "网络 DLP 看公司出口，终端 DLP 看 U 盘、打印和粘贴，存储扫描找放错位置的文件。",
+    "en": "Network DLP watches the gateway, endpoint DLP watches USB drives, printing and pasting, and storage scanning finds misplaced files."
+   },
+   {
+    "zh": "有名单用精确匹配，有格式用模式匹配，合同和图纸用文件指纹。",
+    "en": "Use exact matching when there is a list, pattern matching when there is a format and fingerprinting for contracts and drawings."
+   },
+   {
+    "zh": "先监测、再提醒、最后阻断高风险外传，例外要批准并有到期日。",
+    "en": "Monitor first, then warn, and finally block high-risk transfers. Exceptions need approval and an expiry date."
+   },
+   {
+    "zh": "告警少不等于没有外传，要用测试文件验证有没有漏报。",
+    "en": "Few alerts do not mean no leaks. Use test files to check for false negatives."
+   }
+  ],
+  "examTips": [
+   "问实施 DLP 的第一步，答案通常是数据分类或查明敏感数据的位置和流向，购买工具和设定阻断都在后面。",
+   "看到 U 盘、剪贴板、打印或离开公司网络的笔记本，选终端 DLP。",
+   "业务部门抱怨正常邮件被拦，先调校规则和建立例外流程。直接关闭 DLP 会失去保护。",
+   "网络 DLP 检查不了加密流量时，要补上解密检查或终端 DLP。增加更多关键词没有帮助。"
+  ],
+  "examTipsEn": [
+   "If asked for the first step in implementing DLP, the answer is usually data classification or finding out where sensitive data is and how it flows. Buying a tool and setting blocks come later.",
+   "USB drives, clipboards, printing or a laptop away from the company network all point to endpoint DLP.",
+   "When business units complain that normal emails are blocked, tune the rules and set up an exception process. Turning DLP off removes the protection.",
+   "When network DLP cannot inspect encrypted traffic, add decryption or endpoint DLP. More keywords will not help."
+  ],
+  "mnemonic": "访问控制问“谁可以看”，DLP 问“看完要送到哪里”。理赔员可以看客户表格，却不能寄去私人邮箱。",
+  "mnemonicEn": "Access control asks who may look. DLP asks where it is going next. A claims handler may read the customer spreadsheet but may not send it to a personal mailbox."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Data loss prevention (DLP)",
+   "frontZh": "数据防泄漏（DLP）",
+   "backZh": "识别敏感数据，并在它要离开受控范围时记录、提醒或阻止的措施和工具。",
+   "backEn": "Measures and tools that recognize sensitive data and record, warn or block when it is about to leave controlled territory."
+  },
+  {
+   "frontEn": "Data at rest, in motion and in use",
+   "frontZh": "存储中、传输中和使用中的数据",
+   "backZh": "分别指保存在介质上的数据、正在网络上传送的数据，以及正被程序或人员处理的数据。",
+   "backEn": "Data stored on media, data moving across a network, and data being processed by a program or person."
+  },
+  {
+   "frontEn": "Exact data matching",
+   "frontZh": "精确数据匹配",
+   "backZh": "把内容与真实记录的指纹比对来识别敏感数据，误报较少。",
+   "backEn": "Recognizing sensitive data by comparing content with fingerprints of real records, which yields few false positives."
+  },
+  {
+   "frontEn": "Document fingerprinting",
+   "frontZh": "文件指纹",
+   "backZh": "先登记重要文件的特征，之后能认出它的全部或部分内容，适合没有固定格式的文件。",
+   "backEn": "Registering the characteristics of an important file so that all or part of it can be recognized later. It suits files with no fixed format."
+  },
+  {
+   "frontEn": "False positive and false negative in DLP",
+   "frontZh": "DLP 的误报与漏报",
+   "backZh": "误报是正常传送被当成外泄。漏报是真正的外泄没有触发告警，后果通常更严重。",
+   "backEn": "A false positive treats a normal transfer as a leak. A false negative is a real leak that raises no alert, and it usually does more harm."
+  },
+  {
+   "frontEn": "Cloud access security broker (CASB)",
+   "frontZh": "云访问安全代理（CASB）",
+   "backZh": "位于用户与云应用之间，发现云应用的使用情况，并执行公司的数据和访问规则。",
+   "backEn": "Sits between users and cloud applications, reveals which are in use, and enforces the company's data and access rules."
+  },
+  {
+   "frontEn": "Data discovery",
+   "frontZh": "数据发现",
+   "backZh": "扫描服务器、电脑和云端，查明敏感数据实际存放在哪里、谁能访问。",
+   "backEn": "Scanning servers, computers and cloud storage to learn where sensitive data is actually kept and who can access it."
+  }
+ ]
+}

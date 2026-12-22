@@ -2,61 +2,42 @@
 (function (root) {
   'use strict';
 
-  // id | stem zh | stem en | zh ~ en ~ reasoning (key first) | ...three alternatives
-  // IDs and storage indices are stable. Display order is randomized per attempt.
-  function parseBank(sources) {
-    const seen = new Set();
-    const items = [];
-    for (const source of sources) {
-      for (const line of source.split('\n')) {
-        if (!line.trim() || line.startsWith('#')) continue;
-        const [id, stemZh, stemEn, ...fields] = line.trim().split('|');
-        const match = /^([123][A-D]\d)-([ABCT]|S[a-h])([1-9]\d*)$/.exec(id);
-        const opts = fields.map(o => o.split('~'));
-        if (!match || seen.has(id) || !stemZh || !stemEn || opts.length !== 4 ||
-            opts.some(o => o.length !== 3 || o.some(v => !v.trim()))) {
-          throw new Error('题目格式错误 ' + id);
-        }
-        seen.add(id);
-        const [, topicId, code] = match;
-        const extra = code[0] === 'S';
-        // Avoid revealing the key in the unshuffled notebook.
-        const answer = (Number(match[3]) + topicId.charCodeAt(1) + Number(topicId[2]) + code.charCodeAt(0) + (extra?code.charCodeAt(1):0)) % 4;
-        const explanationZh = opts[0][2];
-        opts.unshift(...opts.splice(4 - answer));
-        items.push({
-          id, topicId, stemZh, stemEn, answer, explanationZh,
-          ...(extra ? {objectiveId:topicId+code[1],supplement:true,difficulty:2} : {form:code}),
-          options: opts.map(([zh, en]) => ({ zh, en })),
-          whyWrongZh: opts.map(o => o[2]),
-        });
-      }
-    }
-    return items;
-  }
+  // One exam covers all five domains. Part 0 stands for the whole exam, and
+  // parts 1 to 5 are the domains. Modules are the A and B halves of a domain.
+  const PACE=96, LANGUAGE_LIMIT=2400;
+  const inPart=(q,part)=>!part||q.part===part;
 
   // Hamilton apportionment minimizes the rounding error for a fixed length.
+  // Official weights exist for domains only, so each domain gets its share
+  // first and then divides it between its two modules.
+  function share(rows, size) {
+    const all=rows.reduce((n,r)=>n+r.weight,0);
+    const out=rows.map(r=>({...r,n:Math.floor(r.weight*size/all),rest:r.weight*size%all}));
+    const left=size-out.reduce((n,r)=>n+r.n,0);
+    out.slice().sort((a,b)=>b.rest-a.rest).slice(0,left).forEach(r=>r.n++);
+    return out;
+  }
   function quotas(part, size) {
-    const rows = part.sections.map(s => ({
-      id: s.id, n: Math.floor(s.weight * size / 100), rest: s.weight * size % 100
-    }));
-    const left = size - rows.reduce((sum, r) => sum + r.n, 0);
-    rows.slice().sort((a, b) => b.rest - a.rest).slice(0, left).forEach(r => r.n++);
-    return rows;
+    const domains=[...new Set(part.sections.map(s=>s.part))].map(k=>{
+      const list=part.sections.filter(s=>s.part===k);
+      return {list,weight:list.reduce((n,s)=>n+s.weight,0)};
+    });
+    return share(domains,size).flatMap(d=>share(d.list.map(s=>({id:s.id,part:s.part,weight:s.weight})),d.n))
+      .map(({id,part,n})=>({id,part,n}));
   }
 
   const forms = ['A','B','C'];
-  const modeName = { A: '模拟卷 A', B: '模拟卷 B', C: '模拟卷 C', T: '考点诊断', quick: '50 题练习', sprint:'限时短测', archive:'旧版计时记录' };
+  const modeName = { A: '模拟卷 A', B: '模拟卷 B', C: '模拟卷 C', T: '考点诊断', quick: '50 题练习', sprint:'限时短测' };
   const isPractice = mode => mode === 'quick' || mode === 'sprint';
   function paperSize(part,mode) {
     if (mode === 'T') return part.topicIds.length;
     if (mode === 'sprint') return 25;
-    if (mode === 'quick') return Math.round(part.questions*.4);
+    if (mode === 'quick') return 50;
     return part.questions;
   }
   function paper(C, part, mode) {
     const p = C.PART_MAP[part];
-    if (!p || mode==='archive' || !Object.hasOwn(modeName,mode)) throw new Error('无此试卷');
+    if (!p || !Object.hasOwn(modeName,mode)) throw new Error('无此试卷');
     const full = forms.includes(mode);
     const size = paperSize(p,mode);
     const ids = [];
@@ -81,11 +62,11 @@
         }
       }
     } else {
-      for (const q of C.QUESTIONS) if (q.part === part && q.form === mode) ids.push(q.id);
+      for (const q of C.QUESTIONS) if (inPart(q,part) && q.form === mode) ids.push(q.id);
     }
     if (ids.length !== size || new Set(ids).size !== size) throw new Error('试卷题数异常，请联网刷新题库');
     const fresh = ids.filter(id => !C.state.exposed[id] && !C.state.qStats[id]?.attempts);
-    const totalSec = Math.round(size * 60 * p.minutes / p.questions);
+    const totalSec = size * PACE;
     return { part, mode, full, size, totalSec, fresh, qids: C.shuffle(ids) };
   }
 
@@ -155,7 +136,7 @@
       last=elapsed;
       const n=done.size;
       if(n%step===0 || n===log.length){
-        rows.push({n,elapsed,split:elapsed-previous,delta:elapsed-n*72});
+        rows.push({n,elapsed,split:elapsed-previous,delta:elapsed-n*PACE});
         previous=elapsed;
       }
     }
@@ -174,7 +155,7 @@
       if (r.mode!=='sprint' || !Object.hasOwn(rows,r.language) || r.part!==part ||
           r.total!==25 || r.freshTotal!==25 || !r.detail || r.unanswered!==0 ||
           !Number.isInteger(r.doubts) || r.doubts<0 || r.doubts>r.correct ||
-          !Number.isInteger(r.secSpent) || r.secSpent<0 || r.secSpent>1800) continue;
+          !Number.isInteger(r.secSpent) || r.secSpent<0 || r.secSpent>LANGUAGE_LIMIT) continue;
       if(rows[r.language].length<3) rows[r.language].push(r);
     }
     return Object.entries(rows).map(([lang,sessions])=>{
@@ -220,7 +201,7 @@
     const rows=[];
     for(const id of new Set(topicIds)) {
       const t=C.TOPIC_MAP[id];
-      if(!t || t.part!==part) continue;
+      if(!t || !inPart(t,part)) continue;
       const unused=t.questionIds.filter(qid=>!C.state.qStats[qid]?.attempts);
       const missing=t.objectiveIds.filter(key=>!C.OBJECTIVES[key].base.some(qid=>C.state.qStats[qid]?.attempts));
       const needed=Math.max(missing.length,Math.min(foundationTarget,t.questionIds.length)-(t.questionIds.length-unused.length));
@@ -275,29 +256,35 @@
   }
 
   // Count additional confident correct answers needed, allowing one answer
-  // to contribute to both the section and overall targets. Skips are a
+  // to contribute to both the domain and overall targets. Skips are a
   // separate condition since filling a blank need not improve the score.
+  // The floor applies to a domain, as on the official score report. A module
+  // alone holds too few questions for a stable percentage.
   function targets(p,r) {
     if (!r || !forms.includes(r.mode) || r.part!==p.part || r.total!==p.questions ||
         !Number.isInteger(r.doubts) || r.doubts<0 || r.doubts>r.correct ||
         !Number.isInteger(r.unanswered) || r.unanswered<0 || r.unanswered>r.total-r.correct) return null;
-    const bySection={}, confident=r.correct-r.doubts;
-    let floorGap=0, sum=0;
-    for (const {id,n} of quotas(p,p.questions)){
+    const byDomain={}, confident=r.correct-r.doubts;
+    let sum=0;
+    for (const {id,part,n} of quotas(p,p.questions)){
       const a=r.bySection?.[id];
       if(a?.total!==n || !Number.isInteger(a.correct) || !Number.isInteger(a.uncertain) ||
           a.uncertain<0 || a.uncertain>a.correct || a.correct>n)return null;
-      const right=a.correct-a.uncertain;
-      const target=Math.ceil(7*n/10), gap=Math.max(0,target-right);
-      bySection[id]={right,total:n,target,gap};
-      sum+=right;
-      floorGap+=gap;
+      const d=byDomain[part]||={right:0,total:0,sections:[]};
+      d.right+=a.correct-a.uncertain;d.total+=n;d.sections.push(id);
+      sum+=a.correct-a.uncertain;
     }
     if(sum!==confident)return null;
+    let floorGap=0;
+    for(const d of Object.values(byDomain)){
+      d.target=Math.ceil(7*d.total/10);
+      d.gap=Math.max(0,d.target-d.right);
+      floorGap+=d.gap;
+    }
     const overall=Math.ceil(4*r.total/5);
     const overallGap=Math.max(0,overall-confident);
     const gap=Math.max(floorGap,overallGap);
-    return {bySection,overall,confident,overallGap,floorGap,gap,met:!gap && !r.unanswered && r.freshTotal===r.total};
+    return {byDomain,overall,confident,overallGap,floorGap,gap,met:!gap && !r.unanswered && r.freshTotal===r.total};
   }
   const reached=(p,r)=>!!targets(p,r)?.met;
 
@@ -306,7 +293,7 @@
   function history(records, limit=Infinity) {
     const keep = new Map(), first = new Map();
     for(const r of Array.isArray(records) ? records : []) {
-      if(!r || typeof r.id!=='string' || !r.id || ![1,2,3].includes(r.part) ||
+      if(!r || typeof r.id!=='string' || !r.id || r.part!==0 ||
         !Number.isInteger(r.total) || r.total<=0 || !Number.isInteger(r.correct) ||
         r.correct<0 || r.correct>r.total) continue;
       if(!keep.has(r.id) || (!keep.get(r.id).detail && r.detail)) keep.set(r.id,r);
@@ -317,7 +304,7 @@
     return rows.filter(r=>!r.detail || retained++ < limit || first.get(r.part+r.mode)===r.id);
   }
 
-  const api = { parseBank, quotas, forms, modeName, paperSize, isPractice, paper, shuffled, display, isOrder, remaining, summarize,
+  const api = { PACE, inPart, quotas, forms, modeName, paperSize, isPractice, paper, shuffled, display, isOrder, remaining, summarize,
     foundationTarget, transferTarget, priorities, assignments, lessonSet, drill, targets, reached, history,
     paceRows, languageLabel, languageTrials };
   if (typeof module !== 'undefined') module.exports = api;

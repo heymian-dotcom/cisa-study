@@ -1,0 +1,177 @@
+{
+ "id": "4A2",
+ "objectives": [
+  {
+   "en": "Test whether the asset inventory is accurate and complete",
+   "zh": "核实资产清单是否真实、完整",
+   "tip": "从清单抽样去找实物，查的是登记的资产是否存在。从现场或网络抽样回查清单，查的是有没有漏记。",
+   "tipEn": "Going from the inventory to the physical item tests whether recorded assets exist. Going from the floor or the network back to the inventory tests whether anything was left out."
+  },
+  {
+   "en": "Manage assets and responsibility through the life cycle",
+   "zh": "按生命周期管理资产和责任",
+   "tip": "每项资产从申请到处置都要有所有者。所有者决定用途、权限和退役，保管者按要求维护。",
+   "tipEn": "Every asset needs an owner from request to disposal. The owner decides on use, access and retirement. The custodian maintains it as instructed."
+  },
+  {
+   "en": "Evaluate software license compliance and use",
+   "zh": "评价软件许可的合规与使用",
+   "tip": "先看合同按什么计算，再比较已购许可与实际数量。不足有法律和罚款风险，闲置是浪费。",
+   "tipEn": "Check how the contract counts licenses, then compare the number purchased with actual use. A shortfall creates legal and penalty risk. Idle licenses waste money."
+  },
+  {
+   "en": "Handle end-of-support assets and disposal",
+   "zh": "处理停止支持的资产和设备处置",
+   "tip": "停止支持后没有安全更新，要更换，或隔离后由业务负责人接受剩余风险。处置前按数据敏感程度选择清理方法，并保留逐台证明。",
+   "tipEn": "After support ends there are no security updates, so replace the asset, or isolate it and have the business owner accept the residual risk. Before disposal, choose a sanitization method that fits the sensitivity of the data and keep proof for each device."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "从清单查实物还是从实物查清单",
+   "en": "Inventory to asset or asset to inventory",
+   "caseZh": "从清单抽 40 台电脑，有 3 台找不到，说明登记的资产未必存在。从办公室抽 40 台电脑，有 5 台没有登记，说明清单不完整。",
+   "caseEn": "Of 40 computers picked from the inventory, 3 cannot be found, so recorded assets may not exist. Of 40 computers picked in the office, 5 are not recorded, so the inventory is incomplete.",
+   "refs": [
+    "ITAF1205",
+    "ISO27001"
+   ]
+  },
+  {
+   "zh": "资产清单还是配置库",
+   "en": "Asset inventory or configuration database",
+   "caseZh": "想知道一台服务器归谁所有、何时停止支持、花了多少钱，查资产清单。想知道停掉它会影响哪些系统，查配置管理数据库。",
+   "caseEn": "To learn who owns a server, when support ends and what it cost, use the asset inventory. To learn which systems would be affected by shutting it down, use the configuration management database.",
+   "refs": [
+    "ITSM",
+    "COBIT"
+   ]
+  },
+  {
+   "zh": "人工盘点还是自动发现",
+   "en": "Physical count or automated discovery",
+   "caseZh": "盘点人员能确认电脑在哪里、由谁使用，却看不到云上的虚拟机。网络扫描能发现正在联网的设备，却找不到锁在柜子里的备用电脑。两种方法各有盲点，要配合使用。",
+   "caseEn": "A person counting equipment can confirm where a computer is and who uses it but cannot see virtual machines in the cloud. A network scan finds connected devices but misses spare laptops locked in a cabinet. Each has blind spots, so use both.",
+   "refs": [
+    "ITAF1205",
+    "NIST_CSF"
+   ]
+  },
+  {
+   "zh": "许可不足还是许可闲置",
+   "en": "License shortfall or idle licenses",
+   "caseZh": "已购 500 个许可，安装 540 份，短缺 40 个，有法律风险。另一软件已购 300 个，只有 180 人使用，没有违规，却在浪费费用。",
+   "caseEn": "With 500 licenses purchased and 540 copies installed, the shortfall is 40 and there is legal risk. For another product, 300 licenses were bought and 180 people use it. That breaks no terms but wastes money.",
+   "refs": [
+    "COBIT"
+   ]
+  },
+  {
+   "zh": "折旧完还是停止支持",
+   "en": "Fully depreciated or out of support",
+   "caseZh": "一批交换机账面已折旧完，厂商仍提供安全更新，可以继续使用。另一批只用了三年，厂商已停止支持，应先处理后一批。",
+   "caseEn": "One batch of switches is fully depreciated, but the vendor still issues security updates, so they can stay in use. Another batch is only three years old and no longer supported. Deal with the second batch first.",
+   "refs": [
+    "RISK_FRAMEWORKS"
+   ]
+  },
+  {
+   "zh": "删除、清除、净化还是销毁",
+   "en": "Delete, clear, purge or destroy",
+   "caseZh": "同一部门内转用的电脑，经过覆盖清除即可。要捐给学校的电脑离开机构控制，应做净化。硬盘已损坏、无法写入，又存有病历，应销毁。",
+   "caseEn": "A computer passed on within the same department can be cleared by overwriting. One donated to a school leaves the organization’s control and should be purged. A failed drive that can no longer be written to and holds patient records should be destroyed.",
+   "refs": [
+    "SANITIZE"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "COBIT 2019 BAI09（资产管理）· ISO/IEC 27001:2022 附录 A 5.9、7.14 · NIST SP 800-88 Rev. 2",
+  "content": "### 先知道有什么\n某医院集团有一台旧服务器没有登记，因此没有人给它打补丁。勒索软件（Ransomware）从这里进入，再扩散到挂号系统。清单漏掉一台，后面的补丁、备份和监控都会漏掉它。**IT 资产管理**（IT asset management, ITAM）要能说清楚有哪些硬件、软件、云资源和数据载体，在哪里，由谁负责，处于什么阶段。\n\n清单通常记录编号、型号或版本、位置、用途、数据的敏感程度、停止支持的日期，以及两种责任人：\n\n- **所有者**（Owner）：对资产负责，决定谁能用、何时退役，通常来自业务部门。\n- **保管者**（Custodian）：按所有者的要求日常维护，例如 IT 部门负责安装补丁。\n\n### 资产的一生\n| 阶段 | 控制 | 审计师看什么 |\n|---|---|---|\n| 申请与采购 | 先查有没有闲置资产，再按权限批准 | 有没有绕过采购自行购买 |\n| 接收与登记 | 核对订单，贴标签，登记后才交付使用 | 到货数量与新增记录是否一致 |\n| 使用与变动 | 转移、借出和维修都更新记录，遗失立即报告并远程擦除 | 离职人员的设备是否收回 |\n| 停止支持前 | 提前安排更换和预算 | 还有多少资产得不到安全更新 |\n| 退役与处置 | 清理介质，取得证明，注销记录 | 证明上的序列号与设备是否相符 |\n\n会计上折旧完的设备仍可使用。厂商**停止支持**（End of support, EOS）后不再提供安全更新，风险才明显上升。暂时换不了的，应隔离网络、加强监控，由业务负责人书面接受剩余风险，并定下更换日期。\n\n### 清单要从两头查\n从清单抽样去找实物，可以发现虚列或遗失的资产，这是查**存在性**（Existence）。从办公室或网络上抽样，再回查清单，可以发现漏记的资产，这是查**完整性**（Completeness）。\n\n人工盘点看不到云资源和网上订阅的软件。所以还要用网络扫描、终端管理工具、云账户账单、员工统一登录的记录和费用报销交叉核对。自动工具也有盲点，关机或没有联网的设备就扫描不到。云上的虚拟机几分钟就能建好，应规定建立时必须写明所有者和用途。\n\n> 资产清单关心所有权、成本和生命周期。**配置管理数据库**（CMDB）关心组件的版本和相互关系，例如挂号系统依赖哪台数据库服务器。两者可以共用数据，用途不同。\n\n### 软件许可怎样核对\n医院买了 500 个办公软件许可，扫描发现装了 540 份，其中 70 份连续九十天没有打开。\n\n1. 先读合同，确认按安装数、用户数、处理器核心数，还是同时使用人数计算。若按同时使用人数，装了 540 份也未必超额。\n2. 合同若按安装数计算，短缺是 540 - 500 = 40 个。\n3. 卸载 70 份闲置软件后，剩下 470 份，不但合规，还余 30 个许可。\n\n开源软件通常不收费，仍有许可条款，也会有漏洞。**软件物料清单**（Software bill of materials, SBOM）列出一个产品包含哪些组件和版本。某个组件出现漏洞时，可以很快查出哪些系统受影响。AI 模型和训练数据也应登记来源、版本、所有者和允许的用途。\n\n### 处置前清理介质\n删除文件或快速格式化多半只去掉索引，内容仍可能恢复。可靠地除去介质上的数据，叫**介质清理**（Media sanitization）。NIST SP 800-88 把方法分为三级：\n\n- **清除**（Clear）：用覆盖等方法处理，能防住普通恢复工具，适合在机构内部转用。\n- **净化**（Purge）：用更强的方法处理，在实验室里也难以恢复，适合离开机构控制的设备。加密擦除是其中一种，数据一直加密存放，处置时销毁密钥，内容就读不出来。\n- **销毁**（Destroy）：粉碎或熔化，介质不能再用，适合高度敏感的数据，或已经损坏而无法写入的介质。\n\n固态硬盘会把数据分散写到备用区域，普通覆盖可能有遗漏。消磁靠强磁场抹掉数据，对它无效。应使用设备自带的清理命令或加密擦除。复印机和租用设备里也可能有硬盘，归还前同样要处理。委托外部公司时，要核对交接记录和逐台的处置证明，并抽查处理结果。",
+  "contentEn": "### Know what you have\nA hospital group had an old server that was never recorded, so no one patched it. Ransomware got in through that server and spread to the patient registration system. When one machine is missing from the inventory, patching, backup and monitoring all miss it too. **IT asset management (ITAM)** makes it possible to say which hardware, software, cloud resources and data media exist, where they are, who is responsible for them and what stage they have reached.\n\nAn inventory usually records an asset number, model or version, location, purpose, data sensitivity and end-of-support date, along with two responsible parties:\n\n- **Owner**: The owner is accountable for the asset and decides who may use it and when it is retired. This is usually someone in the business.\n- **Custodian**: The custodian looks after the asset day to day as the owner requires. For example, IT installs the patches.\n\n### The life of an asset\n| Stage | Control | What the auditor looks at |\n|---|---|---|\n| Request and purchase | Check for idle assets first, then approve within authority limits | Did anyone buy outside the purchasing process? |\n| Receipt and recording | Match to the order, tag, and record before handing over | Do new records match the quantity delivered? |\n| Use and movement | Update records for transfers, loans and repairs. Report losses at once and wipe the device remotely | Was equipment returned by people who left? |\n| Before support ends | Plan replacement and budget early | How many assets no longer get security updates? |\n| Retirement and disposal | Sanitize data, obtain proof and close the record | Do serial numbers on the proof match the devices? |\n\nEquipment that is fully depreciated in the books can still be used. Risk rises sharply when the vendor reaches **end of support (EOS)** and stops issuing security updates. An asset that cannot be replaced yet should be isolated on the network and monitored more closely, and the business owner should accept the residual risk in writing and set a replacement date.\n\n### Check the inventory from both ends\nPicking items from the inventory and looking for them reveals assets that are missing or never existed. This tests **existence**. Picking items in the office or on the network and looking them up in the inventory reveals assets that were never recorded. This tests **completeness**.\n\nA physical count cannot see cloud resources or software subscribed to online. Cross-check with network scans, endpoint management tools, cloud bills, single sign-on records and expense claims. Automated tools have blind spots too. They miss devices that are switched off or not connected. A cloud virtual machine can be created in minutes, so require the owner and purpose to be entered when it is created.\n\n> The asset inventory is about ownership, cost and life cycle. The **configuration management database (CMDB)** is about component versions and relationships, such as which database server the registration system depends on. They can share data but serve different purposes.\n\n### How to check software licenses\nThe hospital bought 500 licenses for an office product. A scan finds 540 copies installed, and 70 of them have not been opened for 90 days.\n\n1. Read the contract first to see whether it counts installations, users, processor cores or simultaneous users. If it counts simultaneous users, 540 installations may be within the limit.\n2. If it counts installations, the shortfall is 540 - 500 = 40.\n3. After the 70 idle copies are removed, 470 remain. The hospital is compliant and has 30 licenses to spare.\n\nOpen source software is usually free of charge, but it still has license terms and can have vulnerabilities. A **software bill of materials (SBOM)** lists the components and versions inside a product. When a component turns out to be vulnerable, the SBOM quickly shows which systems are affected. AI models and training data should also be recorded, with their source, version, owner and permitted uses.\n\n### Sanitize media before disposal\nDeleting files or doing a quick format mostly removes only the index, and the content may still be recoverable. Removing data from media reliably is called **media sanitization**. NIST SP 800-88 groups the methods into three levels:\n\n- **Clear**: Overwriting and similar methods defeat ordinary recovery tools. This suits reuse inside the organization.\n- **Purge**: Stronger methods make recovery infeasible even in a laboratory. This suits devices leaving the organization’s control. One example is cryptographic erase. The data was encrypted all along, and destroying the key makes it unreadable.\n- **Destroy**: Shredding or melting leaves the media unusable. This suits highly sensitive data and media too damaged to be overwritten.\n\nSolid-state drives spread data into spare areas, so ordinary overwriting may miss some of it. Degaussing relies on a strong magnetic field and does not work on them. Use the drive’s built-in sanitize command or cryptographic erase. Copiers and leased equipment may contain drives too and need the same treatment before they are returned. When an outside company does the work, check the handover records and the proof of disposal for each device, and test a sample of the results.",
+  "keyPoints": [
+   {
+    "zh": "清单不完整，补丁、备份和监控都会有遗漏，所以盘清资产是安全工作的起点。",
+    "en": "If the inventory is incomplete, patching, backup and monitoring will have gaps, so security starts with knowing the assets."
+   },
+   {
+    "zh": "从清单到实物查存在性，从实物到清单查完整性。",
+    "en": "Inventory to asset tests existence. Asset to inventory tests completeness."
+   },
+   {
+    "zh": "所有者对资产作决定，保管者负责日常维护。",
+    "en": "Owners make decisions about assets. Custodians maintain them day to day."
+   },
+   {
+    "zh": "核对许可前先读合同，弄清楚按什么计算。",
+    "en": "Before checking licenses, read the contract to learn what it counts."
+   },
+   {
+    "zh": "停止支持的风险来自没有安全更新，与账面是否折旧完无关。",
+    "en": "The risk at end of support comes from missing security updates, not from whether the asset is fully depreciated."
+   },
+   {
+    "zh": "删除和快速格式化不能可靠地除去数据。离开机构控制的设备要净化或销毁。",
+    "en": "Deleting files and quick formatting do not remove data reliably. Purge or destroy media that leave the organization’s control."
+   }
+  ],
+  "examTips": [
+   "题目问怎样发现没有登记的设备，选从网络或现场出发的方法，例如网络扫描。从清单抽样永远找不到漏记的资产。",
+   "发现使用停止支持的系统，先看有没有风险评估、补偿控制和更换计划，再下结论。",
+   "发现安装数超过许可数，先核对合同条款和实际使用，再报告。马上要求全部卸载或立即补购都太早。",
+   "处置设备的最大风险是残留的敏感数据，审计师最看重清理方法和逐台证明，其次才是残值。"
+  ],
+  "examTipsEn": [
+   "If asked how to find unrecorded devices, start from the network or the floor, for example with a network scan. Sampling from the inventory never finds what was left out.",
+   "When an unsupported system is still in use, look for a risk assessment, compensating controls and a replacement plan before reaching a conclusion.",
+   "If installations exceed licenses, verify the contract terms and actual use before reporting. Demanding removal of every copy or an immediate purchase is premature.",
+   "The greatest risk in disposal is sensitive data left behind. The sanitization method and proof for each device matter more than resale value."
+  ],
+  "mnemonic": "拿着清单找电脑，找的是“丢了的”。看见电脑翻清单，找的是“漏记的”。",
+  "mnemonicEn": "Walk from the list to the computers to find what is lost. Walk from the computers to the list to find what was never recorded."
+ },
+ "flashcards": [
+  {
+   "frontEn": "IT asset management (ITAM)",
+   "frontZh": "IT 资产管理",
+   "backZh": "从申请到处置，持续掌握 IT 资产的数量、位置、责任人、成本和状态。",
+   "backEn": "Keeping track of IT assets from request to disposal, including quantity, location, responsibility, cost and status."
+  },
+  {
+   "frontEn": "Asset owner",
+   "frontZh": "资产所有者",
+   "backZh": "对资产负责的人，决定用途、访问权限、保护要求和退役时间。",
+   "backEn": "The person accountable for an asset, who decides its use, access, protection requirements and retirement."
+  },
+  {
+   "frontEn": "Completeness test of an inventory",
+   "frontZh": "清单完整性测试",
+   "backZh": "从现场、网络或采购记录中选取资产，再回查清单，找出没有登记的项目。",
+   "backEn": "Selecting assets from the floor, the network or purchase records and tracing them to the inventory to find unrecorded items."
+  },
+  {
+   "frontEn": "End of support (EOS)",
+   "frontZh": "停止支持",
+   "backZh": "厂商不再提供安全更新和技术支持的状态。此后发现的漏洞通常不再修补。",
+   "backEn": "The point after which a vendor no longer provides security updates or technical support. Vulnerabilities found later usually stay unpatched."
+  },
+  {
+   "frontEn": "Software bill of materials (SBOM)",
+   "frontZh": "软件物料清单",
+   "backZh": "列出软件包含的组件和版本，便于查找受漏洞影响的系统。",
+   "backEn": "A list of the components and versions in a piece of software, used to find systems affected by a vulnerability."
+  },
+  {
+   "frontEn": "Purge",
+   "frontZh": "净化",
+   "backZh": "用加密擦除等方法处理介质，在实验室里也难以恢复数据，介质本身可能仍能使用。",
+   "backEn": "Treating media with methods such as cryptographic erase so that recovery is infeasible even in a laboratory. The media may still be usable."
+  },
+  {
+   "frontEn": "Concurrent-user license",
+   "frontZh": "同时使用许可",
+   "backZh": "按同一时间使用软件的最多人数计算的许可。安装数可以多于许可数。",
+   "backEn": "A license based on the maximum number of people using the software at the same time. Installations may exceed the number of licenses."
+  }
+ ]
+}

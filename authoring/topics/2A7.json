@@ -1,0 +1,180 @@
+{
+ "id": "2A7",
+ "objectives": [
+  {
+   "en": "Assign accountability for data",
+   "zh": "明确数据的责任角色",
+   "tip": "所有者是业务管理者，决定级别和谁可以访问。保管者通常是 IT，负责把这些决定落实到系统。",
+   "tipEn": "The owner is a business manager who decides the classification and who may have access. The custodian, usually IT, carries out those decisions in the systems."
+  },
+  {
+   "en": "Classify data by business impact",
+   "zh": "按业务影响给数据分类",
+   "tip": "级别看泄露、被改或不能使用会造成多大损害，不看文件大小、存放位置或购置成本。",
+   "tipEn": "Classify by the harm that disclosure, alteration or loss of access would cause, not by file size, storage location or purchase cost."
+  },
+  {
+   "en": "Apply handling, retention and disposal rules",
+   "zh": "按级别安排处理、保留和销毁",
+   "tip": "级别决定怎样保护，保留期决定存多久。遇到诉讼或调查，要先暂停销毁，再看保留期。",
+   "tipEn": "Classification decides how data is protected, and the retention period decides how long it is kept. A lawsuit or investigation suspends disposal whatever the schedule says."
+  },
+  {
+   "en": "Evaluate data quality and lineage",
+   "zh": "评价数据质量与来源",
+   "tip": "数据错误要在产生的地方改正。只改报表，下个月还会再错。来源和加工过程说不清的数据，不宜用来作重要决定。",
+   "tipEn": "Correct data errors where they arise. Fixing only the report means the error returns next month. Data whose source and processing cannot be explained is a poor basis for important decisions."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "所有者与保管者",
+   "en": "Owner or custodian",
+   "caseZh": "医务部主任决定病历属于高度机密，并批准哪些岗位可以查看。数据库管理员按批准结果设置权限和备份。管理员有技术能力开放访问，但无权自行决定。",
+   "caseEn": "The medical director classifies patient records as restricted and approves which roles may view them. The database administrator sets permissions and backups accordingly. The administrator is able to open access but has no authority to decide on it.",
+   "refs": [
+    "COBIT",
+    "ISO27001"
+   ]
+  },
+  {
+   "zh": "数据治理与数据管理",
+   "en": "Data governance or data management",
+   "caseZh": "委员会规定“在院病人”的统一定义，并指定谁来裁决争议，属于治理。技术人员按这个定义修改查询程序，每晚更新数据，属于管理。",
+   "caseEn": "A committee that sets one definition of an inpatient and names who settles disputes is governing. Technical staff who change queries to match the definition and refresh the data each night are managing.",
+   "refs": [
+    "COBIT",
+    "ITAF1008"
+   ]
+  },
+  {
+   "zh": "级别按什么来定",
+   "en": "What classification is based on",
+   "caseZh": "一套影像文件占用几十万元的存储设备，内容是公开的宣传片。一张小表格几乎不占空间，却列着病人的基因检测结果。后者泄露的伤害大得多，级别应更高。",
+   "caseEn": "A set of video files fills costly storage, but the content is published promotional footage. A tiny spreadsheet lists patients' genetic test results. Disclosure of the spreadsheet would do far more harm, so it gets the higher level.",
+   "refs": [
+    "ISO27001",
+    "PRIVACY"
+   ]
+  },
+  {
+   "zh": "级别什么时候要重新评定",
+   "en": "When to reassess a classification",
+   "caseZh": "一条预约时间单独看影响不大，全院一年的预约汇总起来，就能推断许多人的病情。年度财务结果在公布前是机密，公布后就可以降为公开。",
+   "caseEn": "A single appointment time reveals little. A year of appointments for the whole hospital lets someone infer many patients' conditions. Annual results are confidential before release and can be reclassified as public afterward.",
+   "refs": [
+    "ISO27001",
+    "COBIT"
+   ]
+  },
+  {
+   "zh": "到期销毁还是继续保留",
+   "en": "Dispose or retain",
+   "caseZh": "一批病历的保留期上月届满，按制度应当销毁。法务部通知其中 40 份涉及医疗诉讼，这 40 份要停止销毁并妥善保存，其余照常处理。",
+   "caseEn": "The retention period for a batch of patient records ended last month, so policy calls for disposal. Legal advises that 40 of them relate to a malpractice suit. Those 40 are put on hold and preserved while the rest are disposed of as planned.",
+   "refs": [
+    "SANITIZE",
+    "PRIVACY"
+   ]
+  },
+  {
+   "zh": "质量问题在源头改还是在报表改",
+   "en": "Fix quality at the source or in the report",
+   "caseZh": "每月报表都有几十个病人的出生日期是错的，分析员逐条改正后再上报。问题出在挂号界面不校验日期，应在那里加上校验，再清理原有错误。",
+   "caseEn": "Every month dozens of patients appear in a report with wrong birth dates, and an analyst corrects them by hand. The registration screen does not validate dates. Add the check there, then clean up the existing errors.",
+   "refs": [
+    "COBIT",
+    "ITAF1205"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "COBIT · ISO/IEC 27001 · NIST SP 800-88 · ITAF 1205（证据）",
+  "content": "### 先定规则和责任人\n**数据治理**（Data governance）决定谁对数据负责、按什么规则使用、怎样监督。**数据管理**（Data management）按这些规则做日常工作，例如建库、备份和清理错误。以一家医院为例，门诊部和财务部对“在院病人”的定义不同，报表数字就对不上。技术人员可以修改程序，但用哪个定义，要由治理机制决定。\n\n常见的角色有四个：\n\n| 角色 | 负责什么 | 医院的例子 |\n|---|---|---|\n| **数据所有者**（Data owner） | 决定级别、批准访问、确定保留期 | 医务部主任对病历负责 |\n| **数据管家**（Data steward） | 维护数据定义和质量规则 | 病案室主管统一诊断编码 |\n| **数据保管者**（Data custodian） | 落实存储、备份和权限设置 | 数据库管理员 |\n| **数据用户**（Data user） | 按规定使用，发现异常就报告 | 护士和收费员 |\n\n所有者必须是业务管理者，因为只有业务部门清楚数据泄露或出错会造成什么损害。\n\n### 按业务影响分类\n**数据分类**（Data classification，也称数据分级）把有限的保护资源用在最重要的数据上。先建立数据清单，弄清有哪些数据、存在哪里。再由所有者评估三种情况的影响：数据被泄露、被篡改、需要时用不了。最后定级别、加标签，并落实控制。\n\n| 级别 | 泄露的后果 | 医院的例子 | 处理要求 |\n|---|---|---|---|\n| **公开** | 几乎没有 | 门诊时间 | 发布前核对内容 |\n| **内部** | 轻微 | 员工值班表 | 只限员工查看 |\n| **机密** | 财务或法律损失 | 药品采购合同 | 按需要授权，传输加密 |\n| **高度机密** | 严重伤害病人或医院 | 病历 | 全程加密，记录每次访问 |\n\n级别太多，员工分不清，标签就会乱贴。全部定为最高级别也不行，控制成本上升，员工还会想办法绕开。\n\n级别会随情况改变。很多低级别数据汇总后，可能透露敏感信息，级别要提高。信息正式公布后，级别可以降低。副本、报表和备份的内容相同，要按同一级别保护。\n\n> 病历一旦贴进公开的人工智能（AI）工具，就离开了医院的控制范围。政策要写明哪些级别的数据可以输入哪些工具。\n\n### 决定保留多久，怎样销毁\n保留期由所有者根据法律、合同和业务需要确定。留得太短，可能违法或拿不出证据。留得太久，会增加成本和泄露时的损失。发生诉讼或调查时，要发出**法律保全**（Legal hold）通知，相关数据即使到期也暂停销毁。\n\n普通删除只是让系统不再显示文件，内容仍留在磁盘上，直到被新数据覆盖。因此，介质要按数据级别选择处理方法：\n\n- **清除**（Clear）用新数据覆盖旧数据，可以挡住一般的恢复工具，适合在内部继续使用的介质。\n- **净化**（Purge）使实验室手段也难以恢复。加密擦除是其中一种，它销毁解密所需的密钥，使加密数据无法读取。前提是数据一直加密，而且所有密钥副本都已销毁。\n- **物理销毁**（Destroy）粉碎或熔毁介质，以后不能再用。\n\n云端副本和备份也在范围之内。委托服务商销毁时，要取得销毁证明并抽查。\n\n### 保证数据可信\n数据质量通常从准确、完整、及时和一致几方面衡量。发现错误时，要追到产生错误的环节去改正。只在报表上手工修改，下个月同样的错误还会出现。\n\n**元数据**（Metadata）说明一项数据的含义、格式和所有者。**数据血缘**（Data lineage）记录数据从哪里来、经过哪些加工、流到哪些报表。报表数字有疑问时，沿着血缘可以逐步查回源头。\n\nAI 模型同样依赖数据。训练数据若缺少老年病人，模型对这类病人的判断就可能不准。因此要记录训练数据的来源、使用授权、版本和已知缺陷。\n\n### 审计师怎样检查\n1. 确认数据清单完整，关键数据都有具名的业务所有者。\n2. 抽查定级理由，看是否按影响评定，情况改变后有没有重评。\n3. 把级别与实际控制对照，包括测试环境、报表和云端副本。\n4. 抽查到期数据的销毁记录，并确认法律保全的数据没有被删。",
+  "contentEn": "### Set the rules and the accountable people first\n**Data governance** decides who is accountable for data, what rules apply and how compliance is overseen. **Data management** does the daily work under those rules, such as building databases, backing them up and cleaning errors. In a hospital, if the outpatient and finance departments define \"inpatient\" differently, their reports will not agree. Technical staff can change a program, but choosing the definition is a governance decision.\n\nFour roles are common:\n\n| Role | Responsible for | Example in a hospital |\n|---|---|---|\n| **Data owner** | Classification, access approval and retention period | The medical director is accountable for patient records |\n| **Data steward** | Data definitions and quality rules | The head of medical records standardizes diagnosis codes |\n| **Data custodian** | Storage, backup and permission settings | The database administrator |\n| **Data user** | Using data as the rules allow and reporting anything unusual | Nurses and billing clerks |\n\nThe owner must be a business manager, because only the business knows what harm a leak or an error would cause.\n\n### Classify by business impact\n**Data classification** directs limited protection resources to the data that matters most. Start with an inventory of what data exists and where it is kept. The owner then assesses the impact of three events: the data is disclosed, it is altered, or it is unavailable when needed. The last step is to assign a level, label the data and apply the controls.\n\n| Level | Effect of disclosure | Example in a hospital | Handling |\n|---|---|---|---|\n| **Public** | Almost none | Clinic hours | Check content before release |\n| **Internal** | Minor | Staff duty roster | Employees only |\n| **Confidential** | Financial or legal loss | Drug purchasing contracts | Need-to-know access, encrypted transfer |\n| **Restricted** | Serious harm to patients or the hospital | Patient records | Encrypted throughout, every access logged |\n\nWith too many levels, staff cannot tell them apart and labels become unreliable. Putting everything at the top level fails as well. Control costs rise and people look for ways around the rules.\n\nClassification changes with circumstances. A large collection of low-level data may reveal something sensitive and need a higher level. Information that has been officially published can move to a lower one. Copies, reports and backups hold the same content and need the same protection.\n\n> Once a patient record is pasted into a public artificial intelligence (AI) tool, it has left the hospital's control. Policy should state which levels of data may be entered into which tools.\n\n### Decide how long to keep data and how to dispose of it\nThe owner sets retention periods from legal, contractual and business needs. Keeping data for too short a time may break the law or leave the organization without evidence. Keeping it too long adds cost and makes a breach worse. When a lawsuit or investigation arises, a **legal hold** suspends disposal of the relevant data, even if its retention period has ended.\n\nOrdinary deletion only stops the system from showing the file. The content stays on the disk until new data overwrites it. The method for handling media therefore depends on the classification of the data:\n\n- **Clear** overwrites old data with new data. It defeats ordinary recovery tools and suits media that will be reused internally.\n- **Purge** makes recovery impractical even with laboratory techniques. Cryptographic erase is one such method. It destroys the key needed for decryption, so the encrypted data can no longer be read. It works only if the data was always encrypted and every copy of the key is destroyed.\n- **Destroy** shreds or melts the media so that it can never be used again.\n\nCloud copies and backups are in scope too. When a vendor handles disposal, obtain a certificate of destruction and test a sample.\n\n### Make data trustworthy\nData quality is usually judged by accuracy, completeness, timeliness and consistency. When an error turns up, trace it to the step that produced it and correct it there. If someone only edits the report by hand, the same error returns next month.\n\n**Metadata** describes what a data item means, its format and its owner. **Data lineage** records where data came from, how it was processed and which reports it feeds. When a figure in a report is in doubt, lineage lets you follow it back to the source step by step.\n\nAI models depend on data in the same way. If older patients are missing from the training data, the model may judge them poorly. Keep a record of where training data came from, permission to use it, its version and its known gaps.\n\n### What an auditor checks\n1. Confirm that the data inventory is complete and that critical data has a named business owner.\n2. Test the reasons for a sample of classifications: whether they rest on impact and were reassessed when circumstances changed.\n3. Compare classification with the controls actually in place, including test environments, reports and cloud copies.\n4. Test disposal records for expired data and confirm that data under legal hold was not deleted.",
+  "keyPoints": [
+   {
+    "zh": "数据所有者是业务管理者，决定级别、访问和保留期。IT 是保管者，负责落实。",
+    "en": "The data owner is a business manager who decides classification, access and retention. IT is the custodian and carries out those decisions."
+   },
+   {
+    "zh": "级别取决于泄露、篡改和不可用造成的影响。",
+    "en": "Classification depends on the impact of disclosure, alteration and unavailability."
+   },
+   {
+    "zh": "先有完整的数据清单，才能分类和落实保护。",
+    "en": "A complete data inventory comes before classification and protection."
+   },
+   {
+    "zh": "数据汇总后级别可能提高，公布后可能降低，副本与原件同级。",
+    "en": "Aggregation may raise a classification and publication may lower it. Copies carry the same level as the original."
+   },
+   {
+    "zh": "法律保全优先于保留期，相关数据到期也不能销毁。",
+    "en": "A legal hold overrides the retention schedule. Relevant data must not be destroyed even after its period ends."
+   },
+   {
+    "zh": "普通删除不会抹去内容，介质要按级别清除、净化或物理销毁。",
+    "en": "Ordinary deletion does not remove the content. Clear, purge or destroy media according to classification."
+   }
+  ],
+  "examTips": [
+   "问谁负责给数据分类或批准访问，选数据所有者。数据库管理员、安全经理和审计师都是干扰项。",
+   "问实施数据分类的“第一步”，选建立数据清单并确定所有者。贴标签和加密都在后面。",
+   "题目问数据分类的主要好处，答案通常是让保护力度与数据的价值和敏感程度相称，避免保护过度或不足。",
+   "含敏感数据的硬盘要离开企业时，重新格式化不够。要按级别净化或物理销毁，并保留记录。"
+  ],
+  "examTipsEn": [
+   "When asked who classifies data or approves access, choose the data owner. The database administrator, security manager and auditor are distractors.",
+   "The FIRST step in a classification program is to inventory the data and identify its owners. Labeling and encryption come later.",
+   "The main benefit of classification is usually protection in proportion to the value and sensitivity of the data, neither too much nor too little.",
+   "Reformatting is not enough when a drive with sensitive data leaves the organization. Purge or destroy it according to classification and keep the record."
+  ],
+  "mnemonic": "病历的事，医务部主任说了算，管理员负责上锁。锁的等级看丢了会伤害谁，不看柜子值多少钱。官司没有了结，到期的档案也不能进碎纸机。",
+  "mnemonicEn": "The medical director decides about patient records, and the administrator turns the lock. The grade of lock depends on who gets hurt by a leak, not on the price of the cabinet. While a lawsuit is open, even expired files stay out of the shredder."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Data owner",
+   "frontZh": "数据所有者",
+   "backZh": "对某类数据负责的业务管理者，决定级别、批准访问并确定保留期。",
+   "backEn": "The business manager accountable for a set of data, who sets its classification, approves access and determines retention."
+  },
+  {
+   "frontEn": "Data custodian",
+   "frontZh": "数据保管者",
+   "backZh": "按所有者的决定存储、备份和保护数据的一方，通常是 IT 部门。",
+   "backEn": "The party, usually IT, that stores, backs up and protects data according to the owner's decisions."
+  },
+  {
+   "frontEn": "Data classification",
+   "frontZh": "数据分类（数据分级）",
+   "backZh": "按泄露、篡改或不可用的影响给数据划定级别，以便采用相称的控制。",
+   "backEn": "Assigning levels to data by the impact of disclosure, alteration or unavailability so that controls are proportionate."
+  },
+  {
+   "frontEn": "Data lineage",
+   "frontZh": "数据血缘",
+   "backZh": "数据从来源到使用的完整路径，包括中间的转换和加工。",
+   "backEn": "The full path of data from source to use, including the transformations along the way."
+  },
+  {
+   "frontEn": "Legal hold",
+   "frontZh": "法律保全",
+   "backZh": "因诉讼或调查而暂停销毁相关数据的通知，优先于正常的保留期。",
+   "backEn": "An instruction to suspend disposal of relevant data because of a lawsuit or investigation. It overrides the normal retention schedule."
+  },
+  {
+   "frontEn": "Cryptographic erase",
+   "frontZh": "加密擦除",
+   "backZh": "销毁加密密钥，使存储介质上的加密数据无法读取。所有密钥副本都要销毁。",
+   "backEn": "Destroying encryption keys so that encrypted data on the media cannot be read. Every copy of the key must be destroyed."
+  },
+  {
+   "frontEn": "Metadata",
+   "frontZh": "元数据",
+   "backZh": "描述数据的数据，例如字段含义、格式、来源、所有者和级别。",
+   "backEn": "Data that describes data, such as the meaning, format, source, owner and classification of a field."
+  }
+ ]
+}

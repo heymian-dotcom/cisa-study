@@ -1,0 +1,184 @@
+{
+ "id": "5A8",
+ "objectives": [
+  {
+   "en": "Assign security responsibility by service model",
+   "zh": "按服务模式划分安全责任",
+   "tip": "由 IaaS 到 PaaS 再到 SaaS，服务商管得越来越多。数据、账户和权限在三种模式下都由客户负责。",
+   "tipEn": "Moving from IaaS to PaaS to SaaS, the provider manages more and more. Data, accounts and access rights remain the customer's responsibility in all three."
+  },
+  {
+   "en": "Identify the risks of virtual machines and containers",
+   "zh": "识别虚拟机与容器的风险",
+   "tip": "管理程序失守，上面的虚拟机全部受影响。容器共用操作系统内核，隔离比虚拟机弱，不宜把敏感度相差很大的应用放在同一主机。",
+   "tipEn": "If the hypervisor falls, every virtual machine on it is exposed. Containers share the operating system kernel and are isolated less strongly, so applications of very different sensitivity should not share a host."
+  },
+  {
+   "en": "Evaluate cloud configuration controls",
+   "zh": "评价云端配置控制",
+   "tip": "云端数据外泄常由客户自己的设置造成。上线前用规则拦住错误配置，上线后用工具持续比对。",
+   "tipEn": "Cloud data leaks often come from the customer's own settings. Block bad configurations with rules before deployment, and compare continuously with a tool afterward."
+  },
+  {
+   "en": "Obtain and read assurance about a cloud provider",
+   "zh": "取得并解读对云服务商的保证",
+   "tip": "不能进机房时，看独立审计报告。先核对范围和期间，再看例外，最后确认客户自己要做的控制有没有做到。",
+   "tipEn": "When you cannot enter the data center, use independent audit reports. Check scope and period first, then exceptions, and finally whether the controls assigned to the customer are in place."
+  },
+  {
+   "en": "Plan for data location and exit",
+   "zh": "处理数据位置与退出安排",
+   "tip": "签约前就要写明数据存放地区、返还格式、删除证明和退出期限。用了以后才谈，客户已经没有多少议价能力。",
+   "tipEn": "Settle storage regions, return format, proof of deletion and the exit period before signing. Once the service is in use, the customer has little bargaining power left."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "客户负责还是服务商负责",
+   "en": "Customer's job or provider's job",
+   "caseZh": "诊所在 IaaS 上租用虚拟机，操作系统半年没打补丁而被入侵，责任在诊所。改用 PaaS 数据库后，操作系统由服务商打补丁，但谁能查询病人资料仍由诊所决定。",
+   "caseEn": "A clinic rents virtual machines on IaaS and is breached after six months without operating system patches. That was the clinic's responsibility. With a PaaS database, the provider patches the operating system, but the clinic still decides who can query patient data.",
+   "refs": [
+    "CLOUD"
+   ]
+  },
+  {
+   "zh": "用虚拟机还是容器隔离",
+   "en": "Isolation by virtual machine or container",
+   "caseZh": "同一台主机上有十个容器，其中一个来自外部开发商。它若利用内核漏洞逃出，会影响其余九个。处理病历的应用应放在独立的虚拟机或主机上。",
+   "caseEn": "Ten containers run on one host, and one comes from an outside developer. If it escapes through a kernel flaw, it can affect the other nine. The application that handles medical records should run on a separate virtual machine or host.",
+   "refs": [
+    "CLOUD",
+    "ISO27001"
+   ]
+  },
+  {
+   "zh": "公有云、私有云还是混合云",
+   "en": "Public, private or hybrid cloud",
+   "caseZh": "医院的预约网站在流感季节访问量会增加几倍，适合公有云，用多少付多少。法规要求放在本院控制环境的基因数据可留在私有云，两边连接后就是混合云。",
+   "caseEn": "A hospital's appointment site sees traffic multiply in flu season, so a public cloud with pay-as-you-go pricing fits. Genetic data that regulations require to stay in an environment the hospital controls can remain in a private cloud. Connecting the two makes a hybrid cloud.",
+   "refs": [
+    "CLOUD"
+   ]
+  },
+  {
+   "zh": "部署前拦住还是运行中发现",
+   "en": "Block before deployment or detect in operation",
+   "caseZh": "开发人员提交的模板会建立一个公开的存储空间。自动检查在部署前退回模板，属于预防。若有人直接在控制台把存储改成公开，就要靠运行中的配置监测来发现。",
+   "caseEn": "A developer submits a template that would create public storage. An automated check that rejects it before deployment is preventive. If someone makes storage public directly in the console, monitoring of the running configuration has to detect it.",
+   "refs": [
+    "CLOUD",
+    "SDLC"
+   ]
+  },
+  {
+   "zh": "服务商的报告能证明什么",
+   "en": "What a provider's report proves",
+   "caseZh": "服务商给出 SOC 2 Type 1 报告，只说明控制在某一天设计合适。要依赖控制在全年有效运行，需要 Type 2 报告，并确认所用的地区和服务都在范围内。",
+   "caseEn": "A SOC 2 Type 1 report shows only that controls were suitably designed on a given date. To rely on controls operating effectively through the year, obtain a Type 2 report and confirm that the regions and services in use are within its scope.",
+   "refs": [
+    "SOC_REPORTS",
+    "ITAF1206"
+   ]
+  },
+  {
+   "zh": "退出时数据怎样处理",
+   "en": "What happens to the data at exit",
+   "caseZh": "公司打算更换云端人事系统，才发现服务商只能导出不能重新导入的 PDF 文件，也不承诺何时删除数据。这些条件应在签约前谈妥，并定期测试导出。",
+   "caseEn": "A company decides to replace its cloud HR system and discovers that the provider can export only PDF files that cannot be imported elsewhere and gives no deadline for deleting data. These terms should be agreed before signing, and exports should be tested regularly.",
+   "refs": [
+    "CLOUD",
+    "PRIVACY"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "NIST SP 800-145（云计算定义）· 责任共担模型 · CSA 云控制矩阵 · ITAF 1206（利用其他专家的工作）",
+  "content": "### 虚拟化怎样运作\n一台实体服务器可以同时运行多台**虚拟机**（Virtual machine, VM）。**虚拟机管理程序**（Hypervisor）把处理器、内存和磁盘分给各台虚拟机，并把彼此隔开。每台虚拟机有自己的操作系统。**裸机型**（Type 1）管理程序直接装在硬件上，用于数据中心。**托管型**（Type 2）装在普通操作系统上，多一层可被攻击的系统，所以多用于个人电脑和测试。\n\n**容器**（Container）更轻。它只打包应用和所需组件，与同一主机上的其他容器共用操作系统内核，启动快，但隔离较弱。\n\n主要风险如下：\n- **管理程序失守**：攻击者可控制上面的全部虚拟机。管理界面要放在独立网段，限制管理员并启用多因素认证。从虚拟机内突破隔离叫**虚拟机逃逸**，要靠及时打补丁防范。\n- **虚拟机蔓延**：虚拟机很容易建立，没有登记的往往没人打补丁，也没人关闭。\n- **快照与镜像**：快照可能含有内存里的密码和客户资料。恢复旧快照，会把后来打的补丁一起退掉。\n- **容器镜像**：来源不明的镜像可能带有漏洞或恶意程序。应只用批准的镜像库，上线前扫描，并避免以最高权限运行。\n\n### 云服务与责任划分\n**云计算**按需要提供资源，可快速增减，并按用量计费。以一家医疗集团的预约系统为例，同一个系统可用三种方式上云。\n\n| 由谁负责 | IaaS 基础设施即服务 | PaaS 平台即服务 | SaaS 软件即服务 |\n|---|---|---|---|\n| **数据、账户、权限与自选设置** | 客户 | 客户 | 客户 |\n| **应用程序** | 客户 | 客户 | 服务商 |\n| **操作系统与补丁** | 客户 | 服务商 | 服务商 |\n| **机房、硬件与虚拟化** | 服务商 | 服务商 | 服务商 |\n\n**无服务器**（Serverless）服务由服务商管理运行环境，客户仍负责自己的代码和权限。\n\n> 工作可以交给服务商做，对病人资料的最终责任仍在医疗集团。云端 AI 服务也一样，客户要确认输入的数据会不会被用来训练模型。\n\n按使用对象分，**公有云**由众多客户共用，**私有云**只供一个机构使用，**社区云**由要求相近的几个机构共用，**混合云**把两种或以上连接起来。公有云里许多客户共用同一批设备，这叫**多租户**（Multitenancy），彼此靠逻辑隔离分开。敏感数据可再用客户自己掌管的密钥加密，减少其他租户或服务商人员读到的可能。\n\n### 配置错误\n云端外泄常见的原因是客户设置不当：存储空间设为公开，角色权限过大，日志没有开启，访问密钥写在代码里。管理控制台尤其重要，因为服务器、网络和备份都由它控制。管理账户没有多因素认证而被盗，攻击者可以一次删除全部系统和备份。\n\n云资源常用**基础设施即代码**（Infrastructure as Code, IaC）建立，也就是把配置写成文件，由程序自动部署。一处错误会复制到所有环境，好处是部署前可以自动检查。\n- **部署前预防**：扫描配置文件，并用策略规则禁止建立公开存储。\n- **运行中发现**：**云安全态势管理**（CSPM）持续比较实际配置与基线，找出被人手改动的地方。\n\n### 怎样取得对服务商的保证\n客户通常不能进机房检查，要看独立报告，例如 SOC 2 报告、ISO/IEC 27001 证书和 CSA STAR 登记。读 SOC 2 报告时依次看：\n1. **范围**：所用的服务和地区有没有包括在内。\n2. **类型与期间**：Type 1 只说明某一天的设计，Type 2 说明一段时间的运行效果。报告期间与审计期之间的空档要补充证据。\n3. **例外**：测试发现了什么，对本机构有什么影响。\n4. **用户实体补充控制**（CUEC）：报告假定客户会做的事，例如及时停用离职账户。客户没做，服务商的控制也不足以保护数据。\n5. **分包服务商**：服务商所用的下层供应商有没有被排除在报告之外。\n\n合同还要写明审计权、事件通知期限、数据存放地区、分包商、数据返还格式和删除证明。否则客户会被**锁定**，想换服务商也搬不走。\n\n### 审计师怎样检查\n1. 取得云账户、服务和虚拟机清单，用账单核对有没有未登记的项目。\n2. 取得责任划分表，确认客户负责的每一项都有负责人。\n3. 导出实际配置，检查公开存储、管理员权限、多因素认证、加密和日志。\n4. 审阅服务商报告，并测试本机构应做的补充控制。\n5. 查看退出计划，确认做过数据导出测试。",
+  "contentEn": "### How virtualization works\nOne physical server can run many **virtual machines (VMs)** at the same time. A **hypervisor** shares out the processor, memory and disk among them and keeps them apart. Each VM has its own operating system. A **bare-metal (Type 1)** hypervisor is installed directly on the hardware and is used in data centers. A **hosted (Type 2)** hypervisor is installed on an ordinary operating system. That adds another layer that can be attacked, so it is used mostly on personal computers and for testing.\n\nA **container** is lighter. It packages only an application and the components it needs, and it shares the operating system kernel with other containers on the same host. It starts quickly, but its isolation is weaker.\n\nThe main risks are these:\n- **Hypervisor compromise**: an attacker could control every VM on it. Put the management interface on a separate segment, limit administrators and require multifactor authentication. Breaking out from inside a VM is called **VM escape**, and prompt patching is the main defense.\n- **VM sprawl**: VMs are easy to create, and unregistered ones often go unpatched and are never shut down.\n- **Snapshots and images**: a snapshot may hold passwords and customer data from memory. Restoring an old snapshot also undoes patches installed since.\n- **Container images**: an image from an unknown source may carry vulnerabilities or malware. Use only approved registries, scan images before release and avoid running containers with the highest privileges.\n\n### Cloud services and who is responsible\n**Cloud computing** supplies resources on demand, scales them quickly and charges by usage. Take a healthcare group's appointment system. The same system can move to the cloud in three ways.\n\n| Who is responsible | IaaS (infrastructure as a service) | PaaS (platform as a service) | SaaS (software as a service) |\n|---|---|---|---|\n| **Data, accounts, access rights and optional settings** | Customer | Customer | Customer |\n| **Application** | Customer | Customer | Provider |\n| **Operating system and patches** | Customer | Provider | Provider |\n| **Facilities, hardware and virtualization** | Provider | Provider | Provider |\n\nWith **serverless** services the provider manages the runtime environment, and the customer is still responsible for its own code and access rights.\n\n> The provider can do the work, but final accountability for patient data stays with the healthcare group. The same is true of cloud AI services, where the customer must confirm whether the data entered will be used to train models.\n\nClouds also differ by who uses them. A **public cloud** serves many customers, a **private cloud** serves one organization, a **community cloud** serves several organizations with similar requirements, and a **hybrid cloud** connects two or more of these. In a public cloud many customers share the same equipment. This is called **multitenancy**, and logical isolation keeps them apart. Encrypting sensitive data with keys the customer controls further reduces the chance that another tenant or the provider's staff can read it.\n\n### Misconfiguration\nA common cause of cloud leaks is poor customer settings: storage left public, overly powerful roles, logging turned off and access keys written into code. The management console matters especially, because it controls servers, networks and backups. If an administrator account without multifactor authentication is stolen, the attacker can delete every system and backup at once.\n\nCloud resources are often created with **infrastructure as code (IaC)**, which means the configuration is written in files and a program deploys it automatically. One mistake is copied to every environment, but the files can also be checked automatically before deployment.\n- **Prevent before deployment**: scan the configuration files, and use policy rules to forbid public storage.\n- **Detect in operation**: **cloud security posture management (CSPM)** continuously compares the actual configuration with the baseline and finds manual changes.\n\n### Getting assurance about the provider\nCustomers usually cannot inspect the data center, so they rely on independent reports such as SOC 2 reports, ISO/IEC 27001 certificates and CSA STAR entries. Read a SOC 2 report in this order:\n1. **Scope**: whether it includes the services and regions in use.\n2. **Type and period**: Type 1 covers only design on a given date. Type 2 covers operating effectiveness over a period. Gaps between the report period and the audit period need additional evidence.\n3. **Exceptions**: what testing found and what it means for this organization.\n4. **Complementary user entity controls (CUECs)**: these are things the report assumes the customer does, such as disabling leavers' accounts promptly. If the customer does not do them, the provider's controls alone will not protect the data.\n5. **Subservice organizations**: whether the provider's own suppliers have been carved out of the report.\n\nThe contract should also cover audit rights, the deadline for incident notification, storage regions, subcontractors, the format for returning data and proof of deletion. Without these the customer faces **vendor lock-in** and cannot move even if it wants to.\n\n### What the auditor checks\n1. Obtain the list of cloud accounts, services and VMs, and compare it with billing records to find anything unregistered.\n2. Obtain the responsibility matrix and confirm that every customer item has an owner.\n3. Export the actual configuration and check public storage, administrator rights, multifactor authentication, encryption and logging.\n4. Review the provider's reports and test the complementary controls this organization should perform.\n5. Review the exit plan and confirm that a data export has been tested.",
+  "keyPoints": [
+   {
+    "zh": "数据、账户和权限在 IaaS、PaaS、SaaS 下都由客户负责。",
+    "en": "Data, accounts and access rights are the customer's responsibility under IaaS, PaaS and SaaS alike."
+   },
+   {
+    "zh": "管理程序是虚拟环境的单一弱点，一旦失守会影响上面全部虚拟机。",
+    "en": "The hypervisor is a single point of weakness. If it is compromised, every VM on it is affected."
+   },
+   {
+    "zh": "容器共用内核，启动快但隔离较弱。镜像要来自批准的来源并经过扫描。",
+    "en": "Containers share a kernel, so they start fast but are less isolated. Images must come from approved sources and be scanned."
+   },
+   {
+    "zh": "部署前用规则拦住错误配置，运行中用 CSPM 发现偏离。",
+    "en": "Use rules to block bad configurations before deployment and CSPM to detect deviations in operation."
+   },
+   {
+    "zh": "读服务商报告先看范围和期间，再看例外和客户应做的补充控制。",
+    "en": "Read a provider's report for scope and period first, then for exceptions and the complementary controls expected of the customer."
+   },
+   {
+    "zh": "数据位置、返还和删除条件要在签约前写进合同，并测试导出。",
+    "en": "Put data location, return and deletion terms in the contract before signing, and test the export."
+   }
+  ],
+  "examTips": [
+   "先看服务模式再判断责任。IaaS 的操作系统补丁由客户打，SaaS 的由服务商打，权限审查在两种情况下都由客户做。",
+   "问虚拟环境最大的风险，优先考虑管理程序或其管理账户失守，其次才是单台虚拟机的问题。",
+   "服务商拒绝现场审计时，较好的做法是取得独立的 SOC 2 Type 2 报告。只收服务商自己填写的问卷，证据力较弱。",
+   "ISO 证书说明管理体系通过认证，没有列出各项控制的测试结果。它不能代替 Type 2 报告里的测试和例外说明。"
+  ],
+  "examTipsEn": [
+   "Identify the service model before assigning responsibility. The customer patches the operating system under IaaS, and the provider does under SaaS. Reviewing access rights is the customer's job either way.",
+   "If asked for the greatest risk in a virtual environment, consider compromise of the hypervisor or its administrator accounts before problems with a single VM.",
+   "If the provider refuses an on-site audit, an independent SOC 2 Type 2 report is the better course. A questionnaire the provider filled in itself is weaker evidence.",
+   "An ISO certificate shows that a management system was certified. It does not list test results for each control, so it cannot replace the tests and exceptions in a Type 2 report."
+  ],
+  "mnemonic": "IaaS 像租空房，家具和门锁自己管。PaaS 像租带家具的房子，只带自己的东西。SaaS 像住酒店，但房卡交给谁仍由客人决定。",
+  "mnemonicEn": "IaaS is like renting an empty apartment, where the furniture and locks are yours to manage. PaaS is a furnished apartment, where you bring only your belongings. SaaS is a hotel, but the guest still decides who gets a key card."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Hypervisor",
+   "frontZh": "虚拟机管理程序",
+   "backZh": "把一台实体主机的资源分给多台虚拟机，并把它们互相隔离的软件。",
+   "backEn": "Software that divides the resources of one physical host among several virtual machines and isolates them from each other."
+  },
+  {
+   "frontEn": "Container",
+   "frontZh": "容器",
+   "backZh": "打包应用及所需组件的运行单位，与同一主机上的其他容器共用操作系统内核。",
+   "backEn": "A unit that packages an application with the components it needs and shares the operating system kernel with other containers on the host."
+  },
+  {
+   "frontEn": "VM sprawl",
+   "frontZh": "虚拟机蔓延",
+   "backZh": "虚拟机数量失控，部分没有登记、没人打补丁，也没人关闭。",
+   "backEn": "Uncontrolled growth in virtual machines, some of which are unregistered, unpatched and never shut down."
+  },
+  {
+   "frontEn": "Shared responsibility model",
+   "frontZh": "责任共担模型",
+   "backZh": "按服务模式列明哪些安全工作由云服务商负责、哪些由客户负责的划分方式。",
+   "backEn": "A division of security work between cloud provider and customer that depends on the service model."
+  },
+  {
+   "frontEn": "Infrastructure as code (IaC)",
+   "frontZh": "基础设施即代码（IaC）",
+   "backZh": "把服务器、网络和权限等配置写成文件，由程序自动建立环境，因此可以审查、测试和追踪改动。",
+   "backEn": "Writing server, network and access settings in files from which a program builds the environment, so that changes can be reviewed, tested and traced."
+  },
+  {
+   "frontEn": "Cloud security posture management (CSPM)",
+   "frontZh": "云安全态势管理（CSPM）",
+   "backZh": "持续检查云端实际配置，与安全基线比较，并报告偏离的工具。",
+   "backEn": "A tool that continuously checks actual cloud configuration against a security baseline and reports deviations."
+  },
+  {
+   "frontEn": "Complementary user entity controls (CUECs)",
+   "frontZh": "用户实体补充控制（CUEC）",
+   "backZh": "服务商报告假定由客户执行的控制。客户没有执行，就不能完全依赖报告的结论。",
+   "backEn": "Controls that a provider's report assumes the customer performs. If the customer does not perform them, the report's conclusions cannot be fully relied on."
+  }
+ ]
+}

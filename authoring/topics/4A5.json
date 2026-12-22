@@ -1,0 +1,178 @@
+{
+ "id": "4A5",
+ "objectives": [
+  {
+   "en": "Tell end-user computing apart from shadow IT",
+   "zh": "区分最终用户计算与影子 IT",
+   "tip": "最终用户计算看由谁建立和维护，影子 IT 看有没有经过批准。业务人员做的表格，登记并获批后就不算影子 IT。",
+   "tipEn": "End-user computing is about who builds and maintains a tool. Shadow IT is about whether it was approved. A spreadsheet built by the business is not shadow IT once it is registered and approved."
+  },
+  {
+   "en": "Rank user-built tools by risk and match the controls",
+   "zh": "按风险为自建工具分级并配置控制",
+   "tip": "先登记，再按影响金额、数据敏感程度、复杂度和使用人数分级。用于财务报表和监管报送的工具最先管。",
+   "tipEn": "Register the tools first, then rank them by amount affected, data sensitivity, complexity and number of users. Tools used for financial or regulatory reporting come first."
+  },
+  {
+   "en": "Test critical spreadsheets and low-code applications",
+   "zh": "测试关键表格和低代码应用",
+   "tip": "输入错误要与来源系统核对，逻辑错误要靠独立重算发现。两样都对，还要看版本、权限和修改记录。",
+   "tipEn": "Trace inputs to the source system and find logic errors by independent recalculation. Even if both are right, check versions, access and change records."
+  },
+  {
+   "en": "Find and deal with shadow IT and shadow AI",
+   "zh": "发现并处理影子 IT 和影子 AI",
+   "tip": "发现后先查用了什么数据、为什么要用、风险多大，再决定批准、替换或停用。敏感数据正在外泄时先遏制。",
+   "tipEn": "First learn what data is involved, why people use it and how serious the risk is. Then approve, replace or retire it. If sensitive data is leaking now, contain that first."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "最终用户计算还是影子 IT",
+   "en": "End-user computing or shadow IT",
+   "caseZh": "财务部自建的坏账准备表已登记并定期复核，属于最终用户计算，不是影子 IT。市场部用信用卡订购了文件分享服务，没有告诉 IT 部门，这是影子 IT。",
+   "caseEn": "The finance department built its own bad debt spreadsheet, which is registered and reviewed regularly. That is end-user computing but not shadow IT. Marketing bought a file-sharing service on a credit card without telling IT. That is shadow IT.",
+   "refs": [
+    "NIST_CSF",
+    "COBIT"
+   ]
+  },
+  {
+   "zh": "先管哪些工具",
+   "en": "Which tools to control first",
+   "caseZh": "公司有 800 张表格。一张用来计算季度财务报表的准备金，由三人修改。另一张用来安排部门聚餐。前者要先锁定公式、限制权限并由他人复核，后者不必投入控制。",
+   "caseEn": "A company has 800 spreadsheets. One calculates provisions for the quarterly financial statements and three people edit it. Another plans the team dinner. Lock the formulas, restrict access and require independent review for the first. The second needs no such effort.",
+   "refs": [
+    "ITAF1201",
+    "COSO_IC"
+   ]
+  },
+  {
+   "zh": "加强表格控制还是迁到正式系统",
+   "en": "Strengthen the spreadsheet or move to a formal system",
+   "caseZh": "一张表格每季用一次，由两人维护，加上锁定和复核就够了。另一张已有 60 人每天录入，并决定付款，应列入正式系统开发计划，迁移前先加强控制。",
+   "caseEn": "One spreadsheet is used once a quarter by two people, so locking and review are enough. Another has 60 people entering data every day and drives payments. Plan to replace it with a formal system, and tighten controls until then.",
+   "refs": [
+    "SDLC"
+   ]
+  },
+  {
+   "zh": "输入错还是逻辑错",
+   "en": "Input error or logic error",
+   "caseZh": "表格用了上个月的应收款文件，公式本身正确，这是输入错误，与来源系统核对就能发现。数据正确，但合计公式漏掉最后四行，这是逻辑错误，要独立重算才能发现。",
+   "caseEn": "A spreadsheet uses last month’s receivables file while its formulas are right. That is an input error, found by comparing with the source system. If the data is right but the total leaves out the last four rows, that is a logic error, found by independent recalculation.",
+   "refs": [
+    "ITAF1205"
+   ]
+  },
+  {
+   "zh": "先了解还是先封锁",
+   "en": "Understand first or block first",
+   "caseZh": "审计师发现某部门用未批准的网站管理项目进度，没有存放敏感数据，应先了解需要和风险，再决定去留。另一部门正把客户身份证件公开分享，应立即停止分享，再查明范围。",
+   "caseEn": "A department tracks project progress on an unapproved website that holds no sensitive data. Learn the need and the risk before deciding its future. Another department is publicly sharing customers’ identity documents. Stop the sharing at once and then determine the extent.",
+   "refs": [
+    "RISK_FRAMEWORKS",
+    "NIST_CSF"
+   ]
+  },
+  {
+   "zh": "经批准的 AI 工具还是个人账户",
+   "en": "Approved AI tool or personal account",
+   "caseZh": "员工把合同贴进个人账户的 AI 聊天工具求摘要，公司不知道数据会保留多久、用在哪里。换用经审查的企业版后，合同约定数据用途，公司也能管理账户。输出内容仍要由人核对。",
+   "caseEn": "An employee pastes a contract into an AI chat tool under a personal account to get a summary. The company does not know how long the data is kept or how it is used. With a vetted enterprise version, the contract limits data use and the company manages the accounts. People still need to check the output.",
+   "refs": [
+    "AI_GOV",
+    "PRIVACY"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "NIST CSF 2.0 ID.AM（资产管理）· ISO/IEC 27001:2022 附录 A 5.9 · ITAF 1203（项目规划）",
+  "content": "### 业务部门自己动手\n财务部用一张电子表格计算坏账准备，表格由财务人员自己设计和维护。这类由业务人员建立的工具叫**最终用户计算**（End-user computing, EUC），包括电子表格、宏、小型数据库、自助报表和用低代码平台做的应用。它做得快，也贴近业务。不过它往往没有经过正式的需求确认、测试、变更管理和备份。\n\n**影子 IT**（Shadow IT）是没有经过批准就使用的设备、软件或云服务，IT 部门通常不知道它存在。两个概念看的角度不同：\n\n| 情况 | 最终用户计算 | 影子 IT |\n|---|---|---|\n| 已登记、由财务部维护的坏账准备表 | 是 | 否 |\n| 销售人员自建、没有申报的客户数据库 | 是 | 是 |\n| 市场部用信用卡订购的文件分享服务 | 否 | 是 |\n| 由 IT 部门维护的总账系统 | 否 | 否 |\n\n### 一张表格怎样出错\n坏账准备表原来有 50 个客户，合计公式只加到第 50 行。后来增加 4 个客户，应收款共 160 万元，没有人修改公式。准备率是 5%，准备金便少提了 160 万 × 5% = 8 万元。表格不会报错，看表的人也不容易察觉。\n\n常见问题有四种：\n\n- **输入错误**：抄错数字，或用了上个月的文件。查法是与来源系统核对。\n- **逻辑错误**：公式范围、引用或假设不对，或在公式里直接写死一个数字。查法是用原始数据独立重算。\n- **版本混乱**：同一张表格在邮件里传来传去，没有人知道哪一份是最终版。\n- **依赖一个人**：只有制表人看得懂，离职后没有人能维护。\n\n### 按风险分级管理\n1. **登记**：各部门申报关键工具，写明用途、负责人和所用数据。再用扫描工具查找含宏或连接数据库的文件，看有没有漏报。\n2. **分级**：看结果影响多大金额或什么决策，有没有敏感数据，公式多复杂，多少人使用。\n3. **配置控制**：高风险工具要锁定公式、限制权限、保留版本和修改记录、由他人复核、备份，并写明使用方法。随手计算用的表格不必做这么多。\n4. **定期再评**：工具越来越重要、使用的人越来越多时，应迁到由 IT 部门管理的正式系统。\n\n**低代码平台**（Low-code platform）让业务人员用拖放的方式做出应用。平台应统一管理，限定能连接哪些数据，把开发和生产环境分开，并为每个应用指定负责人。负责人离职前要办理移交。\n\n员工也常让 AI 写公式、宏或小程序。能够运行不等于算得对，这类成果同样要登记、分级和测试。\n\n### 影子 IT 和影子 AI\n影子 IT 不会出现在资产清单里，要从痕迹中寻找，例如上网日志、费用报销、第三方应用的授权记录和员工访谈。**云访问安全代理**（Cloud access security broker, CASB）可以显示员工在用哪些云服务，并按政策拦截上传。\n\n发现以后，先了解里面有什么数据、多少人在用、解决什么需要，再评估风险。结果可以是批准并纳入管理、换成已有的工具，或停用。敏感数据正在外泄时，先立即遏制。如果只封锁而不解决需要，员工往往会换另一种更难发现的办法。\n\n**影子 AI** 是未经批准使用 AI 工具。员工把客户合同贴进个人账户的聊天工具，数据便离开了公司控制，可能被保留或用于训练，要看服务条款。已批准的软件也可能新增 AI 功能，在没有评估时就已启用。有效的做法是提供经过审查的工具，写明哪些数据不能输入，并要求在决策前由人核对输出。\n\n> 审计时先看有没有政策和清单，再测试清单是否完整。然后选出高风险工具，独立重算结果，检查权限、版本和复核记录。最后评价公司有没有持续发现影子 IT 的办法。",
+  "contentEn": "### When the business builds its own tools\nThe finance department uses a spreadsheet to calculate its bad debt provision, and finance staff designed and maintain it. Tools built by people in the business are called **end-user computing (EUC)**. They include spreadsheets, macros, small databases, self-service reports and applications made on low-code platforms. They are quick to build and close to the business. However, they often skip formal requirements, testing, change management and backup.\n\n**Shadow IT** is any device, software or cloud service used without approval, and the IT department usually does not know it exists. The two ideas look at different things:\n\n| Situation | End-user computing | Shadow IT |\n|---|---|---|\n| A registered bad debt spreadsheet maintained by finance | Yes | No |\n| A customer database a salesperson built and never declared | Yes | Yes |\n| A file-sharing service marketing bought on a credit card | No | Yes |\n| The general ledger system maintained by IT | No | No |\n\n### How a spreadsheet goes wrong\nThe bad debt spreadsheet began with 50 customers, and its total adds up only to row 50. Four customers were added later, with receivables of 1.6 million yuan, and no one changed the formula. At a provision rate of 5%, the provision is short by 1.6 million × 5% = 80,000 yuan. The spreadsheet shows no error, and readers are unlikely to notice.\n\nFour problems are common:\n\n- **Input errors**: A number is copied incorrectly or last month’s file is used. Compare with the source system to find them.\n- **Logic errors**: A formula has the wrong range, reference or assumption, or a fixed number is typed into it. Recalculate independently from the original data to find them.\n- **Version confusion**: Copies of the same file travel by email, and no one knows which one is final.\n- **Dependence on one person**: Only the author understands the file, and no one can maintain it after that person leaves.\n\n### Manage by risk\n1. **Register**: Each department declares its critical tools with their purpose, owner and data. Use a scanning tool to look for files with macros or database connections and see whether anything was left out.\n2. **Rank**: Consider the amount or decision affected, sensitive data, the complexity of the formulas and the number of users.\n3. **Apply controls**: High-risk tools need locked formulas, restricted access, version and change records, review by someone else, backup and written instructions. A spreadsheet for quick personal sums does not need all this.\n4. **Reassess regularly**: When a tool becomes more important and more people use it, move it to a formal system managed by IT.\n\nA **low-code platform** lets business staff build applications by dragging and dropping. The platform should be managed centrally, with limits on which data it can connect to, separate development and production environments, and a named owner for each application. Owners must hand over their applications before they leave.\n\nStaff also often ask AI to write formulas, macros or small programs. Code that runs is not necessarily correct, so these need registration, ranking and testing as well.\n\n### Shadow IT and shadow AI\nShadow IT does not appear in the asset inventory, so look for its traces in web logs, expense claims, records of third-party app authorizations and staff interviews. A **cloud access security broker (CASB)** can show which cloud services employees use and block uploads according to policy.\n\nAfter finding something, learn what data it holds, how many people use it and what need it meets, and then assess the risk. The outcome may be to approve and manage it, replace it with an existing tool or retire it. If sensitive data is leaking, contain that immediately. If the company only blocks the tool and leaves the need unmet, employees often find another way that is harder to detect.\n\n**Shadow AI** is the use of AI tools without approval. When an employee pastes a customer contract into a chat tool under a personal account, the data leaves the company’s control. It may be kept or used for training, depending on the terms of service. Approved software may also add AI features that are switched on before anyone has assessed them. What works is to provide vetted tools, state which data must not be entered, and require a person to check the output before it is used in a decision.\n\n> In an audit, look for a policy and an inventory first, then test whether the inventory is complete. Next, select high-risk tools, recalculate their results independently and check access, versions and review records. Finally, evaluate whether the company has an ongoing way to find shadow IT.",
+  "keyPoints": [
+   {
+    "zh": "最终用户计算看由谁建立，影子 IT 看有没有批准，两者可能重叠。",
+    "en": "End-user computing is about who builds a tool, and shadow IT is about approval. The two can overlap."
+   },
+   {
+    "zh": "管理自建工具从登记开始，再按风险决定控制多严。",
+    "en": "Managing user-built tools starts with registration. Risk then decides how strict the controls are."
+   },
+   {
+    "zh": "输入靠核对来源，逻辑靠独立重算，两种检查不能互相代替。",
+    "en": "Inputs are checked against the source and logic by independent recalculation. One does not replace the other."
+   },
+   {
+    "zh": "工具变得关键、使用者增多时，应迁到正式系统。",
+    "en": "When a tool becomes critical and gains many users, move it to a formal system."
+   },
+   {
+    "zh": "发现影子 IT 后先了解数据、需要和风险，正在外泄时才立即遏制。",
+    "en": "After finding shadow IT, learn the data, the need and the risk first. Contain at once only when data is leaking."
+   },
+   {
+    "zh": "控制影子 AI 要靠经审查的工具、数据输入规则和人工核对。",
+    "en": "Controlling shadow AI takes vetted tools, rules on what data may be entered and human checking of output."
+   }
+  ],
+  "examTips": [
+   "问审计自建表格的第一步，通常是取得关键工具清单并确认完整，然后才选样测试公式。",
+   "关键表格的最大风险通常是结果错误却没有人发现，因为它缺少测试、变更控制和复核。",
+   "选项里有“禁止所有电子表格”或“封锁全部云服务”时要小心。多数情况应按风险处理，并满足业务需要。",
+   "员工用个人账户的 AI 工具处理客户资料，主要顾虑是数据离开公司控制。摘要写得好不好是次要问题。"
+  ],
+  "examTipsEn": [
+   "The first step in auditing user-built spreadsheets is usually to obtain an inventory of critical tools and confirm it is complete. Testing formulas on a sample comes later.",
+   "The greatest risk of a critical spreadsheet is usually that wrong results go unnoticed, because testing, change control and review are missing.",
+   "Be careful with options that ban all spreadsheets or block every cloud service. In most cases the better answer acts on risk and meets the business need.",
+   "When staff process customer data with an AI tool under personal accounts, the main concern is data leaving the company’s control. The quality of the summary comes second."
+  ],
+  "mnemonic": "公司同意你自己带锅做饭，是最终用户计算。瞒着公司叫外卖，是影子 IT。瞒着公司自己开火，两样都是。",
+  "mnemonicEn": "Cooking your own lunch at the office with permission is end-user computing. Ordering takeout in secret is shadow IT. Cooking there in secret is both."
+ },
+ "flashcards": [
+  {
+   "frontEn": "End-user computing (EUC)",
+   "frontZh": "最终用户计算",
+   "backZh": "由业务人员自己建立和维护的工具，例如电子表格、宏和低代码应用。",
+   "backEn": "Tools that business staff build and maintain themselves, such as spreadsheets, macros and low-code applications."
+  },
+  {
+   "frontEn": "Shadow IT",
+   "frontZh": "影子 IT",
+   "backZh": "没有经过组织批准就使用的设备、软件或云服务。",
+   "backEn": "Devices, software or cloud services used without the organization’s approval."
+  },
+  {
+   "frontEn": "Shadow AI",
+   "frontZh": "影子 AI",
+   "backZh": "员工未经批准使用 AI 工具，或在没有评估的情况下启用软件中的 AI 功能。",
+   "backEn": "The use of AI tools without approval, or of AI features in software that were switched on without assessment."
+  },
+  {
+   "frontEn": "Cloud access security broker (CASB)",
+   "frontZh": "云访问安全代理",
+   "backZh": "位于用户与云服务之间的安全工具，可以发现所用的云服务，并执行数据和访问政策。",
+   "backEn": "A security tool placed between users and cloud services that discovers which services are used and enforces data and access policies."
+  },
+  {
+   "frontEn": "Low-code platform",
+   "frontZh": "低代码平台",
+   "backZh": "用拖放和少量代码快速建立应用的平台。需要统一管理数据连接、环境和负责人。",
+   "backEn": "A platform for building applications quickly with drag-and-drop tools and little code. Its data connections, environments and owners need central management."
+  },
+  {
+   "frontEn": "Independent recalculation",
+   "frontZh": "独立重算",
+   "backZh": "审计师用原始数据另行计算结果，再与表格比较，用来发现公式和逻辑错误。",
+   "backEn": "The auditor computes the result separately from the original data and compares it with the spreadsheet to find formula and logic errors."
+  },
+  {
+   "frontEn": "EUC risk ranking",
+   "frontZh": "自建工具风险分级",
+   "backZh": "按影响金额、决策用途、数据敏感程度、复杂度和使用人数，决定工具需要多严的控制。",
+   "backEn": "Deciding how strictly a tool must be controlled, based on the amounts and decisions affected, data sensitivity, complexity and number of users."
+  }
+ ]
+}

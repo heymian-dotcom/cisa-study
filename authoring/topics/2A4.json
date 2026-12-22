@@ -1,0 +1,183 @@
+{
+ "id": "2A4",
+ "objectives": [
+  {
+   "en": "Explain the purpose and layers of enterprise architecture",
+   "zh": "说明企业架构的用途与层次",
+   "tip": "企业架构把业务、数据、应用和技术四层联系起来，让投资决定看得到全局。它从业务需要出发，不从产品出发。",
+   "tipEn": "Enterprise architecture links the business, data, application and technology layers so that investment decisions take in the whole picture. It starts from business needs, not from products."
+  },
+  {
+   "en": "Judge a roadmap from the current state, target state and gap",
+   "zh": "用现状、目标与差距评价路线图",
+   "tip": "先弄清现状和目标，再找差距，最后排出过渡步骤。只有现状图而没有目标，不能指导投资。",
+   "tipEn": "Establish the current and target states, find the gap and then plan the steps between them. A picture of the current state without a target cannot guide investment."
+  },
+  {
+   "en": "Distinguish the common architecture frameworks",
+   "zh": "区分常见的架构框架",
+   "tip": "Zachman 是一张分类表，用来检查描述是否齐全。TOGAF 提供一套开发方法，用来一步步建立和管理架构。",
+   "tipEn": "Zachman is a classification table for checking whether descriptions are complete. TOGAF supplies a method for building and managing an architecture step by step."
+  },
+  {
+   "en": "Evaluate architecture governance",
+   "zh": "评价架构治理",
+   "tip": "项目要在采购和设计之前接受架构审查。偏离标准可以批准，但要有理由、期限和恢复到标准的计划。",
+   "tipEn": "Projects go through architecture review before purchase and design. A departure from standards may be approved if it has a reason, a time limit and a plan to return."
+  },
+  {
+   "en": "Assess cloud, integration and long-term considerations",
+   "zh": "评估云、集成与长期影响",
+   "tip": "比较方案时看整个使用期，包括集成、退出、维护和安全，不能只看购买价格。",
+   "tipEn": "Compare solutions over their whole life, including integration, exit, maintenance and security, and not on purchase price alone."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "当前架构还是目标架构",
+   "en": "Current or target architecture",
+   "caseZh": "酒店集团画出了全部系统和接口，知道三套预订系统互不相通。这是当前架构。它还没有决定三年后保留哪一套，所以无法判断新采购是否走对方向。审计师最应关注缺少目标架构。",
+   "caseEn": "A hotel group has mapped all its systems and interfaces and knows that its three booking systems do not talk to one another. That is the current architecture. It has not decided which one to keep in three years, so it cannot tell whether a new purchase goes in the right direction. The missing target architecture is the main concern.",
+   "refs": [
+    "EA"
+   ]
+  },
+  {
+   "zh": "分类框架还是开发方法",
+   "en": "Classification framework or development method",
+   "caseZh": "架构师想检查有没有漏掉“客户资料由谁使用”这类描述，适合用 Zachman 的表格。团队想知道先做什么、后做什么，直到新架构落地，适合采用 TOGAF 的架构开发方法。",
+   "caseEn": "An architect who wants to see whether a description such as who uses customer data has been left out can turn to the Zachman table. A team that needs to know what to do first and next until the new architecture is in place can follow the TOGAF Architecture Development Method.",
+   "refs": [
+    "EA"
+   ]
+  },
+  {
+   "zh": "业务驱动还是技术驱动",
+   "en": "Business-driven or technology-driven",
+   "caseZh": "IT 部门提议把所有系统拆成许多独立的小服务（微服务），理由是同行都在用。架构委员会应先问它支持哪项业务能力。若集团的目标是统一会员服务，能让各酒店共享会员资料的方案才应优先。",
+   "caseEn": "IT proposes breaking every system into many small independent services, known as microservices, because competitors have done so. The architecture board should first ask which business capability this supports. If the group’s goal is one membership service, a solution that lets every hotel share member data comes first.",
+   "refs": [
+    "EA",
+    "COBIT"
+   ]
+  },
+  {
+   "zh": "购买前审查还是上线后审查",
+   "en": "Review before purchase or after go-live",
+   "caseZh": "某酒店买了一套新的餐饮系统，上线时才发现它不能连接会员平台，只好另写程序。若在采购前做架构审查，这个问题在选型时就会暴露，改正成本低得多。",
+   "caseEn": "A hotel buys a new restaurant system and learns only at go-live that it cannot connect to the membership platform, so extra programs have to be written. An architecture review before purchase would have shown the problem during selection, when it was far cheaper to correct.",
+   "refs": [
+    "EA",
+    "COBIT"
+   ]
+  },
+  {
+   "zh": "看单个项目还是看整个企业",
+   "en": "One project or the whole enterprise",
+   "caseZh": "度假村单独购买客户系统，两个月就能用，对本项目最划算。放到全集团来看，客户资料会存第四份，会员积分也对不上。架构决定要看对全集团的影响。",
+   "caseEn": "A resort can buy its own customer system and have it running in two months, which is best for that project. For the group, it means a fourth copy of customer data and loyalty points that do not match. Architecture decisions weigh the effect on the whole group.",
+   "refs": [
+    "EA"
+   ]
+  },
+  {
+   "zh": "眼前方便还是长期锁定",
+   "en": "Convenient now or locked in later",
+   "caseZh": "一家云服务商的专用数据库功能可以让项目提早一个月完成，但以后换服务商就要重写程序。管理层可以接受，前提是已经比较退出成本，并记录为什么值得。",
+   "caseEn": "A cloud provider’s proprietary database feature would finish the project a month early, but changing providers later would mean rewriting the programs. Management may accept this if it has compared the cost of leaving and recorded why the benefit is worth it.",
+   "refs": [
+    "CLOUD",
+    "EA"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "TOGAF · Zachman · COBIT",
+  "content": "### 为什么需要企业架构\n一家酒店集团先后收购了两家公司，结果有三套预订系统，客户资料存了三份。客人在甲酒店修改了电话，乙酒店看到的还是旧号码。每套系统单独看都能用，合在一起却支持不了集团想要的统一会员服务。\n\n**企业架构**（Enterprise Architecture, EA）描述企业怎样运作、用什么系统和技术支持，以及将来要变成什么样。它好比一座城市的总体规划：每栋楼可以各有设计，道路和水电却必须接得上。常见做法是分四层来看：\n\n| 层次 | 回答的问题 | 酒店集团的例子 |\n|---|---|---|\n| **业务架构** | 靠哪些流程和能力服务客户 | 预订、入住、会员服务 |\n| **数据架构** | 有哪些重要数据，放在哪里，谁使用 | 客户、房间、积分 |\n| **应用架构** | 用哪些系统，怎样交换数据 | 预订系统、会员平台 |\n| **技术架构** | 在什么设备、网络和云上运行 | 数据中心、云平台、酒店网络 |\n\n顺序从业务开始。先确定要提供统一会员服务，才知道客户资料应合为一份，再决定系统和技术。\n\n### 从现状走到目标\n1. **当前架构**（Baseline architecture）：记录现有系统、数据和接口。\n2. **目标架构**（Target architecture）：说明要支持的业务和将来的结构。\n3. **差距分析**（Gap analysis）：比较两者，找出要新建、合并或停用的部分。\n4. **路线图**（Roadmap）：排出过渡步骤、先后次序、负责人和预算。\n\n集团不能一夜之间换掉三套系统，可以先建立统一的客户资料，再逐家迁移预订系统。每个过渡阶段都要能正常营业。\n\n### 两个常见框架\n**Zachman 框架**是一张分类表。横向是六个问题：什么、怎样、哪里、谁、何时、为什么。纵向是不同角色的视角，例如高管、业务负责人和设计人员。它帮助检查描述有没有遗漏，但不规定工作步骤。\n\n**TOGAF** 的核心是架构开发方法（Architecture Development Method, ADM）。它从愿景开始，依次分析业务、信息系统（包括数据和应用）和技术，再规划迁移、监督实施并管理后续变更。这些步骤可以反复进行，也可以按需要裁剪。两者可以一起使用。\n\n### 用治理防止各走各路\n没有人执行的架构只是图纸。机构通常设立**架构委员会**（Architecture review board），由业务和技术代表组成，在采购和设计之前审查项目是否符合架构标准。确有理由时可以批准偏离，但要写明原因、期限和恢复到标准的计划。\n\n为了赶时间而采用的将就做法，会留下**技术债务**（Technical debt）。就像借钱一样，现在省了时间，以后每次修改都要多付代价。技术债务应登记、估算并安排偿还，过时又无厂商支持的系统要优先处理。\n\n### 作架构决定时要考虑什么\n- **集成**。系统之间最好通过**应用程序接口**（API）交换数据。接口是双方约定的问答格式。会员平台换了数据库，只要接口不变，预订系统就不受影响，这叫松耦合。\n- **云**。看数据能否搬走、多个关键系统是否集中在一家服务商，以及双方各负责哪些安全工作。\n- **安全**。把安全要求放进架构标准。**零信任**（Zero trust）架构不会因为请求来自公司内网就放行，每次访问都要核实身份、设备和权限。\n- **AI**。统一数据来源、模型平台和接口标准，避免各部门各买一套。\n\n> 审计师先看目标架构是否来自业务战略，并得到高级管理层支持。然后抽查系统，核对架构图是否反映现状，再选几个项目，查看架构审查在采购前还是采购后进行。最后追踪已批准的偏离有没有按期处理。",
+  "contentEn": "### Why an enterprise needs an architecture\nA hotel group has acquired two companies and now has three booking systems and three copies of its customer data. When a guest changes a phone number at one hotel, another still sees the old one. Each system works well enough alone, but together they cannot support the single membership service the group wants.\n\n**Enterprise architecture (EA)** describes how an enterprise operates, which systems and technology support it and what it should become. It resembles the master plan of a city. Buildings can have their own designs, but roads, water and power have to connect. EA is commonly viewed in four layers:\n\n| Layer | Question answered | Example at the hotel group |\n|---|---|---|\n| **Business architecture** | Which processes and capabilities serve customers? | Booking, check-in, membership |\n| **Data architecture** | What are the important data, where are they and who uses them? | Customers, rooms, loyalty points |\n| **Application architecture** | Which systems are used and how do they exchange data? | Booking system, membership platform |\n| **Technology architecture** | Which equipment, networks and clouds do they run on? | Data center, cloud platform, hotel networks |\n\nWork starts with the business. Only after deciding to offer one membership service does the group know that customer data should be merged, and systems and technology follow from there.\n\n### From the current state to the target\n1. **Baseline architecture**, the current state: record existing systems, data and interfaces.\n2. **Target architecture**: describe the business to be supported and the future structure.\n3. **Gap analysis**: compare the two to find what must be built, merged or retired.\n4. **Roadmap**: set out the transition steps, their order, owners and budget.\n\nThe group cannot replace three systems overnight. It can first create a single set of customer data and then move the booking systems one hotel at a time. The hotels must be able to operate normally at every stage.\n\n### Two common frameworks\nThe **Zachman Framework** is a classification table. Across the top are six questions, namely what, how, where, who, when and why. Down the side are the viewpoints of different roles, such as executives, business owners and designers. It helps reveal missing descriptions but does not prescribe steps.\n\nThe core of **TOGAF** is the Architecture Development Method (ADM). It starts from a vision, analyzes business, information systems (data and applications) and technology in turn, and then plans the migration, oversees implementation and manages later changes. The steps can be repeated and tailored. The two frameworks can be used together.\n\n### Governance keeps projects on the same path\nAn architecture nobody enforces is only a drawing. Organizations usually set up an **architecture review board** with business and technology members, which checks projects against architecture standards before purchase and design. It may approve a departure for good reason, but the reason, a time limit and a plan to return must be recorded.\n\nShortcuts taken to save time leave **technical debt**. As with borrowed money, time saved now is paid for in every later change. Technical debt should be recorded, estimated and scheduled for repayment, and outdated systems without vendor support should come first.\n\n### What to consider in architecture decisions\n- **Integration.** Systems should preferably exchange data through an **application programming interface (API)**, an agreed format for questions and answers. If the membership platform changes its database but keeps the interface, the booking system is not affected. This is called loose coupling.\n- **Cloud.** Ask whether data can be moved out, whether several critical systems depend on one provider and which security tasks belong to each side.\n- **Security.** Build security requirements into architecture standards. A **zero trust** architecture does not let a request through just because it comes from the company network. It verifies identity, device and access rights each time.\n- **AI.** Agree on common data sources, model platforms and interface standards, so that departments do not each buy their own.\n\n> The auditor first checks whether the target architecture comes from the business strategy and has the support of senior management. The next step is to sample systems to see whether the diagrams match reality, and then to select projects and find out whether architecture review took place before or after purchase. Finally, trace approved departures to see whether they were dealt with on time.",
+  "keyPoints": [
+   {
+    "zh": "企业架构联系业务、数据、应用和技术四层，从业务需要开始。",
+    "en": "EA connects the business, data, application and technology layers and starts from business needs."
+   },
+   {
+    "zh": "现状与目标之间的差距决定路线图。缺少目标架构，投资就没有方向。",
+    "en": "The gap between current and target states shapes the roadmap. Without a target, investment has no direction."
+   },
+   {
+    "zh": "Zachman 用于分类和查漏，TOGAF 的 ADM 用于一步步开发和管理架构。",
+    "en": "Zachman classifies and reveals omissions. The ADM in TOGAF develops and manages an architecture step by step."
+   },
+   {
+    "zh": "架构审查应在采购和设计之前进行，偏离要有理由、期限和恢复到标准的计划。",
+    "en": "Architecture review belongs before purchase and design. A departure needs a reason, a time limit and a plan to return."
+   },
+   {
+    "zh": "技术债务和服务商锁定会把今天省下的成本推到以后，应记录并纳入比较。",
+    "en": "Technical debt and vendor lock-in push today’s savings into later costs. Record them and include them in comparisons."
+   },
+   {
+    "zh": "API 和松耦合让一套系统改变时，不必同时改动其他系统。",
+    "en": "APIs and loose coupling let one system change without changing the others at the same time."
+   }
+  ],
+  "examTips": [
+   "问企业架构的主要目的或好处，选让 IT 投资与业务目标一致。画出完整的技术图只是手段。",
+   "问企业架构审计中最大的担忧，常见答案是缺少目标架构，或者架构没有业务参与。",
+   "项目偏离架构标准时，下一步通常是查有没有经过审查和批准。偏离本身不一定是缺陷。",
+   "看到“最低采购成本”，要想到集成、维护、退出和安全成本，整体比较后再判断。"
+  ],
+  "examTipsEn": [
+   "If asked for the PRIMARY purpose or benefit of EA, choose aligning IT investment with business goals. Complete technical diagrams are only a means.",
+   "The GREATEST concern in an EA audit is often that there is no target architecture or that the business took no part.",
+   "When a project departs from architecture standards, the next step is usually to see whether the departure was reviewed and approved. The departure alone may not be a deficiency.",
+   "When you see lowest purchase cost, think of integration, maintenance, exit and security costs, and compare the total."
+  ],
+  "mnemonic": "Zachman 像一张检查表，告诉你漏画了什么。TOGAF 像一份施工步骤，告诉你下一步做什么。",
+  "mnemonicEn": "Zachman is like a checklist that shows what has not been drawn. TOGAF is like a set of building steps that tells you what to do next."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Enterprise architecture (EA)",
+   "frontZh": "企业架构",
+   "backZh": "描述业务、数据、应用和技术怎样配合，以及怎样从现状走向目标的整体蓝图。",
+   "backEn": "An overall blueprint of how business, data, applications and technology fit together and move from the current to the target state."
+  },
+  {
+   "frontEn": "Target architecture",
+   "frontZh": "目标架构",
+   "backZh": "机构希望达到的未来架构，用来判断新投资是否走在正确方向上。",
+   "backEn": "The future architecture an organization wants, used to judge whether new investment goes in the right direction."
+  },
+  {
+   "frontEn": "Zachman Framework",
+   "frontZh": "Zachman 框架",
+   "backZh": "以六个问题和不同角色的视角组成的分类表，用来整理架构描述并查找遗漏。",
+   "backEn": "A classification table of six questions and different roles’ viewpoints, used to organize architecture descriptions and find omissions."
+  },
+  {
+   "frontEn": "Architecture Development Method (ADM)",
+   "frontZh": "架构开发方法",
+   "backZh": "TOGAF 的核心方法，按可重复的阶段开发、实施和管理企业架构。",
+   "backEn": "The core method of TOGAF, which develops, implements and manages an enterprise architecture in repeatable phases."
+  },
+  {
+   "frontEn": "Technical debt",
+   "frontZh": "技术债务",
+   "backZh": "为了赶时间或省钱而采用将就做法，日后要付出的额外维护和修改成本。",
+   "backEn": "The extra cost of maintenance and change that follows from shortcuts taken to save time or money."
+  },
+  {
+   "frontEn": "Vendor lock-in",
+   "frontZh": "供应商锁定",
+   "backZh": "因依赖专有技术或格式，更换供应商变得困难或昂贵。",
+   "backEn": "Difficulty or high cost in changing vendors because of dependence on proprietary technology or formats."
+  },
+  {
+   "frontEn": "Loose coupling",
+   "frontZh": "松耦合",
+   "backZh": "系统只通过约定的接口往来，一方内部改变时，另一方通常不受影响。",
+   "backEn": "Systems interact only through agreed interfaces, so an internal change in one usually does not affect the other."
+  }
+ ]
+}

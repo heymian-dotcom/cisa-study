@@ -9,19 +9,20 @@
   const Seven=node?require('./adaptive.js'):root.StudySeven;
   const K=node?require('./calendar.js'):root.StudyCalendar;
 
-  // Governance and control vocabulary first, engagement work next, and the
-  // management of the audit function last. Each part stays in one block.
-  const ORDER=['1C','1A','1B','1D','2A','2B','2C','3D','3B','3C','3A'];
+  // Auditing and governance come first because they build on what an auditor
+  // already knows. Daily operations then teach how systems work, which the
+  // development, resilience and security modules rely on.
+  const ORDER=['1A','1B','2A','2B','4A','3A','3B','4B','5A','5B'];
   const CORE=['N1','N2','N3','N4'];
   const PRIMERS=[...CORE,'N5','N6','N7','N8'];
   // The background a lesson takes for granted, offered just before it.
   const NEEDS={
-    '1C5':['N8'],'1C7':['N6'],'1C8':['N7'],'1A4':['N7'],'1A5':['N6','N8'],'1D1':['N5','N6'],'1D4':['N8'],
-    '2A2':['N7','N8'],'2A3':['N5','N6'],'2A6':['N8'],'2B1':['N8'],'2B4':['N6','N7'],'2B5':['N5'],
-    '3B1':['N6'],'3B2':['N8'],'3D1':['N8'],'3D3':['N6'],'3D5':['N7'],
+    '1B4':['N8'],'2A4':['N5'],'3A1':['N6'],'3A3':['N6'],'3B1':['N6'],'3B2':['N6'],'3B3':['N8'],
+    '4A1':['N5'],'4A4':['N8'],'4A8':['N6'],'4A11':['N8'],'4B3':['N8'],
+    '5A4':['N5'],'5A6':['N7'],'5A7':['N7'],'5A8':['N5'],'5A9':['N5'],'5B2':['N5','N8'],'5B4':['N5'],'5B6':['N7'],
   };
-  const SET=7,EACH=1.8;
-  const cost={primer:6,read:12,sprint:45,review:n=>n*EACH,items:n=>n*EACH};
+  const SET=7,EACH=2;
+  const cost={primer:6,read:14,sprint:60,review:n=>n*EACH,items:n=>n*EACH};
   // Coaching thresholds. None of them predicts an official score.
   const rule={first:7,firstPct:70,set:5,cap:14,recent:10,known:8,pass:80,sprint:18,strong:20};
 
@@ -131,11 +132,11 @@
       done:topics.filter(t=>t.done).length};
   }
 
-  // ---------- Stages of one part ----------
+  // ---------- Stages of the exam ----------
   function stage(C,I,k,mods,info,primed){
     const p=C.PART_MAP[k],list=p.sections.map(s=>mods[s.id]);
     const since=info.retake?.date||'';
-    const history=(C.state.mockHistory||[]).filter(r=>r.part===k&&r.detail);
+    const history=(C.state.mockHistory||[]).filter(r=>r.detail);
     const learned=list.every(m=>m.moved);
     const probe=history.some(r=>r.mode==='T');
     const sprints=history.filter(r=>r.mode==='sprint'&&r.total===25&&!r.unanswered&&r.date>since);
@@ -150,7 +151,7 @@
       const recent=papers.reports.slice().sort((a,b)=>b.date.localeCompare(a.date)||
         String(b.id).localeCompare(String(a.id),'en',{numeric:true}))[0];
       const from=recent.date>since?recent.date:since,goal=E.targets(p,recent);
-      const sections=p.sections.filter(s=>(!goal||goal.bySection[s.id].gap>0)&&
+      const sections=p.sections.filter(s=>(!goal||goal.byDomain[s.part].gap>0)&&
         !(I.checks[s.id]||[]).some(r=>r.date>from&&r.ok*100>=r.n*rule.pass)).map(s=>s.id);
       const strong=new Set(sprints.filter(r=>r.date>from&&r.correct-r.doubts>=rule.strong).map(r=>r.date)).size;
       spare={sections,strong,from};
@@ -161,42 +162,32 @@
   }
 
   function schedule(C,today){
-    const shared=K.config(C,0,today).exam;
-    return C.PARTS.map(({part:k})=>{
-      const c=K.config(C,k,today),own=c.exam;
-      // The preset length of a plan is not an exam date.
-      const date=own||(shared&&c.end===shared&&shared>=today?shared:'');
-      const done=!!c.done,waiting=!done&&!!own&&own<today;
-      // Only a real exam day changes the order of study. A shared target date
-      // sorts the parts and feeds the pace warning.
-      return {k,done,waiting,date,own:!!own,left:own?K.span(today,own):null,
-        retake:done?null:C.state.plan?.routes?.[k]?.retake||null};
-    });
+    const c=K.config(C,0,today),own=c.exam,done=!!c.done;
+    // The preset length of a plan is not an exam date.
+    return {k:0,done,waiting:!done&&!!own&&own<today,date:own||'',own:!!own,left:own?K.span(today,own):null,
+      retake:done?null:C.state.plan?.routes?.[0]?.retake||null};
   }
 
   // ---------- The next step ----------
   function build(C,model){
-    const today=C.todayStr(),st=C.state,focus=st.settings?.focusPart||0;
+    const today=C.todayStr(),st=C.state,focus=0;
     const fast=st.settings?.path==='fast';
-    const I=scan(C,today),tracks=schedule(C,today);
+    const I=scan(C,today),track=schedule(C,today);
     const attempted=C.PARTS.reduce((n,p)=>n+p.questionIds.filter(id=>st.qStats[id]?.attempts).length,0);
     const lessons=Object.keys(st.lessonsDone).filter(id=>Object.hasOwn(C.TOPIC_MAP,id));
     const primers=PRIMERS.map(id=>({id,read:st.lessonsDone[id]||0}));
     const primed=CORE.every(id=>st.lessonsDone[id])||lessons.length>0||fast&&attempted>=50;
     const mods=Object.fromEntries(ORDER.map(id=>
-      [id,unit(C,I,id,fast,tracks[C.SECTION_MAP[id].part-1].retake?.sections.includes(id)?
-        tracks[C.SECTION_MAP[id].part-1].retake.date:'')]));
-    const parts=tracks.map(t=>stage(C,I,t.k,mods,t,primed));
-    const chosen=parts.filter(x=>!focus||x.k===focus);
-    const live=chosen.filter(x=>!x.done&&!x.waiting)
-      .sort((a,b)=>(a.date||'9').localeCompare(b.date||'9')||a.k-b.k);
-    const order=live.flatMap(x=>ORDER.filter(id=>+id[0]===x.k));
-    const inLive=new Set(live.map(x=>x.k));
-    const plan=K.config(C,focus,today),minutes=plan.minutes;
+      [id,unit(C,I,id,fast,track.retake?.sections.includes(id)?track.retake.date:'')]));
+    // One exam. The lists keep the shape that the views loop over.
+    const exam=stage(C,I,0,mods,track,primed),parts=[exam];
+    const live=exam.done||exam.waiting?[]:[exam];
+    const order=live.length?ORDER.slice():[];
+    const plan=K.config(C,0,today),minutes=plan.minutes;
     const all=ORDER.flatMap(id=>mods[id].topics);
     const open=order.flatMap(id=>mods[id].topics).filter(t=>t.read||t.practised||t.known).map(t=>t.id);
 
-    const due=Object.keys(st.wrongSrs).filter(id=>C.Q_MAP[id]&&inLive.has(C.Q_MAP[id].part)&&
+    const due=Object.keys(st.wrongSrs).filter(id=>C.Q_MAP[id]&&live.length>0&&
         (st.wrongSrs[id].due||today)<=today&&P.day(st.qStats[id]?.lastAt||1)<today)
       .sort((a,b)=>{
         const solid=id=>Number(!!st.qStats[id]?.lastCorrect&&!st.qStats[id].uncertain);
@@ -217,7 +208,7 @@
     const full=r=>E.forms.includes(r.mode);
     const info={today,focus,fast,minutes,attempted,lessons,primers,primed,mods,parts,live,order,open,
       review,used,near,mixed:I.day.mixed,learned,lastMix:I.lastMix,sets:I.sets,topics:all,readToday,
-      waiting:chosen.filter(x=>x.waiting),finished:chosen.length>0&&chosen.every(x=>x.done)};
+      waiting:exam.waiting?[exam]:[],finished:exam.done};
 
     const touched=m=>m.topics.some(t=>t.read&&P.day(t.read)===today||last(I.sets[t.id]||[])?.date===today)||
       last(m.checks)?.date===today;
@@ -246,7 +237,7 @@
       return touched(m)?null:{type:'check',section:m.id,part:m.part,cost:cost.items(m.size),why:c?'again':''};
     }
     function join(x,busy){
-      const mine=[lastTest(r=>r.part===x.k&&(r.mode==='T'||r.mode==='sprint')),
+      const mine=[lastTest(r=>r.mode==='T'||r.mode==='sprint'),
         ...x.mods.map(m=>last(m.checks)?.date||'')].sort().at(-1);
       if(since(mine)===0||busy&&since(mine)<3)return null;
       if(!x.probe&&x.stage===2)return {type:'diagnose',part:x.k,cost:cost.items(x.p.topicIds.length)};
@@ -257,7 +248,7 @@
         return t?{type:'set',topic:t,part:x.k,cost:cost.items(SET),why:'repair'}:
           {type:'check',section:m.id,part:x.k,cost:cost.items(m.size),why:'spare'};
       }
-      const rest=since(lastTest(r=>r.part===x.k&&r.mode==='sprint'));
+      const rest=since(lastTest(r=>r.mode==='sprint'));
       if((x.stage===2||x.spare)&&rest>=2)return {type:'sprint',part:x.k,cost:cost.sprint};
       return null;
     }
@@ -278,7 +269,7 @@
       if(near.length){
         const x=near[0];
         if(x.left<=3)return null;
-        return x.stage>=2&&since(lastTest(r=>r.part===x.k&&r.mode==='sprint'))>=3?
+        return x.stage>=2&&since(lastTest(r=>r.mode==='sprint'))>=3?
           {type:'sprint',part:x.k,cost:cost.sprint}:weak(x);
       }
       if(!primed){
@@ -286,7 +277,7 @@
         if(next)return {type:'primer',primer:next,part:0,cost:cost.primer,why:''};
       }
       // Practise a lesson while it is fresh, even one opened out of order.
-      const fresh=readToday.find(id=>inLive.has(C.TOPIC_MAP[id]?.part)&&!all.find(t=>t.id===id).practised);
+      const fresh=readToday.find(id=>C.TOPIC_MAP[id]&&!all.find(t=>t.id===id).practised);
       if(fresh)return {type:'set',topic:fresh,part:C.TOPIC_MAP[fresh].part,cost:cost.items(SET),why:'read'};
       // Only the current module and the one after it, so that waiting a day
       // for a check does not scatter the lessons.
@@ -303,13 +294,13 @@
         const w=x.stage>=2&&weak(x);
         if(w)return w;
       }
-      const x=live.find(x=>x.stage>=2&&since(lastTest(r=>r.part===x.k&&r.mode==='sprint'))>=7);
+      const x=live.find(x=>x.stage>=2&&since(lastTest(r=>r.mode==='sprint'))>=7);
       return x?{type:'sprint',part:x.k,cost:cost.sprint}:null;
     }
     function paper(){
       const sat=tests.filter(r=>full(r)&&r.date===today)[0];
-      if(sat)return {type:'sat',part:sat.part,mode:sat.mode,id:sat.id};
-      const a=K.build(C,model||Seven.analyze(C,today),focus);
+      if(sat)return {type:'sat',part:0,mode:sat.mode,id:sat.id};
+      const a=K.build(C,model||Seven.analyze(C,today));
       info.calendar=a;
       // One long timed sitting a day is enough.
       if(I.day.timed)return null;
@@ -322,26 +313,25 @@
       const rested=since(lastTest(full))>=2&&used<=minutes;
       // With every form opened but none finished, one is taken again.
       const x=rested&&live.find(x=>x.stage===3&&(x.papers.unseen.length?x.left===null:!x.papers.reports.length)&&
-        since(lastTest(r=>full(r)&&r.part===x.k))>=5);
+        since(lastTest(full))>=5);
       return x?{type:'paper',part:x.k,mode:x.papers.unseen[0]||E.forms[0]}:null;
     }
     // Read a paper's report on the next day of study, once. The report page
     // leaves a mark in memory only, so no progress is written.
     function debrief(){
       const r=tests.filter(full).sort((a,b)=>b.date.localeCompare(a.date))[0];
-      if(!r||r.date>=today||since(r.date)>7||used||!inLive.has(r.part)||C.reportRead===r.id+today)return null;
+      if(!r||r.date>=today||since(r.date)>7||used||!live.length||C.reportRead===r.id+today)return null;
       for(let d=P.addDay(r.date,1);d<today;d=P.addDay(d,1)){
         const act=st.activity?.[d];
         if(act?.q||act?.lessons)return null;
       }
-      return {type:'debrief',part:r.part,mode:r.mode,id:r.id};
+      return {type:'debrief',part:0,mode:r.mode,id:r.id};
     }
     const canMix=open.length>=3&&!I.day.mixed;
     const mix={type:'mix',part:focus,cost:cost.items(SET)};
     function pick(){
       if(info.finished)return {type:'finished'};
-      const exam=live.filter(x=>x.left===0);
-      if(exam.length)return {type:'exam',parts:exam.map(x=>x.k)};
+      if(live.some(x=>x.left===0))return {type:'exam'};
       if(!live.length)return {type:'waiting'};
       const test=paper();
       if(test)return test;

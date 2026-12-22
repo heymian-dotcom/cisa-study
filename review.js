@@ -2,7 +2,7 @@
 // review draft. Entries store canonical choices, drafts store display order.
 window.StudyReview=(()=>{
   'use strict';
-  const P=StudyProgress, key='cia_review_v1';
+  const P=StudyProgress, key='cisa_review_v1';
   const owner=P.key('page');
   const labels={due:'到期',all:'错题本',bookmarks:'收藏',notes:'笔记'};
   const $=id=>document.getElementById(id);
@@ -14,7 +14,7 @@ window.StudyReview=(()=>{
         !Number.isInteger(s.idx)||s.idx<0||!Array.isArray(s.queue)||s.idx>=s.queue.length||
         !Number.isInteger(s.total)||s.total<1||s.total>C.QUESTIONS.length||s.queue.length<s.total||
         s.queue.length>s.total*2||!s.queue.every(id=>typeof id==='string'&&allowed(C,id))||
-        ![0,1,2,3].includes(s.part)||!Object.hasOwn(labels,s.tab)||!Exam.isOrder(s.order))return false;
+        !C.PART_MAP[s.part]||!Object.hasOwn(labels,s.tab)||!Exam.isOrder(s.order))return false;
     const first=new Set(s.queue.slice(0,s.total)),again=s.queue.slice(s.total);
     return first.size===s.total&&new Set(again).size===again.length&&again.every(id=>first.has(id));
   }
@@ -29,7 +29,7 @@ window.StudyReview=(()=>{
     const saved=current(C);
     if(!saved)return '';
     return `<a class="resume-line review-return" href="#/review?resume=1">
-      <span>继续错题复习<small>${saved.part?'Part '+saved.part:'全部科目'} · 剩余 ${saved.queue.length-saved.idx} 题</small></span>
+      <span>继续错题复习<small>${saved.part?'领域 '+saved.part:'全部领域'} · 剩余 ${saved.queue.length-saved.idx} 题</small></span>
       <b>继续 ${C.IC.arrowR}</b></a>`;
   }
   function create(C){
@@ -141,7 +141,7 @@ window.StudyReview=(()=>{
         </div>
         <div class="card qcard">
           <div class="qmeta">
-            <span class="tag p${q.part}">Part ${q.part} · ${q.topicId}</span>
+            <span class="tag p${q.part}">领域 ${q.part} · ${q.topicId}</span>
             <span class="badge amber">${repeat?'本轮再试':rec.interval?'相隔 '+rec.interval+' 天':'错题复习'}</span>
             <a class="btn sm ghost" style="margin-left:auto" href="#/learn/${q.topicId}">查看精讲</a>
           </div>
@@ -240,8 +240,8 @@ window.StudyReview=(()=>{
     el.innerHTML=`<div class="fade-in stack review-page">
       <div class="board-title">
         <div><span class="eyebrow">闭卷重做 · 间隔复习</span><h1>错题与笔记</h1></div>
-        <div class="part-switch" role="group" aria-label="筛选复习科目">
-          ${[0,1,2,3].map(k=>`<button data-rpart="${k}" aria-pressed="${part===k}">${k?'P'+k:'全部科目'}</button>`).join('')}
+        <div class="part-switch" role="group" aria-label="筛选复习领域">
+          ${[0,1,2,3,4,5].map(k=>`<button data-rpart="${k}" aria-pressed="${part===k}">${k?'<span>领域 </span>'+k:'全部'}</button>`).join('')}
         </div>
       </div>
       ${current(C)?`<button class="btn" id="rs-resume">继续上次未完成的复习</button>`:''}

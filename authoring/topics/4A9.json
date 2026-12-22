@@ -1,0 +1,180 @@
+{
+ "id": "4A9",
+ "objectives": [
+  {
+   "en": "Decide what operational logs should record",
+   "zh": "判断运营日志应记录哪些内容",
+   "tip": "一条有用的日志要说明谁、何时、在哪里、做了什么、结果怎样。密码、完整卡号这类敏感内容不应写进日志。",
+   "tipEn": "A useful entry shows who, when, where, what was done and with what result. Sensitive content such as passwords and full card numbers should not be written to logs."
+  },
+  {
+   "en": "Evaluate whether logs are complete and their times agree",
+   "zh": "评价日志是否完整、时间是否一致",
+   "tip": "没有记录不等于没有发生。先确认各系统都在发送日志、没有断档，再确认时钟都与同一时间源同步。",
+   "tipEn": "No entries does not mean nothing happened. Confirm that every system is sending logs without gaps, then that all clocks are synchronized to the same time source."
+  },
+  {
+   "en": "Evaluate how logs are protected from alteration",
+   "zh": "评价日志怎样防止被改动",
+   "tip": "日志要尽快送到被记录者无权修改的地方。管理员能删改自己的操作记录，日志就不能作为可靠证据。",
+   "tipEn": "Send logs promptly to a place the people being logged cannot change. If administrators can alter records of their own actions, the logs are not reliable evidence."
+  },
+  {
+   "en": "Evaluate log review, retention and disposal",
+   "zh": "评价日志的审阅、保存与处置",
+   "tip": "收集日志不等于有人审阅，要看审阅记录和后续处理。保存期由法规、合同和业务需要决定，到期后按规定删除。",
+   "tipEn": "Collecting logs is not the same as reviewing them, so look for evidence of review and follow-up. Law, contracts and business needs set the retention period, and logs are deleted under the rules when it ends."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "该记录什么，不该记录什么",
+   "en": "What to record and what to leave out",
+   "caseZh": "支付系统记录了登录账户、时间、操作和结果，这是应有的内容。同一日志还写入了完整卡号，就造成新的泄露风险，应改为只保留末四位。",
+   "caseEn": "A payment system logs the account, time, action and result, as it should. The same log also holds full card numbers, which creates a new exposure. It should keep only the last four digits.",
+   "refs": [
+    "PRIVACY",
+    "PCI_DSS"
+   ]
+  },
+  {
+   "zh": "没有记录，还是没有发生",
+   "en": "No record or no event",
+   "caseZh": "报表显示一台服务器连续五天没有错误。查看后发现，日志代理程序五天前已停止。零条记录在这里说明收集中断，不能说明运行正常。",
+   "caseEn": "A report shows no errors on a server for five days. The logging agent turns out to have stopped five days ago. Here, zero entries mean that collection broke down, not that the server ran well.",
+   "refs": [
+    "ITAF1205",
+    "ISO27001"
+   ]
+  },
+  {
+   "zh": "时间对不上，还是顺序真的如此",
+   "en": "Clock error or true sequence",
+   "caseZh": "日志显示数据在 14:02 被导出，用户在 14:05 才登录。应用服务器的时钟慢了六分钟。先校正时间差，再判断先后次序。",
+   "caseEn": "Logs show data exported at 14:02 and the user logging in at 14:05. The application server clock was six minutes slow. Correct for the difference before drawing conclusions about the order of events.",
+   "refs": [
+    "ISO27001",
+    "FORENSICS"
+   ]
+  },
+  {
+   "zh": "谁有能力改动日志",
+   "en": "Who is able to change the log",
+   "caseZh": "日志存放在本机，系统管理员可以删除，这份记录对管理员的行为没有证明力。实时送到由另一团队管理的日志服务器，管理员便难以掩盖操作。",
+   "caseEn": "If logs stay on the local machine and the system administrator can delete them, they prove nothing about that administrator. Sending them in real time to a log server run by another team makes it hard to hide actions.",
+   "refs": [
+    "ITAF1205",
+    "ISO27001"
+   ]
+  },
+  {
+   "zh": "已经收集，还是真正审阅",
+   "en": "Collected or actually reviewed",
+   "caseZh": "公司保存了两年日志，磁盘报错连续出现三周却无人处理，最后服务器停机。日志齐全，缺的是告警规则、审阅责任人和跟进记录。",
+   "caseEn": "A company keeps two years of logs. Disk errors appeared for three weeks, nobody acted, and the server finally failed. The logs were complete. What was missing was alert rules, a named reviewer and follow-up records.",
+   "refs": [
+    "COBIT",
+    "ITSM"
+   ]
+  },
+  {
+   "zh": "保存多久由谁决定",
+   "en": "What decides how long to keep logs",
+   "caseZh": "管理员因磁盘空间不足，把日志只留 30 天，而行业规定要求一年。保存期要按法规、合同和业务需要确定，空间不足可用便宜的归档存储解决。",
+   "caseEn": "An administrator short of disk space keeps logs for 30 days, although industry rules require a year. Law, contracts and business needs set the period. Cheaper archive storage solves the space problem.",
+   "refs": [
+    "PRIVACY",
+    "PCI_DSS"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "COBIT 2019 DSS01、DSS05 · ISO/IEC 27001:2022 附录 A 8.15、8.17 · NIST SP 800-92",
+  "content": "### 日志是系统写下的流水账\n**日志**（Log）是系统按时间顺序自动写下的记录。一家医院的预约系统在夜间变慢，工程师要查原因，第一步就是看日志。下面三行经过简化。\n\n| 时间 | 来源 | 账户 | 动作 | 结果 |\n|---|---|---|---|---|\n| 02:10:05 | 作业调度 | batch01 | 启动报表作业 | 成功 |\n| 02:10:40 | 数据库 | batch01 | 开始读取全部预约记录 | 执行中 |\n| 02:12:17 | 预约系统 | web01 | 查询预约 | 超时 |\n\n三行连起来看，就能推断报表作业占用了数据库，拖慢了预约。这些记录来自不同系统，所以日志要集中收集，时间也要一致。\n\n常见的运营日志有操作系统日志、应用日志、数据库日志、作业日志和网络设备日志。它们用来排查故障、观察性能，也用来证明谁做过什么。识别攻击的关联分析属于安全监控，使用的也是同一批日志。\n\n### 记录什么，不记录什么\n一条有用的记录要包含账户、时间、来源、动作和结果。登录失败、权限变更、设置修改、作业失败、管理员操作和日志功能被关闭，通常都要记录。\n\n- **共用账户**会让日志失去意义。五个人同用 admin，记录再详细也找不到是谁。\n- **敏感内容**不应写入。密码、完整卡号和病历写进日志，等于多了一处泄露点。可以遮盖或只留末几位。\n- **范围按风险确定**。全部记录会淹没重要信息，也增加费用。先覆盖关键系统和高权限操作。\n\nAI 应用还应记录模型版本、调用账户、时间和重要的输出结果，方便日后解释一项自动决定。用户输入可能含有个人数据，要限制保存和查看。\n\n### 完整和准时\n**日志代理程序**安装在服务器上，负责把记录送到中央日志平台。它停了，平台上只会少一个来源，不会自动出现错误。所以平台要在来源停止发送时报警。系统磁盘写满后，也可能覆盖旧记录或停止记录。\n\n各系统的时钟会慢慢走偏。**网络时间协议**（Network Time Protocol, NTP）让所有设备向同一时间源校时。时钟相差几分钟，事件顺序就可能颠倒，调查可能得出错误结论。跨地区的系统还要统一时区，或都用协调世界时（UTC）。\n\n> 云服务的部分日志可能默认关闭，或只保存较短时间。开启、转存和审阅通常由客户负责。容器这类短暂运行的组件，停止后本机记录随之消失，要在运行时就把日志送出去。\n\n### 防止被改动\n日志存放在被记录的服务器上，有管理员权限的人就可能删改。常用的保护有四种。\n\n1. 实时送到独立的日志服务器。\n2. 由另一团队管理，系统管理员只能查看，不能删改。\n3. 使用**一次写入、多次读取**（WORM）存储，在保存期内不能改写或删除。\n4. 用**哈希值**检查。哈希值是按内容算出的一串字符，内容改动一处，结果就会不同。它要与日志分开保存，否则改动者可以重新计算。\n\n攻击者和勒索软件常会清除日志。实时送出并设为不可改写，可以保住线索。\n\n### 审阅、保存和处置\n收集只是开始。重要告警要有规则、阈值和责任人，例如作业连续失败两次便创建事件工单。阈值太低，告警太多，真正的问题会被忽略。\n\n保存期由法规、合同、调查和业务需要决定。例如支付卡行业标准（PCI DSS）要求审计日志至少保存 12 个月，最近 3 个月可以立即取用。较旧的日志可以放进便宜的归档存储，但要定期测试能否取出。保存过久也有风险，个人数据超过必要期限仍未删除，可能违反隐私规定。涉及诉讼或调查的日志，要暂停删除。\n\n审计师按以下次序检查。\n\n1. 对照资产清单，看关键系统是否都在发送日志，有没有断档。\n2. 比较各系统时钟与标准时间。\n3. 查看谁能删除日志或关闭记录功能。\n4. 抽查告警，追到审阅记录和事件工单，确认有人处理。\n5. 比较实际保存时间与规定，并实际取回一份旧日志。",
+  "contentEn": "### A log is a system's running record\nA **log** is a record that a system writes automatically in order of time. A hospital's appointment system becomes slow at night, and the engineer looking for the reason starts with the logs. The three entries below are simplified.\n\n| Time | Source | Account | Action | Result |\n|---|---|---|---|---|\n| 02:10:05 | Job scheduler | batch01 | Start report job | Success |\n| 02:10:40 | Database | batch01 | Start reading all appointment records | In progress |\n| 02:12:17 | Appointment system | web01 | Look up an appointment | Timed out |\n\nRead together, the entries suggest that the report job tied up the database and slowed down appointments. They come from three different systems, which is why logs need to be collected centrally and why their times must agree.\n\nCommon operational logs come from operating systems, applications, databases, scheduled jobs and network devices. They are used to trace faults, watch performance and show who did what. Correlating logs to recognize attacks belongs to security monitoring, which draws on the same records.\n\n### What to record and what to leave out\nA useful entry shows the account, time, source, action and result. Failed logins, permission changes, altered settings, failed jobs, administrator actions and the logging function being switched off normally need to be recorded.\n\n- **Shared accounts** defeat the purpose. If five people all use admin, no amount of detail shows which of them acted.\n- **Sensitive content** should stay out. Writing passwords, full card numbers or medical records to a log adds another place they can leak from. Mask them or keep only the last few digits.\n- **Risk sets the scope.** Logging everything buries what matters and costs more. Cover critical systems and privileged actions first.\n\nAn AI application should also record the model version, the calling account, the time and important outputs, so that an automated decision can be explained later. User input may contain personal data, so limit how long it is kept and who can see it.\n\n### Complete and on time\nA **logging agent** is a small program on a server that sends its entries to the central log platform. If it stops, the platform simply hears less, and no error appears by itself. The platform should therefore raise an alert when a source goes silent. A full disk can also cause a system to overwrite old entries or stop logging.\n\nClocks drift slowly. The **Network Time Protocol (NTP)** lets all devices set their clocks from the same time source. A difference of a few minutes can reverse the order of events and lead an investigation to the wrong conclusion. Systems in different regions should also agree on a time zone or all use Coordinated Universal Time (UTC).\n\n> Some cloud service logs may be off by default or kept only for a short time. Turning them on, exporting them and reviewing them is usually the customer's job. Short-lived components such as containers lose their local records when they stop, so their logs must be sent out while they run.\n\n### Preventing alteration\nWhen logs sit on the server being logged, anyone with administrator rights may be able to change or delete them. Four protections are common.\n\n1. Send entries in real time to a separate log server.\n2. Have another team run it, so that system administrators can read the logs but not change them.\n3. Use **write once, read many (WORM)** storage, which cannot be overwritten or erased during the retention period.\n4. Check with **hash values**. A hash is a string calculated from the content, and altering the content anywhere gives a different result. Store it apart from the log, or whoever alters the log can recalculate it.\n\nAttackers and ransomware often wipe logs. Copies sent out in real time and stored so that they cannot be altered preserve the trail.\n\n### Review, retention and disposal\nCollection is only the beginning. Important alerts need rules, thresholds and a responsible person, for example an incident ticket whenever a job fails twice in a row. Thresholds set too low produce so many alerts that real problems get overlooked.\n\nLaws, contracts, investigations and business needs determine the retention period. The payment card industry standard (PCI DSS), for example, requires at least 12 months of audit log history, with the latest three months immediately available. Older logs can go to cheaper archive storage, but retrieval should be tested from time to time. Keeping logs too long is a risk as well, because holding personal data beyond the necessary period may breach privacy rules. Logs involved in litigation or an investigation must be held back from deletion.\n\nThe auditor works in this order.\n\n1. Compare with the asset inventory to see whether every critical system is sending logs and whether there are gaps.\n2. Compare system clocks with a standard time.\n3. Find out who can delete logs or turn logging off.\n4. Sample alerts and trace them to review records and incident tickets to confirm that someone acted.\n5. Compare actual retention with the requirement, and retrieve an old log to prove it can be done.",
+  "keyPoints": [
+   {
+    "zh": "一条有用的日志要能回答谁、何时、在哪里、做了什么、结果怎样。",
+    "en": "A useful log entry answers who, when, where, what and with what result."
+   },
+   {
+    "zh": "共用账户使日志无法追到个人，敏感内容写进日志会增加泄露风险。",
+    "en": "Shared accounts keep a log from pointing to a person. Sensitive content in a log adds exposure."
+   },
+   {
+    "zh": "零条记录可能是收集中断，要对照资产清单和来源状态核实。",
+    "en": "Zero entries may mean collection has stopped. Check against the asset inventory and the status of each source."
+   },
+   {
+    "zh": "时钟不同步，就无法可靠还原事件的先后次序。",
+    "en": "Without synchronized clocks, the order of events cannot be reconstructed reliably."
+   },
+   {
+    "zh": "日志要尽快送到被记录者无权改动的地方。",
+    "en": "Send logs promptly to a place the people being logged cannot alter."
+   },
+   {
+    "zh": "保存期由法规、合同和业务需要决定，磁盘空间不能作为依据。",
+    "en": "Law, contracts and business needs set the retention period. Disk space does not."
+   }
+  ],
+  "examTips": [
+   "题目问怎样保护日志的可靠性，优先选送到独立服务器并限制管理员改动。加长保存期、增加记录内容，都解决不了被篡改的问题。",
+   "日志齐全但故障照样发生，缺口多半在审阅和跟进。看到“无人查看”，不要再选增加日志。",
+   "要比较多个系统的日志，首先确认时钟同步。时间不可信，关联分析的结果也不可信。",
+   "由系统管理员提供的日志截图，证明力低于审计师从中央日志平台直接取得的记录。"
+  ],
+  "examTipsEn": [
+   "For the reliability of logs, prefer sending them to a separate server and limiting what administrators can change. Longer retention or more detail does nothing about tampering.",
+   "If logs were complete and the failure still happened, the gap is usually review and follow-up. When nobody looks at the logs, collecting more is not the answer.",
+   "Before comparing logs from several systems, confirm FIRST that clocks are synchronized. If the times cannot be trusted, neither can the correlation.",
+   "A screenshot of a log supplied by a system administrator is weaker evidence than records the auditor takes directly from the central platform."
+  ],
+  "mnemonic": "门口的签到本，由值班员自己保管，漏签或撕页都没人知道。交给别人保管、对好时钟、每天有人翻看，签到本才有用。",
+  "mnemonicEn": "If the guard keeps the sign-in book, nobody knows about missed entries or torn pages. It becomes useful when someone else holds it, the clock is right and it is read every day."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Log",
+   "frontZh": "日志",
+   "backZh": "系统按时间顺序自动写下的运行和操作记录，用来排查故障和追查责任。",
+   "backEn": "A record of operation and activity written automatically in time order, used to trace faults and responsibility."
+  },
+  {
+   "frontEn": "Network Time Protocol (NTP)",
+   "frontZh": "网络时间协议",
+   "backZh": "让各设备与同一时间源校时的协议。时间一致，才能比较不同系统的日志。",
+   "backEn": "A protocol that synchronizes devices to a common time source, so that logs from different systems can be compared."
+  },
+  {
+   "frontEn": "Write once, read many (WORM)",
+   "frontZh": "一次写入、多次读取",
+   "backZh": "写入后在保存期内不能改写或删除的存储方式，用来保护日志和重要记录。",
+   "backEn": "Storage that cannot be overwritten or erased during the retention period, used to protect logs and important records."
+  },
+  {
+   "frontEn": "Logging agent",
+   "frontZh": "日志代理程序",
+   "backZh": "装在系统上、把日志送往中央平台的小程序。它停止时，平台会出现断档。",
+   "backEn": "A small program on a system that sends logs to a central platform. When it stops, the platform has a gap."
+  },
+  {
+   "frontEn": "Hash value",
+   "frontZh": "哈希值",
+   "backZh": "按内容计算出的一串固定长度的字符。内容改动后，重新计算的结果就会不同。",
+   "backEn": "A fixed-length string calculated from content. If the content changes, a new calculation gives a different result."
+  },
+  {
+   "frontEn": "Log retention period",
+   "frontZh": "日志保存期",
+   "backZh": "日志必须保留的时间，由法规、合同、调查和业务需要决定。",
+   "backEn": "How long logs must be kept, as determined by law, contracts, investigations and business needs."
+  },
+  {
+   "frontEn": "Alert threshold",
+   "frontZh": "告警阈值",
+   "backZh": "触发告警的界限，例如作业连续失败两次。太低会造成告警过多，太高会漏掉问题。",
+   "backEn": "The limit that triggers an alert, such as two failed jobs in a row. Too low creates too many alerts, and too high misses problems."
+  }
+ ]
+}

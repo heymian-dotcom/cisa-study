@@ -1,0 +1,178 @@
+{
+ "id": "1A3",
+ "objectives": [
+  {
+   "en": "Build and maintain a risk-based audit plan",
+   "zh": "编制并更新基于风险的审计计划",
+   "tip": "先列全可以审计的对象，再按风险排序。上次审计时间和管理层的要求可以参考，不能代替风险。",
+   "tipEn": "List everything that could be audited, then rank it by risk. Time since the last audit and management requests are useful inputs, but they do not replace risk."
+  },
+  {
+   "en": "Distinguish the types of risk used in planning",
+   "zh": "区分规划中用到的各种风险",
+   "tip": "没有控制时的风险是固有风险。控制没能挡住错误是控制风险。审计程序没查出错误是检查风险。",
+   "tipEn": "Risk before any controls is inherent risk. The chance that controls miss an error is control risk. The chance that audit procedures miss it is detection risk."
+  },
+  {
+   "en": "Plan an individual audit from its business context",
+   "zh": "从业务出发规划一次审计",
+   "tip": "先了解业务目标和流程，再评估风险，最后定目标、范围和程序。不了解业务就选控制，很容易查错重点。",
+   "tipEn": "Learn the business objectives and process first, then assess risk, and only then set objectives, scope and procedures. Choosing controls without knowing the business puts effort in the wrong place."
+  },
+  {
+   "en": "Apply materiality to IS audit findings",
+   "zh": "在信息系统审计中运用重要性",
+   "tip": "重要性看问题会不会影响使用者的决定。除了金额，还要看数据敏感程度、法规后果和几个缺陷叠加的影响。",
+   "tipEn": "Materiality depends on whether an issue would affect users' decisions. Besides money, consider data sensitivity, regulatory consequences and the combined effect of several weaknesses."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "固有风险、控制风险还是剩余风险",
+   "en": "Inherent, control or residual risk",
+   "caseZh": "网上支付系统处理大额资金，又连接互联网，不考虑任何控制时已经很危险，这是固有风险。付款复核经常漏做，错误可能过关，这是控制风险。所有控制到位后仍留下的风险，由管理层决定是否接受，这是剩余风险。",
+   "caseEn": "An online payment system moves large sums and faces the internet, so it is dangerous before any control is considered. That is inherent risk. Payment reviews are often skipped, so errors may slip through. That is control risk. What remains after all controls, for management to accept or not, is residual risk.",
+   "refs": [
+    "ITAF1201",
+    "RISK_FRAMEWORKS"
+   ]
+  },
+  {
+   "zh": "怎样调整检查风险",
+   "en": "Adjusting detection risk",
+   "caseZh": "变更管理很弱，控制风险由中升到高。审计师要降低检查风险，办法是增加测试、选用更可靠的证据或安排更有经验的人员。审计师无法靠自己的工作降低该系统的固有风险。",
+   "caseEn": "Change management is weak and control risk moves from medium to high. The auditor must lower detection risk by testing more, using more reliable evidence or assigning more experienced staff. The auditor's work cannot lower the system's inherent risk.",
+   "refs": [
+    "ITAF1201",
+    "ITAF1204"
+   ]
+  },
+  {
+   "zh": "规划时先做哪一步",
+   "en": "What to do first when planning",
+   "caseZh": "审计师首次审计医院的预约系统。第一步是了解医院的业务目标和预约流程，然后才评估风险和选择要测试的控制。一开始就检查服务器配置，可能漏掉最重要的风险。",
+   "caseEn": "An auditor is examining a hospital's appointment system for the first time. The first step is to understand the hospital's objectives and the booking process. Risk assessment and the choice of controls to test come next. Starting with server settings could miss the most important risk.",
+   "refs": [
+    "ITAF1203"
+   ]
+  },
+  {
+   "zh": "审计对象按什么排序",
+   "en": "How to rank auditable areas",
+   "caseZh": "会议室预订系统五年没有审计，新上线的手机支付系统刚运行半年。支付系统风险高得多，应先审计。间隔时间长只是评分因素之一。",
+   "caseEn": "A meeting room booking system has not been audited for five years, and a new mobile payment system has been live for six months. The payment system carries far more risk and comes first. A long gap is only one scoring factor.",
+   "refs": [
+    "ITAF1201",
+    "ITAF1202"
+   ]
+  },
+  {
+   "zh": "计划需要改变时谁来决定",
+   "en": "Who decides when the plan must change",
+   "caseZh": "年中公司决定把核心系统迁到云端，但审计人手不够。审计负责人重新评估风险，提出调整方案，并说明哪些高风险项目做不了。审计委员会批准调整，决定是否增加资源。",
+   "caseEn": "Midyear, a company decides to move its core system to the cloud, but audit is short of staff. The head of audit reassesses risk, proposes changes and explains which high-risk audits cannot be done. The audit committee approves the changes and decides whether to add resources.",
+   "refs": [
+    "ITAF1202"
+   ]
+  },
+  {
+   "zh": "问题是否重要",
+   "en": "Whether an issue is material",
+   "caseZh": "一台测试服务器只值几千元，却存放了十万名客户的真实身份证号码。设备金额很小，但泄露会带来法律责任，因此这是重要问题。",
+   "caseEn": "A test server is worth very little but holds the real ID numbers of 100,000 customers. The equipment value is trivial, yet a leak would create legal liability, so the issue is material.",
+   "refs": [
+    "ITAF1201",
+    "ITAF1204"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "ITAF 1201（规划中的风险评估）· ITAF 1202（审计排期）· ITAF 1203（审计项目规划）",
+  "content": "### 从审计对象到年度计划\n审计人手有限，不可能每年查遍所有系统，所以风险高的先查。编制计划有五步。\n\n1. 列出**审计对象清单**（Audit universe），包括所有可以审计的系统、流程、项目和供应商。业务部门自行购买的云服务和正在使用的 AI 模型也要列入。\n2. 为每个对象评估风险。常用因素有业务重要性、数据敏感程度、系统变化、过往审计结果和法规要求。可以参考管理层的风险登记册，但审计师要自己判断它是否完整可靠。\n3. 按风险排序，结合人手安排时间。\n4. 与高级管理层讨论，再交审计委员会批准。\n5. 至少每年更新一次，业务有重大变化时及时调整。\n\n下面用 1 至 5 分评估可能性和影响，两者相乘得出风险分。\n\n| 审计对象 | 可能性 | 影响 | 得分 | 安排 |\n|---|---|---|---|---|\n| 网上支付系统 | 4 | 5 | 20 | 第一季度 |\n| 新上线的客服 AI 问答系统 | 4 | 3 | 12 | 第三季度 |\n| 数据中心机房 | 2 | 5 | 10 | 明年 |\n| 会议室预订系统 | 2 | 1 | 2 | 暂不安排 |\n\n管理层的要求和上次审计的时间可以影响评分，但不能让低风险项目排在高风险项目前面。法律规定必须做的审计要照做。\n\n### 分清几种风险\n继续看网上支付系统。\n\n- **固有风险**（Inherent risk）是假设没有任何控制时的风险。它处理大额资金，又连接互联网，所以固有风险高。\n- **控制风险**（Control risk）是控制没能防止或及时发现重大错误的风险。\n- **检查风险**（Detection risk）是重大错误已经存在，审计程序却没有查出来的风险。\n- **审计风险**（Audit risk）是审计师最后得出错误结论的风险。\n- **剩余风险**（Residual risk）是控制发挥作用后仍留下的风险，由管理层决定是否接受。\n\n前四种有以下关系。\n\n> 审计风险 = 固有风险 × 控制风险 × 检查风险\n\n固有风险和控制风险来自被审计的业务，审计师只能评估。审计师能调整的是检查风险。假设可以接受的审计风险是 5%，固有风险为 80%，控制风险为 50%，检查风险最多是 5% ÷（80% × 50%）= 12.5%。如果复核控制完全失效，控制风险变成 100%，检查风险就要压到 6.25%。审计师要增加测试，或取得更可靠的证据。实务中多用高、中、低评级，道理相同。\n\n### 规划一次审计的次序\n年度计划决定今年查什么，**项目规划**决定这一次怎样查。次序如下。\n\n1. 了解业务目标、流程、系统和适用法规。可以阅读组织结构图、网络图和以往的审计报告，再与负责人面谈。\n2. 评估这个领域的风险，找出对应的重要控制。\n3. 确定审计目标、范围和评价标准。\n4. 设计测试程序，安排人员和时间。\n\n第一步不能省。不知道医院靠预约系统安排手术，就看不出系统停一小时有多严重。\n\n### 重要性\n**重要性**（Materiality）指错误或缺陷大到足以影响使用者的决定。IS 审计不能只看金额，还要看数据敏感程度、业务中断的后果和法律责任。\n\n单独看不严重的缺陷，合起来可能很重要。例如，管理员共用一个账户，系统没有保存日志，也没有人复核操作。三项加起来，有人改了付款资料也查不出是谁。\n\n重要性水平定得越低，表示越小的错误也要查出来，工作量就越大。\n\n### 计划要跟着风险变\n年中可能出现新风险，例如同行遭到**勒索软件**攻击。勒索软件是把文件加密，再要求付款解锁的恶意程序。审计负责人要重新评估风险，提出调整，并取得审计委员会批准。\n\n人手不足时，要告诉审计委员会哪些高风险项目无法完成，由它决定增加资源还是接受缺口。审计师不能悄悄删掉项目，也不能为了完成数量只做容易的审计。",
+  "contentEn": "### From auditable areas to the annual plan\nAudit resources are limited and cannot cover every system each year, so the areas with the highest risk come first. Building the plan takes five steps.\n\n1. List the **audit universe**, meaning every system, process, project and vendor that could be audited. Include cloud services that business units bought for themselves and AI models in use.\n2. Assess the risk of each item. Common factors are business importance, data sensitivity, system changes, past audit results and regulatory requirements. Management's risk register is a useful input, but auditors should judge for themselves whether it is complete and reliable.\n3. Rank the items by risk and schedule them against available staff.\n4. Discuss the plan with senior management and submit it to the audit committee for approval.\n5. Update it at least once a year, and promptly after major business changes.\n\nThe table scores likelihood and impact from 1 to 5 and multiplies them to give a risk score.\n\n| Auditable area | Likelihood | Impact | Score | Schedule |\n|---|---|---|---|---|\n| Online payment system | 4 | 5 | 20 | First quarter |\n| New AI customer service chatbot | 4 | 3 | 12 | Third quarter |\n| Data center facility | 2 | 5 | 10 | Next year |\n| Meeting room booking system | 2 | 1 | 2 | Not scheduled |\n\nManagement requests and the time since the last audit can affect the scores, but they should not push low-risk items ahead of high-risk ones. Audits required by law must still be done.\n\n### Tell the types of risk apart\nStay with the online payment system.\n\n- **Inherent risk** is the risk assuming there are no controls at all. The system moves large sums and faces the internet, so its inherent risk is high.\n- **Control risk** is the risk that controls fail to prevent a material error or detect it in time.\n- **Detection risk** is the risk that a material error exists and audit procedures fail to find it.\n- **Audit risk** is the risk that the auditor ends up with the wrong conclusion.\n- **Residual risk** is what remains after controls have done their work. Management decides whether to accept it.\n\nThe first four are related as follows.\n\n> Audit risk = Inherent risk × Control risk × Detection risk\n\nInherent risk and control risk come from the business being audited, so the auditor can only assess them. Detection risk is the one the auditor can adjust. Suppose acceptable audit risk is 5%, inherent risk is 80% and control risk is 50%. Detection risk can be no more than 5% ÷ (80% × 50%) = 12.5%. If the review control fails completely, control risk becomes 100% and detection risk must come down to 6.25%. The auditor then has to test more or obtain more reliable evidence. In practice most teams use high, medium and low ratings, and the logic is the same.\n\n### The order of planning one audit\nThe annual plan decides what to audit this year. **Engagement planning** decides how to carry out one audit. Work in this order.\n\n1. Learn the business objectives, processes, systems and applicable regulations. Read organization charts, network diagrams and past audit reports, and then interview the people in charge.\n2. Assess the risks in the area and identify the key controls that address them.\n3. Set the audit objectives, scope and criteria.\n4. Design the test procedures and assign people and time.\n\nThe first step cannot be skipped. An auditor who does not know that a hospital schedules surgery through its appointment system cannot see how serious a one-hour outage would be.\n\n### Materiality\n**Materiality** means that an error or weakness is large enough to affect users' decisions. IS auditors cannot look at money alone. Data sensitivity, the effect of an outage and legal liability also count.\n\nWeaknesses that look minor one by one can be material together. Suppose administrators share one account, the system keeps no logs and nobody reviews their activity. With all three, someone could change payment details and never be identified.\n\nA lower materiality level means that smaller errors must be found, which takes more work.\n\n### Let the plan follow the risk\nNew risks can appear midyear, such as a **ransomware** attack on a competitor. Ransomware is malicious software that encrypts files and demands payment to unlock them. The head of audit should reassess risk, propose changes and obtain the audit committee's approval.\n\nWhen there are not enough auditors, tell the audit committee which high-risk audits cannot be completed and let it decide whether to add resources or accept the gap. Auditors must not quietly drop audits, or do only the easy ones to keep the numbers up.",
+  "keyPoints": [
+   {
+    "zh": "先列全审计对象，再按风险排序，由审计委员会批准计划。",
+    "en": "List the full audit universe, rank it by risk and have the audit committee approve the plan."
+   },
+   {
+    "zh": "固有风险在考虑控制之前，剩余风险在控制发挥作用之后。",
+    "en": "Inherent risk is measured before controls. Residual risk is what remains after them."
+   },
+   {
+    "zh": "审计师能直接调整的只有检查风险。固有风险和控制风险越高，检查风险就要越低。",
+    "en": "Detection risk is the only one the auditor can adjust directly. The higher inherent and control risk are, the lower it must be."
+   },
+   {
+    "zh": "规划一次审计，先了解业务，再评估风险，然后定目标和范围。",
+    "en": "To plan an audit, understand the business, then assess risk, then set objectives and scope."
+   },
+   {
+    "zh": "重要性不只看金额，也看数据、业务和法律后果，以及多个缺陷的合并影响。",
+    "en": "Materiality covers data, business and legal consequences as well as money, and the combined effect of several weaknesses."
+   },
+   {
+    "zh": "计划随风险调整。资源缺口要告诉审计委员会，由它决定。",
+    "en": "Adjust the plan as risk changes. Report resource gaps to the audit committee and let it decide."
+   }
+  ],
+  "examTips": [
+   "问制定审计计划首先做什么，通常选了解业务目标和环境，或进行风险评估。两者同时出现时，了解业务在前。",
+   "控制薄弱时，要降低检查风险，因此实质性测试应当增加。看到“提高检查风险”或“减少测试”就是方向错了。",
+   "基于风险做计划的主要好处，是把审计资源用在风险最高的地方。它不能保证查出所有问题。",
+   "剩余风险是否可以接受，由管理层决定。审计师评价这个决定，认为风险过高时向上报告。"
+  ],
+  "examTipsEn": [
+   "If asked what comes first in developing an audit plan, look for understanding the business or performing a risk assessment. If both appear, understanding the business comes first.",
+   "Weak controls mean detection risk must go down, so substantive testing increases. Answers that raise detection risk or cut testing go the wrong way.",
+   "The main benefit of risk-based planning is that audit resources go where risk is highest. It does not guarantee that every problem is found.",
+   "Management decides whether residual risk is acceptable. The auditor evaluates that decision and escalates if the risk seems too high."
+  ],
+  "mnemonic": "支付系统连着互联网，是固有风险。复核常常漏做，是控制风险。审计师没查出来，是检查风险。前两种只能评估，第三种靠审计师多做测试来降低。",
+  "mnemonicEn": "The payment system faces the internet, which is inherent risk. Reviews are often skipped, which is control risk. The auditor fails to notice, which is detection risk. The first two can only be assessed. More testing lowers the third."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Audit universe",
+   "frontZh": "审计对象清单",
+   "backZh": "组织内所有可以审计的系统、流程、项目和供应商。漏列的对象不会得到风险评估。",
+   "backEn": "Every system, process, project and vendor in the organization that could be audited. Anything left off the list never gets a risk assessment."
+  },
+  {
+   "frontEn": "Inherent risk",
+   "frontZh": "固有风险",
+   "backZh": "不考虑任何控制时，出现重大错误或损失的风险。",
+   "backEn": "The risk of a material error or loss before any controls are considered."
+  },
+  {
+   "frontEn": "Control risk",
+   "frontZh": "控制风险",
+   "backZh": "重大错误没有被控制防止或及时发现的风险。",
+   "backEn": "The risk that a material error will not be prevented, or detected in time, by controls."
+  },
+  {
+   "frontEn": "Detection risk",
+   "frontZh": "检查风险",
+   "backZh": "重大错误已经存在，审计程序却没有发现的风险。审计师可以通过改变程序来调整。",
+   "backEn": "The risk that audit procedures miss a material error that exists. The auditor can adjust it by changing the procedures."
+  },
+  {
+   "frontEn": "Residual risk",
+   "frontZh": "剩余风险",
+   "backZh": "控制发挥作用后仍然存在的风险，由管理层决定是否接受。",
+   "backEn": "The risk that remains after controls have worked, which management decides whether to accept."
+  },
+  {
+   "frontEn": "Materiality",
+   "frontZh": "重要性",
+   "backZh": "错误或缺陷大到足以影响使用者决定的程度，要同时考虑金额和性质。",
+   "backEn": "The point at which an error or weakness is significant enough to affect users' decisions, judged by both amount and nature."
+  },
+  {
+   "frontEn": "Engagement planning",
+   "frontZh": "审计项目规划",
+   "backZh": "为一次审计确定目标、范围、标准、程序、人员和时间。",
+   "backEn": "Setting the objectives, scope, criteria, procedures, staff and timing for a single audit."
+  }
+ ]
+}

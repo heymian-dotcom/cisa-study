@@ -1,0 +1,179 @@
+{
+ "id": "2A6",
+ "objectives": [
+  {
+   "en": "Identify personal data and the roles of the parties",
+   "zh": "识别个人数据和各方角色",
+   "tip": "能识别到某个人的信息就是个人数据。决定用途和方式的一方是控制者，按指示办事的一方是处理者。",
+   "tipEn": "Information that can identify a person is personal data. The party that decides why and how it is used is the controller. The party that acts on instructions is the processor."
+  },
+  {
+   "en": "Apply privacy principles across the data life cycle",
+   "zh": "在数据生命周期中应用隐私原则",
+   "tip": "先问有没有必要收集，再问用途是否已告知，最后问何时删除。数据保护得再好，用途越界仍是隐私问题。",
+   "tipEn": "Ask whether the data is needed, whether its use was disclosed and when it will be deleted. Well-protected data used beyond its stated purpose is still a privacy problem."
+  },
+  {
+   "en": "Assess privacy risk and build in protection",
+   "zh": "评估隐私风险并把保护纳入设计",
+   "tip": "隐私影响评估要在开始处理数据之前完成。能还原身份的是假名化数据，仍按个人数据保护。",
+   "tipEn": "Complete the privacy impact assessment before processing begins. Data that can be traced back to a person is pseudonymized and still needs protection as personal data."
+  },
+  {
+   "en": "Evaluate how the privacy program operates",
+   "zh": "评价隐私计划的运行",
+   "tip": "把隐私声明与实际的数据流对照，再测试权利请求、供应商和泄露应对。隐私负责人要能独立提出意见。",
+   "tipEn": "Compare the privacy notice with actual data flows, then test rights requests, vendors and breach response. The privacy lead must be able to advise independently."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "控制者与处理者",
+   "en": "Controller or processor",
+   "caseZh": "健身会所决定收集会员体测数据来安排训练，是控制者。云端系统的服务商只按会所指示存储数据，是处理者。服务商泄露数据时，会所仍要向会员和监管机构负责。",
+   "caseEn": "A fitness club that decides to collect body measurements for training plans is the controller. The cloud provider that stores them on the club's instructions is a processor. If the provider leaks the data, the club still answers to members and regulators.",
+   "refs": [
+    "PRIVACY",
+    "CLOUD"
+   ]
+  },
+  {
+   "zh": "隐私问题还是安全问题",
+   "en": "A privacy issue or a security issue",
+   "caseZh": "会员名单被黑客盗走，既是安全事件，也影响隐私。名单存放得很安全，但市场部未经告知就交给合作商家推销，安全控制没有失效，隐私要求已经违反。",
+   "caseEn": "A stolen membership list is a security incident that also harms privacy. If the list is stored safely but marketing hands it to a partner for sales calls without telling members, security controls have held and privacy requirements have still been breached.",
+   "refs": [
+    "PRIVACY",
+    "ISO27001"
+   ]
+  },
+  {
+   "zh": "收得太多、用得太广还是留得太久",
+   "en": "Collecting too much, using too widely or keeping too long",
+   "caseZh": "办卡时要求填写家庭收入，违反收集限制。把体测数据卖给保险公司，违反使用限制。会员退会八年后资料仍在系统里，又没有法定理由，是保留过久。",
+   "caseEn": "Asking for household income at sign-up breaches collection limitation. Selling body measurements to an insurer breaches use limitation. Keeping a member's file eight years after departure with no legal reason is excessive retention.",
+   "refs": [
+    "PRIVACY"
+   ]
+  },
+  {
+   "zh": "假名化与匿名化",
+   "en": "Pseudonymization or anonymization",
+   "caseZh": "研究组拿到的数据用编号代替姓名，会所另存一份对照表，这是假名化。若只公布各店每月的到访总人数，无法追查到任何人，就是匿名数据。",
+   "caseEn": "Researchers receive data with codes in place of names while the club keeps the key. That is pseudonymization. Publishing only monthly visitor totals per branch, from which no one can be traced, is anonymous data.",
+   "refs": [
+    "PRIVACY",
+    "CRYPTO"
+   ]
+  },
+  {
+   "zh": "隐私影响评估何时做",
+   "en": "When to perform a privacy impact assessment",
+   "caseZh": "会所准备用刷脸代替会员卡。评估应在选定方案和采购设备之前进行，这时还可以改用不收集人脸的做法。上线后再评估，只能补救。",
+   "caseEn": "A club plans to replace membership cards with face recognition. The assessment belongs before the solution is chosen and equipment bought, while an option without face data is still open. After launch, it can only support repairs.",
+   "refs": [
+    "PRIVACY",
+    "SDLC"
+   ]
+  },
+  {
+   "zh": "泄露后怎样评估和通知",
+   "en": "Assessing and notifying after a breach",
+   "caseZh": "员工把 300 名会员的体检记录误发给外部公司。会所先要求对方删除，并确认涉及哪些数据和哪些人，再按对个人的风险和当地法律决定通知监管机构还是同时通知会员。",
+   "caseEn": "An employee sends the health records of 300 members to an outside company by mistake. The club first asks for deletion and confirms what data and which people are involved. Risk to the individuals and local law then determine whether to notify the regulator alone or members as well.",
+   "refs": [
+    "PRIVACY",
+    "NIST_IR"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "OECD 隐私原则 · GDPR · ISO/IEC 27701",
+  "content": "### 认清个人数据和各方角色\n**个人数据**（Personal data）是能直接或间接识别到某个人的信息。姓名和手机号属于个人数据，会员编号也属于，因为公司可以用编号查到会员是谁。健康、人脸和指纹等敏感数据一旦泄露，伤害更大，法律通常要求更严的保护。\n\n以一家连锁健身会所为例。会员是**数据主体**（Data subject）。会所决定为什么收集数据、怎样使用，是**控制者**（Controller）。云端会员系统的服务商按会所的指示处理数据，是**处理者**（Processor）。会所可以把工作交给服务商，但仍要对会员和监管机构负责。\n\n隐私与信息安全相关，但范围不同。安全防止数据被越权查看、篡改或丢失。隐私还要看数据该不该收集、用途有没有告知。会所把人脸数据加密保存，却拿来分析会员的情绪，安全做到了，隐私仍然出了问题。\n\n### 把原则用到数据的每个阶段\n经济合作与发展组织（OECD）的八项隐私原则，是许多国家和地区立法的共同基础：\n\n| 原则 | 要求 | 会所的例子 |\n|---|---|---|\n| **收集限制** | 合法、公平地收集，数量有限度 | 办卡时不问家庭收入 |\n| **数据质量** | 与用途相关，并保持准确 | 会员可以更正手机号 |\n| **目的明确** | 收集时说明用途 | 说明体测数据用来安排训练 |\n| **使用限制** | 不超出已说明的用途，除非本人同意或法律准许 | 不把体测数据卖给保险公司 |\n| **安全保障** | 防止丢失和越权访问 | 数据加密，只有教练可查看 |\n| **公开透明** | 公布处理数据的做法 | 隐私声明写明联系方式 |\n| **个人参与** | 本人可以查阅和更正 | 在规定期限内答复请求 |\n| **责任** | 控制者对遵守原则负责 | 指定负责人并保留处理记录 |\n\n现代法律还强调按时删除。用途完成、又没有法定保留要求时，数据就应删除或匿名化。\n\n同意只是合法依据的一种，履行合同或法定义务也可以成为依据。依靠同意时，本人要知情、自愿，并且能随时撤回。若完全由算法作出影响重大的决定，例如拒绝贷款，GDPR 还让本人有权要求人工介入。\n\n### 在设计阶段处理隐私风险\n**隐私影响评估**（Privacy Impact Assessment, PIA）用来找出一项新处理活动会给个人带来什么风险。欧盟《通用数据保护条例》（GDPR）称之为数据保护影响评估（DPIA），并要求高风险的处理在开始之前完成。系统上线后有重大改动，也要重新评估。步骤如下：\n\n1. 画出数据流，写明收集什么、存在哪里、交给谁。\n2. 判断收集和用途是否必要，有没有对个人影响更小的办法。\n3. 评估泄露、误用或错误决定对个人的影响。\n4. 确定措施、负责人和期限，并由管理层批准剩余风险。风险仍然高时，GDPR 要求先咨询监管机构。\n\n**隐私融入设计**（Privacy by design）要求在设计时就加入保护，默认设置也要最保护个人。例如，应用的定位功能默认关闭。\n\n去除身份的做法有两种，效果不同：\n\n- **假名化**用编号代替姓名，对照表分开保存。有对照表就能还原，所以仍是个人数据。\n- **匿名化**使任何人都无法合理地重新识别本人。只删除姓名通常不够，因为生日、邮编和性别合起来就可能指向一个人。\n\n> 训练 AI 模型也是一种用途。会员提供照片是为了刷脸进门。会所要用这些照片训练算法，就要先确认法律依据、告知会员，并完成影响评估。\n\n### 让隐私计划持续运行\n隐私计划包括政策、数据清单、培训、权利请求、供应商管理和泄露应对。**数据保护官**（Data Protection Officer, DPO）提供意见并监督遵守情况，能直接向最高管理层报告。让市场总监兼任并不合适，因为市场部决定怎样使用数据，兼任就等于监督自己。\n\n数据存放到境外，或由境外人员远程查看，都可能属于跨境传输，事前要确认法律条件。\n\n发生泄露时，先控制事态，查明涉及的数据和人员，再评估对个人的风险，并按法律通知。以 GDPR 为例，处理者要尽快通知控制者。控制者一般要在知悉后 72 小时内通知监管机构，除非泄露不大可能危及个人。对个人风险高时，还要通知本人。各地的门槛和期限不同。\n\n审计师先确认适用的法律和数据清单是否完整，再把隐私声明与实际数据流对照。接着抽查新系统的 PIA 是否在上线前完成，最后测试权利请求、供应商合同和泄露应对。法律条文怎样解释，要请教法律顾问。",
+  "contentEn": "### Know what personal data is and who plays which role\n**Personal data** is information that can identify a person directly or indirectly. A name or phone number qualifies. So does a membership number, because the company can use it to look up the member. Sensitive data such as health records, face images and fingerprints causes more harm when exposed, and laws usually demand stronger protection for it.\n\nConsider a chain of fitness clubs. Members are the **data subjects**. The club decides why data is collected and how it is used, which makes it the **controller**. The provider of its cloud membership system handles data on the club's instructions and is a **processor**. The club can hand over the work, but it still answers to members and regulators.\n\nPrivacy and information security overlap without being the same. Security keeps data from being viewed, altered or lost without authorization. Privacy also asks whether the data should be collected at all and whether its use was disclosed. If the club encrypts face images and then uses them to analyze members' moods, security has done its job and there is still a privacy problem.\n\n### Apply the principles at every stage\nThe eight privacy principles of the Organisation for Economic Co-operation and Development (OECD) underlie legislation in many jurisdictions:\n\n| Principle | Requirement | Example at the club |\n|---|---|---|\n| **Collection limitation** | Collect lawfully, fairly and within limits | Does not ask for household income at sign-up |\n| **Data quality** | Keep data relevant to its purpose and accurate | Members can correct a phone number |\n| **Purpose specification** | State the purpose at collection | Explains that measurements are used for training plans |\n| **Use limitation** | Stay within the stated purpose unless the person consents or the law permits | Does not sell measurements to insurers |\n| **Security safeguards** | Prevent loss and unauthorized access | Encrypts data and limits viewing to coaches |\n| **Openness** | Be open about how data is handled | Gives contact details in its privacy notice |\n| **Individual participation** | Let people see and correct their data | Answers requests within the required time |\n| **Accountability** | Hold the controller responsible for compliance | Names a responsible person and keeps processing records |\n\nModern laws also stress timely deletion. Once the purpose is fulfilled and no law requires retention, the data should be deleted or anonymized.\n\nConsent is only one lawful basis. Performing a contract or meeting a legal duty can serve as well. Where consent is the basis, people must be informed, agree freely and be able to withdraw at any time. When an algorithm alone makes a decision with serious effects, such as refusing a loan, the GDPR also gives the person a right to human intervention.\n\n### Address privacy risk at the design stage\nA **privacy impact assessment (PIA)** finds out what risks a new processing activity creates for individuals. The EU General Data Protection Regulation (GDPR) calls it a data protection impact assessment (DPIA) and requires it before high-risk processing starts. A major change to a live system calls for a new assessment. The steps are:\n\n1. Map the data flow: what is collected, where it is stored and who receives it.\n2. Judge whether the collection and use are necessary and whether a less intrusive option exists.\n3. Assess what a leak, misuse or wrong decision would do to the individual.\n4. Set measures, owners and dates, and have management approve the residual risk. If it is still high, the GDPR requires consulting the regulator first.\n\n**Privacy by design** means building protection in from the start and choosing defaults that protect the individual most. Location tracking in an app, for example, is off by default.\n\nThere are two ways to remove identity, with different effects:\n\n- **Pseudonymization** replaces names with codes and stores the key separately. Anyone with the key can restore the identity, so this is still personal data.\n- **Anonymization** leaves no one reasonably able to identify the person again. Deleting names is usually not enough, because a birth date, postal code and gender together may point to one individual.\n\n> Training an AI model is a use of data in its own right. Members supplied photos to get through the door by face recognition. Before using them to train an algorithm, the club must confirm its lawful basis, inform members and complete an impact assessment.\n\n### Keep the privacy program running\nA privacy program covers policy, a data inventory, training, rights requests, vendor management and breach response. The **data protection officer (DPO)** gives advice, monitors compliance and can report directly to the highest level of management. The marketing director is a poor choice for the role. Marketing decides how data is used and would be monitoring itself.\n\nStoring data abroad, or letting staff abroad view it remotely, may count as a cross-border transfer. Confirm the legal conditions beforehand.\n\nWhen a breach occurs, first contain it and establish what data and which people are involved. Then assess the risk to individuals and notify as the law requires. Under the GDPR, a processor must inform the controller without undue delay. The controller generally has 72 hours after becoming aware to notify the regulator, unless the breach is unlikely to put individuals at risk. If the risk to them is high, they must be told too. Thresholds and deadlines vary by jurisdiction.\n\nAn auditor first confirms that the list of applicable laws and the data inventory are complete, then compares the privacy notice with actual data flows. Next comes a sample of new systems, to see whether the PIA was finished before launch, followed by tests of rights requests, vendor contracts and breach response. Questions of legal interpretation go to counsel.",
+  "keyPoints": [
+   {
+    "zh": "能直接或间接识别到某个人的信息就是个人数据，编号也可能属于。",
+    "en": "Information that identifies a person directly or indirectly is personal data, and that can include an ID number."
+   },
+   {
+    "zh": "控制者决定用途和方式，把处理工作外包后仍要负责。",
+    "en": "The controller decides why and how data is used and stays accountable after outsourcing the processing."
+   },
+   {
+    "zh": "安全保护数据不被越权访问，隐私还要求收集和使用本身正当。",
+    "en": "Security guards data against unauthorized access. Privacy also requires that collecting and using it be justified."
+   },
+   {
+    "zh": "隐私影响评估要在处理开始前做，最好在方案还能改的时候。",
+    "en": "Perform the privacy impact assessment before processing starts, ideally while the design can still change."
+   },
+   {
+    "zh": "假名化数据可以还原，仍受隐私法律约束。真正匿名的数据不再是个人数据。",
+    "en": "Pseudonymized data can be reversed and stays under privacy law. Truly anonymous data is no longer personal data."
+   },
+   {
+    "zh": "泄露后先控制和查明范围，再按对个人的风险和当地法律决定通知谁。",
+    "en": "After a breach, contain it and establish the scope. Risk to individuals and local law then decide who is notified."
+   }
+  ],
+  "examTips": [
+   "问新系统“首先”做什么，隐私影响评估排在采购和开发之前。加密和访问限制要根据评估结果来定。",
+   "数据没有外泄，但用途超出告知范围，答案是违反使用限制。不要因为看到加密就认为合规。",
+   "服务商造成泄露，对数据主体负主要责任的仍是控制者。审计师要查合同有没有规定通报时限和协助义务。",
+   "降低隐私风险最有效的做法通常是少收集。没有收集的数据，不需要保护，也不会泄露。"
+  ],
+  "examTipsEn": [
+   "If a question asks what to do FIRST for a new system, the privacy impact assessment comes before procurement and development. Encryption and access limits follow from its results.",
+   "If data never leaked but was used beyond the stated purpose, the issue is use limitation. Encryption in the scenario does not make the use compliant.",
+   "When a vendor causes the breach, the controller still bears primary responsibility to data subjects. Check that the contract sets a reporting deadline and a duty to assist.",
+   "The most effective way to lower privacy risk is often to collect less. Data that was never collected needs no protection and cannot leak."
+  ],
+  "mnemonic": "前台问太多，是收集过度。名单拿去推销，是用途越界。退会多年还留着档案，是保留过久。柜子锁得再好，这三件事也没有解决。",
+  "mnemonicEn": "The front desk asks too many questions: excessive collection. The list is used for sales calls: use beyond purpose. A file sits there years after the member left: excessive retention. A better lock on the cabinet fixes none of them."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Data controller",
+   "frontZh": "数据控制者",
+   "backZh": "决定个人数据处理目的和方式的一方，对遵守隐私法律负主要责任。",
+   "backEn": "The party that determines the purposes and means of processing personal data and bears primary responsibility for compliance."
+  },
+  {
+   "frontEn": "Data processor",
+   "frontZh": "数据处理者",
+   "backZh": "代表控制者并按其指示处理个人数据的一方，例如云端系统服务商。",
+   "backEn": "The party that processes personal data on behalf of the controller and under its instructions, such as a cloud system provider."
+  },
+  {
+   "frontEn": "Purpose specification",
+   "frontZh": "目的明确原则",
+   "backZh": "收集个人数据时就要说明用途，以后的使用以此为界。",
+   "backEn": "The principle that the purpose is stated when personal data is collected, which sets the limits for later use."
+  },
+  {
+   "frontEn": "Privacy impact assessment (PIA)",
+   "frontZh": "隐私影响评估",
+   "backZh": "在新处理活动开始前，分析它对个人的风险，并确定降低风险的措施。",
+   "backEn": "An analysis, made before a new processing activity begins, of its risks to individuals and the measures to reduce them."
+  },
+  {
+   "frontEn": "Pseudonymization",
+   "frontZh": "假名化",
+   "backZh": "用编号等代替身份信息，另存对照资料。仍可还原，所以仍是个人数据。",
+   "backEn": "Replacing identifying details with codes and storing the key separately. It can be reversed, so the result is still personal data."
+  },
+  {
+   "frontEn": "Privacy by design",
+   "frontZh": "隐私融入设计",
+   "backZh": "从设计阶段就把隐私保护放进系统和流程，默认设置也最保护个人。",
+   "backEn": "Building privacy protection into systems and processes from the design stage, with defaults that protect the individual most."
+  },
+  {
+   "frontEn": "Data protection officer (DPO)",
+   "frontZh": "数据保护官",
+   "backZh": "就隐私合规提供意见并监督执行，独立工作，不参与决定数据用途。",
+   "backEn": "A person who advises on and monitors privacy compliance, works independently and does not decide how data is used."
+  }
+ ]
+}

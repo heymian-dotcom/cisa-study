@@ -1,0 +1,186 @@
+{
+ "id": "4A8",
+ "objectives": [
+  {
+   "en": "Evaluate how changes are requested, assessed, approved and closed",
+   "zh": "评价变更的申请、评估、批准与关闭",
+   "tip": "变更上线前要有申请、影响评估、批准、测试结果和回退方案。紧急变更可以加快步骤，但事后必须补齐记录和审阅。",
+   "tipEn": "Before go-live a change needs a request, an impact assessment, approval, test results and a back-out plan. An emergency change can move faster, but the records and the review must be completed afterward."
+  },
+  {
+   "en": "Assess segregation of duties and production access",
+   "zh": "评估职责分离与生产环境权限",
+   "tip": "写代码的人不应能自行把代码放进生产环境。人手不足时，由独立人员审阅生产环境的变更日志来补偿。",
+   "tipEn": "The person who writes code should not be able to move it into production alone. Where staff are too few, an independent review of the production change log is the compensating control."
+  },
+  {
+   "en": "Test whether production contains only authorized changes",
+   "zh": "测试生产环境是否只有经授权的变更",
+   "tip": "要找未经授权的变更，从生产环境的实际改动出发，追到批准记录。只从工单出发，查不到没有工单的改动。",
+   "tipEn": "To find unauthorized changes, start from what actually changed in production and trace it to approval. Starting from tickets never reveals a change that has no ticket."
+  },
+  {
+   "en": "Evaluate configuration baselines and configuration records",
+   "zh": "评价配置基线与配置记录",
+   "tip": "配置基线说明系统应该是什么样，配置管理数据库说明有哪些组件、彼此怎样相连。实际状态要定期与两者比较。",
+   "tipEn": "A baseline states how a system should be set. A configuration management database states which components exist and how they connect. Compare the actual state with both at regular intervals."
+  },
+  {
+   "en": "Evaluate patch prioritization, deployment and exceptions",
+   "zh": "评价补丁的定级、部署与例外",
+   "tip": "先修正在被攻击、又暴露在外的重要系统。补丁先测试，再分批部署。不能打补丁时，要有补偿控制、负责人和到期日。",
+   "tipEn": "Fix important systems that are exposed and under active attack first. Test patches and deploy them in stages. When a patch cannot be applied, require a compensating control, an owner and an expiry date."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "标准变更、常规变更还是紧急变更",
+   "en": "Standard, normal or emergency change",
+   "caseZh": "每月按同一脚本更换证书，风险低，已预先批准，是标准变更。升级核心系统要逐次评估，是常规变更。支付正在中断，必须当晚修复，是紧急变更。",
+   "caseEn": "Renewing a certificate every month with the same script is low risk and preapproved, so it is a standard change. A core system upgrade is assessed on its own as a normal change. A fix needed tonight because payments are down is an emergency change.",
+   "refs": [
+    "ITSM",
+    "COBIT"
+   ]
+  },
+  {
+   "zh": "谁批准，谁开发，谁上线",
+   "en": "Who approves, who develops and who deploys",
+   "caseZh": "开发人员修改利率程序，业务负责人验收并批准，运维人员部署。若开发人员同时持有生产环境的写入权限，这三道分工就失去作用。",
+   "caseEn": "A developer changes the interest program, the business owner accepts and approves it, and operations deploys it. If the developer also has write access to production, this division of duties no longer protects anything.",
+   "refs": [
+    "COBIT",
+    "SDLC"
+   ]
+  },
+  {
+   "zh": "从生产追到工单，还是从工单追到生产",
+   "en": "From production to ticket or from ticket to production",
+   "caseZh": "从系统导出全年的程序改动，逐项找工单，可以发现未经授权的变更。从工单出发，找部署记录，只能确认已批准的变更有没有做好。",
+   "caseEn": "Exporting every program change for the year and looking for its ticket reveals unauthorized changes. Starting from tickets and looking for deployment records shows only whether approved changes were carried out properly.",
+   "refs": [
+    "ITAF1205",
+    "ITAF1204"
+   ]
+  },
+  {
+   "zh": "变更没有授权，还是配置已经偏离",
+   "en": "Unauthorized change or configuration drift",
+   "caseZh": "新增防火墙规则没有申请，是变更控制失效。一年前批准的 40 台服务器设置相同，现在有 6 台关闭了日志，要靠与基线比较才能发现。",
+   "caseEn": "A new firewall rule with no request is a failure of change control. Forty servers were approved with identical settings a year ago and six now have logging turned off. Only a comparison with the baseline reveals that.",
+   "refs": [
+    "COBIT",
+    "ISO27001"
+   ]
+  },
+  {
+   "zh": "按评分修补，还是按实际风险修补",
+   "en": "Patching by score or by actual risk",
+   "caseZh": "内部测试机的漏洞评分 9.8，外网登录服务器的漏洞评分 7.5，但后者已有人在利用。应先修补登录服务器，因为它更可能被攻破，后果也更重。",
+   "caseEn": "A vulnerability on an internal test machine scores 9.8. One on an internet-facing login server scores 7.5 but is already being exploited. Patch the login server first, because a breach there is more likely and more damaging.",
+   "refs": [
+    "RISK_FRAMEWORKS",
+    "NIST_CSF"
+   ]
+  },
+  {
+   "zh": "立即打补丁、先缓解，还是接受例外",
+   "en": "Patch now, mitigate first or accept an exception",
+   "caseZh": "补丁可用且测试通过，就部署。补丁还没有发布，先关闭受影响的功能。旧设备永远不会有补丁，就隔离网络，由风险负责人批准并限期更换。",
+   "caseEn": "If a patch exists and passes testing, deploy it. If none is out yet, turn off the affected feature. If old equipment will never get one, isolate it, have the risk owner approve the exception and set a replacement date.",
+   "refs": [
+    "NIST_CSF",
+    "RISK_FRAMEWORKS"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "COBIT 2019 BAI06、BAI07、BAI10 · ITIL（变更支持、服务配置管理）· NIST SP 800-40 Rev. 4",
+  "content": "### 变更为什么要受控\n一家银行把利息计算程序由按月计息改成按日计息。改动只有几行，却会影响每个存款账户。没有控制时，常见的后果是算错金额、系统中断，或有人趁机加入未经授权的代码。\n\n程序通常放在互相隔开的环境中。代码在**开发环境**编写，在**测试环境**检验，最后由运维人员放进处理真实业务的**生产环境**。每次变更都按以下步骤进行。\n\n1. **申请**。写明改什么、为什么改。\n2. **评估影响**。查清会影响哪些系统、用户和安全设置。\n3. **批准**。由业务负责人或获授权的人批准。影响大的，可交**变更咨询委员会**（Change Advisory Board, CAB）讨论。\n4. **测试**。业务用户确认结果正确，业务负责人同意上线。\n5. **上线**。选定时间窗口，准备**回退方案**，即失败时怎样恢复原状。\n6. **核实和关闭**。确认运行正常，更新文件和配置记录。\n\n| 类型 | 适用情况 | 批准方式 |\n|---|---|---|\n| **标准变更** | 低风险、重复、步骤固定 | 预先批准，按步骤做 |\n| **常规变更** | 需要逐次评估 | 上线前批准 |\n| **紧急变更** | 正在中断，或漏洞正被利用 | 指定人员快速批准，事后尽快补齐记录、测试和审阅 |\n\n紧急变更常使用临时的高权限账户。账户要有时限，操作要留日志，用完收回并检查。紧急变更比例偏高，往往说明计划不周，或有人借此绕过审批。\n\n### 分工与自动化流水线\n写代码的人不应能单独把代码放进生产环境，这是变更管理中最重要的**职责分离**（Segregation of Duties, SoD）。小团队做不到时，可由不参与开发的主管定期审阅系统生成的变更日志。\n\nDevSecOps 把开发、安全和运维合在一起做。这样的团队一天可能上线多次，用**流水线**自动测试和部署。分工仍要保留，做法变成由另一人审阅代码，测试和安全扫描不通过就不能上线，并且没有人可以绕过流水线。AI 工具写的代码，也要走同样的审阅和测试。\n\n### 配置管理：知道系统应该是什么样\n**配置项**（Configuration Item, CI）是需要管理的组件，例如服务器、数据库和它们的设置。**配置管理数据库**（CMDB）记录配置项和它们之间的关系。要改一台数据库服务器，查一下就知道网上银行和报表系统会受影响。\n\n**配置基线**是经批准的标准设置，例如关闭不用的服务、开启日志。上线时符合基线，不代表一年后仍然符合。有人临时改过设置又忘了改回，就形成**配置漂移**。要用工具定期比较实际设置与基线，差异要么改正，要么补办批准。云环境常把配置写成代码，由流水线统一部署，称为基础设施即代码（Infrastructure as Code, IaC）。直接在控制台手工修改，同样会造成漂移。\n\n### 补丁管理：先补哪一个\n**补丁**（Patch）是供应商用来修正缺陷或漏洞的更新。流程是掌握资产、获知漏洞、定级、测试、分批部署、核实结果。没有列入资产清单的设备，也就没有人会去修补。\n\n漏洞的严重程度常用通用漏洞评分系统（CVSS）表示，满分 10 分。定级不能只看这个分数。还要看漏洞是否已被利用、系统是否面向互联网、承载什么业务。美国网络安全和基础设施安全局（简称也是 CISA）公布已知被利用漏洞目录（KEV），可作参考。\n\n- **能修补**：先在测试环境验证，再给少量设备安装，稳定后推广。\n- **补丁未出或暂时不能装**：关闭受影响的功能、限制访问，作为临时缓解。\n- **永远不会有补丁**：例如厂商已停止支持的设备。要隔离、加强监控，由风险负责人批准例外并定下更换期限。\n\n> 供应商自动推送的更新也是变更。2024 年 7 月，CrowdStrike 一次有缺陷的安全内容更新同时推送给大量用户，数百万台 Windows 设备崩溃。分批部署可以缩小这类影响。\n\n### 审计师怎样检查\n1. 从生产环境取得系统生成的变更清单，例如程序修改时间或部署记录，追查到已批准的工单。这样才能发现**未经授权的变更**。\n2. 再从工单抽样，检查评估、批准、测试和回退方案。批准时间要早于上线时间。\n3. 核对生产环境的写入权限，看开发人员是否在内。\n4. 抽查服务器的实际设置，与基线和 CMDB 比较。\n5. 用漏洞扫描结果核对补丁报告，逐项查看过期未补的原因和例外批准。",
+  "contentEn": "### Why changes need control\nA bank changes its interest program from monthly to daily calculation. Only a few lines are touched, yet every deposit account is affected. Without control, the usual results are wrong amounts, an outage, or unauthorized code slipped in along the way.\n\nPrograms normally live in separate environments. Code is written in the **development environment** and checked in the **test environment**. Operations staff then move it to the **production environment**, where real business is processed. Every change follows the same steps.\n\n1. **Request.** State what will change and why.\n2. **Impact assessment.** Find out which systems, users and security settings are affected.\n3. **Approval.** The business owner or another authorized person approves. A major change may go to a **change advisory board (CAB)** for discussion.\n4. **Testing.** Business users confirm that the results are right, and the business owner agrees to go live.\n5. **Deployment.** Choose a time window and prepare a **back-out plan**, which says how to return to the previous state if the change fails.\n6. **Verification and closure.** Confirm normal operation and update documents and configuration records.\n\n| Type | When it applies | How it is approved |\n|---|---|---|\n| **Standard change** | Low risk, repeated, fixed steps | Preapproved, then done by the steps |\n| **Normal change** | Needs its own assessment | Approved before deployment |\n| **Emergency change** | An outage in progress or a vulnerability under attack | Fast approval by designated people, with records, testing and review completed soon afterward |\n\nEmergency changes often use a temporary account with high privileges. The account should be time-limited and logged, then withdrawn and checked after use. A high share of emergency changes often means poor planning, or people using the route to avoid approval.\n\n### Segregation of duties and automated pipelines\nThe person who writes code should not be able to put it into production alone. This is the most important **segregation of duties (SoD)** in change management. If a team is too small for that, a manager who does no development can regularly review a system-generated change log.\n\nDevSecOps brings development, security and operations together. Such teams may deploy several times a day through a **pipeline** that tests and deploys automatically. The duties still have to be separated, but in a different form. Another person reviews the code, a failed test or security scan blocks deployment, and nobody can bypass the pipeline. Code written by AI tools goes through the same review and testing.\n\n### Configuration management: know what a system should look like\nA **configuration item (CI)** is a component that needs to be managed, such as a server, a database or their settings. A **configuration management database (CMDB)** records these items and the relationships between them. Before changing a database server, staff can look it up and see that online banking and the reporting system depend on it.\n\nA **configuration baseline** is an approved standard setting, for example with unused services turned off and logging turned on. Meeting the baseline at go-live does not mean meeting it a year later. When someone alters a setting temporarily and forgets to restore it, the result is **configuration drift**. Tools should regularly compare actual settings with the baseline, and each difference should be corrected or formally approved. In the cloud, configuration is often written as code and deployed through a pipeline, which is called infrastructure as code (IaC). Manual changes in the console cause drift there too.\n\n### Patch management: what to fix first\nA **patch** is a vendor update that corrects a defect or vulnerability. The process is to know the assets, learn of vulnerabilities, rank them, test, deploy in stages and verify the result. Nobody patches a device that is missing from the asset inventory.\n\nThe severity of a vulnerability is often shown by a score out of 10 under the Common Vulnerability Scoring System (CVSS). Ranking should not rest on that score alone. Ask also whether the vulnerability is already being exploited, whether the system faces the internet and what business it supports. The US Cybersecurity and Infrastructure Security Agency, also abbreviated CISA, publishes a catalog of known exploited vulnerabilities (KEV) that helps with this.\n\n- **A patch can be applied:** verify it in the test environment, install it on a few devices, then roll it out once it proves stable.\n- **No patch yet, or it cannot be installed for now:** turn off the affected feature or restrict access as a temporary mitigation.\n- **There will never be a patch:** this is typical of equipment the vendor no longer supports. Isolate it, monitor it more closely, have the risk owner approve an exception and set a replacement date.\n\n> Updates pushed automatically by a vendor are changes as well. In July 2024 a faulty CrowdStrike security content update went out to a large number of customers at once, and millions of Windows devices crashed. Staged deployment limits this kind of damage.\n\n### What the auditor checks\n1. Obtain a system-generated list of changes from production, such as program modification dates or deployment records, and trace it to approved tickets. Only this direction reveals **unauthorized changes**.\n2. Then sample tickets and check the assessment, approval, testing and back-out plan. Approval must come before deployment.\n3. Review who has write access to production and whether developers are among them.\n4. Compare the actual settings of sampled servers with the baseline and the CMDB.\n5. Check patch reports against vulnerability scan results, and review the reason and the approved exception for each overdue patch.",
+  "keyPoints": [
+   {
+    "zh": "变更上线前要有影响评估、批准、测试结果和回退方案。",
+    "en": "Before deployment, a change needs an impact assessment, approval, test results and a back-out plan."
+   },
+   {
+    "zh": "紧急变更可以先处理，事后必须补齐记录、测试和审阅。",
+    "en": "An emergency change may go ahead quickly, but records, testing and review must follow."
+   },
+   {
+    "zh": "开发人员不应能单独把代码放进生产环境，自动化流水线也一样。",
+    "en": "A developer should not be able to put code into production alone, and automated pipelines are no exception."
+   },
+   {
+    "zh": "查未经授权的变更，要从生产环境的实际改动追到工单。",
+    "en": "To find unauthorized changes, trace from actual changes in production back to tickets."
+   },
+   {
+    "zh": "配置漂移要靠定期比较实际设置与批准的基线来发现。",
+    "en": "Configuration drift is found by regularly comparing actual settings with the approved baseline."
+   },
+   {
+    "zh": "补丁按实际风险排序。不能修补的系统要有补偿控制和限期例外。",
+    "en": "Rank patches by actual risk. Systems that cannot be patched need compensating controls and a time-limited exception."
+   }
+  ],
+  "examTips": [
+   "题目问怎样发现未经授权的变更，选“从生产环境的改动追到批准”。从工单抽样，样本里永远不会有漏报的变更。",
+   "紧急变更没有事先走完整流程，本身不是缺陷。没有事后批准和审阅，才是审计发现。",
+   "小公司的开发人员兼做上线，优先选独立审阅变更日志这类补偿控制，再考虑增聘人手。",
+   "重要补丁发布后，直接装到生产环境通常不是最佳答案。先评估风险并测试，再分批部署。"
+  ],
+  "examTipsEn": [
+   "To detect unauthorized changes, choose tracing from production changes to approval. A sample drawn from tickets can never contain a change that was not reported.",
+   "It is not a deficiency that an emergency change skipped the full process beforehand. The finding is the absence of approval and review afterward.",
+   "When a developer in a small company also deploys, prefer a compensating control such as independent review of change logs before hiring more staff.",
+   "When an important patch comes out, installing it straight into production is rarely the best answer. Assess the risk and test first, then deploy in stages."
+  ],
+  "mnemonic": "从工单查到系统，看“批了的有没有做好”。从系统查到工单，看“做了的有没有批过”。",
+  "mnemonicEn": "Ticket to system asks whether what was approved was done properly. System to ticket asks whether what was done had been approved."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Emergency change",
+   "frontZh": "紧急变更",
+   "backZh": "为恢复服务或堵住正被利用的漏洞而尽快实施的变更。可以简化事前步骤，事后要补齐记录和审阅。",
+   "backEn": "A change made as fast as possible to restore service or close a vulnerability under attack. Steps beforehand may be shortened, but records and review follow."
+  },
+  {
+   "frontEn": "Back-out plan",
+   "frontZh": "回退方案",
+   "backZh": "变更失败时，把系统恢复到原来状态的步骤，要在上线前准备好。",
+   "backEn": "The steps for returning a system to its previous state if a change fails, prepared before deployment."
+  },
+  {
+   "frontEn": "Configuration baseline",
+   "frontZh": "配置基线",
+   "backZh": "某一时点经正式批准的标准设置，以后用来比较和控制变动。",
+   "backEn": "A standard setting formally approved at a point in time and used afterward for comparison and control."
+  },
+  {
+   "frontEn": "Configuration drift",
+   "frontZh": "配置漂移",
+   "backZh": "系统的实际设置逐渐偏离已批准的基线，常由手工修改造成。",
+   "backEn": "The gradual departure of actual settings from the approved baseline, often caused by manual changes."
+  },
+  {
+   "frontEn": "Configuration management database (CMDB)",
+   "frontZh": "配置管理数据库",
+   "backZh": "记录配置项的属性和相互关系，用来判断一次变更会影响哪些系统。",
+   "backEn": "A record of configuration items, their attributes and their relationships, used to see what a change will affect."
+  },
+  {
+   "frontEn": "Staged deployment",
+   "frontZh": "分批部署",
+   "backZh": "先给少量设备安装更新，确认稳定后再逐步推广，以控制缺陷的影响范围。",
+   "backEn": "Installing an update on a few devices first and extending it once stable, which limits the reach of a defect."
+  },
+  {
+   "frontEn": "Patch exception",
+   "frontZh": "补丁例外",
+   "backZh": "由风险负责人批准的限期豁免，写明不能修补的原因、补偿控制和到期日。",
+   "backEn": "A time-limited waiver approved by the risk owner, stating why the patch cannot be applied, the compensating controls and the expiry date."
+  }
+ ]
+}

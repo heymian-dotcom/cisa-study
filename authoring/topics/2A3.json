@@ -1,0 +1,178 @@
+{
+ "id": "2A3",
+ "objectives": [
+  {
+   "en": "Tell policies, standards, procedures and guidelines apart",
+   "zh": "区分政策、标准、程序与指南",
+   "tip": "政策说明管理层的要求和原因，标准写出必须达到的具体规格，程序写出操作步骤，指南只提供建议。前三类必须遵守。",
+   "tipEn": "A policy states what management requires and why. A standard gives specific mandatory requirements, a procedure gives the steps and a guideline only advises. The first three are mandatory."
+  },
+  {
+   "en": "Evaluate how policies are developed, approved and communicated",
+   "zh": "评价政策的制定、批准与传达",
+   "tip": "政策要有高级管理层或董事会批准，并让受影响的人看得到、看得懂。没人知道的政策很难执行，也很难追究责任。",
+   "tipEn": "Policies need approval from senior management or the board and must reach the people they affect in terms they understand. A policy nobody knows about is hard to carry out or enforce."
+  },
+  {
+   "en": "Evaluate exceptions and compare practice with documents",
+   "zh": "评价例外并对照文件与实际做法",
+   "tip": "例外要有理由、风险评估、有权限者的批准、补偿控制和到期日。缺少批准的偏离就是违规。",
+   "tipEn": "An exception needs a reason, a risk assessment, approval by someone with authority, compensating controls and an expiry date. A deviation without approval is a violation."
+  },
+  {
+   "en": "Keep policies current as technology and rules change",
+   "zh": "使政策跟上技术与法规变化",
+   "tip": "除了定期审阅，法规、业务、技术或重大事件有变化时也要更新。等到年度审阅才改，中间会留下空档。",
+   "tipEn": "Besides scheduled reviews, update documents when laws, business, technology or a major incident changes the picture. Waiting for the annual review leaves a gap."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "政策、标准、程序还是指南",
+   "en": "Policy, standard, procedure or guideline",
+   "caseZh": "“客户资料必须受到保护”是政策。“笔记本电脑必须使用 AES-256 加密”是标准。“打开设置，启用加密，再登记恢复密钥”是程序。“建议在公共场所使用防窥膜”是指南。",
+   "caseEn": "“Customer data must be protected” is a policy. “Laptops must use AES-256 encryption” is a standard. “Open settings, turn on encryption and register the recovery key” is a procedure. “A privacy screen is recommended in public places” is a guideline.",
+   "refs": [
+    "COBIT",
+    "ISO27001"
+   ]
+  },
+  {
+   "zh": "谁起草，谁批准",
+   "en": "Who drafts and who approves",
+   "caseZh": "IT 部门熟悉技术，可以起草远程办公政策，并征求法务、人事和业务部门意见。批准应由高级管理层作出，因为政策约束全公司，还要靠管理层提供资源和追究违规。",
+   "caseEn": "IT knows the technology and may draft the remote work policy with input from legal, human resources and business units. Senior management should approve it, because the policy binds the whole company and depends on management for resources and enforcement.",
+   "refs": [
+    "COBIT"
+   ]
+  },
+  {
+   "zh": "自上而下还是自下而上",
+   "en": "Top-down or bottom-up",
+   "caseZh": "总公司先定统一政策，各工厂再据此写程序，这是自上而下，要求容易一致。各工厂先按自己的风险写做法，总公司再汇总，这是自下而上，贴近实际，但不同工厂可能互相矛盾。",
+   "caseEn": "When headquarters sets one policy and each plant writes procedures from it, the approach is top-down and requirements tend to be consistent. When each plant first writes rules for its own risks and headquarters combines them, the approach is bottom-up. It is practical, but the plants may contradict one another.",
+   "refs": [
+    "COBIT"
+   ]
+  },
+  {
+   "zh": "批准的例外还是违规",
+   "en": "Approved exception or violation",
+   "caseZh": "一台旧设备不支持多因素认证，也就是除密码外再验证一次身份。风险负责人批准例外六个月，并把设备隔离在单独的网络内，这是受控的例外。若主管只在口头上说“先这样用”，就是违规，也没有人评估过风险。",
+   "caseEn": "An old machine does not support multifactor authentication, which asks for a second proof of identity besides the password. The risk owner approves a six-month exception and has the machine isolated on its own network. That is a controlled exception. If a supervisor merely says to keep using it for now, it is a violation, and nobody has assessed the risk.",
+   "refs": [
+    "COBIT",
+    "RISK_FRAMEWORKS"
+   ]
+  },
+  {
+   "zh": "文件有缺口还是执行有缺口",
+   "en": "Gap in the document or gap in practice",
+   "caseZh": "政策没有提到外部 AI 工具，员工把合同贴了进去，问题在于文件没有覆盖新风险。若政策已明确禁止，员工仍然这样做，就要检查培训、技术限制和监督为什么没有起作用。",
+   "caseEn": "A policy says nothing about outside AI tools, and employees paste contracts into them. The document fails to cover a new risk. If the policy clearly forbids this and employees still do it, find out why training, technical restrictions and monitoring did not work.",
+   "refs": [
+    "ITAF1008",
+    "AI_GOV"
+   ]
+  },
+  {
+   "zh": "定期审阅还是立即更新",
+   "en": "Scheduled review or immediate update",
+   "caseZh": "数据保留政策每年 12 月审阅。6 月公布的新法规缩短了保留期限，公司应马上评估影响并修改政策。审阅日期还没到，不能成为继续按旧规定处理的理由。",
+   "caseEn": "The data retention policy is reviewed every December. In June a new law shortens the retention period. The company should assess the impact and change the policy at once. The fact that the review is not yet due is no reason to keep following the old rule.",
+   "refs": [
+    "COBIT",
+    "PRIVACY"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "COBIT · ITAF 1008（标准）",
+  "content": "### 四类文件各管一件事\n一家制造企业允许员工使用生成式 AI，又担心图纸和客户资料外泄。它需要几类文件，从原则一直写到操作。\n\n| 文件 | 作用 | 是否必须遵守 | 制造企业的例子 |\n|---|---|---|---|\n| **政策**（Policy） | 说明管理层要求什么、为什么 | 必须 | 客户资料不得输入未经批准的 AI 工具 |\n| **标准**（Standard） | 规定具体、可衡量的要求 | 必须 | 只能使用获批清单上的工具，并以公司账号登录 |\n| **程序**（Procedure） | 列出完成工作的步骤 | 必须 | 申请新工具的五个步骤和审批人 |\n| **指南**（Guideline） | 提供建议和做法参考 | 建议 | 提问前先删去人名和项目代号 |\n\n标准里常见的一种叫**基线**（Baseline），规定某类系统至少要达到的配置，例如每台服务器都必须关闭不用的服务。**实务**（Practice）是员工平时真正的做法，可能与文件一致，也可能不一致。\n\n政策变动少，语言简短，通常不写产品名称。技术细节放在标准和程序中，更换工具时就不必重新请高级管理层批准政策。\n\n### 从制定到执行\n1. **找出需要**。从业务目标、风险和法律要求出发。\n2. **起草**。熟悉业务的部门主笔，征求法务、人事、IT 和使用部门的意见。\n3. **批准**。政策由高级管理层或董事会批准，程序通常由流程负责人批准。\n4. **传达**。发布、培训，并让员工确认已经阅读。供应商和临时人员也要包括在内。\n5. **执行与监督**。用技术限制、检查和处分使政策落实。\n6. **审阅**。按计划检查，情况改变时提前更新。\n\n制定方向有两种。**自上而下**由公司政策推导出各部门的要求，容易保持一致。**自下而上**由一线按实际风险提出做法，比较实用，但可能互相矛盾。许多机构两者并用，先定统一政策，再吸收一线意见。\n\n每份文件都应写明负责人、适用范围、版本、批准日期和下次审阅日期。员工能找到的，必须是最新版本。\n\n### 例外要受控制\n有时确实做不到。工厂里一台旧设备不能安装公司规定的安全软件，停用又会让生产线停工。这时可以申请**例外**（Exception），写明原因、风险、补偿控制和到期日，再由有权接受该风险的人批准。到期后重新评估，不能自动延续。\n\n> 例外太多，本身就是线索。可能是标准脱离实际，也可能是批准过于随便。\n\n### 文件与做法不同时怎么办\n审计师先看文件，再看实际。检查顺序如下：\n\n1. 主要风险有没有政策覆盖，包括云服务、远程办公、自带设备和 AI。\n2. 文件有没有经适当层级批准，内容是否现行有效，彼此有没有矛盾。\n3. 有关人员是否知道并理解。\n4. 实际有没有照做。用观察、检查系统配置和重新执行来验证，不要只问负责人。\n\n发现做法与程序不同，先查明原因和风险。操作人员可能漏了关键步骤，也可能是系统已经升级，程序却没有更新。前一种要纠正执行，后一种要更新文件。\n\n机构没有书面程序时，审计师不能就此停止工作。先访谈和观察，弄清现行做法，评价它能否控制风险，再报告没有文件会带来的问题，例如人员离职后无人知道怎样操作。审计师可以指出政策缺少什么，但不替管理层编写并批准政策。",
+  "contentEn": "### Four kinds of documents with different jobs\nA manufacturer lets employees use generative AI but worries that drawings and customer data will leak. It needs several kinds of documents, from principles down to daily operation.\n\n| Document | Purpose | Mandatory? | Example at the manufacturer |\n|---|---|---|---|\n| **Policy** | States what management requires and why | Yes | Customer data must not be entered into AI tools that have not been approved |\n| **Standard** | Sets specific, measurable requirements | Yes | Use only tools on the approved list and sign in with a company account |\n| **Procedure** | Lists the steps for doing the work | Yes | The five steps and the approver for requesting a new tool |\n| **Guideline** | Offers advice and good practice | Recommended | Remove names and project codes before asking a question |\n\nOne common kind of standard is a **baseline**, which sets the minimum configuration for a type of system. An example is that every server must have unused services turned off. A **practice** is what employees really do from day to day, which may or may not match the documents.\n\nPolicies change rarely, are short and usually name no products. Technical details belong in standards and procedures, so that a change of tool does not send the policy back to senior management for approval.\n\n### From drafting to enforcement\n1. **Identify the need.** Start from business goals, risks and legal requirements.\n2. **Draft.** The department that knows the work writes the text and consults legal, human resources, IT and the users.\n3. **Approve.** Senior management or the board approves policies. Process owners usually approve procedures.\n4. **Communicate.** Publish, train and have employees confirm that they have read the document. Include vendors and temporary staff.\n5. **Enforce and monitor.** Put the policy into effect through technical restrictions, checks and disciplinary action.\n6. **Review.** Check on schedule, and update earlier if circumstances change.\n\nDocuments can be developed in two directions. The **top-down** approach derives departmental requirements from corporate policy, which keeps them consistent. In the **bottom-up** approach, the front line proposes rules based on actual risks. These are practical but may contradict one another. Many organizations combine the two, setting a common policy first and then taking in views from the front line.\n\nEach document should show its owner, scope, version, approval date and next review date. The version employees can find must be the current one.\n\n### Keep exceptions under control\nSometimes a rule cannot be followed. An old machine in the plant cannot run the required security software, and retiring it would stop the production line. The department can request an **exception** that states the reason, the risk, the compensating controls and an expiry date. A person with authority to accept that risk then approves it. On expiry it is assessed again, with no automatic renewal.\n\n> A large number of exceptions is itself a clue. The standard may be unrealistic, or approval may be too easy to get.\n\n### When documents and practice differ\nThe auditor looks first at the documents and then at what happens. The order is as follows:\n\n1. Do policies cover the main risks, including cloud services, remote work, personal devices and AI?\n2. Were the documents approved at the right level, are they current and do they agree with one another?\n3. Do the people concerned know and understand them?\n4. Are they followed? Verify this by observing, inspecting system settings and reperforming, and do not rely only on asking the person in charge.\n\nIf practice differs from a procedure, find the reason and the risk first. Operators may be skipping a key step, or the system may have been upgraded while the procedure stayed the same. In the first case, correct what people do. In the second, update the document.\n\nA lack of written procedures does not end the audit. Interview and observe to learn the current practice, judge whether it controls the risk and then report what the missing documents could lead to. When an employee leaves, for example, nobody else may know how to do the job. The auditor may point out what a policy lacks but does not write and approve policy for management.",
+  "keyPoints": [
+   {
+    "zh": "政策说要求和原因，标准给规格，程序写步骤，指南提建议。",
+    "en": "A policy gives the requirement and the reason, a standard the specifics, a procedure the steps and a guideline advice."
+   },
+   {
+    "zh": "政策由高级管理层或董事会批准，才有约束全公司的权威。",
+    "en": "Approval by senior management or the board gives a policy authority over the whole company."
+   },
+   {
+    "zh": "自上而下容易一致，自下而上更贴近实际风险。",
+    "en": "Top-down development helps consistency. Bottom-up development stays closer to actual risks."
+   },
+   {
+    "zh": "例外要有理由、补偿控制、批准和到期日。口头同意不算批准的例外。",
+    "en": "An exception needs a reason, compensating controls, approval and an expiry date. A verbal agreement does not qualify."
+   },
+   {
+    "zh": "文件和做法不同，先查原因和风险，再决定改做法还是改文件。",
+    "en": "If documents and practice differ, find the reason and the risk before deciding which one to change."
+   },
+   {
+    "zh": "法规、技术或业务变化时要及时更新政策，不必等年度审阅。",
+    "en": "Update policies when law, technology or business changes, without waiting for the annual review."
+   }
+  ],
+  "examTips": [
+   "看关键词判断文件类型：管理层意图是政策，具体数值是标准，一步一步是程序，“建议”是指南。",
+   "问信息系统政策最终由谁批准或负责，选高级管理层或董事会。IT 部门可以起草和执行。",
+   "没有书面程序时，审计师接下来应识别并评价现行做法。停止审计或替对方写程序都不合适。",
+   "政策“已经发布”不能证明有效。更好的证据是系统配置、抽查结果和员工实际行为。"
+  ],
+  "examTipsEn": [
+   "Look for clues to the type of document. Management intent means policy, a specific value means standard, step by step means procedure and advice means guideline.",
+   "If asked who approves or is ultimately responsible for IS policy, choose senior management or the board. IT may draft it and carry it out.",
+   "When there are no written procedures, the auditor’s next step is to identify and evaluate current practices. Stopping the audit or writing the procedures is not appropriate.",
+   "A published policy is not proof that it works. System settings, test results and what employees actually do are better evidence."
+  ],
+  "mnemonic": "政策说客户资料不能外泄，标准说只用清单上的工具，程序说申请要走五步，指南说最好先删掉人名。",
+  "mnemonicEn": "The policy says customer data must not leak. The standard says to use only listed tools. The procedure gives five steps for a request. The guideline suggests removing names first."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Policy",
+   "frontZh": "政策",
+   "backZh": "由高级管理层批准的文件，说明机构的要求、意图和责任。",
+   "backEn": "A document approved by senior management that states the organization’s requirements, intent and responsibilities."
+  },
+  {
+   "frontEn": "Standard",
+   "frontZh": "标准",
+   "backZh": "支持政策的强制性具体要求，可以用来衡量是否达到。",
+   "backEn": "A specific mandatory requirement that supports policy and against which performance can be measured."
+  },
+  {
+   "frontEn": "Procedure",
+   "frontZh": "程序",
+   "backZh": "为落实政策和标准而编写的详细操作步骤。",
+   "backEn": "Detailed steps for carrying out policies and standards."
+  },
+  {
+   "frontEn": "Guideline",
+   "frontZh": "指南",
+   "backZh": "帮助员工达到要求的建议，可以按情况采用其他合适做法。",
+   "backEn": "Advice that helps people meet requirements. Other suitable methods may be used where circumstances call for them."
+  },
+  {
+   "frontEn": "Baseline",
+   "frontZh": "基线",
+   "backZh": "某类系统必须达到的最低配置或控制水平。",
+   "backEn": "The minimum configuration or level of control that a type of system must meet."
+  },
+  {
+   "frontEn": "Policy exception",
+   "frontZh": "政策例外",
+   "backZh": "经有权限者批准、有理由、有补偿控制并设有到期日的偏离。",
+   "backEn": "A deviation approved by someone with authority, with a reason, compensating controls and an expiry date."
+  },
+  {
+   "frontEn": "Acceptable use policy",
+   "frontZh": "可接受使用政策",
+   "backZh": "说明员工可以怎样使用公司的设备、网络、数据和 AI 工具，以及违反的后果。",
+   "backEn": "A policy on how employees may use company devices, networks, data and AI tools and what happens if they do not comply."
+  }
+ ]
+}

@@ -1,0 +1,184 @@
+{
+ "id": "5A2",
+ "objectives": [
+  {
+   "en": "Assess layered physical access controls",
+   "zh": "评价分层的物理访问控制",
+   "tip": "从园区、大楼、机房到机柜逐层设防，越靠近重要设备，能进入的人越少。只守大门，等于门后没有控制。",
+   "tipEn": "Set controls layer by layer from the grounds to the building, the computer room and the rack, with fewer people allowed at each step. If only the front gate is guarded, there is no control behind it."
+  },
+  {
+   "en": "Match entry controls to the way people get in without authorization",
+   "zh": "按未授权进入的方式选择控制",
+   "tip": "有人跟着别人进门，用双门互锁或保安。有人拿别人的卡进门，要加第二种认证。监控录像只能帮助发现和追查。",
+   "tipEn": "If people follow others in, use an interlocking double door or a guard. If someone uses another person’s card, add a second factor. Camera footage only helps detect and investigate."
+  },
+  {
+   "en": "Assess power, cooling and water protection",
+   "zh": "评价供电、温湿度与防水保护",
+   "tip": "不间断电源撑住最初几分钟，发电机撑住长时间停电。两者缺一，停电时服务都可能中断。",
+   "tipEn": "An uninterruptible power supply covers the first minutes and a generator covers a long outage. If either is missing, a power cut can stop the service."
+  },
+  {
+   "en": "Assess fire detection and suppression with human safety first",
+   "zh": "以人员安全为先评价火灾探测与灭火",
+   "tip": "先探测、报警、疏散，再灭火。二氧化碳会使人窒息，不能用在有人工作的房间。",
+   "tipEn": "Detect, warn and evacuate before suppressing the fire. Carbon dioxide suffocates people and does not belong in rooms where they work."
+  },
+  {
+   "en": "Gather evidence on physical and environmental controls",
+   "zh": "取得物理与环境控制的证据",
+   "tip": "自有机房要亲自走一遍。托管机房看独立审计报告，并确认报告范围包括自己使用的场地。",
+   "tipEn": "Walk through your own data center. For a hosted one, read the independent audit report and confirm that it covers the facility you use."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "防尾随还是防冒用",
+   "en": "Stopping tailgating or a borrowed card",
+   "caseZh": "员工刷卡开门，后面的人趁门没关跟着进入，这是尾随，要用一次只放一人的双门互锁通道。外人捡到员工卡自己刷进来，这是冒用，要在刷卡之外加密码或指纹。",
+   "caseEn": "An employee opens a door with a card and someone slips in behind. That is tailgating, and an interlocking double door that admits one person at a time stops it. A stranger who finds a card and uses it is an impostor, and a PIN or fingerprint in addition to the card stops that.",
+   "refs": [
+    "ISO27001"
+   ]
+  },
+  {
+   "zh": "阻止进入还是事后发现",
+   "en": "Preventing entry or detecting it later",
+   "caseZh": "仓库装了摄像头，但门锁坏了一个月。摄像头能拍下有人搬走服务器，却拦不住。要防止失窃，应先修好门锁。录像若没有人看，连及时发现也做不到。",
+   "caseEn": "A warehouse has cameras, but the door lock has been broken for a month. The cameras can record someone carrying a server away but cannot stop it. To prevent theft, fix the lock first. If nobody watches the footage, even detection comes too late.",
+   "refs": [
+    "ISO27001",
+    "ITAF1205"
+   ]
+  },
+  {
+   "zh": "断电时开锁还是上锁",
+   "en": "Unlocked or locked when power fails",
+   "caseZh": "大楼断电时，办公区出口的电子锁应自动打开，让人逃生。存放现金的金库可以保持上锁，但里面的人仍要能从内侧开门。人员安全优先于财物。",
+   "caseEn": "When a building loses power, electronic locks on office exits should open so that people can escape. A cash vault may stay locked, but anyone inside must still be able to open the door. People come before property.",
+   "refs": [
+    "ISO27001"
+   ]
+  },
+  {
+   "zh": "不间断电源还是发电机",
+   "en": "UPS or generator",
+   "caseZh": "停电 10 秒，服务器全部重启，说明缺少不间断电源，或它没有起作用。停电 3 小时，服务器在第 20 分钟关机，说明电池耗尽后没有发电机接手。",
+   "caseEn": "Power fails for 10 seconds and every server restarts, so there is no working UPS. Power fails for 3 hours and the servers go off after 20 minutes, so no generator took over when the batteries ran out.",
+   "refs": [
+    "ISO27001",
+    "ISO22301"
+   ]
+  },
+  {
+   "zh": "气体、喷淋与人员安全",
+   "en": "Gas, sprinklers and human safety",
+   "caseZh": "机房有工程师轮班。二氧化碳不留残渣，但会使人窒息，所以不能选。可选洁净气体，并在喷放前报警疏散。预算有限时，可用平时管内无水的喷淋，减少漏水风险。",
+   "caseEn": "Engineers work shifts in the computer room. Carbon dioxide leaves no residue but suffocates people, so it is ruled out. A clean agent with an alarm and evacuation before discharge is suitable. On a tight budget, sprinklers whose pipes stay empty reduce the risk of leaks.",
+   "refs": [
+    "ISO27001"
+   ]
+  },
+  {
+   "zh": "亲自观察还是依赖报告",
+   "en": "Observing directly or relying on a report",
+   "caseZh": "自有机房由审计师现场查看门禁和灭火器。托管商不让每个客户进场检查，就取得独立审计师的报告，核对场地、期间和例外，再检查自己应做的控制。",
+   "caseEn": "For the organization’s own data center, the auditor inspects entry controls and extinguishers on site. When a hosting provider does not let every customer inspect, obtain the independent auditor’s report, check its sites, period and exceptions, and test the controls the customer must perform.",
+   "refs": [
+    "ITAF1205",
+    "ITAF1206",
+    "SOC_REPORTS"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "ISO/IEC 27001:2022 附录 A 物理控制 · ITAF 1205（证据）· COBIT 2019 DSS05（安全服务管理）",
+  "content": "### 从大门一路走到机柜\n再强的密码，也挡不住有人直接搬走服务器。物理控制的做法是**分层防护**，每过一层，能进入的人就更少。以一家保险公司的数据中心为例：\n\n1. **园区**有围栏、照明和保安。建筑物外不挂“数据中心”招牌，免得引人注意。\n2. **大楼**有前台登记和工作证。收货区与办公区分开，送货人员不能走进内部。\n3. **机房**刷卡加指纹才能进入，门口设双门互锁通道。\n4. **机柜**单独上锁。与其他公司共用机房时，这一层尤其重要。\n\n访客要有接待人、登记进出时间、佩戴临时证件，并全程有人陪同。清洁工和维修人员常在下班后进入，也要按同样规则管理。\n\n### 按漏洞选择控制\n| 怎样进入 | 有效的控制 | 作用不足的做法 |\n|---|---|---|\n| **尾随**（Tailgating），跟在别人身后进门 | 双门互锁通道（Mantrap），一次只放一人 | 单独使用刷卡门 |\n| **冒用**，拿别人的卡进门 | 刷卡再加密码或指纹 | 只在工作证上印照片，但没有人核对 |\n| **离职后仍能进入** | 与人事系统联动，当天停用门禁卡 | 每年才核对一次名单 |\n| **从窗户或吊顶进入** | 机房不设外窗，墙体砌到楼板，装移动探测器 | 只加强正门 |\n\n摄像头和进出记录属于检测性控制，用于发现和追查。要有人查看，保存时间也要够长。带人脸识别的摄像头还会收集个人信息，应先确认用途合法并告知员工。\n\n电子门锁要考虑断电。**故障时开锁**（Fail-safe）便于逃生，用于有人的区域。**故障时上锁**（Fail-secure）保护财物，但里面的人必须始终能从内侧出去。\n\n### 供电、温度和水\n| 问题 | 后果 | 对应设备 |\n|---|---|---|\n| **电涌**（Surge），瞬间高压 | 烧坏部件 | 电涌保护器 |\n| **短暂停电或电压不足** | 服务器突然关机，数据可能损坏 | **不间断电源**（UPS），用电池立即供电 |\n| **长时间停电** | 电池耗尽后停机 | **发电机**，在电池耗尽前接手 |\n| **一条供电线路中断** | 整栋楼停电 | 由两个变电站分别供电 |\n\n假设电池能撑 15 分钟，发电机 1 分钟内可以启动，衔接就没有问题。若燃料只够 8 小时，台风后道路中断一天，就仍会停机。所以要看燃料量和带负载测试的记录。\n\n机房温度过高会令设备关机。湿度太低容易产生静电，太高会使部件受潮腐蚀。温湿度要有传感器和告警。漏水探测器装在架空地板下和空调附近，机房也不要设在地下室或水管下方。\n\n空调、门禁和摄像头现在多半联网，本身也是 IT 设备。它们要改掉默认密码、及时更新，并与业务网络隔开。\n\n### 火灾先保人，再保设备\n烟雾探测器装在天花板和架空地板下，触发后先报警疏散，再启动灭火，并联动关闭空调和电源。\n\n| 灭火方式 | 特点 | 适用情况 |\n|---|---|---|\n| **湿式喷淋** | 管内一直有水，动作快，漏水会损坏设备 | 办公区 |\n| **干式和预作用喷淋** | 平时管内无水。预作用式要探测器报警、喷头也受热打开，才会喷水 | 担心漏水或误喷的机房 |\n| **洁净气体**，例如 FM-200 | 不导电，不留残渣，房间要密封，喷放前要疏散 | 重要设备机房 |\n| **二氧化碳** | 赶走氧气，会使人窒息死亡 | 只限无人区域 |\n\n早期使用的哈龙（Halon）会破坏臭氧层，已停止生产，现在用其他气体代替。\n\n> 任何物理控制都不能妨碍逃生。紧急出口被锁住，即使是为了防盗，也是需要立即处理的重大问题。\n\n### 审计师怎样检查\n1. 从入口走到机柜，亲自观察门是否常开、访客是否有人陪同。\n2. 把门禁名单与在职员工和业务需要比对，再抽查离职人员。\n3. 查看发电机、电池、灭火设备和告警的测试与保养记录。\n4. 托管机房和云服务看独立审计报告，核对范围、期间和例外。\n5. 不要漏掉分支机构的网络机柜、备份存放点和报废设备暂存处。",
+  "contentEn": "### Walk from the gate to the rack\nEven the strongest password cannot stop someone from carrying a server away. Physical control relies on **layered protection**, with fewer people admitted at each layer. Take an insurance company’s data center:\n\n1. **The grounds** have fences, lighting and guards. No sign outside says “data center,” so the building draws no attention.\n2. **The building** has a reception desk and staff badges. The loading area is separate, and delivery workers cannot walk into the interior.\n3. **The computer room** requires a card and a fingerprint, with an interlocking double door at the entrance.\n4. **Each rack** has its own lock. This layer matters most when the room is shared with other companies.\n\nEvery visitor needs a host, a record of arrival and departure, a temporary badge and an escort throughout. Cleaners and repair workers often come in after hours and must follow the same rules.\n\n### Choose controls that fit the weakness\n| How someone gets in | Control that works | Measure that falls short |\n|---|---|---|\n| **Tailgating**, or following another person in | An interlocking double door (mantrap) that admits one person at a time | A card reader on its own |\n| **Impersonation**, using someone else’s card | A card plus a PIN or fingerprint | A photo on the badge that nobody checks |\n| **Access after leaving the company** | A link to the HR system that disables cards the same day | Checking the list once a year |\n| **Entry through a window or ceiling** | No outside windows, walls built up to the structural slab, motion sensors | Strengthening only the main door |\n\nCameras and entry logs are detective controls, used to discover and investigate. Someone must review them, and they must be kept long enough. Cameras with facial recognition also collect personal data, so confirm that the purpose is lawful and inform employees.\n\nElectronic locks must allow for power failure. **Fail-safe** locks open, which helps people escape, and suit occupied areas. **Fail-secure** locks stay shut to protect property, but anyone inside must always be able to get out.\n\n### Power, temperature and water\n| Problem | Consequence | Equipment |\n|---|---|---|\n| **Surge**, a moment of high voltage | Burned-out components | Surge protector |\n| **Brief outage or low voltage** | Servers stop suddenly and data may be damaged | **Uninterruptible power supply (UPS)**, which switches to batteries at once |\n| **Long outage** | Systems stop once the batteries run out | **Generator**, which takes over before that point |\n| **Loss of one supply line** | The whole building goes dark | Separate feeds from two substations |\n\nSuppose the batteries last 15 minutes and the generator starts within 1 minute. The handover works. If there is fuel for only 8 hours and a typhoon blocks the roads for a day, the systems will still stop. That is why fuel levels and records of tests under load matter.\n\nOverheating makes equipment shut down. Air that is too dry causes static electricity, and air that is too damp corrodes components. Temperature and humidity need sensors and alarms. Water detectors belong under the raised floor and near air conditioners, and the room should not be in a basement or below water pipes.\n\nAir conditioners, door controls and cameras are now mostly networked, so they are IT devices too. They need new passwords in place of the defaults, prompt updates and separation from the business network.\n\n### In a fire, people come before equipment\nSmoke detectors are placed on the ceiling and under the raised floor. When they trigger, the alarm and evacuation come first, then suppression, with air conditioning and power shut off automatically.\n\n| Method | Characteristics | Where it fits |\n|---|---|---|\n| **Wet-pipe sprinkler** | Pipes always hold water, so it acts fast, but a leak damages equipment | Offices |\n| **Dry-pipe and pre-action sprinklers** | Pipes are normally empty. A pre-action system releases water only when a detector has triggered and heat has opened a sprinkler head | Computer rooms where leaks or false discharge are a concern |\n| **Clean agent gas**, such as FM-200 | Does not conduct electricity or leave residue. The room must be sealed and people must leave before discharge | Rooms with important equipment |\n| **Carbon dioxide** | Displaces oxygen and can suffocate people | Unoccupied areas only |\n\nHalon, used in the past, damages the ozone layer. It is no longer produced, and other gases have replaced it.\n\n> No physical control may get in the way of escape. A locked emergency exit is a serious issue that needs immediate action, even if the purpose was to prevent theft.\n\n### What the IS auditor checks\n1. Walk from the entrance to the racks and see whether doors are propped open and visitors are escorted.\n2. Compare the access list with current staff and business need, and then sample people who have left.\n3. Review test and maintenance records for generators, batteries, fire suppression and alarms.\n4. For hosted data centers and cloud services, read the independent audit report and check its scope, period and exceptions.\n5. Do not overlook network cabinets in branch offices, backup storage and holding areas for retired equipment.",
+  "keyPoints": [
+   {
+    "zh": "物理控制要分层，越靠近重要设备，获准进入的人越少。",
+    "en": "Physical controls work in layers, with fewer people admitted the closer they get to important equipment."
+   },
+   {
+    "zh": "双门互锁防尾随，刷卡再加密码或指纹防冒用他人的卡。",
+    "en": "An interlocking double door stops tailgating. A card plus a PIN or fingerprint stops use of another person’s card."
+   },
+   {
+    "zh": "摄像头和进出记录是检测性控制，没有人查看就不起作用。",
+    "en": "Cameras and entry logs are detective controls and do nothing if nobody reviews them."
+   },
+   {
+    "zh": "不间断电源负责停电最初几分钟，发电机负责之后的供电，要一起做带负载测试。",
+    "en": "The UPS covers the first minutes of an outage and the generator what follows. Test them together under load."
+   },
+   {
+    "zh": "人员安全优先。有人的房间不用二氧化碳灭火，逃生出口不能锁死。",
+    "en": "Human safety comes first. Do not use carbon dioxide where people work, and never lock an escape route."
+   },
+   {
+    "zh": "自有机房靠现场观察取证，托管机房靠独立审计报告，并核对报告范围。",
+    "en": "Observe your own data center directly. For a hosted one, use an independent report and check its scope."
+   }
+  ],
+  "examTips": [
+   "选项里若有危及人员安全的问题，例如紧急出口锁死或有人的机房使用二氧化碳，它通常是最大的顾虑。",
+   "先分清情境写的是尾随还是冒用。生物识别门禁仍挡不住跟在员工身后的人。",
+   "问物理控制是否有效的最佳证据，现场观察胜过查看政策、访谈保安或阅读平面图。",
+   "电力情境先看停了多久。瞬间高压找电涌保护器，几分钟找不间断电源，几小时找发电机。"
+  ],
+  "examTipsEn": [
+   "If one option endangers people, such as a locked emergency exit or carbon dioxide in an occupied room, it is usually the greatest concern.",
+   "Decide first whether the scenario describes tailgating or impersonation. A biometric reader still does not stop someone who follows an employee in.",
+   "For the best evidence on physical controls, direct observation beats reading the policy, interviewing guards or studying the floor plan.",
+   "In a power scenario, look at duration first. A momentary spike points to a surge protector, minutes to a UPS and hours to a generator."
+  ],
+  "mnemonic": "刷卡器只认卡，不数人。双门互锁会数人，指纹会认人。先看缺的是哪一样。",
+  "mnemonicEn": "A card reader recognizes cards but does not count people. An interlocking door counts them, and a fingerprint identifies them. See which one is missing."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Mantrap (access control vestibule)",
+   "frontZh": "双门互锁通道",
+   "backZh": "两道门不能同时打开的小空间，一次只放一人通过，用来防止尾随。",
+   "backEn": "A small space with two doors that cannot be open at the same time. It lets one person through at a time to prevent tailgating."
+  },
+  {
+   "frontEn": "Tailgating",
+   "frontZh": "尾随",
+   "backZh": "未获授权的人紧跟获授权的人进入受控区域，也叫搭便车（Piggybacking）。",
+   "backEn": "An unauthorized person follows an authorized one into a controlled area. Also called piggybacking."
+  },
+  {
+   "frontEn": "Uninterruptible power supply (UPS)",
+   "frontZh": "不间断电源",
+   "backZh": "停电或电压不稳时立即用电池供电的设备，争取时间启动发电机或正常关机。",
+   "backEn": "Equipment that supplies battery power at once during an outage or voltage problem, allowing time to start a generator or shut down properly."
+  },
+  {
+   "frontEn": "Fail-safe lock",
+   "frontZh": "故障时开锁",
+   "backZh": "断电后自动打开的门锁，方便人员逃生，用于有人的区域。",
+   "backEn": "A lock that opens when power fails so that people can escape. It is used in occupied areas."
+  },
+  {
+   "frontEn": "Fail-secure lock",
+   "frontZh": "故障时上锁",
+   "backZh": "断电后保持锁住的门锁，用来保护财物，但内侧必须始终可以打开。",
+   "backEn": "A lock that stays shut when power fails to protect property. It must always open from the inside."
+  },
+  {
+   "frontEn": "Pre-action sprinkler",
+   "frontZh": "预作用喷淋",
+   "backZh": "平时管内无水，探测器报警后水才进管，喷头受热打开后才喷出，可减少误喷。",
+   "backEn": "Pipes stay empty until a detector triggers, and water comes out only after heat opens a sprinkler head. This reduces false discharge."
+  },
+  {
+   "frontEn": "Clean agent",
+   "frontZh": "洁净气体灭火剂",
+   "backZh": "不导电、不留残渣的灭火气体，适合设备机房。房间要密封，喷放前要报警疏散。",
+   "backEn": "A fire-suppressing gas that does not conduct electricity or leave residue. The room must be sealed, and people must be warned and evacuated before discharge."
+  }
+ ]
+}

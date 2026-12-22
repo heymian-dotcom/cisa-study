@@ -30,58 +30,58 @@ const paths={
  help:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .5-1 2m0 3v.1"/>'
 };
 function icon(name,n=20){return `<svg width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${paths[name]||''}</svg>`;}
-function logo(){return `<svg aria-hidden="true" width="37" height="37" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#075e58"/><path d="M8 12h13a9 9 0 1 1 0 18H11V12" stroke="#fff" fill="none" stroke-width="3.3" stroke-linecap="round"/><path d="m16 19 4 4L31 10" stroke="#c5f38b" stroke-width="3.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;}
+function logo(){return `<svg aria-hidden="true" width="37" height="37" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#1d3f8f"/><path d="M20 7.5 31 11v8.5c0 6.6-4.6 11-11 13.5-6.400-2.500-11-6.900-11-13.500V11Z" stroke="#fff" fill="none" stroke-width="2.800" stroke-linejoin="round"/><path d="m14.500 19.500 4 4L27 14" stroke="#ffd166" stroke-width="3.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;}
 function illustration(){
   return `<svg aria-hidden="true" class="hero-art" viewBox="0 0 350 255" fill="none">
   <defs>
-    <linearGradient id="fileFace" x1="20%" y1="5%" x2="100%" y2="100%"><stop stop-color="#fff"/><stop offset="1" stop-color="#dcf6e7"/></linearGradient>
-    <linearGradient id="folder" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5cd8b6"/><stop offset="1" stop-color="#168f83"/></linearGradient>
-    <linearGradient id="pencil" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ebffc6"/><stop offset=".55" stop-color="#c4ee86"/><stop offset=".56" stop-color="#a0cf59"/><stop offset="1" stop-color="#8dbd45"/></linearGradient>
+    <linearGradient id="fileFace" x1="20%" y1="5%" x2="100%" y2="100%"><stop stop-color="#fff"/><stop offset="1" stop-color="#e1eaff"/></linearGradient>
+    <linearGradient id="folder" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7fb0ff"/><stop offset="1" stop-color="#3465c4"/></linearGradient>
+    <linearGradient id="pencil" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff3cf"/><stop offset=".55" stop-color="#ffd97d"/><stop offset=".56" stop-color="#eeb63c"/><stop offset="1" stop-color="#d99e22"/></linearGradient>
   </defs>
-  <g opacity=".46" stroke="#65d6b6">
+  <g opacity=".46" stroke="#86aefc">
     <circle cx="185" cy="139" r="133"/><circle cx="185" cy="139" r="156"/><circle cx="185" cy="139" r="180"/>
     <path stroke-dasharray="2 8" d="M34 171 276 19M97 239 307 93"/>
   </g>
-  <path d="M21 208q70-27 143-23l131 15q32 8 0 15l-134 26-136-17q-17-5-4-16Z" fill="#062d2c" opacity=".42"/>
+  <path d="M21 208q70-27 143-23l131 15q32 8 0 15l-134 26-136-17q-17-5-4-16Z" fill="#0b1a3c" opacity=".42"/>
   <g transform="matrix(.98 .13 -.29 .9 113 11)">
-    <rect y="12" x="-13" width="162" height="208" rx="14" fill="#00423f"/>
+    <rect y="12" x="-13" width="162" height="208" rx="14" fill="#122a60"/>
     <rect y="5" x="-13" width="162" height="208" rx="14" fill="url(#folder)"/>
-    <rect y="6" x="-13" width="162" height="204" rx="14" stroke="#87ecd0"/>
-    <rect y="20" width="137" height="180" rx="6" fill="#9adccc"/>
-    <rect y="16" width="137" height="180" rx="6" fill="#c2e9da"/>
+    <rect y="6" x="-13" width="162" height="204" rx="14" stroke="#aecbff"/>
+    <rect y="20" width="137" height="180" rx="6" fill="#adc6f3"/>
+    <rect y="16" width="137" height="180" rx="6" fill="#cddcfa"/>
     <rect y="11" width="137" height="181" rx="6" fill="url(#fileFace)"/>
-    <path d="M34 13Q34 5 43 5h9q3-13 16-13T84 5h10q8 0 8 8v13H34Z" fill="#063e3e"/>
-    <path d="M40 19h55" stroke="#3d9384" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="68" cy="2" r="4" fill="#78dac0"/>
-    <g stroke-linecap="round" stroke-width="5"><path d="M19 47h58" stroke="#187f72"/><path d="M19 59h97" stroke="#b7dcd1"/></g>
+    <path d="M34 13Q34 5 43 5h9q3-13 16-13T84 5h10q8 0 8 8v13H34Z" fill="#152f68"/>
+    <path d="M40 19h55" stroke="#6d92d8" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="68" cy="2" r="4" fill="#a9c5fb"/>
+    <g stroke-linecap="round" stroke-width="5"><path d="M19 47h58" stroke="#2c5cb8"/><path d="M19 59h97" stroke="#c3d2ee"/></g>
     ${[0,1,2].map(i=>`<g transform="translate(19 ${78+i*35})">
-      <rect width="18" height="18" rx="4" fill="${i===2?'none':'#b7f17c'}" stroke="${i===2?'#80bfb2':'#b7f17c'}" stroke-width="2"/>
-      ${i<2?'<path d="m4 8 4 5 9-12" stroke="#126f5c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>':''}
-      <path d="M29 4h${i===1?51:68}M29 15h${i===0?47:58}" stroke="#8fc6b8" stroke-width="5" stroke-linecap="round"/>
+      <rect width="18" height="18" rx="4" fill="${i===2?'none':'#ffd166'}" stroke="${i===2?'#9db4df':'#ffd166'}" stroke-width="2"/>
+      ${i<2?'<path d="m4 8 4 5 9-12" stroke="#7a4a00" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>':''}
+      <path d="M29 4h${i===1?51:68}M29 15h${i===0?47:58}" stroke="#a8bde6" stroke-width="5" stroke-linecap="round"/>
     </g>`).join('')}
   </g>
   <g transform="translate(284 80) rotate(37)">
-    <rect x="-8" y="-6" width="20" height="125" rx="7" fill="#052d31" opacity=".19"/>
-    <path d="m-10 114 10 25 10-25" fill="#f5dfb4"/><path d="m-4 129 4 10 4-10" fill="#123d3a"/>
+    <rect x="-8" y="-6" width="20" height="125" rx="7" fill="#0b1a3c" opacity=".19"/>
+    <path d="m-10 114 10 25 10-25" fill="#f5dfb4"/><path d="m-4 129 4 10 4-10" fill="#1a2f5c"/>
     <rect x="-10" y="-10" width="20" height="125" rx="2" fill="url(#pencil)"/>
-    <rect x="-10" y="-16" width="20" height="18" rx="5" fill="#edffbd"/><path d="M-10 0h20" stroke="#1d7c71" stroke-width="9"/>
+    <rect x="-10" y="-16" width="20" height="18" rx="5" fill="#fff0c2"/><path d="M-10 0h20" stroke="#2f5fb8" stroke-width="9"/>
   </g>
-  <g transform="translate(63 160)"><circle r="30" fill="#12564e" opacity=".3" cy="5"/><circle r="29" fill="#cefa93" stroke="#e9ffc8" stroke-width="2"/><path d="m-11 0 8 8L12-9" stroke="#095951" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <path d="m70 31 3 9 9 3-9 3-3 9-3-9-9-3 9-3Zm215 123 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z" fill="#d4f998"/>
-  <circle cx="260" cy="41" r="4" fill="#e2fceb"/><circle cx="26" cy="106" r="3" fill="#91dfbc"/>
+  <g transform="translate(63 160)"><circle r="30" fill="#0f2454" opacity=".3" cy="5"/><circle r="29" fill="#ffd97d" stroke="#fff0c8" stroke-width="2"/><path d="m-11 0 8 8L12-9" stroke="#1d3f8f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <path d="m70 31 3 9 9 3-9 3-3 9-3-9-9-3 9-3Zm215 123 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z" fill="#ffd97d"/>
+  <circle cx="260" cy="41" r="4" fill="#e4edff"/><circle cx="26" cy="106" r="3" fill="#9dbcff"/>
   </svg>`;
 }
 
   const K=StudyCalendar;
-  const tone=k=>['all','p1','p2','p3'][k];
-  const byPart=k=>k?'Part '+k:'三科联练';
+  const tone=k=>k?'p'+k:'all';
+  const byPart=k=>k?'领域 '+k:'五域联练';
   const percent=(n,t)=>!t?'—':Math.round(n*100/t)+'%';
-  const mock=(k,mode='')=>'#/practice?mode=mock&part='+k+(mode?'&paper='+mode:'');
+  const mock=(k,mode='')=>'#/practice?mode=mock'+(mode?'&paper='+mode:'');
   const arrow=()=>'<span aria-hidden="true" class="chev">›</span>';
   const dates=['日','一','二','三','四','五','六'];
   function selector(k){
-    return `<div class="part-switch" role="group" aria-label="练习范围">${[0,1,2,3].map(i=>
-      `<button data-scope="${i}" aria-pressed="${i===k}">${i?'P'+i:'三科联练'}</button>`).join('')}</div>`;
+    return `<div class="part-switch" role="group" aria-label="练习范围">${[0,1,2,3,4,5].map(i=>
+      `<button data-scope="${i}" aria-pressed="${i===k}" ${i?'aria-label="领域 '+i+'"':''}>${i?'<span>领域 </span>'+i:'五域联练'}</button>`).join('')}</div>`;
   }
   function bindSelector(C,el,select){
     el.querySelectorAll('[data-scope]').forEach(b=>b.onclick=()=>{
@@ -117,7 +117,7 @@ function illustration(){
       const s=m.parts[k];
       return C.PART_MAP[k].titleZh+' · 已练 '+s.topics+' / '+C.PART_MAP[k].topicIds.length+' 个考点';
     }
-    return Object.entries(StudySeven.split(C,m)).filter(([,n])=>n).map(([i,n])=>`<span>P${i} · ${n} 题</span>`).join('');
+    return Object.entries(StudySeven.split(C,m)).filter(([,n])=>n).map(([i,n])=>`<span>领域 ${i} · ${n} 题</span>`).join('');
   }
   function start(C,a,I){
     const d=StudyPathView.describe(C,I.now,I);
@@ -127,7 +127,7 @@ function illustration(){
       <div class="start-copy"><div class="start-kicker">${icon('stack',16)} ${C.esc(note||d.kicker)}</div>
         <h2 ${d.title.length>11?'class="long"':''}>${C.esc(d.title)}</h2><p class="start-breakdown">${C.esc(d.sub)}</p>
         <div class="start-controls"><a href="${d.href}" id="begin-today" class="btn jump">${icon('play',17)}${d.button}</a>
-          <a class="white-link" href="#/practice?mode=setup&part=${I.focus}">自选练习</a></div>
+          <a class="white-link" href="#/practice?mode=setup&part=${C.state.settings.focusPart||0}">自选练习</a></div>
       </div>
     </section>`;
   }
@@ -135,29 +135,28 @@ function illustration(){
     return `<a class="card shortcut ${kind}" href="${href}"><span class="tile-badge">${icon(ico,21)}</span>
       <div><b>${title}</b><small>${sub}</small></div>${arrow()}</a>`;
   }
-  function track(C,m,row,x){
-    const k=row.part,t=m.parts[k],p=C.PART_MAP[k],n=p.topicIds.length;
-    const date=row.cfg.exam;
+  function track(C,m,p,mods){
+    const k=p.part,t=m.parts[k],n=p.topicIds.length;
     const count=p.topicIds.reduce((a,id)=>a+C.TOPIC_MAP[id].objectiveIds.length,0);
     return `<section class="card course ${tone(k)}">
-      <div class="line-title"><span class="part-label">Part ${k}</span><small>${row.cfg.done?'已完成':date?C.esc(date):p.questions+' 题 · '+p.minutes+' 分钟'}</small></div>
+      <div class="line-title"><span class="part-label">领域 ${k}</span><small>占 ${p.weight}% · 每卷 ${p.questions} 题</small></div>
       <h3><a href="#/learn?part=${k}">${C.esc(p.titleZh)}</a></h3>
-      <a class="syllabus-progress" href="${Objectives.href(k)}"><span>已练考纲细项</span><b>${t.objectives} / ${count}</b>
+      <a class="syllabus-progress" href="${Objectives.href(k)}"><span>已练学习要点</span><b>${t.objectives} / ${count}</b>
       <span class="board-meter"><i style="width:${100*t.objectives/count}%"></i></span></a>
-      <p class="metrics">新题首答 <b>${percent(t.confident,t.first)}</b><span>精讲 <b>${StudyPathView.readIn(C,x)}/${n}</b></span><span>通过检测 <b>${StudyPathView.passed(x)}/${x.mods.length}</b></span></p>
+      <p class="metrics">新题首答 <b>${percent(t.confident,t.first)}</b><span>精讲 <b>${p.topicIds.filter(id=>C.state.lessonsDone[id]).length}/${n}</b></span><span>通过检测 <b>${p.sections.filter(s=>mods[s.id].passed).length}/${p.sections.length}</b></span></p>
       <div class="row"><a class="btn sm tone-button" href="${StudySeven.practiceLink(k)}">练 7 题</a>
-        <a class="btn sm ghost" href="${mock(k)}">限时模考</a></div></section>`;
+        <a class="btn sm ghost" href="#/learn?part=${k}">看精讲</a></div></section>`;
   }
   function home(C,el){
-    const k=C.state.settings.focusPart||0,m=StudySeven.analyze(C),a=K.build(C,m,k),I=StudyPath.build(C,m);
+    const k=0,m=StudySeven.analyze(C),a=K.build(C,m),I=StudyPath.build(C,m);
     const date=C.parseDate(a.today),due=C.getDueWrongIds(k).length;
-    const count=Object.keys(C.state.wrongSrs).filter(id=>!k||C.Q_MAP[id].part===k).length;
-    const checks=m.waiting.filter(x=>!k||x.part===k).length;
-    const active=k||StudyCoach.focus(C);
+    const count=Object.keys(C.state.wrongSrs).length;
+    const checks=m.waiting.length;
+    const active=StudyCoach.focus(C);
     const report=m.parts[k];
     el.innerHTML=`<div id="coach" class="today-view fade-in">
       <div class="board-title"><div><small>${date.getMonth()+1} 月 ${date.getDate()} 日　星期${dates[date.getDay()]}</small>
-        <h1>今日学习</h1></div>${selector(k)}</div>
+        <h1>今日学习</h1></div></div>
       ${StudyPathView.notice(C,I)}
       ${StudyReview.link(C)}
       ${StudyRounds.links(C,true)}
@@ -165,14 +164,13 @@ function illustration(){
       ${StudyPathView.strip(C,I,a.plan,a.end)}
       <div class="shortcuts">
         ${jump('#/review?part='+k,'review','错题巩固',count+' 题待巩固 · '+due+' 题到期','amber-tone')}
-        ${jump(mock(active,'sprint'),'clock','限时短测','P'+active+' · 25 题 · 30 分钟','blue-tone')}
+        ${jump(mock(active,'sprint'),'clock','限时短测','25 题 · 40 分钟','blue-tone')}
         ${jump(checks?'#/practice?mode=transfer&part='+k:StudyGuide.path(active),'stack',checks?'隔日换题':'易混考点',checks?checks+' 个判断待验证':'换个情境，辨清关键差别')}
       </div>
-      <div class="line-title part-heading"><h2>三科进度</h2><a href="#/plan?tab=stats">学习报告 ${arrow()}</a></div>
-      <div class="course-grid">${a.all.map(row=>track(C,m,row,I.parts[row.part-1])).join('')}</div>
+      <div class="line-title part-heading"><h2>五个领域</h2><a href="#/plan?tab=stats">学习报告 ${arrow()}</a></div>
+      <div class="course-grid">${C.PARTS.map(p=>track(C,m,p,I.mods)).join('')}</div>
       <div class="metric-key">新题首答按第一次见到并作答的练习题计算，猜对不计入答对数。${report.checks?'近 28 天隔日换题答对 '+report.verified+' / '+report.checks+' 题。':''}</div>
     </div>`;
-    bindSelector(C,el);
   }
 
   const tabs=[
@@ -182,7 +180,7 @@ function illustration(){
     const active=key==='practice'?C.trainingTab?.()||'practice':key;
     const part=C.state.settings.focusPart||0;
     const urls={home:'#/home',practice:'#/practice?mode=setup&part='+part,
-      mock:mock(C.state.settings.examPart||part||StudyCoach.focus(C)),review:'#/review',plan:'#/plan'};
+      mock:mock(0),review:'#/review',plan:'#/plan'};
     const due=C.getDueWrongIds().length;
     const html=tabs.map(([k,label,id])=>`<a href="${urls[k]}" ${active===k?'aria-current="page" class="active"':''}>
         ${icon(id)}<span>${label}</span>${k==='review'&&due?`<i title="有到期题目" aria-label="${due} 题到期"></i>`:''}</a>`).join('');
@@ -199,7 +197,7 @@ function illustration(){
       <div><h3>显示大小</h3>
         <div class="seg">${[['normal','标准'],['large','大'],['xl','特大']].map(([mode,name])=>
           `<button class="${(s.scale||'normal')===mode?'on':''}" data-scale="${mode}" aria-pressed="${(s.scale||'normal')===mode}">${name}</button>`).join('')}</div>
-        <p class="sample-size">内部审计如何评价风险管理？</p>
+        <p class="sample-size">审计师怎样评价访问控制？</p>
       </div>
       <div class="row"><button class="btn" id="prefs-lang">${icon('globe')} 语言与繁简</button>
         <button class="btn" id="prefs-theme">明暗主题</button></div>
@@ -230,7 +228,7 @@ function illustration(){
     });
   }
   function shell(C){
-    document.querySelector('.study-brand').innerHTML=logo()+'<b>CIA <span>备考通</span></b>';
+    document.querySelector('.study-brand').innerHTML=logo()+'<b>CISA <span>备考通</span></b>';
     document.querySelector('.book-link').innerHTML=icon('book',19)+'<b>教材</b>';
     const prefs=document.querySelector('.prefs-link');
     prefs.innerHTML=icon('settings',20);

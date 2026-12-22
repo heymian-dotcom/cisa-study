@@ -1,0 +1,176 @@
+{
+ "id": "4A3",
+ "objectives": [
+  {
+   "en": "Explain how jobs start and verify their results",
+   "zh": "说明作业怎样启动并核实结果",
+   "tip": "后一作业要用前一作业的结果，就按依赖启动，不能只看时间。显示成功只说明程序正常结束，还要核对笔数和金额。",
+   "tipEn": "If a job uses the output of an earlier one, start it by dependency, not by clock time alone. A success status shows only that the program ended normally, so also reconcile counts and amounts."
+  },
+  {
+   "en": "Recover failed jobs without duplicate postings",
+   "zh": "处理中断的作业而不重复入账",
+   "tip": "先确认中断前已经写入了什么，再选断点续跑，或回滚后从头重跑。没有回滚就重跑，会造成重复处理。",
+   "tipEn": "First confirm what was written before the failure. Then restart from a checkpoint, or roll back and rerun from the beginning. Rerunning without a rollback processes items twice."
+  },
+  {
+   "en": "Control schedule changes and operator overrides",
+   "zh": "控制排程变更和人工干预",
+   "tip": "长期改变走变更流程。当晚的临时干预要有授权、原因记录和事后复核。开发人员不应自行在生产环境运行作业。",
+   "tipEn": "Permanent changes go through change management. A one-night override needs authorization, a recorded reason and later review. Developers should not run production jobs on their own."
+  },
+  {
+   "en": "Govern software robots and AI agents",
+   "zh": "治理软件机器人和 AI 智能体",
+   "tip": "每个机器人要有负责人和专用账户，权限只够完成工作。AI 智能体的付款、删除等高影响动作要设限额和人工批准。",
+   "tipEn": "Give every robot an owner and its own account with only the access it needs. Put limits and human approval on high-impact actions by AI agents, such as payments and deletions."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "按时间启动还是按依赖启动",
+   "en": "Time trigger or dependency trigger",
+   "caseZh": "总账更新只设定在凌晨一点启动。当晚利息计算延误，到一点还没结束，总账就用了不完整的数据。改为“利息计算成功后才启动”，可以防止这种错误。",
+   "caseEn": "The ledger update is set to start at 1:00 a.m. One night the interest calculation runs late and is not finished by then, so the ledger uses incomplete data. Starting the update only after the interest job succeeds prevents this.",
+   "refs": [
+    "COBIT"
+   ]
+  },
+  {
+   "zh": "作业跑完还是结果正确",
+   "en": "Job completed or result correct",
+   "caseZh": "调度软件显示导入作业成功，但上游当晚送来的是空文件，处理笔数为零。状态日志发现不了这个问题，要靠来源笔数与导入笔数的对账。",
+   "caseEn": "The scheduler shows that the import job succeeded, but the source sent an empty file that night and zero records were processed. The status log does not reveal this. Reconciling source and imported record counts does.",
+   "refs": [
+    "ITAF1205",
+    "COBIT"
+   ]
+  },
+  {
+   "zh": "断点续跑还是回滚重跑",
+   "en": "Restart or roll back and rerun",
+   "caseZh": "工资作业处理到一半中断。程序有可靠的断点记录，就从中断处接着做。没有断点记录，就先恢复到作业开始前的数据，再从头运行。",
+   "caseEn": "A payroll job stops halfway. If the program keeps reliable checkpoints, it continues from the point of failure. If not, restore the data to its state before the job and run it again from the start.",
+   "refs": [
+    "ITSM"
+   ]
+  },
+  {
+   "zh": "改排程还是临时干预",
+   "en": "Schedule change or override",
+   "caseZh": "每月固定增加一个监管报表作业，要提出变更、测试并批准。某晚打印机故障，操作员经主管同意跳过打印作业，这是临时干预，要记录原因并在次日复核。",
+   "caseEn": "Adding a monthly regulatory report job calls for a change request, testing and approval. If a printer fails one night and the operator skips the print job with the supervisor’s consent, that is an override. Record the reason and review it the next day.",
+   "refs": [
+    "ITSM",
+    "COBIT"
+   ]
+  },
+  {
+   "zh": "专用账户还是借用员工账户",
+   "en": "Dedicated account or borrowed account",
+   "caseZh": "付款录入机器人使用某员工的账户，日志分不清是人还是机器人操作，员工离职后机器人也会停摆。应改用专用账户，并且不给它批准付款的权限。",
+   "caseEn": "A payment entry robot runs under an employee’s account. Logs cannot tell the person from the robot, and the robot stops when the employee leaves. Give it a dedicated account without the right to approve payments.",
+   "refs": [
+    "ISO27001"
+   ]
+  },
+  {
+   "zh": "固定规则还是 AI 智能体",
+   "en": "Fixed rules or an AI agent",
+   "caseZh": "按固定规则抄录发票的机器人，同样输入得到同样结果，可以用测试案例验证。自行决定怎样回复客户并退款的智能体，每次结果可能不同，还要设退款限额、人工批准和持续监控。",
+   "caseEn": "A robot that copies invoices by fixed rules gives the same output for the same input, so test cases can verify it. An agent that decides how to answer customers and issue refunds may act differently each time. It also needs refund limits, human approval and ongoing monitoring.",
+   "refs": [
+    "AI_GOV"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "COBIT 2019 DSS01（运营管理）· ITAF 1205（证据）",
+  "content": "### 银行的一个晚上\n银行白天办理交易，到夜间才集中计算利息、更新总账和生成报表。把大量同类工作集中起来一次处理，叫**批处理**（Batch processing）。其中每一项工作叫一个**作业**（Job），包括要运行的程序、参数和输入数据。**作业调度软件**（Job scheduler）按批准的排程启动作业，记录结果，失败时报警。\n\n| 作业 | 启动条件 | 失败的后果 |\n|---|---|---|\n| A 导入当日交易 | 晚上十点，且交易文件已到 | 后面的作业没有数据 |\n| B 计算利息 | A 成功 | 利息漏计或重复计算 |\n| C 更新总账 | B 成功 | 次日余额不对 |\n| D 生成报表 | C 成功 | 管理层看到旧数字 |\n\n启动条件有两种。**按时间**启动只看时钟，**按依赖**启动要等前一作业成功或文件到达。假如 C 只设定在凌晨一点启动，而 B 当晚延误，C 就会用没算完的数据更新总账。\n\n排程还要写明日历，例如月末多跑哪些作业、假日怎样处理。全部作业要赶在早上开门前完成，这段时间叫**批处理窗口**（Batch window）。业务量不断增加，窗口会越来越紧，要及早调整。\n\n### 跑完不等于跑对\n调度软件显示“成功”，只表示程序正常结束。交易文件若是空的，导入程序照样可以正常结束。所以每晚还要核对来源、已处理和被拒绝的笔数，并核对金额合计。\n\n例如来源有 5,000 笔，导入 4,980 笔，拒绝 20 笔，笔数对得上。那 20 笔仍要有人查明原因并处理。\n\n夜间机房可能没有人值守，叫**无人值守运行**（Lights-out operation）。这时更要靠自动报警，并安排值班人员接收和处理。报警发出却没有人回应，等于没有报警。\n\n### 作业中断以后\n作业 B 要处理 10 万个账户，做到第 6 万个时系统停机。如果直接从头重跑，前 6 万个账户就会计两次利息。正确做法有两种：\n\n- **断点续跑**（Checkpoint restart）：程序定期记录进度，恢复后从第 60,001 个账户接着做。\n- **回滚后重跑**（Rollback and rerun）：先把数据恢复到作业开始前，再从头运行。\n\n每个关键作业的操作手册应写明用哪一种、找谁批准、事后怎样核对。无论用哪一种，恢复后都要再对一次总数。\n\n### 谁可以改排程\n排程决定哪些程序在生产环境运行，所以新增作业、改变顺序或参数都要走变更流程。开发人员不应自行把作业放进生产环境运行，操作员也不应修改程序。两种权力合在一个人手里，未经批准的程序就可能悄悄运行。\n\n有些作业不在调度软件里，藏在某台服务器自带的定时任务或某人电脑的脚本中。没有人监控，失败了也没有人知道。这类作业应登记，并尽量移到统一的调度软件。\n\n操作员有时需要**临时干预**（Override），例如跳过一个作业，或强行启动后续作业。这要有授权，写明原因，再由主管复核。\n\n> 审计师把实际运行日志与批准的排程逐项比较，找出漏跑、多跑、跳过和来历不明的作业。只看排程表，不能证明实际运行了什么。\n\n### 机器人和 AI 智能体\n**机器人流程自动化**（Robotic process automation, RPA）用软件模仿人的操作，例如打开邮件附件，再把发票资料录入财务系统。它按固定规则工作，录入画面一改版，就可能停下或录错位置。所以相关系统变更时，要通知机器人的负责人。\n\n**AI 智能体**（AI agent）会自己决定下一步做什么、调用哪个工具。它可能每次作出不同的选择，也可能被邮件或网页里的恶意文字误导。测试时表现正常，不能保证以后都正确。\n\n管理这两类自动化，可以依次检查：\n\n1. **清单和负责人**：有多少机器人和智能体，各由谁负责，能接触哪些系统和数据。\n2. **专用账户**：不借用员工账户，权限只够完成工作，密码存放在密码保管系统，不写进脚本。\n3. **职责分离**：同一个机器人不能既录入又批准同一笔付款。\n4. **高影响动作**：智能体付款、退款或删除数据，要设限额并由人批准。\n5. **日志与停用**：保留完整操作记录，出错时能立即停用，并有人工替代办法。",
+  "contentEn": "### One night at a bank\nA bank handles transactions during the day and waits until night to calculate interest, update the general ledger and produce reports. Collecting a large volume of similar work and processing it together is called **batch processing**. Each piece of work is a **job**, made up of the program to run, its parameters and its input data. A **job scheduler** is software that starts jobs according to the approved schedule, records the results and raises an alert when one fails.\n\n| Job | Start condition | Effect of failure |\n|---|---|---|\n| A Import the day’s transactions | 10:00 p.m., and the transaction file has arrived | Later jobs have no data |\n| B Calculate interest | A succeeded | Interest is missed or calculated twice |\n| C Update the general ledger | B succeeded | Balances are wrong the next day |\n| D Produce reports | C succeeded | Management sees old figures |\n\nThere are two kinds of start conditions. A **time trigger** looks only at the clock. A **dependency trigger** waits until the previous job succeeds or a file arrives. If C were simply set for 1:00 a.m. and B ran late, C would update the ledger with unfinished data.\n\nThe schedule also includes a calendar that says which extra jobs run at month-end and what happens on holidays. All jobs have to finish before the bank opens in the morning. This period is the **batch window**. As volumes grow, the window gets tighter, and adjustments need to be made early.\n\n### Finished does not mean correct\nA success status in the scheduler shows only that the program ended normally. If the transaction file is empty, the import program can still end normally. Each night, reconcile the number of records in the source with those processed and rejected, and reconcile the total amounts.\n\nFor example, if the source holds 5,000 records, 4,980 are imported and 20 are rejected, the counts agree. Someone still has to find out why those 20 were rejected and deal with them.\n\nThe data center may have no staff at night, which is called **lights-out operation**. It depends even more on automatic alerts and on having someone on call to receive and act on them. An alert that no one answers is as good as no alert.\n\n### After a job fails\nJob B has 100,000 accounts to process, and the system goes down after 60,000. If the job is simply rerun from the start, the first 60,000 accounts are credited with interest twice. There are two correct approaches:\n\n- **Checkpoint restart**: The program records its progress regularly and resumes with account 60,001.\n- **Rollback and rerun**: The data is restored to its state before the job began, and the job runs again from the start.\n\nThe operating manual for each critical job should say which method to use, who approves it and how to check the result. Whichever method is used, reconcile the totals again after recovery.\n\n### Who can change the schedule\nThe schedule determines which programs run in production, so new jobs and changes in order or parameters go through change management. Developers should not put jobs into production and run them on their own, and operators should not modify programs. If one person can do both, an unapproved program can run without anyone noticing.\n\nSome jobs sit outside the scheduler, in the timed tasks built into a server or in a script on someone’s computer. No one monitors them, and no one knows when they fail. They should be registered and, where possible, moved to the central scheduler.\n\nOperators sometimes need an **override**, such as skipping a job or forcing the next one to start. It needs authorization and a recorded reason, followed by a supervisor’s review.\n\n> The auditor compares the actual run log with the approved schedule, item by item, and looks for jobs that were missed, added, skipped or cannot be explained. The schedule alone does not prove what actually ran.\n\n### Robots and AI agents\n**Robotic process automation (RPA)** uses software to imitate what a person does on screen, such as opening an email attachment and entering invoice details in the finance system. It follows fixed rules. If the entry screen changes, it may stop or put data in the wrong place, so the robot’s owner has to be told when a related system changes.\n\nAn **AI agent** decides for itself what to do next and which tool to use. It may choose differently each time, and malicious text in an email or web page can mislead it. Good results in testing do not guarantee correct behavior later.\n\nTo review both kinds of automation, check these points in order:\n\n1. **Inventory and owners**: Find out how many robots and agents there are, who is responsible for each and which systems and data they can reach.\n2. **Dedicated accounts**: They should not borrow employee accounts, and access should cover only what the work requires. Passwords belong in a password vault, not in scripts.\n3. **Segregation of duties**: One robot should not both enter and approve the same payment.\n4. **High-impact actions**: Payments, refunds and data deletion by an agent need limits and human approval.\n5. **Logs and shutdown**: Complete activity records are kept, the automation can be stopped at once when it goes wrong, and there is a manual fallback.",
+  "keyPoints": [
+   {
+    "zh": "有先后关系的作业要按依赖启动，只按时间启动会在延误时用错数据。",
+    "en": "Jobs that depend on one another should start by dependency. Starting by time alone uses the wrong data when something runs late."
+   },
+   {
+    "zh": "作业状态成功不能证明结果正确，还要核对笔数和金额。",
+    "en": "A success status does not prove a correct result. Counts and amounts must be reconciled."
+   },
+   {
+    "zh": "重跑前要确认已写入的数据，并用断点续跑或回滚避免重复。",
+    "en": "Before rerunning, confirm what has been written, and avoid duplicates with a checkpoint restart or a rollback."
+   },
+   {
+    "zh": "长期改排程走变更流程，临时干预要授权、记录和复核。",
+    "en": "Permanent schedule changes go through change management. Overrides must be authorized, recorded and reviewed."
+   },
+   {
+    "zh": "把实际运行日志与批准的排程比较，才能发现未经批准的作业。",
+    "en": "Comparing the actual run log with the approved schedule is what reveals unapproved jobs."
+   },
+   {
+    "zh": "机器人要有负责人和专用账户，职责分离同样适用于机器人。",
+    "en": "Robots need an owner and a dedicated account, and segregation of duties applies to them as well."
+   }
+  ],
+  "examTips": [
+   "问怎样发现未经授权的作业，选“运行日志与批准的排程比较”。访谈操作员或只看排程表都不够。",
+   "作业失败后要重跑，先想到重复处理。答案常落在断点、回滚或总数核对。",
+   "操作员可以跳过作业，本身未必是缺陷。没有授权、记录和复核才是问题。",
+   "机器人题先看它用谁的账户、能做到哪一步。同时能录入和批准付款，是最严重的情况。"
+  ],
+  "examTipsEn": [
+   "To detect unauthorized jobs, choose comparing the run log with the approved schedule. Interviewing operators or reading the schedule alone is not enough.",
+   "When a failed job has to be rerun, think of duplicate processing first. The answer often involves checkpoints, rollback or reconciling totals.",
+   "Allowing operators to skip a job is not necessarily a weakness. The lack of authorization, records and review is.",
+   "In questions on robots, look first at whose account the robot uses and how far it can go. The ability to both enter and approve payments is the most serious case."
+  ],
+  "mnemonic": "闹钟响了就做饭，菜可能还没买回来，这是按时间启动。菜到了才下锅，这是按依赖启动。",
+  "mnemonicEn": "Cooking when the alarm rings, whether or not the groceries have arrived, is a time trigger. Cooking once the groceries are in is a dependency trigger."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Batch processing",
+   "frontZh": "批处理",
+   "backZh": "把一段时间内的同类交易集中起来，一次处理。",
+   "backEn": "Collecting similar transactions over a period and processing them together."
+  },
+  {
+   "frontEn": "Job scheduler",
+   "frontZh": "作业调度软件",
+   "backZh": "按批准的时间和依赖关系启动作业、记录结果并在失败时报警的软件。",
+   "backEn": "Software that starts jobs according to approved times and dependencies, records results and raises alerts on failure."
+  },
+  {
+   "frontEn": "Batch window",
+   "frontZh": "批处理窗口",
+   "backZh": "可用来完成批处理的时间段，通常从业务结束到下一次开始之前。",
+   "backEn": "The period available for batch work, usually from the close of business until the next opening."
+  },
+  {
+   "frontEn": "Checkpoint restart",
+   "frontZh": "断点续跑",
+   "backZh": "程序定期保存进度，中断后从最近一个断点继续，避免重复处理。",
+   "backEn": "A program saves its progress regularly and, after a failure, continues from the last checkpoint to avoid duplicate processing."
+  },
+  {
+   "frontEn": "Operator override",
+   "frontZh": "临时干预",
+   "backZh": "操作员跳过、强行启动或改变作业顺序的操作。需要授权、记录原因并由他人复核。",
+   "backEn": "An operator’s action to skip, force or reorder a job. It needs authorization, a recorded reason and review by someone else."
+  },
+  {
+   "frontEn": "Robotic process automation (RPA)",
+   "frontZh": "机器人流程自动化",
+   "backZh": "用软件按固定规则模仿人操作界面，完成重复性工作。",
+   "backEn": "Software that follows fixed rules to imitate a person’s on-screen actions and complete repetitive work."
+  },
+  {
+   "frontEn": "AI agent",
+   "frontZh": "AI 智能体",
+   "backZh": "为达成目标而自行决定步骤并调用工具的 AI 系统，结果可能每次不同。",
+   "backEn": "An AI system that chooses its own steps and uses tools to reach a goal. Its results may differ from one run to the next."
+  }
+ ]
+}

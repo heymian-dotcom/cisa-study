@@ -1,0 +1,184 @@
+{
+ "id": "3A3",
+ "objectives": [
+  {
+   "en": "Explain SDLC phases and the evidence each should leave",
+   "zh": "说明开发生命周期各阶段及应留下的证据",
+   "tip": "每个阶段都要有成果、评审和批准。需求要写成能测试的条件，安全和控制要求从需求阶段就要写入。",
+   "tipEn": "Every phase needs a deliverable, a review and an approval. Requirements must be testable, and security and control requirements belong in them from the start."
+  },
+  {
+   "en": "Select a development method that fits the project",
+   "zh": "选择适合项目的开发方法",
+   "tip": "需求稳定、改动代价高，用瀑布式。需求不明、要快速得到反馈，用敏捷或原型。原型用来弄清需求，不能直接上线。",
+   "tipEn": "Use waterfall when requirements are stable and changes are expensive. Use agile or prototyping when requirements are unclear and quick feedback matters. A prototype clarifies needs and should not go live as it is."
+  },
+  {
+   "en": "Evaluate controls in agile projects",
+   "zh": "评价敏捷项目中的控制",
+   "tip": "文档少不等于没有控制。查看待办列表、完成的定义、代码复核、测试结果和业务方的确认。",
+   "tipEn": "Few documents does not mean no controls. Look at the backlog, the definition of done, code reviews, test results and confirmation from the business."
+  },
+  {
+   "en": "Evaluate security checks in a DevSecOps pipeline",
+   "zh": "评价 DevSecOps 流水线中的安全检查",
+   "tip": "查自己写的代码用静态测试，查外来组件用成分分析，查运行中的程序用动态测试。高危问题应自动阻止发布。",
+   "tipEn": "Use static testing for the company's own code, composition analysis for outside components and dynamic testing for the running program. High-severity findings should stop the release automatically."
+  },
+  {
+   "en": "Evaluate AI-assisted development and AI models",
+   "zh": "评价 AI 辅助开发与 AI 模型",
+   "tip": "AI 写的代码要经过同样的复核和测试。AI 模型还要检查训练数据、独立的测试数据和上线后的准确度。",
+   "tipEn": "AI-written code goes through the same review and testing. For an AI model, also check the training data, separate test data and accuracy after go-live."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "瀑布式还是敏捷",
+   "en": "Waterfall or agile",
+   "caseZh": "监管报表的格式和计算规则已由法规写死，瀑布式便于逐阶段批准。新的顾客应用要边试边改，敏捷能让用户每几周看到成果并提出意见。",
+   "caseEn": "A regulatory report has its format and rules fixed by law, so waterfall allows approval phase by phase. A new customer app needs to be tried and adjusted, and agile lets users see results and comment every few weeks.",
+   "refs": [
+    "SDLC"
+   ]
+  },
+  {
+   "zh": "原型用来做什么",
+   "en": "What a prototype is for",
+   "caseZh": "用户看过原型后很满意，要求下周直接使用。原型帮助确认了需求，但没有权限控制、错误处理和文档。应按正式流程开发和测试后再上线。",
+   "caseEn": "Users like a prototype and want to use it next week. It has confirmed the requirements, but it has no access controls, error handling or documentation. It should be developed and tested properly before going live.",
+   "refs": [
+    "SDLC"
+   ]
+  },
+  {
+   "zh": "敏捷项目拿什么当证据",
+   "en": "What counts as evidence in an agile project",
+   "caseZh": "敏捷团队没有签字的需求说明书。审计师不应就此断定没有控制，应先查看待办列表的记录、验收条件和业务方对每轮成果的确认。",
+   "caseEn": "An agile team has no signed requirements document. That alone does not show a lack of control. The auditor should first look at backlog records, acceptance criteria and business confirmation of each sprint's results.",
+   "refs": [
+    "SDLC",
+    "ITAF1205"
+   ]
+  },
+  {
+   "zh": "静态测试、成分分析还是动态测试",
+   "en": "SAST, SCA or DAST",
+   "caseZh": "一个开源组件爆出漏洞，要用成分分析或物料清单找出哪些系统在用。自己写的登录程序有危险写法，要用静态测试。上线设置有误，要用动态测试发现。",
+   "caseEn": "When an open-source component is found vulnerable, composition analysis or an SBOM shows which systems use it. Dangerous coding in an in-house login program calls for static testing. A wrong runtime setting shows up in dynamic testing.",
+   "refs": [
+    "OWASP",
+    "SDLC"
+   ]
+  },
+  {
+   "zh": "安全要求在什么时候加入",
+   "en": "When security comes in",
+   "caseZh": "团队把安全工作全部留给上线前的渗透测试。测试发现权限设计有误，要重做一半功能。安全要求在需求阶段写入，每次提交再自动检查，代价会低得多。",
+   "caseEn": "A team leaves all security work to a penetration test just before go-live. The test finds a flawed permission design, and half the functions must be redone. Writing security into the requirements and checking every submission costs far less.",
+   "refs": [
+    "OWASP",
+    "SDLC"
+   ]
+  },
+  {
+   "zh": "审普通程序还是审 AI 模型",
+   "en": "Auditing a program or an AI model",
+   "caseZh": "计算运费的程序，核对规则和代码就能判断对错。预测缺货的模型，规则来自历史数据，还要检查数据是否有代表性，以及上线后准确度有没有下降。",
+   "caseEn": "A freight calculation can be judged by checking its rules and code. A stockout prediction model takes its rules from past data, so the auditor must also check whether the data is representative and whether accuracy has fallen since go-live.",
+   "refs": [
+    "AI_GOV",
+    "SDLC"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "SDLC · NIST SP 800-218（安全软件开发框架）· OWASP · AI 治理",
+  "content": "### 从需求到上线的几个阶段\n**系统开发生命周期**（System Development Life Cycle, SDLC）把开发工作分成阶段，每个阶段都有成果和检查点。仍以零售公司更换订单系统为例。\n\n| 阶段 | 做什么 | 审计师看什么证据 |\n|---|---|---|\n| 需求 | 弄清用户需要什么 | 用户确认的需求，包括安全和控制要求 |\n| 设计 | 决定界面、数据库、接口和权限 | 每条需求都有对应设计，并经过评审 |\n| 开发或配置 | 编写程序，或设置买来的软件 | 代码复核和单元测试记录 |\n| 测试与上线 | 验证功能，由用户验收 | 测试结果、缺陷处理和上线批准 |\n| 实施后审阅 | 比较实际结果与预期 | 收益、成本和遗留问题 |\n\n需求要能验证。“查询要快”无法测试，“95% 的查询在 2 秒内返回”才可以。需求阶段的错误拖到上线后才改，费用会高得多。需求和设计获批后形成**软件基线**（Software Baseline），以后再改就要评估影响并重新批准。\n\n### 按需求的确定程度选方法\n- **瀑布式**（Waterfall）完成并批准一个阶段后，才进入下一个。它适合需求稳定、改动代价高的项目。缺点是用户很晚才看到成品。\n- **V 模型**（V-Model）让每个开发阶段对应一级测试。写需求时就准备验收测试，写设计时就准备集成和系统测试。\n- **原型法**（Prototyping）先做一个能看能点的样品，帮助用户说清需求。样品通常缺少安全、错误处理和文档，不能直接当成正式系统。\n- **快速应用开发**（Rapid Application Development, RAD）由小团队使用原型和现成组件，在固定时限内交付。时间不够时减少次要功能，不推迟日期。\n- **迭代式开发**（Iterative Development）分多轮完成，每轮交付一部分可用功能。**螺旋模型**（Spiral Model）在每轮开始时先分析风险。\n\n旧系统也可以改造。**逆向工程**（Reverse Engineering）从现有程序倒推设计，动手前要查许可协议是否禁止。**再工程**（Reengineering）保留有用的部分，更新结构和技术。\n\n### 敏捷项目的控制在哪里\n**敏捷**（Agile）是短周期的迭代开发，常用的框架是 Scrum。**产品负责人**（Product Owner）代表业务，把需求按价值排成**产品待办列表**（Product Backlog）。团队在每个**冲刺**（Sprint，最长一个月）中完成最靠前的几项，向用户展示成果，再回顾怎样改进。**完成的定义**（Definition of Done）列出每项工作都要达到的条件，例如代码经同事复核，安全扫描和测试通过。\n\n敏捷的文档较少，但仍要留下证据。审计师可以查看待办列表的变更记录、验收条件、代码复核、测试结果和业务方的确认。安全和控制要求也要进入待办列表，否则会一直让位给新功能。\n\n### 把安全放进流水线\n**DevOps** 让开发和运维共用一条自动化**流水线**（Pipeline）。开发人员提交代码后，系统自动构建程序、运行测试，再部署。**DevSecOps** 在每一步加入安全检查，尽早发现问题。\n\n| 技术 | 怎样检查 | 擅长发现 | 局限 |\n|---|---|---|---|\n| **静态应用安全测试**（SAST） | 读源代码，不运行程序 | 危险写法，如把用户输入直接拼进数据库指令 | 误报较多，看不到运行环境的问题 |\n| **软件成分分析**（SCA） | 列出开源组件，与已知漏洞比对 | 有漏洞或许可证问题的组件 | 不检查自己写的代码 |\n| **动态应用安全测试**（DAST） | 像攻击者一样向运行中的程序发送请求 | 登录、设置等运行时的问题 | 不能指出是哪一行代码 |\n\n现代软件大量使用外来组件，这就是软件供应链风险。**软件物料清单**（Software Bill of Materials, SBOM）像食品配料表，列出全部组件和版本。某个组件爆出漏洞时，查清单就知道哪些系统受影响。扫描发现高危问题，流水线应自动停止。确需放行的，由有权的人批准，并写明理由和期限。\n\n### AI 带来的两类变化\nAI 助手写的代码可能含有漏洞、过时组件或许可证问题。它要经过同样的复核、扫描和测试，由提交代码的人负责。机密代码和客户数据不能输入未获批准的工具。\n\n如果产品本身包含 AI 模型，控制还要延伸到数据。普通程序按写好的规则运行，模型的规则从数据中学来。审计师要看训练数据的来源、质量和代表性，看测试所用的数据有没有参与训练，再看上线后有没有监控**模型漂移**（Model Drift），即现实变化使准确度逐渐下降。\n\n> 控制目标不随方法改变。瀑布项目多用签字文件证明，敏捷项目可用系统记录证明。两者都要显示需求已确认、代码已复核、测试已通过、上线已批准。",
+  "contentEn": "### The phases from requirements to go-live\nThe **system development life cycle (SDLC)** divides development into phases, each with deliverables and a checkpoint. The example is again a retailer replacing its order system.\n\n| Phase | What happens | Evidence the auditor looks for |\n|---|---|---|\n| Requirements | Find out what users need | Requirements confirmed by users, including security and controls |\n| Design | Decide on screens, database, interfaces and permissions | A reviewed design that covers every requirement |\n| Development or configuration | Write programs, or set up purchased software | Records of code review and unit testing |\n| Testing and implementation | Verify functions and obtain user acceptance | Test results, defect handling and go-live approval |\n| Post-implementation review | Compare actual results with expectations | Benefits, costs and open issues |\n\nRequirements must be verifiable. “Searches should be fast” cannot be tested. “95% of searches return within 2 seconds” can. A requirements error costs far more to fix after go-live. Approved requirements and design form the **software baseline**, and any later change must be assessed and approved again.\n\n### Choose a method by how certain the requirements are\n- **Waterfall** finishes and approves one phase before starting the next. It suits stable requirements and projects where changes are expensive. Its weakness is that users see the product late.\n- The **V-model** pairs each development phase with a level of testing. Acceptance tests are prepared along with the requirements, and integration and system tests along with the design.\n- **Prototyping** starts with a sample that users can see and click, which helps them explain what they need. The sample usually lacks security, error handling and documentation, so it should not become the live system as it stands.\n- **Rapid application development (RAD)** uses small teams, prototypes and ready-made components to deliver within a fixed time. If time runs short, minor functions are dropped and the date stays.\n- **Iterative development** proceeds in rounds, each delivering some working functions. The **spiral model** begins every round with a risk analysis.\n\nExisting systems can also be reworked. **Reverse engineering** derives the design from an existing program, and the license agreement should be checked first because it may prohibit this. **Reengineering** keeps the useful parts and updates the structure and technology.\n\n### Where the controls are in an agile project\n**Agile** development works in short iterations, and Scrum is a common framework. The **product owner** represents the business and orders requirements by value in the **product backlog**. In each **sprint** of up to one month, the team completes the items at the top, shows the result to users and then looks at how to improve. The **definition of done** lists what every item must meet, such as code reviewed by a colleague and security scans and tests passed.\n\nAgile produces fewer documents but must still leave evidence. The auditor can examine the backlog's change history, acceptance criteria, code reviews, test results and confirmation from the business. Security and control requirements also belong in the backlog. Otherwise they keep giving way to new features.\n\n### Build security into the pipeline\n**DevOps** puts development and operations on one automated **pipeline**. When a developer submits code, the system builds the program, runs tests and then deploys it. **DevSecOps** adds a security check at each step so that problems surface early.\n\n| Technique | How it checks | Good at finding | Limitation |\n|---|---|---|---|\n| **Static application security testing (SAST)** | Reads source code without running it | Dangerous coding, such as joining user input directly to a database command | Many false alarms, and blind to problems in the running environment |\n| **Software composition analysis (SCA)** | Lists open-source components and compares them with known vulnerabilities | Components with vulnerabilities or license problems | Does not check the company's own code |\n| **Dynamic application security testing (DAST)** | Sends requests to the running program as an attacker would | Runtime problems, such as login and settings | Cannot point to the line of code at fault |\n\nModern software contains many outside components, which creates software supply chain risk. A **software bill of materials (SBOM)** works like the ingredient list on food and names every component and version. When a component is found to be vulnerable, the list shows which systems are affected. A high-severity finding should stop the pipeline automatically. If a release has to proceed, someone with authority approves the exception with a reason and a time limit.\n\n### Two changes that AI brings\nCode written by an AI assistant may contain vulnerabilities, outdated components or license problems. It goes through the same review, scanning and testing, and the person who submits it is responsible for it. Confidential code and customer data must not be entered into unapproved tools.\n\nIf the product itself contains an AI model, controls must extend to the data. Ordinary programs follow rules that people wrote, while a model learns its rules from data. The auditor looks at the source, quality and representativeness of the training data, and at whether the test data was kept out of training. After go-live, the auditor looks for monitoring of **model drift**, the gradual loss of accuracy as the real world changes.\n\n> Control objectives do not change with the method. Waterfall projects tend to prove them with signed documents, and agile projects can use system records. Both must show that requirements were confirmed, code was reviewed, tests passed and go-live was approved.",
+  "keyPoints": [
+   {
+    "zh": "需求要写成能测试的条件，并从一开始就包括安全和控制。",
+    "en": "Requirements must be testable and include security and controls from the start."
+   },
+   {
+    "zh": "瀑布式适合稳定的需求，敏捷和原型适合不确定的需求。",
+    "en": "Waterfall suits stable requirements. Agile and prototyping suit uncertain ones."
+   },
+   {
+    "zh": "原型缺少安全和错误处理，不能直接当成正式系统。",
+    "en": "A prototype lacks security and error handling and should not become the live system as it stands."
+   },
+   {
+    "zh": "敏捷减少文档，控制目标不变，证据多在系统记录里。",
+    "en": "Agile reduces documents but not control objectives. Much of the evidence is in system records."
+   },
+   {
+    "zh": "静态测试看代码，成分分析看外来组件，动态测试看运行中的程序。",
+    "en": "Static testing reads code, composition analysis looks at outside components, and dynamic testing examines the running program."
+   },
+   {
+    "zh": "AI 模型的规则来自数据，所以要审训练数据，并持续监控准确度。",
+    "en": "An AI model takes its rules from data, so audit the training data and keep monitoring accuracy."
+   }
+  ],
+  "examTips": [
+   "题目强调需求明确、监管严格、不能反复修改，倾向瀑布式。强调需求不清、要尽快看到成果，倾向敏捷或原型。",
+   "问原型最大的风险，想到缺少控制的样品被直接投入使用。",
+   "审计师发现敏捷项目没有传统文档，首先查有没有替代证据，不要直接要求改回瀑布式。",
+   "问某个组件漏洞影响哪些系统，答案是软件物料清单或成分分析。静态测试和渗透测试答不了这个问题。"
+  ],
+  "examTipsEn": [
+   "Clear requirements, strict regulation and little room for rework point to waterfall. Unclear requirements and a need for early results point to agile or prototyping.",
+   "When asked about the greatest risk of prototyping, think of a sample without controls being put straight into use.",
+   "When an agile project lacks traditional documents, first look for other evidence. Do not simply ask the team to go back to waterfall.",
+   "If the question is which systems a vulnerable component affects, the answer is an SBOM or composition analysis. Static testing and penetration testing do not answer it."
+  ],
+  "mnemonic": "静态测试像看菜谱，不开火就能看出写法有错。成分分析像查配料表，看有没有召回的食材。动态测试像端上桌试吃，尝得出味道不对，但说不清错在哪一步。",
+  "mnemonicEn": "Static testing is reading the recipe and spotting a mistake before the stove is on. Composition analysis is checking the ingredient list for recalled items. Dynamic testing is tasting the finished dish, which shows that something is wrong but not which step caused it."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Waterfall model",
+   "frontZh": "瀑布式开发",
+   "backZh": "完成并批准一个阶段后才进入下一阶段的开发方法，适合需求稳定的项目。",
+   "backEn": "A method that completes and approves one phase before starting the next. It suits projects with stable requirements."
+  },
+  {
+   "frontEn": "Prototyping",
+   "frontZh": "原型法",
+   "backZh": "先做出可操作的样品，让用户试用并说清需求，再开发正式系统。",
+   "backEn": "Building a working sample so that users can try it and clarify their needs before the real system is developed."
+  },
+  {
+   "frontEn": "Sprint",
+   "frontZh": "冲刺",
+   "backZh": "Scrum 中最长一个月的固定周期，团队在其中完成一部分可用的功能。",
+   "backEn": "A fixed period of up to one month in Scrum during which the team completes some working functions."
+  },
+  {
+   "frontEn": "Definition of done",
+   "frontZh": "完成的定义",
+   "backZh": "每项工作都要达到的统一条件，例如通过代码复核、安全扫描和测试。",
+   "backEn": "A common set of conditions every item must meet, such as passing code review, security scans and tests."
+  },
+  {
+   "frontEn": "DevSecOps",
+   "frontZh": "开发、安全与运维一体化",
+   "backZh": "在开发和运维共用的自动化流水线中，每一步都加入安全检查。",
+   "backEn": "Adding security checks at every step of the automated pipeline shared by development and operations."
+  },
+  {
+   "frontEn": "Software bill of materials (SBOM)",
+   "frontZh": "软件物料清单",
+   "backZh": "列出软件所含的全部组件和版本，用来查找受漏洞影响的系统。",
+   "backEn": "A list of all components and versions in a piece of software, used to find systems affected by a vulnerability."
+  },
+  {
+   "frontEn": "Model drift",
+   "frontZh": "模型漂移",
+   "backZh": "现实情况逐渐偏离训练数据，使 AI 模型的准确度下降。",
+   "backEn": "The loss of accuracy in an AI model as real conditions move away from its training data."
+  }
+ ]
+}

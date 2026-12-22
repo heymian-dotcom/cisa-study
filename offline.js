@@ -3,7 +3,8 @@
   'use strict';
   const el=document.getElementById('offline-state');
   if(!el)return;
-  const page=document.querySelector('meta[name="cia-build"]')?.content;
+  if(window.StudyCloud?.hosted){el.hidden=true;return;}
+  const page=document.querySelector('meta[name="cisa-build"]')?.content;
   function show(message,status,version=''){
     el.textContent=message;
     el.dataset.status=status;
@@ -32,7 +33,7 @@
       if(number!==request||sw!==reg.active)return;
       const {complete,assets,revision,build}=e.data;
       if(!complete){
-        try{localStorage.removeItem('cia_pwa_cached_v7');}catch{}
+        try{localStorage.removeItem('cisa_pwa_cached_v1');}catch{}
         show('离线资料未齐，联网后请重新检查','incomplete');return;
       }
       const current=page===build&&[...document.querySelectorAll('script[src][integrity],link[href][integrity]')].every(tag=>{
@@ -41,9 +42,9 @@
         return assets?.[id]===tag.integrity;
       });
       show(!current?'有更新，重新载入后生效':navigator.onLine?'离线版已就绪':'正在离线学习',current?'ready':'update',revision);
-      try{localStorage.setItem('cia_pwa_cached_v7','1');}catch{}
+      try{localStorage.setItem('cisa_pwa_cached_v1','1');}catch{}
     };
-    sw.postMessage({type:'CIA_CHECK_OFFLINE',repair},[channel.port2]);
+    sw.postMessage({type:'CISA_CHECK_OFFLINE',repair},[channel.port2]);
   }
   async function init(){
     try{
@@ -87,7 +88,7 @@
         const waiting=reg.waiting;
         if(waiting&&waiting.state==='installed'&&!activated.has(waiting)){
           activated.add(waiting);
-          waiting.postMessage({type:'CIA_ACTIVATE'});
+          waiting.postMessage({type:'CISA_ACTIVATE'});
         }
         if(reg.installing||waiting){
           show(reg.active?'正在更新离线版':'正在保存离线版','installing');
@@ -114,10 +115,10 @@
       if(!fromOffline&&(reg.installing||reg.waiting))inspect(navigator.onLine);
       else update();
       el.onclick=()=>{
-        if(el.dataset.status==='update'&&!window.CIA?.hasActiveStudySession())location.reload();
+        if(el.dataset.status==='update'&&!window.CISA?.hasActiveStudySession())location.reload();
         else{
           update();
-          window.CIA?.toast(el.title||'正在检查离线版');
+          window.CISA?.toast(el.title||'正在检查离线版');
         }
       };
     }catch{

@@ -1,0 +1,180 @@
+{
+ "id": "5B2",
+ "objectives": [
+  {
+   "en": "Trace the stages of an attack to find control gaps",
+   "zh": "沿攻击步骤找出控制缺口",
+   "tip": "攻击通常经过侦察、进入、提升权限、横向移动和达成目的。逐步问一句，这里有没有预防，有没有发现。",
+   "tipEn": "Attacks usually pass through reconnaissance, entry, privilege escalation, lateral movement and the final goal. At each stage, ask what would prevent it and what would detect it."
+  },
+  {
+   "en": "Distinguish social engineering from attacks on accounts",
+   "zh": "区分社会工程与账户攻击",
+   "tip": "利用人的信任，靠核实程序和培训。利用弱密码或重复使用的密码，靠多因素认证。",
+   "tipEn": "Attacks on trust call for verification procedures and training. Attacks on weak or reused passwords call for multi-factor authentication."
+  },
+  {
+   "en": "Identify malware by how it spreads and acts",
+   "zh": "按传播和运作方式识别恶意软件",
+   "tip": "要人打开文件才传播的是病毒，自己沿网络扩散的是蠕虫，伪装成正常软件的是木马。",
+   "tipEn": "A virus needs someone to open a file, a worm spreads across the network by itself, and a Trojan poses as legitimate software."
+  },
+  {
+   "en": "Match web, network and AI attacks to controls",
+   "zh": "把网页、网络和 AI 攻击与控制对应起来",
+   "tip": "先看攻击利用了哪个弱点，再选能补上这个弱点的控制。输入被当作命令，就用参数化查询。",
+   "tipEn": "Find the weakness the attack exploits and choose the control that closes it. If input is run as a command, use parameterized queries."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "群发钓鱼、鱼叉式钓鱼还是商业邮件欺诈",
+   "en": "Mass phishing, spear phishing or business email compromise",
+   "caseZh": "向上万人发送同一封假银行通知，是群发钓鱼。写明收件人正在做的项目，诱使其打开附件，是鱼叉式钓鱼。冒充供应商要求改收款账户，没有链接也没有附件，是商业邮件欺诈，要靠回拨核实。",
+   "caseEn": "One fake bank notice sent to tens of thousands of people is mass phishing. An email that mentions the recipient’s current project to get an attachment opened is spear phishing. A request from a fake supplier to change its bank account, with no link or attachment, is business email compromise, and a call-back is the control.",
+   "refs": [
+    "NIST_CSF",
+    "ISO27001"
+   ]
+  },
+  {
+   "zh": "暴力破解、密码喷洒还是撞库",
+   "en": "Brute force, password spraying or credential stuffing",
+   "caseZh": "一个账户连续失败 5,000 次，是暴力破解。800 个账户各失败两次，是密码喷洒。许多账户一次就登录成功，密码与另一网站泄露的相同，是撞库。",
+   "caseEn": "One account with 5,000 failed logins points to brute force. Eight hundred accounts with two failures each point to password spraying. Many accounts that log in on the first try, with passwords leaked from another site, point to credential stuffing.",
+   "refs": [
+    "NIST_CSF",
+    "OWASP"
+   ]
+  },
+  {
+   "zh": "病毒、蠕虫还是木马",
+   "en": "Virus, worm or Trojan",
+   "caseZh": "周末没有人上班，恶意程序却传到 60 台没有打补丁的电脑，这是蠕虫。员工下载“免费转换工具”后电脑被远程控制，这是木马。",
+   "caseEn": "No one was at work over the weekend, yet malicious code reached 60 unpatched computers. That is a worm. An employee downloads a “free converter” and the computer comes under remote control. That is a Trojan.",
+   "refs": [
+    "ISO27001",
+    "NIST_CSF"
+   ]
+  },
+  {
+   "zh": "SQL 注入还是跨站脚本",
+   "en": "SQL injection or cross-site scripting",
+   "caseZh": "在搜索框输入特殊代码，数据库交出全部客户记录，是 SQL 注入。在评论区留下脚本，其他访客打开页面后登录状态被盗，是跨站脚本。前者攻击数据库，后者攻击其他用户的浏览器。",
+   "caseEn": "Code typed into a search box makes the database hand over every customer record. That is SQL injection. A script left in a comment steals the login sessions of others who open the page. That is cross-site scripting. The first targets the database, the second other users’ browsers.",
+   "refs": [
+    "OWASP",
+    "SDLC"
+   ]
+  },
+  {
+   "zh": "损害机密性、完整性还是可用性",
+   "en": "Harm to confidentiality, integrity or availability",
+   "caseZh": "勒索软件把文件加密，业务停顿，备份可以恢复。攻击者事先复制了客户数据并威胁公开，备份帮不上忙。前者损害可用性，后者损害机密性，要用不同的控制。",
+   "caseEn": "Ransomware encrypts files and stops the business, and backups can restore them. If the attacker first copied customer data and threatens to publish it, backups do not help. The first harms availability and the second confidentiality, so each needs its own controls.",
+   "refs": [
+    "NIST_CSF",
+    "ISO27001"
+   ]
+  },
+  {
+   "zh": "从输入、训练数据还是供应商下手",
+   "en": "Attack through input, training data or a supplier",
+   "caseZh": "客户上传的文件里藏有指令，AI 助手照做，是提示注入。训练数据混入伪造样本，模型以后总把某类欺诈判为正常，是数据投毒。恶意代码随软件商的正式更新进来，是供应链攻击。",
+   "caseEn": "An AI assistant obeys instructions hidden in a file a customer uploaded. That is prompt injection. Forged samples in the training data make a model treat one kind of fraud as normal. That is data poisoning. Malicious code that arrives in a vendor’s official update is a supply chain attack.",
+   "refs": [
+    "AI_GOV",
+    "OWASP"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "OWASP Top 10:2025 · MITRE ATT&CK（攻击手法知识库）· NIST CSF 2.0",
+  "content": "### 攻击通常分几步\n一家保险公司的理赔数据被盗，调查还原出五步。\n\n1. **侦察**。攻击者从招聘广告得知公司使用哪种系统，从社交网站找到理赔员的姓名。\n2. **进入**。向理赔员发送假的“系统升级”邮件，骗到密码。\n3. **提升权限**。利用一台没有打补丁的服务器，取得管理员权限。\n4. **横向移动**（Lateral Movement）。从这台服务器登录其他服务器，找到理赔数据库。\n5. **达成目的**。用三周时间把数据分批传到外部，再加密服务器，索要赎金。\n\n每一步都可以拦截或发现，所以要用**纵深防御**（Defense in Depth），让几层控制互相补位。攻击利用的弱点称为**漏洞**。厂商还没有补丁可提供的漏洞称为**零日漏洞**，只能先靠隔离、限制权限和监控。攻击者也可能是有合法权限的内部人员。\n\n### 骗取信任与冒用账户\n**社会工程**（Social Engineering）利用人的信任、害怕或匆忙。\n\n- **钓鱼**（Phishing）：大量发送同样的假邮件或短信，等人上当。\n- **鱼叉式钓鱼**（Spear Phishing）：针对特定的人，内容写得很贴近其工作。\n- **商业邮件欺诈**（Business Email Compromise, BEC）：冒充高管或供应商，要求付款或改账户。往往没有链接和附件，过滤工具不易发现。\n- **语音和视频诈骗**：打电话套取信息，AI 还能模仿声音和面容。\n\n攻击者也会直接攻击密码。\n\n- **暴力破解**（Brute Force）：对一个账户试大量密码，账户锁定可以挡住。\n- **密码喷洒**（Password Spraying）：用几个常见密码去试很多账户，每个账户只试一两次，避开锁定。\n- **撞库**（Credential Stuffing）：用其他网站泄露的账号和密码登录，专找重复使用密码的人。\n\n多因素认证能挡住大部分这类攻击。攻击者于是不停发送登录确认，等人误按“同意”，这叫**推送轰炸**（MFA Fatigue）。通行密钥（Passkey）与真实网址绑定，假网站骗不到，防护更强。\n\n### 恶意软件与勒索\n| 类型 | 怎样传播或运作 | 识别要点 |\n|---|---|---|\n| **病毒**（Virus） | 附在文件上，有人打开才运行 | 需要宿主文件和人的动作 |\n| **蠕虫**（Worm） | 利用漏洞自行复制，沿网络扩散 | 不需要人操作 |\n| **木马**（Trojan） | 伪装成有用软件，由人安装 | 不会自行复制，常留后门 |\n| **逻辑炸弹**（Logic Bomb） | 藏在程序里，到指定日期或条件才发作 | 多与内部人员有关 |\n| **Rootkit** | 改动系统，隐藏自己和其他恶意程序 | 受感染系统自报的结果不可信 |\n\n有些攻击不留下恶意文件，只借用系统自带的管理工具，按文件特征查找的软件很难发现，要看行为是否异常。\n\n**勒索软件**（Ransomware）加密文件并索要赎金。许多攻击者会先盗走数据，再威胁公开。备份可以恢复文件，却收不回已经外流的数据。\n\n### 网页、网络与 AI 应用\n保险公司的网站让客户输入保单号。程序把输入直接拼进数据库命令，意思是“找出编号等于某某的保单”。攻击者输入 1 OR 1=1，命令就变成“编号等于 1，或者 1 等于 1”。条件永远成立，数据库便交出全部保单。这就是 **SQL 注入**。\n\n| 攻击 | 做法 | 主要控制 |\n|---|---|---|\n| **SQL 注入** | 输入被当作数据库命令执行 | 参数化查询，把输入只当作数据 |\n| **跨站脚本**（XSS） | 把脚本留在网页，在其他访客的浏览器里运行 | 输出编码，把脚本显示成普通文字 |\n| **缓冲区溢出** | 输入超出预留的内存，覆盖旁边的内容 | 检查输入长度，及时打补丁 |\n| **中间人攻击** | 插在双方之间，偷看或改动通信 | 加密通信并验证证书 |\n| **分布式拒绝服务**（DDoS） | 用大量受控设备同时发出请求，使服务瘫痪 | 流量清洗，预留处理能力 |\n\nAI 应用增加了新的入口。**提示注入**（Prompt Injection）把指令藏在客户上传的文件里，AI 助手读到后可能照做，例如说出别人的理赔资料。模型不能可靠地分开指令和内容，所以要限制它能读取的数据和能执行的操作，高风险操作由人确认。**数据投毒**（Data Poisoning）在训练数据中混入伪造样本，使模型以后判断出错。\n\n**供应链攻击**先攻破软件商或开源组件，让恶意代码随正式更新进入客户系统。更新的数字签名可能仍然有效，所以还要登记所用组件、分批更新，并留意更新后的异常连接。\n\n### 审计师怎样检查\n1. 从风险评估和过去的事件找出最可能影响关键业务的攻击。\n2. 沿攻击步骤核对预防和发现控制，找出空白。\n3. 检查证据，例如多因素认证的覆盖范围、补丁状态和安全测试结果。\n4. 抽查付款变更，看有没有回拨核实的记录。\n5. 看过去事件的教训有没有变成控制。\n\n> 控制要对准攻击利用的弱点。多因素认证挡不住 SQL 注入，网页防火墙也拦不住冒充供应商的邮件。",
+  "contentEn": "### Attacks usually unfold in stages\nClaims data was stolen from an insurance company. The investigation pieced together five stages.\n\n1. **Reconnaissance.** The attacker learned from job ads which system the company used and found a claims handler's name on a social network.\n2. **Entry.** A fake “system upgrade” email tricked the claims handler into giving up a password.\n3. **Privilege escalation.** An unpatched server let the attacker gain administrator rights.\n4. **Lateral movement.** From that server the attacker logged in to others and found the claims database.\n5. **Reaching the goal.** Over three weeks the data was sent out in batches. The attacker then encrypted the servers and demanded a ransom.\n\nEvery stage offers a chance to block or detect the attack. That is the reason for **defense in depth**, in which layers of control cover for one another. The weakness an attack exploits is a **vulnerability**. If the vendor has no patch for it yet, it is a **zero-day vulnerability**, and isolation, limited privileges and monitoring must do the job for now. Attackers may also be insiders with legitimate access.\n\n### Winning trust and taking over accounts\n**Social engineering** exploits trust, fear or haste.\n\n- **Phishing**: the same fake email or text goes to a large number of people in the hope that some respond.\n- **Spear phishing**: the message targets a particular person and closely fits that person's work.\n- **Business email compromise (BEC)**: the attacker poses as an executive or supplier and asks for a payment or an account change. There is often no link or attachment, so filters may miss it.\n- **Voice and video scams**: callers coax out information, and AI can now imitate voices and faces.\n\nAttackers also go after passwords directly.\n\n- **Brute force**: trying huge numbers of passwords on one account. Account lockout stops it.\n- **Password spraying**: trying a few common passwords on many accounts, only once or twice each, to stay below the lockout limit.\n- **Credential stuffing**: logging in with usernames and passwords leaked from other sites, which works on people who reuse passwords.\n\nMulti-factor authentication stops most of these attacks. Attackers respond by sending login prompts over and over until someone taps “approve” by mistake, which is called **MFA fatigue**. A passkey is stronger because it is tied to the real web address, so a fake site cannot use it.\n\n### Malware and ransomware\n| Type | How it spreads or acts | How to recognize it |\n|---|---|---|\n| **Virus** | Attaches to a file and runs when someone opens it | Needs a host file and human action |\n| **Worm** | Exploits a vulnerability, copies itself and spreads across the network | Needs no human action |\n| **Trojan** | Poses as useful software and is installed by a person | Does not copy itself, often leaves a back door |\n| **Logic bomb** | Hides in a program until a set date or condition | Often linked to an insider |\n| **Rootkit** | Alters the system to hide itself and other malware | What the infected system reports cannot be trusted |\n\nSome attacks leave no malicious file and use only the administration tools built into the system. Software that looks for known files will rarely find them, so the signs to watch for are in behavior.\n\n**Ransomware** encrypts files and demands payment. Many attackers steal the data first and then threaten to publish it. Backups can restore the files, but they cannot bring back data that has already left.\n\n### Web, network and AI applications\nThe insurer's website lets customers enter a policy number. The program pastes the input straight into a database command that means “find the policy whose number equals this.” The attacker enters 1 OR 1=1, and the command now means “the number equals 1, or 1 equals 1.” That is always true, so the database hands over every policy. This is **SQL injection**.\n\n| Attack | How it works | Main control |\n|---|---|---|\n| **SQL injection** | Input is run as a database command | Parameterized queries, which treat input only as data |\n| **Cross-site scripting (XSS)** | A script left on a page runs in other visitors' browsers | Output encoding, which displays the script as plain text |\n| **Buffer overflow** | Input exceeds the memory set aside and overwrites what lies next to it | Checks on input length and prompt patching |\n| **Man-in-the-middle** | Someone sits between two parties to read or alter their traffic | Encrypted communication with certificate checks |\n| **Distributed denial of service (DDoS)** | Many hijacked devices send requests at once until the service fails | Traffic scrubbing and spare capacity |\n\nAI applications open new ways in. **Prompt injection** hides instructions in a file a customer uploads. The AI assistant may read and obey them, for example by revealing someone else's claim. Models cannot reliably separate instructions from content, so limit the data they can read and the actions they can take, and have a person confirm high-risk actions. **Data poisoning** mixes forged samples into training data so that the model later judges wrongly.\n\nA **supply chain attack** first breaches a software vendor or an open-source component, so that malicious code reaches customers in an official update. The update's digital signature may still be valid. Customers should therefore also keep a list of the components they use, roll out updates in stages and watch for unusual connections afterward.\n\n### What the auditor checks\n1. Use the risk assessment and past incidents to identify the attacks most likely to affect critical business.\n2. Follow the attack stages and match preventive and detective controls to each, looking for gaps.\n3. Examine evidence such as multi-factor authentication coverage, patch status and security test results.\n4. Sample payment changes and look for a record of the call-back.\n5. See whether lessons from past incidents have become controls.\n\n> Aim the control at the weakness being exploited. Multi-factor authentication does not stop SQL injection, and a web application firewall does not stop an email from a fake supplier.",
+  "keyPoints": [
+   {
+    "zh": "攻击分步进行，任何一步被拦截或发现，都能减少损失。",
+    "en": "Attacks proceed in stages, and stopping or detecting any one of them reduces the damage."
+   },
+   {
+    "zh": "商业邮件欺诈常没有恶意链接，最有效的是回拨核实和两人批准。",
+    "en": "Business email compromise often carries no malicious link, so call-backs and dual approval work best."
+   },
+   {
+    "zh": "暴力破解针对一个账户，密码喷洒针对很多账户，撞库使用已泄露的密码。",
+    "en": "Brute force targets one account, spraying targets many, and credential stuffing uses leaked passwords."
+   },
+   {
+    "zh": "病毒要人打开，蠕虫自行扩散，木马伪装成正常软件。",
+    "en": "A virus needs to be opened, a worm spreads by itself, and a Trojan poses as normal software."
+   },
+   {
+    "zh": "参数化查询针对 SQL 注入，输出编码针对跨站脚本。",
+    "en": "Parameterized queries address SQL injection. Output encoding addresses cross-site scripting."
+   },
+   {
+    "zh": "备份能应对文件被加密，应对不了数据外泄。限制 AI 的权限可以减轻提示注入的后果。",
+    "en": "Backups help when files are encrypted, not when data is stolen. Limiting what an AI tool can do reduces the harm from prompt injection."
+   }
+  ],
+  "examTips": [
+   "看账户锁定有没有触发。许多账户各失败一两次而没有锁定，多半是密码喷洒。",
+   "恶意程序在没有人操作时扩散，答案是蠕虫。题目强调“伪装成合法软件”，答案是木马。",
+   "问防止 SQL 注入的最佳控制，选参数化查询。网页防火墙能减少攻击，程序的缺陷仍在。",
+   "题目说备份完好，但攻击者威胁公开数据，重点已转为数据外泄。恢复备份解决不了这部分风险。"
+  ],
+  "examTipsEn": [
+   "Check whether lockout was triggered. Many accounts with one or two failures each and no lockouts usually mean password spraying.",
+   "Malware that spreads with no one at the keyboard is a worm. If the question stresses that it poses as legitimate software, it is a Trojan.",
+   "For the best control against SQL injection, choose parameterized queries. A web application firewall reduces attacks, but the flaw in the code remains.",
+   "If backups are intact but the attacker threatens to publish data, the issue has become data theft. Restoring from backup does not address that risk."
+  ],
+  "mnemonic": "病毒像流感，要有人接触才传开。蠕虫像白蚁，自己会爬。木马像别人送来的礼物，是你亲手搬进门的。",
+  "mnemonicEn": "A virus is like the flu and needs contact to spread. A worm is like termites and crawls on its own. A Trojan is like a gift that you carry through the door yourself."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Business email compromise (BEC)",
+   "frontZh": "商业邮件欺诈",
+   "backZh": "冒充高管或供应商，用邮件要求付款或改账户。常没有恶意链接，要靠回拨核实和两人批准。",
+   "backEn": "Posing as an executive or supplier by email to request a payment or account change. There is often no malicious link, so rely on call-backs and dual approval."
+  },
+  {
+   "frontEn": "Password spraying",
+   "frontZh": "密码喷洒",
+   "backZh": "用几个常见密码尝试很多账户，每个账户只试一两次，以免触发锁定。",
+   "backEn": "Trying a few common passwords on many accounts, only once or twice each, to avoid lockout."
+  },
+  {
+   "frontEn": "Credential stuffing",
+   "frontZh": "撞库",
+   "backZh": "用其他网站泄露的账号和密码尝试登录，对重复使用密码的人有效。",
+   "backEn": "Trying usernames and passwords leaked from other sites. It works against people who reuse passwords."
+  },
+  {
+   "frontEn": "Worm",
+   "frontZh": "蠕虫",
+   "backZh": "利用漏洞自行复制，沿网络扩散的恶意程序，不需要人打开文件。",
+   "backEn": "Malware that exploits a vulnerability to copy itself across a network without anyone opening a file."
+  },
+  {
+   "frontEn": "SQL injection",
+   "frontZh": "SQL 注入",
+   "backZh": "输入内容被当作数据库命令执行，攻击者可读取或改动数据。主要控制是参数化查询。",
+   "backEn": "Input is run as a database command, letting an attacker read or change data. The main control is parameterized queries."
+  },
+  {
+   "frontEn": "Cross-site scripting (XSS)",
+   "frontZh": "跨站脚本",
+   "backZh": "恶意脚本留在网页上，在其他访客的浏览器里运行，可能盗走登录状态。主要控制是输出编码。",
+   "backEn": "A malicious script left on a page runs in other visitors’ browsers and may steal their sessions. The main control is output encoding."
+  },
+  {
+   "frontEn": "Prompt injection",
+   "frontZh": "提示注入",
+   "backZh": "把恶意指令写进输入或文件，使 AI 应用偏离原来的任务。要限制其数据和操作权限。",
+   "backEn": "Placing malicious instructions in input or a file so that an AI application departs from its task. Limit the data and actions available to it."
+  }
+ ]
+}

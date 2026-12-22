@@ -2,14 +2,14 @@
 // topic, difficulty or reading link in the live question workspace.
 window.ExamRoom=(()=>{
   'use strict';
-  const zh={cn:'简体中文',hk:'繁體中文',outline:'繁體 · 考綱用詞'};
+  const zh={cn:'简体中文',hk:'繁體中文'};
   const languages={zh:'中文',en:'English',bilingual:'中英对照'};
   const own=(map,x)=>Object.hasOwn(map,x);
   const $=id=>document.getElementById(id);
   function face(C,s=null){
     const prefs=C.state.settings,choice=prefs.examLang,follow=!choice||choice==='follow';
-    const code=follow?prefs.lang:choice==='outline'?'zh':choice;
-    const script=follow?StudyLanguage.script:choice==='outline'?'outline':prefs.examScript||StudyLanguage.script;
+    const code=follow?prefs.lang:choice;
+    const script=follow?StudyLanguage.script:prefs.examScript||StudyLanguage.script;
     return {face:own(languages,s?.face)?s.face:own(languages,s?.language)?s.language:code,
       script:own(zh,s?.script)?s.script:script};
   }
@@ -26,8 +26,8 @@ window.ExamRoom=(()=>{
       <p class="muted">${s?'倒数继续。切换后会标记为混合语言，语言短测不作单一语言比较。':'模考语言与平日练习分开保存。建议全卷选用报考语言，交卷后再对照另一种语言。'}</p>
       <div class="row">${Object.entries(languages).map(([k,l])=>`<button class="btn ${f.face===k?'primary':''}" data-language="${k}" aria-pressed="${f.face===k}">${l}</button>`).join('')}</div>
       <div class="row">${Object.entries(zh).map(([k,l])=>`<button class="btn ${f.script===k?'primary':''}" data-script="${k}" aria-pressed="${f.script===k}">${l}</button>`).join('')}</div>
-      <p class="tiny" data-script="fixed">${StudyLanguage.text('例如，内部审计如何评价风险偏好？',f.script)}</p>
-      ${f.script==='outline'?'<p class="tiny">部分词语按繁体考纲显示。本站中文题为独立编写，实际试卷用词可能不同。</p>':''}
+      <p class="tiny" data-script="fixed">${StudyLanguage.text('例如，审计师怎样评价访问控制？',f.script)}</p>
+      <p class="tiny">本站中文题为独立编写，实际试卷用词可能不同。</p>
       <div class="row between">${s?'':'<button class="btn ghost" id="exam-follow">跟随练习设置</button>'}
         <button class="btn primary" id="lang-close">完成</button></div>
     </div>`);
@@ -37,7 +37,7 @@ window.ExamRoom=(()=>{
         if(lang!==f.face||lang!=='en'&&f.script!==script)s.language='mixed';
         s.face=lang;s.script=script;
       }else{
-        Object.assign(C.state.settings,{examLang:follow?'follow':lang==='zh'&&script==='outline'?'outline':lang,examScript:script});
+        Object.assign(C.state.settings,{examLang:follow?'follow':lang,examScript:script});
         C.touchSettings();C.saveState();
       }
       redraw();
@@ -50,8 +50,9 @@ window.ExamRoom=(()=>{
   }
   function blueprint(C,p,mode,paper,description){
     const allotment=Exam.quotas(p,paper.size);
-    const rows=p.sections.map((sec,i)=>({
-      sec,i,n:mode==='T'?sec.topicIds.length:allotment.find(v=>v.id===sec.id).n
+    const rows=C.PARTS.map(d=>({
+      d,n:mode==='T'?d.topicIds.length:allotment.filter(v=>v.part===d.part).reduce((n,v)=>n+v.n,0),
+      mods:d.sections.map(sec=>({sec,n:mode==='T'?sec.topicIds.length:allotment.find(v=>v.id===sec.id).n}))
     }));
     return `<div class="blueprint">
       <div class="line-title"><h2>${Exam.modeName[mode]}</h2><span class="mode-tag">${Exam.isPractice(mode)?'练习题库':mode==='T'?'独立诊断题':'独立模拟题'}</span></div>
@@ -60,15 +61,15 @@ window.ExamRoom=(()=>{
         <div class="blueprint-facts">
           <div><b>${paper.size}</b> 单选题</div>
           <div><b>${Math.floor(paper.totalSec/60)}${paper.totalSec%60?`<small> 分 ${paper.totalSec%60} 秒</small>`:''}</b>${paper.totalSec%60?'总时长':' 分钟'}</div>
-          <div><b>72<small> 秒</small></b>平均每题</div>
+          <div><b>${Exam.PACE}<small> 秒</small></b>平均每题</div>
         </div>
         <div>
-          <div class="exam-scale">${rows.map(({sec,n})=>`<span style="flex:${n}">${mode==='T'?sec.id:sec.weight+'%'}</span>`).join('')}</div>
-          <div class="exam-legend">${rows.map(({sec,n})=>`<span>${sec.id} · ${n} 题</span>`).join('')}</div>
+          <div class="exam-scale">${rows.map(({d,n})=>`<span style="flex:${n}">${mode==='T'?d.part:d.weight+'%'}</span>`).join('')}</div>
+          <div class="exam-legend">${rows.map(({d,n})=>`<span>领域 ${d.part} · ${n} 题</span>`).join('')}</div>
         </div>
       </div>
-      <details class="blueprint-detail"><summary>${mode==='T'?'每个考点各 1 题':'按考纲权重取整'} · 模块明细</summary>
-      <div class="allocation">${rows.map(({sec,n})=>`<span><b>${sec.id} · ${n} 题</b> ${C.esc(sec.titleZh)} <small>考纲 ${sec.weight}%</small></span>`).join('')}</div>
+      <details class="blueprint-detail"><summary>${mode==='T'?'每个考点各 1 题':'按官方领域比例取整'} · 模块明细</summary>
+      <div class="allocation">${rows.flatMap(r=>r.mods).map(({sec,n})=>`<span><b>${sec.id} · ${n} 题</b> ${C.esc(sec.titleZh)}</span>`).join('')}</div>
       </details>
     </div>`;
   }
@@ -79,8 +80,7 @@ window.ExamRoom=(()=>{
       <p>可跳题、改答、标记覆核。题号旁的「没把握」是本站学习记录；猜对仍计入卷面成绩，另外安排复习。答错不倒扣，漏答计错。</p>
       <p>电脑可用 A–D 或 1–4 作答，方向键换题，F 标记，G 打开答题卡，K 打开计算器，Esc 收起。双语辅助、草稿及排除选项供本站练习。</p>
       <p>试题与界面由本站独立编写。考场程序以
-        <a href="https://www.theiia.org/globalassets/site/certifications/certification-candidate-handbook.pdf" target="_blank" rel="noopener noreferrer">IIA 考生手册 ↗</a>
-        及 <a href="https://www.pearsonvue.com/us/en/iia.html" target="_blank" rel="noopener noreferrer">Pearson 说明 ↗</a> 为准。</p>
+        <a href="${StudyCoach.sources[2][0]}" target="_blank" rel="noopener noreferrer">ISACA 考生指南 ↗</a> 为准。</p>
     </details>`;
   }
 
@@ -96,7 +96,7 @@ window.ExamRoom=(()=>{
       <svg aria-hidden="true" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M3 10h14m-11 6 4-13 4 13"/></svg></button>`;
     return `<div class="quiz test-room">
       <div class="exam-bar">
-        <div class="exam-id">${icon('exam',23)}<b>Part ${s.part} · ${Exam.modeName[s.mode]}</b></div>
+        <div class="exam-id">${icon('exam',23)}<b>${Exam.modeName[s.mode]}</b></div>
         <div class="test-clock"><span class="timer" id="exam-timer" role="timer" aria-label="剩余时间">${C.fmtTime(s.leftSec)}</span>
           <small id="pace"></small></div>
         <div class="row">
@@ -143,7 +143,7 @@ window.ExamRoom=(()=>{
         </div>
       </section>
       <div class="row between exam-caption">
-        <span>Part ${s.part} · ${Exam.modeName[s.mode]} · ${s.warned?'未能暂存':'已在本机暂存'}</span>
+        <span>${Exam.modeName[s.mode]} · ${s.warned?'未能暂存':'已在本机暂存'}</span>
         <button class="btn ghost sm" id="m-quit">放弃本场</button>
       </div>
     </div>`;
@@ -228,7 +228,7 @@ window.ExamRoom=(()=>{
     const n=s.qids.length-Object.keys(s.answers).length;
     C.openModal(`<div class="submit-sheet">
       <div class="line-title"><h2>确认交卷？</h2><b class="time-left" data-running-clock>${C.fmtTime(s.leftSec)}</b></div>
-      <p class="muted">Part ${s.part} · ${Exam.modeName[s.mode]} · 已答 ${s.qids.length-n} / ${s.qids.length}</p>
+      <p class="muted">${Exam.modeName[s.mode]} · 已答 ${s.qids.length-n} / ${s.qids.length}</p>
       <p>标记复核 ${Object.keys(s.flags).length} 题 · 没把握 ${Object.keys(s.doubts).length} 题</p>
       ${n?`<p class="warning">还有 <b>${n}</b> 题未答。答错不倒扣，漏答计错。</p>`:'<p>全部已答，提交后不能再改答案。</p>'}
       <div class="row"><button class="btn" id="sub-no">继续答题</button>

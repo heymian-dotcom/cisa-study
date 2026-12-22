@@ -1,0 +1,186 @@
+{
+ "id": "5A1",
+ "objectives": [
+  {
+   "en": "Select a security framework or standard for the purpose",
+   "zh": "按用途选用安全框架与标准",
+   "tip": "要第三方认证，用 ISO/IEC 27001。要向高层说明现状与目标的差距，用 NIST CSF。处理支付卡数据，PCI DSS 是合同要求，不能自选。",
+   "tipEn": "Use ISO/IEC 27001 for third-party certification and the NIST CSF to show leaders the gap between current and target state. If payment card data is handled, PCI DSS is a contractual requirement, not a choice."
+  },
+  {
+   "en": "Explain how a risk-based security management system selects controls",
+   "zh": "说明安全管理体系怎样按风险选择控制",
+   "tip": "先评估风险，再选控制，并逐项说明采用或不采用的理由。照抄清单的机构，可能花了钱却漏掉自己的主要风险。",
+   "tipEn": "Assess risk first, then choose controls and justify each inclusion or exclusion. An organization that copies a checklist may spend money and still miss its main risk."
+  },
+  {
+   "en": "Assign security responsibilities",
+   "zh": "分配安全责任",
+   "tip": "数据所有者批准谁可以访问，数据保管者照批准去设置，安全部门定规则并监督。批准和设置不能由同一人包办。",
+   "tipEn": "The data owner approves access, the custodian sets it up as approved and the security function sets rules and monitors. One person should not both approve and set up."
+  },
+  {
+   "en": "Turn security policy into baselines and strengthen them by risk",
+   "zh": "把安全政策落实为基线并按风险加强",
+   "tip": "政策说要保护什么，基线定下系统的最低设置。高风险系统要在基线之上加强。做不到基线的，要有获批的例外和补偿控制。",
+   "tipEn": "Policy says what must be protected and a baseline sets the minimum configuration. High-risk systems need more than the baseline. Systems that cannot meet it need an approved exception and a compensating control."
+  },
+  {
+   "en": "Evaluate whether security policy works in practice",
+   "zh": "评价安全政策有没有落实",
+   "tip": "有文件、有签字，只证明政策存在。抽查系统设置和日常操作，才知道有没有执行。",
+   "tipEn": "A signed document proves only that the policy exists. Checking system settings and daily practice shows whether it is followed."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "可认证的要求与参考指南",
+   "en": "Certifiable requirements or guidance",
+   "caseZh": "客户要求供应商出示独立的安全认证。ISO/IEC 27001 写的是要求，可以由认证机构审核发证。ISO/IEC 27002 是控制的实施指南，机构不能凭它取得认证。",
+   "caseEn": "A customer asks a supplier for independent security certification. ISO/IEC 27001 sets requirements that a certification body can audit. ISO/IEC 27002 is guidance on implementing controls, and an organization cannot be certified against it.",
+   "refs": [
+    "ISO27001",
+    "NIST_CSF"
+   ]
+  },
+  {
+   "zh": "照搬清单与按风险选择",
+   "en": "Copying a checklist or choosing by risk",
+   "caseZh": "公司没有自建机房，全部使用云服务，却逐条采购机房控制设备。正确做法是先评估风险，在适用性声明中说明哪些控制不适用，把资源投到云账户和供应商管理。",
+   "caseEn": "A company runs entirely in the cloud yet buys equipment for every data center control on the list. It should assess risk first, state in its Statement of Applicability which controls do not apply and spend on cloud accounts and supplier management.",
+   "refs": [
+    "ISO27001",
+    "RISK_FRAMEWORKS"
+   ]
+  },
+  {
+   "zh": "安全部门定规则与数据所有者批准",
+   "en": "Security sets rules, the data owner approves",
+   "caseZh": "市场部员工想查看工资数据，申请送到了安全部门。安全部门可以说明访问规则，也负责检查有没有照做，但不掌握这项业务需要。批准应由人力资源主管作为数据所有者作出，再由管理员设置。",
+   "caseEn": "A marketing employee wants to see payroll data and the request goes to the security team. Security can explain the access rules and check compliance but does not know whether the business need is real. The head of human resources approves as data owner, and an administrator then sets up the access.",
+   "refs": [
+    "ISO27001",
+    "COBIT"
+   ]
+  },
+  {
+   "zh": "达到统一基线与按风险加强",
+   "en": "Meeting the baseline or going beyond it",
+   "caseZh": "所有服务器都按基线关闭默认账户并启用日志，这是最低要求。支付数据库存有卡号，一旦泄露损失很大，只达到基线还不够，要再加密卡号字段，并限制管理员从哪里登录。",
+   "caseEn": "Every server follows the baseline by disabling default accounts and turning on logging. That is the minimum. The payment database holds card numbers and a leak would be costly, so the baseline is not enough. Card fields must also be encrypted and administrators limited in where they can log in from.",
+   "refs": [
+    "ISO27001",
+    "PCI_DSS"
+   ]
+  },
+  {
+   "zh": "持有证书与证书覆盖所用服务",
+   "en": "Holding a certificate or covering the service",
+   "caseZh": "文件托管商出示有效的 ISO/IEC 27001 证书。审计师核对认证范围，发现只写了总部的客服业务，存放客户文件的数据中心没有列入。证书是真的，但不能说明这些文件受到保护。",
+   "caseEn": "A file hosting provider shows a valid ISO/IEC 27001 certificate. The auditor checks its scope and finds only customer service at the head office. The data center that stores client files is not included. The certificate is genuine but says nothing about how those files are protected.",
+   "refs": [
+    "ISO27001",
+    "ITAF1205"
+   ]
+  },
+  {
+   "zh": "政策存在与政策有效",
+   "en": "Policy on paper or policy in practice",
+   "caseZh": "公司出示了签批的密码政策和全员阅读记录。审计师导出系统参数，发现三台服务器仍允许默认密码。结论应根据实际设置，政策文件只说明设计。",
+   "caseEn": "A company shows a signed password policy and records that all staff have read it. The auditor extracts system settings and finds three servers that still accept default passwords. The conclusion rests on actual settings, and the document shows only the design.",
+   "refs": [
+    "ITAF1205",
+    "ITAF1008"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "ISO/IEC 27001:2022 · ISO/IEC 27002:2022 · NIST CSF 2.0 · COBIT 2019 APO13（安全管理）",
+  "content": "### 框架、标准和法规各有用途\n一家网上零售商保存客户资料，也接受信用卡付款。它想把安全工作做得有条理，面前有许多框架和标准，作用并不相同。\n\n| 名称 | 是什么 | 这家零售商用来做什么 |\n|---|---|---|\n| **ISO/IEC 27001** | 信息安全管理体系的要求，可以认证 | 向企业客户证明安全管理达标 |\n| **ISO/IEC 27002** | 安全控制的实施指南，不能凭它认证 | 查找某项控制具体怎样做 |\n| **NIST CSF 2.0** | 六项功能：治理、识别、保护、检测、响应、恢复 | 比较现状与目标，向高层说明差距 |\n| **NIST SP 800-53** | 详细的控制目录 | 为高风险系统挑选更细的控制 |\n| **CIS 控制** | 按优先次序排列的防护措施 | 资源有限时决定先做哪些 |\n| **PCI DSS** | 支付卡行业的安全要求 | 接受信用卡付款，按合同必须遵守 |\n| **COBIT** | 企业 IT 治理与管理框架 | 把安全目标与业务目标连起来 |\n\n几种可以同时使用。先查清法律和合同规定必须遵守什么，再按需要选择自愿采用的框架。\n\n### 安全管理体系怎样运转\n**信息安全管理体系**（Information security management system, ISMS）是一套持续管理安全风险的做法，按以下次序循环：\n\n1. 确定范围。例如只包括网店和客户资料，不包括仓库设备。\n2. 评估风险，决定降低、转移、规避还是接受。\n3. 选择控制，写出**适用性声明**（Statement of Applicability, SoA），逐项说明附录 A 的控制是否采用以及理由。2022 版附录 A 有 93 项控制，分为组织、人员、物理和技术四类。\n4. 实施控制，并培训员工。\n5. 通过监测、内部审核和管理评审检查效果，再作改进。\n\n看到供应商的证书，先读认证范围和适用性声明。证书可能只覆盖总部，而你的数据放在没有纳入范围的数据中心。\n\n### 谁决定，谁执行\n- **董事会和高级管理层**批准安全政策，定下可以接受的风险，并承担最终责任。\n- **首席信息安全官**（CISO）制定安全方案，监督执行，向高层报告。\n- **数据所有者**是业务主管，决定数据级别，批准谁可以访问。\n- **数据保管者**通常是 IT 人员，按批准设置权限、备份和加密。\n- **用户**遵守规定，保护自己的账户，并报告可疑情况。\n\n系统管理员若能自己批准又自己开通权限，就没有人制衡，违反了职责分离。\n\n### 从政策落实到系统\n以“防止未授权访问”为例，要求一层层变得具体。\n\n| 层次 | 内容 | 谁批准或执行 |\n|---|---|---|\n| **安全政策** | 重要系统必须防止未授权访问 | 高级管理层 |\n| **安全标准** | 远程访问必须使用多因素认证 | CISO |\n| **安全基线**（Baseline） | 关闭默认账户，连续 5 次失败即锁定，闲置 15 分钟退出 | 安全部门与系统负责人 |\n| **实际设置** | 服务器上的参数 | 由管理员执行，定期扫描比对 |\n\n基线只是最低要求。支付数据库这类高风险系统要再加强，例如加密卡号字段，并限制管理员从哪里登录。有的旧系统连基线都做不到，就按例外程序处理：评估风险，由承担风险的业务负责人批准，配上补偿控制，并设到期日。\n\n政策也要跟上技术变化。员工把客户名单贴进公共的生成式 AI 工具，资料就离开了公司的控制。政策要列明获批工具、禁止输入的资料，以及 AI 输出由谁核对。使用云服务和外包时，还要写明供应商须遵守哪些安全要求。\n\n> 外购的框架或政策范本只是起点。没有按本机构的风险、法律和业务修改，就不能算适用。\n\n### 审计师怎样检查\n1. 确认适用的法律、合同和标准，据此确定审计标准。\n2. 看政策是否由高级管理层批准，是否定期复核，员工能否找到并看懂。\n3. 把政策、标准和基线逐层对照，找出互相矛盾或缺失的地方。\n4. 导出系统的实际设置，与基线比较。\n5. 审查例外清单，留意过期、无人批准和没有补偿控制的例外。",
+  "contentEn": "### Frameworks, standards and rules serve different purposes\nAn online retailer keeps customer data and accepts credit cards. It wants to organize its security work and faces many frameworks and standards, which do different jobs.\n\n| Name | What it is | How this retailer uses it |\n|---|---|---|\n| **ISO/IEC 27001** | Certifiable requirements for an information security management system | To show corporate customers that security is properly managed |\n| **ISO/IEC 27002** | Guidance on implementing controls, not certifiable | To look up how to carry out a particular control |\n| **NIST CSF 2.0** | Six functions: Govern, Identify, Protect, Detect, Respond and Recover | To compare current and target state and explain the gap to leaders |\n| **NIST SP 800-53** | A detailed catalog of controls | To pick finer controls for high-risk systems |\n| **CIS Controls** | Safeguards arranged by priority | To decide what to do first with limited resources |\n| **PCI DSS** | Security requirements of the payment card industry | It accepts cards, so its contracts make this mandatory |\n| **COBIT** | A framework for governing and managing enterprise IT | To connect security goals with business goals |\n\nSeveral can be used together. First find out what laws and contracts require, then choose voluntary frameworks as needed.\n\n### How a security management system runs\nAn **information security management system (ISMS)** is a continuing way of managing security risk. It runs in this cycle:\n\n1. Define the scope. It might cover the online store and customer data but not warehouse equipment.\n2. Assess risks and decide whether to reduce, transfer, avoid or accept each one.\n3. Select controls and write a **Statement of Applicability (SoA)**, which says for each Annex A control whether it is used and why. The 2022 edition has 93 controls in four groups: organizational, people, physical and technological.\n4. Implement the controls and train staff.\n5. Check results through monitoring, internal audit and management review, and then improve.\n\nWhen a supplier shows a certificate, read its scope and SoA first. It may cover only the head office, while your data sits in a data center outside the scope.\n\n### Who decides and who carries out\n- **The board and senior management** approve the security policy, set the level of acceptable risk and are ultimately accountable.\n- **The chief information security officer (CISO)** develops the security program, oversees it and reports to senior leaders.\n- **The data owner** is a business manager who decides how data is classified and approves who may access it.\n- **The data custodian**, usually in IT, sets permissions, backups and encryption as approved.\n- **Users** follow the rules, protect their own accounts and report anything suspicious.\n\nA system administrator who can both approve and grant access has no check on that power, which violates segregation of duties.\n\n### From policy to the system\nTake “prevent unauthorized access” as an example. The requirement becomes more specific at each level.\n\n| Level | Content | Who approves or carries out |\n|---|---|---|\n| **Security policy** | Important systems must be protected from unauthorized access | Senior management |\n| **Security standard** | Remote access must use multifactor authentication | CISO |\n| **Security baseline** | Disable default accounts, lock after 5 failed attempts and log off after 15 idle minutes | Security and the system owner |\n| **Actual settings** | The parameters on the server | Set by the administrator and compared by regular scans |\n\nThe baseline is only a minimum. High-risk systems such as the payment database need more, for example encrypted card fields and limits on where administrators can log in from. An old system that cannot meet even the baseline goes through the exception process. The risk is assessed, the business owner who bears it gives approval, and the exception carries a compensating control and an expiry date.\n\nPolicy must also keep up with technology. When an employee pastes a customer list into a public generative AI tool, the data leaves the company’s control. Policy should list approved tools, data that must not be entered and who checks AI output. For cloud services and outsourcing, it should also state the security requirements suppliers must meet.\n\n> A purchased framework or policy template is only a starting point. It is not fit for use until it reflects the organization’s own risks, laws and business.\n\n### What the IS auditor checks\n1. Identify the laws, contracts and standards that apply, and use them to set the audit criteria.\n2. See whether senior management approved the policy, whether it is reviewed regularly and whether staff can find and understand it.\n3. Compare policy, standards and baselines level by level for conflicts and gaps.\n4. Extract actual system settings and compare them with the baseline.\n5. Review the exception list for items that have expired, lack approval or have no compensating control.",
+  "keyPoints": [
+   {
+    "zh": "ISO/IEC 27001 是可认证的要求，27002 是实施指南，NIST CSF 帮助比较现状与目标。",
+    "en": "ISO/IEC 27001 is certifiable, 27002 is guidance and the NIST CSF helps compare current and target state."
+   },
+   {
+    "zh": "法律和合同要求必须遵守，自愿框架按风险和业务选用。",
+    "en": "Legal and contractual requirements are mandatory. Voluntary frameworks are chosen by risk and business need."
+   },
+   {
+    "zh": "先做风险评估，再选控制，并在适用性声明中说明理由。",
+    "en": "Assess risk before choosing controls, and give the reasons in the Statement of Applicability."
+   },
+   {
+    "zh": "数据所有者批准访问，数据保管者按批准设置，最终责任在高级管理层和董事会。",
+    "en": "The data owner approves access and the custodian sets it up. Ultimate accountability rests with senior management and the board."
+   },
+   {
+    "zh": "基线是最低要求。高风险系统要在其上加强，做不到基线的要有获批例外和补偿控制。",
+    "en": "A baseline is a minimum. High-risk systems need more, and systems that cannot meet it need an approved exception and a compensating control."
+   },
+   {
+    "zh": "评价政策是否有效，要比较实际设置和基线，不能只看文件和签字。",
+    "en": "To judge whether policy works, compare actual settings with the baseline rather than relying on documents and signatures."
+   }
+  ],
+  "examTips": [
+   "问谁批准访问权限，答案是数据所有者，不选安全管理员、系统管理员或 CIO。",
+   "问制定安全政策或选择控制之前先做什么，通常选风险评估或了解业务要求。购买工具和参考同行做法都在其后。",
+   "情境写供应商已通过 ISO/IEC 27001 认证，先查认证范围有没有包括你使用的服务，不要直接认定安全。",
+   "看到系统没有达到标准，先查有没有获批的例外和补偿控制，再下审计结论。"
+  ],
+  "examTipsEn": [
+   "When asked who approves access, choose the data owner, not the security administrator, system administrator or CIO.",
+   "When asked what comes before writing policy or choosing controls, the answer is usually a risk assessment or understanding business requirements. Buying tools and looking at peers come later.",
+   "If a supplier is ISO/IEC 27001 certified, first check whether the scope includes the service you use. Do not simply assume it is secure.",
+   "When a system falls short of a standard, look for an approved exception and a compensating control before reaching a conclusion."
+  ],
+  "mnemonic": "所有者像房东，决定谁能拿钥匙。保管者像物业，照房东的单子配钥匙。物业自己决定给谁配，就出问题了。",
+  "mnemonicEn": "The owner is like a landlord who decides who gets a key. The custodian is like building staff who cut keys from the landlord’s list. Trouble starts when the staff decide for themselves."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Information security management system (ISMS)",
+   "frontZh": "信息安全管理体系",
+   "backZh": "持续识别风险、选择控制、检查效果并改进的一套管理做法。ISO/IEC 27001 规定了它的要求。",
+   "backEn": "A continuing management approach to identify risk, select controls, check results and improve. ISO/IEC 27001 sets the requirements."
+  },
+  {
+   "frontEn": "Statement of Applicability (SoA)",
+   "frontZh": "适用性声明",
+   "backZh": "逐项列出 ISO/IEC 27001 附录 A 的控制是否采用、理由和实施状况的文件。",
+   "backEn": "A document listing whether each control in Annex A of ISO/IEC 27001 is used, with the reasons and implementation status."
+  },
+  {
+   "frontEn": "NIST CSF 2.0",
+   "frontZh": "NIST 网络安全框架 2.0",
+   "backZh": "用治理、识别、保护、检测、响应、恢复六项功能描述安全成果的框架，适合比较现状与目标。",
+   "backEn": "A framework that describes security outcomes under six functions: Govern, Identify, Protect, Detect, Respond and Recover. It suits comparing current and target state."
+  },
+  {
+   "frontEn": "Security baseline",
+   "frontZh": "安全基线",
+   "backZh": "某类系统必须达到的最低安全设置，例如关闭默认账户。用来统一配置和检查偏离。",
+   "backEn": "The minimum security settings a type of system must meet, such as disabled default accounts. It keeps configurations consistent and makes deviations visible."
+  },
+  {
+   "frontEn": "Data owner",
+   "frontZh": "数据所有者",
+   "backZh": "对数据负责的业务主管，决定数据级别并批准访问。",
+   "backEn": "The business manager accountable for data, who decides its classification and approves access."
+  },
+  {
+   "frontEn": "Data custodian",
+   "frontZh": "数据保管者",
+   "backZh": "按所有者的要求保存和保护数据的人，通常是 IT 人员，负责权限设置、备份和加密。",
+   "backEn": "The person, usually in IT, who stores and protects data as the owner requires, including permissions, backup and encryption."
+  },
+  {
+   "frontEn": "Certification scope",
+   "frontZh": "认证范围",
+   "backZh": "证书涵盖的业务、场地和系统。范围以外的部分没有经过认证审核，使用证书前要先核对。",
+   "backEn": "The business activities, sites and systems a certificate covers. Anything outside was not audited for certification, so check the scope before relying on a certificate."
+  }
+ ]
+}
