@@ -9,14 +9,15 @@ function all(){
   const rows=[];
   for(const t of topics)for(const kind of (process.env.KINDS||'daily,exam').split(',')){
     const f=path.join(dir,kind,t+'.json');
-    if(fs.existsSync(f))JSON.parse(fs.readFileSync(f)).forEach((q,i)=>rows.push({key:kind+'/'+t+'#'+(i+1),t,q}));
+    if(fs.existsSync(f))JSON.parse(fs.readFileSync(f)).forEach((q,i)=>{if(!q.f||!process.env.FORMS||process.env.FORMS.includes(q.f))rows.push({key:kind+'/'+t+'#'+(i+1),t,q});});
   }
   return rows;
 }
 const cmd=process.argv[2];
 if(cmd==='make'){
   const n=+process.argv[3]||9,rows=all(),size=Math.ceil(rows.length/n);
-  fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out);
+  // Other notes for editors live in the same folder and stay.
+  fs.mkdirSync(out,{recursive:true});for(const f of fs.readdirSync(out))if(/^blind-\d+\.json$/.test(f))fs.unlinkSync(path.join(out,f));
   // Keep a topic together, so that a reviewer also sees overlaps.
   const groups=Array.from({length:n},()=>[]);let g=0;
   for(const t of topics){
