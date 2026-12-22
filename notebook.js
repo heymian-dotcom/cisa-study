@@ -44,7 +44,7 @@
     const root=C.openModal(`<h3>核对学习记录</h3><p class="muted import-filename">${C.esc(name)}</p>
       <div class="import-compare">${Object.keys(before).map(k=>`<div><span>${k}</span><b>${before[k]} → ${after[k]}</b></div>`).join('')}</div>
       <p>合并保留现有作答，同一次记录只计算一次。学习设置与笔记以最近修改为准。计时草稿和同步凭证单独保留在本机。</p>
-      <div class="row"><button class="btn primary" id="import-combine">合并记录</button><button class="btn" id="import-cancel">取消</button></div>
+      <div class="row"><button class="btn" id="import-cancel">取消</button><button class="btn primary" id="import-combine">合并记录</button></div>
       <details class="skill-tip"><summary>其他还原方式</summary>
         <p>只保留档案内的进度，会替换本机学习记录。先下载本机备份，已启用的同步仍会合并云端资料。</p>
         <button class="btn danger" id="import-replace">备份并替换本机进度</button></details>`);

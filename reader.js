@@ -47,7 +47,7 @@ window.StudyReader = (() => {
       if(!s.trim()){i++;continue;}
       if(s.startsWith('### ')){
         links.push(['passage-'+i,plain(((lang==='en'&&en[i])||s).slice(4))]);
-        out.push(`<h2 ${spot(i)} tabindex="-1"><small>${String(links.length).padStart(2,'0')}</small><span>${print(i)}</span></h2>`);
+        out.push(`<h2 ${spot(i)} tabindex="-1"><small>${links.length}</small><span>${print(i)}</span></h2>`);
       }else if(s.startsWith('#### ')){
         out.push(`<h3 ${spot(i)}>${print(i)}</h3>`);
       }else if(s.startsWith('> ')){
@@ -105,7 +105,7 @@ window.StudyReader = (() => {
           </select>
           <nav aria-label="${jump}">
             <div class="eyebrow">${id} · ${local('本节目录','Contents')}</div>
-            ${index.map(([key,v],i)=>`<button type="button" data-reading="${key}">${i>0&&i<=links.length?`<small>${String(i).padStart(2,'0')}</small>`:''}${esc(v)}</button>`).join('')}
+            ${index.map(([key,v],i)=>`<button type="button" data-reading="${key}">${i>0&&i<=links.length?`<small>${i}</small>`:''}${esc(v)}</button>`).join('')}
           </nav>
           <a class="btn primary" id="reading-practice" href="${practise}">${IC.quiz} ${short}</a>
           ${C.studyReturnLink?.()||''}
@@ -132,7 +132,7 @@ window.StudyReader = (() => {
           <h2>${takeaways}</h2>
           <div class="kp">
             ${lesson.keyPoints.map((p,i)=>`<div class="kp-item" data-passage id="point-${i}">
-              <span class="n">${String(i+1).padStart(2,'0')}</span>
+              <span class="n">${i+1}</span>
               <div>${pair(C,lang,p.zh,p.en)}</div></div>`).join('')}
           </div>
         </section>

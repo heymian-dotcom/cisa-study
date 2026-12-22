@@ -90,14 +90,13 @@ window.StudyPathView=(()=>{
   function strip(C,I,plan,end){
     const x=lead(I);
     if(!x)return '';
-    const now=x.stage,date=x.own?'考期 · '+x.date:(plan.preset?'预设 ':'')+'目标 · '+end;
+    const now=x.stage,date=x.own?'考期 · '+x.date:(plan.preset?'预设目标 · ':'目标 · ')+end;
     const help=now===4&&x.own?'保持手感，按清单准备考试':stageHelp[now];
     // Earlier drilling counts, although the first stages ask for reading.
     const drilled=x.mods.flatMap(m=>m.topics).filter(t=>t.practised&&!t.read).length;
     return `<section class="card route-strip">
       <div class="line-title"><h2>学习路线</h2><a class="target-date" href="#/plan">${C.esc(date)} ${StudyBoard.arrow()}</a></div>
-      <ol class="route-steps">${stages.map((name,i)=>`<li class="${i<now?'done':i===now?'now':''}" ${i===now?'aria-current="step"':''}>
-        <span>${i<now?StudyBoard.icon('check',14):i+1}</span><b>${name}</b></li>`).join('')}</ol>
+      <ol class="route-steps">${stages.map((name,i)=>`<li class="${i<now?'done':i===now?'now':''}" ${i===now?'aria-current="step"':''}><b>${name}</b></li>`).join('')}</ol>
       <div class="line-title"><p>${help}。精讲 ${readIn(C,x)} / ${x.p.topicIds.length} 节，通过 ${passed(x)} / ${x.mods.length} 个模块检测。${
           now<2&&drilled?`另有 ${drilled} 节已经练过，在完整路线选择读精讲还是加速。`:''}</p>
         <a href="${home}">看完整路线 ${StudyBoard.arrow()}</a></div>

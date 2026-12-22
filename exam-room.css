@@ -1,5 +1,5 @@
 /* Candidate workspace and exam sheet */
-.exam-switch{grid-template-columns:repeat(3,1fr)}
+
 .paper-select .paper-options{gap:14px;margin:20px 0}
 .blueprint .paper-note{display:none;margin:8px 0 0;color:var(--ink-2);font-size:13.5px}
 .training-page .paper-select> .line-title h2{font-size:18px}
@@ -9,7 +9,7 @@
 .paper-options button .row span{color:var(--ink-2);font-variant-numeric:tabular-nums}
 .paper-options button .fresh{font-size:13px;display:block;margin-top:12px;font-variant-numeric:tabular-nums}
 .paper-options button:hover{border-color:var(--primary)}
-.blueprint{background:var(--card-2);border-radius:16px;padding:20px 22px;border:1px solid var(--line)}
+.blueprint{background:var(--card-2);border-radius:16px;border:1px solid var(--line)}
 .blueprint h2{font-size:18px}
 .blueprint-split{display:grid;grid-template-columns:1fr 1.25fr;gap:36px;align-items:center;margin-top:16px}
 .mode-tag{color:var(--primary);background:var(--primary-soft);border-radius:9px;font-weight:650;font-size:13px;padding:5px 10px;white-space:nowrap}
@@ -18,10 +18,7 @@
 .blueprint-facts b small{font-size:12.5px;color:var(--ink-2)}
 .exam-scale,.exam-legend{display:flex;align-items:center;gap:3px;font-size:13px}
 .exam-scale{border-radius:8px;overflow:hidden}
-.exam-scale span{text-align:center;background:#08665f;padding:5px 1px;font-weight:600;white-space:nowrap;color:#fff}
-.exam-scale span:nth-child(2){background:#197b90}
-.exam-scale span:nth-child(3){background:#4162a3}
-.exam-scale span:nth-child(4){background:#6251a1}
+.exam-scale span{text-align:center;background:var(--bg-2);padding:6px 1px;font-size:13px;white-space:nowrap;color:var(--ink-2)}
 .exam-legend{justify-content:space-between;font-size:12.5px;color:var(--ink-2);margin-top:7px;flex-wrap:wrap}
 .paper-help,.blueprint-detail,.paper-rules{font-size:14px;color:var(--ink-2);margin-top:12px}
 .paper-help summary,.blueprint-detail summary{color:var(--primary);font-size:13.5px;font-weight:600;width:fit-content}
@@ -47,7 +44,7 @@
 .in-exam #m-grid span{font-variant-numeric:tabular-nums}
 .exam-complete{position:absolute;inset:auto 0 0;z-index:1;height:4px;background:var(--line)}
 .exam-complete i{display:block;height:100%;background:var(--primary)}
-.test-room .qcard{padding:24px 34px 0;border-radius:0 0 17px 17px;border-top:0}
+.test-room .qcard{border-radius:0 0 17px 17px;border-top:0}
 .test-room .exam-tools{margin-bottom:18px}
 .test-room .exam-tools .row{flex-wrap:nowrap}
 .test-room .exam-tools .mono{color:var(--ink-2);font-family:var(--font);font-size:16px;font-variant-numeric:tabular-nums;font-weight:650}
@@ -73,9 +70,9 @@
 .scratch-area small{font-size:13px;color:var(--ink-3)}
 .test-room .opts{margin-top:0;gap:12px}
 .candidate{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}
-.candidate .opt{padding:14px 17px;min-height:60px;border-width:1.5px;background:var(--card);border-color:var(--line)}
+.candidate .opt{padding:14px 17px;min-height:60px;border-width:1px;background:var(--card);border-color:var(--line)}
 .candidate .opt.sel{background:var(--primary-soft);border-color:var(--primary);box-shadow:inset 0 0 0 .5px var(--primary)}
-.candidate .opt:hover{border-color:var(--primary)}
+@media(hover:hover){.candidate .opt:not(.sel):hover{border-color:var(--ink-3)}}
 .candidate .opt .L{margin-top:1px}
 .candidate .strike{display:grid;place-items:center;background:none;border:0;border-radius:9px;width:38px;min-height:42px;padding:0;color:var(--ink-3)}
 .strike svg{width:19px;height:19px}
@@ -130,7 +127,6 @@
   .paper-select .paper-options button{padding:10px 13px;grid-column:auto}
   .paper-select .paper-options button .fresh{font-size:12px;margin-top:4px}
   .paper-options button b{font-size:15px}
-  .blueprint{padding:16px}
   .blueprint h2{font-size:16px}
   .blueprint .line-title{align-items:flex-start;flex-wrap:wrap}
   .mode-tag{font-size:12px}
@@ -143,7 +139,7 @@
   .test-clock .timer{font-size:20px}
   .in-exam .test-room .test-clock{align-items:start}
   .in-exam .test-room .exam-bar .row{gap:7px}
-  .in-exam .test-room .qcard{padding:14px var(--edge) 0;min-height:calc(100dvh - 68px);border:none;border-radius:0;display:flex;flex-direction:column}
+  .in-exam .test-room .qcard{min-height:calc(100dvh - 68px);border:none;border-radius:0;display:flex;flex-direction:column}
   .in-exam .test-room .exam-tools{margin-bottom:15px;gap:6px}
   .test-room .exam-tools .mono{font-size:15px}
   .test-room .exam-tools button{font-size:13px;padding:6px 10px;gap:4px}
@@ -199,7 +195,82 @@
   .paper-select .paper-options{gap:7px}
   .paper-select .exam-start .btn{font-size:13px;padding-inline:7px}
   .paper-select #start-mock svg{display:none}
-  .blueprint{padding:12px}
   .blueprint-split{gap:10px}
   .blueprint-facts{grid-template-columns:.75fr 1.3fr 1fr}
+}
+
+/* Plain look */
+.paper-help summary,.blueprint-detail summary,.work-tools summary,.work-tools #keypad summary,.review-mode button{font-weight:500}
+.work-tools summary,.work-tools #keypad summary{padding-inline:0;min-height:40px}
+.training-page .paper-select>.line-title h2,.training-page .blueprint h2{font-size:20px}
+.paper-options button{display:flex;flex-direction:column;align-items:stretch}
+.paper-options button .fresh{margin-top:auto;padding-top:12px}
+.paper-select .method{border-top:0;margin-top:0;padding-top:0}
+.timer,.time-left{font-weight:600;letter-spacing:0}
+.test-room .exam-tools button{min-height:40px}
+.candidate .strike{width:40px;min-height:44px}
+.candidate .strike[aria-pressed="true"]{background:none}
+.pad-panel{background:none;border:0;border-radius:0;padding:0}
+.work-tools .pad-panel{margin-inline:0;max-width:320px}
+.pad-screen{border:0;border-bottom:1px solid var(--line);border-radius:0;padding-inline:0}
+.pad-grid .btn{font-weight:500}
+.pad-grid .btn:is(:nth-child(-n+4),:nth-child(4n)):not([data-calc="="]){background:none}
+.scratch-area textarea{background:none}
+:is(.exam-caption,.scratch-area,.pad-panel,.rate-help,.review-run .qmeta) .btn.ghost{padding-right:0}
+.review-run #rs-save{padding-left:0}
+.exam-language #lang-close{margin-left:auto}
+.modal .exam-language .row:not(.between){justify-content:flex-start}
+.modal #exam-follow{padding-left:0}
+.nav-filters .chip{justify-content:center;text-align:center;min-height:40px}
+.nav-dialog .navgrid{padding:5px 0}
+.nav-dialog .navgrid button{background:none;height:40px}
+.nav-dialog .navgrid button.ans{background:var(--primary-soft)}
+.nav-dialog .time-left{margin-left:auto}
+.nav-steps .btn,.nav-steps .btn.sm{font-size:14px;min-height:44px}
+
+/* Reports and summaries: explanations are text, not coloured blocks. */
+.report .wq .body .o,.set-work .wq .body .o,#review-items .wq .body .o,.set-work .body .o:not(.right,.picked){background:none;border-radius:0;padding:0;margin:16px 0}
+.wq .body .o.picked>b{color:var(--bad)}
+.report .skill-note+.row{margin-top:12px}
+.wq .body summary{display:list-item;list-style:inside disclosure-closed}
+.wq .body details[open]>summary{list-style-type:disclosure-open}
+.wq .body summary small{margin-left:8px}
+.wq .body .row .btn.ghost{padding-inline:0;margin-right:12px}
+.set-work .wq[open]>summary .s>span{display:none}
+.breakdown .section-actions{gap:0 20px;margin-top:2px}
+.breakdown .section-actions .btn{border:0;padding:0;background:none;color:var(--primary);min-height:40px}
+.report .wq summary .s b{font-weight:500}
+.score-big,.score-line .score-big{font-weight:650}
+.pace-table tr>:first-child{padding-left:0}
+.pace-table tr>:last-child{padding-right:0}
+@media(min-width:741px){
+  .in-exam .test-room :is(.exam-id,.exam-bar .row){flex:1 1 0}
+  .in-exam .test-room .exam-bar .row{justify-content:flex-end}
+}
+@media(max-width:860px){
+  .review-run .review-rate{margin:0 calc(-1 * var(--edge));max-width:none;padding:10px var(--edge);border-top:1px solid var(--line);box-shadow:none}
+}
+.mode-tag{background:none;color:var(--ink-3);padding:0;font-weight:400}
+.blueprint-facts b{font-weight:650}
+.blueprint{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:24px 0 0}
+.paper-options button{background:none;border-radius:var(--r)}
+.paper-options button[aria-pressed=true]{background:var(--primary-soft)}
+.paper-options button .fresh{font-weight:400;color:var(--ink-3)}
+.in-exam .test-room .exam-bar{border:0;border-radius:0;padding:14px 0;background:var(--bg)}
+.test-room .qcard{padding:22px 0 0;border:0;border-radius:0}
+.test-room .quiz-foot{margin:22px 0 0;padding-inline:0;border-radius:0}
+.review-mode{background:none;padding:0}
+@media(max-width:740px){
+  .in-exam .test-room .exam-bar{padding:10px var(--edge)}
+  .in-exam .test-room .qcard{padding:14px var(--edge) 0}
+  .in-exam .test-room .quiz-foot{margin:auto calc(-1 * var(--edge)) 0;padding-inline:var(--edge);box-shadow:none}
+  .paper-select .paper-options button .fresh{margin-top:auto;padding-top:4px}
+  .exam-legend{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between}
+  .candidate{gap:0;margin-right:-10px}
+  .work-tools .pad-panel{max-width:none}
+  .report .wq>summary{display:block;position:relative}
+  .report .wq>summary .badge{position:absolute;right:0;top:0}
+}
+@media(max-width:480px){
+  .modal .nav-dialog .nav-steps #nav-sub{flex:1 0 100%;justify-content:center}
 }

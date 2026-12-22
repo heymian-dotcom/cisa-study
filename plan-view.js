@@ -206,11 +206,10 @@ window.StudyPlanView=(()=>{
     const rows=C.PARTS.map(p=>{
       const k=p.part,v=m.parts[k],pending=m.waiting.filter(x=>x.part===k).length;
       const cells=[['新题首答',v.confident,v.first],['间隔重做',v.retained,v.delayed],['隔日换题',v.verified,v.checks]];
-      return `<section class="card report-task p${k}">
-        <div class="line-title"><span class="part-label">领域 ${k}</span><small>占 ${p.weight}%</small></div>
-        <h3>${C.esc(p.titleZh)}</h3>
+      return `<section class="report-task">
+        <h3>${k} ${C.esc(p.titleZh)} <small>占 ${p.weight}%</small></h3>
         <dl>${cells.map(([name,n,t])=>`<div><dt>${name}</dt><dd>${pct(n,t)}<small>${n} / ${t}</small></dd></div>`).join('')}</dl>
-        <div class="row">${link(pending?'#/practice?mode=transfer&part='+k:StudySeven.practiceLink(k),pending?'隔日换题 '+Math.min(7,pending)+' 题':'练 7 题')}</div>
+        ${link(pending?'#/practice?mode=transfer&part='+k:StudySeven.practiceLink(k),pending?'隔日换题 '+Math.min(7,pending)+' 题':'练 7 题','')}
       </section>`;
     });
     return `<section class="card report-papers"><div class="line-title"><h2>模拟卷</h2><b>${e.eligible} / ${Exam.goal} 套达标</b></div>
@@ -219,7 +218,7 @@ window.StudyPlanView=(()=>{
           return link(first?report(first.id):B.mock(0,f),f+' 卷 · '+(first?pct(first.correct,first.total):e.unseen.includes(f)?'全新':'已见'),
             first&&Exam.reached(C.EXAM,first)?'pass':'');
         }).join('')}</div></section>
-      <div class="course-grid report-grid">${rows.join('')}</div>
+      <section class="card report-grid"><h2>五个领域</h2>${rows.join('')}</section>
       <details class="card proof-info"><summary>怎样判断自己是否掌握？</summary>
       <p>新题首答看第一次见题的表现。间隔重做看至少隔一天、到期再答同一题的表现。隔日换题只计近 28 天，在不同日子完成同一判断的新题。三者都不把标记没把握的题算作答对。</p>
       <p>全卷只看每套的第一次。卷面答对率照计猜中，本站另以首次全新、全部作答、扣除猜对后总分至少 80% 且各领域至少 70% 作为自测目标。三套达标仍要检查盲点。ISACA 使用换算分，本站分数不能推算通过率。</p>

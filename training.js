@@ -762,6 +762,7 @@ window.installTraining = function(C) {
     const next = Exam.forms.find(k=>!C.state.mockHistory.some(m=>m.mode===k && m.detail)) || 'quick';
     const heading = !full ? '本场只作诊断和练习' : fresh !== r.total ? '含已见题 · 仅作重练参考' :
       ready ? '达到本卷自测目标' : '尚未达到本卷自测目标';
+    const after=StudyPathView.after(C,s);
     el.innerHTML = `<div class="stack report">
       <section class="card">
         <div class="row between"><div class="eyebrow">${Exam.modeName[r.mode]} · ${esc(r.date)}</div>
@@ -780,8 +781,8 @@ window.installTraining = function(C) {
         ${goalSummary(r,goal)}
         <p class="muted">${weak.length ? `${targets.length} 个考点需要巩固。建议先看解析、记录错因，再用不同的题目验证。` : '本场没有错题或猜对题。可换一套卷，检查能否迁移到新情境。'} 正确率不换算成官方分数。</p>
         <div class="row">
-          ${weak.length ? `<button class="btn primary" id="mr-drill">同考点换题练</button><button class="btn" id="mr-redo">重做待巩固题</button>` : ''}
-          ${StudyPathView.after(C,s)}
+          ${after}
+          ${weak.length ? `<button class="btn ${after?'':'primary'}" id="mr-drill">同考点换题练</button><button class="btn" id="mr-redo">重做待巩固题</button>` : ''}
           <a class="btn" href="#/practice?mode=mock&paper=${next}">选择下一场</a>
         </div>
         ${StudyCoach.method()}

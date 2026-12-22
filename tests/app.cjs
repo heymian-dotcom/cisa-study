@@ -128,7 +128,12 @@ withSite(async(browser,site)=>{
   ok('plan and exam result');
 
   // Library, search in a Hong Kong term, calculation drill, comparison.
-  await p.locator('#mob-library').click();
+  await p.locator('.prefs-link').click();
+  await p.locator('[data-theme-choice=dark]').click();
+  assert.equal(await p.evaluate(()=>document.documentElement.dataset.theme),'dark');
+  await p.locator('[data-theme-choice=auto]').click();
+  assert.equal(await p.evaluate(()=>document.documentElement.dataset.theme),'light');
+  await p.locator('#prefs-library').click();
   await p.locator('#library-search').fill('1205');
   assert.ok(await p.locator('#library-scroll .std-card').count()>=1);
   await p.locator('#library-close').click();
@@ -180,7 +185,7 @@ withSite(async(browser,site)=>{
   await p.locator('#lang-close').click();
   await go('#/home');
   assert.match(await p.locator('#view').innerText(),/學習/);
-  await p.evaluate(()=>{CISA.toggleTheme();CISA.state.settings.scale='xl';CISA.saveState();CISA.applyTheme();});
+  await p.evaluate(()=>{CISA.state.settings.theme='dark';CISA.state.settings.scale='xl';CISA.saveState();CISA.applyTheme();});
   for(const r of ['#/home','#/learn/4B5','#/practice?mode=setup&part=0','#/practice?mode=mock']){
     await go(r);
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth)<=390,r+' overflows with extra large type');

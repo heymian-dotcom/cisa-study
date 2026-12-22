@@ -35,14 +35,14 @@ window.StudyWorkbook=(()=>{
       after?'今天有 '+after+' 个判断点可留到明天换题。先看错因，再试不同情境。':
         '答错或标记没把握后，隔天再用同一判断点的新情境检验。';
     return `<div class="practice-pair">
-      <section class="card seven-panel">
-        <div class="pair-title"><span class="tile-badge">${icon('stack',22)}</span><h2>${byPart(k)} · 7 题</h2></div>
+      <section class="card">
+        <div class="pair-title"><h2>${byPart(k)} · 7 题</h2></div>
         <p class="pair-breakdown">${splitText(C,m,k)}</p>
         <div class="row"><button class="btn primary" id="daily-seven">${icon('play',17)} 开始练习</button>
           <a class="btn ghost" href="#custom-practice" id="show-custom">自选练习 ${StudyBoard.arrow()}</a></div>
       </section>
       <section class="card recall-box">
-        <div class="pair-title"><span class="tile-badge">${icon('review',22)}</span><h2>隔日换题</h2></div>
+        <div class="pair-title"><h2>隔日换题</h2></div>
         <p>${sub}</p>
         <div class="row">${ready?`<button class="btn" id="daily-transfer">练 ${Math.min(7,ready)} 题</button>`:''}
           <a href="#decisions" id="show-decisions">按判断点练习 ${StudyBoard.arrow()}</a>
