@@ -994,7 +994,7 @@ window.__CISA_BOOT__ = function () {
   }
   function warnIfUnsaved(){
     if(blocked)StudyNotebook.warn(window.CISA,'未能识别本机原档，已暂停写入和同步。请先下载原档，再导入备份。',blocked);
-    else if(unsaved)StudyNotebook.warn(window.CISA,'未能储存本机进度。请在关闭前导出备份，检查浏览器储存空间。');
+    else if(unsaved&&!StudyCloud.hosted)StudyNotebook.warn(window.CISA,'未能储存本机进度。请在关闭前导出备份，检查浏览器储存空间。');
     else StudyNotebook.warn(window.CISA,'');
   }
   function acceptBackup(next){
@@ -1052,9 +1052,12 @@ window.__CISA_BOOT__ = function () {
       stored=next;
       if(unsaved){unsaved=false;warnIfUnsaved();}
     }catch{
+      // The hosted copy can still save to the account when the browser refuses.
       unsaved=true;
-      warnIfUnsaved();
-      return false;
+      const online=StudyCloud.hosted&&syncCfg.enabled;
+      if(!online){warnIfUnsaved();return false;}
+      if(!silent&&!window.CISA?.hasActiveExam?.())scheduleCloudSync();
+      return true;
     }
     if (!silent && !window.CISA?.hasActiveExam?.()) scheduleCloudSync();
     return true;
@@ -1949,6 +1952,7 @@ window.__CISA_BOOT__ = function () {
     try { ready = await StudyCloud.connect(); } catch {}
     if (!ready) {
       syncStatus = 'unavailable'; syncMessage = '未能连接账户存储，记录只保存在这个浏览器。'; updateSyncIndicators();
+      if (unsaved) StudyNotebook.warn(window.CISA, '这里不能保存进度。请登录 claude.ai 后重新打开，或在关闭前导出备份。');
       return;
     }
     syncCfg = { ...defaultSyncCfg(), enabled: true, provider: 'claude', keyId: 'account', hint: 'claude.ai 账户', lastSyncAt: 0 };

@@ -6,7 +6,7 @@ const {withSite}=require('./support.cjs');
 withSite(async(browser,site)=>{
   const docs=new Map(),errors=[];
   let fail='';
-  const open=async()=>{
+  const open=async({blocked=false}={})=>{
     const ctx=await browser.newContext({serviceWorkers:'block'});
     await ctx.exposeFunction('dbGet',path=>docs.has(path)?docs.get(path):null);
     await ctx.exposeFunction('dbSet',(path,text)=>{
@@ -21,6 +21,9 @@ withSite(async(browser,site)=>{
       const saved=window.saved=[];
       const all={db:{doc},user:{id:async()=>'u1'},downloads:{save:async f=>{saved.push(f.filename);}}};
       window.claude={use:async name=>all[name]||null};
+    });
+    if(blocked)await ctx.addInitScript(()=>{
+      Object.defineProperty(window,'localStorage',{get(){throw new DOMException('denied','SecurityError');}});
     });
     const p=await ctx.newPage();
     p.on('pageerror',e=>errors.push(e.message));
@@ -60,6 +63,16 @@ withSite(async(browser,site)=>{
   await a.locator('#exp-json').click();
   await a.waitForFunction(()=>window.saved.length===1);
   assert.equal(await a.locator('#offline-state').isHidden(),true);
+  // A browser that refuses local storage still reads and saves the account copy.
+  const c=await open({blocked:true});
+  const n=await c.evaluate(()=>Object.keys(CISA.state.qStats).length);
+  assert.ok(n>500);
+  await c.evaluate(()=>{const t=CISA.TOPICS[4].id;CISA.state.lessonsDone[t]=Date.now();CISA.saveState();});
+  assert.deepEqual(await sync(c),{ok:true});
+  await sync(a);
+  assert.ok(await a.evaluate(()=>CISA.state.lessonsDone[CISA.TOPICS[4].id]));
+  assert.equal(await c.locator('#storage-status').isHidden(),true);
+  for(const r of ['#/practice?mode=seven&part=0','#/home','#/plan?tab=path'])await c.evaluate(h=>CISA.go(h),r);
   assert.deepEqual(errors,[]);
   console.log('OK account sync on two devices, '+Math.round(size/1024)+' KB of progress, interrupted write, file export');
 }).catch(e=>{console.error(e);process.exit(1);});
