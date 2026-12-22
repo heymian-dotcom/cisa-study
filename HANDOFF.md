@@ -2,6 +2,9 @@
 
 由 CIA 备考通的开发分支 `claude/sweet-cerf-eoww9k`（提交 `41b90cb`）改造而成，两个仓库互不依赖。
 
+- **应用仓库** [heymian-dotcom/cisa-study](https://github.com/heymian-dotcom/cisa-study)，正式站 <https://heymian-dotcom.github.io/cisa-study/>，由 `main` 分支根目录发布。
+- 发布前运行第 3 节的全部检查，只以快进方式推送 `main`，不要强推。
+
 ## 1　与 CIA 版的差别
 
 - **一场考试，五个领域。** CIA 有三科，各有考期和试卷。这里 `part` 1 至 5 是领域，用于练习、进度和筛选。`part` 0 是整场考试（`C.EXAM`、`C.EXAMS`），用于组卷、模考记录、计划和路线。

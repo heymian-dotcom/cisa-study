@@ -2,7 +2,7 @@
 
 按 ISACA 2024 年 8 月 1 日起生效的考纲编排的中英学习工具，界面和学习方法沿用 [CIA 备考通](https://github.com/heymian-dotcom/cia-study)。网站以静态文件运行，首次缓存后可离线使用。
 
-[考试内容大纲](https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline) · [开发说明](HANDOFF.md)
+[打开网站](https://heymian-dotcom.github.io/cisa-study/) · [考试内容大纲](https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline) · [开发说明](HANDOFF.md)
 
 ## 学习路线
 
@@ -42,7 +42,7 @@
 ## 储存与同步
 
 - 进度默认留在这个浏览器。更换设备或清除网站数据前，先到「计划 → 学习报告与备份」导出 JSON。计时中的试卷只能在原来的浏览器继续，离开页面期间时间照走。
-- 部署到 GitHub Pages 后，可以选用 GitHub Secret Gist 同步。进度是明文，任何取得 Gist 链接的人都能阅读。
+- 在 GitHub Pages 网站上，可以选用 GitHub Secret Gist 同步。进度是明文，任何取得 Gist 链接的人都能阅读。
 - 在 claude.ai 上打开的版本，进度自动保存在使用者自己的账户，不需要令牌。
 
 ## 开发
