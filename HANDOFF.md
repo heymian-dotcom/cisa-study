@@ -59,3 +59,9 @@ for t in app screens offline sync account; do node tests/$t.cjs & done; wait
 - 正确选项恰好最长的比例，中文 16%，英文 32%（随机为 25%）。新增题目时留意不要升高。
 - 中文写 元，英文用 $ 加相同数字。撇号在构建时统一。
 - 批量替换中文用词前先看上下文。曾误把「发现时」和「符合约定」拆开替换，已修正。
+
+## 6　claude.ai 版本
+
+- 私人页面由 `scripts/claude-page.cjs` 生成的 `dist-claude/` 上传，声明 `db`、`user`、`downloads` 和 `ui`。更新时先重新生成，再按原路径上传全部有变动的文件。
+- 进度存于 `data/users/<使用者>/`，由 `head` 指向 a、b 两份副本之一。更新页面不影响已存的进度，但题号和 `cisa_` 存储键不可改名。
+- 该环境不支持离线缓存，需要联网打开。离线使用要部署到 GitHub Pages 一类的静态网站。
