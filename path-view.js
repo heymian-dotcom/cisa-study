@@ -56,9 +56,9 @@ window.StudyPathView=(()=>{
       case 'debrief':return {kicker:'复盘',title:'复盘模拟卷 '+a.mode,brief:'复盘模拟卷 '+a.mode,
         sub:'先看答错和猜对的题，记下错因，再换题练。',href:report(a.id),button:'打开报告'};
       case 'exam':return {kicker:'考试日',title:'今天考试',brief:'考试当天清单',
-        sub:'今天不排练习。带好证件，提早到考场或登入网考。',href:'#/learn/exam?at=day',button:'看当天清单'};
+        sub:'今天不排练习。带好证件，提早到考点，远程考试要提早登记。',href:'#/learn/exam?at=day',button:'看当天清单'};
       case 'waiting':return {kicker:'考后',title:'等正式成绩',brief:'登记考试结果',
-        sub:'考完会先看到初步结果，正式成绩一般在十个工作日内用电子邮件寄出。收到后在这里登记。',href:home,button:'登记结果'};
+        sub:'考完会先看到初步结果，正式成绩一般在 10 个工作日内放到 MyISACA 账户。收到后在这里登记。',href:home,button:'登记结果'};
       case 'finished':return {kicker:'已通过',title:'CISA 考试已通过',brief:'看考后事项',
         sub:'接着核对工作经验，申请认证。',href:'#/learn/exam?at=after',button:'看考后事项'};
       default:{
@@ -214,7 +214,7 @@ window.StudyPathView=(()=>{
       <p class="tiny">登记后，作答记录和旧成绩都会保留。第一次未通过，须等满 30 天才可重考。之后每次须等满 90 天，12 个月内最多考四次。</p>
     </form>`;
     return x.waiting?`<section class="card route-result"><h2>已考，等正式成绩</h2>
-      <p>初步结果会在交卷后显示，正式成绩以 ISACA 的电子邮件为准。</p>${form}</section>`:
+      <p>初步结果会在交卷后显示，正式成绩以 MyISACA 账户为准。</p>${form}</section>`:
       `<details class="card method route-result"><summary>登记正式考试结果</summary>${form}</details>`;
   }
   function draw(C,el){

@@ -1,0 +1,434 @@
+{
+ "N1": {
+  "titleZh": "一家公司的 IT 环境",
+  "titleEn": "Inside a Company's IT Environment",
+  "content": "### 一张 1,080 港元的订单\n安禾家居（Anhe Home）是一家虚构的香港零售公司，有 12 家门店和一个网店。晚上 9 点，一位会员用手机在网店买一张标价 1,200 港元的书桌，会员价打九折。从按下“提交订单”到看见订单编号，通常只要几秒，数据却走了以下几步。\n\n1. **浏览器**（Browser）是手机上显示网页的程序。它把商品编号、数量和送货地址组成一个**请求**，发给网店。\n2. 请求经过**网络**，也就是把各地电脑连接起来的线路和设备。网址先由**域名系统**（DNS）换成一串数字地址，叫 **IP 地址**，网络设备按这个地址送达。\n3. 网店入口有**防火墙**（Firewall）。它按事先定好的规则放行正常访问，拦下其他连接。\n4. **Web 服务器**接收请求，交给后面的程序处理，稍后再把结果以网页形式送回。\n5. **应用系统**（Application）执行业务规则。它确认会员身份，检查库存，算出 1,200 × 90% = 1,080 港元。\n6. 应用系统通过**接口**（Interface），即系统之间交换数据的通道，请支付服务商收款。顾客在服务商的页面输入卡号，安禾只收到“付款成功”和一个交易编号。\n7. **数据库**（Database）负责有条理地保存数据，方便查询。订单、金额和交易编号写进去，书桌库存减一。\n8. 手机显示订单编号。仓库稍后从系统读出订单，安排送货。\n\n### 服务器里面有几层\n**服务器**（Server）是专门为其他电脑提供服务的电脑，通常日夜运行。Web 服务器、应用系统和数据库可以装在同一台机器上，也可以分开。每台机器从下到上大致有三层。\n\n- **硬件**：处理器、内存和硬盘等看得见的部件。\n- **操作系统**（Operating system）：管理硬件、文件和账户的基础软件，例如 Linux 和 Windows Server。\n- **上层软件**：在操作系统上运行的数据库软件、应用系统等。\n\n这个层次对审计很重要。安禾的应用系统规定，改价要由商品经理批准。可是数据库管理员能直接打开价格表，把 1,200 改成 12，应用系统里的批准步骤根本没有经过。掌握下层权限的人可以绕过上层的控制，所以审计师评价应用系统时，也要查下面几层由谁管理。\n\n### 云和备份\n安禾没有自己买服务器。它的网店运行在**云**（Cloud）上，即按用量向云服务商租用电脑资源。它租的是**虚拟机**（Virtual machine），也就是用软件模拟出来的服务器，一台真机器可以分成好几台。云服务商管机房、电力和硬件。虚拟机里的操作系统、应用系统、账户和数据，仍由安禾自己管。如果租用的是现成软件，服务商会多管几层，但谁能登录、谁能看数据，还是由客户决定。\n\n**备份**（Backup）是另外保存的一份数据副本，出事时用来恢复。安禾每天凌晨 2 点备份数据库。假如上午 10 点数据库损坏，又没有其他副本，这 8 小时的订单就找不回来。备份要与原数据分开存放，还要定期真的恢复一次。只看“备份成功”的提示，不能确定它能用。\n\n### 每一部分由谁照看\n| 部分 | 做什么 | 谁照看 | 审计师会问 |\n|---|---|---|---|\n| 网络和防火墙 | 传送数据，拦截不该进来的连接 | 网络管理员 | 对外开放了哪些入口，由谁批准 |\n| 操作系统 | 让服务器运转 | 系统管理员 | 修补漏洞的更新（补丁）有没有按时安装 |\n| 应用系统 | 执行业务规则 | 开发团队 | 程序改动有没有批准和测试 |\n| 数据库 | 保存业务数据 | 数据库管理员（DBA） | 谁能直接改数据，操作有没有记录 |\n| 云平台 | 提供机房和硬件 | 云服务商 | 独立审计报告是否包括安禾租用的服务 |\n| 备份 | 出事时找回数据 | 运维人员（负责日常运行） | 最近一次恢复测试的结果怎样 |\n\n表里的人负责操作，权限该给谁由业务部门决定。网店的业务负责人批准谁能改价，IT 人员照批准设置。如果 IT 人员自己决定了谁能改价，就是审计师应当提出的问题。\n\n### 遇到问题先定位\n听到一个故障或一项审计发现，先想它落在哪一部分。\n\n- 只有安禾的网址打不开，其他网站正常：先看域名、防火墙和 Web 服务器。\n- 页面正常，折扣算错：看应用系统的计算规则，以及最近有没有改过程序。\n- 能查旧订单，新订单写不进去：看数据库和硬盘空间。\n\n定位之后再问三件事：业务会受什么影响，这部分由谁负责，用什么证据可以证实。学后面的课文时，可以一直回到这张订单，看新学的内容用在哪一步。",
+  "contentEn": "### One order for HK$1,080\nAnhe Home is a fictional Hong Kong retailer with 12 shops and an online shop. At 9 p.m. a member uses a phone to buy a desk listed at HK$1,200, less a 10% member discount. Only a few seconds usually pass between tapping “Place order” and seeing an order number, yet the data goes through all of these steps.\n\n1. The **browser** is the program on the phone that displays web pages. It puts the item number, quantity and delivery address into a **request** and sends it to the online shop.\n2. The request travels over the **network**, the lines and devices that connect computers in different places. The **Domain Name System** (DNS) first turns the web address into a numeric one, called an **IP address**, and network devices use it to deliver the request.\n3. A **firewall** stands at the entrance to the online shop. Following rules set in advance, it lets normal visits through and blocks other connections.\n4. The **web server** receives the request, hands it to the programs behind it, and later sends the result back as a web page.\n5. The **application** carries out the business rules. It confirms the membership, checks the stock and works out 1,200 × 90% = HK$1,080.\n6. Through an **interface**, a channel for exchanging data between systems, the application asks a payment provider to collect the money. The customer types the card number on the provider's page. Anhe receives only a success message and a transaction number.\n7. The **database** keeps data in an organized form so that it can be looked up. The order, amount and transaction number are written to it, and the stock of desks goes down by one.\n8. The phone shows the order number. Later the warehouse pulls the order from the system and arranges delivery.\n\n### The layers inside a server\nA **server** is a computer that provides services to other computers, usually around the clock. The web server, application and database can share one machine or run on separate ones. Each machine has roughly three layers, from the bottom up.\n\n- **Hardware**: the parts you can see, such as the processor, memory and disks.\n- **Operating system**: the basic software that manages hardware, files and accounts, such as Linux or Windows Server.\n- **Software on top**: database software, applications and other programs that run on the operating system.\n\nThese layers matter in an audit. Anhe's application requires the merchandise manager to approve price changes. A database administrator, however, can open the price table directly and turn 1,200 into 12 without ever touching the approval step. People with access to a lower layer can get around controls in the layer above, so an auditor who evaluates an application also asks who manages the layers beneath it.\n\n### Cloud and backup\nAnhe did not buy its own servers. Its online shop runs in the **cloud**, which means renting computing resources from a provider and paying for what is used. It rents **virtual machines**, servers simulated by software, several of which can share one physical machine. The provider looks after the data center, power and hardware. Anhe still looks after the operating system inside each virtual machine, the application, the accounts and the data. With ready-made software rented as a service, the provider manages more layers, but the customer still decides who can log in and who can see the data.\n\nA **backup** is a separate copy of data used for recovery when something goes wrong. Anhe backs up its database at 2 a.m. every day. If the database fails at 10 a.m. and no other copy exists, eight hours of orders cannot be recovered. A backup should be kept apart from the original data and actually restored from time to time. A “backup successful” message does not prove that the copy is usable.\n\n### Who looks after each part\n| Part | What it does | Who looks after it | What an auditor asks |\n|---|---|---|---|\n| Network and firewall | Carries data and blocks unwanted connections | Network administrator | Which entry points are open to the outside, and who approved them? |\n| Operating system | Keeps the server running | System administrator | Are updates that fix weaknesses (patches) installed on time? |\n| Application | Carries out business rules | Development team | Were program changes approved and tested? |\n| Database | Stores business data | Database administrator (DBA) | Who can change data directly, and is it logged? |\n| Cloud platform | Provides the data center and hardware | Cloud provider | Does the independent audit report cover the services Anhe rents? |\n| Backup | Brings data back after a failure | Operations staff, who run the systems day to day | What was the result of the latest restore test? |\n\nThe people in the table do the hands-on work. The business decides who should have access. The business owner of the online shop approves who may change prices, and IT sets up the access as approved. If IT staff decided on their own who may change prices, the auditor should raise it.\n\n### Locate the problem first\nWhen you hear about a failure or an audit finding, first work out which part it belongs to.\n\n- Only Anhe's site fails to open while other sites work: start with the domain name, the firewall and the web server.\n- Pages load but the discount is wrong: look at the application's calculation rules and any recent program changes.\n- Old orders can be viewed but new ones cannot be saved: look at the database and the disk space.\n\nThen ask three things: how the business is affected, who is responsible for this part, and what evidence would confirm it. As you study the lessons, keep returning to this order and see which step each new idea belongs to.",
+  "check": [
+   {
+    "q": [
+     "网店页面正常打开，会员价却由九折算成八折。最应先检查哪一部分？",
+     "The online shop opens normally, but the member price is calculated at 20% off instead of 10% off. Which part should be checked first?"
+    ],
+    "options": [
+     [
+      "域名系统和防火墙",
+      "The domain name system and the firewall"
+     ],
+     [
+      "应用系统的计算规则和最近的改动",
+      "The application's calculation rules and recent changes"
+     ],
+     [
+      "昨晚的备份记录",
+      "Last night's backup record"
+     ]
+    ],
+    "answer": 1,
+    "why": [
+     "折扣由应用系统计算，规则写错或程序改错都会算错价钱。页面能打开，说明域名和网络正常。备份只在找回数据时用得上。",
+     "The application calculates discounts, so a wrong rule or a faulty change gives a wrong price. The page opens, which shows that the domain name and network work. Backups matter only when data must be recovered."
+    ]
+   },
+   {
+    "q": [
+     "应用系统规定改价须由商品经理批准。哪种情况仍可能让价格未经批准就被改掉？",
+     "The application requires the merchandise manager to approve price changes. What could still allow a price to be changed without approval?"
+    ],
+    "options": [
+     [
+      "有人能直接修改数据库里的价格表",
+      "Someone can edit the price table in the database directly"
+     ],
+     [
+      "顾客改用另一种浏览器下单",
+      "A customer orders with a different browser"
+     ],
+     [
+      "支付服务商更改了付款页面的样式",
+      "The payment provider changes the look of its payment page"
+     ]
+    ],
+    "answer": 0,
+    "why": [
+     "批准步骤写在应用系统里。直接进入下层的数据库改数据，就不会经过这个步骤。换浏览器或付款页面改样式，都不会改动安禾的价格表。",
+     "The approval step lives in the application. Changing data directly in the database underneath never passes through it. A different browser or a new look for the payment page does not touch Anhe's price table."
+    ]
+   },
+   {
+    "q": [
+     "安禾向云服务商租用虚拟机运行网店。虚拟机里的操作系统补丁应由谁安装？",
+     "Anhe rents virtual machines from a cloud provider to run its online shop. Who should install operating system patches inside them?"
+    ],
+    "options": [
+     [
+      "云服务商",
+      "The cloud provider"
+     ],
+     [
+      "支付服务商",
+      "The payment provider"
+     ],
+     [
+      "安禾的系统管理员",
+      "Anhe's system administrator"
+     ]
+    ],
+    "answer": 2,
+    "why": [
+     "租用虚拟机时，服务商管机房、电力和硬件，机器里的操作系统仍由客户管理。以为服务商会代劳，补丁就可能一直没有人装。",
+     "With rented virtual machines, the provider manages the data center, power and hardware, while the customer manages the operating system inside. Assuming the provider does it can leave patches uninstalled."
+    ]
+   },
+   {
+    "q": [
+     "数据库每天凌晨 2 点备份，没有其他副本。下午 3 点数据库损坏，大约会丢失多久的订单？",
+     "The database is backed up at 2 a.m. every day and no other copy exists. It fails at 3 p.m. About how many hours of orders are lost?"
+    ],
+    "options": [
+     [
+      "11 小时",
+      "11 hours"
+     ],
+     [
+      "13 小时",
+      "13 hours"
+     ],
+     [
+      "24 小时",
+      "24 hours"
+     ]
+    ],
+    "answer": 1,
+    "why": [
+     "最近一份副本停在凌晨 2 点，到下午 3 点相隔 13 小时。24 小时是两次备份的间隔，也就是最坏的情况。",
+     "The latest copy stops at 2 a.m., which is 13 hours before 3 p.m. Twenty-four hours is the gap between two backups, which is the worst case."
+    ]
+   }
+  ]
+ },
+ "N2": {
+  "titleZh": "风险与 IT 控制",
+  "titleEn": "Risk and IT Controls",
+  "content": "### 从目标推到控制\n**风险**（Risk）是某件事可能发生，并妨碍目标实现。所以谈风险之前，要先知道目标。安禾家居有 12 家门店和一个网店，它的一个目标是每张订单都按公司批准的价格成交。\n\n店员可能随意打折，也可能有人把 1,200 港元的书桌改成 12 港元。为了把这类风险降到可以接受的程度而采取的做法，就是**控制**（Control）。安禾有两项控制。\n\n- 折扣超过 20% 的订单，由系统转给经理批准。它在事前拦截，是**预防性控制**。\n- 财务人员每天复核前一天的折扣报告。它在事后发现问题，是**检测性控制**。\n\n发现错误后改正价格、追回差价，则是**纠正性控制**。思考的次序是目标、风险、控制。说不出一项控制针对什么风险，就无法判断它有没有用。\n\n### 固有风险与剩余风险\n安禾用 1 至 5 分估计可能性和影响，再把两者相乘。\n\n- 假设没有任何控制，随意打折的可能性是 4，影响是 4，得 16 分。这是**固有风险**（Inherent risk）。\n- 两项控制都有效时，可能性降到 2，影响降到 3，得 6 分。控制发挥作用后仍留下的部分，叫**剩余风险**（Residual risk）。\n\n6 分能不能接受，由管理层决定。审计师要查的是 6 分有没有根据。如果每日复核全年没有人做，错误会拖很久才被发现，真正的剩余风险就高于 6 分。分数来自人的判断，适合用来排先后，不能当作精确的测量结果。\n\n### 应用控制与 IT 一般控制\n与系统有关的控制分两类。\n\n| 比较 | 应用控制（Application controls） | IT 一般控制（IT general controls, ITGC） |\n|---|---|---|\n| 管到哪里 | 一个具体的应用系统 | 多个系统共同依赖的环境 |\n| 目的 | 每笔交易都完整、准确、经过授权 | 系统本身可靠，没有人能随意改动 |\n| 安禾的例子 | 折扣超过 20%，自动转给经理批准 | 程序改动经过批准和测试才能上线 |\n| 失效的后果 | 这个系统的某类交易出错 | 依赖它的应用控制都要重新评价 |\n\n一般控制通常看四个方面。\n\n- **访问管理**：谁能进入系统，进去后能做什么。\n- **程序变更**：谁能改程序，改动有没有经过申请、批准和测试。\n- **系统开发**：新系统有没有经过测试和业务部门验收才启用。\n- **日常运行**：备份、定时任务和故障处理有没有做好。\n\n### 自动检查为什么会靠不住\n系统每次都按同一程序执行，不会疲倦，看起来比人可靠。前提是程序和账户没有被人随意动过。请看折扣检查在一年里的经过。\n\n1. 3 月，审计师输入 25% 的折扣，系统把它拦下，转给经理。\n2. 6 月，开发人员为了赶促销，自行把程序里的上限从 20% 改成 60%。没有申请，也没有人批准。\n3. 促销五天，打五折的订单全部直接通过，没有经理看过。\n4. 促销结束，开发人员把上限改回 20%，同样没有申请。\n5. 12 月，审计师再测一次，系统照样拦截。\n\n两次测试都通过，中间五天的控制却不存在。问题出在程序变更。\n\n访问管理薄弱，结果也差不多。假如店员知道经理的密码，就能用经理的账户批准自己开出的 40% 折扣。系统记录写着“经理已批准”，检查也按设计运行，但这项批准没有意义。\n\n### 审计师按什么次序查\n1. 了解业务目标和风险，找出真正要依赖的控制。\n2. 评价设计。假设这项控制完全照做，看它能不能降低风险。\n3. 测试一般控制。从**生产系统**（处理真实业务的系统）取得全年的程序改动清单，逐项找批准记录，再看谁能改程序和折扣上限。\n4. 一般控制有效，折扣检查就每种情况测一次，例如输入 20% 和 21%。前者应直接通过，后者应转给经理。\n5. 一般控制无效，就不能用几次测试推断全年。可以取出全年订单，找出折扣超过 20% 的每一笔，核对是否真由经理批准，查明实际影响。\n\n> 一般控制薄弱，不等于交易已经出错。它表示审计师不能单凭系统的检查下结论，要用别的证据补上。\n\n### 控制也要花钱\n假如再聘一人逐笔复核折扣，每年要花 30 万港元，估计只能减少 5 万港元损失，就不划算。用哪些控制、接受多少剩余风险，由管理层决定，审计师评价理由是否充分。法律要求的控制和保护人身安全的控制，不能只按金额取舍。",
+  "contentEn": "### From objective to control\nA **risk** is the possibility that something will happen and get in the way of an objective. The objective therefore comes first. Anhe Home has 12 shops and an online shop, and one of its objectives is to sell every order at a price the company has approved.\n\nShop staff might give discounts as they please, or someone might change a HK$1,200 desk to HK$12. A **control** is anything done to bring such a risk down to an acceptable level. Anhe has two.\n\n- The system sends any order with a discount above 20% to a manager for approval. It stops problems beforehand, so it is a **preventive control**.\n- Finance staff review the previous day's discount report every day. It finds problems afterward, so it is a **detective control**.\n\nCorrecting the price and recovering the difference once an error is found is a **corrective control**. Think in the order objective, risk, control. If you cannot say which risk a control addresses, you cannot judge whether it is any use.\n\n### Inherent and residual risk\nAnhe rates likelihood and impact from 1 to 5 and multiplies the two.\n\n- With no controls at all, unauthorized discounts score 4 for likelihood and 4 for impact, which gives 16. This is the **inherent risk**.\n- With both controls working, likelihood falls to 2 and impact to 3, which gives 6. What remains after controls have done their work is the **residual risk**.\n\nManagement decides whether 6 is acceptable. The auditor checks whether there is any basis for the 6. If nobody performed the daily review all year, errors would go unnoticed for much longer and the real residual risk would be above 6. The scores come from human judgment. They are good for setting priorities and should not be read as precise measurements.\n\n### Application controls and IT general controls\nControls related to systems fall into two groups.\n\n| Comparison | Application controls | IT general controls (ITGC) |\n|---|---|---|\n| Reach | One particular application | The environment that many systems share |\n| Purpose | Every transaction is complete, accurate and authorized | The systems themselves are reliable and nobody can change them at will |\n| Example at Anhe | Discounts above 20% go to a manager automatically | Program changes go live only after approval and testing |\n| If it fails | One type of transaction in that system goes wrong | Every application control that depends on it must be reassessed |\n\nGeneral controls are usually examined in four areas.\n\n- **Access management**: who can get into a system and what they can do there.\n- **Program changes**: who can change programs, and whether each change was requested, approved and tested.\n- **System development**: whether new systems were tested and accepted by the business before use.\n- **Day-to-day operations**: whether backups, scheduled jobs and problem handling are done properly.\n\n### Why an automatic check can become unreliable\nA system runs the same program every time and never gets tired, so it looks more dependable than a person. That holds only if nobody has tampered with the program or the accounts. Here is one year in the life of the discount check.\n\n1. In March the auditor enters a 25% discount. The system stops it and sends it to a manager.\n2. In June a developer, rushing to support a promotion, raises the limit in the program from 20% to 60%. There is no request and no approval.\n3. For the five days of the promotion, orders at half price go straight through without any manager seeing them.\n4. When the promotion ends, the developer sets the limit back to 20%, again without a request.\n5. In December the auditor tests again, and the system stops the discount as before.\n\nBoth tests passed, yet for five days in between the control did not exist. The weakness lies in program changes.\n\nWeak access management leads to much the same result. A shop assistant who knows a manager's password can use the manager's account to approve a 40% discount the assistant has just given. The system records “approved by manager” and the check ran as designed, but the approval means nothing.\n\n### The order in which an auditor works\n1. Learn the business objectives and risks, and identify the controls that really matter.\n2. Evaluate the design. Assume the control is followed exactly and see whether it would reduce the risk.\n3. Test the general controls. Obtain the full-year list of program changes from the **production system** (the one that handles real business), look for the approval of each, and see who can change the program and the discount limit.\n4. If the general controls work, test the discount check once for each condition, for example by entering 20% and 21%. The first should go straight through and the second should go to a manager.\n5. If they do not, a few tests cannot speak for the whole year. Extract all orders for the year, find every one with a discount above 20%, check whether a manager really approved it, and establish the actual effect.\n\n> Weak general controls do not mean that transactions are already wrong. They mean the auditor cannot rely on the system's check alone and needs other evidence.\n\n### Controls cost money too\nSuppose hiring one more person to review every discount would cost HK$300,000 a year and prevent an estimated HK$50,000 of losses. That is not worth it. Management decides which controls to use and how much residual risk to accept, and the auditor evaluates whether the reasons are sound. Controls required by law and controls that protect people's safety cannot be judged on money alone.",
+  "check": [
+   {
+    "q": [
+     "安禾估计，两项控制都有效时剩余风险是 6 分。测试发现每日复核全年没有做。应怎样看待这个分数？",
+     "Anhe estimates residual risk at 6 when both controls work. Testing shows that the daily review was not done all year. How should the score be viewed?"
+    ],
+    "options": [
+     [
+      "固有风险因此上升，剩余风险仍是 6 分",
+      "Inherent risk has gone up and residual risk is still 6"
+     ],
+     [
+      "经理批准仍在运行，所以 6 分可以沿用",
+      "Manager approval still runs, so 6 can stand"
+     ],
+     [
+      "实际剩余风险高于 6 分，应重新评估",
+      "Actual residual risk is above 6 and should be reassessed"
+     ]
+    ],
+    "answer": 2,
+    "why": [
+     "6 分的前提是两项控制都有效，少了一项，留下的风险就更大。固有风险按没有控制的情况估计，不会因为复核没有做而改变。",
+     "The score of 6 assumed that both controls worked, so losing one leaves more risk. Inherent risk is estimated as if there were no controls and does not change because a review was skipped."
+    ]
+   },
+   {
+    "q": [
+     "下列哪一项属于 IT 一般控制？",
+     "Which of these is an IT general control?"
+    ],
+    "options": [
+     [
+      "所有程序改动都要批准和测试后才能上线",
+      "Every program change must be approved and tested before going live"
+     ],
+     [
+      "订单数量不能小于 1",
+      "An order quantity cannot be less than 1"
+     ],
+     [
+      "送货地址空白时不能提交订单",
+      "An order cannot be submitted with a blank delivery address"
+     ]
+    ],
+    "answer": 0,
+    "why": [
+     "程序变更管理适用于许多系统，属于一般控制。数量和地址的检查只管订单系统的输入，属于应用控制。",
+     "Program change management applies to many systems, so it is a general control. The checks on quantity and address cover input to the order system only, so they are application controls."
+    ]
+   },
+   {
+    "q": [
+     "12 月的一次测试中，系统拦下了 25% 的折扣。开发人员全年都能自行修改生产系统。审计师可以得出什么结论？",
+     "In one test in December, the system stopped a 25% discount. Developers could change the production system on their own all year. What can the auditor conclude?"
+    ],
+    "options": [
+     [
+      "折扣检查全年有效",
+      "The discount check worked all year"
+     ],
+     [
+      "测试当时检查有效，全年情况还要另找证据",
+      "The check worked at the time of the test, and the full year needs other evidence"
+     ],
+     [
+      "全年的折扣都没有经过批准",
+      "No discount was approved all year"
+     ]
+    ],
+    "answer": 1,
+    "why": [
+     "一次测试只反映当时的程序。程序能被随意修改，就不能推断其他日子，要分析全年订单等证据。这个弱点也不能证明折扣都没有批准。",
+     "One test reflects the program only as it was then. If the program can be changed at will, other days cannot be inferred, so evidence such as an analysis of the full year's orders is needed. Nor does the weakness prove that every discount went unapproved."
+    ]
+   },
+   {
+    "q": [
+     "店员用经理的密码登录，批准了自己开出的折扣。系统记录显示“经理已批准”。哪一方面最薄弱？",
+     "A shop assistant logs in with a manager's password and approves the assistant's own discount. The system shows “approved by manager.” Which area is weakest?"
+    ],
+    "options": [
+     [
+      "备份等日常运行",
+      "Day-to-day operations such as backups"
+     ],
+     [
+      "新系统的开发和验收",
+      "Development and acceptance of new systems"
+     ],
+     [
+      "访问管理",
+      "Access management"
+     ]
+    ],
+    "answer": 2,
+    "why": [
+     "系统只认账户，分不出坐在电脑前的是谁。密码外泄，批准就失去意义，这是访问管理的问题。折扣检查本身照常运行。",
+     "The system recognizes accounts and cannot tell who is at the keyboard. Once a password is shared, approval loses its meaning, which is an access management problem. The discount check itself ran normally."
+    ]
+   }
+  ]
+ },
+ "N3": {
+  "titleZh": "一次信息系统审计从头到尾",
+  "titleEn": "An IS Audit from Start to Finish",
+  "content": "### 为什么查这个系统\n安禾家居有 12 家门店和一个网店。员工用网店后台处理订单、改价和退款，里面还有会员的姓名、地址和购买记录。门店兼职员工多，进出频繁。离职员工的账户若没有停用，已经离开公司的人仍能看到会员资料。内部审计部门按风险高低编排年度计划，把这个系统列在前面，计划由审计委员会批准。\n\n### 规划：先定目标，再写测试\n审计师先了解后台怎样支持业务，评估哪里最容易出错，然后写下三件事。\n\n- **审计目标**：评价离职员工的后台账户是否及时停用。\n- **审计范围**：总部和 12 家门店的网店后台账户，2026 年 1 月至 6 月。门店的收银系统不在这次范围内。\n- **评价标准**：公司政策规定，员工离职当天停用账户。\n\n目标定了，才能编写**审计方案**（Audit program），列明做哪些测试、怎样做。方案经审计经理批准后，召开启动会议，与人力资源、IT 和门店的负责人确认时间、联系人和所需资料。\n\n### 现场工作：一步一步取证\n1. **了解流程**。访谈人力资源、IT 和门店的人员，再挑一名离职员工，从提交离职表一直跟到账户停用。这叫**穿行测试**（Walk-through），用来确认流程实际怎样运作。\n2. **取得两份名单**。离职名单直接向人力资源部索取。账户清单由 IT 管理员当场从后台导出，已停用的账户和停用时间也包括在内。审计师在旁观看，并核对导出数量与系统显示的总数，两者都是 140 个。\n3. **比对**。半年内离职 30 人，其中 22 人有后台账户。数目不多，所以 22 个全部检查，不必抽样。\n4. **找出例外**。18 个在离职当天停用。3 个晚了 6 至 25 天。1 个到测试当天仍然可用。例外共 4 个，4 ÷ 22 约为 18%。\n5. **查明影响**。审计师查看这 4 个账户在员工离职后的登录记录。仍然可用的那个登录过两次，看过会员订单，没有做退款。其他三个没有登录。\n\n仍然可用的账户不能等到报告发出才处理。审计师马上通知 IT 负责人，请其保存登录记录并停用账户。日志只能证明这个账户登录过，不能证明操作的就是离职员工本人，所以审计师照实记录，由管理层进一步调查。\n\n### 证据要经得起追问\nIT 主管说“我们都停用了”，这只是线索。人力资源部直接提供的名单，加上审计师亲眼看着导出的清单，可靠得多。\n\n资料来源、测试步骤、每个例外和结论，都要写进**工作底稿**（Working papers）。另一位有经验的审计师不必询问编制人，也能看懂并得出相同结论，底稿才算合格。\n\n### 写成一条审计发现\n**审计发现**（Audit finding）说明实际情况与应有情况的差距。这次的发现可以拆成五个部分。\n\n| 要素 | 回答的问题 | 这次的内容 |\n|---|---|---|\n| **标准**（Criteria） | 应该怎样 | 政策要求离职当天停用账户 |\n| **现状**（Condition） | 实际怎样 | 22 个账户中有 4 个没有当天停用，其中 1 个仍可用 |\n| **原因**（Cause） | 为什么会这样 | 4 人都是门店兼职员工，门店到月底才把离职表一起交上来 |\n| **影响**（Effect） | 有什么后果 | 会员资料可能外泄，已有一个账户在员工离职后登录两次 |\n| **建议**（Recommendation） | 怎样消除原因 | 门店经理当天在人事系统登记离职，系统随即通知 IT 停用 |\n\n如果只建议停用那一个账户，月底才交表的做法没有改变，下个月还会有同样的问题。\n\n### 报告与跟进\n在审计结束会议上，双方先核对事实。IT 主管认为 4 个不算多，但没有提出新证据，审计师便保留发现，并把对方的意见写进报告。管理层书面回复，写明措施、负责人和完成日期 9 月 30 日。做什么、何时做由管理层决定。正式报告发给管理层，重要结论向审计委员会报告。\n\n11 月，审计师开始**跟进**（Follow-up）。管理层回复“已完成”，这还不够。审计师取得 10 月的离职名单，发现 9 名有后台账户的员工都在当天停用，才关闭这一事项。如果仍有延误，就重新评估风险，再向适当层级报告。",
+  "contentEn": "### Why audit this system\nAnhe Home has 12 shops and an online shop. Staff use the online shop's back office to process orders, change prices and issue refunds, and it also holds members' names, addresses and purchases. The shops employ many part-timers who come and go. If a leaver's account stays active, someone who no longer works there can still see member data. Internal audit builds its annual plan according to risk and placed this system near the top. The audit committee approved the plan.\n\n### Planning: set the objective before writing tests\nThe auditor first learns how the back office supports the business and where things are most likely to go wrong, and then writes down three things.\n\n- **Audit objective**: to evaluate whether leavers' back-office accounts are disabled on time.\n- **Audit scope**: back-office accounts at head office and the 12 shops, January to June 2026. The shops' point-of-sale systems are outside this audit.\n- **Criteria**: company policy, which requires an account to be disabled on the day the employee leaves.\n\nOnly with the objective settled can the auditor write the **audit program**, which lists the tests and how to perform them. Once the audit manager has approved it, an opening meeting with the heads of human resources, IT and the shops confirms timing, contacts and the information needed.\n\n### Fieldwork: gathering evidence step by step\n1. **Learn the process.** Interview people in human resources, IT and the shops. Then pick one leaver and follow the case from the resignation form to the disabled account. This is a **walk-through**, and it confirms how the process really works.\n2. **Obtain two lists.** The leaver list comes directly from human resources. An IT administrator exports the account list from the back office on the spot, including disabled accounts and the time each was disabled. The auditor watches and compares the number exported with the total shown by the system. Both are 140.\n3. **Compare.** Thirty people left in the six months, and 22 of them had back-office accounts. The number is small, so all 22 are checked and no sampling is needed.\n4. **Identify exceptions.** Eighteen accounts were disabled on the day of departure. Three were 6 to 25 days late. One was still active on the day of the test. That makes 4 exceptions, and 4 ÷ 22 is about 18%.\n5. **Establish the effect.** The auditor reviews login records for these four accounts after each person left. The one still active had logged in twice and viewed member orders but issued no refunds. The other three had no logins.\n\nThe active account cannot wait for the report. The auditor notifies the head of IT at once and asks for the login records to be preserved and the account disabled. The log proves only that the account was used, not that the former employee was the person using it. The auditor records exactly that and leaves further investigation to management.\n\n### Evidence must stand up to questions\nWhen the IT supervisor says, “We disabled them all,” that is only a lead. A list supplied directly by human resources, together with an export the auditor watched, is far more reliable.\n\nSources, test steps, every exception and the conclusion go into the **working papers**. They are good enough when another experienced auditor can understand them and reach the same conclusion without asking the preparer.\n\n### Turning it into an audit finding\nAn **audit finding** describes the gap between what is and what should be. This one breaks down into five parts.\n\n| Element | Question answered | In this audit |\n|---|---|---|\n| **Criteria** | What should happen? | Policy requires accounts to be disabled on the day of departure |\n| **Condition** | What actually happens? | 4 of 22 accounts were not disabled that day, and 1 of them was still active |\n| **Cause** | Why did it happen? | All four were part-time shop staff, and shops sent in their resignation forms together at month-end |\n| **Effect** | What are the consequences? | Member data could leak, and one account had already been used twice after the employee left |\n| **Recommendation** | How can the cause be removed? | Shop managers record departures in the HR system the same day, and the system immediately notifies IT to disable the account |\n\nRecommending only that the one account be disabled would leave the month-end habit unchanged, and the same problem would return the next month.\n\n### Reporting and follow-up\nAt the exit meeting both sides first confirm the facts. The IT supervisor feels that four is not many but offers no new evidence, so the auditor keeps the finding and includes that view in the report. Management replies in writing with its action, the person responsible and a completion date of September 30. What to do and when is management's decision. The final report goes to management, and the main conclusions are reported to the audit committee.\n\nIn November the auditor begins the **follow-up**. Management's reply of “completed” is not enough. The auditor obtains the October leaver list, finds that all nine employees with back-office accounts had them disabled the same day, and only then closes the item. If delays had continued, the auditor would have reassessed the risk and reported to the appropriate level.",
+  "check": [
+   {
+    "q": [
+     "要检查离职员工的账户是否停用，离职名单最适合怎样取得？",
+     "To test whether leavers' accounts were disabled, what is the most suitable way to obtain the leaver list?"
+    ],
+    "options": [
+     [
+      "直接向人力资源部索取",
+      "Request it directly from human resources"
+     ],
+     [
+      "请 IT 主管从已停用账户中整理",
+      "Ask the IT supervisor to compile it from disabled accounts"
+     ],
+     [
+      "请门店经理凭记忆列出",
+      "Ask shop managers to list leavers from memory"
+     ]
+    ],
+    "answer": 0,
+    "why": [
+     "离职记录由人力资源部掌握，与负责停用账户的 IT 分开。从已停用账户中整理，正好漏掉没有停用的人，也就是最需要发现的例外。",
+     "Human resources keeps the departure records and is separate from IT, which disables the accounts. A list built from disabled accounts leaves out exactly those that were not disabled, the exceptions the test is meant to find."
+    ]
+   },
+   {
+    "q": [
+     "测试时发现一名离职员工的账户仍可登录。审计师接下来应怎样做？",
+     "During testing, the auditor finds that a leaver's account can still log in. What should the auditor do next?"
+    ],
+    "options": [
+     [
+      "记录下来，等正式报告发出时再告知",
+      "Record it and mention it when the final report is issued"
+     ],
+     [
+      "自己登录后台，把账户停用",
+      "Log in to the back office and disable the account personally"
+     ],
+     [
+      "记录证据，马上通知 IT 负责人处理",
+      "Record the evidence and notify the head of IT at once"
+     ]
+    ],
+    "answer": 2,
+    "why": [
+     "这个账户随时可能被人使用，等报告就太迟。停用账户是管理层的工作，审计师动手会影响独立性，也可能改动证据。",
+     "The account could be used at any moment, so waiting for the report is too late. Disabling accounts is management's work, and an auditor who does it harms independence and may alter evidence."
+    ]
+   },
+   {
+    "q": [
+     "“门店到月底才把离职表一起交上来”属于审计发现的哪个要素？",
+     "“Shops sent in their resignation forms together at month-end” is which element of the finding?"
+    ],
+    "options": [
+     [
+      "现状",
+      "Condition"
+     ],
+     [
+      "原因",
+      "Cause"
+     ],
+     [
+      "影响",
+      "Effect"
+     ]
+    ],
+    "answer": 1,
+    "why": [
+     "它解释了账户为什么没有当天停用，所以是原因。现状是 22 个账户中有 4 个没有按时停用。影响是会员资料可能外泄。",
+     "It explains why accounts were not disabled the same day, so it is the cause. The condition is that 4 of 22 accounts were not disabled on time. The effect is that member data could leak."
+    ]
+   },
+   {
+    "q": [
+     "管理层回复整改已经完成。哪项证据最能支持关闭这一事项？",
+     "Management replies that the corrective action is complete. Which evidence best supports closing the item?"
+    ],
+    "options": [
+     [
+      "IT 主管签名的完成声明",
+      "A completion statement signed by the IT supervisor"
+     ],
+     [
+      "更新后的离职流程文件",
+      "The updated departure procedure"
+     ],
+     [
+      "新流程启用后离职员工的账户停用时间",
+      "Disable times for accounts of employees who left after the new process began"
+     ]
+    ],
+    "answer": 2,
+    "why": [
+     "整改后的实际数据能证明新做法真的在运行。声明只是对方的说法，流程文件只说明打算怎样做。",
+     "Actual data from after the change shows that the new practice is working. A statement is only the other party's word, and a procedure shows only what is intended."
+    ]
+   }
+  ]
+ },
+ "N4": {
+  "titleZh": "CISA 考试与 ISACA 的思路",
+  "titleEn": "The CISA Exam and How ISACA Thinks",
+  "content": "### 考试是什么样子\nCISA（Certified Information Systems Auditor，注册信息系统审计师）是 ISACA 的认证。考试有 150 道选择题，每题四个选项，时间 4 小时，平均每题 96 秒。现行大纲从 2024 年 8 月 1 日起使用，分五个领域。\n\n| 领域 | 比重 | 约多少题 | 主要问什么 |\n|---|---|---|---|\n| 1 信息系统审计过程 | 18% | 27 | 怎样规划、取证和报告 |\n| 2 IT 治理与管理 | 18% | 27 | 由谁决定，IT 是否支持业务 |\n| 3 信息系统的购置、开发与实施 | 12% | 18 | 新系统怎样立项、开发和上线 |\n| 4 信息系统的运营与业务韧性 | 26% | 39 | 系统怎样稳定运行，出事后怎样恢复 |\n| 5 信息资产的保护 | 26% | 39 | 怎样防止数据被偷看、篡改或破坏 |\n\n第 4 和第 5 领域合起来超过一半，技术词也最多。有审计经验的人可以较快学完第 1 领域，把时间留给这两个。\n\n成绩用 200 至 800 分的**量表分**（Scaled score）表示，450 分及格。量表分由答对的题数换算而来，所以不能把 450 分理解为答对某个百分比。及格只看总成绩，不要求每个领域分别及格。答错不扣分，没有把握的题也要选一个答案。\n\n### 先看限定词在问什么\n英文题干常用大写标出一个限定词。同一个场景换了限定词，答案就可能不同。\n\n- **FIRST（首先）**问次序。选当前就该做，而且是其他步骤前提的动作。\n- **BEST（最好）**问效果。几个选项可能都有用，选最能直接解决所问问题的。\n- **MOST important（最重要）**问轻重。逐个假设缺了它会怎样，缺了以后其他工作都失去意义的，就是答案。\n- **PRIMARY（主要）**问根本目的。顺带得到的好处不选。\n- **GREATEST（最大）**常用来问风险。比较后果有多严重，影响有多广。\n\n### 两个选项都有道理时怎样选\n1. 确认题中的角色。审计师负责取证、评价和报告。批准、修复和接受风险，是管理层的事。\n2. 看清进行到哪一步。刚发现问题和已经查明影响，下一步并不相同。\n3. 删去三种选项：替别人做决定的，跳过步骤的，处理另一种风险的。\n4. 把剩下的按限定词比较。问首先，选前提。问最好，选能在源头解决问题的。\n5. 只用题目给出的事实。如果要自己加一个假设，选项才成立，多半选错了。\n\n用安禾家居试一次。这家公司有 12 家门店和一个网店。审计师发现，开发人员可以直接修改网店的**生产系统**，也就是正在处理真实订单的系统。\n\n- 问**首先**做什么，选查明有没有其他控制弥补，例如由独立人员复核全部改动记录，并查看这项权限有没有被用过。不知道这些，就说不清风险有多大。\n- 问**最好**用什么控制防止未经批准的改动，选把开发和上线的权限分开。复核记录只能在事后发现。\n- 问**最大**的风险是什么，选未经批准或测试的改动进入生产系统，因为它会影响全部订单。\n\n“立即向审计委员会报告”听起来很负责任，放在第一问就太早，因为影响还没有查清。\n\n### ISACA 常用的判断\n- 先看业务目标和风险，再看技术和工具。\n- 董事会定方向，管理层决定怎样处理风险，审计师保持独立。\n- 审计师亲自取得的证据，通常胜过别人的口头说明。\n- 先核实事实，再报告。重大问题一经核实而且正在造成损害，就马上通知负责的管理层。\n- 人身安全排在所有资产和系统之前。\n\n公司里的习惯做法常受人手和预算影响，可能与这些判断不同。答题时以这些判断为准。\n\n### ITAF 与 COBIT\n**ITAF**（IT Audit Framework，IT 审计框架）讲审计师应当怎样工作。其中的准则，CISA 持证人必须遵守。1000 系列讲审计职能和审计师应具备的条件，1200 系列讲规划、执行和取证，1400 系列讲报告和跟进。第 5 版在 2026 年 2 月发布。学习时弄懂每条准则怎样用在情境里，编号用来查阅，不必硬背。\n\n**COBIT** 讲一个组织应当怎样治理和管理信息与技术。COBIT 2019 有 40 项目标，归入五个领域，一个属于治理，四个属于管理。审计师常用它作评价标准，判断事情该由谁决定、应有哪些做法。2026 年 11 月发布的 COBIT 7 仍是五个领域、40 项目标。这里的课文引用 COBIT 2019 的编号。",
+  "contentEn": "### What the exam looks like\nCISA stands for Certified Information Systems Auditor, a certification from ISACA. The exam has 150 multiple-choice questions with four options each and lasts four hours, an average of 96 seconds per question. The current outline took effect on August 1, 2024, and has five domains.\n\n| Domain | Weight | Approx. questions | What it mainly asks |\n|---|---|---|---|\n| 1 Information Systems Auditing Process | 18% | 27 | How to plan, gather evidence and report |\n| 2 Governance and Management of IT | 18% | 27 | Who decides, and whether IT supports the business |\n| 3 Information Systems Acquisition, Development and Implementation | 12% | 18 | How new systems are justified, built and put into use |\n| 4 Information Systems Operations and Business Resilience | 26% | 39 | How systems run steadily and recover after a failure |\n| 5 Protection of Information Assets | 26% | 39 | How data is kept from being seen, altered or destroyed |\n\nDomains 4 and 5 together make up more than half the exam and contain the most technical terms. With audit experience you can move through Domain 1 fairly quickly and save time for these two.\n\nResults are reported as a **scaled score** from 200 to 800, and 450 passes. The scaled score is converted from the number of correct answers, so 450 should not be read as any particular percentage correct. Passing depends on the total score only, and there is no separate pass mark for each domain. Wrong answers carry no penalty, so choose an answer even when you are unsure.\n\n### Read what the qualifier is asking\nEnglish question stems often put one qualifier in capitals. Change the qualifier and the same scenario may have a different answer.\n\n- **FIRST** asks about order. Choose the action that is due now and that the other steps depend on.\n- **BEST** asks about effect. Several options may help, so choose the one that most directly solves the problem in the question.\n- **MOST important** asks about weight. Imagine each option missing in turn. The answer is the one whose absence makes the rest of the work pointless.\n- **PRIMARY** asks about the basic purpose. Leave out benefits that merely come along with it.\n- **GREATEST** is often used to ask about risk. Compare how serious the consequences are and how far they reach.\n\n### Choosing when two options both make sense\n1. Identify your role in the question. The auditor gathers evidence, evaluates and reports. Approving, fixing and accepting risk belong to management.\n2. See which stage has been reached. The next step after spotting a problem is not the same as the next step after its effect is known.\n3. Remove three kinds of options: those that make someone else's decision, those that skip a step, and those that address a different risk.\n4. Compare what is left against the qualifier. For FIRST, choose the prerequisite. For BEST, choose the one that solves the problem at its source.\n5. Use only the facts given. If an option works only after you add an assumption, it is probably wrong.\n\nTry it with Anhe Home, a company with 12 shops and an online shop. The auditor finds that developers can directly change the online shop's **production system**, the one that handles real orders.\n\n- If the question asks what to do **FIRST**, choose finding out whether other controls make up for this, such as an independent review of all change records, and whether the access has been used. Without that, nobody can say how large the risk is.\n- If it asks for the **BEST** control to prevent unapproved changes, choose separating development access from release access. Reviewing records only finds problems afterward.\n- If it asks for the **GREATEST** risk, choose unapproved or untested changes reaching the production system, because they affect every order.\n\n“Report to the audit committee immediately” sounds responsible, but as an answer to the first question it comes too early, because the effect has not been established.\n\n### Judgments ISACA often relies on\n- Look at business objectives and risk before technology and tools.\n- The board sets direction, management decides how to treat risk, and the auditor stays independent.\n- Evidence the auditor obtains in person usually beats someone else's verbal explanation.\n- Confirm the facts before reporting. Once a serious problem is confirmed and is causing harm, notify the responsible management at once.\n- Human safety comes before every asset and system.\n\nHabits at your own company are often shaped by staffing and budget and may differ from these judgments. In the exam, go with the judgments above.\n\n### ITAF and COBIT\n**ITAF**, the IT Audit Framework, covers how auditors should work. CISA holders must comply with its standards. The 1000 series deals with the audit function and what auditors need to have, the 1200 series with planning, performance and evidence, and the 1400 series with reporting and follow-up. The 5th edition was released in February 2026. Learn how each standard applies to a situation. The numbers are there for looking things up, and there is no need to memorize them.\n\n**COBIT** covers how an organization should govern and manage information and technology. COBIT 2019 has 40 objectives in five domains, one for governance and four for management. Auditors often use it as criteria for judging who should decide and which practices should be in place. COBIT 7, released in November 2026, still has five domains and 40 objectives. The lessons here cite COBIT 2019 numbers.",
+  "check": [
+   {
+    "q": [
+     "考试成绩是 450 分，应怎样理解？",
+     "An exam score is 450. What does it mean?"
+    ],
+    "options": [
+     [
+      "答对了 45% 的题",
+      "45% of the questions were answered correctly"
+     ],
+     [
+      "达到及格线，但不能由此推算正确率",
+      "It meets the pass mark, but no percentage correct can be read from it"
+     ],
+     [
+      "五个领域都分别及格",
+      "Each of the five domains was passed separately"
+     ]
+    ],
+    "answer": 1,
+    "why": [
+     "450 是 200 至 800 量表上的及格分，由答对题数换算而来，与正确率不能直接对应。及格只看总成绩，不分领域。",
+     "On the 200 to 800 scale, 450 is the pass mark. It is converted from the number of correct answers and does not map directly to a percentage. Passing depends on the total score, not on each domain."
+    ]
+   },
+   {
+    "q": [
+     "审计师刚发现三名系统管理员共用一个账户。首先应做什么？",
+     "An auditor has just found that three system administrators share one account. What should the auditor do FIRST?"
+    ],
+    "options": [
+     [
+      "查明共用的原因，以及有没有其他控制弥补",
+      "Find out why it is shared and whether other controls make up for it"
+     ],
+     [
+      "建议为每人开立独立账户",
+      "Recommend a separate account for each person"
+     ],
+     [
+      "向审计委员会报告重大缺陷",
+      "Report a major weakness to the audit committee"
+     ]
+    ],
+    "answer": 0,
+    "why": [
+     "问首先，要选其他步骤的前提。弄清原因和现有控制，才能判断风险并提出合适的建议。独立账户是好建议，但要在这之后提出。",
+     "FIRST calls for the step the others depend on. Knowing the cause and the existing controls makes it possible to judge the risk and recommend something suitable. Separate accounts are a good recommendation, but it comes afterward."
+    ]
+   },
+   {
+    "q": [
+     "促销结束后，门店常忘记把价格改回原价。哪项控制最能防止继续按低价出售？",
+     "After promotions end, shops often forget to restore the original price. Which control would BEST prevent further sales at the lower price?"
+    ],
+    "options": [
+     [
+      "财务人员每周复核售价报告",
+      "Finance staff review a price report every week"
+     ],
+     [
+      "促销结束当天，总部发邮件提醒门店经理",
+      "Head office emails shop managers on the day a promotion ends"
+     ],
+     [
+      "在系统中设定促销结束日期，到期自动恢复原价",
+      "Set an end date in the system so that the original price returns automatically"
+     ]
+    ],
+    "answer": 2,
+    "why": [
+     "三项都有用。自动恢复原价不靠人记住，在低价售出之前就解决了问题。提醒仍可能被忽略，每周复核只能在事后发现。",
+     "All three help. Restoring the price automatically does not depend on anyone's memory and solves the problem before a sale is made. A reminder can still be ignored, and a weekly review finds errors only afterward."
+    ]
+   },
+   {
+    "q": [
+     "审计师要判断公司的重大 IT 投资应由谁决定。哪份资料最适合用作评价标准？",
+     "An auditor needs to judge who should decide on the company's major IT investments. Which source is most suitable as criteria?"
+    ],
+    "options": [
+     [
+      "审计框架 ITAF",
+      "The audit framework ITAF"
+     ],
+     [
+      "治理框架 COBIT",
+      "The governance framework COBIT"
+     ],
+     [
+      "CISA 考试大纲",
+      "The CISA exam outline"
+     ]
+    ],
+    "answer": 1,
+    "why": [
+     "COBIT 讲组织怎样治理和管理信息与技术，包括由谁决定。ITAF 规范审计师自己的工作。考试大纲只说明考试范围。",
+     "COBIT covers how an organization governs and manages information and technology, including who decides. ITAF governs the auditor's own work. The exam outline only describes what the exam covers."
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,422 @@
+{
+ "checked": "2026-12-22",
+ "modules": {
+  "1A": {
+   "why": [
+    "四篇入门短文介绍了公司的 IT 环境，也跟着一次权限审计走了一遍。这个模块回到审计开始之前，说明审计师的权力从哪里来，应当先查什么。独立性和审计计划与内部审计相通，可以把时间多放在控制类型和 IT 例子上。",
+    "The four opening essays described a company's IT and followed one access-rights audit from start to finish. This module goes back to what comes before an audit: where the auditor's authority comes from and what to examine first. Independence and planning carry over from internal audit, so give more of your time to control types and the IT examples."
+   ],
+   "focus": [
+    [
+     "判断一种情况损害的是组织独立性还是个人客观性，并说出怎样处理。",
+     "Decide whether a situation threatens organizational independence or personal objectivity, and say how to deal with it."
+    ],
+    [
+     "按风险给审计对象排序，并说明固有风险和控制风险偏高时，测试为什么要做得更多。",
+     "Rank audit areas by risk, and explain why high inherent and control risk call for more testing."
+    ],
+    [
+     "把控制分成预防、检测、纠正和补偿等类型，并先评价设计，再测试运行。",
+     "Classify controls as preventive, detective, corrective or compensating, and evaluate their design before testing how they operate."
+    ]
+   ]
+  },
+  "1B": {
+   "why": [
+    "1A 决定了查什么、为什么查。1B 把计划变成实际工作，包括安排人手、收集证据、测试控制、写报告和跟进整改。学完这两个模块就完成领域 1，占考试的 18%。",
+    "Module 1A settled what to audit and why. Module 1B turns the plan into work: assigning staff, gathering evidence, testing controls, writing the report and following up. Together the two modules complete Domain 1, which is 18% of the exam."
+   ],
+   "focus": [
+    [
+     "根据要回答的问题，选择控制测试或实质性测试，再选定抽样方法。",
+     "Choose between a test of controls and a substantive test based on the question to be answered, then pick a sampling method."
+    ],
+    [
+     "比较几份证据的可靠程度，并在使用系统报告之前核实它是否完整、准确。",
+     "Compare the reliability of several pieces of evidence, and confirm that a system report is complete and accurate before relying on it."
+    ],
+    [
+     "写出包含标准、现状、原因和影响的审计发现，并决定何时向谁沟通。",
+     "Write a finding with criteria, condition, cause and effect, and decide when to communicate it and to whom."
+    ]
+   ]
+  },
+  "2A": {
+   "why": [
+    "领域 1 讲怎样审计，从 2A 开始讲审计的对象。先看董事会和高层怎样给 IT 定方向、定规矩、承担风险，因为后面各模块的控制都要对照这些决定来评价。这部分需要的技术知识不多，内审经验很有用。",
+    "Domain 1 covered how to audit, and from here on you study what is audited. The first subject is how the board and senior executives set direction, rules and risk limits for IT, because controls in later modules are judged against those decisions. Little technical knowledge is needed, and internal audit experience helps."
+   ],
+   "focus": [
+    [
+     "分清哪些事由董事会决定，哪些由管理层执行，并判断 IT 战略是否支持业务目标。",
+     "Tell what the board decides from what management carries out, and judge whether IT strategy supports business goals."
+    ],
+    [
+     "把 IT 风险写成业务后果，计算每年的预期损失，再判断剩余风险是否超出风险偏好。",
+     "Express IT risk as a business consequence, calculate the expected annual loss, and judge whether residual risk exceeds risk appetite."
+    ],
+    [
+     "分清数据所有者与保管者，并评价数据的分类、使用、保留和销毁是否恰当。",
+     "Distinguish data owners from custodians, and evaluate how data are classified, used, retained and destroyed."
+    ]
+   ]
+  },
+  "2B": {
+   "why": [
+    "2A 讲董事会和高层定下的方向。2B 看管理层怎样用预算、人员、供应商和绩效指标去实现它。学完这两个模块就完成领域 2，占考试的 18%。",
+    "Module 2A covered the direction set at the top. Module 2B looks at how management delivers it through budgets, people, vendors and performance measures. Together the two modules complete Domain 2, which is 18% of the exam."
+   ],
+   "focus": [
+    [
+     "判断签约前的调查和合同条款能否应对供应商风险，并说明外包后责任仍在企业。",
+     "Judge whether due diligence and contract clauses address vendor risk, and explain why the company stays accountable after outsourcing."
+    ],
+    [
+     "看懂服务商的 SOC 报告，判断它的类型、范围和期间能否支持审计结论。",
+     "Read a service provider's SOC report and judge whether its type, scope and period support an audit conclusion."
+    ],
+    [
+     "区分衡量绩效的 KPI 与预警风险的 KRI，并看出数字达标但服务不佳的情况。",
+     "Tell KPIs, which measure performance, from KRIs, which warn of risk, and spot cases where the numbers look good but the service does not."
+    ]
+   ]
+  },
+  "4A": {
+   "why": [
+    "领域 2 讲谁作决定、谁来管理，4A 开始看系统每天怎样运行。路线把它排在领域 3 之前，因为先知道系统平时怎样运行和修改，再学开发和上线会容易得多。这个模块有 11 节，技术词较多，路线会在用到之前安排相应的背景短文。",
+    "Domain 2 dealt with who decides and who manages, and 4A turns to how systems run from day to day. The route places it before Domain 3 because development and release are much easier to follow once you know how live systems operate and change. It has 11 topics and many technical terms, so the route offers a background essay before you need it."
+   ],
+   "focus": [
+    [
+     "说出一笔网上订单经过哪些硬件、软件和网络设备，以及每一层可能出什么问题。",
+     "Name the hardware, software and network devices an online order passes through, and what can go wrong at each layer."
+    ],
+    [
+     "从生产环境的实际改动追到变更工单，找出未经授权的变更。",
+     "Trace actual changes in production back to change tickets to find unauthorized ones."
+    ],
+    [
+     "区分恢复服务的事件管理与消除原因的问题管理，并计算和解读系统可用性。",
+     "Distinguish incident management, which restores service, from problem management, which removes the cause, and calculate and interpret availability."
+    ]
+   ]
+  },
+  "3A": {
+   "why": [
+    "4A 讲已经上线的系统怎样运行和修改。3A 回到更早的阶段，看一个系统值不值得做、由谁负责、用什么方法开发。在设计时加入控制，通常比上线后补做省钱，所以审计师会在这个阶段提出建议。",
+    "Module 4A showed how live systems run and change. Module 3A goes back to an earlier stage: whether a system is worth building, who is responsible and how it is developed. Building controls in during design usually costs less than adding them after launch, which is why auditors give advice at this point."
+   ],
+   "focus": [
+    [
+     "用业务论证、净现值和回收期，评价一个项目应该开始、继续还是停止。",
+     "Use the business case, net present value and payback to evaluate whether a project should start, continue or stop."
+    ],
+    [
+     "看懂关键路径和项目绩效数字，指出项目是进度落后还是成本超支。",
+     "Read the critical path and project performance figures to see whether a project is late or over budget."
+    ],
+    [
+     "为录入的数据选择合适的校验，并用批次总数找出漏掉或重复的记录。",
+     "Select the right validation checks for data entry, and use batch totals to find missing or duplicate records."
+    ]
+   ]
+  },
+  "3B": {
+   "why": [
+    "3A 讲系统怎样立项、设计和开发。3B 讲接下来的测试、上线和数据搬迁，最后回头检查项目有没有达到目标。4A 学过的变更管理在这里会再次用到，学完就完成领域 3，占考试的 12%。",
+    "Module 3A covered how a system is approved, designed and built. Module 3B covers what follows: testing, release and data migration, and then a look back at whether the project met its goals. Change management from 4A comes up again here, and finishing this module completes Domain 3, which is 12% of the exam."
+   ],
+   "focus": [
+    [
+     "判断一类缺陷应由哪一级测试发现，以及谁有权决定系统上线。",
+     "Decide which level of testing should catch a given defect, and who has the authority to approve go-live."
+    ],
+    [
+     "核实上线的版本就是测试过的版本，旧数据也完整、准确地转入了新系统。",
+     "Verify that the released version is the tested version and that old data moved into the new system completely and accurately."
+    ],
+    [
+     "按风险选择并行、分阶段、试点或直接切换，并说出何时应当退回旧系统。",
+     "Choose a parallel, phased, pilot or direct changeover according to risk, and say when to fall back to the old system."
+    ]
+   ]
+  },
+  "4B": {
+   "why": [
+    "4A 讲怎样让系统稳定运行，3B 讲怎样安全地换上新系统。4B 处理运行中断之后的事，包括怎样让业务继续，怎样恢复系统和数据。它从业务影响分析开始，学完就完成领域 4，占考试的 26%。",
+    "Module 4A was about keeping systems stable, and 3B about replacing them safely. Module 4B deals with what happens after a disruption: keeping the business going and recovering systems and data. It starts with business impact analysis and completes Domain 4, which is 26% of the exam."
+   ],
+   "focus": [
+    [
+     "从业务影响分析中读出能停多久、能丢多少数据，并判断备份和恢复方案能否做到。",
+     "Read from a business impact analysis how long an outage can last and how much data can be lost, and judge whether backup and recovery plans can meet those limits."
+    ],
+    [
+     "说明冗余、备份、业务连续性计划与灾难恢复计划各自解决什么问题。",
+     "Explain which problem each of these solves: redundancy, backup, the business continuity plan and the disaster recovery plan."
+    ],
+    [
+     "评价一次演练证明了什么、还没有证明什么，并始终把人员安全放在第一位。",
+     "Evaluate what an exercise has proved and what it has not, always putting human safety first."
+    ]
+   ]
+  },
+  "5A": {
+   "why": [
+    "前面的模块多次提到权限、日志和云服务，5A 会逐项讲清怎样保护信息，从政策、门禁到身份、网络、加密和云。2A 学过的数据分类在这里派上用场，资料越敏感，保护就要越严。",
+    "Earlier modules often mentioned access rights, logs and cloud services. Module 5A explains, one by one, how information is protected, from policies and door controls to identity, networks, encryption and the cloud. Data classification from 2A matters here because more sensitive data need stronger protection."
+   ],
+   "focus": [
+    [
+     "跟着一个账户从入职、调岗到离职，找出权限控制在哪里失效。",
+     "Follow an account from hiring through transfer to departure, and find where access controls fail."
+    ],
+    [
+     "按目的选用对称加密、非对称加密、哈希或数字签名，并说出密钥应由谁掌管。",
+     "Choose symmetric encryption, asymmetric encryption, hashing or a digital signature to suit the purpose, and say who should control the keys."
+    ],
+    [
+     "划分云服务中客户与服务商的安全责任，并用实际配置核实客户负责的部分。",
+     "Divide security responsibilities between a cloud customer and its provider, and check the customer's part against actual settings."
+    ]
+   ]
+  },
+  "5B": {
+   "why": [
+    "5A 的控制能降低风险，但仍会有攻击得手。5B 讲怎样提高员工警觉、测试防线、发现入侵、处理安全事件和保存证据。这是路线的最后一个模块，学完就完成领域 5，占考试的 26%，之后进入综合练习和整卷。",
+    "The controls in 5A reduce risk, but some attacks will still succeed. Module 5B covers raising staff awareness, testing defenses, detecting intrusions, handling incidents and preserving evidence. It is the last module on the route and completes Domain 5, 26% of the exam, before you move on to mixed practice and full papers."
+   ],
+   "focus": [
+    [
+     "根据现象认出常见的攻击手法，说出它利用了什么弱点，以及用什么控制应对。",
+     "Recognize common attacks from their symptoms, and name the weakness each exploits and the control that addresses it."
+    ],
+    [
+     "区分漏洞扫描与渗透测试，并判断安全告警有没有真正得到跟进。",
+     "Distinguish vulnerability scanning from penetration testing, and judge whether security alerts are really followed up."
+    ],
+    [
+     "说出安全事件发生后先做什么、后做什么，以及怎样收集数字证据而不破坏它。",
+     "Say what to do first and next after a security incident, and how to collect digital evidence without damaging it."
+    ]
+   ]
+  }
+ },
+ "exam": [
+  {
+   "id": "apply",
+   "title": [
+    "报名和费用",
+    "Registration and fees"
+   ],
+   "items": [
+    [
+     "工作经验不足也可以先考试。ISACA 在你申请证书时才审核经验。",
+     "You can take the exam before you have enough work experience. ISACA reviews experience only when you apply for certification.",
+     "https://www.isaca.org/credentialing/cisa"
+    ],
+    [
+     "先在 ISACA 网站开立个人账户，再报名付款。登记的姓和名必须与考试当天出示的证件一致，否则可能不准入场。",
+     "Create an ISACA profile online, then register and pay. The first and last name you register must match the ID you show on exam day, or you may be refused entry.",
+     "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf"
+    ],
+    [
+     "考试费按报名时的会员身份计算，会员 575 美元，非会员 760 美元，相差 185 美元。考试费不能退款，也不能转让。入会另收会费，要一起计算。",
+     "The fee depends on your membership status when you register: US$575 for members and US$760 for nonmembers, a difference of US$185. It is nonrefundable and nontransferable. Membership has its own dues, so include them in the comparison.",
+     "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf"
+    ],
+    [
+     "考试资格从报名时起计六个月，过期没有考，考试费作废。一些较旧的 ISACA 网页仍写 365 天，应以 2026 年考生指南为准。所以不必一开始学习就付费，可以先做整卷，准备得差不多再报名。",
+     "Eligibility starts when you register and lasts six months. If you do not test in that time, you lose the fee. Some older ISACA pages still say 365 days, but the 2026 candidate guide takes precedence. There is no need to pay on your first day of study. Try a full paper and register when you are nearly ready.",
+     "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf"
+    ],
+    [
+     "六个月不够用，可以付 75 美元再延长六个月。英文版指南写明一次考试最多延长一次，付款前请在官网核对。",
+     "If six months is not enough, you can buy a six-month extension for US$75. The English guide allows one extension per exam. Check the official site before paying.",
+     "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf"
+    ],
+    [
+     "付款前先查两件事。去考点的，查附近的 PSI 考点（PSI 是 ISACA 委托的考试机构）有没有合适日期。想远程考试的，用自己的电脑做兼容性检查。",
+     "Check two things before you pay. For a test center, see whether a nearby PSI site has suitable dates. PSI is the company that delivers ISACA exams. For a remote exam, run the compatibility check on your own computer.",
+     "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf"
+    ],
+    [
+     "因健康等原因需要特别安排的，要在报名时提出，最迟在想考的日期前四周提交。获批之后才可以约考。",
+     "If you need special accommodations, for example for health reasons, request them during registration and no later than four weeks before your preferred date. You can schedule only after approval.",
+     "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "prepare",
+   "title": [
+    "考试内容和计分",
+    "Exam content and scoring"
+   ],
+   "items": [
+    [
+     "考试有 150 道单选题，限时 240 分钟，平均每题 1.6 分钟。",
+     "The exam has 150 multiple-choice questions in 240 minutes, an average of 1.6 minutes each.",
+     "https://www.isaca.org/credentialing/cisa"
+    ],
+    [
+     "领域 1 至 5 的比重依次是 18%、18%、12%、26%、26%。领域 4 和领域 5 合占 52%，技术内容也最多，要预留较多时间。",
+     "Domains 1 to 5 carry 18%, 18%, 12%, 26% and 26%. Domains 4 and 5 make up 52% between them and are the most technical, so allow more time for them.",
+     "https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline"
+    ],
+    [
+     "本站按 2024 年 8 月 1 日生效的考试大纲编写。ISACA 会定期分析从业人员的实际工作并修订大纲，最近两次更新在 2019 年和 2024 年。约考前请打开官方大纲，确认没有公布新版本。",
+     "This site follows the content outline effective August 1, 2024. ISACA periodically studies what practitioners do and revises the outline. The last two updates came in 2019 and 2024. Before you schedule, open the official outline and confirm that no new version has been announced.",
+     "https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline"
+    ],
+    [
+     "考试语言包括简体中文和英文，约考时选择。本站在 2026 年的官方资料中没有查到繁体中文，习惯繁体的考生要预先适应简体题目。",
+     "Simplified Chinese and English are among the exam languages, and you choose when you schedule. We found no Traditional Chinese option in ISACA's 2026 material, so readers of Traditional Chinese should get used to Simplified text beforehand.",
+     "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf"
+    ],
+    [
+     "ISACA 的考试大纲页提供 CISA 术语的简体中文译本。考前读一遍，遇到与本站不同的译法，以官方为准。",
+     "The exam outline page offers ISACA's CISA terminology list in Simplified Chinese. Read it before the exam. Where a translation differs from this site, follow the official one.",
+     "https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline"
+    ],
+    [
+     "成绩按 200 至 800 分报告，450 分及格。这是由答对题数换算出来的分数，450 分并不等于答对某个固定的百分比。本站的正确率不能换算成官方分数。",
+     "Scores run from 200 to 800, and 450 is a pass. The score is converted from the number of correct answers, so 450 does not stand for a fixed percentage correct. Results on this site cannot be converted into an official score.",
+     "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "book",
+   "title": [
+    "预约考试",
+    "Scheduling the exam"
+   ],
+   "items": [
+    [
+     "报名付款和预约考试是两个步骤，付款后最早 48 小时可以预约。登录 ISACA 账户，打开 Certification & CPE Management，从那里进入 PSI 的预约页面，再选语言、地区、日期和时间。",
+     "Registering and scheduling are separate steps. You can schedule as early as 48 hours after payment. Log in to your ISACA account, open Certification & CPE Management, go to the PSI scheduling page, and choose your language, location, date and time.",
+     "https://www.isaca.org/credentialing/-/media/ea7489956ae347b8992ff00f2eabb111.ashx"
+    ],
+    [
+     "可预约的日期一般只到未来 90 天。想要的日期还没有出现，可以过些时候再查，同时留意六个月的期限。",
+     "Appointments are generally open only 90 days ahead. If your date is not listed yet, check again later and keep an eye on the six-month limit.",
+     "https://www.isaca.org/credentialing/-/media/ea7489956ae347b8992ff00f2eabb111.ashx"
+    ],
+    [
+     "可以到 PSI 考点应考，也可以在家用电脑考试，由监考人员通过摄像头监考。",
+     "You can test at a PSI center, or at home on your own computer while a proctor watches through the camera.",
+     "https://www.isaca.org/credentialing/cisa"
+    ],
+    [
+     "香港和内地的考生要先确认能否远程考试。ISACA 在 2020 年推出远程考试时说明中国尚未开放，本站没有查到更新的官方说明，也没有查到关于香港的说明。付款前请向 ISACA 查询，或者选择考点。",
+     "If you are in Hong Kong or mainland China, confirm first that remote testing is available. When ISACA launched remote testing in 2020, it said the option was not yet offered in China. We found no newer official statement and none about Hong Kong. Ask ISACA before you pay, or plan on a test center.",
+     "https://www.isaca.org/about-us/newsroom/press-releases/2020/isaca-to-introduce-live-remote-proctoring-for-all-certifications-to-ensure-uninterrupted-access"
+    ],
+    [
+     "约考时就检查证件。证件要由政府签发，是有效的原件，并在同一份证件上显示姓名、签名和照片。电子证件不接受。如果身份证上没有签名，先向 PSI 查询，或者准备已签名的护照。",
+     "Check your ID when you schedule. It must be a current, original, government-issued document that shows your name, signature and photograph together. Digital IDs are not accepted. If your identity card has no signature, ask PSI in advance or have a signed passport ready.",
+     "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf"
+    ],
+    [
+     "在考试前至少 48 小时改期不收费，新日期也要在资格期限之内。不足 48 小时就不能改，缺考会失去考试费。",
+     "Rescheduling is free at least 48 hours before the appointment, as long as the new date falls within your eligibility period. Inside 48 hours you must take the exam or lose the fee.",
+     "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf"
+    ],
+    [
+     "选择远程考试的，尽量用个人电脑，因为公司电脑的安全设置可能阻止考试软件运行。只能使用一个显示器。考前几天用同一台电脑再做一次兼容性检查。",
+     "For a remote exam, use a personal computer if you can, because security settings on a work computer may block the exam software. Only one monitor may be active. Repeat the compatibility check on the same computer a few days before.",
+     "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/general/remote-proctoring-guide.pdf?la=en&hash=778B2F64D86C2076038898DB73C8D7E4C15DAD55"
+    ]
+   ]
+  },
+  {
+   "id": "day",
+   "title": [
+    "考试当天",
+    "Exam day"
+   ],
+   "items": [
+    [
+     "带上约考时检查过的证件原件。没有合格证件就不能考试，考试费也不退。",
+     "Bring the original ID you checked when scheduling. Without acceptable ID you cannot test, and the fee is not returned.",
+     "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf"
+    ],
+    [
+     "到考点应考的，指南建议至少提早 30 分钟到达。缺席会失去考试费，要重新报名付款。ISACA 其他考试的指南规定，迟到超过 15 分钟也会失去考试费，所以交通时间要留足。",
+     "For a test center, the guide recommends arriving at least 30 minutes early. If you miss the appointment, you lose the fee and must register again. Guides for other ISACA exams also forfeit the fee when a candidate is more than 15 minutes late, so allow plenty of travel time.",
+     "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf"
+    ],
+    [
+     "远程考试可在预约时间前 30 分钟开始登记。你要用摄像头拍下房间四面墙和桌面，桌上不能有其他物品，手机检查后要拿走。过了预约时间 15 分钟还没有开始，会当作缺席。这些规则来自 2024 年 12 月版说明，考前请再看最新版。",
+     "For a remote exam, check-in opens 30 minutes before the appointment. You will show all four walls and your desk on camera, clear the desk, and move your phone away after the check. If you have not started 15 minutes after the scheduled time, you are marked absent. These rules come from the December 2024 guide, so read the latest version before exam day.",
+     "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/general/remote-proctoring-guide.pdf?la=en&hash=778B2F64D86C2076038898DB73C8D7E4C15DAD55"
+    ],
+    [
+     "考试时不能带纸张、笔记、词典和计算器。本站没有查到官方说明屏幕上是否提供计算器，所以平时要练习只靠心算和估算完成计算题。",
+     "You may not have paper, notes, dictionaries or a calculator with you. We found no official statement on whether an on-screen calculator is provided, so practice calculations using mental math and estimates.",
+     "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf"
+    ],
+    [
+     "经监考人员同意，可以休息两次，每次最多 10 分钟，休息时计时不会停止。未经同意离开座位，考试可能被终止。",
+     "With the proctor's permission you may take two breaks of up to 10 minutes each. The clock keeps running. Leaving without permission may end your exam.",
+     "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf"
+    ],
+    [
+     "答错不扣分，每道题都要作答。先排除明显不合适的选项，再从余下的选项中选最好的一个。做到第 75 题时，用时最好不超过 120 分钟。",
+     "Wrong answers carry no penalty, so answer every question. Rule out the options that clearly do not fit and choose the best of the rest. Aim to reach question 75 within 120 minutes.",
+     "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "after",
+   "title": [
+    "成绩和证书",
+    "Results and certification"
+   ],
+   "items": [
+    [
+     "交卷后屏幕会显示初步结果，不可拍照或截屏。正式成绩在 10 个工作日内放到 MyISACA 账户。是否及格只看总分，各领域的结果只供参考，可以用来找出弱项。",
+     "A preliminary result appears on screen when you finish. Do not photograph or capture it. The official score is posted to your MyISACA account within 10 working days. Only the total score decides whether you pass. Domain results are for information and can help you find weak areas.",
+     "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf"
+    ],
+    [
+     "没有通过的，第一次重考要在考试后等 30 天，第二次和第三次重考要在前一次考试后等 90 天。连续 12 个月内最多考四次，每次都要付全额考试费。",
+     "If you do not pass, wait 30 days after the exam for the first retake, and 90 days after the previous attempt for the second and third. You may test at most four times in any 12-month period and pay the full fee each time.",
+     "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf"
+    ],
+    [
+     "通过考试后，要在五年内申请证书，另付 50 美元申请处理费。你需要五年信息系统审计、控制或安全方面的工作经验，并且是在申请日前 10 年内取得的。",
+     "After passing, you have five years to apply for certification, with a US$50 processing fee. You need five years of professional work in information systems auditing, control or security, gained within the 10 years before you apply.",
+     "https://www.isaca.org/credentialing/cisa/get-cisa-certified"
+    ],
+    [
+     "内部审计的年资能算多少，要看实际做过多少信息系统方面的工作，不确定时向 ISACA 查询。从现在起记下自己审计过的系统、测试过的控制和日期。经验要由主管、同事或客户证明，家人和人力资源部不能作证。",
+     "How much of your internal audit time counts depends on how much of it involved information systems. Ask ISACA if you are unsure. Start keeping a record of the systems you audited, the controls you tested and the dates. A supervisor, colleague or client must verify the experience. Family members and HR staff cannot.",
+     "https://support.isaca.org/s/article/What-are-the-requirements-to-become-CISA-certified"
+    ],
+    [
+     "经验最多可以抵免三年，所以至少要有两年实际经验。例如学士学位抵两年，信息系统或相关专业的硕士学位抵三年，这类抵免只能用一项。另外，一年信息系统工作或一年财务审计工作可抵一年，两者只能选一项。申请前请核对最新的抵免表。",
+     "Waivers can replace up to three years, so at least two years of actual experience are needed. A bachelor's degree, for example, counts for two years and a master's in information systems or a related field for three, but only one waiver of this kind may be used. Separately, one year of information systems work or one year of financial audit work can replace one year, but not both. Check the current list before you apply.",
+     "https://support.isaca.org/s/article/What-are-the-requirements-to-become-CISA-certified"
+    ],
+    [
+     "通过考试但经验还不够的，可以选择申请 CISA Associate 头衔。申请费 25 美元，只收一次，持有期间须保持 ISACA 会员身份，最长四年。它不能代替 CISA 证书。",
+     "If you have passed but lack experience, you may apply for the optional CISA Associate designation. It has a one-time fee of US$25, requires active ISACA membership and lasts up to four years. It does not replace CISA certification.",
+     "https://www.isaca.org/credentialing/cisa-associate"
+    ],
+    [
+     "取得证书后，每年至少完成 20 小时持续专业教育（CPE），三年合计至少 120 小时。年费是会员 45 美元，非会员 85 美元。官方网页写的缴费期限有 12 月 31 日和 1 月 1 日两种，按账单办理，最好在年底前付清。",
+     "Once certified, complete at least 20 hours of continuing professional education (CPE) each year and at least 120 over three years. The annual fee is US$45 for members and US$85 for nonmembers. Official pages give both December 31 and January 1 as the due date, so follow your invoice and aim to pay before year-end.",
+     "https://www.isaca.org/credentialing/cisa/maintain-cisa-certification"
+    ],
+    [
+     "新的 CPE 政策在 2027 年 1 月 1 日生效。三年 120 小时不变，其中至少 90 小时要与所持证书的考试大纲有关，领导力、软技能等其他内容最多 30 小时。ISACA 的公告说每年 20 小时也不变。供应商的销售演示不再计入。",
+     "A new CPE policy takes effect on January 1, 2027. The total stays at 120 hours over three years, but at least 90 must relate to the exam outline of the certification you hold, and no more than 30 may come from other areas such as leadership and soft skills. An ISACA announcement says the 20-hour annual minimum also stays. Vendor sales demonstrations no longer count.",
+     "https://www.isaca.org/credentialing/cpe-2027"
+    ]
+   ]
+  }
+ ]
+}

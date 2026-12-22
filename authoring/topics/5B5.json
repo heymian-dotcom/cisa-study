@@ -1,0 +1,185 @@
+{
+ "id": "5B5",
+ "objectives": [
+  {
+   "en": "Evaluate preparation for incident response",
+   "zh": "评价事件响应的准备工作",
+   "tip": "响应能力要在事件发生前建好。计划要经批准，写明分级、角色、授权和备用联络方式。",
+   "tipEn": "Response capability is built before an incident. The plan is approved and sets out severity levels, roles, authority and backup means of contact."
+  },
+  {
+   "en": "Verify and rate security incidents",
+   "zh": "核实并评定安全事件",
+   "tip": "收到告警先核实真假，再看数据、业务影响和是否仍在扩大，据此定级。损害正在扩大时，马上遏制。",
+   "tipEn": "Verify an alert first, then rate it by the data involved, the business impact and whether it is still spreading. If damage is growing, contain it at once."
+  },
+  {
+   "en": "Contain, eradicate, recover and review in order",
+   "zh": "按次序遏制、根除、恢复和总结",
+   "tip": "遏制止损，根除清掉原因，恢复回到正常业务，总结防止再次发生。原因没有清除就恢复，攻击者可能再回来。",
+   "tipEn": "Containment limits damage, eradication removes the cause, recovery returns to normal business and the review prevents a repeat. If you recover before removing the cause, the attacker may return."
+  },
+  {
+   "en": "Assign decisions, escalation and external notice",
+   "zh": "分清决定权、升级与对外通知",
+   "tip": "技术团队在授权范围内遏制。停止业务、支付赎金由高级管理层决定，是否通知监管机构和客户要由法务判断。",
+   "tipEn": "The technical team contains within its authority. Senior management decides on stopping business or paying a ransom, and legal counsel determines whether regulators and customers must be notified."
+  },
+  {
+   "en": "Judge response through exercises and incident records",
+   "zh": "用演练和事件记录评价响应效果",
+   "tip": "计划写得好不算证据。看演练发现的问题有没有整改，再把真实事件拆成检测、遏制和恢复的用时。",
+   "tipEn": "A well-written plan is not proof. See whether problems found in exercises were fixed, and break real incidents into time to detect, contain and recover."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "可疑告警还是已确认的事件",
+   "en": "Suspicious alert or confirmed incident",
+   "caseZh": "系统提示某账户在异地登录，先联系本人和查看记录，核实真假。已看到客户数据正不断传到外部地址，就要立即遏制，同时继续调查。",
+   "caseEn": "If a system flags a login from an unusual place, first contact the account holder and check the records to see whether it is real. If customer data is already streaming to an outside address, contain it at once and keep investigating in parallel.",
+   "refs": [
+    "NIST_IR",
+    "NIST_CSF"
+   ]
+  },
+  {
+   "zh": "遏制、根除、恢复还是总结",
+   "en": "Contain, eradicate, recover or review",
+   "caseZh": "断开受感染电脑的网络，是遏制。删除后门并补上漏洞，是根除。把干净的系统重新上线并加强监控，是恢复。会后指定负责人改进流程，属于总结。",
+   "caseEn": "Taking an infected computer off the network is containment. Removing the back door and patching the vulnerability is eradication. Bringing a clean system back online under closer monitoring is recovery. Assigning owners to improve the process afterward is part of the review.",
+   "refs": [
+    "NIST_IR"
+   ]
+  },
+  {
+   "zh": "立即隔离还是短暂观察",
+   "en": "Isolate now or observe briefly",
+   "caseZh": "勒索软件正在加密文件，要立即隔离。若只发现一个低权限账户被盗，损失可控，管理层可在法务同意下短暂观察，查清攻击者还控制了哪些系统。",
+   "caseEn": "If ransomware is encrypting files, isolate at once. If only one low-privilege account is known to be stolen and losses are under control, management may, with legal counsel’s agreement, observe briefly to learn what else the attacker controls.",
+   "refs": [
+    "NIST_IR",
+    "FORENSICS"
+   ]
+  },
+  {
+   "zh": "技术团队决定还是管理层决定",
+   "en": "Decided by the technical team or by management",
+   "caseZh": "停用一个被盗账户，安全团队可按操作手册直接执行。关闭整个订票网站会停止全部收入，应由高级管理层根据团队的建议决定。对外声明由指定发言人发布。",
+   "caseEn": "The security team can disable a stolen account under the playbook. Shutting down the whole booking site stops all revenue, so senior management decides on the team’s advice. Public statements come from the designated spokesperson.",
+   "refs": [
+    "COBIT",
+    "NIST_IR"
+   ]
+  },
+  {
+   "zh": "事件响应计划还是灾难恢复计划",
+   "en": "Incident response plan or disaster recovery plan",
+   "caseZh": "发现服务器被入侵，启动事件响应计划，查明和清除原因。中断超过业务可容忍的时间，才由获授权的管理者启动灾难恢复计划，切换到备用系统。两者可以同时进行。",
+   "caseEn": "When a server is breached, the incident response plan starts, to find and remove the cause. If the outage will last longer than the business can tolerate, an authorized manager also starts the disaster recovery plan and switches to alternate systems. The two can run together.",
+   "refs": [
+    "NIST_IR",
+    "NIST_CP"
+   ]
+  },
+  {
+   "zh": "桌面演练还是功能演练",
+   "en": "Tabletop or functional exercise",
+   "caseZh": "管理者围坐讨论“客户数据外泄怎么办”，能检验分工、决定和通知，这是桌面演练。真正隔离一台测试服务器并从备份恢复，才能证明技术步骤可行，这是功能演练。",
+   "caseEn": "Managers discuss what they would do if customer data leaked. This tabletop exercise tests roles, decisions and notification. Only by isolating a test server and restoring it from backup can the team prove that the technical steps work. That is a functional exercise.",
+   "refs": [
+    "NIST_IR",
+    "ITAF1205"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "NIST SP 800-61 Rev. 3（事件响应）· NIST CSF 2.0 · ISO/IEC 27001:2022 附录 A 5.24 至 5.28",
+  "content": "### 先准备，再响应\n3 月 3 日 10:00，一家在线旅行社的监控团队发现，一名客服的账户在凌晨导出了 6,000 份订单。接下来几小时做得好不好，大半取决于平时的准备。\n\n- **事件响应计划**：由高级管理层批准，写明什么算安全事件、怎样分级、谁有权做什么。\n- **响应团队**：由事件经理统一指挥，成员来自安全、IT、法务、隐私、公关、人力资源和业务部门。\n- **操作手册**（Playbook）：针对账户被盗、勒索软件、数据外泄等情况，逐步写明做法。\n- **备用联络方式**：公司邮件可能已被攻击者监视，要另备电话名单和独立的通讯工具。\n- **外部支援**：事先与取证公司、律师和云服务商谈好条件，并准备好监管机构和保险公司的联系方式。\n\nNIST 在 2025 年 4 月发布的 SP 800-61 第 3 版，按网络安全框架的六项职能安排这些工作。治理、识别和保护用来准备，检测、响应和恢复用来处理事件，得到的教训随时用来改进。许多教材仍分为准备、检测与分析、遏制根除与恢复、事后总结四个阶段，内容相通。\n\n### 确认与定级\n告警只是线索。团队打电话给该客服，确认本人当时没有登录，再查看登录地址和导出记录，才判定为**安全事件**，即已经或很可能损害信息的机密性、完整性或可用性的情况。\n\n定级看涉及什么数据、影响多少业务、是否仍在扩大。\n\n| 级别 | 例子 | 处理和通知 |\n|---|---|---|\n| **高** | 客户数据外泄，或核心系统停止 | 启动响应团队，立即通知高级管理层和法务 |\n| **中** | 一个账户被盗，未发现数据外传 | 安全团队处理，通知部门主管 |\n| **低** | 一台电脑的恶意程序已自动清除 | 值班人员处理并记录 |\n\n6,000 份订单含有客户姓名和证件号码，定为高级。\n\n### 遏制、根除、恢复与总结\n| 阶段 | 目的 | 旅行社的做法 |\n|---|---|---|\n| **遏制**（Containment） | 阻止损害扩大 | 停用账户，终止已登录的会话，封锁来源地址 |\n| **根除**（Eradication） | 清除攻击者留下的东西和被利用的弱点 | 删除自动转发邮件的规则，重设密码，启用多因素认证 |\n| **恢复**（Recovery） | 安全地回到正常业务 | 重新开通账户，加强监控两周 |\n| **事后总结**（Post-incident Review） | 找出原因，防止再次发生 | 开会检讨，为每项改进指定负责人和期限 |\n\n细节会影响成败。只重设密码而不终止会话，攻击者可能仍然在线。没有查清范围就开始清除，攻击者可能从另一台系统回来。\n\n立即断开系统能止损，也可能停掉业务、惊动攻击者或丢失内存中的证据。数据仍在外传或勒索软件仍在扩散时，应立即隔离。只有损失可控、范围不明时，才可由获授权的管理者决定短暂观察。\n\nAI 应用出事也按同样次序处理。例如聊天机器人泄露客户资料，先停用该功能或收回其数据权限，并保存提问记录和模型版本。\n\n> 遇到勒索软件，先断开受感染设备的网络，保护备份。不要急着重启或关机，内存中可能有线索。只有无法断网时，才考虑关机止损。支付赎金不能保证取回数据，还可能违反制裁规定。\n\n### 谁来决定，通知谁\n技术团队可以在授权范围内停用账户、隔离电脑。关闭订票网站、是否支付赎金，由高级管理层决定。法务和隐私负责人判断要不要通知监管机构和客户，以及期限从何时起算。对外只由指定发言人说明。\n\n事件发生在供应商那里时，本单位往往不能直接调查。合同要写明供应商多快通知、怎样保留日志和配合调查。\n\n如果中断时间会超出业务能承受的限度，还要启动业务连续性或灾难恢复计划。事件响应负责清除原因，灾难恢复负责让服务重新运行。恢复上线前，要由响应团队确认环境干净。\n\n### 演练、衡量与审计\n**桌面演练**（Tabletop Exercise）让参与者围绕一个情境讨论，检验分工、决定和通知。**功能演练**要实际动手，例如隔离测试服务器、从备份恢复，检验技术步骤。\n\n旅行社事后还原了时间。账户在 3 月 1 日 02:00 被盗用，3 月 3 日 10:00 发现，当天 14:00 完成遏制，3 月 5 日 10:00 恢复正常。检测用了 56 小时，遏制用了 4 小时，恢复用了 44 小时。团队反应很快，最需要改进的是检测。\n\n审计师这样检查。\n\n1. 看计划有没有获得批准、近期有没有更新，是否覆盖云服务和供应商，并试拨几个联系电话。\n2. 查看演练记录，确认发现的问题已经整改。\n3. 抽查真实事件，核对定级、升级、通知时限和证据保存。\n4. 比较告警、服务台工单与事件登记，找出没有上报的安全事件。\n5. 追查事后总结的改进措施是否按期完成。",
+  "contentEn": "### Prepare first, then respond\nAt 10:00 on March 3, the monitoring team of an online travel agency finds that a customer service account exported 6,000 bookings in the early morning. How well the next few hours go depends largely on what was prepared beforehand.\n\n- **Incident response plan**: approved by senior management, it states what counts as a security incident, how severity is rated and who may do what.\n- **Response team**: an incident manager directs members from security, IT, legal, privacy, public relations, human resources and the business.\n- **Playbooks**: step-by-step instructions for cases such as stolen accounts, ransomware and data leaks.\n- **Backup communications**: attackers may be reading company email, so keep a separate phone list and an independent messaging tool.\n- **Outside support**: agree on terms in advance with a forensics firm, lawyers and cloud providers, and keep contact details for regulators and the insurer.\n\nSP 800-61 Rev. 3, which NIST issued in April 2025, arranges this work under the six functions of its Cybersecurity Framework. Govern, Identify and Protect cover preparation. Detect, Respond and Recover cover handling. Lessons feed improvement at any time. Many textbooks still use four phases, namely preparation, detection and analysis, containment, eradication and recovery, and post-incident activity. The substance is the same.\n\n### Verify and rate\nAn alert is only a lead. The team phones the agent, who confirms not having logged in at that time, and then reviews the login address and export records. Only then does it declare a **security incident**, meaning that the confidentiality, integrity or availability of information has been harmed or probably has been.\n\nThe rating depends on what data is involved, how much of the business is affected and whether the damage is still growing.\n\n| Level | Example | Handling and notice |\n|---|---|---|\n| **High** | Customer data leaked or a core system down | Activate the response team and notify senior management and legal at once |\n| **Medium** | One account stolen, no sign of data leaving | The security team handles it and notifies the department head |\n| **Low** | Malware on one computer already removed automatically | Duty staff handle and record it |\n\nThe 6,000 bookings contain customers' names and identity document numbers, so the incident is rated high.\n\n### Contain, eradicate, recover and review\n| Phase | Purpose | What the travel agency did |\n|---|---|---|\n| **Containment** | Stop the damage from spreading | Disabled the account, ended active sessions and blocked the source address |\n| **Eradication** | Remove what the attacker left and the weakness that was used | Deleted the rule that forwarded email automatically, reset the password and turned on multi-factor authentication |\n| **Recovery** | Return safely to normal business | Reopened the account and monitored it closely for two weeks |\n| **Post-incident review** | Find the cause and prevent a repeat | Held a review and gave each improvement an owner and a deadline |\n\nDetails decide the outcome. If the password is reset but active sessions are not ended, the attacker may still be online. If cleanup starts before the scope is known, the attacker may come back through another system.\n\nDisconnecting a system at once limits the damage, but it may also stop business, alert the attacker or destroy evidence in memory. Isolate immediately if data is still leaving or ransomware is still spreading. Only when losses are under control and the scope is unclear may an authorized manager decide to observe briefly.\n\nIncidents in AI applications follow the same order. If a chatbot leaks customer data, first disable the feature or withdraw its access to data, and save the prompt records and the model version.\n\n> With ransomware, first take infected devices off the network and protect the backups. Do not rush to restart or shut down, because memory may hold clues. Consider powering off to limit damage only if a device cannot be disconnected. Paying a ransom does not guarantee that data comes back, and it may violate sanctions.\n\n### Who decides and who is told\nThe technical team can disable accounts and isolate computers within its authority. Senior management decides whether to close the booking site or pay a ransom. Legal counsel and the privacy lead determine whether regulators and customers must be notified and when the deadline starts to run. Only the designated spokesperson speaks to the outside.\n\nWhen an incident occurs at a supplier, the organization often cannot investigate directly. The contract should state how quickly the supplier must give notice, how it keeps logs and how it cooperates with an investigation.\n\nIf the outage will exceed what the business can tolerate, the business continuity or disaster recovery plan is started as well. Incident response removes the cause, and disaster recovery gets the service running again. Before anything goes back online, the response team confirms that the environment is clean.\n\n### Exercises, measures and audit\nIn a **tabletop exercise**, participants discuss a scenario to test roles, decisions and notification. A **functional exercise** requires real actions, such as isolating a test server and restoring from backup, to test the technical steps.\n\nThe travel agency later rebuilt the timeline. The account was misused from 02:00 on March 1, discovered at 10:00 on March 3 and contained at 14:00 that day. Normal service returned at 10:00 on March 5. Detection took 56 hours, containment 4 hours and recovery 44 hours. The team reacted quickly, and detection is what most needs to improve.\n\nThe auditor checks the following.\n\n1. See whether the plan is approved, recently updated and covers cloud services and suppliers, and try calling some of the contacts.\n2. Review exercise records and confirm that the problems found were fixed.\n3. Sample actual incidents and check rating, escalation, notification deadlines and preservation of evidence.\n4. Compare alerts and service desk tickets with the incident register to find security incidents that were never reported.\n5. Follow up on whether improvements from post-incident reviews were completed on time.",
+  "keyPoints": [
+   {
+    "zh": "计划、授权、联络名单和外部支援都要在事件发生前准备好。",
+    "en": "The plan, authority, contact list and outside support must be ready before an incident."
+   },
+   {
+    "zh": "告警先核实再定级。损害正在扩大时，先遏制。",
+    "en": "Verify an alert before rating it. If damage is growing, contain first."
+   },
+   {
+    "zh": "遏制止损，根除清除原因，恢复回到业务，总结推动改进。",
+    "en": "Containment limits damage, eradication removes the cause, recovery restores business and the review drives improvement."
+   },
+   {
+    "zh": "影响重大的业务取舍由高级管理层决定，对外由指定发言人说明。",
+    "en": "Senior management makes major business trade-offs, and a designated spokesperson speaks for the organization."
+   },
+   {
+    "zh": "事件响应清除原因，灾难恢复让服务重新运行，两者可以同时进行。",
+    "en": "Incident response removes the cause and disaster recovery restores service. The two can run together."
+   },
+   {
+    "zh": "把用时拆成检测、遏制和恢复，才能看出哪一环最慢。",
+    "en": "Splitting the time into detection, containment and recovery shows which part is slowest."
+   }
+  ],
+  "examTips": [
+   "题目刚出现一条告警，首先做的是核实。题目说攻击已确认并在扩散，首先做的是遏制。",
+   "问事后总结的主要目的，选改进流程和控制，防止再次发生。追究个人责任不是它的目的。",
+   "重装系统恢复业务前，要先查清原因并清除弱点。过早恢复很容易再次被攻破。",
+   "问响应计划是否有效的最佳证据，选演练或真实事件的结果。计划经过批准只说明设计获得认可。"
+  ],
+  "examTipsEn": [
+   "If the question gives only an alert, the first step is to verify it. If the attack is confirmed and spreading, the first step is containment.",
+   "The primary purpose of a post-incident review is to improve processes and controls and prevent a repeat. Blaming individuals is not its purpose.",
+   "Find the cause and remove the weakness before rebuilding systems and resuming business. Recovering too early invites another breach.",
+   "For the best evidence that a response plan works, choose the results of exercises or real incidents. Approval shows only that the design was accepted."
+  ],
+  "mnemonic": "厨房起火，先关燃气，是遏制。换掉漏气的管子，是根除。重新开火做饭，是恢复。坐下来商量以后多久检查一次管道，是总结。",
+  "mnemonicEn": "When a kitchen catches fire, shutting off the gas is containment. Replacing the leaking pipe is eradication. Cooking again is recovery. Agreeing how often to check the pipes is the review."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Incident response plan",
+   "frontZh": "事件响应计划",
+   "backZh": "经管理层批准的文件，写明安全事件的定义、分级、角色、授权、步骤和通知要求。",
+   "backEn": "A document approved by management that defines security incidents, severity levels, roles, authority, steps and notification requirements."
+  },
+  {
+   "frontEn": "Containment",
+   "frontZh": "遏制",
+   "backZh": "阻止安全事件继续扩大的动作，例如隔离设备、停用账户、封锁地址。",
+   "backEn": "Action that stops a security incident from spreading, such as isolating a device, disabling an account or blocking an address."
+  },
+  {
+   "frontEn": "Eradication",
+   "frontZh": "根除",
+   "backZh": "清除攻击者留下的程序、账户和设置，并修补被利用的弱点。",
+   "backEn": "Removing the programs, accounts and settings an attacker left behind and fixing the weakness that was used."
+  },
+  {
+   "frontEn": "Playbook",
+   "frontZh": "操作手册",
+   "backZh": "针对某一类安全事件写好的逐步做法，包括负责人和升级条件。",
+   "backEn": "Prepared step-by-step instructions for one type of security incident, including who acts and when to escalate."
+  },
+  {
+   "frontEn": "Tabletop exercise",
+   "frontZh": "桌面演练",
+   "backZh": "参与者围绕假设情境讨论各自的行动，检验分工、决定和通知，不实际操作系统。",
+   "backEn": "Participants discuss their actions in a made-up scenario to test roles, decisions and notification without touching real systems."
+  },
+  {
+   "frontEn": "Post-incident review",
+   "frontZh": "事后总结",
+   "backZh": "事件结束后分析原因和处理过程，确定改进措施、负责人和期限。",
+   "backEn": "An analysis after an incident of its cause and handling that sets improvements, owners and deadlines."
+  },
+  {
+   "frontEn": "Out-of-band communication",
+   "frontZh": "备用联络方式",
+   "backZh": "不经过可能已被攻破的系统进行沟通，例如用电话代替公司邮件。",
+   "backEn": "Communicating without using systems that may be compromised, such as by phone instead of company email."
+  }
+ ]
+}

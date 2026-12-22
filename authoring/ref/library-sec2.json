@@ -1,0 +1,709 @@
+{
+ "PCI_DSS": {
+  "badge": "PCI DSS",
+  "titleZh": "支付卡行业数据安全标准",
+  "titleEn": "Payment Card Industry Data Security Standard",
+  "summaryZh": "银行卡行业制定的安全要求，适用于保存、处理或传输卡数据的商户和服务商，也适用于能影响卡数据安全的系统。约束力来自商户与收单银行等签订的合同。审计师先用它划定范围，再逐项测试。截至 2026 年 12 月，现行版本是 v4.0.1。",
+  "summaryEn": "Security requirements written by the payment card industry. They apply to merchants and service providers that store, process or transmit card data, and to systems that can affect its security. They bind through contracts, such as the one between a merchant and its acquiring bank. An auditor uses them to set scope first and then to test each requirement. The current version as of December 2026 is v4.0.1.",
+  "sections": [
+   {
+    "headingZh": "先划清范围",
+    "headingEn": "Set the scope first",
+    "items": [
+     {
+      "zh": "卡数据环境（CDE）包括保存、处理或传输卡数据的系统、人员和流程，以及能不受限制地连到这些系统的设备。能影响其安全的系统，例如统一登录服务器，也要纳入检查。",
+      "en": "The cardholder data environment (CDE) covers the systems, people and processes that store, process or transmit card data, plus anything with unrestricted access to those systems. Systems that affect its security, such as a central login server, are in scope as well."
+     },
+     {
+      "zh": "范围至少每 12 个月确认一次，环境有重大变化时再确认。做法是画出卡数据的流向，从刷卡机一直追到账单、备份和测试数据库。",
+      "en": "Confirm the scope at least every 12 months and again after a significant change. Do it by mapping where card data flows, from the card terminal to billing files, backups and test databases."
+     },
+     {
+      "zh": "网络分段没有列为必做要求，却能缩小范围。要靠测试证明分段有效，例如从办公网络尝试连接卡数据环境，应当连不上。",
+      "en": "Network segmentation is optional, but it shrinks the scope. Testing has to show that it works. An attempt to reach the CDE from the office network, for example, should fail."
+     },
+     {
+      "zh": "代币化（Tokenization）用没有意义的代号代替卡号。会员系统只保存代号，接触真实卡号的系统便会减少。",
+      "en": "Tokenization replaces a card number with a meaningless substitute. If the loyalty system holds only the substitute, fewer systems touch real card numbers."
+     }
+    ]
+   },
+   {
+    "headingZh": "卡数据怎样保存",
+    "headingEn": "Storing card data",
+    "items": [
+     {
+      "zh": "先问有没有必要保存。没有业务需要就不留，有需要就定出期限并按时删除，再搜索共享文件夹和日志，找出散落的卡号。",
+      "en": "Ask first whether the data is needed at all. Without a business need, do not keep it. If there is one, set a retention period, delete on time, and search shared folders and logs for stray card numbers."
+     },
+     {
+      "zh": "敏感认证数据包括磁条或芯片中的完整数据、卡背的安全码和 PIN。交易授权完成后，商户不得保存这些数据，加密后保存也不行。",
+      "en": "Sensitive authentication data means full magnetic stripe or chip data, the security code printed on the card, and the PIN. A merchant may not keep any of it after authorization, even encrypted."
+     },
+     {
+      "zh": "保存完整卡号时，要用强加密、截断或代币化等方法，使人无法直接读出。屏幕和报表默认遮盖卡号，只让有业务需要的人看到全部数字。",
+      "en": "Stored card numbers must be unreadable, for example through strong encryption, truncation or tokenization. Screens and reports mask the number by default, and only people with a business need see all the digits."
+     },
+     {
+      "zh": "整盘加密主要防止硬盘或电脑丢失。服务器开机后，数据对登录的人照常可读，所以不能只靠它保护服务器上的卡号。",
+      "en": "Full-disk encryption mainly guards against a lost drive or laptop. Once a server is running, anyone logged in can read the data as usual, so it is not enough on its own to protect card numbers there."
+     }
+    ]
+   },
+   {
+    "headingZh": "需要持续运行的控制",
+    "headingEn": "Controls that must keep running",
+    "items": [
+     {
+      "zh": "人员进入卡数据环境要使用多因素认证，管理员和一般用户都包括在内。",
+      "en": "People who enter the CDE use multi-factor authentication. That covers ordinary users as well as administrators."
+     },
+     {
+      "zh": "漏洞扫描至少每三个月做一次，对外系统由认可扫描商（ASV）扫描。渗透测试至少每年一次，重大变更后要补做。",
+      "en": "Scan for vulnerabilities at least every three months, with an approved scanning vendor (ASV) covering internet-facing systems. Carry out penetration testing at least once a year and again after a significant change."
+     },
+     {
+      "zh": "审计日志至少保存 12 个月，最近三个月要能立即查阅。日志本身不应写入完整卡号。",
+      "en": "Keep at least 12 months of audit logs, with the latest three months available at once. The logs themselves should not contain full card numbers."
+     },
+     {
+      "zh": "付款网页上的脚本要逐一批准并列入清单，还要能发现脚本或页面被改动。攻击者常在第三方脚本中加入代码，趁顾客输入时偷走卡号。",
+      "en": "Every script on a payment page is approved and listed, and changes to the scripts or the page must be detected. Attackers often add code to a third-party script and steal card numbers as customers type them."
+     }
+    ]
+   },
+   {
+    "headingZh": "证明合规与监督服务商",
+    "headingEn": "Proving compliance and overseeing providers",
+    "items": [
+     {
+      "zh": "交易量较小的商户通常填写自我评估问卷（SAQ）。规模大或被指定的商户要做完整评估，常由合格安全评估师（QSA）执行，并出具合规报告（ROC）。具体要求向收单银行确认。",
+      "en": "Smaller merchants usually complete a self-assessment questionnaire (SAQ). Large or designated merchants undergo a full assessment, often by a qualified security assessor (QSA), which ends in a report on compliance (ROC). The acquiring bank confirms which one applies."
+     },
+     {
+      "zh": "请支付服务商处理卡数据，可以减少自己要做的事。商户仍要查看对方的合规证明，并用一份责任表写明每项要求由谁负责。",
+      "en": "Using a payment provider reduces what the merchant has to do itself. The merchant still checks the provider’s proof of compliance and keeps a table showing who is responsible for each requirement."
+     },
+     {
+      "zh": "合规证明只说明评估时、评估范围内达到要求。之后改了网络或接入新系统，就要重新判断范围和控制。",
+      "en": "Proof of compliance speaks only for the assessed scope at the time of the assessment. If the network changes or a new system is connected later, scope and controls must be judged again."
+     }
+    ]
+   }
+  ],
+  "noteZh": "题目问怎样有效减少合规负担，先想到不保存、分段和代币化。常见误选有两个：把卡背安全码加密后保存，以及认为交给支付服务商后商户便没有责任。违反 PCI DSS 首先带来合同后果，这一点与违反法律不同。",
+  "noteEn": "If a question asks how to reduce the compliance burden, think of not storing the data, segmentation and tokenization. Two wrong answers are common: encrypting and keeping the card security code, and assuming that a payment provider takes over all of the merchant’s responsibility. The first consequence of breaching PCI DSS is contractual, which sets it apart from breaking a law.",
+  "links": [
+   {
+    "label": "PCI SSC · PCI DSS v4.0.1",
+    "url": "https://blog.pcisecuritystandards.org/just-published-pci-dss-v4-0-1"
+   },
+   {
+    "label": "PCI SSC · FAQ: sensitive authentication data",
+    "url": "https://www.pcisecuritystandards.org/faq/articles/Frequently_Asked_Question/for-pci-dss-why-is-storage-of-sensitive-authentication-data-sad-after-authorization-not-permitted-even-when-there-are-no-primary-account-numbers-pans-in-an-environment/"
+   }
+  ]
+ },
+ "SOC_REPORTS": {
+  "badge": "SOC 1/2/3",
+  "titleZh": "服务机构控制报告",
+  "titleEn": "System and Organization Controls Reports",
+  "summaryZh": "服务商请独立会计师检查自己的控制，再把报告交给众多客户使用，客户就不必逐一上门审计。审计师用它评价外包和云服务。报告能不能支持结论，要看种类、范围、期间，以及本公司自己该做的部分。",
+  "summaryEn": "A service provider has an independent CPA examine its controls once and shares the report with its many customers, so they need not all send their own auditors. IS auditors use these reports for outsourced and cloud services. Whether a report supports a conclusion depends on its kind, scope and period, and on what the customer must do itself.",
+  "sections": [
+   {
+    "headingZh": "选对报告",
+    "headingEn": "Pick the right report",
+    "items": [
+     {
+      "zh": "SOC 1 针对会影响客户财务报表的控制，例如薪资计算和贷款核算。主要读者是客户的管理层和财务报表审计师。",
+      "en": "SOC 1 covers controls that affect customers’ financial statements, such as payroll calculation or loan accounting. Its main readers are customers’ management and financial statement auditors."
+     },
+     {
+      "zh": "SOC 2 针对安全，并按需要加入可用性、处理完整性、保密性和隐私。先看报告选了哪几类。只涵盖安全的报告，不能证明系统的可用率。",
+      "en": "SOC 2 covers security and, where chosen, availability, processing integrity, confidentiality and privacy. Check which categories were chosen. A report on security alone proves nothing about uptime."
+     },
+     {
+      "zh": "SOC 3 与 SOC 2 主题相同，但只有概要，可以公开。它没有列出详细的测试和结果，适合初步了解，不足以支持审计结论。",
+      "en": "SOC 3 deals with the same subjects as SOC 2 but only in summary, and it can be made public. It leaves out the detailed tests and results, so it suits a first look and cannot support an audit conclusion."
+     },
+     {
+      "zh": "Type 1 说明某一天控制的设计是否合适。Type 2 还测试控制在一段期间内是否有效运行。要依赖全年的控制，应取得 Type 2。",
+      "en": "Type 1 says whether controls were suitably designed on one date. Type 2 also tests whether they worked over a period. To rely on controls for a whole year, obtain a Type 2 report."
+     },
+     {
+      "zh": "与 SOC 1 对应的国际准则是 ISAE 3402。香港服务商的报告常引用它或本地的 HKSAE 3402，阅读方法相同。",
+      "en": "The international counterpart of SOC 1 is ISAE 3402. Reports from Hong Kong providers often cite it or the local HKSAE 3402, and they are read in the same way."
+     }
+    ]
+   },
+   {
+    "headingZh": "按次序阅读",
+    "headingEn": "Read it in order",
+    "items": [
+     {
+      "zh": "先看系统描述，核对服务名称、地点和模块是否就是本公司使用的。",
+      "en": "Start with the system description and check that the services, locations and modules are the ones your company uses."
+     },
+     {
+      "zh": "再看期间。例如报告到 9 月 30 日为止，审计期到 12 月 31 日，中间三个月要补充证据。过渡函（Bridge letter）只是服务商管理层的声明，审计师没有对它发表意见。",
+      "en": "Look next at the period. If the report ends on September 30 and your audit period ends on December 31, three months need other evidence. A bridge letter is only a statement by the provider’s management, and no auditor has given an opinion on it."
+     },
+     {
+      "zh": "看审计师的意见有没有保留，再读测试结果。意见没有保留的报告，也可能列出个别例外。",
+      "en": "See whether the auditor’s opinion is qualified, then read the test results. Even a report with an unqualified opinion may list individual exceptions."
+     },
+     {
+      "zh": "逐项评估例外：它影响本公司的哪个流程，服务商怎样处理，本公司有没有补偿控制。",
+      "en": "Assess each exception. Ask which of your processes it affects, what the provider did about it, and whether you have a compensating control."
+     }
+    ]
+   },
+   {
+    "headingZh": "报告没有替客户做的事",
+    "headingEn": "What the report leaves to the customer",
+    "items": [
+     {
+      "zh": "用户实体补充控制（CUEC）是服务商假定客户会做的事，例如及时停用离职人员的账户。要逐条对应到本公司的负责人，并测试有没有做到。",
+      "en": "Complementary user entity controls (CUECs) are things the provider assumes customers will do, such as promptly disabling leavers’ accounts. Match each one to an owner in your company and test that it is done."
+     },
+     {
+      "zh": "使用剥离法（Carve-out）的报告不检查分包商，只列出预期分包商应有的控制。底层云平台若被剥离，要另外取得云平台的报告。使用包含法（Inclusive）的报告则把分包商一并检查。",
+      "en": "Under the carve-out method, the report does not examine subcontractors and only lists the controls they are expected to have. If the underlying cloud platform is carved out, obtain its report separately. Under the inclusive method, the subcontractor is examined along with the provider."
+     },
+     {
+      "zh": "把报告存档不算监督。要有人写下审阅结论，跟进例外，并告诉使用这项服务的业务负责人。",
+      "en": "Filing the report is not oversight. Someone needs to record a conclusion, follow up on exceptions and tell the business owner who uses the service."
+     },
+     {
+      "zh": "SOC 2 使用的信任服务准则正在修订。美国注册会计师协会（AICPA）在 2026 年 10 月公布征求意见稿，意见期到 2027 年 1 月 15 日，获批后才会取代现行的 2017 年准则。",
+      "en": "The trust services criteria behind SOC 2 are being revised. The American Institute of CPAs (AICPA) published an exposure draft in October 2026 with comments due January 15, 2027. The 2017 criteria stay in use unless and until it is approved."
+     }
+    ]
+   }
+  ],
+  "noteZh": "题干出现薪资或财务报表，选 SOC 1。出现安全、保密或可用性，选 SOC 2。要证明一段期间有效运行，选 Type 2。报告列出例外时，先评估对自己的影响，不要马上终止合同。报告没有例外，也不能省去对用户实体补充控制的测试。",
+  "noteEn": "Payroll or financial statements in the scenario point to SOC 1. Security, confidentiality or availability points to SOC 2. Proof that controls worked over a period calls for Type 2. When a report shows exceptions, assess the effect on your company first and do not rush to end the contract. A report without exceptions still leaves the CUECs to be tested.",
+  "links": [
+   {
+    "label": "AICPA & CIMA · SOC 2 criteria update",
+    "url": "https://www.aicpa-cima.com/news/article/aicpa-proposes-update-of-soc-2-r-trust-services-criteria-to-enhance-the-relevance-usability-and-value-of-cpas-reports"
+   }
+  ]
+ },
+ "SANITIZE": {
+  "badge": "NIST SP 800-88",
+  "titleZh": "介质数据清除与处置",
+  "titleEn": "Media Sanitization and Disposal",
+  "summaryZh": "说明设备转用、送修、归还或报废之前，怎样让里面的数据无法恢复。NIST SP 800-88 第 2 版在 2025 年 9 月发布，重点是机构要有一套清除制度，具体技术多引用 IEEE 2883 等标准。审计师检查设备处置、租约到期和退出云服务时会用到。",
+  "summaryEn": "Explains how to make data unrecoverable before equipment is reused, repaired, returned or scrapped. Revision 2 of NIST SP 800-88, published in September 2025, stresses that an organization needs a sanitization program and refers to standards such as IEEE 2883 for most techniques. Auditors use it when reviewing disposal, lease returns and cloud exits.",
+  "sections": [
+   {
+    "headingZh": "选择哪一级处理",
+    "headingEn": "Choose the level of treatment",
+    "items": [
+     {
+      "zh": "依次看三件事：数据有多敏感，介质会不会离开机构控制，介质属于哪一种。同一台电脑，在部门内转用可以清除，捐给学校就应净化。",
+      "en": "Look at three things in turn: how sensitive the data is, whether the media will leave the organization’s control, and what type of media it is. A computer passed on within a department can be cleared. The same computer donated to a school should be purged."
+     },
+     {
+      "zh": "清除（Clear）用覆盖等方法处理，能挡住普通恢复软件，介质可以继续使用。",
+      "en": "Clear uses methods such as overwriting. It defeats ordinary recovery software, and the media can be used again."
+     },
+     {
+      "zh": "净化（Purge）使用更强的方法，例如设备自带的安全清除命令或加密擦除，让实验室手段也难以恢复。",
+      "en": "Purge uses stronger methods, such as a drive’s built-in sanitize command or cryptographic erase, so that recovery is impractical even in a laboratory."
+     },
+     {
+      "zh": "销毁（Destroy）使数据无法恢复，介质也不能再用，例如焚毁或熔化。硬盘已损坏、不能执行清除命令时，常用这种方法。",
+      "en": "Destroy makes the data unrecoverable and the media unusable, for example by burning or melting. It is common when a drive is broken and cannot run a sanitize command."
+     },
+     {
+      "zh": "删除文件和快速格式化多半只去掉索引，内容仍在，三级之中哪一级都算不上。",
+      "en": "Deleting files or a quick format mostly removes the index and leaves the content in place. Neither counts as any of the three levels."
+     }
+    ]
+   },
+   {
+    "headingZh": "介质不同，做法不同",
+    "headingEn": "Match the method to the media",
+    "items": [
+     {
+      "zh": "传统硬盘用磁性记录数据，可以覆盖，也可以用强度足够的设备消磁。消磁后的硬盘通常不能再用。",
+      "en": "A traditional hard drive stores data magnetically. It can be overwritten or degaussed with a strong enough machine, after which the drive usually no longer works."
+     },
+     {
+      "zh": "固态硬盘和闪存会把数据写到用户看不见的备用区域，普通覆盖可能有遗漏。它们不靠磁性记录，消磁无效。",
+      "en": "Solid-state drives and flash memory also write to spare areas that users cannot see, so ordinary overwriting may miss some data. They do not store data magnetically, and degaussing has no effect."
+     },
+     {
+      "zh": "加密擦除只销毁密钥，几秒就能完成。前提是数据从一开始就已加密，加密方法够强，而且所有密钥副本都已销毁，包括备份的密钥。",
+      "en": "Cryptographic erase destroys only the key and takes seconds. It works if the data was encrypted from the start with a strong method and every copy of the key is destroyed, including backup copies."
+     },
+     {
+      "zh": "粉碎要看碎片大小。新式硬盘和固态硬盘存储密度很高，碎片上仍可能留有数据，IEEE 2883 已不再推荐用粉碎处理它们。较稳妥的做法是先净化，再做物理处理。",
+      "en": "With shredding, the size of the pieces matters. Modern hard drives and solid-state drives are so dense that fragments may still hold data, and IEEE 2883 no longer favors shredding for them. Purging before physical treatment is safer."
+     },
+     {
+      "zh": "客户拿不到云服务商的硬盘。可以用自己掌管的密钥加密，退出时销毁密钥，并在合同中写明删除期限、备份副本的处理和删除证明。",
+      "en": "Cloud customers cannot touch the provider’s drives. They can encrypt data with keys they control and destroy the keys on exit. The contract should set a deletion deadline, cover backup copies and require written confirmation."
+     }
+    ]
+   },
+   {
+    "headingZh": "怎样证明已经做到",
+    "headingEn": "Prove that it was done",
+    "items": [
+     {
+      "zh": "检查分两步。核实（Verification）看清除操作有没有正常完成。确认（Validation）再判断结果是否达到这类数据需要的保护程度，介质能不能放行。",
+      "en": "Assurance takes two steps. Verification checks that the operation finished properly. Validation then judges whether the result protects this kind of data well enough for the media to be released."
+     },
+     {
+      "zh": "每件介质都要有记录，写明序列号、数据级别、方法、工具和版本、日期、执行人和检查结果。",
+      "en": "Each item needs a record of its serial number, data classification, method, tool and version, date, operator and check result."
+     },
+     {
+      "zh": "委托外部公司时，把处置证明与资产清单逐台核对。只写“已销毁 50 台”而没有序列号，证明不了是哪 50 台。",
+      "en": "When an outside firm does the work, match its certificates to the asset inventory item by item. A certificate that says only “50 units destroyed” does not show which 50."
+     },
+     {
+      "zh": "处置前先查保留期限和法律保全。仍在诉讼中的数据，即使到期也不能销毁。",
+      "en": "Before disposal, check retention periods and legal holds. Data involved in a lawsuit must not be destroyed even if its retention period has ended."
+     },
+     {
+      "zh": "容易漏掉的有复印机、租用电脑、保修退回的硬盘、旧手机和备份磁带。",
+      "en": "Items often missed include copiers, leased computers, drives returned under warranty, old phones and backup tapes."
+     }
+    ]
+   }
+  ],
+  "noteZh": "处置设备的最大风险通常是残留的敏感数据，残值和环保要求排在后面。常见误选有三个：对固态硬盘消磁，把重新格式化当成清除，以及只收一份总数证明。题目若写介质要离开机构，答案一般是净化或销毁。",
+  "noteEn": "The greatest risk in disposal is usually leftover sensitive data, ahead of resale value and environmental rules. Three wrong answers are common: degaussing a solid-state drive, treating a reformat as sanitization, and accepting a certificate that states only a total. If the media will leave the organization, the answer is generally purge or destroy.",
+  "links": [
+   {
+    "label": "NIST · SP 800-88 Rev. 2",
+    "url": "https://csrc.nist.gov/pubs/sp/800/88/r2/final"
+   },
+   {
+    "label": "NIST · SP 800-88 Rev. 2 FAQ (PDF)",
+    "url": "https://csrc.nist.gov/files/pubs/sp/800/88/r2/final/docs/sp800-88r2-faq.pdf"
+   }
+  ]
+ },
+ "ISO22301": {
+  "badge": "ISO 22301",
+  "titleZh": "业务连续性管理体系",
+  "titleEn": "Business Continuity Management Systems",
+  "summaryZh": "说明机构怎样建立一套长期运作的业务连续性管理，让重要业务在中断时仍能继续或及时恢复。它适用于各类机构，可以认证。审计师用它检查业务连续性有没有管理层支持、有没有以影响分析为依据、有没有定期演练和改进。",
+  "summaryEn": "Sets out how an organization builds and maintains business continuity management, so that important activities continue or resume in time after a disruption. It fits any kind of organization and can be certified. Auditors use it to check whether continuity has management support, rests on impact analysis, and is exercised and improved regularly.",
+  "sections": [
+   {
+    "headingZh": "管理体系怎样运作",
+    "headingEn": "How the management system works",
+    "items": [
+     {
+      "zh": "高级管理层批准政策，提供资源并指定负责人。范围要写明包括哪些产品、服务和地点，例如只包括网上订单和配送，不包括门店零售。",
+      "en": "Senior management approves the policy, provides resources and names the people responsible. The scope states which products, services and locations are covered, for example online orders and delivery but not store sales."
+     },
+     {
+      "zh": "工作按计划、执行、检查和改进循环。一本写好的计划书只是其中一项成果，后面还要有演练、内部审核和管理评审。",
+      "en": "Work follows a cycle of planning, doing, checking and improving. A written plan is only one of the results. Exercises, internal audits and management reviews come after it."
+     },
+     {
+      "zh": "2024 年的修订要求机构判断气候变化是否与自己有关。例如，海边仓库要考虑风暴潮和更频繁的水浸。",
+      "en": "A 2024 amendment asks organizations to decide whether climate change is relevant to them. A warehouse by the sea, for example, has to consider storm surges and more frequent flooding."
+     },
+     {
+      "zh": "证书说明管理体系符合要求，不保证每次中断都能按时恢复。阅读证书时，先看范围有没有包括你依赖的服务。",
+      "en": "A certificate says that the management system meets the requirements. It does not promise recovery on time in every disruption. When reading one, first check that its scope includes the service you depend on."
+     }
+    ]
+   },
+   {
+    "headingZh": "从影响分析到计划",
+    "headingEn": "From impact analysis to plans",
+    "items": [
+     {
+      "zh": "业务影响分析先找出停顿多久会变得无法接受，这个期限可称为最长可容忍中断期（MTPD）。恢复时间目标（RTO）要定在这个期限之内，并写明届时至少恢复到什么水平。",
+      "en": "The business impact analysis first finds how long a stoppage can last before the impact is unacceptable. This limit may be called the maximum tolerable period of disruption (MTPD). The recovery time objective (RTO) is set within it, together with the minimum level of service to be reached by then."
+     },
+     {
+      "zh": "风险评估找出什么会使这些重要业务中断，例如停电、供应商倒闭或勒索软件。它与影响分析互相补充，两者都要做。",
+      "en": "Risk assessment looks for what could interrupt these activities, such as a power cut, a failed supplier or ransomware. It complements the impact analysis, and both are needed."
+     },
+     {
+      "zh": "选择方案时，要考虑人员、信息和数据、场地、设备、系统、运输、资金和供应商。只为 IT 系统准备备用机房，仓库没有人手时仍然发不了货。",
+      "en": "Solutions have to cover people, information and data, premises, equipment, systems, transport, funding and suppliers. If only IT has a backup site, a warehouse without staff still cannot ship."
+     },
+     {
+      "zh": "计划写明启动条件、有权启动的人、各小组的步骤、对内对外的沟通，以及怎样回到正常。",
+      "en": "Plans state the triggers for activation, who may activate them, each team’s steps, internal and external communication, and how to return to normal."
+     }
+    ]
+   },
+   {
+    "headingZh": "演练、评价与改进",
+    "headingEn": "Exercise, evaluate and improve",
+    "items": [
+     {
+      "zh": "按计划定期演练，业务或环境有重大变化时再做。每次都要有情境和目标，例如“四小时内用纸质单据完成 200 单发货”。",
+      "en": "Exercise on a schedule and again after a significant change. Each exercise needs a scenario and a goal, such as shipping 200 orders on paper forms within four hours."
+     },
+     {
+      "zh": "演练后写出报告，列明差距、负责人和完成日期。上次的差距没有关闭，比这次发现新差距更值得关注。",
+      "en": "Write a report afterward that lists gaps, owners and due dates. A gap left open from last time deserves more attention than a new one found this time."
+     },
+     {
+      "zh": "重要供应商和合作方的连续性能力也要评价。只收到对方“已有计划”的回复，证据较弱。演练结果更有说服力。",
+      "en": "Evaluate the continuity capability of key suppliers and partners as well. A reply saying “we have a plan” is weak evidence. Results of an exercise are more convincing."
+     }
+    ]
+   },
+   {
+    "headingZh": "与相关文件的关系",
+    "headingEn": "How it relates to other documents",
+    "items": [
+     {
+      "zh": "ISO 22301 提出要求。ISO 22313 解释怎样落实，ISO/TS 22317 专门讲业务影响分析，两者都是指南，不能凭它们认证。",
+      "en": "ISO 22301 sets requirements. ISO 22313 explains how to put them into practice, and ISO/TS 22317 deals with business impact analysis. Both are guidance and cannot be certified against."
+     },
+     {
+      "zh": "NIST SP 800-34 侧重信息系统怎样恢复。ISO 22301 看整个机构的产品和服务，范围更广。",
+      "en": "NIST SP 800-34 concentrates on recovering information systems. ISO 22301 is broader and looks at the products and services of the whole organization."
+     },
+     {
+      "zh": "现行版本是 2019 年版加 2024 年修订。下一版在 2026 年仍在起草，使用前到 ISO 网站确认。",
+      "en": "The current edition is from 2019, with the 2024 amendment. The next edition was still being drafted during 2026, so check the ISO website before relying on it."
+     }
+    ]
+   }
+  ],
+  "noteZh": "题目问规划的次序，先取得管理层支持和范围，再做业务影响分析，然后选方案、写计划和演练。问计划是否有效的最佳证据，选演练结果。常见误选是先签备用场地合同，或把 ISO 22301 证书当成恢复能力的保证。",
+  "noteEn": "If a question asks about sequence, obtain management support and scope first, then do the business impact analysis, and only then choose solutions, write plans and exercise them. The best evidence that a plan works is the result of an exercise. Common wrong answers are signing an alternate site contract first and treating an ISO 22301 certificate as proof of the ability to recover.",
+  "links": [
+   {
+    "label": "ISO · ISO 22301 (next edition project)",
+    "url": "https://www.iso.org/standard/93606.html"
+   },
+   {
+    "label": "BSI · ISO 22301 revision",
+    "url": "https://bsigroup.com/en-AE/ISO-22301-Business-Continuity/revision"
+   }
+  ]
+ },
+ "NIST_CP": {
+  "badge": "NIST SP 800-34",
+  "titleZh": "信息系统应急规划",
+  "titleEn": "Contingency Planning for Information Systems",
+  "summaryZh": "说明怎样为一个信息系统准备中断后的恢复，从影响分析、备份和备用站点，到写计划、演练和更新。它为美国联邦机构编写，其他机构也常参考。审计师用它检查恢复策略能不能达到业务定下的时间目标。",
+  "summaryEn": "Explains how to prepare an information system for recovery after a disruption, from impact analysis, backups and alternate sites to writing, exercising and updating the plan. It was written for US federal agencies, and others often follow it. Auditors use it to check whether recovery strategies can meet the time targets set by the business.",
+  "sections": [
+   {
+    "headingZh": "七个步骤",
+    "headingEn": "Seven steps",
+    "items": [
+     {
+      "zh": "制定应急规划政策，写明范围、角色、资源，以及演练和更新的要求。",
+      "en": "Write a contingency planning policy that states scope, roles, resources, and requirements for exercising and updating."
+     },
+     {
+      "zh": "做业务影响分析，找出系统支持哪些业务、最多能停多久、恢复要用哪些资源。",
+      "en": "Conduct a business impact analysis to learn which activities the system supports, how long it can be down and what recovery requires."
+     },
+     {
+      "zh": "先采取预防性控制，例如不间断电源、漏水探测和异地备份。它们往往比事后恢复便宜。",
+      "en": "Put preventive controls in place, such as uninterruptible power, water detection and offsite backup. They often cost less than recovering afterward."
+     },
+     {
+      "zh": "选择恢复策略，包括备份方式、备用站点、备用设备和负责人员。",
+      "en": "Choose recovery strategies, including backup methods, alternate sites, replacement equipment and the people responsible."
+     },
+     {
+      "zh": "编写系统应急计划，写到恢复人员可以照着操作的程度，例如启动服务器的次序和所需账户。",
+      "en": "Write the plan in enough detail for recovery staff to follow, such as the order in which to start servers and the accounts needed."
+     },
+     {
+      "zh": "测试计划，培训人员并进行演练。测试看设备和备份能不能用，演练看人员会不会做。",
+      "en": "Test the plan, train people and run exercises. Tests show whether equipment and backups work. Exercises show whether people know what to do."
+     },
+     {
+      "zh": "持续更新。系统升级、换人或换供应商后，联络名单和恢复步骤都可能过期。",
+      "en": "Keep it current. Contact lists and recovery steps can go out of date after a system upgrade or a change of staff or supplier."
+     }
+    ]
+   },
+   {
+    "headingZh": "启动后的三个阶段",
+    "headingEn": "Three phases once a plan is activated",
+    "items": [
+     {
+      "zh": "启动与通知：评估损失和预计停机时间，对照条件决定是否启动，再通知恢复小组。",
+      "en": "Activation and notification: assess the damage and the expected outage, decide against the criteria whether to activate, and notify the recovery teams."
+     },
+     {
+      "zh": "恢复：按优先次序在原地或备用站点恢复系统。其他系统依赖的网络、登录服务和数据库要先恢复。",
+      "en": "Recovery: restore systems in priority order, at the original location or an alternate site. Networks, login services and databases come early because other systems depend on them."
+     },
+     {
+      "zh": "重建（Reconstitution）：检查数据和功能，确认系统可以正常使用，切回长期运行的环境，再宣布计划结束并总结经验。",
+      "en": "Reconstitution: check data and functions, confirm that the system is ready for normal use, move back to a permanent environment, then close the plan and record what was learned."
+     }
+    ]
+   },
+   {
+    "headingZh": "几种计划各管什么",
+    "headingEn": "Which plan covers what",
+    "items": [
+     {
+      "zh": "业务连续性计划让业务流程在中断期间继续，例如仓库改用纸质单据发货。",
+      "en": "A business continuity plan keeps business processes going during a disruption, for example by shipping on paper forms."
+     },
+     {
+      "zh": "灾难恢复计划处理主站点长时间不能用的情况，把系统搬到备用站点恢复。",
+      "en": "A disaster recovery plan deals with a primary site that is out of use for a long time and restores systems at an alternate site."
+     },
+     {
+      "zh": "信息系统应急计划针对单个系统，不论它在原地还是在备用站点恢复都可以使用。",
+      "en": "An information system contingency plan covers a single system and can be used whether it is restored in place or at an alternate site."
+     },
+     {
+      "zh": "网络安全事件响应计划处理入侵和恶意软件。人员应急计划处理疏散和人身安全，任何时候都优先。",
+      "en": "A cyber incident response plan handles intrusions and malware. An occupant emergency plan covers evacuation and personal safety, which always come first."
+     }
+    ]
+   },
+   {
+    "headingZh": "核对时间目标",
+    "headingEn": "Check the time targets",
+    "items": [
+     {
+      "zh": "RTO 限制系统停多久，RPO 限制丢失多久的数据。前者决定备用设备和站点，后者决定备份或复制的频率。",
+      "en": "The RTO limits how long a system is down, and the RPO limits how much data is lost, measured in time. The first drives standby equipment and sites. The second drives how often data is backed up or copied."
+     },
+     {
+      "zh": "系统恢复后还要补录和核对数据。例如 RTO 为 5 小时，补录要 2 小时，合计 7 小时，不能超过业务能承受的最长停机时间。",
+      "en": "Data still has to be entered and reconciled after the system is back. With an RTO of 5 hours and 2 hours of catch-up, the total is 7 hours. It must not exceed the longest downtime the business can bear."
+     },
+     {
+      "zh": "系统越关键，演练应越接近真实。一般系统可以围坐讨论，关键系统应实际切换到备用站点或恢复备份。",
+      "en": "The more critical the system, the closer the exercise should come to the real thing. A discussion may do for an ordinary system. A critical one should actually fail over to the alternate site or be restored from backup."
+     }
+    ]
+   }
+  ],
+  "noteZh": "考试常把几种计划混在一起。维持业务用业务连续性计划，恢复 IT 用灾难恢复计划。选恢复策略之前，要先有影响分析的结果。常见误选是按“技术最先进”选热站，而业务其实可以停几天。",
+  "noteEn": "Questions often mix up the plans. Keeping the business going is a matter for the business continuity plan, and restoring IT belongs to the disaster recovery plan. Results of the impact analysis are needed before a recovery strategy is chosen. A common wrong answer is a hot site because it is the most advanced, when the business can wait several days.",
+  "links": [
+   {
+    "label": "NIST · SP 800-34 Rev. 1",
+    "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final"
+   }
+  ]
+ },
+ "NIST_IR": {
+  "badge": "NIST SP 800-61",
+  "titleZh": "网络安全事件响应",
+  "titleEn": "Cybersecurity Incident Response",
+  "summaryZh": "说明机构怎样准备、发现、处理网络安全事件，以及怎样从中恢复。2025 年 4 月发布的第 3 版改按 NIST 网络安全框架（CSF）2.0 的六项功能编排，把事件响应当成日常风险管理的一部分。审计师用它检查响应计划、处理记录和事后改进。",
+  "summaryEn": "Explains how an organization prepares for, detects, handles and recovers from cybersecurity incidents. Revision 3, published in April 2025, is arranged by the six functions of the NIST Cybersecurity Framework (CSF) 2.0 and treats incident response as part of everyday risk management. Auditors use it to review response plans, handling records and later improvements.",
+  "sections": [
+   {
+    "headingZh": "第 3 版的结构",
+    "headingEn": "How Revision 3 is organized",
+    "items": [
+     {
+      "zh": "治理、识别和保护属于平时的准备，包括定政策、盘点资产和部署防护。它们支持事件响应，但范围更广。",
+      "en": "Govern, Identify and Protect are everyday preparation: setting policy, taking stock of assets and putting safeguards in place. They support incident response but reach well beyond it."
+     },
+     {
+      "zh": "检测、响应和恢复是出事时的工作：发现并确认事件，控制和清除威胁，再恢复系统。",
+      "en": "Detect, Respond and Recover are the work of an incident itself: finding and confirming it, containing and removing the threat, and restoring systems."
+     },
+     {
+      "zh": "各项工作得到的经验都送到改进环节，再用来调整所有功能。不必等到事件结束才改，例如处理途中发现日志没有收集，应马上补上。",
+      "en": "Lessons from all of this work go into improvement, which then informs every function. There is no need to wait for the incident to end. If logs turn out to be missing halfway through, start collecting them at once."
+     },
+     {
+      "zh": "旧版的四个阶段是准备，检测与分析，遏制、清除与恢复，以及事后活动。很多教材和考题仍用这种说法，做的事情大致相同。",
+      "en": "The earlier revision used four phases: preparation; detection and analysis; containment, eradication and recovery; and post-incident activity. Many textbooks and exam questions still use these terms for much the same work."
+     }
+    ]
+   },
+   {
+    "headingZh": "出事之前",
+    "headingEn": "Before an incident",
+    "items": [
+     {
+      "zh": "计划要写明什么算事件、严重程度怎样分、谁有权断开系统、谁负责对外说明。这些权限不能等到出事时才商量。",
+      "en": "The plan defines what counts as an incident, how severity is rated, who may disconnect systems and who speaks to the outside world. These powers cannot be negotiated in the middle of an incident."
+     },
+     {
+      "zh": "团队不只包括 IT。法务、合规、公关、人力资源和业务负责人都有任务。外部取证公司和云服务商的联系方式也要预先安排。",
+      "en": "The team extends beyond IT. Legal, compliance, communications, human resources and business owners all have tasks. Arrange contacts at an outside forensics firm and at cloud providers in advance."
+     },
+     {
+      "zh": "通报要求按地区、行业和合同而不同。先整理成清单，写明向谁通报、多久之内、由谁决定。",
+      "en": "Notification duties vary by jurisdiction, industry and contract. Prepare a list showing whom to notify, how soon, and who decides."
+     }
+    ]
+   },
+   {
+    "headingZh": "处理时的次序",
+    "headingEn": "Order of work during an incident",
+    "items": [
+     {
+      "zh": "先核实告警是不是真的事件，再评估范围和影响，定出优先级。扫描工具误报时就断网，会白白中断业务。",
+      "en": "Confirm first that an alert is a real incident, then assess its scope and impact and set a priority. Disconnecting the network over a false alarm interrupts the business for nothing."
+     },
+     {
+      "zh": "遏制是防止损失扩大，例如隔离一台受感染的电脑。清除是去掉恶意程序，关闭攻击者使用的账户，并修补漏洞。先遏制，再清除。",
+      "en": "Containment stops the damage from spreading, for example by isolating an infected computer. Eradication removes the malware, closes accounts the attacker used and fixes the weakness. Containment comes first."
+     },
+     {
+      "zh": "清理或重装之前先保存证据，例如内存、日志和磁盘副本。重装会抹掉攻击者留下的痕迹。",
+      "en": "Save evidence such as memory, logs and disk copies before cleaning or rebuilding. A rebuild wipes out the traces the attacker left."
+     },
+     {
+      "zh": "恢复时先确认备份没有受感染，再分批恢复，并在一段时间内加强监控，防止攻击者再次进入。",
+      "en": "Before restoring, confirm that the backup is clean. Bring systems back in stages and monitor them more closely for a while in case the attacker returns."
+     }
+    ]
+   },
+   {
+    "headingZh": "审计师检查什么",
+    "headingEn": "What the auditor checks",
+    "items": [
+     {
+      "zh": "从告警和服务台记录中抽样，追查有没有登记、定级、及时上报和结案。只看事件清单，发现不了没有登记的事件。",
+      "en": "Sample alerts and service desk tickets and trace whether each was logged, rated, escalated on time and closed. The incident list alone will not reveal incidents that were never logged."
+     },
+     {
+      "zh": "比较事件的发生、发现、遏制和恢复时间。攻击者入侵 40 天后才被发现，重点应放在检测能力。",
+      "en": "Compare when incidents began, were detected, were contained and were resolved. If an attacker went unnoticed for 40 days, focus on detection."
+     },
+     {
+      "zh": "查看事后改进有没有负责人和期限，并核实是否真的完成。演练记录也按同样方法跟进。",
+      "en": "See whether improvements have owners and due dates, and verify that they were really completed. Follow up on exercise records in the same way."
+     }
+    ]
+   }
+  ],
+  "noteZh": "题目问首先做什么，要看情境走到哪里。只有告警时，先核实。已经确认正在扩散时，先遏制。常见误选是马上重装系统，或未经核实就通知监管机构和媒体。审计师评价响应过程，不指挥处理。",
+  "noteEn": "When a question asks what to do first, see how far the scenario has gone. With only an alert, verify it. If spread is confirmed, contain it. Common wrong answers are rebuilding at once, or informing regulators and the media before facts are confirmed. The auditor evaluates the response and does not direct it.",
+  "links": [
+   {
+    "label": "NIST · SP 800-61 Rev. 3",
+    "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+   },
+   {
+    "label": "NIST · Incident Response project",
+    "url": "https://csrc.nist.gov/projects/incident-response"
+   }
+  ]
+ },
+ "FORENSICS": {
+  "badge": "ISO/IEC 27037",
+  "titleZh": "数字证据与取证",
+  "titleEn": "Digital Evidence and Forensics",
+  "summaryZh": "说明怎样找到、取得和保存数字证据，使它在内部处分、诉讼或执法调查中经得起质疑。ISO/IEC 27037 讲证据的识别、收集、获取和保全，NIST SP 800-86 讲怎样把取证用于事件响应。审计师一般不亲自取证，但要知道做到什么程度才可信。",
+  "summaryEn": "Explains how to find, obtain and keep digital evidence so that it withstands challenge in a disciplinary case, a lawsuit or a police investigation. ISO/IEC 27037 covers identifying, collecting, acquiring and preserving evidence, and NIST SP 800-86 shows how to use forensics in incident response. Auditors seldom do forensic work themselves, but they need to know what makes it credible.",
+  "sections": [
+   {
+    "headingZh": "动手之前",
+    "headingEn": "Before touching anything",
+    "items": [
+     {
+      "zh": "先取得授权，明确调查范围，并请法务确认隐私和当地法律的限制。员工的私人手机不能自行检查。",
+      "en": "Obtain authorization, define the scope and have legal counsel confirm limits set by privacy and local law. An employee’s personal phone must not be searched on your own initiative."
+     },
+     {
+      "zh": "列出证据在哪里：电脑、手机、服务器、内存、邮件、门禁记录和云平台日志。日志可能几天后自动删除，要尽早通知有关部门暂停清理。",
+      "en": "List where evidence may be: computers, phones, servers, memory, email, door access records and cloud logs. Logs may be deleted automatically within days, so ask for the cleanup to be suspended early."
+     },
+     {
+      "zh": "按易失程度排次序。内存中的程序和网络连接一断电就消失，要先取。硬盘内容较稳定，可以稍后。备份和归档最稳定。",
+      "en": "Work in order of volatility. Programs and network connections held in memory vanish when power is cut, so capture them first. Disk contents are more stable and can wait a little. Backups and archives are the most stable."
+     },
+     {
+      "zh": "要不要关机按情况决定。关机会失去内存，继续运行又可能让恶意程序加密更多文件。先断开网络常是较稳妥的折中，由受过训练的人决定并记下理由。",
+      "en": "Whether to power off depends on the case. Shutting down loses memory, while leaving the machine on may let malware encrypt more files. Disconnecting the network first is often a sensible middle course. A trained person decides and records why."
+     }
+    ]
+   },
+   {
+    "headingZh": "取得可以核对的副本",
+    "headingEn": "Make a copy that can be checked",
+    "items": [
+     {
+      "zh": "使用逐位镜像（Bit-stream image），把磁盘的每一处都复制下来，包括已删除的内容和未用空间。普通的文件复制拿不到这些内容。",
+      "en": "Make a bit-stream image, which copies every part of the disk, including deleted content and unused space. Ordinary file copying misses these."
+     },
+     {
+      "zh": "复制时使用写保护器（Write blocker），它只允许读取，防止电脑在连接时改动原盘。",
+      "en": "Use a write blocker while copying. It allows reading only, so the computer cannot alter the original disk when it is connected."
+     },
+     {
+      "zh": "分别计算原盘和镜像的哈希值，也就是按内容算出的一串字符。两者相同，说明副本与原盘一致。日后再算一次，可以发现有没有改动。",
+      "en": "Calculate a hash, a string worked out from the content, for both the original and the image. If they match, the copy is identical. Calculating it again later reveals any change."
+     },
+     {
+      "zh": "分析只在副本上做，原件封存。直接打开原文件会改变最后访问时间等记录。",
+      "en": "Analyze only the copy and seal the original. Opening the original file can change details such as the time it was last accessed."
+     },
+     {
+      "zh": "云端通常拿不到实体硬盘。可以保存虚拟机快照和平台日志，并记录导出的时间、账户和方法。合同应写明服务商怎样协助保全。",
+      "en": "In the cloud there is usually no physical disk to take. Save virtual machine snapshots and platform logs, and record the time, account and method of export. The contract should say how the provider will help preserve evidence."
+     }
+    ]
+   },
+   {
+    "headingZh": "保管链不能中断",
+    "headingEn": "Keep the chain of custody unbroken",
+    "items": [
+     {
+      "zh": "保管链（Chain of custody）逐次写明谁在何时何地接收、移交或打开证据，以及原因和封条编号。",
+      "en": "The chain of custody records every time evidence is received, handed over or opened: who, when, where, why and the seal number."
+     },
+     {
+      "zh": "证据放在上锁并登记进出的地方。电子副本要限制访问，另存哈希值。",
+      "en": "Keep evidence in a locked place where entry is logged. Restrict access to electronic copies and store the hash values separately."
+     },
+     {
+      "zh": "有一段时间说不清由谁保管，别人就可以质疑证据被换过。能否采纳由法院或调查机关判断，但可信度已经受损。",
+      "en": "If no one can account for the evidence for a time, others can argue that it was swapped. A court or investigating body decides whether to admit it, but its credibility has suffered."
+     }
+    ]
+   },
+   {
+    "headingZh": "分析与报告",
+    "headingEn": "Analysis and reporting",
+    "items": [
+     {
+      "zh": "NIST SP 800-86 把过程分为收集、检验、分析和报告。检验是用工具提取有关内容，分析是回答调查的问题。",
+      "en": "NIST SP 800-86 divides the process into collection, examination, analysis and reporting. Examination extracts relevant content with tools. Analysis answers the questions of the investigation."
+     },
+     {
+      "zh": "重建时间线前，先核对各设备的时区和时钟偏差，否则可能把先后次序弄反。",
+      "en": "Before building a timeline, check the time zone and clock error of each device. Otherwise the order of events may come out reversed."
+     },
+     {
+      "zh": "报告写明工具和版本、步骤、发现和限制，把事实与推断分开，让另一位专家可以得出同样结果。",
+      "en": "The report states tools and versions, steps, findings and limitations. It separates facts from inference, so that another expert could reach the same result."
+     }
+    ]
+   }
+  ],
+  "noteZh": "题目问证据能否被接受，先看保管链和完整性。问首先做什么，通常选保全证据。常见误选是立即关机，用普通复制代替镜像，或在原盘上直接分析。审计师发现疑似舞弊而没有取证能力时，应保护现场，请合资格的专家处理。",
+  "noteEn": "If a question asks whether evidence will be accepted, look at the chain of custody and integrity. If it asks what to do first, the answer is usually to preserve the evidence. Common wrong answers are powering off at once, copying files instead of imaging, and analyzing the original disk. An auditor who suspects fraud but lacks forensic skills protects the scene and calls in a qualified expert.",
+  "links": [
+   {
+    "label": "ISO · ISO/IEC 27037:2012",
+    "url": "https://www.iso.org/standard/44381.html"
+   },
+   {
+    "label": "NIST · SP 800-86",
+    "url": "https://csrc.nist.gov/pubs/sp/800/86/final"
+   }
+  ]
+ }
+}

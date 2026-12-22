@@ -1,0 +1,434 @@
+{
+ "N5": {
+  "titleZh": "网络怎样传数据",
+  "titleEn": "How a Network Carries Data",
+  "content": "### 每台设备都有地址\n安禾家居是一家虚构的香港家居零售公司，有 12 家门店和一个网店。星期六下午，一位顾客在家里用手机订了一盏台灯，沙田店的收银机同时把一笔销售传回总部。两件事都要靠网络把数据送到正确的设备。\n\n**IP 地址**是设备在网络上的编号，作用像邮寄地址。网店用的是公网地址 203.0.113.10（示例号码），全世界只有一个，互联网上的设备都能找到它。沙田店收银机用的是内部地址 192.168.10.21，只在公司内部有效，别的公司也可以用同一个号码。\n\n下面三种设备负责把数据接过来、送出去。\n- **交换机**（Switch）连接同一地点的设备，让店里的收银机、打印机和办公电脑互相传数据。\n- **无线接入点**（Access point）用无线电代替网线，也就是平常说的 Wi-Fi。手机先连到它，再进入店内网络。\n- **路由器**（Router）连接不同的网络。目的地不在店内时，它按 IP 地址决定下一步送往哪里。\n\n家用路由器通常把三种设备做在一个盒子里。规模较大的公司为了便于管理，通常分开使用。\n\n### 数据拆成小包，按约定传送\n一张台灯照片不会整块发送。设备把它拆成许多**数据包**（Packet），每个包写着来源地址、目的地址和一小段内容。各个包可能走不同的路，到达后再按次序拼回去。\n\n**协议**（Protocol）是双方事先约好的通信规则，规定谁先说话、格式怎样、出错怎么办。例如，TCP 协议把包按次序交齐，丢了的就重发。HTTP 协议规定浏览器怎样索取网页，服务器怎样回答。HTTP 本身不加密，加密后的版本叫 **HTTPS**。\n\n一台服务器可以同时提供几种服务，靠**端口**（Port）区分。IP 地址找到大楼，端口找到楼里的服务窗口。HTTPS 通常使用 443 端口。\n\n### 一次访问怎样走完全程\n顾客在手机浏览器输入 shop.anhehome.example，接着会发生六件事。除去顾客挑选的时间，前后通常只要几秒。\n\n1. **查地址**。手机先问**域名系统**（DNS）。DNS 像电话簿，把网址翻译成 203.0.113.10。\n2. **上路**。手机向这个地址发出连接请求。包经过家里的 Wi-Fi 和路由器进入互联网，再由沿途的路由器一段一段转送。\n3. **过防火墙**。**防火墙**（Firewall）按规则决定放行还是拦截。这些包要去的是网店服务器的 443 端口，规则允许，于是放行。\n4. **核实并加密**。服务器出示数字证书，浏览器确认证书与网址相符，双方再商定一把只供这次连接使用的密钥。这一步由 TLS 协议完成。\n5. **传送内容**。网页、订单和付款资料都加密后传送。沿途的设备知道包要送到哪里，却读不到内容。\n6. **返回结果**。服务器保存订单，把“订单已收到”发回手机的地址。\n\n知道次序，就能看出故障在哪里。输入网址打不开，直接用 IP 地址却连得上，应先查第一步的 DNS。\n\n### 防火墙把网络分成几个区\n网店要让陌生人访问，存放顾客资料的数据库却不能。公司因此把网店服务器放进**隔离区**（DMZ），也就是互联网与内部网络之间的缓冲区。攻击者即使控制了网店服务器，要进入内部网络，还得再过一次防火墙。\n\n下面是安禾家居简化后的规则。防火墙从上往下比对，遇到第一条相符的就执行，后面的不再看。\n\n| 次序 | 从哪里来 | 到哪里去 | 处理 | 理由 |\n|---|---|---|---|---|\n| 1 | 互联网任何地址 | 网店服务器的 443 端口 | 放行 | 顾客要购物 |\n| 2 | 网店服务器 | 订单数据库的指定端口 | 放行 | 网店要保存订单 |\n| 3 | 门店收银机 | 总部收银系统的指定端口 | 放行 | 门店要上传销售 |\n| 4 | 任何地方 | 任何地方 | 拒绝 | 没有获准的一律不通 |\n\n有人从互联网直接连接订单数据库，前三条都不相符，就会被第 4 条拒绝。若技术人员为了赶工，在最上面加一条“任何地方到任何地方，放行”，下面的限制便全部失效。所以审计师要逐条看规则的理由、批准和次序。\n\n### 门店和员工怎样安全地连回总部\n沙田店的销售记录要穿过互联网才能到总部。**虚拟专用网**（VPN）在两地之间建立加密隧道，途中有人截取到数据包，也读不到内容。在家工作的员工同样用 VPN 接入，登录时除了密码，还要用手机确认身份，这叫多因素认证。\n\n店内的 Wi-Fi 分成两个网络。访客网络只能上网。员工网络要用个人账户登录，才能连到公司系统。两者若混在一起，坐在店里的任何人都可能碰到收银机。\n\n> 加密连接保护的是路上的数据。浏览器显示连接安全，只说明内容已加密，证书与网址相符。假冒网店也能为自己的网址取得证书。数据到达服务器以后保管得好不好，要另外检查。",
+  "contentEn": "### Every device has an address\nAnhe Home is a fictional Hong Kong home goods retailer with 12 shops and an online shop. One Saturday afternoon a customer orders a table lamp from a phone at home while a cash register in the Sha Tin shop sends a sale back to head office. Both depend on a network to get data to the right device.\n\nAn **IP address** is a number that identifies a device on a network, much like a mailing address. The online shop uses a public address, 203.0.113.10 in this example, which is unique worldwide so that any device on the internet can find it. The Sha Tin register uses an internal address, 192.168.10.21. It means something only inside the company, and other companies can use the same number.\n\nThree kinds of devices move the data along.\n- A **switch** connects devices at the same site, so that the registers, printer and office computer in a shop can exchange data.\n- An **access point** uses radio instead of cable, which is what people call Wi-Fi. A phone connects to it first and through it joins the shop network.\n- A **router** connects different networks. When the destination is outside the shop, it uses the IP address to decide where to send the data next.\n\nA home router usually packs all three into one box. Larger companies generally keep them separate because that is easier to manage.\n\n### Data travels in small packets under agreed rules\nA photo of the lamp is not sent in one piece. The device splits it into many **packets**, each marked with a source address and a destination address and carrying a small part of the content. Packets may take different routes and are put back in order when they arrive.\n\nA **protocol** is a set of rules both sides agree on in advance, covering who speaks first, what the format is and what to do when something goes wrong. The TCP protocol, for example, delivers packets complete and in order and resends any that are lost. The HTTP protocol sets out how a browser asks for a page and how the server answers. HTTP itself is not encrypted. The encrypted version is **HTTPS**.\n\nOne server can offer several services at once, and **ports** tell them apart. The IP address finds the building, and the port finds the service window inside. HTTPS normally uses port 443.\n\n### One visit from start to finish\nThe customer types shop.anhehome.example into the phone browser. Six things follow. Apart from the time spent choosing, they usually take only seconds.\n\n1. **Look up the address.** The phone asks the **Domain Name System (DNS)**. It works like a phone book and translates the web address into 203.0.113.10.\n2. **Set out.** The phone sends a connection request to that address. The packets pass through the home Wi-Fi and router onto the internet, where one router after another forwards them.\n3. **Pass the firewall.** A **firewall** allows or blocks traffic according to rules. These packets are headed for port 443 on the web shop server, which the rules permit, so they go through.\n4. **Verify and encrypt.** The server presents a digital certificate, the browser confirms that it matches the web address, and the two sides agree on a key for this connection only. The TLS protocol handles this step.\n5. **Send the content.** Pages, order details and payment data all travel encrypted. Devices along the way know where the packets are going but cannot read what is inside.\n6. **Return the result.** The server saves the order and sends an order confirmation back to the phone’s address.\n\nKnowing the order helps locate a fault. If the site will not open by name but the server can be reached by IP address, look first at DNS in step 1.\n\n### Firewalls divide the network into zones\nStrangers must be able to reach the online shop, but not the database that holds customer records. The company therefore puts the web shop server in a **DMZ** (demilitarized zone), a buffer between the internet and the internal network. An attacker who takes over the web shop server still has to get past a firewall again to enter the internal network.\n\nHere is a simplified version of Anhe Home’s rules. The firewall compares traffic from top to bottom, applies the first rule that matches and ignores the rest.\n\n| Order | From | To | Action | Reason |\n|---|---|---|---|---|\n| 1 | Any internet address | Port 443 on the web shop server | Allow | Customers need to shop |\n| 2 | Web shop server | The assigned port on the order database | Allow | The shop needs to save orders |\n| 3 | Shop registers | The assigned port on the head office sales system | Allow | Shops need to upload sales |\n| 4 | Anywhere | Anywhere | Deny | Whatever is not approved is blocked |\n\nSomeone who tries to reach the order database directly from the internet matches none of the first three rules and is denied by rule 4. If a technician in a hurry adds a rule at the top that allows anywhere to anywhere, every restriction below it stops working. That is why auditors read each rule for its reason, its approval and its position.\n\n### How shops and staff connect safely to head office\nSales records from Sha Tin cross the internet to reach head office. A **virtual private network (VPN)** builds an encrypted tunnel between the two sites, so anyone who intercepts the packets cannot read them. Employees working from home also connect through the VPN, and they confirm their identity on a phone in addition to entering a password, which is called multifactor authentication.\n\nWi-Fi in each shop is split into two networks. The guest network reaches only the internet. The staff network requires a personal login before it connects to company systems. If the two were combined, anyone sitting in the shop might be able to reach the registers.\n\n> An encrypted connection protects data on the way. When the browser says a connection is secure, it means only that the content is encrypted and the certificate matches the web address. A fake shop can obtain a certificate for its own address too. How well data is protected after it reaches the server has to be checked separately.",
+  "check": [
+   {
+    "q": [
+     "顾客在咖啡店用公共 Wi-Fi 打开网店的 HTTPS 页面并下单。提供 Wi-Fi 的人通常能知道什么？",
+     "A customer in a coffee shop uses public Wi-Fi to open the online shop over HTTPS and place an order. What can the Wi-Fi operator usually learn?"
+    ],
+    "options": [
+     [
+      "订单内容和付款资料",
+      "The order details and payment data"
+     ],
+     [
+      "手机连到了哪一台服务器",
+      "Which server the phone connected to"
+     ],
+     [
+      "顾客登录网店的密码",
+      "The password used to log in to the shop"
+     ]
+    ],
+    "answer": 1,
+    "why": [
+     "转送数据包必须用到目的地址，所以提供 Wi-Fi 的人看得到连接去了哪里。订单、付款资料和密码都在加密的内容里，途中读不到。",
+     "Packets cannot be forwarded without a destination address, so the operator can see where the connection goes. The order, payment data and password are inside the encrypted content and cannot be read along the way."
+    ]
+   },
+   {
+    "q": [
+     "有人从互联网直接尝试连接安禾家居的订单数据库。按文中的规则表，结果怎样？",
+     "Someone on the internet tries to connect directly to Anhe Home’s order database. What happens under the rule table in this essay?"
+    ],
+    "options": [
+     [
+      "第 1 条放行，因为来源是互联网",
+      "Rule 1 allows it because it comes from the internet"
+     ],
+     [
+      "第 2 条放行，因为目的地是数据库",
+      "Rule 2 allows it because it is going to the database"
+     ],
+     [
+      "第 4 条拒绝，因为前三条都不相符",
+      "Rule 4 denies it because the first three do not match"
+     ]
+    ],
+    "answer": 2,
+    "why": [
+     "一条规则的来源和目的地都相符才算匹配。第 1 条的目的地是网店服务器，第 2 条的来源是网店服务器，都对不上，最后由第 4 条拒绝。",
+     "A rule matches only when both source and destination fit. Rule 1 covers traffic going to the web shop server, and rule 2 covers traffic coming from it. Neither fits, so rule 4 denies the attempt."
+    ]
+   },
+   {
+    "q": [
+     "网店服务器放在隔离区，主要好处是什么？",
+     "What is the main benefit of placing the web shop server in the DMZ?"
+    ],
+    "options": [
+     [
+      "服务器被攻破后，内部网络还有一道防火墙",
+      "If the server is breached, a firewall still guards the internal network"
+     ],
+     [
+      "服务器会对外隐藏，攻击者找不到它的地址",
+      "The server is hidden, so attackers cannot find its address"
+     ],
+     [
+      "服务器上保存的顾客资料会自动加密",
+      "Customer data stored on the server is encrypted automatically"
+     ]
+    ],
+    "answer": 0,
+    "why": [
+     "隔离区把对外的服务器与内部网络隔开，限制被攻破后的影响。网店必须让顾客找得到，所以地址不会隐藏。加密要另外设置，与放在哪个区无关。",
+     "A DMZ separates public-facing servers from the internal network and limits the damage of a breach. Customers have to find the shop, so its address is not hidden. Encryption is set up separately and does not depend on the zone."
+    ]
+   },
+   {
+    "q": [
+     "一台服务器同时提供网页和文件传送。数据包到达后，靠什么分给正确的服务？",
+     "One server offers both web pages and file transfer. When a packet arrives, what directs it to the right service?"
+    ],
+    "options": [
+     [
+      "IP 地址",
+      "The IP address"
+     ],
+     [
+      "端口",
+      "The port"
+     ],
+     [
+      "网址",
+      "The web address"
+     ]
+    ],
+    "answer": 1,
+    "why": [
+     "两种服务在同一台服务器上，IP 地址相同，要靠端口区分。网址在查询 DNS 时已经翻译成 IP 地址。",
+     "Both services sit on the same server and share an IP address, so the port tells them apart. The web address was already translated into an IP address during the DNS lookup."
+    ]
+   }
+  ]
+ },
+ "N6": {
+  "titleZh": "系统怎样开发和上线",
+  "titleEn": "How Systems Are Built and Released",
+  "content": "### 程序从哪里来\n安禾家居是一家虚构的香港家居零售公司，有 12 家门店和一个网店。市场部想在网店推出优惠：订单满 500 元，减 50 元。要让网店照这条规则收费，得有人把它写进程序。\n\n**源代码**（Source code）是开发人员用编程语言写成的文字，人可以阅读和修改。例如其中一行的意思是：订单金额大于或等于 500，就减 50。上线前，工具把源代码和它用到的组件整理成可以运行的版本，这一步叫**构建**（Build）。\n\n网店程序有几万行，由几个人一起修改。**版本控制**（Version control）工具替他们保管代码，记录谁在何时改了哪一行，也能找回任何旧版本。开发人员先在自己的**分支**（Branch）上修改，等于在副本上动笔。同事复核后，改动才并入主版本。\n\n### 三个环境，三种用途\n**环境**（Environment）是一套可以运行程序的服务器、数据库和设置。同一个网店程序通常有三套环境。\n\n| 环境 | 用来做什么 | 谁放入新程序 | 里面的数据 |\n|---|---|---|---|\n| **开发环境** | 编写和试运行 | 开发人员 | 虚构数据 |\n| **测试环境** | 检查功能是否正确 | 测试团队或自动流程 | 虚构数据，或隐去真实身份的数据 |\n| **生产环境** | 处理真实顾客的订单 | 独立的发布人员或受控的自动流程 | 真实数据 |\n\n分开有两个理由。测试时要故意输入错误数据，若在生产环境做，会弄乱真实订单。另外，写程序的人若能独自把代码放进生产环境，就可以悄悄给自己的账户加一项折扣，很可能没有人发现。把写代码和放上线交给不同的人，叫**职责分离**（Segregation of Duties, SoD）。\n\n### 优惠规则怎样一步步上线\n1. **申请和批准立项**。市场部填写变更申请，写明规则、日期和理由。IT 部门评估影响，发现发票程序也要跟着改。业务负责人同意后才动工。\n2. **编写和复核**。开发人员在分支上写好代码，另一名开发人员读过并同意合并。\n3. **测试**。先单独测试减价计算，这叫单元测试。再测试下单、付款、库存和发票能否连起来正确运行，这叫集成测试。\n4. **用户验收**。市场部按真实情景试用，确认结果符合原来的要求。这叫**用户验收测试**（UAT），不能由 IT 部门代替。\n5. **批准上线**。业务负责人看过测试结果，确认退回方案已经准备好，才同意上线。\n6. **发布**（Release）。发布人员在星期二清晨顾客最少时，把测试通过的同一个版本装进生产环境，再核对首批订单的金额。\n\n测试要特别留意边界。团队试了三个金额：499 元不减，500 元应减到 450 元，501 元应减到 451 元。结果 500 元的订单没有减价，因为开发人员把“大于或等于”写成了“大于”。改好以后，除了重测 500 元，还要重跑以前通过的测试，例如运费和退货。这叫**回归测试**（Regression testing），用来确认修改没有弄坏别的功能。\n\n### 上线后出错怎样退回\n优惠上线两小时后，客服发现使用礼品卡付款的订单被减了两次。团队按事先写好的步骤**回退**（Rollback），把生产环境换回上一个版本。发布前就要写明谁有权决定退回、怎样操作、要多久，并且演练过。出事时才想办法，网店会错得更久。\n\n换回旧程序，只能让以后的订单恢复正常。这两小时内已经算错的订单仍在数据库里，要另外找出来更正。\n\n有时漏洞正被人利用，等不及走完全部步骤，可以走**紧急变更**。它仍要由指定的人批准并留下日志，事后尽快补齐测试和记录。\n\n### 敏捷与自动化流水线\n传统的**瀑布式**开发做完一个阶段才进入下一个，适合需求稳定的系统。**敏捷**（Agile）把工作切成一至四周的短周期，每次交付一小部分，让用户早点看到成果并提出意见。\n\n**DevOps** 让开发和运维人员一起负责系统，并用自动化**流水线**（Pipeline）代替手工步骤。代码一提交，流水线就自动构建、测试和扫描漏洞。任何一步不合格便停下，全部通过并经他人批准后才部署。这样的团队一天可以上线几次。\n\n控制要求没有减少，证据的样子变了。以前看签字表格，现在看流水线留下的复核、测试和批准记录。能修改流水线设置的人可以关掉这些检查，所以审计师要先查清谁有这项权限。\n\n> 要找出未经批准的改动，应从生产环境的实际改动开始，逐项找批准记录。只从变更申请单抽样，没有申请的改动永远不会出现在样本里。",
+  "contentEn": "### Where programs come from\nAnhe Home is a fictional Hong Kong home goods retailer with 12 shops and an online shop. Marketing wants a promotion in the online shop that takes HK$50 off orders of HK$500 or more. For the shop to charge that way, someone has to write the rule into the program.\n\n**Source code** is text that developers write in a programming language, and people can read and change it. One line might mean: if the order amount is 500 or more, subtract 50. Before release, a tool turns the source code and the components it uses into a version that can run. This step is called a **build**.\n\nThe shop’s program runs to tens of thousands of lines, and several people change it. A **version control** tool keeps the code for them, records who changed which line and when, and can bring back any earlier version. Developers first work on a **branch**, which is like marking up a copy. The change joins the main version only after a colleague has reviewed it.\n\n### Three environments for three purposes\nAn **environment** is a set of servers, databases and settings in which a program can run. The same shop program usually has three of them.\n\n| Environment | What it is for | Who puts new programs in | Data inside |\n|---|---|---|---|\n| **Development** | Writing and trying out code | Developers | Made-up data |\n| **Test** | Checking that functions work | Test team or an automated process | Made-up data, or data with real identities hidden |\n| **Production** | Handling real customers’ orders | Independent release staff or a controlled automated process | Real data |\n\nThere are two reasons to keep them apart. Testing means entering wrong data on purpose, and doing that in production would corrupt real orders. Also, a developer who can put code into production alone could quietly add a discount to a personal account without anyone noticing. Giving the writing and the release of code to different people is called **segregation of duties (SoD)**.\n\n### How the promotion goes live, step by step\n1. **Request and approval to start.** Marketing files a change request with the rule, the date and the reason. IT assesses the impact and finds that the invoice program has to change as well. Work begins once the business owner agrees.\n2. **Write and review.** A developer writes the code on a branch, and another developer reads it and agrees to merge it.\n3. **Test.** The discount calculation is tested by itself first, which is unit testing. Then ordering, payment, inventory and invoicing are tested together, which is integration testing.\n4. **User acceptance.** Marketing tries it out in realistic situations and confirms that the result meets the original request. This is **user acceptance testing (UAT)**, and IT cannot do it on the users’ behalf.\n5. **Approval to go live.** The business owner reviews the test results, confirms that a plan for backing out is ready and agrees to the release.\n6. **Release.** Early on Tuesday, when customers are fewest, release staff install the very version that passed testing in production. They then check the amounts on the first orders.\n\nBoundaries deserve special attention in testing. The team tried three amounts. HK$499 should get no discount, HK$500 should drop to HK$450 and HK$501 should drop to HK$451. The HK$500 order got no discount because the developer had written “greater than” instead of “greater than or equal to.” After the fix, the team retests HK$500 and also reruns tests that passed before, such as shipping fees and returns. This is **regression testing**, and it confirms that the change has not broken anything else.\n\n### Backing out when a release goes wrong\nTwo hours after release, customer service notices that orders paid with gift cards received the discount twice. The team follows steps written in advance and carries out a **rollback**, which returns production to the previous version. Before any release, the plan should state who can decide to roll back, how it is done and how long it takes, and it should have been rehearsed. Working it out during the failure only keeps the shop wrong for longer.\n\nGoing back to the old program only makes future orders right. The orders miscalculated during those two hours are still in the database and have to be found and corrected separately.\n\nSometimes a flaw is already being exploited and there is no time for every step. An **emergency change** is then allowed. It still needs approval from a designated person and a log, and the missing tests and records must be completed soon afterward.\n\n### Agile and the automated pipeline\nTraditional **waterfall** development finishes one phase before starting the next and suits systems with stable requirements. **Agile** divides work into short cycles of one to four weeks and delivers a small part each time, so users see results early and can comment.\n\n**DevOps** has development and operations staff share responsibility for a system and replaces manual steps with an automated **pipeline**. As soon as code is submitted, the pipeline builds it, tests it and scans it for vulnerabilities. It stops if any step fails and deploys only when everything has passed and someone else has approved. Such a team can release several times a day.\n\nThe control requirements are the same, but the evidence looks different. Auditors used to look at signed forms. Now they look at the review, test and approval records the pipeline keeps. Anyone who can change the pipeline’s settings can switch these checks off, so the auditor first finds out who has that access.\n\n> To find unapproved changes, start from what actually changed in production and look for the approval of each item. If the sample is drawn only from change requests, a change that was never requested can never appear in it.",
+  "check": [
+   {
+    "q": [
+     "修好“500 元没有减价”的错误后，测试团队还应做什么？",
+     "After the HK$500 error has been fixed, what else should the test team do?"
+    ],
+    "options": [
+     [
+      "只重测 500 元的订单，通过后直接发布",
+      "Retest only the HK$500 order and release once it passes"
+     ],
+     [
+      "请开发人员书面确认其他功能没有改动",
+      "Ask the developer to confirm in writing that nothing else changed"
+     ],
+     [
+      "重测 500 元，并重跑以前通过的测试",
+      "Retest HK$500 and rerun the tests that passed before"
+     ]
+    ],
+    "answer": 2,
+    "why": [
+     "改动一处可能弄坏别处，所以要做回归测试。只测修好的地方会漏掉连带影响，开发人员的确认也不能代替测试结果。",
+     "Changing one part can break another, which is why regression testing is needed. Testing only the fix misses side effects, and a developer’s confirmation is no substitute for test results."
+    ]
+   },
+   {
+    "q": [
+     "开发人员不应能独自把代码放进生产环境，主要原因是什么？",
+     "What is the main reason developers should not be able to put code into production on their own?"
+    ],
+    "options": [
+     [
+      "未经批准或有意加入的代码可能无人发现",
+      "Unapproved or malicious code could go unnoticed"
+     ],
+     [
+      "开发人员通常不熟悉生产环境的服务器",
+      "Developers usually do not know the production servers well"
+     ],
+     [
+      "由其他人上线可以缩短发布需要的时间",
+      "Having someone else release the code makes it faster"
+     ]
+    ],
+    "answer": 0,
+    "why": [
+     "职责分离让每次改动至少经过另一个人。开发人员可能很熟悉服务器，多一个人参与通常也不会更快，这两点都不是分工的目的。",
+     "Segregation of duties makes sure at least one other person sees every change. Developers may know the servers very well, and involving another person rarely saves time, so neither explains the separation."
+    ]
+   },
+   {
+    "q": [
+     "网店已退回旧版程序，新订单恢复正常。接下来最需要处理什么？",
+     "The shop has rolled back to the old program and new orders are correct. What most needs attention next?"
+    ],
+    "options": [
+     [
+      "删除出错版本的源代码和记录",
+      "Delete the source code and records of the faulty version"
+     ],
+     [
+      "找出并更正出错期间的订单",
+      "Find and correct the orders placed during the failure"
+     ],
+     [
+      "立即重新发布原来的优惠版本",
+      "Release the same promotion version again right away"
+     ]
+    ],
+    "answer": 1,
+    "why": [
+     "回退只换掉程序，不会更正已经保存的数据。出错版本的记录要留着查原因。原因没有查清就重新发布，错误会再次出现。",
+     "A rollback replaces the program but does not correct data already saved. Records of the faulty version are needed to find the cause. Releasing it again before the cause is known would repeat the error."
+    ]
+   },
+   {
+    "q": [
+     "一个团队用流水线上线，没有纸质签字表格。审计师首先应做什么？",
+     "A team releases through a pipeline and has no signed paper forms. What should the auditor do first?"
+    ],
+    "options": [
+     [
+      "查看流水线中的复核、测试和批准记录",
+      "Look at the review, test and approval records in the pipeline"
+     ],
+     [
+      "在报告中写明该团队没有变更控制",
+      "Report that the team has no change control"
+     ],
+     [
+      "建议团队恢复使用纸质签字表格",
+      "Recommend that the team go back to signed paper forms"
+     ]
+    ],
+    "answer": 0,
+    "why": [
+     "控制可以由系统执行，并在系统里留下证据，所以先看记录。没有表格不等于没有控制。恢复纸质表格会拖慢团队，也不一定更可靠。",
+     "Controls can be carried out by a system that keeps its own evidence, so look at the records first. Missing forms do not prove missing controls. Going back to paper would slow the team and might not be any more reliable."
+    ]
+   }
+  ]
+ },
+ "N7": {
+  "titleZh": "加密、哈希与数字签名",
+  "titleEn": "Encryption, Hashing and Digital Signatures",
+  "content": "### 一份付款文件的四个担心\n安禾家居是一家虚构的香港家居零售公司，有 12 家门店和一个网店。每月月底，财务部把一份付款文件发给银行，请银行付款给 86 家供应商。文件要经过互联网，财务经理有四个担心。\n\n- **保密性**（Confidentiality）：外人会不会看到供应商的账号和金额。\n- **完整性**（Integrity）：途中有没有人把 5,000 元改成 50,000 元。\n- **真实性**（Authenticity）：文件是不是真的来自安禾家居。\n- **不可否认**（Nonrepudiation）：发出以后，公司能不能否认自己发过。\n\n加密主要解决第一个担心，其余三个要靠哈希和数字签名。\n\n### 加密：用密钥锁住内容\n**加密**（Encryption）把看得懂的明文变成看不懂的密文。**密钥**（Key）是一长串由计算机随机产生的数字，有正确的密钥才能还原内容。加密算法可以公开，要保密的是密钥。加密有两种。\n\n**对称加密**（Symmetric encryption）加锁和开锁用同一把密钥，常见的算法是 AES。它很快，适合大文件。难处在于双方要先有同一把密钥，而密钥本身不能随文件明着寄出。\n\n**非对称加密**（Asymmetric encryption）使用一对密钥。**公钥**可以发给任何人，**私钥**只由持有者保管。用银行的公钥加密的内容，只有银行的私钥能解开。它省去了事先交换秘密的麻烦，但速度慢，所以多用来保护另一把密钥，很少直接加密大文件。\n\n### 哈希、签名与证书\n**哈希**（Hash）用公开的算法，把任意长度的内容算成固定长度的一串字符，好比文件的指纹。以 SHA-256 为例，“PAY 5000”的结果以 f69b66f1 开头，“PAY 50000”的结果以 6f4ce2ce 开头。只多一个 0，结果就完全不同。从结果也不能直接算回原文。\n\n收到文件后重新计算一次，与原来的哈希值比较，就知道内容有没有变。但是哈希不用密钥，谁都可以计算。攻击者若把文件和旁边的哈希值一起换掉，两者仍然相符。要防这种手法，就需要签名。\n\n**数字签名**（Digital signature）是用私钥对文件的哈希值算出的一段数据。对方用签名者的公钥验证。验证通过说明两件事：文件没有改动，签名用的是与这把公钥配对的私钥。私钥若一直由公司控制，公司就很难否认发过文件。签名不会隐藏内容，要保密仍须加密。\n\n银行还要确认手上的公钥真的属于安禾家居。**数字证书**（Digital certificate）就是为此而设。它写明持有者名称和公钥，由双方信任的**证书颁发机构**（CA）核实后签名。证书可以公开，里面没有私钥。\n\n| 工具 | 用谁的密钥 | 能做到 | 做不到 |\n|---|---|---|---|\n| **对称加密** | 双方共用一把 | 保密，速度快 | 向第三方证明是哪一方发出 |\n| **非对称加密** | 接收方的公钥加锁，私钥开锁 | 不必事先交换秘密 | 证明是谁发出，因为人人都有公钥 |\n| **哈希** | 不用密钥 | 发现内容改动 | 隐藏内容，证明来源 |\n| **数字签名** | 发送方的私钥签名，公钥验证 | 发现改动，证明来源 | 隐藏内容 |\n\n### 付款文件怎样安全送到银行\n1. 财务系统计算付款文件的哈希值，用安禾家居的私钥签名。\n2. 系统随机产生一把对称密钥，用它加密文件和签名。\n3. 系统用银行的公钥加密这把对称密钥，与密文一起发出。\n4. 银行用自己的私钥取回对称密钥，再解开文件和签名。\n5. 银行重新计算哈希值，用安禾家居的公钥验证签名，通过后才处理付款。\n\n顾客用 HTTPS 打开网店，也是几种工具合用。证书证明服务器的身份，非对称算法用来商定密钥，对称加密传送内容。\n\n### 密钥管理决定这一切是否可靠\n假设开发人员为了方便，把签名用的私钥写进程序的源代码。所有能打开代码库的人都拿到了它，都可以冒充公司签发付款文件。算法没有被攻破，保护已经失效。\n\n重要的私钥应放在**硬件安全模块**（HSM）等专用设备里，签名在设备内完成，密钥不以明文离开。谁能使用、谁能更换，要分别授权并留下记录。解密用的密钥要有受保护的备份，丢了密钥，加密的数据就再也打不开。怀疑泄露时，要马上停用旧密钥，请 CA 撤销证书，再换上新的一对。\n\n> 签名验证通过，只能证明用过这把私钥。若三个人共用存放私钥的电脑，就说不清是谁签的。签名也不检查内容对不对，写错的收款账号同样可以签得很完整。",
+  "contentEn": "### Four worries about one payment file\nAnhe Home is a fictional Hong Kong home goods retailer with 12 shops and an online shop. At the end of each month, finance sends the bank a payment file asking it to pay 86 suppliers. The file crosses the internet, and the finance manager has four worries.\n\n- **Confidentiality**: whether outsiders can see supplier account numbers and amounts.\n- **Integrity**: whether someone changes HK$5,000 to HK$50,000 on the way.\n- **Authenticity**: whether the file really comes from Anhe Home.\n- **Nonrepudiation**: whether the company could later deny having sent it.\n\nEncryption mainly takes care of the first worry. The other three call for hashing and digital signatures.\n\n### Encryption locks content with a key\n**Encryption** turns readable plaintext into unreadable ciphertext. A **key** is a long string of digits that a computer generates at random, and the content can be recovered only with the right one. The encryption algorithm can be public. The key is what must stay secret. There are two kinds of encryption.\n\n**Symmetric encryption** locks and unlocks with the same key. AES is the common algorithm. It is fast and suits large files. The difficulty is that both sides need the same key beforehand, and the key cannot simply be sent in the open along with the file.\n\n**Asymmetric encryption** uses a pair of keys. The **public key** can go to anyone, and the **private key** stays with its holder. Content encrypted with the bank’s public key can be opened only with the bank’s private key. No secret has to be exchanged in advance. It is slow, however, so it is mostly used to protect another key and rarely to encrypt a large file directly.\n\n### Hashes, signatures and certificates\nA **hash** uses a public algorithm to turn content of any length into a string of fixed length, much like a fingerprint. With SHA-256, for example, the result for PAY 5000 begins with f69b66f1, and the result for PAY 50000 begins with 6f4ce2ce. One extra zero changes it completely. The result cannot be turned back into the original.\n\nRecalculating the hash on receipt and comparing it with the original shows whether the content has changed. But a hash uses no key, so anyone can calculate one. If an attacker replaces both the file and the hash sent with it, the two will still match. Stopping that takes a signature.\n\nA **digital signature** is a piece of data calculated from the file’s hash with a private key. The other side checks it with the signer’s public key. A successful check shows two things: the file has not changed, and the signature was made with the private key that pairs with this public key. If the company has kept sole control of that key, it can hardly deny sending the file. A signature does not hide the content. Secrecy still requires encryption.\n\nThe bank also has to be sure that the public key it holds really belongs to Anhe Home. That is the purpose of a **digital certificate**. It states the holder’s name and public key and is signed by a **certificate authority (CA)** that both sides trust, once the identity has been checked. A certificate can be public because it does not contain the private key.\n\n| Tool | Whose key is used | What it does | What it does not do |\n|---|---|---|---|\n| **Symmetric encryption** | One key shared by both sides | Keeps content secret, quickly | Prove to a third party which side sent it |\n| **Asymmetric encryption** | Recipient’s public key locks, private key unlocks | Avoids exchanging a secret in advance | Prove who sent it, because anyone can have the public key |\n| **Hash** | None | Reveals changes to content | Hide content or prove its source |\n| **Digital signature** | Sender’s private key signs, public key verifies | Reveals changes and proves the source | Hide content |\n\n### How the payment file reaches the bank safely\n1. The finance system calculates the hash of the payment file and signs it with Anhe Home’s private key.\n2. The system generates a random symmetric key and uses it to encrypt the file and the signature.\n3. The system encrypts that symmetric key with the bank’s public key and sends it with the ciphertext.\n4. The bank recovers the symmetric key with its own private key and then opens the file and the signature.\n5. The bank recalculates the hash, verifies the signature with Anhe Home’s public key and processes the payments only if the check passes.\n\nOpening the online shop over HTTPS combines the same kinds of tools. A certificate proves the server’s identity, asymmetric algorithms are used to agree on a key, and symmetric encryption carries the content.\n\n### Key management decides whether any of this works\nSuppose a developer writes the signing key into the program’s source code for convenience. Everyone who can open the code repository now has it and can sign payment files as the company. No algorithm has been broken, yet the protection is gone.\n\nImportant private keys belong in a dedicated device such as a **hardware security module (HSM)**. Signing happens inside the device, and the key never leaves it in readable form. Permission to use a key and permission to replace it should be granted separately and recorded. Decryption keys need a protected backup, because encrypted data can never be opened again once the key is lost. If a leak is suspected, stop using the old key at once, have the CA revoke the certificate and switch to a new pair.\n\n> A valid signature proves only that this private key was used. If three people share the computer that holds it, nobody can say who signed. Nor does a signature check whether the content is right. A file with the wrong payee account can carry a perfectly valid signature.",
+  "check": [
+   {
+    "q": [
+     "财务部要发一份只有银行能读的文件，并用非对称加密保护文件的密钥。应使用哪一把密钥？",
+     "Finance needs to send a file that only the bank can read and uses asymmetric encryption to protect the file’s key. Which key should it use?"
+    ],
+    "options": [
+     [
+      "安禾家居的私钥",
+      "Anhe Home’s private key"
+     ],
+     [
+      "银行的公钥",
+      "The bank’s public key"
+     ],
+     [
+      "安禾家居的公钥",
+      "Anhe Home’s public key"
+     ]
+    ],
+    "answer": 1,
+    "why": [
+     "用银行的公钥加密后，只有持有对应私钥的银行能解开。安禾家居的私钥用来签名，它的公钥供别人验证签名，或加密发给安禾家居的内容。",
+     "What is encrypted with the bank’s public key can be opened only by the bank, which holds the matching private key. Anhe Home’s private key is for signing. Its public key lets others verify signatures or encrypt content meant for Anhe Home."
+    ]
+   },
+   {
+    "q": [
+     "攻击者同时替换了付款文件和随附的哈希值，银行比较后仍然相符。为什么发现不了？",
+     "An attacker replaces both the payment file and the hash sent with it, and the bank’s comparison still matches. Why is the change missed?"
+    ],
+    "options": [
+     [
+      "哈希值太短，不同文件的结果经常相同",
+      "Hashes are short, so different files often give the same result"
+     ],
+     [
+      "哈希只能用来检查已经加密的文件",
+      "A hash can check only files that have been encrypted"
+     ],
+     [
+      "哈希不用密钥，攻击者可以重新计算",
+      "A hash uses no key, so the attacker can recalculate it"
+     ]
+    ],
+    "answer": 2,
+    "why": [
+     "任何人都能替新文件算出正确的哈希值。用安禾家居的私钥签名，攻击者没有私钥，就造不出能通过验证的签名。",
+     "Anyone can calculate a correct hash for the new file. If the file is signed with Anhe Home’s private key, an attacker without that key cannot produce a signature that passes verification."
+    ]
+   },
+   {
+    "q": [
+     "银行验证签名成功。能够得出哪一个结论？",
+     "The bank verifies the signature successfully. Which conclusion does this support?"
+    ],
+    "options": [
+     [
+      "文件没有改动，签名用的是安禾家居的私钥",
+      "The file is unchanged and was signed with Anhe Home’s private key"
+     ],
+     [
+      "文件在传送途中没有被任何人读过",
+      "Nobody read the file while it was in transit"
+     ],
+     [
+      "文件中的收款账号和付款金额都正确",
+      "The payee accounts and payment amounts in the file are correct"
+     ]
+    ],
+    "answer": 0,
+    "why": [
+     "签名证明内容完整和所用的私钥。有没有人读过，取决于有没有加密。账号和金额对不对，要靠付款前的核对和批准。",
+     "A signature proves that the content is intact and which key signed it. Whether anyone read the file depends on encryption. Whether accounts and amounts are right depends on review and approval before payment."
+    ]
+   },
+   {
+    "q": [
+     "审计师发现签名私钥写在源代码里，几十人可以读到。公司最应先做什么？",
+     "An auditor finds the signing key in source code that dozens of people can read. What should the company do first?"
+    ],
+    "options": [
+     [
+      "停用这把私钥，换上新的一对",
+      "Stop using the key and replace it with a new pair"
+     ],
+     [
+      "从源代码的最新版本中删去私钥",
+      "Remove the key from the latest version of the code"
+     ],
+     [
+      "改用更长的密钥签发以后的文件",
+      "Switch to a longer key for signing future files"
+     ]
+    ],
+    "answer": 0,
+    "why": [
+     "私钥可能已经被人复制，只能当作泄露处理。只删去最新版本，旧版本里仍找得到。换成更长的密钥，若仍写在源代码里，也会同样泄露。",
+     "The key may already have been copied, so it has to be treated as leaked. Deleting it from the latest version leaves it in the history. A longer key would leak the same way if it were still stored in source code."
+    ]
+   }
+  ]
+ },
+ "N8": {
+  "titleZh": "数据库与接口",
+  "titleEn": "Databases and Interfaces",
+  "content": "### 订单存放在表里\n安禾家居是一家虚构的香港家居零售公司，有 12 家门店和一个网店。网店的顾客、商品和订单都存放在**数据库**（Database）里。管理数据库的软件叫**数据库管理系统**（DBMS），网店程序要通过它读写数据。\n\n最常见的数据库把数据放进表里，样子像电子表格。每一行是一条记录，每一列是一个字段。\n\n| 表 | 一行代表什么 | 主键 | 其他字段 |\n|---|---|---|---|\n| 顾客表 | 一位顾客 | 顾客编号 C208 | 姓名、送货地址 |\n| 商品表 | 一种商品 | 商品编号 35 | 名称“台灯”、售价、库存 |\n| 订单表 | 一张订单 | 订单编号 D7001 | 顾客编号 C208、商品编号 35、数量、付款状态 |\n\n**主键**（Primary key）让每一行都有唯一的编号。订单表里的顾客编号指向顾客表，这种指向别的表的字段叫**外键**（Foreign key）。地址只在顾客表里存一次，顾客搬家时改一处就够。数据库还可以拒绝指向不存在顾客的订单。\n\n### SQL、事务和管理员\n**SQL** 是查询和修改数据库的语言。一条语句可以列出全年所有没有付款却已送货的订单，审计师因此能检查全部数据，不必只抽几张。一条语句同样可以改掉几万行，所以能直接执行 SQL 的人要很少。\n\n顾客付款后，系统要做三件事：把订单改为已付款，库存减 1，生成送货单。三件事合成一个**事务**（Transaction），全部成功才**提交**。中途断电，数据库就**回滚**，恢复到开始之前，不会留下减了库存却没有送货单的订单。发布失败时换回旧版程序叫回退，退的是程序。这里的回滚撤销没有做完的数据修改，两者不要混淆。\n\n**数据库管理员**（DBA）负责安装、调整和恢复数据库，权限很大。网店规定退款要主管批准，管理员却可以直接修改退款表，绕过这项规定。因此每名管理员要用自己的账户，操作日志存到本人改不了的地方，再由其他人审阅。\n\n### 数据怎样在系统之间流动\n网店、收银、库存和财务是四个不同的系统。数据从一个传到另一个的通道叫**接口**（Interface）。安禾家居用了两种做法。\n\n- **实时**（Real time）：顾客按下购买键时，网店立即问库存系统“35 号商品还有没有货”，马上得到回答。它用的是**应用程序接口**（API），即一套约定好的请求和回答格式，让一个程序向另一个程序索取数据或服务。\n- **批处理**（Batch）：每晚 23:00，12 家门店的收银系统各生成一个销售文件，由财务系统一次导入。\n\n实时接口让两边随时一致，但要求双方同时在线。批处理适合大量数据，下一次运行前，财务看到的仍是旧数字，一个文件出错会影响整晚的结果。\n\n### 怎样证明一笔也没有少\n**对账**（Reconciliation）是把来源和目的地的数字放在一起比较，查明并处理差异。某天晚上的过程如下。\n\n1. 每个门店文件的末尾写明笔数和金额合计。12 个文件共 3,480 笔、1,265,400 元。\n2. 财务系统导入后自己重新计算，得出 3,455 笔、1,256,300 元。\n3. 两边相差 25 笔、9,100 元。操作员按门店分开比较，发现差异全部来自屯门店。\n4. 这 25 笔因商品编号没有登记而被拒绝，存放在**暂记文件**（Suspense file）里等待处理。\n5. 商品资料的负责人补登编号，再把这 25 笔重新提交，经过同样的校验。\n6. 再次对账，两边都是 3,480 笔、1,265,400 元。系统记下由谁处理、何时完成。\n\n笔数和金额相同，仍可能有一笔销售记到了错误的商品上。把所有商品编号相加，得到的数字没有业务含义，但编号一变，合计通常也会变。这叫**哈希合计**（Hash total），与加密用的哈希算法是两回事。\n\n### 备份与恢复\n数据库实时复制到另一个机房，可以应付机房停电。管理员若误删订单，另一边也会马上删掉。所以还要有**备份**（Backup），即另外保存的历史副本。安禾家居每天 02:00 备份整个数据库，其余时间每 15 分钟备份一次**事务日志**，也就是数据库按次序记下的每次修改。\n\n上午 10:05 有人误删了订单。团队先把凌晨的备份恢复到另一台服务器，依次重做日志中的修改，停在 10:04，再把被删的订单补回生产数据库。这样做不影响 10:05 以后的新订单。最后把补回的订单与银行和物流公司的记录对账，确认没有遗漏或重复。\n\n> 备份里有全部顾客资料，要像数据库一样加密和限制访问。作业显示成功，只说明文件已经写出。定期恢复一次并核对内容，才能证明备份可用。",
+  "contentEn": "### Orders are kept in tables\nAnhe Home is a fictional Hong Kong home goods retailer with 12 shops and an online shop. The online shop keeps its customers, products and orders in a **database**. The software that manages the database is the **database management system (DBMS)**, and the shop’s program reads and writes data through it.\n\nThe most common kind of database stores data in tables that look like spreadsheets. Each row is a record, and each column is a field.\n\n| Table | What one row stands for | Primary key | Other fields |\n|---|---|---|---|\n| Customers | One customer | Customer number C208 | Name, delivery address |\n| Products | One product | Product number 35 | Name (table lamp), price, stock on hand |\n| Orders | One order | Order number D7001 | Customer number C208, product number 35, quantity, payment status |\n\nA **primary key** gives every row a unique identifier. The customer number in the orders table points to the customers table, and a field that points to another table is a **foreign key**. The address is stored only once, in the customers table, so one update is enough when a customer moves. The database can also reject an order that points to a customer who does not exist.\n\n### SQL, transactions and administrators\n**SQL** is the language used to query and change a database. One statement can list every order in the year that was delivered but never paid for, so an auditor can check all the data and not just a few orders. One statement can also change tens of thousands of rows, which is why very few people should be able to run SQL directly.\n\nWhen a customer pays, the system does three things: it marks the order as paid, reduces stock by 1 and creates a delivery note. The three form one **transaction**, which is **committed** only if all of them succeed. If the power fails partway through, the database **rolls back** to where it started, so no order is left with stock deducted but no delivery note. The same word is used for backing out a failed release, but that restores an old program. Here it undoes a data change that was never finished.\n\nA **database administrator (DBA)** installs, tunes and recovers the database and has very broad access. The shop requires a supervisor to approve refunds, but an administrator could change the refunds table directly and bypass that rule. Each administrator therefore needs a personal account, with activity logs kept where that administrator cannot alter them and reviewed by someone else.\n\n### How data moves between systems\nThe online shop, the registers, inventory and finance are four separate systems. A channel that carries data from one to another is an **interface**. Anhe Home uses two approaches.\n\n- **Real time**: When a customer clicks Buy, the shop asks the inventory system whether product 35 is in stock and gets an answer at once. It uses an **application programming interface (API)**, an agreed format of requests and replies that lets one program obtain data or services from another.\n- **Batch**: At 23:00 each night, the register system in each of the 12 shops produces a sales file, and the finance system imports them all in one run.\n\nA real-time interface keeps both sides in step, but both have to be online. Batch suits large volumes. Until the next run, however, finance sees old figures, and one bad file affects the whole night’s results.\n\n### How to prove that nothing is missing\n**Reconciliation** means comparing the figures at the source and the destination, then explaining and resolving any differences. Here is how it went one night.\n\n1. Each shop file ends with its record count and total amount. The 12 files hold 3,480 records worth HK$1,265,400.\n2. After the import, the finance system does its own count and arrives at 3,455 records worth HK$1,256,300.\n3. The two sides differ by 25 records and HK$9,100. The operator compares them shop by shop and finds that the entire difference comes from Tuen Mun.\n4. The 25 records were rejected because their product number had not been registered. They are waiting in a **suspense file**.\n5. The owner of the product data registers the number, and the 25 records are resubmitted and pass through the same checks.\n6. A second reconciliation shows 3,480 records and HK$1,265,400 on both sides. The system records who handled the matter and when it was finished.\n\nEven when counts and amounts agree, a sale may have been recorded against the wrong product. Adding up all the product numbers gives a figure with no business meaning, but if a number changes, the total usually changes too. This is a **hash total**. It is not the same thing as the hash algorithms used in cryptography.\n\n### Backup and recovery\nCopying the database in real time to another data center covers a power failure at the first one. If an administrator deletes orders by mistake, however, the other side deletes them immediately too. That is why **backups**, separately stored copies from earlier points in time, are also needed. Anhe Home backs up the whole database at 02:00 each day. Every 15 minutes after that, it backs up the **transaction log**, the database’s running record of every change.\n\nAt 10:05 one morning, someone deletes orders by mistake. The team restores the early morning backup to a separate server, reapplies the changes in the log in order, stops at 10:04 and copies the deleted orders back into production. Orders placed after 10:05 are not affected. Finally, the team reconciles the recovered orders with the bank’s and the courier’s records to confirm that nothing is missing or duplicated.\n\n> A backup holds all the customer data, so it needs the same encryption and access limits as the database. A job marked successful shows only that a file was written. Restoring it from time to time and checking the content is what proves the backup works.",
+  "check": [
+   {
+    "q": [
+     "顾客付款时系统突然断电。重启后，订单仍是未付款，库存却已减少。哪一项机制没有起作用？",
+     "The system loses power while a customer is paying. After the restart, the order is still unpaid but stock has been reduced. Which mechanism failed?"
+    ],
+    "options": [
+     [
+      "主键让每张订单有唯一编号",
+      "A primary key gives each order a unique number"
+     ],
+     [
+      "事务要么全部完成，要么全部撤销",
+      "A transaction is completed in full or undone in full"
+     ],
+     [
+      "备份保存了较早时间的副本",
+      "A backup keeps a copy from an earlier time"
+     ]
+    ],
+    "answer": 1,
+    "why": [
+     "改付款状态和减库存应属于同一个事务，中途失败就要一起撤销。主键只防止编号重复。备份可以找回旧数据，但不能保证一笔业务做完整。",
+     "Updating the payment status and reducing stock should belong to one transaction and be undone together on failure. A primary key only prevents duplicate numbers. A backup can bring back old data but does not make one piece of business complete."
+    ]
+   },
+   {
+    "q": [
+     "对账显示财务系统比门店少 25 笔。操作员首先应做什么？",
+     "Reconciliation shows 25 fewer records in finance than in the shops. What should the operator do first?"
+    ],
+    "options": [
+     [
+      "请 12 家门店把当晚的文件全部重发",
+      "Ask all 12 shops to resend that night’s files"
+     ],
+     [
+      "在财务系统补记一笔差额，让两边相符",
+      "Post one entry for the difference so both sides agree"
+     ],
+     [
+      "按门店分开比较，查明差异来自哪里",
+      "Compare shop by shop to find where the difference arose"
+     ]
+    ],
+    "answer": 2,
+    "why": [
+     "先找到来源，才知道应更正什么。全部重发可能让已经导入的销售重复入账。补一笔差额只让数字好看，25 笔明细仍然缺失。",
+     "The source has to be known before anything can be corrected. Resending everything could post sales twice that were already imported. One entry for the difference makes the numbers agree, but the 25 records are still missing."
+    ]
+   },
+   {
+    "q": [
+     "怎样最有效地控制数据库管理员直接修改退款表的风险？",
+     "What best controls the risk of a database administrator changing the refunds table directly?"
+    ],
+    "options": [
+     [
+      "把操作日志存到管理员改不了的地方，由他人审阅",
+      "Keep activity logs where the administrator cannot alter them and have others review them"
+     ],
+     [
+      "在网店程序里把退款批准由一人增加到两人",
+      "Raise the number of refund approvers in the shop program from one to two"
+     ],
+     [
+      "请管理员每月书面声明没有修改过退款数据",
+      "Have the administrator state in writing each month that no refund data was changed"
+     ]
+    ],
+    "answer": 0,
+    "why": [
+     "直接修改不经过网店程序，增加程序里的批准人没有用。管理员自己的声明不独立。独立保存并由他人审阅的日志，能发现直接修改。",
+     "Direct changes never pass through the shop program, so more approvers there will not help. The administrator’s own statement is not independent. Logs stored separately and reviewed by someone else can reveal direct changes."
+    ]
+   },
+   {
+    "q": [
+     "管理员误删了一批订单，而数据库一直实时复制到另一个机房。靠什么找回订单？",
+     "An administrator deletes a batch of orders by mistake. The database is copied in real time to another data center. What will bring the orders back?"
+    ],
+    "options": [
+     [
+      "凌晨的备份，加上误删之前的事务日志",
+      "The early morning backup plus the transaction log up to the deletion"
+     ],
+     [
+      "另一个机房里正在同步的数据库副本",
+      "The synchronized database copy in the other data center"
+     ],
+     [
+      "数据库的回滚功能，撤销已提交的删除",
+      "The database’s rollback function, which undoes the committed deletion"
+     ]
+    ],
+    "answer": 0,
+    "why": [
+     "备份加日志可以把数据恢复到误删之前。实时副本已经同样删除。回滚只能撤销还没有提交的事务，删除一旦提交就要靠备份找回。",
+     "A backup plus the log can bring the data back to the moment before the deletion. The real-time copy has already deleted the same orders. A rollback undoes only transactions that have not been committed, so a committed deletion has to be recovered from backup."
+    ]
+   }
+  ]
+ }
+}

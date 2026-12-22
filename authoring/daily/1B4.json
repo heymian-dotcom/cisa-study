@@ -1,0 +1,437 @@
+[
+ {
+  "o": "a",
+  "d": 1,
+  "l": 2,
+  "zh": "慈善机构的审计小组刚获准读取捐款数据库，打算把所有表格导出，再看看能发现什么规律。审计经理首先应要求小组做什么？",
+  "en": "The audit team at a charity has just been given read access to the donation database. It plans to export every table and see what patterns appear. What should the audit manager ask the team to do FIRST?",
+  "opts": [
+   [
+    "写明要查的风险和要回答的问题",
+    "State the risk and the question to be answered",
+    "有了明确的问题，才知道需要哪些字段和哪段时间。核对总账也很重要，但那是取得所需数据之后的事。",
+    "A clear question determines which fields and which period are needed. Reconciling to the ledger matters too, but it comes after the right data have been obtained."
+   ],
+   [
+    "把导出的金额与总账合计核对",
+    "Reconcile the exported amounts to the general ledger",
+    "核对总账用来证明数据完整，要在确定需要什么数据并取得之后才做。",
+    "This shows whether the data are complete. It is done once the team knows what data it needs and has obtained them."
+   ],
+   [
+    "对捐款人的姓名和账号做脱敏",
+    "Mask the names and account numbers of donors",
+    "脱敏能保护隐私，但更好的办法是不取用不到的字段，这要先知道问题是什么。",
+    "Masking protects privacy, but it is better not to extract unneeded fields at all, and that requires knowing the question."
+   ],
+   [
+    "选定能够处理整个库的分析软件",
+    "Select analytics software that can handle the whole database",
+    "工具要配合问题来选。问题未定就按整库的规模选软件，可能买大了也用不上。",
+    "The tool should fit the question. Choosing one for the size of the whole database before the question is set may waste money."
+   ]
+  ],
+  "refs": [
+   "ITAF1203"
+  ]
+ },
+ {
+  "o": "a",
+  "d": 1,
+  "l": 2,
+  "zh": "港口运营商的审计师想知道，有没有员工当天没到码头却领了加班费。把加班费记录与哪项数据关联，最能回答这个问题？",
+  "en": "An auditor at a port operator wants to know whether anyone was paid overtime for a day on which that person was not at the terminal. Linking the overtime payments to which data would BEST answer this?",
+  "opts": [
+   [
+    "员工出入闸口的刷卡记录",
+    "Gate badge records for employees",
+    "问题是人有没有到场，刷卡记录由闸口系统自动产生，最直接。获批的申请只说明主管同意加班，不证明员工来过。",
+    "The question is whether the person was there, and badge records produced by the gate system show this most directly. An approved request proves only that a supervisor agreed to the overtime."
+   ],
+   [
+    "主管已批准的加班申请记录",
+    "Overtime requests approved by supervisors",
+    "这能查出没有获批的加班费。主管可能批准了申请，员工却没有到场。",
+    "This would reveal overtime paid without approval. A supervisor may have approved a request even though the employee never came."
+   ],
+   [
+    "人事系统中的在职员工名单",
+    "The list of current employees in the HR system",
+    "与员工名单关联能找出付给离职者或虚构员工的款项，看不出某天有没有上班。",
+    "This would reveal payments to former or fictitious employees. It does not show whether someone was at work on a given day."
+   ],
+   [
+    "各部门加班费的预算和实际数",
+    "Budgeted and actual overtime for each department",
+    "预算比较能显示哪个部门超支，从而决定先查哪里，但落不到具体员工和日期。",
+    "A budget comparison shows which departments overspent and where to look first, but it says nothing about particular people and dates."
+   ]
+  ],
+  "refs": [
+   "ITAF1203",
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 1,
+  "zh": "保险公司的审计师收到全年赔付明细，先把笔数与系统汇总报告核对，再把金额合计与总账核对。这一步主要防范哪种情况？",
+  "en": "An insurer’s auditor receives the full-year file of claim payments. The auditor first agrees the record count to a system summary report and the total amount to the general ledger. What does this step PRIMARILY guard against?",
+  "opts": [
+   [
+    "文件漏掉了部分赔付记录",
+    "Some claim payments are missing from the file",
+    "笔数和合计对得上，才能说明文件包含全部赔付。之后再分析有没有未经批准或超出限额的赔付，结论才站得住。",
+    "Matching counts and totals indicate that the file contains every payment. Only then can tests for unapproved or excessive payments support a conclusion."
+   ],
+   [
+    "部分赔付没有经过授权批准",
+    "Some claim payments were made without approval",
+    "未经批准的赔付同样会计入笔数和总账，合计相符也看不出来，要查批准记录。",
+    "Unapproved payments are included in both the count and the ledger, so the totals would still agree. Approval records must be examined."
+   ],
+   [
+    "部分赔付超出了保单的限额",
+    "Some claim payments exceeded the policy limit",
+    "要发现超额赔付，需要把每笔金额与保单条款比较，合计数反映不了。",
+    "Finding excessive payments requires comparing each amount with the policy terms. Totals do not reveal them."
+   ],
+   [
+    "部分赔款付给了错误的账户",
+    "Some claim payments went to the wrong account",
+    "付错账户不影响总金额，要把收款账号与理赔申请上登记的账号比较。",
+    "A wrong account does not change the total. The payee account has to be compared with the one on the claim form."
+   ]
+  ],
+  "refs": [
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "b",
+  "d": 2,
+  "l": 3,
+  "zh": "航空公司的 IT 分析员交来退票款明细，并附上由同一查询语句产生的合计表，两者完全一致。要确认明细没有遗漏，审计师最应怎样做？",
+  "en": "An airline’s IT analyst provides a file of ticket refunds together with a summary produced by the same query. The two agree exactly. What should the auditor do to BEST confirm that nothing was left out of the file?",
+  "opts": [
+   [
+    "把明细合计与总账退票款科目核对",
+    "Compare the file total with the refund account in the general ledger",
+    "明细和合计表出自同一查询，若查询漏了一类退票，两者会一起漏。总账是另一条记录途径，才能暴露差额。",
+    "The file and the summary come from one query, so any refund type it omits is missing from both. The ledger is a separate record and would expose the gap."
+   ],
+   [
+    "从明细抽取退票并追查到原始凭证",
+    "Trace a selection of refunds in the file to source documents",
+    "从明细追到凭证，证明列出的退票真实而准确，却找不到没有列出的退票。",
+    "Tracing from the file to documents shows that the listed refunds are real and accurate. It cannot reveal refunds that are not listed."
+   ],
+   [
+    "用同一查询语句再产生一份明细",
+    "Run the same query again and compare the two files",
+    "重跑能说明结果可以重现，但同样的筛选条件会造成同样的遗漏。",
+    "Rerunning shows that the result can be reproduced, but the same filter would cause the same omission."
+   ],
+   [
+    "请分析员书面确认没有筛选数据",
+    "Ask the analyst to confirm in writing that no filter was applied",
+    "书面确认只是口头说明的记录，分析员也可能没有察觉查询中的条件。",
+    "A written confirmation is only a representation, and the analyst may be unaware of a condition in the query."
+   ]
+  ],
+  "refs": [
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 3,
+  "l": 1,
+  "zh": "市政府去年开出 8.6 万张停车罚单。审计师想找出由开单人员本人撤销的全部罚单，应采用哪种技术？",
+  "en": "A city council issued 86,000 parking tickets last year. An auditor wants to find every ticket that was canceled by the same officer who issued it. Which technique should be used?",
+  "opts": [
+   [
+    "通用审计软件",
+    "Generalized audit software",
+    "要查的是已经存在的真实记录，用审计软件比较开单人和撤销人两个字段，几分钟就能筛完全部罚单。",
+    "The target is real records that already exist. Audit software can compare the issuing and canceling officer fields for all the tickets in minutes."
+   ],
+   [
+    "测试数据",
+    "Test data",
+    "测试数据用来看程序会不会拒绝同一人撤销罚单，说明不了去年实际发生过多少次。",
+    "Test data would show whether the program rejects such a cancellation. It cannot show how often it happened last year."
+   ],
+   [
+    "整体测试",
+    "Integrated test facility",
+    "整体测试让虚拟交易经过正式系统，检验的是处理方式，不会列出过去的真实罚单。",
+    "An integrated test facility sends dummy transactions through the live system to check processing. It does not list real tickets from the past."
+   ],
+   [
+    "快照技术",
+    "Snapshot",
+    "快照记录一笔交易在各处理步骤前后的样子，适合追踪计算过程，不适合筛选全年记录。",
+    "A snapshot captures a transaction before and after each processing step. It helps trace a calculation, not filter a year of records."
+   ]
+  ],
+  "refs": [
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 3,
+  "l": 2,
+  "zh": "医院的审计师把超量处方输入药房系统的测试副本，系统全部拒绝。要据此判断正式系统也会拦截，最需要取得哪项证据？",
+  "en": "A hospital auditor enters overdose prescriptions into a test copy of the pharmacy system, and every one is rejected. Which evidence is MOST needed to conclude that the live system would block them too?",
+  "opts": [
+   [
+    "副本的程序和设置与正式系统一致",
+    "The copy has the same program and settings as the live system",
+    "测试数据只能说明副本的反应。副本若版本较旧，或剂量上限设置不同，结论就不能套用到正式系统。",
+    "Test data shows only how the copy behaves. If the copy has an older version or different dose limits, the conclusion does not carry over to the live system."
+   ],
+   [
+    "正式系统去年没有发生过超量配药",
+    "No overdose was dispensed through the live system last year",
+    "没有发生可能只是因为没有人开出超量处方，不能证明系统会拦截。",
+    "There may have been no overdose simply because nobody prescribed one. That does not show that the system would stop it."
+   ],
+   [
+    "药剂师认为测试处方贴近实际情况",
+    "Pharmacists consider the test prescriptions to be realistic",
+    "药剂师的意见能改进测试情境的设计，但无法说明副本和正式系统是否相同。",
+    "Their opinion improves the design of the test cases but does not show whether the copy and the live system are alike."
+   ],
+   [
+    "测试副本由独立的技术小组维护",
+    "The test copy is maintained by a separate technical team",
+    "独立维护可以减少有人为测试而改动副本的机会，但副本仍可能已经过时。",
+    "Separate maintenance makes it less likely that someone altered the copy for the test, but the copy could still be out of date."
+   ]
+  ],
+  "refs": [
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 2,
+  "zh": "酒店集团的审计师在正式订房系统中设立一家虚拟酒店，提交测试订单来观察处理结果。哪项安排最重要？",
+  "en": "An auditor at a hotel group sets up a dummy hotel in the live booking system and submits test bookings to see how they are processed. Which arrangement is MOST important?",
+  "opts": [
+   [
+    "从营业报表中剔除虚拟酒店的订单",
+    "Keep the dummy hotel’s bookings out of business reports",
+    "整体测试在正式系统中进行，虚拟订单一旦计入入住率和收入，就会误导管理层，所以要事先标识并隔离。",
+    "An integrated test facility runs in the live system. If dummy bookings enter occupancy and revenue figures, management is misled, so they must be marked and separated from the start."
+   ],
+   [
+    "确保测试副本与正式系统版本相同",
+    "Make sure the test copy matches the live version",
+    "这是在副本上使用测试数据时的关注点。整体测试直接使用正式系统，没有副本。",
+    "This is the concern when test data is run on a copy. An integrated test facility uses the live system, so there is no copy."
+   ],
+   [
+    "另写程序重算所有真实订单的房费",
+    "Write a separate program to recalculate real room charges",
+    "这是平行模拟的做法，能检验真实订单的计算，但不能解决虚拟订单带来的风险。",
+    "That is parallel simulation. It checks calculations on real bookings but does nothing about the risk created by the dummy ones."
+   ],
+   [
+    "只提交格式正确而且金额合理的订单",
+    "Submit only bookings with valid formats and reasonable amounts",
+    "只用正常订单，就看不到系统会不会拒绝错误输入，测试的价值会减少一半。",
+    "Using only valid bookings would never show whether the system rejects bad input, which is much of the point of the test."
+   ]
+  ],
+  "refs": [
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "c",
+  "d": 4,
+  "l": 3,
+  "zh": "养老金机构的审计师自编程序重算 4 万个账户的利息，其中 212 个账户与系统正好相差一分钱，而余额大小各不相同。最可能的原因是什么？",
+  "en": "An auditor at a pension fund writes a program to recalculate interest on 40,000 accounts. For 212 accounts with widely different balances, the result differs from the system’s by exactly one cent. What is the MOST likely cause?",
+  "opts": [
+   [
+    "两套程序在不同步骤做四舍五入",
+    "The two programs round at different steps",
+    "差额固定为一分钱，与余额无关，是进位方法不同的典型现象。审计师的程序也可能有错，要先对照批准的计算规则，再判断谁对。",
+    "A fixed one-cent gap that does not depend on the balance is typical of different rounding. The auditor’s program may be the one at fault, so check it against the approved calculation rule."
+   ],
+   [
+    "系统对这些账户用了错误利率",
+    "The system applied a wrong rate to these accounts",
+    "利率有错时，余额越大，差额越大，不会每个账户都只差一分钱。",
+    "With a wrong rate, the difference would grow with the balance. It would not be one cent for every account."
+   ],
+   [
+    "取数时漏掉了部分账户的资料",
+    "Some account records were lost during extraction",
+    "漏掉资料会令账户对不上，或出现较大差额，不会造成整齐的一分钱差异。",
+    "Lost records would show up as unmatched accounts or larger differences, not a uniform gap of one cent."
+   ],
+   [
+    "系统中的虚拟账户混入了数据",
+    "Dummy accounts in the system were mixed into the data",
+    "虚拟账户混入是整体测试的风险。它会多出不存在的客户，不会改变真实账户的利息。",
+    "That is a risk of an integrated test facility. It would add customers who do not exist, not change the interest on real accounts."
+   ]
+  ],
+  "refs": [
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 1,
+  "zh": "制造企业的采购部每晚运行脚本，找出疑似为避开审批限额而拆分的订单，第二天由采购经理处理。这种做法属于什么？",
+  "en": "Each night the purchasing department of a manufacturer runs a script to find orders that may have been split to avoid approval limits. The purchasing manager deals with them the next day. What is this practice?",
+  "opts": [
+   [
+    "持续监控",
+    "Continuous monitoring",
+    "运行脚本并处理结果的是采购部自己，目的是管好采购流程。同样的脚本若由审计部运行来支持审计结论，才是持续审计。",
+    "Purchasing runs the script and acts on the results in order to manage its own process. The same script run by internal audit to support an audit conclusion would be continuous auditing."
+   ],
+   [
+    "持续审计",
+    "Continuous auditing",
+    "持续审计由审计部门执行，用来评价风险和控制，不负责日常处理订单。",
+    "Continuous auditing is performed by the audit function to assess risks and controls. It does not involve handling orders day to day."
+   ],
+   [
+    "嵌入式审计模块",
+    "Embedded audit module",
+    "嵌入式模块装在应用系统内，在交易发生时为审计师留下记录，不是每晚另外运行的脚本。",
+    "An embedded module sits inside the application and records transactions for the auditor as they occur. It is not a separate nightly script."
+   ],
+   [
+    "控制自我评估",
+    "Control self-assessment",
+    "控制自我评估由业务人员定期开会或填问卷来评价控制，不是逐日筛查交易。",
+    "In a control self-assessment, staff evaluate their controls periodically through workshops or questionnaires. It does not screen transactions daily."
+   ]
+  ],
+  "refs": [
+   "ITAF1205"
+  ]
+ },
+ {
+  "o": "d",
+  "d": 5,
+  "l": 3,
+  "zh": "电信公司的审计部开始每晚自动检查报销单后，财务部停掉了自己的复核，理由是审计部总会发现错误。最大的问题是什么？",
+  "en": "After internal audit at a telecom company began running nightly tests on expense claims, finance stopped its own review on the grounds that audit would catch the errors anyway. What is the GREATEST concern?",
+  "opts": [
+   [
+    "管理层放弃了应由自己执行的控制",
+    "Management has given up a control it should operate",
+    "审计测试用来评价控制，不能代替控制。财务部停止复核后，流程中少了一道防线，审计部也变成了流程的一部分，客观性受到影响。",
+    "Audit tests evaluate controls and cannot replace them. Without finance’s review, the process has lost a safeguard and audit has become part of the process, which weakens its objectivity."
+   ],
+   [
+    "审计脚本可能会产生较多误报",
+    "The audit script may produce many false positives",
+    "误报多会增加核对工作，可以调整条件来改善，影响不及失去一项管理层控制。",
+    "False positives add checking work and can be reduced by adjusting the criteria. That matters less than losing a management control."
+   ],
+   [
+    "审计部每晚一次的测试间隔太长",
+    "Nightly testing by internal audit is too infrequent",
+    "报销单每晚检查一次已经很密。即使改为实时，执行控制的责任仍不在审计部。",
+    "Nightly checks are frequent enough for expense claims. Even real-time tests would not make audit responsible for operating the control."
+   ],
+   [
+    "财务部未参与审计脚本的设计",
+    "Finance was not involved in designing the audit script",
+    "审计部可以听取业务意见，但脚本由审计部决定。缺少参与不是主要风险。",
+    "Audit may ask for input from finance, but the script is audit’s to decide. Lack of involvement is not the main risk."
+   ]
+  ],
+  "refs": [
+   "ITAF1003"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 6,
+  "l": 2,
+  "zh": "物流公司的分析工具标出 25 次深夜管理员登录，其中 21 次与值班表和工单相符。审计师应怎样处理这 21 次登录？",
+  "en": "An analytics tool at a logistics company flags 25 late-night administrator logins. The duty roster and work tickets account for 21 of them. How should the auditor treat those 21?",
+  "opts": [
+   [
+    "连同证据记为误报，不列为发现",
+    "Record them as false positives with the evidence and leave them out of the finding",
+    "有值班表和工单支持，这些登录属于正常工作。留下核对记录，另一位审计师才能明白为什么只报告其余 4 次。",
+    "The roster and tickets show that this was normal work. Keeping a record of the check lets another auditor see why only the other four were reported."
+   ],
+   [
+    "与其余 4 次一并列为审计发现",
+    "Include them in the finding together with the other four logins",
+    "工具标出的只是线索。已经有合理解释的登录写成发现，会令报告失实。",
+    "A flag is only a lead. Reporting logins that have a valid explanation would make the report inaccurate."
+   ],
+   [
+    "从底稿中删去，只保留其余 4 次",
+    "Delete them from the working papers and keep only the other four",
+    "删去记录后，复核的人看不到这些项目曾被查证，也无法重现筛选过程。",
+    "With the records gone, a reviewer could not see that these items were checked or reproduce the selection."
+   ],
+   [
+    "修改条件，不再标出深夜的登录",
+    "Change the criteria so that the tool no longer flags late-night logins",
+    "条件放得太窄会造成漏报，连那 4 次没有解释的登录也查不出来。",
+    "Criteria that are too narrow cause false negatives. Even the four unexplained logins would go undetected."
+   ]
+  ],
+  "refs": [
+   "ITAF1205",
+   "ITAF1204"
+  ]
+ },
+ {
+  "o": "e",
+  "d": 6,
+  "l": 2,
+  "zh": "游戏公司的审计师用生成式 AI 编写脚本，查找被重复退款的玩家订单。正式分析前，哪种做法最能证明脚本可靠？",
+  "en": "An auditor at a game studio uses generative AI to write a script that finds player orders refunded twice. Before the real analysis, what would BEST show that the script is reliable?",
+  "opts": [
+   [
+    "用已知答案的小样本运行，核对结果",
+    "Running it on a small sample with known answers",
+    "预先放入已知的重复和正常退款，就能直接看到脚本有没有漏掉或错报。能顺利运行只说明语法没有问题，不代表逻辑正确。",
+    "With known duplicates and normal refunds in the sample, any miss or false alarm is visible at once. Running without errors proves only that the syntax works, not that the logic is right."
+   ],
+   [
+    "请同一工具逐行解释脚本的逻辑",
+    "Asking the same tool to explain its logic line by line",
+    "解释有助于理解脚本，但工具可能对错误的逻辑也说得头头是道，不能当作独立证据。",
+    "An explanation helps with understanding, but the tool can describe faulty logic convincingly. It is not independent evidence."
+   ],
+   [
+    "确认脚本能处理全年订单而不报错",
+    "Confirming that it processes a full year of orders without errors",
+    "不报错只代表程序能执行。筛选条件写错时，脚本一样可以顺利跑完。",
+    "The absence of error messages means only that the script executes. It can finish smoothly with a wrong condition in it."
+   ],
+   [
+    "查阅工具供应商公布的准确率数据",
+    "Reviewing the accuracy figures published by the tool’s vendor",
+    "供应商的数据反映一般任务的平均表现，说明不了这段脚本是否适合这项测试。",
+    "Vendor figures describe average performance on general tasks. They say nothing about this particular script."
+   ]
+  ],
+  "refs": [
+   "AI_GOV",
+   "ITAF1205"
+  ]
+ }
+]

@@ -1,0 +1,179 @@
+{
+ "id": "5B4",
+ "objectives": [
+  {
+   "en": "Explain how logs become useful alerts",
+   "zh": "说明日志怎样变成有用的告警",
+   "tip": "单条记录往往看不出问题。把不同来源的记录按账户、时间和设备关联起来，才能看出攻击。",
+   "tipEn": "A single record rarely shows a problem. Linking records from different sources by account, time and device reveals the attack."
+  },
+  {
+   "en": "Choose monitoring tools by what they need to detect",
+   "zh": "按要发现的情况选择监控工具",
+   "tip": "已知的可疑组合用规则发现，偏离平时习惯的行为用行为分析发现，文件被改动用完整性监控发现。",
+   "tipEn": "Rules find known suspicious combinations, behavior analytics finds departures from normal habits, and integrity monitoring finds changed files."
+  },
+  {
+   "en": "Tune rules and handle alerts",
+   "zh": "调校规则并处理告警",
+   "tip": "误报太多会让人忽略告警，漏报太多会放过攻击。调校前后都要算误报和漏掉的攻击，修改要经批准并留下记录。",
+   "tipEn": "Too many false positives make people ignore alerts, and too many false negatives let attacks through. Count both before and after tuning, and have changes approved and recorded."
+  },
+  {
+   "en": "Evaluate whether monitoring really detects attacks",
+   "zh": "评价监控是否真的能发现攻击",
+   "tip": "有工具、有规则都不够。经授权模拟一次攻击动作，看有没有告警、有没有人按时处理，才是直接证据。",
+   "tipEn": "Having tools and rules is not enough. With authorization, simulate an attack step and see whether an alert appears and someone acts on time. That is direct evidence."
+  }
+ ],
+ "decisions": [
+  {
+   "zh": "集中保存日志还是关联分析",
+   "en": "Storing logs centrally or correlating them",
+   "caseZh": "公司把日志存进同一平台，出事后可以查询，平时却没有任何规则。这只是集中保存。能把异地登录、新建管理员和大量外传连成一条告警，才是安全信息与事件管理的作用。",
+   "caseEn": "A company stores its logs on one platform and can search them after trouble, but no rules run day to day. That is only central storage. The value of a SIEM lies in linking an odd login, a new administrator and a large outbound transfer into one alert.",
+   "refs": [
+    "NIST_CSF",
+    "ISO27001"
+   ]
+  },
+  {
+   "zh": "固定规则还是行为基线",
+   "en": "Fixed rules or a behavior baseline",
+   "caseZh": "十分钟内登录失败 20 次就告警，是固定规则。一名员工平时每天查看 30 份客户档案，今天下载了 4,000 份，每次操作都有权限，要靠行为基线才能发现。",
+   "caseEn": "Alerting on 20 failed logins in ten minutes is a fixed rule. An employee who normally opens 30 customer files a day downloads 4,000 today, and every action is permitted. It takes a behavior baseline to notice that.",
+   "refs": [
+    "NIST_CSF"
+   ]
+  },
+  {
+   "zh": "先减误报还是先防漏报",
+   "en": "Cutting false positives or preventing false negatives",
+   "caseZh": "每天 900 条告警，分析员只看得完 100 条，真正的攻击被淹没，要先减少误报。支付系统的规则若放宽后漏掉一次盗刷，则宁可多查几条误报。",
+   "caseEn": "With 900 alerts a day and time to review only 100, real attacks are buried, so reduce false positives first. If loosening a rule on the payment system would miss a fraud, it is better to check a few extra false alarms.",
+   "refs": [
+    "NIST_CSF",
+    "RISK_FRAMEWORKS"
+   ]
+  },
+  {
+   "zh": "失陷指标还是攻击手法",
+   "en": "Indicators of compromise or attack techniques",
+   "caseZh": "把一个恶意地址加入拦截名单，见效快，攻击者换个地址就失效。针对“新建管理员后立即关闭防护软件”这种手法设规则，攻击者较难绕开。",
+   "caseEn": "Blocking one malicious address works quickly, but the attacker simply moves to another. A rule for the technique of creating an administrator and then disabling protection software is much harder to get around.",
+   "refs": [
+    "NIST_CSF",
+    "NIST_IR"
+   ]
+  },
+  {
+   "zh": "自动处置还是人工确认",
+   "en": "Automated action or human confirmation",
+   "caseZh": "一台办公电脑出现恶意程序，可以自动隔离，误判也容易恢复。同样的告警出现在交易服务器上，自动断网会让全公司停止交易，应由值班负责人确认。",
+   "caseEn": "A desktop shows malware. Isolating it automatically is fine, since a mistake is easy to undo. If the same alert comes from the trading server, cutting it off would halt trading for the whole firm, so the duty manager should confirm first.",
+   "refs": [
+    "NIST_IR",
+    "AI_GOV"
+   ]
+  },
+  {
+   "zh": "有规则还是能检出",
+   "en": "A rule in place or proven detection",
+   "caseZh": "清单上有“新增管理员账户”的告警规则。审计师请人在授权下新建一个测试账户，过了一天仍没有告警，才发现该来源两个月前已停止发送日志。",
+   "caseEn": "The list includes an alert rule for new administrator accounts. At the auditor’s request a test account is created with authorization. A day later there is still no alert, and it turns out that the source stopped sending logs two months ago.",
+   "refs": [
+    "ITAF1205",
+    "ISO27001"
+   ]
+  }
+ ],
+ "lesson": {
+  "standardsRef": "ISO/IEC 27001:2022 附录 A 8.15、8.16 · NIST CSF 2.0（检测）· NIST SP 800-92 · MITRE ATT&CK",
+  "content": "### 从日志到告警\n一家证券公司的系统在夜里留下三条记录。\n\n| 时间 | 来源 | 记录 | 单独看的解释 |\n|---|---|---|---|\n| 02:05 | 远程接入 | 账户 ops07 失败 20 次后登录成功，来自从未出现过的国家 | 出差时记错密码 |\n| 02:13 | 身份系统 | ops07 新建一个管理员账户 | 运维的日常工作 |\n| 02:31 | 防火墙 | 一台服务器向外部地址传出 4 GB 数据 | 可能是备份 |\n\n每条单独看都说得通，连起来就很像账户被盗、数据外传。**安全信息与事件管理**（Security Information and Event Management, SIEM）就是做这种连接的系统，分四步。\n\n1. **收集**各系统的日志。\n2. **归一化**，把不同格式改成统一字段，例如都用“账户”“时间”“来源地址”。\n3. **关联**，按规则比对。例如同一账户在 30 分钟内出现异地登录、新建管理员，随后有大量数据外传，就算可疑。\n4. **告警**，按严重程度排队，交给分析员。\n\n没有关联规则，它就只是一个存放日志的仓库。日志是否完整、时钟是否一致，是监控的前提。\n\n### 选择监控工具\n| 工具 | 看什么 | 适合发现 |\n|---|---|---|\n| **SIEM** | 多个来源的日志 | 已知的可疑组合 |\n| **用户与实体行为分析**（UEBA） | 账户和设备平时的习惯 | 偏离习惯的行为，例如内部人员突然大量下载 |\n| **文件完整性监控**（FIM） | 关键文件的哈希值 | 网页、系统文件或配置被擅自改动 |\n| **网络检测与响应**（NDR） | 连接的来源、去向和流量 | 没有安装防护软件的设备，内部横向移动 |\n| **蜜罐**（Honeypot） | 没有业务用途的诱饵系统 | 有人在内网探测，任何访问都可疑 |\n| **安全编排、自动化与响应**（SOAR） | 告警和处理步骤 | 本身不负责发现，用来自动查资料、开工单、隔离设备 |\n\n云端也要纳入。谁创建了访问密钥、谁把存储改为公开，都记在云平台的管理日志里，要送进 SIEM。\n\n**威胁情报**告诉团队外面正在发生什么。**失陷指标**（Indicators of Compromise, IoC）是恶意地址、文件哈希值等痕迹，容易使用，但攻击者换一个就失效。**攻击手法**（Tactics, Techniques, and Procedures, TTP）较难改变。MITRE ATT&CK 整理了公开已知的手法，可以用来核对哪些手法还没有检测规则。\n\n**威胁狩猎**（Threat Hunting）不等告警。分析员先提出假设，例如“有人正在滥用远程管理工具”，再主动到数据中寻找证据。\n\n### 调校规则\n证券公司的规则太敏感，每月产生 500 条告警。团队提高阈值后，比较了两个月的结果。假设每月都有 30 次真实攻击。\n\n| 指标 | 调校前 | 调校后 |\n|---|---|---|\n| 告警总数 | 500 | 200 |\n| 属实的告警 | 25 | 24 |\n| 误报 | 475 | 176 |\n| 漏掉的攻击 | 5 | 6 |\n| 告警属实率 | 25 ÷ 500 = 5% | 24 ÷ 200 = 12% |\n| 攻击检出率 | 25 ÷ 30 ≈ 83% | 24 ÷ 30 = 80% |\n\n误报少了 299 条，代价是多漏一次攻击。值不值得，要看漏掉的是哪一类攻击、涉及什么系统。误报太多会造成**告警疲劳**，分析员习惯性地点“关闭”，真正的攻击也被放过。\n\n有些工具用机器学习给告警排序。它学到的“正常”会过时，也可能把长期潜伏的攻击当成正常，所以要定期用已知攻击检验。\n\n### 监控团队怎样运作\n**安全运营中心**（Security Operations Center, SOC）的分析员先做**分诊**，核实告警真假，查看涉及的资产，再决定关闭还是升级为安全事件。\n\n自动处置适合影响小、容易撤销的动作，例如隔离一台办公电脑。会停止关键业务的动作，应由人确认。\n\n监控可以外包。服务商负责查看告警和按时通知，本单位仍要提供资产清单、约定通知时限、决定是否停止业务，并承担最终责任。\n\n常用指标是**平均检测时间**（Mean Time to Detect, MTTD），即从攻击开始到被发现的平均时间。三次攻击分别用了 4、10 和 40 小时，平均是 54 ÷ 3 = 18 小时。一次很慢就会拉高平均值，所以也要看单次情况。\n\n### 审计师怎样检查\n1. 从关键资产和主要威胁出发，看应当发现什么，再核对日志来源和规则有没有覆盖。\n2. 经授权模拟一个动作，例如新建测试管理员账户，看是否告警、多久有人处理。\n3. 抽查已关闭的告警，看关闭理由是否有依据。\n4. 查看阈值和排除名单的修改有没有批准和记录。\n5. 看夜间和假日由谁值班，以及外包商有没有按约定时限通知。\n\n> 控制台上没有告警，可能是没有攻击，也可能是来源中断或规则停用。先验证检测能力，再下结论。",
+  "contentEn": "### From logs to alerts\nOne night, the systems of a securities firm leave three records.\n\n| Time | Source | Record | Explanation on its own |\n|---|---|---|---|\n| 02:05 | Remote access | Account ops07 logs in after 20 failures, from a country never seen before | Forgot the password while traveling |\n| 02:13 | Identity system | ops07 creates an administrator account | Routine operations work |\n| 02:31 | Firewall | A server sends 4 GB of data to an outside address | Could be a backup |\n\nEach record makes sense alone. Together they look very much like a stolen account and data being taken out. **Security information and event management (SIEM)** is the system that makes this connection, in four steps.\n\n1. **Collect** logs from each system.\n2. **Normalize** them by turning different formats into common fields, such as account, time and source address.\n3. **Correlate** them against rules. For example, a remote login from a new place and a new administrator within 30 minutes on the same account, followed by a large outbound transfer, are treated as suspicious.\n4. **Alert** analysts, with the most serious cases first.\n\nWithout correlation rules it is just a warehouse for logs. Monitoring also depends on complete logs and consistent clocks.\n\n### Choosing monitoring tools\n| Tool | What it watches | What it finds well |\n|---|---|---|\n| **SIEM** | Logs from many sources | Known suspicious combinations |\n| **User and entity behavior analytics (UEBA)** | The normal habits of accounts and devices | Departures from habit, such as an insider's sudden mass download |\n| **File integrity monitoring (FIM)** | Hash values of key files | Unauthorized changes to web pages, system files or settings |\n| **Network detection and response (NDR)** | The source, destination and volume of connections | Devices without protection software, and lateral movement inside the network |\n| **Honeypot** | A decoy system with no business use | Someone probing the internal network, since any access is suspicious |\n| **Security orchestration, automation and response (SOAR)** | Alerts and response steps | Not a detector itself. It looks up information, opens tickets and isolates devices automatically |\n\nThe cloud must be covered too. The cloud platform's management log shows who created an access key and who made storage public, and it should feed the SIEM.\n\n**Threat intelligence** tells the team what is happening outside. **Indicators of compromise (IoCs)** are traces such as malicious addresses and file hashes. They are easy to use, but they expire as soon as the attacker switches to another. **Tactics, techniques, and procedures (TTPs)** are harder to change. MITRE ATT&CK catalogs publicly known techniques, and teams can use it to see which ones have no detection rule yet.\n\n**Threat hunting** does not wait for an alert. Analysts start with a hypothesis, such as “someone is misusing remote administration tools,” and search the data for evidence.\n\n### Tuning the rules\nThe firm's rules were too sensitive and produced 500 alerts a month. The team raised the thresholds and compared two months. Assume 30 real attacks in each.\n\n| Measure | Before | After |\n|---|---|---|\n| Total alerts | 500 | 200 |\n| True alerts | 25 | 24 |\n| False positives | 475 | 176 |\n| Missed attacks | 5 | 6 |\n| Share of alerts that are true | 25 ÷ 500 = 5% | 24 ÷ 200 = 12% |\n| Share of attacks detected | 25 ÷ 30 ≈ 83% | 24 ÷ 30 = 80% |\n\nThere are 299 fewer false positives, at the cost of one more missed attack. Whether that is worthwhile depends on the kind of attack missed and the system involved. Too many false positives cause **alert fatigue**. Analysts get used to clicking “close,” and real attacks slip past with the rest.\n\nSome tools use machine learning to rank alerts. What they have learned as normal goes out of date, and they may treat a long-hidden attack as normal. Test them regularly against known attacks.\n\n### How the monitoring team works\nAnalysts in the **security operations center (SOC)** begin with **triage**. They check whether an alert is real and which assets are involved, and then close it or escalate it as a security incident.\n\nAutomated action suits steps with little impact that are easy to undo, such as isolating one desktop. A person should confirm any step that would stop critical business.\n\nMonitoring can be outsourced. The provider reviews alerts and gives notice on time. The organization still supplies the asset inventory, sets the notice deadline, decides whether to stop business and remains accountable.\n\nA common measure is **mean time to detect (MTTD)**, the average time from the start of an attack to its discovery. If three attacks took 4, 10 and 40 hours, the average is 54 ÷ 3 = 18 hours. One slow case pulls the average up, so look at individual cases too.\n\n### What the auditor checks\n1. Start from critical assets and main threats, decide what should be detected, and see whether log sources and rules cover it.\n2. With authorization, simulate an action such as creating a test administrator account. See whether an alert appears and how soon someone acts.\n3. Sample closed alerts and see whether the reasons for closing them are supported.\n4. Check that changes to thresholds and exclusion lists were approved and recorded.\n5. Find out who is on duty at night and on holidays, and whether the outside provider gave notice within the agreed time.\n\n> A console with no alerts may mean no attacks. It may also mean that a source has gone silent or a rule has been switched off. Verify the ability to detect before drawing a conclusion.",
+  "keyPoints": [
+   {
+    "zh": "SIEM 的价值在关联，把几条看似正常的记录连成一条可疑告警。",
+    "en": "The value of a SIEM is correlation, which joins several normal-looking records into one suspicious alert."
+   },
+   {
+    "zh": "规则找已知情况，行为分析找偏离习惯的情况。",
+    "en": "Rules find what is already known. Behavior analytics finds departures from habit."
+   },
+   {
+    "zh": "失陷指标容易过时，攻击手法较难改变。",
+    "en": "Indicators of compromise expire quickly. Attack techniques are harder to change."
+   },
+   {
+    "zh": "减少误报会增加漏报的可能，调校要同时看两个数字。",
+    "en": "Cutting false positives can increase misses, so look at both numbers when tuning."
+   },
+   {
+    "zh": "影响小、易撤销的动作可以自动执行，会停止关键业务的动作要由人确认。",
+    "en": "Automate steps with little impact that are easy to undo. Have a person confirm steps that would stop critical business."
+   },
+   {
+    "zh": "监控外包后，本单位仍决定业务取舍并承担最终责任。",
+    "en": "When monitoring is outsourced, the organization still makes business decisions and remains accountable."
+   }
+  ],
+  "examTips": [
+   "问把多个来源的日志连起来发现攻击，选 SIEM。只问怎样发现文件被改动，选文件完整性监控。",
+   "内部人员使用合法权限做异常的事，固定规则往往看不出来，选用户与实体行为分析。",
+   "告警太多而来不及处理时，先调校规则、按风险排序。直接增加人手或关闭规则都没有解决原因。",
+   "问监控是否有效的最佳证据，选经授权的模拟测试结果。规则清单和工具采购合同只说明有投入。"
+  ],
+  "examTipsEn": [
+   "For linking logs from many sources to detect an attack, choose SIEM. If the question is only about detecting changed files, choose file integrity monitoring.",
+   "When an insider uses legitimate access in an unusual way, fixed rules often miss it. Choose user and entity behavior analytics.",
+   "When there are too many alerts to handle, tune the rules and rank by risk first. Adding staff or turning off rules does not deal with the cause.",
+   "For the best evidence that monitoring works, choose the results of an authorized simulation. A list of rules or a purchase contract shows only that money was spent."
+  ],
+  "mnemonic": "同一个人半夜敲门、配了新钥匙、又搬走一箱东西，三件事分开看都不奇怪，连起来才像小偷。SIEM 做的就是连起来看。",
+  "mnemonicEn": "Someone knocks at midnight, has a new key cut and carries out a box. Each act alone is unremarkable, but together they look like a burglary. A SIEM does the putting together."
+ },
+ "flashcards": [
+  {
+   "frontEn": "Security information and event management (SIEM)",
+   "frontZh": "安全信息与事件管理",
+   "backZh": "收集多个来源的日志，统一格式，按规则关联，再发出告警的系统。",
+   "backEn": "A system that collects logs from many sources, puts them in a common format, correlates them against rules and raises alerts."
+  },
+  {
+   "frontEn": "User and entity behavior analytics (UEBA)",
+   "frontZh": "用户与实体行为分析",
+   "backZh": "先学习账户和设备平时的习惯，再找出明显偏离的行为。适合发现内部人员滥用和被盗账户。",
+   "backEn": "Learns the normal habits of accounts and devices and flags clear departures. Useful for insider misuse and stolen accounts."
+  },
+  {
+   "frontEn": "SOAR",
+   "frontZh": "安全编排、自动化与响应",
+   "backZh": "按预先设定的步骤自动处理告警，例如查询资料、开工单和隔离设备。它不代替检测工具。",
+   "backEn": "Handles alerts automatically through preset steps, such as looking up information, opening tickets and isolating devices. It does not replace detection tools."
+  },
+  {
+   "frontEn": "Indicator of compromise (IoC)",
+   "frontZh": "失陷指标",
+   "backZh": "表明系统可能已被入侵的痕迹，例如恶意地址或文件哈希值。容易使用，也容易过时。",
+   "backEn": "A trace that a system may have been breached, such as a malicious address or file hash. Easy to use but quick to expire."
+  },
+  {
+   "frontEn": "File integrity monitoring (FIM)",
+   "frontZh": "文件完整性监控",
+   "backZh": "定期或实时比较关键文件的哈希值，与已批准的基线不同就告警。",
+   "backEn": "Compares hash values of key files with an approved baseline, periodically or in real time, and alerts on differences."
+  },
+  {
+   "frontEn": "Alert fatigue",
+   "frontZh": "告警疲劳",
+   "backZh": "误报太多，分析员逐渐不再认真查看，真正的攻击也可能被忽略。",
+   "backEn": "So many false positives that analysts stop looking carefully and may miss a real attack."
+  },
+  {
+   "frontEn": "Threat hunting",
+   "frontZh": "威胁狩猎",
+   "backZh": "不等告警，由分析员根据假设主动在数据中寻找潜伏的攻击。",
+   "backEn": "Analysts search the data for hidden attacks, starting from a hypothesis and not waiting for an alert."
+  }
+ ]
+}

@@ -939,3 +939,9 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 .library-tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .std-lead{margin-bottom:10px}
 [hidden]{display:none!important}
+/* Five domain cards: three above, two below. */
+@media(min-width:741px){
+  .course-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .course-grid>*{grid-column:span 2}
+  .course-grid>:nth-child(n+4){grid-column:span 3}
+}
