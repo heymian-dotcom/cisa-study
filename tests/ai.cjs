@@ -60,7 +60,7 @@ const script={
     assert.ok(!kept.text.includes('sk-proj')&&!kept.text.includes(PASS),'nothing readable is stored');assert.ok(!kept.names.some(k=>/^cia_/.test(k)),kept.names.join());
     await p.locator('#ai-about').fill('做零售內審');await p.locator('#ai-about-save').click();
     await p.locator('#ai-check').click();await p.waitForSelector('#ai-checked .ai-points');
-    assert.equal(await p.locator('#ai-checked .bad').count(),0);assert.equal(await p.locator('#ai-checked li').count(),6);
+    assert.equal(await p.locator('#ai-checked .bad').count(),0);assert.equal(await p.locator('#ai-checked li').count(),5);
     await a.shot('safety');
     ok('registration with a password, a passkey and a key, and a check of every model');
 

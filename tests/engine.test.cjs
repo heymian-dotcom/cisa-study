@@ -2,7 +2,7 @@
 // The calls to OpenAI and the checks around them, against the stand-in service.
 const assert=require('node:assert/strict'),test=require('node:test');
 globalThis.lamejs=(0,eval)(require('node:fs').readFileSync(__dirname+'/../vendor/lame.js','utf8')+';lamejs');
-const T=require('../teaching.js'),{OpenAI,problem}=require('../openai.js'),{start}=require('./openai-fake.cjs');
+const T=require('../teaching.js'),{OpenAI,problem,textCost}=require('../openai.js'),{start}=require('./openai-fake.cjs');
 async function ready(script={},more={}){
   const s=await start({key:'sk-test',...script}),money={total:0,limit:50};
   const spend={async open(){if(money.total>=money.limit)throw new T.Fail('day_limit');},async add(k,n){assert.ok(Number.isFinite(n)&&n>=0,'a real amount');money.total+=n;}};
@@ -45,9 +45,11 @@ run('stopping reaches OpenAI and is counted',{text:()=>new Promise(()=>{})},asyn
   await new Promise(r=>setTimeout(r,120));stop.abort();assert.equal(await p,'stopped');
   for(let i=0;i<50&&!s.money.total;i++)await new Promise(r=>setTimeout(r,20));assert.ok(s.seen.some(x=>/\/cancel$/.test(x.url)));assert.ok(s.money.total>0);
 });
-run('the next model takes over only when the first is not available',{text:b=>b.model.includes('astra')?{status:404,readable:true,error:{code:'model_not_found'}}:'ok'},async s=>{
-  assert.equal((await s.ask()).model,'gpt-6.2-sol');
-  s.ai.models=()=>['gpt-6.2-sol'];const n=s.asked();await s.ask();assert.equal(s.asked(),n+1,'a model that is not in the list is not tried');
+run('everything written uses the strongest model at full strength, and nothing weaker steps in',{quiz:()=>({questions:[1,2,3].map(n=>q(n))}),quiz_check:solve,quiz_why:fine},async s=>{
+  await s.ask({search:true});await T.quiz(s.ai,{id:'j',lang:'yue',count:2,context:{targets:[{id:'1A1.1'}]}});
+  for(const {body} of s.seen.filter(x=>x.body)){assert.equal(body.model,'gpt-6.3-astra');assert.deepEqual(body.reasoning,{effort:'max'});assert.equal(body.max_output_tokens,128000);assert.equal(body.service_tier,'fast');}
+  s.script.text=()=>({status:404,readable:true,error:{code:'model_not_found'}});const n=s.asked();assert.equal(await code(s.ask()),'openai_model');assert.equal(s.asked(),n+1);
+  assert.equal(textCost('gpt-6.3-astra',{output_tokens:1e6}),80);assert.equal(textCost('gpt-6.3-astra',{output_tokens:1e6},'default'),40);
 });
 run('every refusal gets its own word',{},async s=>{
   const cases=[[403,{code:'unsupported_country_region_territory'},'openai_region'],[429,{code:'credit_balance_exhausted',type:'insufficient_quota'},'openai_quota'],[429,{code:'project_spend_limit_exceeded',type:'insufficient_quota'},'openai_cap'],[429,{code:'rate_limit_exceeded'},'openai_busy'],
@@ -77,14 +79,15 @@ run('notes a model writes to itself stay hidden, and a refusal is billed',{},asy
   const before=s.money.total;s.script.text=()=>({final:{status:'completed',usage,output:[{type:'message',content:[{type:'refusal',refusal:'no'}]}]}});
   assert.equal(await code(s.ask()),'openai_refused');assert.ok(s.money.total-before>0.5);
 });
+let turn=0;
 run('fresh questions are kept only when two blind solvers agree with the key',{
   quiz:()=>({questions:[q(1),q(2),q(3),q(4),q(5,'unknown'),{...q(6),why:q(6).why.map((w,i)=>i?w:{...w,en:'Option B is better'})}]}),
   quiz_why:b=>({checks:shown(b).map(x=>({n:x.n,wrong:x.en==='Question 3'?[2]:[]}))}),
-  quiz_check:b=>{const l=JSON.stringify(shown(b));assert.ok(!l.includes('"key"')&&!l.includes('why '),'solvers do not see the key');return solve(b,b.model.includes('astra')?{'Question 1':{rival:0}}:{'Question 2':{misleads:true}});}},async s=>{
+  quiz_check:b=>{const l=JSON.stringify(shown(b));assert.ok(!l.includes('"key"')&&!l.includes('why '),'solvers do not see the key');return solve(b,turn++%2?{'Question 1':{rival:0}}:{'Question 2':{misleads:true}});}},async s=>{
   const {questions,dropped}=await T.quiz(s.ai,{id:'j',lang:'yue',count:5,context:{targets:[{id:'1A1.1'}]}});
   assert.ok(dropped>=4);assert.ok(questions.length&&questions.every(x=>!['Question 1','Question 2','Question 3','Question 6'].includes(x.en)&&x.target==='1A1.1'));
   for(const x of questions){assert.ok(x.options[x.key].en.startsWith('KEY'));assert.equal(x.why[x.key].en,'why KEY');}
-  assert.equal(new Set(s.seen.filter(x=>x.body?.text?.format?.name==='quiz_check').map(x=>x.body.model)).size,2);
+  assert.ok(turn>=2,'two passes that do not see each other');
 });
 run('a set of questions started again asks about exactly the same ones',{quiz:()=>({questions:[1,2,3,4].map(n=>q(n))}),quiz_check:solve,quiz_why:fine},async s=>{
   const make=async id=>{const n=s.seen.length;await T.quiz(s.ai,{id,lang:'yue',count:3,context:{targets:[{id:'1A1.1'}]}});return JSON.stringify(s.seen.slice(n).map(x=>x.body?.input).sort());};
@@ -115,14 +118,17 @@ run('a spoken lead-in is not kept',{event:(e,ws)=>{
   ws.send({type:'response.output_audio.delta',item_id:'a',delta:bytes(96000)});ws.send({type:'response.output_audio_transcript.done',item_id:'a',transcript:'好'});ws.send({type:'response.output_audio.delta',item_id:'b',delta:bytes(48000)});ws.send({type:'response.output_audio_transcript.done',item_id:'b',transcript:READ});
   ws.send({type:'response.done',response:{status:'completed',usage:{},output:[{id:'a',phase:'commentary'},{id:'b',phase:'final_answer'}]}});return true;}},async s=>{const r=await aloud(s);assert.ok(r.length<10000,'one second, not three: '+r.length);});
 run('a recording that is cut off is counted, and stopping is safe at any moment',{},async s=>{
-  s.script.event=(e,ws)=>{if(e.type!=='response.create')return false;for(let i=0;i<20;i++)ws.send({type:'response.output_audio.delta',item_id:'i',delta:bytes(48000)});return true;};
-  for(const wait of [0,1,2,4,8,15,60]){const stop=new AbortController();setTimeout(()=>stop.abort(),wait);assert.equal(await code(aloud(s,READ,stop.signal)),'stopped');}
+  s.script.event=(e,ws)=>{if(e.type!=='response.create')return false;for(let i=0;i<20;i++)ws.send({type:'response.output_audio.delta',item_id:'i',delta:bytes(48000)});sent?.();return true;};
+  let sent=null;
+  for(const wait of [0,1,2,4,8,15]){const stop=new AbortController();setTimeout(()=>stop.abort(),wait);assert.equal(await code(aloud(s,READ,stop.signal)),'stopped');}
+  // Once more, stopped only after the sound has arrived.
+  const late=new AbortController();sent=()=>setTimeout(()=>late.abort(),200);assert.equal(await code(aloud(s,READ,late.signal)),'stopped');
   assert.ok(s.money.total>0.02);assert.equal(await code(aloud(s,READ,AbortSignal.abort())),'stopped');
   s.script.event=(e,ws)=>e.type==='response.create'&&(ws.send({type:'response.done',response:{status:'failed',usage:null,status_details:{error:{code:'credit_balance_exhausted'}}}}),true);assert.equal(await code(aloud(s)),'openai_quota');
   s.script.refuseVoice=true;assert.equal(await code(aloud(s)),'openai_hidden');
 });
 run('the limit stops every kind of call',{},async s=>{
-  s.money.limit=0.02;await s.ask();await s.ask();
+  s.money.limit=0.03;await s.ask();await s.ask();
   for(const p of [s.ask(),aloud(s),s.ai.transcribe(new Blob(['x'],{type:'audio/mp4'}))])assert.equal(await code(p),'day_limit');
 });
 run('speech to text sends the languages and the terms',{heard:()=>'準則'},async s=>{
@@ -142,7 +148,7 @@ run('a conversation passes sound and words, and ends cleanly',{},async s=>{
   s.script.refuseVoice=true;const no=s.ai.converse({mode:'drill',lang:'yue',voice:'marin'});await new Promise(ok=>{no.onerror=ok;});assert.equal(no.fault.code,'openai_hidden');
 });
 run('the check tries every model',{check:()=>({word:'ready'})},async s=>{
-  const r=(await s.ai.check(()=>{})).results;assert.deepEqual(r.map(x=>[x.name,x.ok]),['deep','second','schema','search','read','listen'].map(n=>[n,true]));
+  const r=(await s.ai.check(()=>{})).results;assert.deepEqual(r.map(x=>[x.name,x.ok]),['deep','schema','search','read','listen'].map(n=>[n,true]));
 });
 run('connection signs do not move the place in the answer',{text:()=>'ABCDEFGH'.repeat(30)},async s=>{
   s.script.keepalive=9;s.faults.push({path:'/v1/responses',how:'cut',after:14});let heard='';
@@ -165,4 +171,7 @@ run('a round of questions that all fail is followed by new ones',{quiz_check:b=>
   let n=0;s.script.quiz=()=>({questions:n++?[q(3),q(4)]:[q(1),q(2)]});const turns=[],kept=new Map();
   const tool={pause:1,respond:o=>{const k=JSON.stringify([o.kind,o.tier,o.turn||0,o.input]);turns.push(k);return s.ai.respond({...o,slot:{get:async()=>kept.get(k),set:async v=>{kept.set(k,v);}}});}};
   const r=await T.quiz(tool,{id:'j',lang:'yue',count:2,context:{targets:[{id:'1A1.1'}]}});assert.deepEqual(r.questions.map(x=>x.en),['Question 3','Question 4']);assert.equal(n,2);assert.equal(new Set(turns).size,turns.length,'no two calls take the same answer');
+});
+run('the account stays open while a long answer is on its way',{text:()=>'x'.repeat(400)},async s=>{
+  let n=0;s.ai.touch=()=>{n++;};await s.ask();assert.ok(n>=2,'more than the request itself');
 });

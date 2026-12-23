@@ -77,7 +77,7 @@ const PROOF = obj({ checks: list(obj({ n: { type: 'integer' }, wrong: list({ typ
 
 const JOBS = {
   grade: {
-    effort: 'medium', form: FIELDS,
+    form: FIELDS,
     schema: obj({
       covered: list(obj({ point: { type: 'integer' }, quote: str('The learner\'s own words that show it, copied exactly') })),
       missing: list(obj({ point: { type: 'integer' }, half: { type: 'boolean', description: 'True if the learner gave part of the point' }, hint: str('A question that leads the learner to the point without stating it') })),
@@ -88,7 +88,7 @@ const JOBS = {
     prompt: `The learner has explained a lesson from memory, by typing or by voice. <material> holds the lesson's numbered key points. Judge meaning, not wording. Speech recognition may have spelt terms wrongly: do not punish that. A point counts as covered only if the learner's words show it. Quote in the learner's own script and words, one unbroken piece of at least five characters or three English words. If a point is only half there, list it in missing with half set to true and let the hint lead to the other half. Every point appears once, either in covered or in missing. List as wrong only real misunderstandings, at most four. If the explanation is off topic or almost empty, mark every point as missing.`,
   },
   coach: {
-    effort: 'high', form: FIELDS,
+    form: FIELDS,
     schema: obj({
       verdict: str('Two or three sentences: where the learner stands and the one thing that matters most now'),
       causes: list(obj({
@@ -109,12 +109,12 @@ Then plan the next seven days. Minutes needed: lesson 20, practice 15, review 2 
 Task types: lesson = read a lesson, practice = 7 questions on a topic, review = due mistakes, teach = explain a topic from memory, quiz = fresh AI questions on weak points, voice = spoken drill, sprint = 25 timed questions, paper = full mock, rest.`,
   },
   script: {
-    effort: 'medium', form: ALOUD,
+    form: ALOUD,
     schema: obj({ title: str('Title of the episode'), parts: list(str('One passage of 90 to 140 Chinese characters, 130 to 180 Japanese characters or 50 to 70 English words, that sounds natural read aloud on its own')) }),
     prompt: `Turn the lesson in <material> into an audio lesson for commuting, about five to six minutes long: 12 to 14 passages. One teacher speaks to one listener. Open with a workplace problem, not a greeting. Build one idea at a time, say why it matters in the exam, and use the ear: short sentences, no lists of terms, no symbols, no abbreviations without saying them out once. Twice, ask a question, say that the listener should pause and think, and answer it in the next passage. Finish with the three things to remember. Say only what the lesson supports.`,
   },
   oral: {
-    effort: 'medium', form: FIELDS,
+    form: FIELDS,
     schema: obj({
       good: list(str('Something the learner did well, with their own words as proof')),
       fix: list(obj({ said: str('What the learner said, copied'), better: str('A better way to say it, in the language of the conversation'), why: str('Why') })),
@@ -176,9 +176,9 @@ function proved(quote, answer) {
 /** A task that returns data. */
 async function job(ai, { kind, lang: l, context, about }, signal) {
   if (!Object.hasOwn(JOBS, kind) || !context) throw new Fail('bad_request');
-  const { effort, form, schema, prompt } = JOBS[kind];
+  const { form, schema, prompt } = JOBS[kind];
   const input = [{ role: 'developer', content: rules(prompt, l, about, form) }, user(material(context))];
-  const { data, model } = await ai.respond({ kind, effort, max: effort === 'high' ? 60_000 : 30_000, schema, input, signal });
+  const { data, model } = await ai.respond({ kind, schema, input, signal });
   if (kind === 'grade') {
     // The count shown to the learner is made here from the points, not by the model.
     const n = context.points?.length || 0, valid = p => Number.isInteger(p.point) && p.point >= 1 && p.point <= n;
@@ -216,7 +216,7 @@ async function quiz(ai, { id, lang: l, context, count = 5, about }, signal, step
   if (!Array.isArray(targets) || !targets.length || targets.length > 12) throw new Fail('bad_request');
   const want = Math.min(10, Math.max(1, count | 0)), kept = [], ids = new Set(targets.map(t => t.id));
   let dropped = 0, model = '';
-  const check = (kind, tier, content, schema, shown) => patient(() => ai.respond({ kind, tier, effort: 'high', max: 60_000, schema, signal, input: [{ role: 'developer', content }, user(material(shown))] }));
+  const check = (kind, tier, content, schema, shown) => patient(() => ai.respond({ kind, tier, schema, signal, input: [{ role: 'developer', content }, user(material(shown))] }));
   // One failed call must not throw away questions that are already written and checked.
   const patient = async work => {
     for (let turn = 1; ; turn++) try { return await work(); } catch (e) {
@@ -227,7 +227,7 @@ async function quiz(ai, { id, lang: l, context, count = 5, about }, signal, step
   for (let round = 0; round < 3 && kept.length < want; round++) try {
     step(round ? 'more' : 'write');
     const need = Math.min(10, want - kept.length + 1);
-    const made = await patient(() => ai.respond({ kind: 'quiz', turn: round, effort: 'high', max: 60_000, schema: QUIZ, signal, input: [
+    const made = await patient(() => ai.respond({ kind: 'quiz', turn: round, schema: QUIZ, signal, input: [
       { role: 'developer', content: WRITER + (about ? '\nThe learner about themselves, for choosing settings:\n' + clip(about, 600) : '') },
       user(material({ ...context, already_written: kept.map(q => q.en) })), user(`Write ${need} questions. Spread them over the decision points.`)] }));
     model = made.model;

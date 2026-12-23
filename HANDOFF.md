@@ -125,6 +125,7 @@ for t in app screens offline sync account stale; do node tests/$t.cjs & done; wa
 - 讲解的得分由程序按要点计算，每一点都要有学习者原话为证。
 - 模型文字一律经 `StudyTutor.md` 转义后显示，并放在 `data-script="fixed"` 里，不做繁简转换。
 - 只送出学习内容和成绩，不送姓名、笔记和账户。AI 记录和「关于我」只在 IndexedDB `cisa-ai`，不进备份，也不进 Gist。
+- 站主要求全部用最强设置：文字一律 `gpt-6.3-astra`、`max` 思考、128,000 输出、Fast mode，不降级到较弱的模型。「快答」用同一个模型的 `low`。语音和听写只能用专门的模型。
 - `openai.js` 是唯一连 OpenAI 的地方。模型名称在 `MODELS`，价格在同一个文件。换模型时一起改，并核对官方文件。
 - `scripts/release.cjs` 写入内容安全政策：只准执行仓库里的脚本，只准连 GitHub 和 `api.openai.com`。
 
@@ -132,7 +133,7 @@ for t in app screens offline sync account stale; do node tests/$t.cjs & done; wa
 
 - 提问凭工作名称接回，只接回，不会重新问。出题等多步工作凭内容接回，每一轮出题有自己的编号。串流里的 `keepalive` 不是回答的位置，不能当作 `starting_after`。
 - 只有开锁和上锁会重画 AI 页面。其他改动（例如另一个分页改设定）不能打断进行中的工作。
-- 回答用 Responses API 的 `background` 加 `stream`。手机锁屏或断线后，凭回答编号和 `starting_after` 接回，不会重复收费。编号记在 IndexedDB `slots`，重新载入后也接得上，九分钟内有效（OpenAI 约保留十分钟）。
+- 回答用 Responses API 的 `background` 加 `stream`。手机锁屏或断线后，凭回答编号和 `starting_after` 接回，不会重复收费。编号记在 IndexedDB `slots`，重新载入后也接得上，三十分钟内有效（OpenAI 约保留十分钟，过期就重新问）。
 - 出题的选项次序由工作名称决定，重做时问的是完全相同的题，才能认回已付费的回答。
 - 停止会送到 OpenAI 的 `cancel`。中途停止的回答和录音按估算计入用量。
 - OpenAI 有些拒绝不带浏览器需要的标头，网页只看到连线失败。`#why()` 再读模型清单来分辨。`background` 不通时依次改用普通请求和 Chat Completions，并记住哪一种可以用。

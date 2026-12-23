@@ -5,8 +5,10 @@
 'use strict';
 const T=root.StudyTeaching||require('./teaching.js'),{Fail,HEARD,VOICES,scene,opening,reading}=T;
 const HOME='https://api.openai.com/v1/';
-// Best first. The next one is used only when this account cannot use the first.
-const MODELS={deep:['gpt-6.3-astra','gpt-6.2-sol'],second:['gpt-6.2-sol','gpt-6.1-terra'],voice:'gpt-realtime-2.1',listen:'gpt-transcribe'};
+// The owner wants the strongest model for everything written, with nothing weaker in its
+// place. It cannot speak or listen, so sound has models of its own.
+const BEST='max',ROOM=128000;
+const MODELS={deep:['gpt-6.3-astra'],second:['gpt-6.3-astra'],voice:'gpt-realtime-2.1',listen:'gpt-transcribe'};
 const GONE=new Set(['model_not_found','model_not_available','unsupported_model']);
 // Codes worth showing: each has an instruction in the app. A code comes first, then its type.
 const KNOWN={
@@ -34,13 +36,14 @@ function problem(status,body){
 // From the usage OpenAI reports and the public price list, US dollars per million
 // tokens, read on 2026-12-22. An estimate, so that a fault cannot run up a bill
 // without end. The real limit is the one set at OpenAI.
-const TEXT={'gpt-6.3-astra':[8,0.4,40],'gpt-6.2-sol':[2,0.1,10],'gpt-6.1-terra':[1,0.05,5]}; // input, cached input, output
+const TEXT={'gpt-6.3-astra':[8,0.4,40]}; // input, cached input, output
+const FAST=2; // Fast mode costs twice as much, unless OpenAI answered at normal speed
 const SOUND={'gpt-realtime-2.1':[4,0.4,24,32,0.4,64]}; // text in, cached, out, audio in, cached, out
 const SEARCH=0.01,LISTEN_MINUTE=0.0045,M=1e6;
 // OpenAI sends null, not nothing, when a call failed before it did any work.
-function textCost(model,usage){
+function textCost(model,usage,tier='fast'){
   const u=usage||{},d=u.input_tokens_details||{},[i,c,o]=TEXT[model]||TEXT['gpt-6.3-astra'],all=u.input_tokens||0,cached=d.cached_tokens||0,written=d.cache_write_tokens||0,long=all>272000;
-  return ((Math.max(0,all-cached-written)*i+cached*c+written*i*1.25)*(long?2:1)+(u.output_tokens||0)*o*(long?1.5:1))/M;
+  return ((Math.max(0,all-cached-written)*i+cached*c+written*i*1.25)*(long?2:1)+(u.output_tokens||0)*o*(long?1.5:1))*(/^(default|flex)$/.test(tier)?1:FAST)/M;
 }
 /** For an answer nobody saw the end of: OpenAI has read the input and thought about it. */
 const guess=(model,sent,got,seconds=0)=>textCost(model,{input_tokens:Math.ceil(sent*0.7),output_tokens:got+1500+Math.round(seconds*60)});
@@ -132,7 +135,7 @@ class OpenAI{
     return new Promise((ok,no)=>{signal?.addEventListener('abort',()=>no(new Fail('stopped')),{once:true});work.then(ok,no);});
   }
   // `resume`: only pick up what was asked before, never ask anew.
-  async #respond({kind,tier='deep',effort='medium',input,schema,search,max=40000,signal,onText=()=>{},onLine=()=>{},slot,resume}){
+  async #respond({kind,tier='deep',effort=BEST,input,schema,search,max=ROOM,signal,onText=()=>{},onLine=()=>{},slot,resume}){
     if(signal?.aborted)throw new Fail('stopped');
     await this.spend.open();
     const old=await slot?.get(),had=this.models(),all=MODELS[tier],fit=all.filter(m=>had.includes(m)),list=had.length&&fit.length?fit:all;
@@ -140,9 +143,9 @@ class OpenAI{
     catch(e){if(e.code!=='openai_gone'||resume)throw e;}
     if(resume)throw new Fail('openai_gone');
     for(const [n,model] of list.entries()){
-      const body={model,input,store:false,max_output_tokens:max,reasoning:{effort},
+      const body={model,input,store:false,max_output_tokens:max,reasoning:{effort},service_tier:'fast',
         ...(schema&&{text:{format:{type:'json_schema',name:kind,strict:true,schema}}}),
-        ...(search&&{tools:[{type:'web_search',search_context_size:'medium',filters:{allowed_domains:search}}],tool_choice:'required'})};
+        ...(search&&{tools:[{type:'web_search',search_context_size:'high',filters:{allowed_domains:search}}],tool_choice:'required'})};
       try{return await this.#ways({model,body},{kind,schema,search,signal,onText,onLine,slot});}
       catch(e){if(e.code!=='openai_model'||n===list.length-1)throw e;}
     }
@@ -172,7 +175,7 @@ class OpenAI{
           await this.#fetch('responses/'+encodeURIComponent(s.id)+(poll?'':'?stream=true'+(s.seq>=0?'&starting_after='+s.seq:'')),{signal,ask:false});
         if(poll){
           const x=await r.json();
-          if(['queued','in_progress'].includes(x.status)){await this.pause(2000);if(Date.now()-began>18e5)throw new Fail('openai_down');}else s.done=x;
+          if(['queued','in_progress'].includes(x.status)){await this.pause(2000);if(Date.now()-began>36e5)throw new Fail('openai_down');}else s.done=x;
         }else await this.#events(r,s,()=>{
           tries=0;
           if(!s.id||s.kept)return;
@@ -207,6 +210,8 @@ class OpenAI{
         // A long silence is a dead line more often than a long thought, and asking again costs nothing.
         const {done,value}=await Promise.race([reader.read(),new Promise((_,no)=>{timer=setTimeout(()=>no(new Fail('offline')),90000);})]).finally(()=>clearTimeout(timer));
         if(done)throw new Fail('offline');
+        // Long thought is work, not absence: the account stays open while an answer is on its way.
+        this.touch();
         rest+=decoder.decode(value,{stream:true}).replaceAll('\r','');
         for(let i;(i=rest.indexOf('\n\n'))>=0;){
           const data=rest.slice(0,i).split('\n').filter(l=>l.startsWith('data:')).map(l=>l.slice(5).trim()).join('\n');
@@ -235,7 +240,7 @@ class OpenAI{
     try{
       const r=await fetch(this.home+'responses/'+encodeURIComponent(s.id)+'/cancel',{method:'POST',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer',headers:auth}),x=await r.json();
       if(!x.usage)throw 0;
-      await this.spend.add(kind,textCost(model,x.usage));
+      await this.spend.add(kind,textCost(model,x.usage,x.service_tier));
     }catch{await lost();}
   }
   async #plain({model,body},o){
@@ -244,10 +249,12 @@ class OpenAI{
   }
   async #chat({model,body},{kind,schema,signal,onText}){
     const part=c=>c.type==='input_image'?{type:'image_url',image_url:{url:c.image_url,detail:c.detail}}:{type:'text',text:c.text};
-    const x=await (await this.#fetch('chat/completions',{signal,wait:600000,json:{model,store:false,reasoning_effort:body.reasoning.effort,max_completion_tokens:body.max_output_tokens,
+    const x=await (await this.#fetch('chat/completions',{signal,wait:600000,json:{model,store:false,service_tier:body.service_tier,
+      // This older way knows no higher step.
+      reasoning_effort:body.reasoning.effort==='max'?'xhigh':body.reasoning.effort,max_completion_tokens:body.max_output_tokens,
       messages:body.input.map(m=>({role:m.role,content:typeof m.content==='string'?m.content:m.content.map(part)})),
       ...(schema&&{response_format:{type:'json_schema',json_schema:{name:kind,strict:true,schema}}})}})).json(),c=x.choices?.[0]||{};
-    await this.spend.add(kind,textCost(model,{input_tokens:x.usage?.prompt_tokens,output_tokens:x.usage?.completion_tokens,input_tokens_details:x.usage?.prompt_tokens_details}));
+    await this.spend.add(kind,textCost(model,{input_tokens:x.usage?.prompt_tokens,output_tokens:x.usage?.completion_tokens,input_tokens_details:x.usage?.prompt_tokens_details},x.service_tier));
     if(c.message?.refusal||c.finish_reason==='content_filter')throw new Fail('openai_refused');
     if(c.finish_reason!=='stop'||!c.message?.content)throw new Fail('openai_cut');
     if(!schema)onText(c.message.content);
@@ -255,7 +262,7 @@ class OpenAI{
   }
   async #end(done,s,model,{kind,schema,onText,slot}){
     const out=done.output||[],searches=out.filter(o=>o.type==='web_search_call'&&(o.action?.type||'search')==='search').length;
-    await this.spend.add(kind,textCost(model,done.usage)+searches*SEARCH);
+    await this.spend.add(kind,textCost(model,done.usage,done.service_tier)+searches*SEARCH);
     if(done.status!=='completed')await slot?.set(null);
     if(done.status==='failed')throw problem(500,done);
     const parts=out.filter(o=>o.type==='message'&&o.phase!=='commentary').flatMap(o=>o.content||[]);
@@ -424,7 +431,7 @@ class OpenAI{
         up.onmessage=m=>{let e;try{e=JSON.parse(m.data);}catch{return;}heard(e).catch(()=>end('server'));};
         up.onopen=()=>{
           if(over)return up.close();
-          send({type:'session.update',session:{type:'realtime',output_modalities:['audio'],instructions,audio:{
+          send({type:'session.update',session:{type:'realtime',output_modalities:['audio'],instructions,reasoning:{effort:'high'},audio:{
             input:{format:{type:'audio/pcm',rate:24000},noise_reduction:{type:'near_field'},
               transcription:{model:MODELS.listen,languages:HEARD[start.lang],keywords:TERMS,prompt:ABOUT_SPEECH},
               turn_detection:{type:'semantic_vad',eagerness:'low',create_response:true,interrupt_response:true}},
@@ -449,8 +456,7 @@ class OpenAI{
       catch(e){results.push({name,model,ok:false,error:e.code||'server',ms:Date.now()-t});}
     };
     const input=[{role:'user',content:'Reply with the single word: ready'}],small={kind:'check',max:25000,effort:'low',signal};
-    await one('deep',MODELS.deep[0],()=>this.respond({...small,input}));
-    await one('second',MODELS.second[0],()=>this.respond({...small,tier:'second',input}));
+    await one('deep',MODELS.deep[0],()=>this.respond({...small,effort:BEST,max:ROOM,input}));
     await one('schema',MODELS.deep[0],()=>this.respond({...small,input,schema:{type:'object',additionalProperties:false,properties:{word:{type:'string'}},required:['word']}}));
     await one('search',MODELS.deep[0],()=>this.respond({...small,input:[{role:'user',content:'Search isaca.org and name the five CISA domains.'}],search:['isaca.org']}));
     const sound=await one('read',MODELS.voice,()=>this.read({text:'風險評估由業務目標開始。',voice:'marin',lang:'yue',signal}));

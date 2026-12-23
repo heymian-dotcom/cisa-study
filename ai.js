@@ -19,7 +19,7 @@ window.StudyAI=(()=>{
     openai_cap:'已到你在 OpenAI 设定的用量上限，请到 OpenAI 网站调高。',storage:'这台装置存不下，可以先听，或删除旧的声音课。',
     day_limit:'今天的估算用量已到上限，明天自动恢复。',month_limit:'本月的估算用量已到上限。',
     openai_region:'OpenAI 不支持现在的地区或网络。',openai_quota:'OpenAI 账户没有余额，请到 OpenAI 网站充值。',openai_key:'OpenAI 不接受这条密钥。请核对有没有贴漏，或换一条。',
-    openai_model:'这个 OpenAI 账户还不能使用所需的模型。',openai_denied:'密钥的权限不够。请在 OpenAI 把 Permissions 改成 All，或重新开一条。',openai_verify:'OpenAI 要求先验证账户身份，请到 OpenAI 网站的 Settings → General 查看。',openai_busy:'OpenAI 太忙，稍等一会再试。',openai_down:'连不上 OpenAI，稍后再试。',
+    openai_model:'这个 OpenAI 账户或项目还不能使用 GPT-6.3 Astra 或语音模型。请到 OpenAI 的 Limits 查看。',openai_denied:'密钥的权限不够。请在 OpenAI 把 Permissions 改成 All，或重新开一条。',openai_verify:'OpenAI 要求先验证账户身份，请到 OpenAI 网站的 Settings → General 查看。',openai_busy:'OpenAI 太忙，稍等一会再试。',openai_down:'连不上 OpenAI，稍后再试。',
     openai_hidden:'OpenAI 拒绝了这次请求，但浏览器看不到原因。最常见是余额用完、到了你设的上限，或密钥没有这个模型的权限。请到 OpenAI 网站查看。',openai_gone:'这个回答已经过期，请再问一次。',
     openai_refused:'模型没有回答这个要求，请换个说法。',openai_cut:'回答没有写完，请再试一次。',openai_too_long:'内容太长，请缩短再试。',
     no_questions:'这次写的题都没有通过复核，请再试一次。',misread:'这一段读得不准，请再试一次。',audio_type:'这个录音格式不支持。',image_type:'只支持照片或截图。',not_found:'找不到这个记录。',
@@ -99,7 +99,8 @@ window.StudyAI=(()=>{
 
   // ---------- Money ----------
   const day=()=>{const d=new Date(),two=n=>String(n).padStart(2,'0');return [d.getFullYear(),two(d.getMonth()+1),two(d.getDate())].join('-');};
-  const LIMIT={day:50,month:500};
+  // Only against a fault that runs on by itself. Set far above any day of study.
+  const LIMIT={day:300,month:3000};
   const spend={
     totals(){const d=day(),m=read(SPEND)[d.slice(0,7)]||{};return {today:m.days?.[d]||0,month:m.total||0,dayLimit:LIMIT.day,monthLimit:LIMIT.month};},
     async open(){const t=spend.totals();if(t.today>=t.dayLimit)throw fault('day_limit');if(t.month>=t.monthLimit)throw fault('month_limit');},
@@ -149,7 +150,8 @@ window.StudyAI=(()=>{
   // ---------- Work ----------
   // Each answer has an id at OpenAI. It is noted under the job and the exact question, so
   // that a job started again after a reload picks up what is already paid for.
-  const FRESH=9*60000,digest=async x=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(x))))].slice(0,12).map(b=>b.toString(16).padStart(2,'0')).join('');
+  // OpenAI drops an answer some ten minutes after it is done, and long thought takes time before that.
+  const FRESH=30*60000,digest=async x=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(x))))].slice(0,12).map(b=>b.toString(16).padStart(2,'0')).join('');
   async function sweep(){for(const k of await slots.keys())if(!(Date.now()-(await slots.get(k))?.at<FRESH))await slots.del(k);}
   const slot=(job,o,one)=>{
     const place=one?Promise.resolve(job+':'):digest([o.kind,o.tier,o.turn||0,o.input]).then(h=>job+':'+h);
@@ -175,7 +177,7 @@ window.StudyAI=(()=>{
       let r;
       if(path==='/v1/check')r=await ai.check(on,signal);
       else if(path==='/v1/tutor'){
-        const {text,model,links}=await tool.respond({kind:b.kind,resume:!!b.resume,input:T.talk(b),effort:b.deep?'high':b.kind==='ask'?'low':'medium',max:b.deep?60000:40000,search:b.search?T.SOURCES:undefined,onText:text=>on({type:'text',text})});
+        const {text,model,links}=await tool.respond({kind:b.kind,resume:!!b.resume,input:T.talk(b),effort:b.quick?'low':undefined,search:b.search?T.SOURCES:undefined,onText:text=>on({type:'text',text})});
         r={text,by:model,links};
       }else{
         const out=b.kind==='quiz'?await T.quiz(tool,b,signal,step=>on({type:'step',step})):await T.job(tool,b,signal);

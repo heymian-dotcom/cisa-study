@@ -58,7 +58,7 @@ window.StudyTutor=(()=>{
     let ok=false;
     busy(button,true);status.classList.remove('ai-fault');
     try{await work(stop.signal);ok=true;status.textContent='';}
-    catch(e){status.textContent=e?.code==='stopped'?'':AI.say(e)+(e?.code==='offline'&&kept?'在九分钟内再按一次，会接回同一个工作，不会重复收费。':'');status.classList.add('ai-fault');}
+    catch(e){status.textContent=e?.code==='stopped'?'':AI.say(e)+(e?.code==='offline'&&kept?'在三十分钟内再按一次，会接回同一个工作，不会重复收费。':'');status.classList.add('ai-fault');}
     finally{off();if(button.isConnected)busy(button,false,ok?done:label);}
     return ok;
   }
@@ -115,7 +115,7 @@ window.StudyTutor=(()=>{
       }catch(e){if(e.code!=='stopped')C.toast(AI.say(e));idle();}
     };
   }
-  function chat(C,el,{kind='ask',ref=null,title='',messages=[],item=id(),begin=false,hints=[],small=false,keep='',resume='',deep=false,search=false,pictured=false}={}){
+  function chat(C,el,{kind='ask',ref=null,title='',messages=[],item=id(),begin=false,hints=[],small=false,keep='',resume='',quick=false,search=false,pictured=false}={}){
     let run=null,image='',last='';
     el.innerHTML=`<div class="ai-chat ${small?'small':''}">
       <div class="ai-talk" data-script="fixed" aria-live="polite"></div>
@@ -126,7 +126,7 @@ window.StudyTutor=(()=>{
         <div class="ai-tools">
           <button type="button" data-mic aria-pressed="false">说话</button>
           <label>照片<input type="file" accept="image/*"></label>
-          <button type="button" data-deep aria-pressed="${deep}" title="用更多时间思考">想深一点</button>
+          <button type="button" data-quick aria-pressed="${quick}" title="同一个模型，少想一点，快些回答">快答</button>
           <button type="button" data-search aria-pressed="${search}" title="只搜索 ISACA、NIST 等官方网站">查官方资料</button>
           <button class="btn primary" data-send>发送</button>
         </div>
@@ -151,9 +151,9 @@ window.StudyTutor=(()=>{
       let said='',due=0;
       const paint=()=>{due=0;out.innerHTML=md(C,said);},name=old||AI.id();
       // Phones may reload a page in the background. The answer is then picked up by its name.
-      if(keep)draft.set(keep+'-run',JSON.stringify({name,at:Date.now(),kind,ref,title,item,messages,deep,search,pictured:!!last}));
+      if(keep)draft.set(keep+'-run',JSON.stringify({name,at:Date.now(),kind,ref,title,item,messages,quick,search,pictured:!!last}));
       try{
-        const done=await AI.job('/v1/tutor',{id:name,...(only&&{resume:true}),kind,lang:prefs.lang,context:rebuild(C,ref),messages:messages.slice(-24).map(({role,text})=>({role,text})),deep,search,...(last&&{image:last})},
+        const done=await AI.job('/v1/tutor',{id:name,...(only&&{resume:true}),kind,lang:prefs.lang,context:rebuild(C,ref),messages:messages.slice(-24).map(({role,text})=>({role,text})),quick,search,...(last&&{image:last})},
           e=>{if(e.type==='text'){said+=e.text;due||=requestAnimationFrame(paint);}},stop.signal);
         cancelAnimationFrame(due);
         const a={role:'assistant',text:done.text,...(done.links?.length&&{links:done.links}),...(searched&&!done.links?.length&&{note:'没有找到官方来源，以上内容请自行核对。'})};
@@ -180,7 +180,7 @@ window.StudyTutor=(()=>{
       if(f)try{picture(await photo(f));}catch(x){C.toast(AI.say(x));}
     };
     $('[data-unphoto]').onclick=()=>picture('');
-    for(const [name,set] of [['deep',v=>{deep=v;}],['search',v=>{search=v;}]]){
+    for(const [name,set] of [['quick',v=>{quick=v;}],['search',v=>{search=v;}]]){
       const b=$(`[data-${name}]`);
       b.onclick=()=>{const v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v);set(v);};
     }
@@ -248,7 +248,7 @@ window.StudyTutor=(()=>{
     bindPrefs(body);
     let going=null;
     try{going=JSON.parse(draft.get('ask-run'));}catch{}
-    if(going?.name&&Date.now()-going.at<540000)chat(C,body.querySelector('#ai-chat'),{...going,keep:'ask',resume:going.name});
+    if(going?.name&&Date.now()-going.at<1800000)chat(C,body.querySelector('#ai-chat'),{...going,keep:'ask',resume:going.name});
     else chat(C,body.querySelector('#ai-chat'),{ref:t?{lesson:t.id}:null,title:'',hints,keep:'ask'});
     body.querySelector('#ai-topic').onchange=e=>C.go('#/ai/ask'+(e.target.value?'?topic='+e.target.value:''));
   }
@@ -271,7 +271,7 @@ window.StudyTutor=(()=>{
       const answer=box.value.trim(),points=t.lesson.keyPoints;
       if(answer.length<20){C.toast('先多讲几句。');return;}
       await run(C,{button:go,status:body.querySelector('.ai-status'),label:'讲完了，请核对',done:'再讲一次，再核对'},async signal=>{
-        body.querySelector('.ai-status').textContent='正在逐点核对，约半分钟。';
+        body.querySelector('.ai-status').textContent='正在逐点核对，可能要几分钟。';
         const {data}=await AI.job('/v1/make',{kind:'grade',lang:prefs.lang,title:T(`${t.id} ${t.titleZh}`),note:{topic:t.id,answer},
           context:{topic:t.id+' '+t.titleZh+' / '+t.titleEn,lesson:t.lesson.content.slice(0,14000),points:points.map((p,i)=>`${i+1}. ${p.zh} / ${p.en}`),answer}},undefined,signal);
         out.innerHTML=graded(C,t,data);followUp(C,out,t,answer,data);
@@ -302,7 +302,7 @@ window.StudyTutor=(()=>{
     const body=shell(C,el,'quiz',`<p class="ai-lead">按你答错和没把握的判断点出全新的题。每题写好后，再由两次独立作答核对答案，另外核对解析，不合格的不会给你看。这些题不计入达标和模考成绩。</p>
       <fieldset class="ai-pick"><legend>考哪些判断</legend>${rows.map(d=>`<label><input type="checkbox" value="${d}" ${on.has(d)?'checked':''}><span>${C.esc(C.DECISIONS[d].label)}<small>${C.DECISIONS[d].topic}${weak.includes(d)?' · 答错或没把握':''}</small></span></label>`).join('')}</fieldset>
       <div class="ai-bar"><label class="field">题数<select id="ai-count">${[3,5,7,10].map(n=>`<option ${n===5?'selected':''}>${n}</option>`).join('')}</select></label></div>
-      <button class="btn primary" id="ai-write">写新题</button><p class="ai-status" role="status"></p><p class="faint" id="ai-wait-note" hidden>写题和复核大约要两至四分钟。${PATIENCE}</p>`);
+      <button class="btn primary" id="ai-write">写新题</button><p class="ai-status" role="status"></p><p class="faint" id="ai-wait-note" hidden>最高档思考，写题和复核可能要十分钟以上。${PATIENCE}</p>`);
     const go=body.querySelector('#ai-write'),status=body.querySelector('.ai-status');
     go.onclick=async()=>{
       const ids=[...body.querySelectorAll('.ai-pick input:checked')].map(x=>x.value);
@@ -437,7 +437,7 @@ window.StudyTutor=(()=>{
     const t=C.TOPIC_MAP[params.get('topic')]||C.TOPIC_MAP[X.recent(C,1)[0]],on=AI.on();
     const body=on?shell(C,el,'listen',`<p class="ai-lead">把一节精讲变成五六分钟的声音课，通勤时听。做好后存在这台装置，没有网络也能听。</p>
       <div class="ai-bar"><label class="field">哪一节<select id="ai-topic">${topicOptions(C,t.id)}</select></label>${tongueField()}${voiceField()}</div>
-      <div class="row"><button class="btn primary" id="ai-produce">制作 ${t.id} 的声音课</button><span class="ai-status" role="status"></span></div><p class="faint" id="ai-wait-note" hidden>大约要一至三分钟。${PATIENCE}</p>
+      <div class="row"><button class="btn primary" id="ai-produce">制作 ${t.id} 的声音课</button><span class="ai-status" role="status"></span></div><p class="faint" id="ai-wait-note" hidden>写讲稿和录音可能要几分钟。${PATIENCE}</p>
       <div id="ai-player"></div><div id="ai-episodes"></div>`):(el.innerHTML='<div class="ai-page"><h1>声音课</h1><p class="muted">登录已到期。已经做好的声音课仍然可以听。<a href="#/ai">重新登录</a></p><div id="ai-player"></div><div id="ai-episodes"></div></div>',el.firstElementChild);
     const $=s=>body.querySelector(s);
     const list=async()=>{
@@ -512,7 +512,7 @@ window.StudyTutor=(()=>{
       const record=X.record(C);
       if(!record.topics.length){C.toast('先做一组题，再来分析。');return;}
       await run(C,{button:go,status,label:'分析我的记录'},async signal=>{
-        status.textContent='正在细读记录，约一分钟。'+PATIENCE;
+        status.textContent='正在细读记录，可能要几分钟。'+PATIENCE;
         record.with_the_tutor=await withTutor(C).catch(()=>[]);
         const {data}=await AI.job('/v1/make',{kind:'coach',lang:prefs.lang,title:T('诊断 '+C.todayStr()),context:record},e=>{if(e.type==='again')status.textContent='正在重新连线。';},signal);
         out.innerHTML=plan(C,data);
@@ -667,7 +667,7 @@ window.StudyTutor=(()=>{
     }
     $('#ai-about-save').onclick=async()=>{try{await AI.records.set('profile','profile','',{text:$('#ai-about').value});C.toast('已保存。');}catch(e){tell(e);}};
     $('#ai-check').onclick=async()=>{
-      const names={deep:'主力模型',second:'复核模型',schema:'结构化回答',search:'官方资料搜索',read:'朗读',listen:'听写'},out=$('#ai-checked'),b=$('#ai-check'),stop=new AbortController(),off=uses(()=>stop.abort());
+      const names={deep:'主力模型',schema:'结构化回答',search:'官方资料搜索',read:'朗读',listen:'听写'},out=$('#ai-checked'),b=$('#ai-check'),stop=new AbortController(),off=uses(()=>stop.abort());
       b.disabled=true;out.textContent='检查中';
       try{
         const {results}=await AI.job('/v1/check',{},e=>{if(e.type==='step')out.textContent='正在检查'+(names[e.step]||'');},stop.signal);
