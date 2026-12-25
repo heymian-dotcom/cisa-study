@@ -95,5 +95,13 @@ window.TutorContext=(()=>{
     const next=StudyPath.ORDER.flatMap(id=>C.SECTION_MAP[id].topicIds).filter(id=>!C.state.lessonsDone[id]);
     return [...read,...next].slice(0,n);
   }
-  return {lesson,question,mistakes,weak,targets,remember,record,course,company,drill,recent};
+  /** What a written case should draw on: one domain, or the learner's weak points. */
+  function casework(C,where,earlier=[]){
+    const pool=where==='weak'?[...new Set(weak(C,12).map(id=>C.DECISIONS[id].topic).concat(recent(C,6)))]:C.TOPICS.filter(t=>t.id[0]===where).map(t=>t.id);
+    // Topics come in a new mix each time, the weak ones first.
+    const mixed=where==='weak'?pool:pool.map(id=>[Math.random(),id]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),ids=mixed.slice(0,6);
+    return {topics:ids.map(id=>{const t=C.TOPIC_MAP[id];return {id,title:t.titleZh+' / '+t.titleEn,key_points:t.lesson.keyPoints.map(k=>k.zh+' / '+k.en)};}),
+      learner_often_misses:weak(C,8).map(id=>C.DECISIONS[id].topic+' '+C.DECISIONS[id].label),official_terms:ids.map(id=>terms(C.TOPIC_MAP[id])).join('\n'),earlier_cases:earlier.slice(0,12)};
+  }
+  return {casework,lesson,question,mistakes,weak,targets,remember,record,course,company,drill,recent};
 })();

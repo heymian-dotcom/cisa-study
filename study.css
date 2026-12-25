@@ -1184,6 +1184,10 @@ input:not([type=checkbox],[type=radio]),select,textarea,.search-input,.tick,.che
 .ai-me,.ai-it{padding:14px 0;border-top:1px solid var(--line-2);font-size:calc(16px * var(--size));line-height:1.75;overflow-wrap:anywhere}
 .ai-me:first-child,.ai-it:first-child{border-top:0}
 .ai-me{color:var(--ink-3)}
+.ai-by{font-size:14px;margin:0 0 6px}
+.ai-doc{white-space:pre-line;line-height:1.75;margin:0;padding:4px 0 18px;max-width:68ch}
+.ai-case{max-width:720px}.ai-case details{border-bottom:1px solid var(--line-2)}.ai-case summary{font-weight:600}
+[data-second]{margin:0 0 14px}
 .ai-me:empty,.ai-it:empty{display:none}
 :is(.ai-me,.ai-it,.ai-result,.ai-points) p{margin:0 0 10px;white-space:pre-line}
 :is(.ai-me,.ai-it) p:last-child{margin-bottom:0}

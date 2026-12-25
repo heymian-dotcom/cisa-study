@@ -1,5 +1,5 @@
 'use strict';
-// A stand-in for api.openai.com: answers made in the background, streams that can be
+// A stand-in for api.openai.com, and for api.anthropic.com at /v1/messages: answers made in the background, streams that can be
 // picked up, refusals a browser cannot read, and the voice socket. `script` maps the
 // name of an answer form (or "text") to a function of the request.
 const http=require('node:http'),https=require('node:https'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),{createHash}=require('node:crypto'),{execFileSync}=require('node:child_process');
@@ -7,7 +7,7 @@ const MODELS=['gpt-6.3-astra','gpt-6.2-sol','gpt-6.1-terra','gpt-realtime-2.1','
 const USAGE={input_tokens:1000,output_tokens:100,input_tokens_details:{cached_tokens:0}};
 function certificate(){
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'cisa-tls-')),key=path.join(dir,'k'),cert=path.join(dir,'c');
-  execFileSync('openssl',['req','-x509','-newkey','ec','-pkeyopt','ec_paramgen_curve:prime256v1','-nodes','-keyout',key,'-out',cert,'-days','2','-subj','/CN=api.openai.com','-addext','subjectAltName=DNS:api.openai.com'],{stdio:'ignore'});
+  execFileSync('openssl',['req','-x509','-newkey','ec','-pkeyopt','ec_paramgen_curve:prime256v1','-nodes','-keyout',key,'-out',cert,'-days','2','-subj','/CN=api.openai.com','-addext','subjectAltName=DNS:api.openai.com,DNS:api.anthropic.com'],{stdio:'ignore'});
   const pair={key:fs.readFileSync(key),cert:fs.readFileSync(cert)};
   fs.rmSync(dir,{recursive:true});
   return pair;
@@ -15,12 +15,13 @@ function certificate(){
 async function start(script={},{tls=false,origin='*'}={}){
   const seen=[],made=new Map(),faults=[],calls=new Set();
   let count=0;
-  const open={'access-control-allow-origin':origin,'access-control-allow-headers':'authorization, content-type','access-control-allow-methods':'GET, POST'};
+  const open={'access-control-allow-origin':origin,'access-control-allow-headers':'authorization, content-type, x-api-key, anthropic-version, anthropic-beta, anthropic-dangerous-direct-browser-access','access-control-allow-methods':'GET, POST'};
   const work=async(req,res)=>{
     const parts=[];for await(const d of req)parts.push(d);
     const raw=Buffer.concat(parts),url=new URL(req.url,'http://x'),at=url.pathname,auth=req.headers.authorization;
     if(req.method==='OPTIONS')return res.writeHead(204,open).end();
     const send=(status,body,readable=status<400)=>{res.writeHead(status,{'content-type':'application/json',...(readable&&open)});res.end(JSON.stringify(body));};
+    if(at==='/v1/messages')return claude(req,res,JSON.parse(raw||'{}'),send);
     const good=script.key===undefined||auth==='Bearer '+script.key;
     if(at==='/v1/models'){seen.push({url:at,auth});return good?send(200,{data:(script.models||MODELS).map(id=>({id}))}):send(401,{error:{code:'invalid_api_key',message:'Incorrect API key provided'}},true);}
     // The real service leaves the header out here, so a browser sees only a failed connection.
@@ -50,6 +51,31 @@ async function start(script={},{tls=false,origin='*'}={}){
     if(!body.stream){await r.over;return send(200,r.final());}
     stream(res,r,-1,fault);
   };
+  // `script.claude` gets the request and returns text, an object for a schema, {status,error},
+  // {stop,text}, {pause:[blocks]} or {cut:true}, which breaks the line in the middle.
+  async function claude(req,res,body,send){
+    seen.push({url:'/v1/messages',claude:body,headers:req.headers});
+    if(req.headers['anthropic-dangerous-direct-browser-access']!=='true')return send(401,{type:'error',error:{type:'authentication_error',message:'CORS'}});
+    if(script.claudeKey&&req.headers['x-api-key']!==script.claudeKey)return send(401,{type:'error',error:{type:'authentication_error',message:'invalid x-api-key'}},true);
+    const x=await (script.claude||(()=>'Hello from Claude.'))(body,seen);
+    if(x?.status)return send(x.status,{type:'error',error:x.error||{}},true);
+    res.writeHead(200,{'content-type':'text/event-stream',...open});
+    const say=e=>res.write('event: '+e.type+'\ndata: '+JSON.stringify(e)+'\n\n'),usage={input_tokens:1000,cache_read_input_tokens:0,cache_creation_input_tokens:0,output_tokens:1};
+    say({type:'message_start',message:{id:'msg',model:body.model,usage}});say({type:'ping'});
+    say({type:'content_block_start',index:0,content_block:{type:'thinking',thinking:'',signature:''}});say({type:'content_block_delta',index:0,delta:{type:'thinking_delta',thinking:''}});say({type:'content_block_delta',index:0,delta:{type:'signature_delta',signature:'sig'}});say({type:'content_block_stop',index:0});
+    let n=1;
+    for(const b of x?.pause||x?.blocks||[]){say({type:'content_block_start',index:n,content_block:b});say({type:'content_block_stop',index:n});n++;}
+    if(!x?.pause){
+      const text=typeof x==='string'?x:x?.text??(x?.stop||x?.cut?'half of it':JSON.stringify(x));
+      say({type:'content_block_start',index:n,content_block:{type:'text',text:''}});
+      if(body.tools)say({type:'content_block_delta',index:n,delta:{type:'citations_delta',citation:{type:'web_search_result_location',url:'https://www.isaca.org/y',title:'ISACA'}}});
+      for(let i=0;i<text.length;i+=30)say({type:'content_block_delta',index:n,delta:{type:'text_delta',text:text.slice(i,i+30)}});
+      if(x?.cut)return setTimeout(()=>res.destroy(),20);
+      say({type:'content_block_stop',index:n});
+    }
+    say({type:'message_delta',delta:{stop_reason:x?.pause?'pause_turn':x?.stop||'end_turn'},usage:{output_tokens:200,...(body.tools&&{server_tool_use:{web_search_requests:1}})}});
+    say({type:'message_stop'});res.end();
+  }
   function make(id,body,job){
     const events=[],ears=new Set();let done=false,finish;
     const push=e=>{events.push({...e,sequence_number:events.length});for(const f of [...ears])f();};

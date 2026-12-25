@@ -54,6 +54,11 @@ Your first reply, in this order, without labels:
 Every later reply: respond to what the learner has just written. If it answers your question, say first whether it is right, then correct only what is missing or wrong in one or two sentences, then ask one harder variation. After two right answers in a row, say that the point is settled and stop asking. Never go through the four steps again.`,
   debrief: `The learner has finished a set or a paper. The material lists the questions they missed or guessed, with their choices. Find what the mistakes have in common. Name at most three patterns, each with the question numbers that show it and what to do differently when reading the next question. Unanswered questions, or more mistakes near the end, point to pace, not knowledge: say so. Do not go through the questions one by one. End with the single most useful next step. ${LATER}`,
 };
+const SECOND = `Another tutor, a different AI model, has just answered the learner. The last message holds that answer in <material>. You give the second opinion.
+First work out your own answer from the study material and the conversation, before you weigh theirs. Then reply:
+- One opening sentence that says plainly whether you agree, agree with a correction, or disagree. If you think the app's key or explanation is wrong, that comes first.
+- Then only what differs and the facts that decide it. If you agree, add the one thing most worth adding, or a sharper way to remember it, and stop.
+Do not repeat their answer. Do not agree out of politeness, and do not invent a disagreement. Ask no question at the end.`;
 const ONLINE = 'The learner asked you to check official sites. Search before you answer. Say which statement comes from which organisation, and the date of the page if it shows one. If the official sites do not answer the question, say that you found nothing official and mark the rest as your own knowledge.';
 
 const str = (description, extra) => ({ type: 'string', description, ...extra });
@@ -127,6 +132,39 @@ spoken_in names the language practised: write "said" and "better" in it and ever
   },
 };
 
+// ---------- Written cases ----------
+const CASE = obj({
+  title: str('Title of the case, without giving anything away'),
+  company: str('The company, its business and its systems in 60 to 120 words'),
+  task: str('What the learner is asked to do, as the lead auditor would say it, in two or three sentences'),
+  documents: list(obj({ name: str('Name of the document, such as "Interview note, operations manager, 12 March"'), text: str('The document itself, 120 to 300 words. Line breaks are allowed. Logs and lists show concrete dates, names of systems and figures') }), 'Four to six documents of different kinds'),
+  issues: list(obj({
+    topic: str('The topic id it belongs to, from the material'), title: str('The weakness in one sentence'), evidence: str('Which documents show it, and the facts in them'),
+    risk: str('What it can do to the business'), fix: str('What the auditor should recommend, removing the cause'),
+  }), 'Five to seven weaknesses'),
+  decoys: list(obj({ looks: str('Something in the documents that looks wrong'), fine: str('Why it is acceptable here') }), 'Two'),
+});
+const FAIR = obj({ checks: list(obj({ n: { type: 'integer' }, sound: { type: 'boolean', description: 'True only if the documents alone support the weakness and no stated fact contradicts it' } })) });
+const MARK = obj({
+  found: list(obj({ issue: { type: 'integer' }, half: { type: 'boolean', description: 'True if the learner saw the fact but not why it matters, or the other way round' }, quote: str('The learner\'s own words that show it, copied exactly') })),
+  missed: list(obj({ issue: { type: 'integer' }, where: str('Which document to read again and what to ask of it, without naming the weakness') })),
+  extra: list(obj({ said: str('A finding of the learner that is not on the list, in their own words'), verdict: str('Whether the documents support it, and why') })),
+  wrong: list(obj({ said: str('The learner\'s own words, copied exactly'), fix: str('What is right, and why') })),
+  report: str('How well the findings are written: condition, criteria, cause, effect and recommendation. Name the weakest of these and show the learner\'s own finding rewritten with it, in at most six sentences'),
+  next: str('One question about the most important weakness they missed or half saw'),
+});
+const AUTHOR = `Write one realistic information systems audit case for the learner to work on alone, from documents. <material> names the topics to draw on with their key points, and what this learner tends to miss.
+- Invent the company, people and systems. Choose an industry and a size that suit the topics, and do not reuse any case named in earlier_cases.
+- The documents are what an auditor would really be handed: interview notes, policy extracts, system or access logs, change tickets, contracts, minutes, configuration lists. Each has its own voice and a date.
+- Hide the weaknesses in facts, never in labels. Nobody in the documents may call anything a weakness, a gap or a risk. At least two weaknesses show only when two documents are read against each other, such as a policy and a log.
+- Every weakness can be proved from the documents alone. Spread them over the topics, from plain to subtle.
+- Two things look wrong but are acceptable, because a document states the reason.
+- Figures, dates and names agree across the documents, except where a difference is the point.
+- The title, the company text and the task give nothing away and do not say how many weaknesses there are.`;
+const REFEREE = `You are checking an audit case before a learner works on it. The documents and a numbered list of planted weaknesses are in <material>. For each weakness decide whether the documents alone prove it. Be strict: a weakness that needs an unstated assumption, or that a document explains away, is not sound. Check every one once.`;
+const MARKER = `The learner has read the documents of an audit case and written down what they found. <material> holds the case, the planted weaknesses, numbered, the decoys, and the learner's text. Judge meaning, not wording, and do not punish spelling, since they may have dictated it. A weakness counts as found only if the learner's own words show it. Quote one unbroken piece of at least five characters or three English words, in their script. Every weakness appears once, in found or in missed. If they reported a decoy as a weakness, put it in wrong with the reason. At most four entries in extra and four in wrong.`;
+const REVIEW = `\nAnother tutor, a different AI model, has already drafted this diagnosis. It is in draft_by_another_tutor. Check it against the record before you use it: every figure, every cause, every topic id, the minutes for each day and the order of lessons. Keep what holds, correct what does not, and add a cause only if the record shows it more strongly than one of theirs. Return the final version in the same form. Do not mention the draft or the other tutor.`;
+
 const WRITER = `Write new practice questions in the style of the CISA exam for a learner who keeps missing certain decisions. <material> lists the decision points with the rules behind them, a worked example, the learner's own mistakes and the questions already seen.
 - key_points and exam_tips hold the rule to test. worked_example is a case the learner has read: do not reuse its setting.
 - learner_mistakes shows options this learner wrongly chose. For each such decision point, build one wrong option of at least one question on the same misunderstanding, in new words.
@@ -150,18 +188,22 @@ const rules = (task, l, about, form = CHAT) => [BASE, 'Your task\n' + task, form
 const user = content => ({ role: 'user', content });
 
 /** A conversation. `messages` alternate, the last one is the learner's. */
-function talk({ kind, lang: l, context, messages, image, about, search }) {
+function talk({ kind, lang: l, context, messages, image, about, search, second }) {
   if (!Object.hasOwn(TASKS, kind)) throw new Fail('bad_request');
   if (!Array.isArray(messages)) throw new Fail('bad_request');
-  const input = [{ role: 'developer', content: rules(TASKS[kind] + (search ? '\n' + ONLINE : ''), l, about) }];
+  const input = [{ role: 'developer', content: rules((second ? SECOND : TASKS[kind]) + (search ? '\n' + ONLINE : ''), l, about) }];
   if (context) input.push(user(material(context)));
-  const said = messages.slice(-24).filter(m => m && ['user', 'assistant'].includes(m.role) && clip(m.text, 1).length)
+  // For a second opinion the answer to be judged is material, not something this tutor said.
+  const judged = second ? messages.at(-1) : null;
+  if (second && judged?.role !== 'assistant') throw new Fail('bad_request');
+  const said = (second ? messages.slice(0, -1) : messages).slice(-24).filter(m => m && ['user', 'assistant'].includes(m.role) && clip(m.text, 1).length)
     .map(m => ({ role: m.role, content: clip(m.text, 12_000) }));
   if (said.at(-1)?.role !== 'user') said.push(user(kind === 'ask' ? 'Explain this.' : 'Go ahead.'));
   if (image) {
     if (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(image)) throw new Fail('image_type');
     said.at(-1).content = [{ type: 'input_text', text: said.at(-1).content }, { type: 'input_image', image_url: image, detail: 'high' }];
   }
+  if (second) said.push(user('The other tutor answered:\n' + material(judged.text)));
   return [...input, ...said];
 }
 
@@ -177,7 +219,7 @@ function proved(quote, answer) {
 async function job(ai, { kind, lang: l, context, about }, signal) {
   if (!Object.hasOwn(JOBS, kind) || !context) throw new Fail('bad_request');
   const { form, schema, prompt } = JOBS[kind];
-  const input = [{ role: 'developer', content: rules(prompt, l, about, form) }, user(material(context))];
+  const input = [{ role: 'developer', content: rules(prompt + (kind === 'coach' && context.draft_by_another_tutor ? REVIEW : ''), l, about, form) }, user(material(context))];
   const { data, model } = await ai.respond({ kind, schema, input, signal });
   if (kind === 'grade') {
     // The count shown to the learner is made here from the points, not by the model.
@@ -192,6 +234,51 @@ async function job(ai, { kind, lang: l, context, about }, signal) {
     data.parts = data.parts.map(p => clip(p, 500).trim()).filter(Boolean).slice(0, 18);
     if (data.parts.length < 4) throw new Fail('openai_cut');
   }
+  return { ...data, by: model };
+}
+
+/**
+ * Two marks for one explanation. A point is safe only if both tutors heard it. Where they
+ * differ it counts as half, so that the learner says it again more clearly.
+ */
+function together(a, b) {
+  const has = r => new Set(r.covered.map(c => c.point)), one = has(a), two = has(b), of = (r, p) => r.missing.find(m => m.point === p);
+  const points = [...new Set([...a.covered, ...a.missing].map(x => x.point))].sort((x, y) => x - y), missing = [];
+  for (const p of points) if (!(one.has(p) && two.has(p))) {
+    const split = one.has(p) !== two.has(p), m = [of(a, p), of(b, p)].filter(Boolean);
+    missing.push({ point: p, half: split || m.some(x => x.half), hint: m.find(x => x.hint)?.hint || '', ...(split && { split }) });
+  }
+  const seen = new Set(), wrong = [...a.wrong, ...b.wrong].filter(w => { const k = words(w.said).join(''); return !seen.has(k) && seen.add(k); }).slice(0, 6);
+  return { ...a, covered: a.covered.filter(c => two.has(c.point)), missing, wrong, by: a.by, checked: b.by };
+}
+
+/** A case written by one model and checked by the other. Weaknesses it cannot prove are taken out. */
+async function casework(ai, { lang: l, context, about }, signal, step = () => {}) {
+  if (!Array.isArray(context?.topics) || !context.topics.length) throw new Fail('bad_request');
+  const ids = new Set(context.topics.map(t => t.id));
+  for (let round = 0; round < 2; round++) {
+    step(round ? 'more' : 'write');
+    const { data, model } = await ai.respond({ kind: 'case', tier: 'second', turn: round, schema: CASE, signal, input: [{ role: 'developer', content: rules(AUTHOR, l, about, FIELDS) }, user(material(context))] });
+    const whole = { ...data, documents: data.documents.filter(d => d.name && d.text), issues: data.issues.filter(i => i.title && i.evidence) };
+    if (whole.documents.length < 3) continue;
+    step('check');
+    const seen = await ai.respond({ kind: 'case_check', turn: round, schema: FAIR, signal, input: [{ role: 'developer', content: REFEREE }, user(material({ company: whole.company, documents: whole.documents, weaknesses: whole.issues.map((x, i) => ({ n: i + 1, title: x.title, evidence: x.evidence })) }))] });
+    const issues = whole.issues.filter((_, i) => seen.data.checks.find(c => c.n === i + 1)?.sound).map(i => ({ ...i, topic: ids.has(i.topic) ? i.topic : '' }));
+    if (issues.length >= 3) return { ...whole, issues, by: model, checked: seen.model };
+  }
+  throw new Fail('no_case');
+}
+/** Marks what the learner wrote about a case. The count is made here, from their own words. */
+async function mark(ai, { lang: l, context, about }, signal) {
+  const { issues, answer } = context || {};
+  if (!Array.isArray(issues) || typeof answer !== 'string') throw new Fail('bad_request');
+  const shown = { ...context, issues: issues.map((x, i) => ({ n: i + 1, ...x })) };
+  const { data, model } = await ai.respond({ kind: 'mark', schema: MARK, signal, input: [{ role: 'developer', content: rules(MARKER, l, about, FIELDS) }, user(material(shown))] });
+  const valid = x => Number.isInteger(x.issue) && x.issue >= 1 && x.issue <= issues.length, have = new Map();
+  for (const f of data.found) if (valid(f) && !have.has(f.issue) && proved(f.quote, answer)) have.set(f.issue, f);
+  const where = new Map(data.missed.filter(valid).map(m => [m.issue, m.where]));
+  data.found = [...have.values()].sort((a, b) => a.issue - b.issue);
+  data.missed = issues.map((_, i) => i + 1).filter(n => !have.has(n)).map(issue => ({ issue, where: where.get(issue) || '' }));
   return { ...data, by: model };
 }
 
@@ -215,12 +302,12 @@ async function quiz(ai, { id, lang: l, context, count = 5, about }, signal, step
   const targets = context?.targets;
   if (!Array.isArray(targets) || !targets.length || targets.length > 12) throw new Fail('bad_request');
   const want = Math.min(10, Math.max(1, count | 0)), kept = [], ids = new Set(targets.map(t => t.id));
-  let dropped = 0, model = '';
+  let dropped = 0, model = '', second = '';
   const check = (kind, tier, content, schema, shown) => patient(() => ai.respond({ kind, tier, schema, signal, input: [{ role: 'developer', content }, user(material(shown))] }));
   // One failed call must not throw away questions that are already written and checked.
   const patient = async work => {
     for (let turn = 1; ; turn++) try { return await work(); } catch (e) {
-      if (signal?.aborted || turn > 2 || !['openai_busy', 'openai_down', 'openai_cut'].includes(e.code)) throw e;
+      if (signal?.aborted || turn > 2 || !/_(busy|down|cut)$/.test(e.code)) throw e;
       await new Promise(r => setTimeout(r, turn * (ai.pause ?? 4000)));
     }
   };
@@ -241,6 +328,7 @@ async function quiz(ai, { id, lang: l, context, count = 5, about }, signal, step
     step('check');
     const blind = drafts.map((q, n) => ({ n, zh: q.zh, en: q.en, options: q.options }));
     const solved = await Promise.all(['deep', 'second'].map(tier => check('quiz_check', tier, SOLVER, SOLVE, blind)));
+    second = solved[1].model;
     const agreed = drafts.map((q, n) => ({ ...q, n })).filter(q => solved.every(c => { const a = c.data.answers.find(x => x.n === q.n); return a && a.choice === q.key && a.rival === -1 && !a.misleads; }));
     const proof = agreed.length ? (await check('quiz_why', 'second', PROVER, PROOF, agreed.map(({ n, zh, en, options, key, why }) => ({ n, zh, en, options, key, why })))).data.checks : [];
     const fine = agreed.filter(q => proof.find(c => c.n === q.n)?.wrong.length === 0);
@@ -248,7 +336,7 @@ async function quiz(ai, { id, lang: l, context, count = 5, about }, signal, step
     for (const { n, ...q } of fine) if (kept.length < want) kept.push(q);
   } catch (e) { if (signal?.aborted || !kept.length) throw e; break; }
   if (!kept.length) throw new Fail('no_questions');
-  return { questions: kept, dropped, wanted: want, by: model };
+  return { questions: kept, dropped, wanted: want, by: model, checked: second };
 }
 
 // ---------- Speech ----------
@@ -287,7 +375,7 @@ ${about ? '\nThe learner about themselves:\n' + clip(about, 800) : ''}`;
 }
 const opening = { drill: 'Greet the learner in a few words and ask the first question.', interview: 'Greet the auditor in character and ask what they would like to look at.', report: 'Greet the auditor in character and ask what they found.', free: 'Greet the learner in a few words and ask what they want to work on.' };
 
-const StudyTeaching = { Fail, LANGS, SOURCES, JOBS, VOICES, HEARD, talk, proved, job, quiz, reading, scene, opening };
+const StudyTeaching = { Fail, together, casework, mark, LANGS, SOURCES, JOBS, VOICES, HEARD, talk, proved, job, quiz, reading, scene, opening };
 if (typeof module !== 'undefined') module.exports = StudyTeaching;
 root.StudyTeaching = StudyTeaching;
 })(typeof window === 'undefined' ? globalThis : window);

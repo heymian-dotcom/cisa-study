@@ -6,7 +6,7 @@ window.StudyTutor=(()=>{
   const LANG={yue:'广东话',hant:'繁体书面语',hans:'简体书面语',en:'English',ja:'日本語'};
   const SPOKEN={yue:'广东话',hans:'普通话',en:'English',ja:'日本語'};
   const VOICE={marin:'Marin',cedar:'Cedar',coral:'Coral',sage:'Sage',ash:'Ash',verse:'Verse'};
-  const TABS=[['ask','提问'],['teach','讲解'],['quiz','出题'],['voice','对练'],['listen','听书'],['coach','诊断'],['history','记录']];
+  const TABS=[['ask','提问'],['teach','讲解'],['quiz','出题'],['case','案例'],['voice','对练'],['listen','听书'],['coach','诊断'],['history','记录']];
   // The app's own words inside text that is marked as fixed.
   const T=x=>StudyLanguage.text(x);
   const own=()=>StudyLanguage.script==='cn'?'hans':'yue';
@@ -47,8 +47,14 @@ window.StudyTutor=(()=>{
   const voiceField=()=>`<label class="field">声音<select data-pref="voice">${options(VOICE,prefs.voice)}</select></label>`;
   const bindPrefs=el=>el.querySelectorAll('[data-pref]').forEach(s=>s.onchange=()=>setPref({[s.dataset.pref]:s.value}));
   const topicOptions=(C,now)=>C.SECTIONS.map(s=>`<optgroup label="${s.id} ${C.esc(s.titleZh)}">${s.topicIds.map(t=>`<option value="${t}" ${t===now?'selected':''}>${t} ${C.esc(C.TOPIC_MAP[t].titleZh)}${C.state.lessonsDone[t]?' · 已读':''}</option>`).join('')}</optgroup>`).join('');
+  /** A model id as people say it. */
+  const brand=m=>/^claude/.test(m||'')?'Claude '+m.slice(7).replace(/^[a-z]/,c=>c.toUpperCase()).replace(/-(\d+)-(\d+).*/,' $1.$2'):/^gpt/.test(m||'')?'GPT-'+m.slice(4).replace(/-([a-z])/,(_,c)=>' '+c.toUpperCase()):'';
+  const signed=r=>{const a=brand(r?.by),b=brand(r?.checked);return a?`<p class="faint ai-by">${CISA.esc(b&&b!==a?a+' 和 '+b+' 一起核对':a)}</p>`:'';};
+  const teacher=()=>AI.hasClaude()&&['claude','both'].includes(prefs.teacher)?prefs.teacher:'gpt';
+  const teacherField=()=>AI.hasClaude()?`<label class="field">老师<select data-pref="teacher">${options({gpt:'GPT',claude:'Claude',both:'两位一起'},teacher())}</select></label>`:'';
   const busy=(b,on,text)=>{b.disabled=on;if(text)b.textContent=text;};
-  const PATIENCE='请留在这一页。手机锁屏或切换应用，回来时会自动接上。';
+  // GPT's answers can be picked up after a locked screen. Claude's cannot.
+  const patience=()=>AI.hasClaude()?'请留在这一页，并保持画面开着。':'请留在这一页。手机锁屏或切换应用，回来时会自动接上。';
   const save=(item,type,title,data)=>AI.records.set(item,type,title,data).catch(()=>{});
   // Half-written work survives a failed request and a new sign-in, in this tab only.
   const draft={get:k=>{try{return sessionStorage.getItem('cisa_ai_draft_'+k)||'';}catch{return '';}},set(k,v){try{v?sessionStorage.setItem('cisa_ai_draft_'+k,v):sessionStorage.removeItem('cisa_ai_draft_'+k);}catch{}}};
@@ -134,14 +140,27 @@ window.StudyTutor=(()=>{
     const $=s=>el.querySelector(s),talk=$('.ai-talk'),box=$('textarea'),go=$('[data-send]'),shot=$('.ai-photo');
     const bubble=(role,html)=>{const d=document.createElement('div');d.className='ai-'+role;d.innerHTML=html;talk.append(d);return d;};
     const links=l=>{const ok=(l||[]).filter(x=>/^https:\/\//.test(x.url));return ok.length?`<p class="ai-links">${ok.map(x=>`<a href="${C.esc(x.url)}" target="_blank" rel="noopener noreferrer">${C.esc(x.title)} ↗</a>`).join('')}</p>`:'';};
-    const show=(m,pic)=>bubble(m.role==='user'?'me':'it',m.role==='user'?`<p>${C.esc(m.text)}</p>${pic?`<img src="${pic}" alt="">`:m.photo?`<p class="ai-wait">${T('照片没有保存，要再问请重新加入。')}</p>`:''}`:md(C,m.text)+links(m.links)+(m.note?`<p class="ai-wait">${C.esc(T(m.note))}</p>`:''));
+    const show=(m,pic)=>bubble(m.role==='user'?'me':'it',(m.second?`<p class="faint ai-by">${T('第二意见')} · ${C.esc(brand(m.by))}</p>`:m.role!=='user'&&AI.hasClaude()&&m.by?`<p class="faint ai-by">${C.esc(brand(m.by))}</p>`:'')+(m.role==='user'?`<p>${C.esc(m.text)}</p>${pic?`<img src="${pic}" alt="">`:m.photo?`<p class="ai-wait">${T('照片没有保存，要再问请重新加入。')}</p>`:''}`:md(C,m.text)+links(m.links)+(m.note?`<p class="ai-wait">${C.esc(T(m.note))}</p>`:'')));
     messages.forEach(m=>show(m));
+    // Under the latest answer, the other tutor can be asked whether it holds.
+    const offer=()=>{
+      talk.querySelector('[data-second]')?.remove();
+      const m=messages.at(-1);
+      if(run||!AI.hasClaude()||m?.role!=='assistant'||m.second)return;
+      const b=document.createElement('button');
+      b.type='button';b.className='btn sm';b.dataset.second='';b.textContent=T(/^claude/.test(m.by||'')?'问 GPT 同不同意':'问 Claude 同不同意');
+      b.onclick=()=>ask('','','',false,true);talk.append(b);
+    };
     const grow=()=>{box.style.height='auto';box.style.height=Math.min(box.scrollHeight+2,260)+'px';if(keep)draft.set(keep,box.value);};
     const picture=x=>{image=x;shot.hidden=!x;if(x)shot.querySelector('img').src=x;};
     if(keep)box.value=draft.get(keep);
     box.oninput=grow;
-    async function ask(text,pic=image,old='',only=false){
+    // What the models are sent. A second opinion is marked, so that nobody takes it for their own words.
+    const sent=()=>messages.slice(-24).map(m=>({role:m.role,text:m.second?`(Second opinion of another tutor)\n${m.text}`:m.text}));
+    async function ask(text,pic=image,old='',only=false,second=false){
       if(run)return;
+      const who=second?(/^claude/.test(messages.at(-1).by||'')?'gpt':'claude'):teacher()==='claude'?'claude':'gpt';
+      talk.querySelector('[data-second]')?.remove();
       let mine=null,m=null;
       if(text||pic){m={role:'user',text:text||T('请讲解这张图。'),...(pic&&{photo:true})};messages.push(m);mine=show(m,pic);}
       if(pic)last=pic;
@@ -151,12 +170,12 @@ window.StudyTutor=(()=>{
       let said='',due=0;
       const paint=()=>{due=0;out.innerHTML=md(C,said);},name=old||AI.id();
       // Phones may reload a page in the background. The answer is then picked up by its name.
-      if(keep)draft.set(keep+'-run',JSON.stringify({name,at:Date.now(),kind,ref,title,item,messages,quick,search,pictured:!!last}));
+      if(keep&&!second)draft.set(keep+'-run',JSON.stringify({name,at:Date.now(),kind,ref,title,item,messages,quick,search,pictured:!!last}));
       try{
-        const done=await AI.job('/v1/tutor',{id:name,...(only&&{resume:true}),kind,lang:prefs.lang,context:rebuild(C,ref),messages:messages.slice(-24).map(({role,text})=>({role,text})),quick,search,...(last&&{image:last})},
-          e=>{if(e.type==='text'){said+=e.text;due||=requestAnimationFrame(paint);}},stop.signal);
+        const done=await AI.job('/v1/tutor',{id:name,who,...(second&&{second:true}),...(only&&{resume:true}),kind,lang:prefs.lang,context:rebuild(C,ref),messages:sent(),quick,search,...(last&&{image:last})},
+          e=>{if(e.type==='text'){said+=e.text;due||=requestAnimationFrame(paint);}else if(e.type==='fresh'){said='';out.innerHTML=`<p class="ai-wait">${T('重新连线，再答一次')}</p>`;}},stop.signal);
         cancelAnimationFrame(due);
-        const a={role:'assistant',text:done.text,...(done.links?.length&&{links:done.links}),...(searched&&!done.links?.length&&{note:'没有找到官方来源，以上内容请自行核对。'})};
+        const a={role:'assistant',text:done.text,by:done.by,...(second&&{second:true}),...(done.links?.length&&{links:done.links}),...(searched&&!done.links?.length&&{note:'没有找到官方来源，以上内容请自行核对。'})};
         messages.push(a);out.remove();show(a);
         save(item,'chat',title?T(title):messages.find(x=>x.role==='user')?.text.slice(0,60)||T('对话'),{kind,ref,messages});
       }catch(e){
@@ -166,11 +185,14 @@ window.StudyTutor=(()=>{
         if(m){messages.splice(messages.indexOf(m),1);if(!said){mine.remove();if(!box.value){box.value=text;picture(pic);grow();}}}
         const again=document.createElement('button');
         again.type='button';again.className='btn sm';again.textContent=T('再试一次');
-        again.onclick=()=>{out.remove();if(m){mine.remove();if(box.value===text)box.value='';}ask(text,pic,['offline','openai_down','signin'].includes(e.code)?name:'');};
+        again.onclick=()=>{out.remove();if(m){mine.remove();if(box.value===text)box.value='';}ask(text,pic,['offline','openai_down','signin'].includes(e.code)?name:'',false,second);};
         out.append(again);
       }
       if(keep)draft.set(keep+'-run','');
       off();run=null;go.textContent='发送';
+      if(!el.isConnected||messages.at(-1)?.role!=='assistant')return;
+      if(teacher()==='both'&&!second&&!stop.signal.aborted&&!messages.at(-1).second)return ask('','','',false,true);
+      offer();
     }
     $('form').onsubmit=e=>{e.preventDefault();if(run)return run.abort();const t=box.value.trim();if(t||image)ask(t);};
     // While an answer is on its way, Enter waits. Only the button stops it.
@@ -186,7 +208,7 @@ window.StudyTutor=(()=>{
     }
     el.querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>ask(T(hints[+b.dataset.hint])));
     dictate(C,$('[data-mic]'),box);
-    if(resume)ask('','',resume,true);else if(begin)ask('');
+    if(resume)ask('','',resume,true);else if(begin)ask('');else offer();
     return {ask};
   }
 
@@ -243,7 +265,7 @@ window.StudyTutor=(()=>{
     const t=C.TOPIC_MAP[params.get('topic')],weak=X.weak(C,2);
     const hints=t?[`用一个例子讲清楚${t.titleZh}`,'这一节考试最常考什么？','考我三个问题，逐个来']:
       [...weak.map(d=>`我总是分不清「${C.DECISIONS[d].label}」，请讲清楚`),'审计师和管理层的责任怎样分？','用一个例子讲 RTO 和 RPO'].slice(0,3);
-    const body=shell(C,el,'ask',`<div class="ai-bar"><label class="field">关于<select id="ai-topic"><option value="">全部内容</option>${topicOptions(C,t?.id)}</select></label>${langField()}</div><button type="button" class="btn sm ghost" id="ai-new">开始新对话</button><div id="ai-chat"></div>`);
+    const body=shell(C,el,'ask',`<div class="ai-bar"><label class="field">关于<select id="ai-topic"><option value="">全部内容</option>${topicOptions(C,t?.id)}</select></label>${langField()}${teacherField()}</div><button type="button" class="btn sm ghost" id="ai-new">开始新对话</button><div id="ai-chat"></div>`);
     body.querySelector('#ai-new').onclick=()=>{draft.set('ask-run','');C.go(location.hash);};
     bindPrefs(body);
     let going=null;
@@ -281,9 +303,9 @@ window.StudyTutor=(()=>{
   }
   function graded(C,t,r){
     const p=t.lesson.keyPoints,point=n=>C.esc(p[n-1]?.zh||'');
-    return `<div class="ai-result"><p class="ai-score"><b>${r.covered.length} / ${p.length}</b> 个要点讲到了</p>
+    return `<div class="ai-result"><p class="ai-score"><b>${r.covered.length} / ${p.length}</b> 个要点讲到了</p>${signed(r)}
       ${r.wrong.length?`<h3>讲错的</h3><ul class="ai-points">${r.wrong.map(w=>`<li class="bad" data-script="fixed"><b>${C.esc(w.said)}</b><p>${C.esc(w.fix)}</p></li>`).join('')}</ul>`:''}
-      ${r.missing.length?`<h3>漏掉或只讲了一半的，先试着答提示</h3><ul class="ai-points">${r.missing.map(m=>`<li>${m.half?'<small>讲到一半</small>':''}${m.hint?`<p data-script="fixed">${C.esc(m.hint)}</p>`:'<p>这一点没有讲到。</p>'}<details><summary>看要点</summary><p>${point(m.point)}</p></details></li>`).join('')}</ul>`:''}
+      ${r.missing.length?`<h3>漏掉或只讲了一半的，先试着答提示</h3><ul class="ai-points">${r.missing.map(m=>`<li>${m.split?'<small>两位老师意见不同，请再讲清楚一点</small>':m.half?'<small>讲到一半</small>':''}${m.hint?`<p data-script="fixed">${C.esc(m.hint)}</p>`:'<p>这一点没有讲到。</p>'}<details><summary>看要点</summary><p>${point(m.point)}</p></details></li>`).join('')}</ul>`:''}
       ${r.covered.length?`<details><summary>讲到的 ${r.covered.length} 点</summary><ul class="ai-points">${r.covered.map(c=>`<li><b>${point(c.point)}</b><p data-script="fixed">「${C.esc(c.quote)}」</p></li>`).join('')}</ul></details>`:''}
       <details data-example><summary>示范怎样讲</summary><p data-script="fixed">${C.esc(r.example||'')}</p></details>
       <h3>追问</h3><div data-more></div>
@@ -302,7 +324,7 @@ window.StudyTutor=(()=>{
     const body=shell(C,el,'quiz',`<p class="ai-lead">按你答错和没把握的判断点出全新的题。每题写好后，再由两次独立作答核对答案，另外核对解析，不合格的不会给你看。这些题不计入达标和模考成绩。</p>
       <fieldset class="ai-pick"><legend>考哪些判断</legend>${rows.map(d=>`<label><input type="checkbox" value="${d}" ${on.has(d)?'checked':''}><span>${C.esc(C.DECISIONS[d].label)}<small>${C.DECISIONS[d].topic}${weak.includes(d)?' · 答错或没把握':''}</small></span></label>`).join('')}</fieldset>
       <div class="ai-bar"><label class="field">题数<select id="ai-count">${[3,5,7,10].map(n=>`<option ${n===5?'selected':''}>${n}</option>`).join('')}</select></label></div>
-      <button class="btn primary" id="ai-write">写新题</button><p class="ai-status" role="status"></p><p class="faint" id="ai-wait-note" hidden>最高档思考，写题和复核可能要十分钟以上。${PATIENCE}</p>`);
+      <button class="btn primary" id="ai-write">写新题</button><p class="ai-status" role="status"></p><p class="faint" id="ai-wait-note" hidden>最高档思考，写题和复核可能要十分钟以上。${patience()}</p>`);
     const go=body.querySelector('#ai-write'),status=body.querySelector('.ai-status');
     go.onclick=async()=>{
       const ids=[...body.querySelectorAll('.ai-pick input:checked')].map(x=>x.value);
@@ -312,9 +334,9 @@ window.StudyTutor=(()=>{
       await run(C,{button:go,status,label:'写新题'},async signal=>{
         status.textContent='正在写题。';
         const x=await AI.job('/v1/make',{kind:'quiz',lang:'hans',count:wanted,title:T('AI 新题'),context:X.targets(C,ids)},
-          e=>{const t={write:'正在写题。',check:'正在独立作答复核。',more:'有些题没有通过，正在补写。'}[e.step]||(e.type==='again'?'正在重新连线。':'');if(t)status.textContent=t;},signal);
+          e=>{const t={write:'正在写题。',check:AI.hasClaude()?'GPT 和 Claude 正在各自作答复核。':'正在独立作答复核。',more:'有些题没有通过，正在补写。'}[e.step]||(e.type==='again'?'正在重新连线。':'');if(t)status.textContent=t;},signal);
         X.remember(x.data.questions);
-        quiz={item:x.id,questions:x.data.questions,dropped:+x.data.dropped||0,wanted,answers:[]};
+        quiz={item:x.id,by:x.data.by,checked:x.data.checked,questions:x.data.questions,dropped:+x.data.dropped||0,wanted,answers:[]};
         runQuiz(C,body,quiz);scrollTo({top:0});body.querySelector('.qstem').focus({preventScroll:true});
       });
       if(note.isConnected)note.hidden=true;
@@ -344,7 +366,7 @@ window.StudyTutor=(()=>{
     const end=()=>{
       if(!old)quiz=null;
       const right=s.questions.filter((q,i)=>s.answers[i]===q.key).length,n=s.questions.length,dropped=+s.dropped||0;
-      body.innerHTML=`<div class="ai-result"><p class="ai-score"><b>${right} / ${n}</b> 题答对</p>
+      body.innerHTML=`<div class="ai-result"><p class="ai-score"><b>${right} / ${n}</b> 题答对</p>${signed(s)}
         ${s.wanted>n?`<p class="faint">要求 ${+s.wanted} 题，通过复核 ${n} 题。</p>`:dropped?`<p class="faint">另有 ${dropped} 题没有通过复核，已丢弃。</p>`:''}
         <ul class="ai-points">${s.questions.map((q,i)=>{const a=s.answers[i],good=a===q.key;return `<li class="${good?'':'bad'}"><b>${i+1}. ${C.esc(C.DECISIONS[q.target]?.label||'')} · ${good?'答对':'答错'}</b>
           <details><summary>看题目和解析</summary><p>${both(q)}</p>${[...new Set([q.key,a])].filter(j=>q.options[j]).map(j=>`<p><b>${j===q.key?'最佳答案':'你的选择'}：</b>${both(q.options[j])}</p><p>${both(q.why[j])}</p>`).join('')}</details>
@@ -354,6 +376,69 @@ window.StudyTutor=(()=>{
       if(more)more.onclick=()=>{drawn='';C.rerender();};
     };
     n<0?end():paint(n);
+  }
+
+  // ---------- Written cases ----------
+  let casing=null;
+  async function casePage(C,el){
+    if(!AI.hasClaude()){shell(C,el,'case','<p class="ai-lead">读访谈记录、制度和系统记录，自己找出问题。案例由 Claude 写，GPT 核对和批改。</p><p>要先加入 Claude。</p><p><a class="btn primary" href="#/ai/safety">去加入 Claude</a></p>');return;}
+    const body=shell(C,el,'case',`<p class="ai-lead">读访谈记录、制度和系统记录，像真的审计一样自己找出问题，写下来再批改。案例由 Claude 写，GPT 先核对每个问题都有证据，再批改你的答案。</p>
+      <div class="ai-bar"><label class="field">范围<select id="ai-where"><option value="weak">我的弱点</option>${C.PARTS.map(p=>`<option value="${p.part}">${p.part} ${C.esc(p.titleZh||p.title||'')}</option>`).join('')}</select></label>${langField()}</div>
+      <button class="btn primary" id="ai-case">写一宗新案例</button><p class="ai-status" role="status"></p><p class="faint">最高档思考，写和核对可能要十分钟以上。Claude 写的时候，请保持画面开着。</p><div id="ai-cases"></div>`);
+    bindPrefs(body);
+    const go=body.querySelector('#ai-case'),status=body.querySelector('.ai-status'),where=body.querySelector('#ai-where');
+    const all=(await AI.records.list().catch(()=>[])).filter(x=>x.type==='case');
+    if(!body.isConnected)return;
+    if(all.length)body.querySelector('#ai-cases').innerHTML=`<h2>做过和未做完的</h2><ul class="ai-list">${all.map(x=>`<li><a href="#/ai/history?id=${encodeURIComponent(x.id)}"><b data-script="fixed">${C.esc(x.title)}</b><small>${new Date(x.at).toLocaleDateString('zh-CN',{month:'long',day:'numeric'})}</small></a></li>`).join('')}</ul>`;
+    go.onclick=()=>run(C,{button:go,status,label:'写一宗新案例'},async signal=>{
+      status.textContent='Claude 正在写案例。';
+      // Pressed again after a broken line, it is the same piece of work.
+      const key=where.value+prefs.lang;
+      if(casing?.key!==key)casing={key,context:X.casework(C,where.value,all.map(x=>x.title))};
+      const x=await AI.job('/v1/make',{kind:'case',lang:prefs.lang,title:T('案例'),context:casing.context},e=>{const t={write:'Claude 正在写案例。',check:'GPT 正在核对每个问题有没有证据。',more:'有些问题证据不足，正在重写。'}[e.step]||(e.type==='again'?'正在重新连线。':'');if(t)status.textContent=t;},signal);
+      casing=null;
+      await save(x.id,'case',x.data.title,{case:x.data});
+      C.go('#/ai/history?id='+x.id);
+    });
+  }
+  /** A case to read and answer, or with its marks. The weaknesses stay out of the page until then. */
+  function openCase(C,box,id,d){
+    const c=d.case,doc=t=>C.esc(t);
+    box.innerHTML=`<div class="ai-case"><p data-script="fixed">${doc(c.company)}</p><p data-script="fixed"><b>${doc(c.task)}</b></p>
+      <h3>文件</h3><div data-script="fixed">${c.documents.map((x,i)=>`<details ${i||d.result?'':'open'}><summary>${doc(x.name)}</summary><p class="ai-doc">${doc(x.text)}</p></details>`).join('')}</div>
+      <form class="ai-form"><h3>你的发现</h3><textarea rows="10" aria-label="你的发现" placeholder="每个问题写：看到什么，不符合什么，为什么会发生，有什么影响，建议怎样改。">${d.answer?C.esc(d.answer):''}</textarea>
+        <div class="ai-tools"><button type="button" data-mic aria-pressed="false">说话</button><button class="btn primary">${d.result?'改好了，再批改':'写完了，请批改'}</button></div><p class="ai-status" role="status"></p></form><div data-marks></div>
+      <p class="faint ai-by">${doc(brand(c.by))} 写，${doc(brand(c.checked))} 核对。公司和人物都是虚构的。</p></div>`;
+    const form=box.querySelector('form'),text=form.querySelector('textarea'),go=form.querySelector('.primary'),status=form.querySelector('.ai-status'),out=box.querySelector('[data-marks]');
+    if(!d.answer)text.value=draft.get('case'+id);
+    text.oninput=()=>draft.set('case'+id,text.value);
+    dictate(C,form.querySelector('[data-mic]'),text);
+    const marks=()=>{out.innerHTML=marked(C,c,d.result);chat(C,out.querySelector('[data-more]'),{small:true,title:'案例 · '+c.title,messages:[{role:'assistant',text:d.result.next,by:d.result.by}],ref:{text:JSON.stringify({company:c.company,documents:c.documents,weaknesses:c.issues,learner_wrote:d.answer,marks:d.result})}});};
+    if(d.result)marks();
+    form.onsubmit=async e=>{
+      e.preventDefault();
+      const answer=text.value.trim();
+      if(answer.length<15){C.toast('先多写几句。');return;}
+      await run(C,{button:go,status,label:d.result?'改好了，再批改':'写完了，请批改',done:'改好了，再批改'},async signal=>{
+        status.textContent='正在逐个问题核对，可能要几分钟。';
+        const {data}=await AI.job('/v1/make',{kind:'mark',lang:prefs.lang,context:{company:c.company,task:c.task,documents:c.documents,issues:c.issues,decoys:c.decoys,answer}},undefined,signal);
+        d={...d,answer,result:data};await save(id,'case',c.title,d);draft.set('case'+id,'');
+        marks();out.scrollIntoView({block:'start',behavior:'smooth'});
+      });
+    };
+  }
+  function marked(C,c,r){
+    const issue=n=>c.issues[n-1]||{},e=C.esc,topic=t=>C.TOPIC_MAP[t]?`<a href="#/learn/${t}">${t} ${e(C.TOPIC_MAP[t].titleZh)}</a>`:'';
+    const full=n=>{const x=issue(n);return `<p><b>${e(x.title)}</b></p><p>${e(x.evidence)}</p><p>${e(x.risk)}</p><p>${e(x.fix)}</p>`;};
+    const half=r.found.filter(f=>f.half).length;
+    return `<div class="ai-result"><p class="ai-score"><b>${r.found.length} / ${c.issues.length}</b> 个问题找到了${half?`，其中 ${half} 个只讲了一半`:''}</p>${signed(r)}
+      ${r.missed.length?`<h3>漏掉的，先回去看文件</h3><ul class="ai-points">${r.missed.map(m=>`<li>${m.where?`<p data-script="fixed">${e(m.where)}</p>`:'<p>这一个没有写到。</p>'}<details><summary>看答案</summary><div data-script="fixed">${full(m.issue)}</div>${topic(issue(m.issue).topic)}</details></li>`).join('')}</ul>`:''}
+      ${r.found.length?`<h3>找到的</h3><ul class="ai-points">${r.found.map(f=>`<li>${f.half?'<small>只讲了一半</small>':''}<p data-script="fixed">「${e(f.quote)}」</p><details><summary>看完整答案</summary><div data-script="fixed">${full(f.issue)}</div>${topic(issue(f.issue).topic)}</details></li>`).join('')}</ul>`:''}
+      ${r.wrong.length?`<h3>判断错的</h3><ul class="ai-points" data-script="fixed">${r.wrong.map(w=>`<li class="bad"><b>${e(w.said)}</b><p>${e(w.fix)}</p></li>`).join('')}</ul>`:''}
+      ${r.extra.length?`<h3>你另外写的</h3><ul class="ai-points" data-script="fixed">${r.extra.map(x=>`<li><b>${e(x.said)}</b><p>${e(x.verdict)}</p></li>`).join('')}</ul>`:''}
+      <h3>写法</h3><p data-script="fixed">${e(r.report)}</p>
+      ${c.decoys?.length?`<details><summary>看起来有问题，其实可以接受的</summary><ul class="ai-points" data-script="fixed">${c.decoys.map(x=>`<li><b>${e(x.looks)}</b><p>${e(x.fine)}</p></li>`).join('')}</ul></details>`:''}
+      <h3>追问</h3><div data-more></div></div>`;
   }
 
   const MODES={drill:['口试','AI 逐题问，你开口答。先问你答错过的判断。'],interview:['访谈','AI 扮演 IT 主管，你是审计师。问得准才会说出弱点，最后点评。'],report:['汇报','AI 扮演总部内审经理，你说明审计发现，它会追问。可以用日本語练习。'],free:['自由谈','想到什么谈什么。']};
@@ -437,7 +522,7 @@ window.StudyTutor=(()=>{
     const t=C.TOPIC_MAP[params.get('topic')]||C.TOPIC_MAP[X.recent(C,1)[0]],on=AI.on();
     const body=on?shell(C,el,'listen',`<p class="ai-lead">把一节精讲变成五六分钟的声音课，通勤时听。做好后存在这台装置，没有网络也能听。</p>
       <div class="ai-bar"><label class="field">哪一节<select id="ai-topic">${topicOptions(C,t.id)}</select></label>${tongueField()}${voiceField()}</div>
-      <div class="row"><button class="btn primary" id="ai-produce">制作 ${t.id} 的声音课</button><span class="ai-status" role="status"></span></div><p class="faint" id="ai-wait-note" hidden>写讲稿和录音可能要几分钟。${PATIENCE}</p>
+      <div class="row"><button class="btn primary" id="ai-produce">制作 ${t.id} 的声音课</button><span class="ai-status" role="status"></span></div><p class="faint" id="ai-wait-note" hidden>写讲稿和录音可能要几分钟。${patience()}</p>
       <div id="ai-player"></div><div id="ai-episodes"></div>`):(el.innerHTML='<div class="ai-page"><h1>声音课</h1><p class="muted">登录已到期。已经做好的声音课仍然可以听。<a href="#/ai">重新登录</a></p><div id="ai-player"></div><div id="ai-episodes"></div></div>',el.firstElementChild);
     const $=s=>body.querySelector(s);
     const list=async()=>{
@@ -486,7 +571,7 @@ window.StudyTutor=(()=>{
     sprint:['限时短测',()=>'#/practice?mode=mock&paper=sprint'],paper:['整卷',()=>'#/practice?mode=mock'],rest:['休息',()=>'']};
   const NEEDS=['lesson','practice','teach'];
   function plan(C,r){
-    return `<div class="ai-result"><p class="ai-lead" data-script="fixed">${C.esc(r.verdict)}</p>
+    return `<div class="ai-result"><p class="ai-lead" data-script="fixed">${C.esc(r.verdict)}</p>${signed(r)}
       <h3>原因</h3><ul class="ai-points">${r.causes.map(c=>`<li data-script="fixed"><b>${C.esc(c.title)}</b><p>${C.esc(c.evidence)}</p><p>${C.esc(c.fix)}</p>${c.topics.filter(t=>C.TOPIC_MAP[t]).map(t=>`<a href="#/learn/${t}">${t}</a>`).join(' ')}</li>`).join('')}</ul>
       <h3>接下来七天</h3><ol class="ai-week">${r.week.slice(0,7).map(d=>`<li><b>第 ${+d.day||''} 天</b><ul>${d.tasks.filter(x=>TASK[x.type]&&(!NEEDS.includes(x.type)||C.TOPIC_MAP[x.topic])).map(x=>{const [n,to]=TASK[x.type],link=to(x.topic);
         return `<li>${link?`<a href="${link}">${n}${NEEDS.includes(x.type)?' '+x.topic:''}</a>`:n}<small data-script="fixed">${C.esc(x.why)}</small></li>`;}).join('')}</ul></li>`).join('')}</ol>
@@ -494,12 +579,13 @@ window.StudyTutor=(()=>{
   }
   /** What the latest explanations, AI questions and spoken drills showed. */
   async function withTutor(C){
-    const items=await AI.records.list(),pick=items.filter(x=>['grade','quiz','oral'].includes(x.type)).slice(0,8);
+    const items=await AI.records.list(),pick=items.filter(x=>['grade','quiz','oral','case'].includes(x.type)).slice(0,8);
     const all=await Promise.all(pick.map(x=>AI.records.get(x.id).catch(()=>null)));
     return all.filter(Boolean).map(({type,at,data:d})=>{
       const date=StudyProgress.day(at),t=C.TOPIC_MAP[d.topic];
       if(type==='grade'&&t)return {type:'explained from memory',date,topic:d.topic,covered:d.result.covered.length+' of '+t.lesson.keyPoints.length,missed:d.result.missing.map(m=>t.lesson.keyPoints[m.point-1]?.zh),misunderstood:d.result.wrong.map(w=>w.fix)};
       if(type==='quiz')return {type:'AI questions',date,right:d.questions.filter((q,i)=>d.answers[i]===q.key).length+' of '+d.answers.length+' answered',wrong_decisions:d.questions.filter((q,i)=>d.answers[i]!==undefined&&d.answers[i]!==q.key).map(q=>C.DECISIONS[q.target]?.topic+' '+C.DECISIONS[q.target]?.label)};
+      if(type==='case')return d.result?{type:'written audit case',date,found:d.result.found.length+' of '+d.case.issues.length,missed:d.result.missed.map(m=>d.case.issues[m.issue-1]).map(i=>i.topic+' '+i.title)}:null;
       return type==='oral'?{type:'spoken practice',date,...(d.result&&{facts_to_correct:d.result.facts,not_uncovered_or_unclear:(d.result.points||[]).filter(p=>!p.found).map(p=>p.point),next:d.result.next})}:null;
     }).filter(Boolean);
   }
@@ -512,9 +598,9 @@ window.StudyTutor=(()=>{
       const record=X.record(C);
       if(!record.topics.length){C.toast('先做一组题，再来分析。');return;}
       await run(C,{button:go,status,label:'分析我的记录'},async signal=>{
-        status.textContent='正在细读记录，可能要几分钟。'+PATIENCE;
+        status.textContent='正在细读记录，可能要几分钟。'+patience();
         record.with_the_tutor=await withTutor(C).catch(()=>[]);
-        const {data}=await AI.job('/v1/make',{kind:'coach',lang:prefs.lang,title:T('诊断 '+C.todayStr()),context:record},e=>{if(e.type==='again')status.textContent='正在重新连线。';},signal);
+        const {data}=await AI.job('/v1/make',{kind:'coach',lang:prefs.lang,title:T('诊断 '+C.todayStr()),context:record},e=>{if(e.type==='again')status.textContent='正在重新连线。';if(e.step==='review')status.textContent='Claude 正在核对这份诊断。';},signal);
         out.innerHTML=plan(C,data);
       });
     };
@@ -524,7 +610,7 @@ window.StudyTutor=(()=>{
     }catch{}
   }
 
-  const KIND={chat:'对话',grade:'讲解',quiz:'AI 新题',coach:'诊断',oral:'对练'};
+  const KIND={case:'案例',chat:'对话',grade:'讲解',quiz:'AI 新题',coach:'诊断',oral:'对练'};
   async function historyPage(C,el,params){
     const body=shell(C,el,'history','<p class="ai-wait">载入中</p>'),one=params.get('id');
     try{
@@ -538,6 +624,7 @@ window.StudyTutor=(()=>{
         else if(x.type==='grade'&&C.TOPIC_MAP[d.topic]){const t=C.TOPIC_MAP[d.topic];box.innerHTML=`<p data-script="fixed">${C.esc(d.answer)}</p>`+graded(C,t,d.result);followUp(C,box,t,d.answer,d.result);}
         else if(x.type==='quiz')runQuiz(C,box,{...d,item:x.id},true);
         else if(x.type==='coach')box.innerHTML=plan(C,d.result);
+        else if(x.type==='case')openCase(C,box,x.id,d);
         else if(x.type==='oral')box.innerHTML=`<div class="ai-talk" data-script="fixed">${d.transcript.map(l=>`<div class="ai-${l.who==='me'?'me':'it'}"><p>${C.esc(l.text)}</p></div>`).join('')}</div><div id="ai-feedback"></div>`;
         if(x.type==='oral'){const fb=box.querySelector('#ai-feedback');
           if(d.result)fb.innerHTML=spoken(C,d.result);else{fb.innerHTML='<button type="button" class="btn">请 AI 点评</button>';fb.firstChild.onclick=()=>feedback(C,fb,one,x.title,d);}}
@@ -616,15 +703,21 @@ window.StudyTutor=(()=>{
   }
   // A second tap in place of a question.
   const twice=(b,text,work)=>{if(b)b.onclick=()=>{if(b.dataset.sure)return work();b.dataset.sure=1;b.textContent=text;setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent=b.dataset.t;}},5000);};if(b)b.dataset.t=b.textContent;};
-  function keyForm(C,el,done){
-    el.innerHTML=`<form class="ai-login">${secret('ai-key','OpenAI 密钥','placeholder="sk-…"')}<button class="btn primary">检查并保存</button><p class="ai-fault" role="alert"></p></form>
-      <ol class="faint"><li>到 OpenAI <a href="https://platform.openai.com/settings/organization/billing/overview" target="_blank" rel="noopener">充值</a>。ChatGPT 月费不包括这个。</li><li>开一个项目，在 Limits 设每月上限，并打开 Enforce a hard limit。</li><li>在这个项目<a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">建立密钥</a>，Permissions 选 All，复制后贴在上面。</li></ol>${NOTICE}`;
+  const HOUSES={
+    openai:{name:'OpenAI',hint:'sk-…',connect:(k,s)=>AI.connect(k,s),how:'<li>到 OpenAI <a href="https://platform.openai.com/settings/organization/billing/overview" target="_blank" rel="noopener">充值</a>。ChatGPT 月费不包括这个。</li><li>开一个项目，在 Limits 设每月上限，并打开 Enforce a hard limit。</li><li>在这个项目<a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">建立密钥</a>，Permissions 选 All，复制后贴在上面。</li>',notice:NOTICE},
+    claude:{name:'Claude',hint:'sk-ant-…',connect:(k,s)=>AI.connectClaude(k,s),how:'<li>到 Claude Console 查看<a href="https://platform.claude.com/settings/billing" target="_blank" rel="noopener">余额</a>。Claude 的月费订阅不包括这个。</li><li>在 Limits 设每月上限。</li><li><a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">建立密钥</a>，复制后贴在上面。</li>',
+      notice:'<p class="faint">Claude API 只支持部分国家和地区，香港不在名单上。在名单以外使用，账户有可能被停用。<a href="https://platform.claude.com/docs/en/api/supported-regions" target="_blank" rel="noopener">查看支持名单</a></p>'}
+  };
+  function keyForm(C,el,done,house='openai'){
+    const h=HOUSES[house];
+    el.innerHTML=`<form class="ai-login">${secret('ai-key',h.name+' 密钥',`placeholder="${h.hint}"`)}<button class="btn primary">检查并保存</button><p class="ai-fault" role="alert"></p></form>
+      <ol class="faint">${h.how}</ol>${h.notice}`;
     const form=el.querySelector('form'),go=form.querySelector('.primary'),fault=form.querySelector('.ai-fault'),box=form.querySelector('#ai-key');
     form.onsubmit=async e=>{
       e.preventDefault();fault.textContent='';
       const stop=new AbortController(),off=uses(()=>stop.abort());
-      busy(go,true,'正在向 OpenAI 查证');
-      try{await AI.connect(box.value,stop.signal);box.value='';off();await done();}
+      busy(go,true,`正在向 ${h.name} 查证`);
+      try{await h.connect(box.value,stop.signal);box.value='';off();await done();}
       catch(x){off();if(fault.isConnected){fault.textContent=AI.say(x);busy(go,false,'检查并保存');}}
     };
   }
@@ -642,16 +735,19 @@ window.StudyTutor=(()=>{
         ${moves?`<p class="muted">在这里复制登录码，到另一台装置贴上，再用同一个密码和 passkey 登录。只做一次，不用再贴密钥。</p><button class="btn" id="ai-share">复制登录码</button><p class="note" id="ai-shared" role="status"></p>
         <details><summary>在另一台装置怎样做</summary><ol><li>打开 CISA 备考通。用主屏幕图标的话，就由图标打开。</li><li>右上角设定 → AI 导师 → 用登录码登录。</li><li>贴上登录码，输入同一个密码，按「用 passkey 登录」。</li><li>iPhone 要登入同一个 Apple 账户，并开启 iCloud 密码同步。Windows 请选「iPhone、iPad 或 Android 装置」，再用手机扫描。</li></ol></details>`:
         '<p class="muted">这个账户的 passkey 只留在这台装置，登录码在别处打不开。想在 iPhone 和电脑共用，请先在 iPhone 注册，再到这里删除账户，改用 iPhone 的登录码。</p>'}</section>
-      <section class="card"><h2>用量</h2><p>今天 <b>${usd(s.today)}</b> · 本月 <b>${usd(s.month)}</b></p><p class="faint">只计这台装置，按 OpenAI 公开价估算。每天到 ${usd(s.dayLimit)}、每月到 ${usd(s.monthLimit)} 会自动停止。真正的上限请在 OpenAI 设定。</p>
+      <section class="card"><h2>第二位老师：Claude</h2>${AI.hasClaude()?`<p>已接上 Claude Opus 5.6，思考强度 max。它会复核新题、讲解和诊断，写案例，也可以在提问时回答或给第二意见。</p><div class="row"><button class="btn sm" id="ai-claude">更换 Claude 密钥</button><button class="btn sm ghost danger" id="ai-claude-off">移除</button></div>`:
+        '<p class="muted">GPT 和 Claude 由两家公司制作，犯同样错误的机会较小。加入后，两位老师会互相核对，并开放「案例」。</p><button class="btn" id="ai-claude">加入 Claude</button>'}
+        <p class="faint">Claude 回答期间请保持画面开着。锁屏会中断，回来后要重新回答，已经用掉的部分照样收费。</p></section>
+      <section class="card"><h2>用量</h2><p>今天 <b>${usd(s.today)}</b> · 本月 <b>${usd(s.month)}</b></p><p class="faint">只计这台装置，按 OpenAI 和 Anthropic 的公开价估算。每天到 ${usd(s.dayLimit)}、每月到 ${usd(s.monthLimit)} 会自动停止。真正的上限请在两家公司的网站设定。</p>
         <div class="row"><button class="btn sm" id="ai-check">检查全部模型</button></div><div id="ai-checked" role="status"></div></section>
-      <section class="card"><h2>关于我</h2><p class="muted">写下背景，AI 会用来挑例子和深浅。存在这台装置，提问时送给 OpenAI。不要写姓名、证件号或公司机密。</p>
+      <section class="card"><h2>关于我</h2><p class="muted">写下背景，AI 会用来挑例子和深浅。存在这台装置，提问时送给回答你的老师。不要写姓名、证件号或公司机密。</p>
         <textarea id="ai-about" rows="3" maxlength="1500" aria-label="关于我" placeholder="例如：做内部审计，技术基础不多，想用零售业的例子。">${C.esc(about)}</textarea><button class="btn sm" id="ai-about-save">保存</button></section>
       <section class="card"><h2>账户</h2><p>密码和 passkey 一起加密，少一样都打不开。这个账户只属于 CISA 备考通。</p>
         <label class="field">多久没有操作就上锁<select id="ai-minutes">${L.MINUTES.map(n=>`<option value="${n}" ${n===info.minutes?'selected':''}>${n<60?n+' 分钟':n/60+' 小时'}</option>`).join('')}</select></label>
-        <div class="row"><button class="btn sm" id="ai-shut">现在上锁</button><button class="btn sm" id="ai-pass-new">更改密码</button><button class="btn sm" id="ai-key-new">更换密钥</button><button class="btn sm ghost danger" id="ai-drop-account">从这台装置删除账户</button></div>
+        <div class="row"><button class="btn sm" id="ai-shut">现在上锁</button><button class="btn sm" id="ai-pass-new">更改密码</button><button class="btn sm" id="ai-key-new">更换 OpenAI 密钥</button><button class="btn sm ghost danger" id="ai-drop-account">从这台装置删除账户</button></div>
         <p class="faint">更改密码或密钥后，其他装置仍用旧的。要一起更新，就在那里先上锁，再按「有新的登录码」。</p></section>
       <section class="card"><h2>要知道的事</h2><ul class="ai-points"><li>AI 对话和讲解记录存在这台装置，不会同步。学习进度可以另外用 GitHub 同步。</li>
-        <li>内容会送到 OpenAI。OpenAI 说明不会用来训练模型，但可能保留最多 30 天以防滥用。不要送出公司机密。</li><li>遗失装置：立即到 OpenAI 删除密钥，再在其他装置更换。</li><li>同一个网址下的其他学习网站，和这里共用浏览器的储存空间。登录期间，它们如果被人改动，有可能读到密钥。所以请在 OpenAI 设每月上限。</li></ul></section>`;
+        <li>内容会送到 OpenAI。OpenAI 说明不会用来训练模型，但可能保留最多 30 天以防滥用。加入 Claude 后，相关内容也会送到 Anthropic，Claude Opus 5.6 规定保留 30 天。不要送出公司机密。</li><li>遗失装置：立即到 OpenAI 和 Claude Console 删除密钥，再在其他装置更换。</li><li>同一个网址下的其他学习网站，和这里共用浏览器的储存空间。登录期间，它们如果被人改动，有可能读到密钥。所以请在两家公司都设每月上限。</li></ul></section>`;
     const $=x=>body.querySelector(x),tell=e=>C.toast(AI.say(e));
     if(moves){
       // Made ready before the tap, because Safari lets a page copy only at once.
@@ -667,7 +763,7 @@ window.StudyTutor=(()=>{
     }
     $('#ai-about-save').onclick=async()=>{try{await AI.records.set('profile','profile','',{text:$('#ai-about').value});C.toast('已保存。');}catch(e){tell(e);}};
     $('#ai-check').onclick=async()=>{
-      const names={deep:'主力模型',schema:'结构化回答',search:'官方资料搜索',read:'朗读',listen:'听写'},out=$('#ai-checked'),b=$('#ai-check'),stop=new AbortController(),off=uses(()=>stop.abort());
+      const names={deep:'主力模型',schema:'结构化回答',search:'官方资料搜索',read:'朗读',listen:'听写',claude:'Claude 回答',claude_search:'Claude 官方资料搜索'},out=$('#ai-checked'),b=$('#ai-check'),stop=new AbortController(),off=uses(()=>stop.abort());
       b.disabled=true;out.textContent='检查中';
       try{
         const {results}=await AI.job('/v1/check',{},e=>{if(e.type==='step')out.textContent='正在检查'+(names[e.step]||'');},stop.signal);
@@ -681,6 +777,8 @@ window.StudyTutor=(()=>{
     $('#ai-pass-new').onclick=()=>{made=null;inside('更改密码',x=>registration(C,x,()=>{C.closeModal();C.toast('已更改。旧的 passkey 可以在系统设定里删除。');safetyPage(C,el);}));};
     $('#ai-key-new').onclick=()=>inside('更换密钥',x=>keyForm(C,x,()=>{C.closeModal();C.toast('新密钥可以用，已加密保存。');safetyPage(C,el);}));
     twice($('#ai-drop-account'),'确定删除账户',()=>L.drop());
+    $('#ai-claude').onclick=()=>inside(AI.hasClaude()?'更换 Claude 密钥':'加入 Claude',x=>keyForm(C,x,()=>{C.closeModal();C.toast('Claude 已接上，密钥已加密保存。其他装置要用新的登录码。');safetyPage(C,el);},'claude'));
+    twice($('#ai-claude-off'),'确定移除',async()=>{try{await AI.removeClaude();C.toast('已移除。');safetyPage(C,el);}catch(e){tell(e);}});
   }
 
   let drawn='';
@@ -692,7 +790,7 @@ window.StudyTutor=(()=>{
     const page=segs[1]||'ask';
     if(!AI.on()&&!(page==='listen'&&AI.known()))return lockPage(C,el,page);
     if(page==='new'||page==='code'){C.replaceHash('#/ai');drawn=location.hash;}
-    const pages={ask:askPage,teach:teachPage,quiz:quizPage,voice:voicePage,listen:listenPage,coach:coachPage,history:historyPage,safety:safetyPage};
+    const pages={ask:askPage,teach:teachPage,quiz:quizPage,case:casePage,voice:voicePage,listen:listenPage,coach:coachPage,history:historyPage,safety:safetyPage};
     (pages[page]||askPage)(C,el,params);
   }
   function link(){

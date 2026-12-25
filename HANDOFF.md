@@ -126,8 +126,18 @@ for t in app screens offline sync account stale; do node tests/$t.cjs & done; wa
 - 模型文字一律经 `StudyTutor.md` 转义后显示，并放在 `data-script="fixed"` 里，不做繁简转换。
 - 只送出学习内容和成绩，不送姓名、笔记和账户。AI 记录和「关于我」只在 IndexedDB `cisa-ai`，不进备份，也不进 Gist。
 - 站主要求全部用最强设置：文字一律 `gpt-6.3-astra`、`max` 思考、128,000 输出、Fast mode，不降级到较弱的模型。「快答」用同一个模型的 `low`。语音和听写只能用专门的模型。
-- `openai.js` 是唯一连 OpenAI 的地方。模型名称在 `MODELS`，价格在同一个文件。换模型时一起改，并核对官方文件。
-- `scripts/release.cjs` 写入内容安全政策：只准执行仓库里的脚本，只准连 GitHub 和 `api.openai.com`。
+- `openai.js` 是唯一连 OpenAI 的地方，`claude.js` 是唯一连 Anthropic 的地方。模型名称在 `MODELS`，价格在同一个文件。换模型时一起改，并核对官方文件。
+- `scripts/release.cjs` 写入内容安全政策：只准执行仓库里的脚本，只准连 GitHub、`api.openai.com` 和 `api.anthropic.com`。
+
+**第二位老师**
+
+- 站主可以另外加入 Claude 密钥（`claude.js`，`claude-opus-5-6`，`max`，128,000 输出）。没有打包步骤，所以和 `openai.js` 一样直接用 `fetch`。两条密钥各自只送到自己的公司，贴错位置会在送出前拦下。
+- 两家公司的模型较少犯同样的错，所以用来互相核对：新题由 GPT 写，GPT 和 Claude 各自盲答，解析由 Claude 核对。讲解要两位都听到才算讲到，意见不同算一半。诊断由 GPT 起草，Claude 核对。案例由 Claude 写，GPT 剔除没有证据的问题，再批改。
+- Claude 出错时，出题、讲解和诊断照样完成，结果只写实际核对过的老师（`by`、`checked`）。不要写成两位都核对过。
+- 安全分类器有时会拒绝信息安全的内容，所以请求带 `fallbacks: "default"`，由 Anthropic 改用另一个 Claude 模型回答，画面显示实际回答的模型。
+- Claude 没有可以凭编号接回的背景回答。断线要重新问，用掉的照样收费。已完成的一步记在 `slots`，同一个工作不会再问。
+- 结构里不能有 `minItems` 大于 1、`maxItems`、`minimum`、`maximum`，由 `plainSchema` 去掉。
+- 案例的答案在批改之前不能放进页面。
 
 **长工作和断线**
 
@@ -141,4 +151,4 @@ for t in app screens offline sync account stale; do node tests/$t.cjs & done; wa
 
 **测试**
 
-`node --test tests/engine.test.cjs tests/lock.test.cjs`，`node tests/ai.cjs`（注册到第二台装置的全流程），`node tests/ai-lines.cjs`（断线、重新载入和中途失败）。全部使用 `tests/openai-fake.cjs`。没有测过真实的 OpenAI、真实的 iPhone 和跨装置的 passkey。
+`node --test tests/engine.test.cjs tests/lock.test.cjs`，`node tests/ai.cjs`（注册到第二台装置的全流程），`node tests/ai-lines.cjs`（断线、重新载入和中途失败），`node --test tests/claude.test.cjs` 和 `node tests/ai-two.cjs`（两位老师和案例）。全部使用 `tests/openai-fake.cjs`。没有测过真实的 OpenAI、真实的 iPhone 和跨装置的 passkey。
